@@ -1,0 +1,12 @@
+{
+ "dogs": 237,
+ "published_odds_ratios_reproduced": [9.07, 0.75, 57, 174],
+ "approach_withdraw_none": {"dog distress": [18, 1, 0], "dog agonistic": [8, 11, 1], "dog play": [15, 4, 1], "chimpanzee distress": [14, 5, 0], "chimpanzee agonistic": [16, 3, 0], "chimpanzee play": [9, 8, 3], "human distress": [15, 6, 0], "human agonistic": [15, 4, 1], "human play": [15, 5, 0], "speech distress": [13, 5, 0], "speech agonistic": [13, 8, 0], "speech play": [13, 7, 0]},
+ "primary": {"p_two_sided": 0.001918, "ratio": 11.41, "ci95": [2.186, 68.33]},
+ "verdict": "supported within scope",
+ "approach_rate_difference_with_ci95": {"dog_calls": [0.4474, 0.1889, 0.6509], "other_calls": [-0.05881, -0.1885, 0.08721], "dog_minus_other": [0.5062, 0.2093, 0.7475]},
+ "check_1_other_published_contrast": {"positive_against_negative": {"p_two_sided": 0.3513, "ratio": 2.529, "ci95": [0.4937, 15.25]}, "primary_p_doubled_for_choice": 0.003836},
+ "check_2_leave_out_or_recode": {"dog distress": {"p_two_sided": 0.03685, "ratio": 6.496, "ci95": [1.097, 45.75]}, "dog play": {"p_two_sided": 0.001225, "ratio": 29.02, "ci95": [2.753, 1593.0]}, "chimpanzee distress": {"p_two_sided": 0.001606, "ratio": 12.16, "ci95": [2.285, 74.07]}, "chimpanzee agonistic": {"p_two_sided": 0.01325, "ratio": 8.243, "ci95": [1.45, 53.35]}, "chimpanzee play": {"p_two_sided": 0.00513, "ratio": 9.567, "ci95": [1.791, 58.38]}, "human distress": {"p_two_sided": 0.002431, "ratio": 11.16, "ci95": [2.099, 67.77]}, "human agonistic": {"p_two_sided": 0.0036, "ratio": 11.3, "ci95": [1.979, 73.63]}, "human play": {"p_two_sided": 0.00192, "ratio": 11.66, "ci95": [2.201, 70.66]}, "speech distress": {"p_two_sided": 0.001333, "ratio": 12.65, "ci95": [2.373, 77.24]}, "speech agonistic": {"p_two_sided": 0.0008882, "ratio": 16.56, "ci95": [2.721, 117.2]}, "speech play": {"p_two_sided": 0.002092, "ratio": 11.62, "ci95": [2.171, 71.14]}, "none; no reaction counted as no approach": {"p_two_sided": 0.001774, "ratio": 10.53, "ci95": [2.162, 57.41]}},
+ "check_3_within_sex_and_age_half": {"p_two_sided": 0.004815, "ratio": 9.174, "ci95": [1.798, 52.69]},
+ "check_4_recording_sets": {"ratio": 11.38, "t_2df": 3.267, "p_two_sided": 0.08231, "ci95": [0.4624, 280.2]}
+}
