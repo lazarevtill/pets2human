@@ -25,4 +25,5 @@ The maintainer checks the proposed discovery impact against the reviewed revisio
 
 [PR #20](https://github.com/lazarevtill/pets2human/pull/20) · 2026-12-21 · No discovery changed.
 The [license audit](research/runs/2026-12-21-license-alignment.md) checks packaging, attribution
-and source-use decisions. It adds no animal evidence. S45 audio remains outside scope.
+and prior uses. The S30 counterexample led to removing permission decisions from the
+lookup. No animal evidence changed. S45 audio remains outside scope.

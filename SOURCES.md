@@ -11,14 +11,12 @@ For each source, record the title, original authors or rights holders, and colle
 
 Check consent, privacy and animal-welfare requirements separately. Keep raw recordings, private identifiers and restricted artifacts out of the repository even if local analysis is permitted. If the basis for the intended use is unclear, document the gap, link to the original when appropriate and do not ingest, train on, or republish the material until the scope is resolved. See [Creative Commons’ attribution guidance](https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution) for CC-licensed material.
 
-### Applying recorded permissions
+### Source inventory
 
-For authorized work, use the [automatic checks](docs/datasets.md#automatic-reuse-checks)
-before obtaining an input and before publishing any output. Proceed without waiting for
-another owner decision when the conditions hold. For other versions or uses, check
-primary terms and record any independent basis. When rights remain unclear, continue
-with a permitted alternative, a source audit or synthetic validation. Never infer
-consent from a license or owner authorization from a public link.
+The [offline inventory](docs/datasets.md#offline-source-inventory) lists prior
+examples from the use log. Finding an entry grants no permission for a new use.
+Check each exact input and intended output against the policy above. The
+[existing S01 decision](#s01-dogspeak-reuse) retains its original limits.
 
 Retain supplied credit, copyright, license and disclaimer notices, link to the source
 and terms, and identify modifications. For CC material, check [attribution](https://creativecommons.org/licenses/by/4.0/),
@@ -32,7 +30,7 @@ copies or substantial portions of the software.
 
 | Date | Accountable owner and PR | Track or result | Source IDs and actual use |
 | --- | --- | --- | --- |
-| 2026-12-21 | @lazarevtill, [PR #20](https://github.com/lazarevtill/pets2human/pull/20) | [Software and reuse audit](research/runs/2026-12-21-license-alignment.md) | Checked the public release and license metadata for S01, S02, S03, S30 and S45 against the versions below. S07, S12, S50, the [MIT text](https://opensource.org/license/mit) and [PyPA packaging guidance](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license) informed credit and packaging. Recorded citations and scope only. No media, third-party software or datasets copied. |
+| 2026-12-21 | @lazarevtill, [PR #20](https://github.com/lazarevtill/pets2human/pull/20) | [Software and reuse audit](research/runs/2026-12-21-license-alignment.md) | Checked the public release and license metadata for S01, S02, S03, S30 and S45 against the versions below. S07, S12, S50, the [MIT text](https://opensource.org/license/mit) and [PyPA packaging guidance](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license) informed credit and packaging. Recorded prior subsets and purposes. Withdrew the broad use decisions after the S30 counterexample. The inventory grants no new permissions. No media, third-party software or datasets copied. |
 | 2026-12-21 | Repository setup | Track scoping only | S01–S05 cited for feasibility; no recordings fetched or tested. S06 informed repository workflow. |
 | 2026-12-21 | @lazarevtill, [PR #1](https://github.com/lazarevtill/pets2human/pull/1) | C01, household-held-out background control | S03 v1.0.2 `dataset.zip` (MD5 `b5fa911bcd6514e39dfef6876f747df4`): 439 of 440 clips scored, `extras.zip` not fetched. S08, S10 and S11 supplied prior results; S09 supplied the background-only control. Basis: both stated licenses allow this non-commercial research use with credit. Clips were read, cut and reduced to aggregate counts; no audio or source identifier is published. |
 | 2026-12-21 | @lazarevtill · [PR #2](https://github.com/lazarevtill/pets2human/pull/2) | Source-use policy | S07 informs attribution fields; no new animal recordings used. |

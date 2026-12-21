@@ -47,6 +47,7 @@ rather than creating a second record for the same result.
 
 [PR #20](https://github.com/lazarevtill/pets2human/pull/20), @lazarevtill.
 [Audited](research/runs/2026-12-21-license-alignment.md) the MIT software distribution and
-the documented uses of S01, S02, S03, S30 and S45. No animal result changed.
-Next, run the [reuse checks](docs/datasets.md#automatic-reuse-checks) on each proposed
-input and output. Record the evidence before adding a new release.
+five source records. After review, withdrew the S30 training match and all other use
+decisions. The [inventory](docs/datasets.md#offline-source-inventory) now reports prior
+uses only. No animal result changed. Next, verify the actual subset, purpose and output
+against primary terms for each new use.

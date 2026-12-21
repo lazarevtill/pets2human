@@ -14,9 +14,9 @@ description: Run one bounded pets2human dog or cat reproduction, falsification, 
    splits, controls, seed, duration/resource budget and stop condition. Use the
    smallest meaningful experiment; default to one baseline and one comparison.
 3. **Admit.** Pin the dataset source/version and confirm license and permission.
-   Follow the [automatic reuse checks](../../../docs/datasets.md#automatic-reuse-checks).
-   Proceed on a documented basis without repeat approval. Resolve unlisted uses from
-   primary terms or continue with a permitted alternative or audit. Check
+   Use the [inventory](../../../docs/datasets.md#offline-source-inventory) for references only.
+   Verify the exact subset and purpose against the source policy and primary terms.
+   For an unresolved use, continue with a permitted alternative or audit. Check
    class/group support, allowlisted inputs, session/source overlap and duplicate
    signals. Unknown provenance or missing groups block scientific claims. In this
    case prepare an audit, or prove only the offline plumbing on synthetic data.

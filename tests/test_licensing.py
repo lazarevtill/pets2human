@@ -25,59 +25,59 @@ def research_payload(path):
             or p.parts[0] in {"runs", "data"} or "04 annotations" in p.parts)
 
 
-class ReuseTest(unittest.TestCase):
-    def decision(self, source, material, action, commercial=False):
-        argv = [source, reuse.SOURCES[source].revision, material, action]
-        if commercial:
-            argv.append("--commercial")
+class InventoryTest(unittest.TestCase):
+    def query(self, source, revision):
         with contextlib.redirect_stdout(io.StringIO()) as out:
-            status = reuse.main(argv)
+            status = reuse.main([source, revision])
         record = json.loads(out.getvalue())
-        self.assertEqual(status, 0 if record["covered"] else 1)
-        self.assertEqual(record["commercial"], commercial)
-        self.assertTrue(record["reason"])
+        self.assertEqual(status, 0 if record["found"] else 1)
+        self.assertTrue(record["inventory_only"])
+        self.assertNotIn("covered", record)
+        self.assertIn("does not authorize", record["notice"])
         return record
 
-    def test_local_research_and_attribution(self):
-        for source, material in (("S01", "audio"), ("S02", "tables"), ("S02", "audio"),
-                                 ("S03", "audio"), ("S30", "tables")):
-            for action in ("analyze", "train", "publish-summary"):
-                with self.subTest(source=source, material=material, action=action):
-                    record = self.decision(source, material, action)
-                    self.assertTrue(record["covered"])
-                    for key in ("credit", "license", "scope", "conditions", "url"):
-                        self.assertTrue(record[key])
-        self.assertIn("video owners", self.decision("S01", "audio", "train")["scope"])
-        self.assertIn("10.3390/ani9080543", self.decision("S03", "audio", "publish-summary")["scope"])
+    def test_release_and_prior_use_references(self):
+        ledger = (ROOT / "SOURCES.md").read_text()
+        examples = {"S01": [6, 6], "S02": [3, 7], "S03": [1, 8, 9], "S30": [10], "S45": [12]}
+        for key, prs in examples.items():
+            record = self.query(key, reuse.SOURCES[key].revision)
+            for field in ("credit", "url", "license", "notes", "ledger"):
+                self.assertTrue(record[field])
+            self.assertEqual([example["pr"] for example in record["prior_uses"]],
+                             [f"https://github.com/lazarevtill/pets2human/pull/{pr}" for pr in prs])
+            for example in record["prior_uses"]:
+                self.assertIn(example["pr"] + ")", ledger)
+                self.assertTrue(example["subset"] and example["purpose"])
+        self.assertIn("video owners", reuse.SOURCES["S01"].notes)
+        self.assertIn("unresolved", reuse.SOURCES["S45"].notes)
 
-    def test_material_and_purpose_matrix(self):
-        # Expected subsets from the primary terms and use log, independent of the lookup.
-        research = {"S01": {"audio", "tables"}, "S02": {"audio", "tables"},
-                    "S03": {"audio"}, "S30": {"tables"}, "S45": set()}
+    def test_s30_records_only_the_cited_reanalysis(self):
+        record = self.query("S30", "10.1038/s41598-026-46906-y")
+        example, = record["prior_uses"]
+        self.assertEqual(example["subset"], "Supplementary table 1 with references 3 and 4")
+        self.assertIn("reanalysis", example["purpose"])
+        self.assertNotIn("train", example["purpose"])
+
+    def test_no_action_interface(self):
         materials = ("listing", "audio", "tables", "video")
+        actions = ("audit", "analyze", "train", "publish-summary", "publish-data",
+                   "publish-features", "publish-model")
         for key, material, action, commercial in itertools.product(
-                research, materials, reuse.ACTIONS, (False, True)):
-            with self.subTest(key=key, material=material, action=action, commercial=commercial):
-                listing = material == "listing" and action in ("audit", "publish-summary")
-                local = material in research[key] and action in (
-                    "audit", "analyze", "train", "publish-summary")
-                purpose = not commercial or key not in ("S01", "S03")
-                result = reuse.check(key, reuse.SOURCES[key].revision, material, action,
-                                     commercial=commercial)
-                self.assertEqual(result["covered"], purpose and (listing or local))
+                reuse.SOURCES, materials, actions, (False, True)):
+            argv = [key, reuse.SOURCES[key].revision, material, action]
+            if commercial:
+                argv.append("--commercial")
+            with self.subTest(argv=argv), contextlib.redirect_stdout(io.StringIO()) as out, \
+                    contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as error:
+                reuse.main(argv)
+            self.assertEqual(error.exception.code, 2)
+            self.assertEqual(out.getvalue(), "")
 
-    def test_cli_reports_holds(self):
-        self.assertFalse(self.decision("S01", "audio", "train", commercial=True)["covered"])
-        self.assertFalse(self.decision("S45", "audio", "analyze")["covered"])
-
-    def test_source_release_and_use_must_match(self):
-        for source in ("S04", "unknown"):
-            self.assertFalse(reuse.check(source, "1.0.2", "audio", "train")["covered"])
-        for source, item in reuse.SOURCES.items():
-            material = item.materials[-1]
-            self.assertFalse(reuse.check(source, "latest", material, "audit")["covered"])
-            for action in ("publish-data", "publish-features", "publish-model", "unknown"):
-                self.assertFalse(reuse.check(source, item.revision, material, action)["covered"])
+    def test_missing_source_or_release_has_no_examples(self):
+        for key in (*reuse.SOURCES, "unknown"):
+            record = self.query(key, "latest" if key in reuse.SOURCES else "1.0.2")
+            self.assertFalse(record["found"])
+            self.assertNotIn("prior_uses", record)
 
 
 class PublicationTest(unittest.TestCase):
@@ -99,8 +99,6 @@ class PublicationTest(unittest.TestCase):
                 self.assertIn(item.revision, row)
                 self.assertIn(item.revision, entry)
                 self.assertIn(f"CC {item.license.upper()} 4.0", row)
-                for material in item.materials:
-                    self.assertIn(f"`{material}`", entry)
 
     @unittest.skipUnless((ROOT / ".git").exists(), "needs a Git checkout")
     def test_source_download_names(self):

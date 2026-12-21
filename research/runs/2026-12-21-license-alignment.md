@@ -1,7 +1,8 @@
 # Repository audit of software and source licenses
 
-**Completed on 2026-12-21.** The software and the five documented source records
-passed the checks below. The source decision is conditional on the actual use.
+**Revised on 2026-12-21.** The MIT packaging passed inspection. The original use
+checker failed its false-permission criterion. The [review amendment](#review-amendment--2026-12-21)
+withdraws those decisions. The current command is an inventory only.
 
 ## Plan frozen before the checks
 
@@ -27,17 +28,17 @@ passed the checks below. The source decision is conditional on the actual use.
   to failed checks. No animal labels, cohorts, predictions, split, random seed or uncertainty
   estimates apply. Preserve all historical runs. A missing basis leaves that use at an audit.
 
-## Results and controls
+## Original results and controls at e04d704
 
-- The [offline lookup](../../pets2human/reuse.py) distinguishes the project's
-  [MIT notice](../../LICENSE) from the [five source records](../../docs/datasets.md#automatic-reuse-checks).
+- The [offline lookup](https://github.com/lazarevtill/pets2human/blob/e04d704177165ee8a7e336c4b37386f6e12d855fabf3af81b77d2fcb63b356a6/pets2human/reuse.py) distinguished the project's
+  [MIT notice](../../LICENSE) from the [five source records](../../docs/datasets.md#offline-source-inventory).
   The audit used public license and release metadata. No animal recordings or
   identifiable rows were obtained for the audit.
-- The [test matrix](../../tests/test_licensing.py) covers five sources, four
+- The [original matrix](https://github.com/lazarevtill/pets2human/blob/e04d704177165ee8a7e336c4b37386f6e12d855fabf3af81b77d2fcb63b356a6/tests/test_licensing.py) covered five sources, four
   materials, seven actions and two commercial-purpose settings. **52 of 280**
   cases matched subject to conditions, **228** fell outside the record and
   **zero** differed from the expected decisions. Unknown IDs and changed releases
-  also failed. This checks the implementation against the documented policy.
+  also failed. The expected decisions were too broad, as the S30 example below shows.
 - A repository badge alone would miss the [S45 consent and provenance gap](2026-12-21-cat-identity-replication.md).
   The listing audit returned 0 and audio analysis returned 1. Commercial training
   on S01 or S03, video, and publication of data, features or models had no match.
@@ -57,10 +58,10 @@ passed the checks below. The source decision is conditional on the actual use.
   byte-identical notice. A clean Python 3.13 wheel install ran the lookup and both
   synthetic species benchmarks with 12 test records each.
 
-## Reproduction
+## Original reproduction at e04d704
 
-Tested implementation `af9263b4c26a91bbfb68b62e4b17a3e6b54d7066ada3e734fc27936bbec6427b`.
-From the root, use Python 3.11 or later. The last command should exit 1.
+Historical implementation `af9263b4c26a91bbfb68b62e4b17a3e6b54d7066ada3e734fc27936bbec6427b`.
+These commands reproduce the withdrawn interface at that revision only. The last command returned 1.
 
 ```sh
 python3 -m unittest discover -s tests -p test_licensing.py
@@ -106,3 +107,28 @@ subset, purpose and provenance of each example. Reject the old action interface,
 including the S30 case, for all 280 combinations. Verify all five records, unknown
 sources and revisions, and independently inspect both packaged notices again.
 A positive permission decision or a missing supporting reference fails the revision.
+
+### Inventory reproduction
+
+The [correction plan](https://github.com/lazarevtill/pets2human/commit/60205a534f52018a81c351e05246df06b49784efd1d6baa3fdbf4db2284fcf78)
+precedes the revised checks. The following commands run the offline tests, find the
+prior S30 use and demonstrate rejection of the former request (exit 2).
+
+```sh
+python3 -m unittest discover -s tests -p test_licensing.py
+python3 -m pets2human.reuse S30 10.1038/s41598-026-46906-y
+python3 -m pets2human.reuse S30 10.1038/s41598-026-46906-y tables train
+```
+
+All five pins returned references and nine prior-use examples in total. Unknown
+sources and changed revisions returned no examples. All 280 former action requests
+exited with syntax errors and no decision on Python 3.11 and 3.13. The inventory
+does not authorize a proposed action. Existing decisions, including #17, keep their
+original limits. Changes to project permissions require separate maintainer review.
+
+Both revised distributions still contained the unchanged MIT notice and declared
+`License-Expression: MIT` and `License-File: LICENSE`. The installed wheel returned
+the inventory and ran both synthetic benchmarks. The source archive passed 13 tests
+and skipped two Git-only checks. The checkout suite ran 86 tests on each Python
+version, with 66 passing and 20 optional skips on each. The 86-test run without
+skips above belongs to the original version.

@@ -37,4 +37,4 @@ What the evidence does not establish, and one test that could change the conclus
 - [ ] Preserved the original plan and earlier outcomes.
 
 - [ ] For each external input, I credited the original creators, linked the primary source and terms, and recorded why the intended use and any published material are permitted under the [source-use policy](../SOURCES.md#source-use-and-attribution).
-- [ ] I checked each release, subset and proposed output against the [documented uses](../docs/datasets.md#automatic-reuse-checks) or recorded another basis. I retained required notices and described changes.
+- [ ] I verified the basis for the exact release, subset, purpose and output independently of the [source inventory](../docs/datasets.md#offline-source-inventory). I retained required notices and described changes.

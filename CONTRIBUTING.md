@@ -9,8 +9,8 @@ For agent-assisted work, use the [prompt pack](PROMPTS.md) and attach a payload-
 
 Claim an open test in [LOG.md](LOG.md) via a draft after the frozen plan. Follow [roles and handoffs](ROLES.md) and update [all three shared records](AGENTS.md#claiming-and-handing-off-one-track) in the same PR. [Maintainer review](REVIEW.md) is separate.
 
-Use the [automatic reuse checks](docs/datasets.md#automatic-reuse-checks) for each input and
-proposed output. A documented, applicable basis is enough to continue authorized work.
+Use the [offline inventory](docs/datasets.md#offline-source-inventory) to locate references.
+Check permission separately for each input and proposed output.
 Record creators, primary links, release, terms, subset and changes. If permission is
 unclear, keep that material out and complete a source audit or use a permitted alternative.
 See [source use and attribution](SOURCES.md#source-use-and-attribution).
