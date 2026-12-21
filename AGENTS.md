@@ -1,7 +1,6 @@
 # Research agent guide
 
-The goal is a reproducible observation about dog or cat vocalization, not an English
-translation. Read [the research protocol](docs/protocol.md), [dataset constraints](docs/datasets.md)
+The long-term goal is a validated, open cat and dog vocalization translator. Each contribution should establish a bounded, reproducible observation on the way to that goal; predicting a context label alone is not translation. Read [the research protocol](docs/protocol.md), [dataset constraints](docs/datasets.md)
 and the relevant [dog](research/dogs.md) or [cat](research/cats.md) track. Use the
 [repo-local autoresearch skill](.agents/skills/autoresearch/SKILL.md) for an experiment or audit.
 
@@ -53,3 +52,5 @@ and the relevant [dog](research/dogs.md) or [cat](research/cats.md) track. Use t
 5. A complete negative case can be ready. Keep unresolved plans in draft with the exact missing
    input; no empty claims or draft spam. [Maintainer review](REVIEW.md) checks the exact head
    revision and decides independently. Contributors do not merge their own submissions.
+
+Before using external material, apply the [source-use and attribution policy](SOURCES.md#source-use-and-attribution) and record the basis for the exact use. Cite original creators and link both the source and its terms. Attribution is not permission; missing or conflicting terms block the affected use.

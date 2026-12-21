@@ -8,3 +8,5 @@ For agent-assisted work, use the [prompt pack](PROMPTS.md) and attach a payload-
 [run record](research/runs/_template.md). The README launch prompt authorizes the agent to use your fork and submit one PR in the same run. Read-only use or a targeted scenario without the launch block does not authorize publishing.
 
 Claim an open test in [LOG.md](LOG.md) via a draft after the frozen plan. Follow [roles and handoffs](ROLES.md) and update [all three shared records](AGENTS.md#claiming-and-handing-off-one-track) in the same PR. [Maintainer review](REVIEW.md) is separate.
+
+For each external input, include the original creator, primary link, version, license or other documented basis for the intended use, and any changes made. See [source use and attribution](SOURCES.md#source-use-and-attribution). Do not add material whose use or publication you cannot justify.

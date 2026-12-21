@@ -2,7 +2,9 @@
 
 ![Illustrative bark and meow waveforms; not recorded audio](assets/pets-waveforms.svg)
 
-Open bioacoustics research on dogs and cats. **Not a translator.**
+**We're building an open translator for cat and dog vocalizations.**
+
+pets2human is the research project behind it. The long-term goal is to explain, in human language, what a cat or dog may be communicating, with evidence and uncertainty. The current repository is a research workbench; it does not yet ship a validated translator.
 
 Can a model recover a recording context on animals it has never heard, after removing owner speech and background clues? This is a testable question. Predicting a label does not establish what an animal meant, understood, or felt.
 
@@ -78,3 +80,7 @@ Both synthetic fixtures use the same deliberately simple signals, not simulated 
 Start with [hypotheses and evaluation](docs/protocol.md), [datasets and licenses](docs/datasets.md), and [contributing](CONTRIBUTING.md). Replications, counterexamples and negative results are welcome. This repository contains no animal recordings or real-data results. Do not use it to diagnose animals or infer distress from audio alone.
 
 Inspired by the open research format of [whales2human](https://github.com/DenisSergeevitch/whales2human). This is an independent project.
+
+## Source use and credit
+
+Use materials only when the intended use is allowed by applicable law and by any terms that apply. Cite the original creators, link the source and applicable license or terms, and identify any changes. A citation does not grant permission to copy, redistribute, or relicense material. See [the source-use policy](SOURCES.md#source-use-and-attribution).
