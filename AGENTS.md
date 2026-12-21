@@ -1,7 +1,6 @@
 # Research agent guide
 
-The goal is a reproducible observation about dog or cat vocalization, not an English
-translation. Read [the research protocol](docs/protocol.md), [dataset constraints](docs/datasets.md)
+The long-term goal is a validated, open cat and dog vocalization translator. Each contribution should establish a bounded, reproducible observation on the way to that goal; predicting a context label alone is not translation. Read [the research protocol](docs/protocol.md), [dataset constraints](docs/datasets.md)
 and the relevant [dog](research/dogs.md) or [cat](research/cats.md) track. Use the
 [repo-local autoresearch skill](.agents/skills/autoresearch/SKILL.md) for an experiment or audit.
 
