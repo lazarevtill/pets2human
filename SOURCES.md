@@ -23,6 +23,7 @@ Check consent, privacy and animal-welfare requirements separately. Keep raw reco
 | 2026-12-21 | @lazarevtill, [PR #9](https://github.com/lazarevtill/pets2human/pull/9) | T-9, cat identity across sessions | S03 v1.0.2 `dataset.zip` (MD5 `b5fa911bcd6514e39dfef6876f747df4`): 187 clips scored, 252 for scaling only. Zenodo record CC BY-NC 4.0, which allows this non-commercial use with credit; only aggregate numbers are published. S40–S44 cited, nothing reused. MeowSense and Stowell and coauthors are cited in the run record and credited in [PR #1](https://github.com/lazarevtill/pets2human/pull/1). |
 | 2026-12-21 | @lazarevtill, [PR #10](https://github.com/lazarevtill/pets2human/pull/10) | B01, reanalysis of published playback trials | S30 supplementary files 1, 3 and 4 (SHA-256 in the run record), CC BY 4.0, which allows reuse with credit. 237 trials reduced to counts; the table lists dogs' names and stays outside Git. S31–S33 cited for method and prior findings. No sounds were played or fetched. |
 | 2026-12-21 | @lazarevtill, [PR #11](https://github.com/lazarevtill/pets2human/pull/11) | T-11, timing between play sounds | S02, Zenodo [10.5281/zenodo.23806945](https://doi.org/10.5281/zenodo.23806945), CC BY 4.0, which allows reuse with credit: `04 Annotations.zip` and `05 Metadata.csv` scored, session audio used only to check whether single breaths are visible (checksums in the run record). Only aggregate numbers are published. S35–S38 cited, nothing reused. |
+| 2026-12-21 | @lazarevtill, [PR #12](https://github.com/lazarevtill/pets2human/pull/12) | Source audit for a T-9 replication | S45 at commit `3d02295b`: file names, sizes, hashes, WAV headers and text tags read; no audio opened, analyzed or republished. The replay used only the public Git tree. Permission for identity analysis remains unresolved. |
 
 ## Source ledger
 
@@ -58,6 +59,7 @@ Check consent, privacy and animal-welfare requirements separately. Keep raw reco
 | S36 | Jadoul and coauthors, [assumptions of rhythm-ratio analyses](https://doi.org/10.1111/nyas.70037) | Method reference, cited only. |
 | S37 | Huang and coauthors, [vocal sequencing in marmosets](https://doi.org/10.1101/2022.08.03.502601), preprint | Prior finding, cited only. |
 | S38 | Taylor, Reby and McComb, [dog growls in play and aggression](https://doi.org/10.1111/j.1439-0310.2009.01681.x) | Prior finding, cited only. |
+| S45 | van Toor, Qazi and Paladini, [feline age prediction](https://doi.org/10.1038/s41598-025-17986-z), 2025, with a [public repository](https://github.com/aster-droide/feline-age-prediction) | Cropped meows labeled by age, cat and recording number. The [repository license](https://github.com/aster-droide/feline-age-prediction/blob/3d02295bef1500d2b2500a124596f77010181391/license) states CC BY 4.0. The consent wording and some Freesound origins leave the terms for this project's use unresolved. |
 
 For a new use, record the exact version/checksum, auditable subset identifier, relevant
 terms, collection and annotation credits, transform and role in the test. Link reused

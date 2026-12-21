@@ -320,10 +320,11 @@ now a hypothesis to test on new households.
 
 ## Next test
 
-If positive, replicate on new cats. The candidate is van Toor et al.,
-[feline-age-prediction](https://github.com/aster-droide/feline-age-prediction) (CC BY 4.0, about
-793 clips, 111 cat codes, 28 with ten or more clips). Its recording-session labels are not
-verified, and without them this design cannot be repeated.
+Replicate on new cats. The [follow-up audit](2026-12-21-cat-identity-replication.md) of
+[van Toor et al.](https://github.com/aster-droide/feline-age-prediction) counted 793 clips
+under 112 cat codes for 111 reported cats. Although 23 codes have potentially usable repeat
+recordings, unresolved reuse terms, missing dates and the lack of documented background
+audio still block the test.
 
 ## Handoffs and track record
 
