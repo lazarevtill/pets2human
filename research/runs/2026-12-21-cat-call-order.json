@@ -1,0 +1,17 @@
+{
+ "clips_admitted": 439,
+ "clips_dropped": 1,
+ "eligible": {"calls": 395, "sessions": 70, "sessions_by_situation": {"B": 23, "F": 21, "I": 26}, "cats": 20, "households": 10},
+ "order_steps_confirmed_in_uncut_audio": [119, 119],
+ "eligible_uncut": {"calls": 141, "sessions": 26, "sessions_by_situation": {"B": 4, "F": 3, "I": 19}, "cats": 10, "households": 6},
+ "eligible_loud": {"calls": 351, "sessions": 62, "sessions_by_situation": {"B": 21, "F": 15, "I": 26}, "cats": 20, "households": 10},
+ "households_calls_minus_sessions_and_tau": [[-0.07962, 130], [-0.21192, 46], [-0.30781, 43], [0.1499, 23], [-0.04737, 19], [0.22456, 19], [0.13725, 17], [-0.02667, 15], [-0.06061, 11], [0.33333, 2]],
+ "primary_duration": {"units": 10, "estimate": -0.04196, "p": 0.51172, "ci95": [-0.15938, 0.13148]},
+ "control_background_level": {"units": 10, "estimate": 0.09578, "p": 0.02539, "ci95": [0.0175, 0.18812]},
+ "check_time_within_15db_of_peak": {"units": 10, "estimate": 0.07634, "p": 0.21094, "ci95": [-0.03962, 0.27688]},
+ "check_order_verified_in_uncut_audio": {"units": 6, "estimate": -0.00182, "p": 1.0, "ci95": [-0.33333, 0.2037]},
+ "check_isolation_minus_home": {"units": 6, "estimate": 0.02568, "p": 0.84375, "ci95": [-0.39229, 0.65714]},
+ "check_cats_as_units": {"units": 20, "estimate": -0.01576, "p": 0.79513, "ci95": [-0.12681, 0.12962]},
+ "descriptive_first_to_last_percent": {"estimate": 5.68097, "ci95": [-4.49643, 26.74808]},
+ "verdict": "no shared change of 25%"
+}

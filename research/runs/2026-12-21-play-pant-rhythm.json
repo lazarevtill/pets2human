@@ -1,0 +1,7 @@
+{
+ "verdict_before_holm": "inconclusive",
+ "primary": {"dogs": 10, "auc": 0.5069, "ci95": [0.4462, 0.5491], "p": 0.74609, "information": 100.5},
+ "per_dog": {"D01": {"auc": 0.515, "information": 23.5}, "D02": {"auc": 0.574, "information": 13.6}, "D03": {"auc": 0.456, "information": 6.9}, "D04": {"auc": 0.433, "information": 16.7}, "D05": {"auc": 0.569, "information": 13.5}, "D06": {"auc": 0.531, "information": 7.6}, "D07": {"auc": 0.542, "information": 6.8}, "D08": {"auc": 0.536, "information": 7.4}, "D09": {"auc": 0.278, "information": 2.1}, "D11": {"auc": 0.296, "information": 2.5}},
+ "dogs_without_enough_information": 2,
+ "secondary": {"S1_same_two_minutes": {"dogs": 9, "auc": 0.5359, "ci95": [0.4875, 0.5658], "p": 0.09766, "information": 78.8}, "S2_no_human_sound_nearby": {"dogs": 7, "auc": 0.5144, "ci95": [0.3703, 0.6385], "p": 0.73438, "information": 57.0}, "S3_same_type_silences_below_1s_merged": {"dogs": 8, "auc": 0.5508, "ci95": [0.5043, 0.5894], "p": 0.04688, "information": 54.2}, "S4_first_annotation_layer": {"dogs": 10, "auc": 0.5148, "ci95": [0.4571, 0.5973], "p": 0.62695, "information": 107.8}}
+}
