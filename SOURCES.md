@@ -27,6 +27,7 @@ Check consent, privacy and animal-welfare requirements separately. Keep raw reco
 | 2026-12-21 | @lazarevtill, [PR #11](https://github.com/lazarevtill/pets2human/pull/11) | T-11, timing between play sounds | S02, Zenodo [10.5281/zenodo.23806945](https://doi.org/10.5281/zenodo.23806945), CC BY 4.0, which allows reuse with credit: `04 Annotations.zip` and `05 Metadata.csv` scored, session audio used only to check whether single breaths are visible (checksums in the run record). Only aggregate numbers are published. S35–S38 cited, nothing reused. |
 | 2026-12-21 | @lazarevtill, [PR #12](https://github.com/lazarevtill/pets2human/pull/12) | Source audit for a T-9 replication | S45 at commit `3d02295b`: file names, sizes, hashes, WAV headers and text tags read; no audio opened, analyzed or republished. The replay used only the public Git tree. Permission for identity analysis remains unresolved. |
 | 2026-12-21 | @lazarevtill, [PR #13](https://github.com/lazarevtill/pets2human/pull/13) | B01, feasibility of a human-voice-to-dog test | S02, Zenodo [10.5281/zenodo.23806945](https://doi.org/10.5281/zenodo.23806945), CC BY 4.0, which allows reuse with credit: annotations and metadata of the explored dogs analyzed, reserved eligibility counted (original code also computed onset counts internally, no primary test), session audio of explored dogs used for a label audit. Only aggregate numbers are published. S46–S50 cited, nothing reused. |
+| 2026-12-21 | @lazarevtill, [PR #NN](https://github.com/lazarevtill/pets2human/pull/NN) | B01, speech detectors | S02 files 03, 04 and 05 (SHA-256 in the script), CC BY 4.0, which allows analysis and adaptation with credit: audio of five explored dogs resampled, scaled, and mixed locally with copies of its own human sounds. S64 (MIT) and S65 (Apache 2.0) were run unchanged. Only aggregate shares are published; the audio copies are deleted. |
 
 ## Source ledger
 
@@ -69,6 +70,8 @@ Check consent, privacy and animal-welfare requirements separately. Keep raw reco
 | S48 | Mitchell, [commands as play signals in dog–human play](https://doi.org/10.1007/s10071-021-01469-5), 2021 | Prior finding, cited only. |
 | S49 | Ritwika and coauthors, [bursts in infant and caregiver voices](https://arxiv.org/abs/2505.01545), 2025 | Method reference, cited only. |
 | S50 | [Bursty child-directed speech and infant vocalizations](https://arxiv.org/abs/2603.23797), 2026 | Prior finding, cited only. |
+| S64 | Silero Team, [Silero VAD 6.3](https://pypi.org/project/silero-vad/6.3/) ([code](https://github.com/snakers4/silero-vad)) | Speech detector, [MIT](https://github.com/snakers4/silero-vad/blob/master/LICENSE). Run unchanged; not redistributed. |
+| S65 | Google, [YAMNet for LiteRT](https://huggingface.co/litert-community/MediaPipe-AudioClassifier-YAMNet/tree/fcd63e19bd0a7a0d3d8c9c070af1898f7dd29675) | Sound classifier trained on AudioSet, [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). Run unchanged; not redistributed. |
 
 For a new use, record the exact version/checksum, auditable subset identifier, relevant
 terms, collection and annotation credits, transform and role in the test. Link reused
