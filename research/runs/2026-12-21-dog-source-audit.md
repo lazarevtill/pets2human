@@ -1,15 +1,15 @@
 # Run: can any public dog recordings we have not used carry one of the waiting dog tests?
 
-- Status: **contradicted, narrowly**. One set meets every written need of one test. Three of the four tests still have no usable data.
+- Status: **supported within scope**. No set found meets every need of any test. One comes close and stays undecided.
 - Species and scope: dogs; public sources only. No recording was played, decoded or scored.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5)
-- Date: 2026-12-21. Command: `python -m experiments.source_search dogs` lists the registry records. The marks were made by reading.
+- Date: 2026-12-21. Command: `python -m experiments.source_search dogs`, a script added with the [cat audit](https://github.com/lazarevtill/pets2human/pull/18), lists the registry records. The marks were made by reading.
 - Inputs: public pages, licenses, papers and event tables of 58 sources, each named with its license in the [decision table](../../experiments/source_audit/dogs.csv)
 
 ## Answer
 
 **Claim tested: no public set outside S01, S02 and S30 meets every minimum need of any waiting dog test.**
-One set does, so the claim fails as written. It is a weak pass:
+The claim holds: none was found. One set comes close and stays undecided:
 
 > *Dogs tuned to conspecific vocalizations*, [Animal Cognition 29:62](https://doi.org/10.1007/s10071-026-02074-0), 2026 (S51). [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Event table only.
 
@@ -17,13 +17,14 @@ It has 40 listening dogs. Each heard grunts from three different dogs, plus huma
 Three coders marked from video whether the dog reacted. 107 of 120 dog-grunt trials, from 36 dogs, have an agreed mark
 both before and after the grunt.
 
-**Why it is weak**
+**Why it is undecided.** Test G4 needs caller and listener told apart. The table identifies the listener, but not which recording or caller
+was played in each trial, so the two cannot be paired. An unknown need never counts as met.
+
+**What it could still show.** Read only as "did the listener react more after a dog grunt than after the noise before it", the table is usable. That is a weaker question:
 
 - "Before" is the reaction to the noise played just before the call, not what the dog was doing on its own.
-  If the test needs unprompted behavior before the call, **no source passes any test**.
-- The 40 listeners can be told apart, but the table does not say which recording or caller each heard. If need S3, "each dog can be
-  told apart", also covers the callers, **no source passes** either. A few unusual recordings cannot be ruled out.
-- Grunts are the only dog sound. The paper does not say whether coders knew which sound was playing.
+- A few unusual recordings cannot be ruled out, because no recording is named.
+- Grunts are the only dog sound, and the paper does not say whether coders knew which sound was playing.
 - The paper already reports its result, so a new test on this table would not be a fresh prediction.
 
 ## Result by test
@@ -33,9 +34,9 @@ both before and after the grunt.
 | G1: compare pant detectors with equal numbers of guesses (D01) | 0 | 1 | 57 |
 | G2: breed or body size on dogs outside DogSpeak (T-6) | 0 | 5 | 53 |
 | G3: does a dog answer a human voice (B01) | 0 | 1 | 57 |
-| G4: what a listening dog does next (B01) | **1** | 2 | 55 |
+| G4: what a listening dog does next (B01) | 0 | 3 | 55 |
 
-The verdicts for "could carry" are the same under both license readings. Under the strict reading, two of the five
+No source could carry a test under either license reading. Under the strict reading, two of the five
 undecided G2 sets drop out, because nothing shows that the video owners agreed.
 
 **Undecided, and what would settle each**
@@ -43,6 +44,7 @@ undecided G2 sets drop out, because nothing shows that the video owners agreed.
 | Source | Test | Missing |
 | --- | --- | --- |
 | [The Sounds of Play](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7612027), preprint | all four | Full text not read. It may describe the S02 recordings |
+| [Dogs tuned to conspecific vocalizations](https://doi.org/10.1007/s10071-026-02074-0) (S51), CC BY 4.0 | G4 | Which recording and caller each dog heard |
 | [Cross-modal perception of puppies and adult dogs](https://data.mendeley.com/datasets/6skk6w8tnb/1) (S53), CC BY 4.0 | G4 | Files sit behind a browser check and the paper behind a paywall |
 | [Canine Age Transition set](https://huggingface.co/datasets/ArlingtonCL2/Canine-Age-Transition-Vocalization-Dataset) (S52), CC BY-NC-SA 4.0 | G2 | 13 German Shepherds and 21 Labradors, but some may also be in DogSpeak and the original video IDs were removed |
 | [Barkopedia Dog Vocal Detection](https://huggingface.co/datasets/ArlingtonCL2/Barkopedia-Dog-Vocal-Detection), CC BY-NC-SA 4.0 | G2 | Whether one channel means one dog, and which channels are in DogSpeak |
@@ -83,6 +85,9 @@ The two readers counted 108 and 107 usable trials in the set that passed. A thir
 A fourth agent then compared this record with the tables and the checker's notes. It found the growls disagreement, which had been
 recorded as agreement, and the unchecked spectrogram set listed below. Both are corrected or disclosed here.
 
+Both readers first marked S51 as able to carry G4, and the draft called the claim narrowly contradicted. Maintainer review pointed out that
+the caller is unknown for each trial, so the mark is now undecided and the claim holds. The 144 comparisons above are the original marks.
+
 ## When it was frozen
 
 The plan's SHA-256 (`ea907490b6bedf0228cc4be0584bdaee7415e5229a4d0b3924cb82d40a39ae78`)
@@ -105,7 +110,7 @@ The registry list had been downloaded, with only its counts seen.
 
 ## Next test
 
-Ask the S51 authors for the recording and caller of each trial. That would show whether dogs react to grunts in general or
+Ask the S51 authors for the recording and caller of each trial. That would settle this set, and show whether dogs react to grunts in general or
 to a few recordings. The maintainer decides whether to write to them. The other three tests need new recordings or terms.
 
 ## Handoffs and track record
