@@ -210,6 +210,9 @@ Average change from first to last call, as description: +5.7%, interval −4.5% 
 - **The background rises within sessions**, by about 0.7 dB. That is not the outcome, and its p is
   not corrected for the other checks. It does warn against reading loudness trends in these clips.
 
+**Input check added after scoring.** Following the [maintainer's review of PR #1](https://github.com/lazarevtill/pets2human/pull/1),
+the runner now stops unless the clips and the uncut recordings match the pinned release exactly. The scoring code and the decision rule are unchanged, and a rerun gives the same output.
+
 ### Independent replay
 
 A separate Claude agent rebuilt the test from the plan and saved its numbers before opening the

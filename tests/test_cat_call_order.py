@@ -104,6 +104,13 @@ class OfflineTest(unittest.TestCase):
                                               15, 19, 16, 20, 17, 21])
         self.assertEqual(numbers("B", kept), kept)
 
+    def test_any_input_but_the_pinned_release_is_refused(self):
+        with tempfile.TemporaryDirectory() as folder:
+            with self.assertRaisesRegex(ValueError, "440"):
+                order.run(folder, folder)
+            with self.assertRaisesRegex(ValueError, "extras.zip"):
+                order.require_sequences(folder)
+
     def test_verdict_needs_every_gate(self):
         def result(estimate, p, ci=(-.5, .5)):
             return {"estimate": estimate, "p": p, "ci95": list(ci)}
@@ -166,8 +173,8 @@ class SyntheticTest(unittest.TestCase):
                 for i, x in enumerate(parts):
                     write(Path(clips) / f"I_CAT{home:02d}_EU_FN_OWN{home:02d}_1{i + 1:02d}.wav", x)
                 write(Path(sequences) / f"I_CAT{home:02d}_EU_FN_OWN{home:02d}_1SEQ1.wav", np.concatenate(parts))
-            result = order.run(clips, sequences)
-            audit = order.run(clips, sequences, audit=True)
+            result = order.evaluate(clips, sequences)
+            audit = order.evaluate(clips, sequences, audit=True)
         self.assertEqual(result["order_steps_confirmed_in_uncut_audio"], [27, 27])
         self.assertAlmostEqual(result["primary_duration"]["estimate"], 1.0)
         self.assertEqual(result["primary_duration"]["p"], 2 / 2 ** 9)

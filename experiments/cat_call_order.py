@@ -10,11 +10,14 @@ JSON: households are numbered by amount of data and no source identifier appears
 """
 
 import argparse
+import hashlib
 import json
 import re
 import wave
 from collections import Counter, defaultdict
 from pathlib import Path
+
+from experiments.c01_handle_control import admit as require_catmeows
 
 try:
     import numpy as np
@@ -182,7 +185,22 @@ def size(sessions, key="names"):
             "cats": len({s["cat"] for s in kept}), "households": len({s["home"] for s in kept})}
 
 
+def require_sequences(folder):
+    """Refuse anything but the 30 uncut recordings of the pinned extras.zip."""
+    digest = hashlib.sha256()
+    for path in sorted(Path(folder).glob("*.wav")):
+        digest.update(path.name.encode() + b"\0" + hashlib.sha256(path.read_bytes()).digest())
+    if digest.hexdigest() != "e17332249ca343af9fc1aa3b6fea28ba4d4c864269fe16e041da593f53bc7223":
+        raise ValueError("uncut recordings differ from CatMeows 1.0.2 extras.zip")
+
+
 def run(folder, sequences, audit=False):
+    require_catmeows(folder)
+    require_sequences(sequences)
+    return evaluate(folder, sequences, audit)
+
+
+def evaluate(folder, sequences, audit=False):
     sessions, dropped = admit(p.name for p in Path(folder).glob("*.wav"))
     audio = {name: samples(Path(folder) / name) for s in sessions for name in s["names"]}
     by_key, uncut, ordered = {s["key"]: s for s in sessions}, [], [0, 0]
