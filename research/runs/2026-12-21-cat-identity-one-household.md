@@ -258,6 +258,9 @@ sides, reports 62%.
 The pitch check has p < 0.05, so the plan's limit to "cat plus headset" does not apply. That makes
 a headset effect less likely; it does not rule one out.
 
+**Input check added after scoring.** Following the [maintainer's review of PR #1](https://github.com/lazarevtill/pets2human/pull/1),
+the runner now stops unless all 440 clips match the pinned release exactly. The scoring code and the decision rule are unchanged, and a rerun gives the same output.
+
 ### Independent replay
 
 A separate Claude agent rebuilt the test from the plan and saved its numbers before opening the

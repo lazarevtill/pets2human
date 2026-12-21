@@ -17,6 +17,8 @@ from functools import partial
 from itertools import combinations
 from pathlib import Path
 
+from experiments.c01_handle_control import admit as require_catmeows
+
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 try:
     import numpy as np
@@ -202,6 +204,12 @@ def tidy(x):
 
 
 def run(folder, *, permutations=PERMUTATIONS):
+    """Score CatMeows 1.0.2 only: a missing, changed or extra clip stops the run."""
+    require_catmeows(folder)
+    return evaluate(folder, permutations=permutations)
+
+
+def evaluate(folder, *, permutations=PERMUTATIONS):
     rows, dropped = admit(p.name for p in Path(folder).glob("*.wav"))
     shared = Counter(home for _, home in {(r[2], r[4]) for r in rows}).most_common(1)[0][0]
     ours, away = [r for r in rows if r[4] == shared], [r for r in rows if r[4] != shared]

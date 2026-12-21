@@ -74,6 +74,11 @@ class LayoutTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unexpected clip name"):
             study.admit(["X_AAA01_MC_FN_OWN01_101.wav"])
 
+    def test_any_input_but_the_pinned_release_is_refused(self):
+        with tempfile.TemporaryDirectory() as folder:
+            with self.assertRaisesRegex(ValueError, "440"):
+                study.run(folder)
+
     def test_counts_in_the_plan(self):
         self.assertEqual((sum(map(sum, SHARED)), sum(map(sum, OTHERS)), len(BLOCKS)), (187, 252, 49))
         rows = study.matchings(BLOCKS)
@@ -129,7 +134,7 @@ class SyntheticTest(unittest.TestCase):
                         with wave.open(str(Path(folder) / name), "wb") as audio:
                             audio.setparams((1, 2, 8000, 0, "NONE", "not compressed"))
                             audio.writeframes(x.astype("<i2").tobytes())
-            return study.run(folder, permutations=2000)
+            return study.evaluate(folder, permutations=2000)
 
     def test_voice_is_found_and_background_is_not_called_voice(self):
         found = self.clips("voice")
