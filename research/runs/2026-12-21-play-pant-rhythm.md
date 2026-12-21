@@ -193,6 +193,9 @@ whole interval lies inside 0.40–0.60, so the timing idea is dropped at this sc
 Two of the 12 dogs had too little information to score. S3 is not a hint of an effect: corrected
 for four checks its p is 0.19, and it moves between 0.02 and 0.80 as the joining threshold changes.
 
+**Input check added after scoring.** Following the [maintainer's review of PR #1](https://github.com/lazarevtill/pets2human/pull/1),
+the runner now stops unless the metadata and both annotation layers match the pinned release exactly. The scoring code and the decision rule are unchanged, and a rerun gives the same output.
+
 ### Independent replay
 
 A separate Claude agent rebuilt the test from the plan and saved its numbers before opening the

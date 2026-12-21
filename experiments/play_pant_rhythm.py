@@ -13,6 +13,7 @@ power: python -m tests.test_play_pant_rhythm --simulate
 
 import argparse
 import csv
+import hashlib
 import json
 import random
 from bisect import bisect_left, bisect_right
@@ -118,6 +119,23 @@ def verdict(primary, others):
     return "candidate support" if same else "not separated from a rival"
 
 
+RELEASE = {"meta": "20cab75f0109f846555cb395f4b485fba70c33d3c006b492fc3dbdea8888546e",
+           "FirstLayer": "a089d62fe7b4a8b0a4cd5081f0e1fd8172acc4ebd631152ec3c9ae8b96a95410",
+           "SecondLayer": "36aca25b583850191b4a995bd16ba988e1b52f4124b09e1c0fdc126159cc1113"}
+
+
+def require_release(meta, folder):
+    """Refuse anything but the metadata and 2 x 30 tables of the pinned Zenodo release."""
+    found = {"meta": hashlib.sha256(Path(meta).read_bytes()).hexdigest()}
+    for layer in ("FirstLayer", "SecondLayer"):
+        digest = hashlib.sha256()
+        for path in sorted(p for p in Path(folder).rglob("*") if p.is_file() and p.parent.name == layer):
+            digest.update(path.name.encode() + b"\0" + hashlib.sha256(path.read_bytes()).digest())
+        found[layer] = digest.hexdigest()
+    if found != RELEASE:
+        raise ValueError("metadata or annotations differ from Zenodo 10.5281/zenodo.23806945")
+
+
 def load(meta, folder, wanted, layer="SecondLayer"):
     """Per dog, sessions of (dog sounds, human intervals) for the wanted recording dates."""
     with open(meta, encoding="utf-8-sig", newline="") as stream:
@@ -171,5 +189,6 @@ if __name__ == "__main__":
     mode.add_argument("--audit", action="store_true")
     mode.add_argument("--score", action="store_true")
     args = parser.parse_args()
+    require_release(args.meta, args.annotations)
     print(json.dumps(score(args.meta, args.annotations) if args.score
                      else audit(load(args.meta, args.annotations, "explore")), indent=1))

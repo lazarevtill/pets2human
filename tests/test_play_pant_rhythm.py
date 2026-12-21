@@ -168,6 +168,8 @@ class Files(unittest.TestCase):
                 table = csv.DictWriter(out, list(rows[0]), delimiter=";")
                 table.writeheader()
                 table.writerows(rows)
+            with self.assertRaisesRegex(ValueError, "differ from Zenodo"):
+                ppr.require_release(root / "meta.csv", root)
             explored = ppr.load(root / "meta.csv", root, "explore")
             result = ppr.score(root / "meta.csv", root)
             text = json.dumps([result, ppr.audit(explored)])
