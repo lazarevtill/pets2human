@@ -42,7 +42,9 @@ what every PR must include.
 
 ## Discoveries so far
 
-No real-animal result has been accepted in this repository yet. The fixture checks the pipeline, not the animals. See the [discoveries index](discoveries/README.md) for the evidence required to add a finding.
+**One bounded finding.** In one home, ten cats' meows carried cat-specific cues that matched across sessions reported a month apart, while the background of the same clips, a weak control, did not ([evidence and limits](research/runs/2026-12-21-cat-identity-one-household.md)). It has not been repeated on other cats, and it says nothing about what a meow means. For a translator, it suggests learning each cat's own baseline.
+
+The fixture checks the pipeline, not the animals. See the [discoveries index](discoveries/README.md) for the evidence required to add a finding.
 
 | Evidence stage | Repository status |
 | --- | --- |
@@ -77,7 +79,7 @@ Both synthetic fixtures use the same deliberately simple signals, not simulated 
 
 ## Test an idea
 
-Start with [hypotheses and evaluation](docs/protocol.md), [datasets and licenses](docs/datasets.md), and [contributing](CONTRIBUTING.md). Replications, counterexamples and negative results are welcome. This repository contains no animal recordings or real-data results. Do not use it to diagnose animals or infer distress from audio alone.
+Start with [hypotheses and evaluation](docs/protocol.md), [datasets and licenses](docs/datasets.md), and [contributing](CONTRIBUTING.md). Replications, counterexamples and negative results are welcome. This repository contains no animal recordings; results on real data are published as aggregates only. Do not use it to diagnose animals or infer distress from audio alone.
 
 Inspired by the open research format of [whales2human](https://github.com/DenisSergeevitch/whales2human). This is an independent project.
 

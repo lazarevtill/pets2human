@@ -1,6 +1,6 @@
 # Run: do ten cats in one home keep a recognizable meow from month to month?
 
-- Status: **proposed** (plan frozen; real clips not scored)
+- Status: **supported within scope**: ten cats, one home (plan frozen in `ae60694`, scored once)
 - Species and scope: cats; the ten Maine Coon cats of CatMeows that share one owner and home
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
   (Opus 5.5) acts as data steward and analyst; a separately started agent should check the result
@@ -225,7 +225,95 @@ This test says nothing about meaning, feelings or intent.
 
 ## Results
 
-Not scored.
+Scored once from a clean export of `ae60694`. [Aggregate output](2026-12-21-cat-identity-one-household.json).
+Everything above this heading is the frozen plan; only the status line has changed.
+
+**Verdict under the frozen rule: supported within scope.** Meows matched the right cat across
+sessions better than chance, and better than the background of the same clips.
+
+| Matching accuracy, chance 0.50 | Estimate | 95% interval | p |
+| --- | --- | --- | --- |
+| **Meow** | 0.871 | 0.720 to 1.000 | 0.00005 |
+| Handles (background) | 0.505 | 0.221 to 0.789 | 0.48 |
+| **Meow minus handles** | 0.366 | 0.021 to 0.712 | 0.00025 |
+
+The primary p is the larger of the two, 0.00025. It is below 0.01, so it survives Holm correction
+across the five tests whatever the others show. Leaving out any one cat keeps the meow at 0.84–0.91.
+
+| Secondary check | Meow | 95% interval | Handles |
+| --- | --- | --- | --- |
+| Other session **and** other situation, 9 cats | 0.746 | 0.477 to 1.000 | 0.404 |
+| Same-sex pairs only | 0.942 | 0.808 to 1.000 | 0.452 |
+| Pitch and duration instead of the spectrum | 0.854 | 0.667 to 1.000 | 0.505 |
+
+| Ten-way naming, chance 0.10 | Same session allowed | Other session only |
+| --- | --- | --- |
+| Meow | 0.615 | **0.391** |
+| Handles | 0.147 | 0.115 |
+
+Read these two tables together. Telling *two* cats apart is the easier task; naming one cat out of ten across
+sessions works about 39% of the time. The usual method, which lets the same session sit on both
+sides, reports 62%.
+
+The pitch check has p < 0.05, so the plan's limit to "cat plus headset" does not apply. That makes
+a headset effect less likely; it does not rule one out.
+
+### Independent replay
+
+A separate Claude agent rebuilt the test from the plan and saved its numbers before opening the
+harness or the result. Accuracies, intervals, counts and the verdict match. Its p was 0.0004;
+swapping two cats with equal clip counts gives 0.00025 exactly, and 200,000 shuffles give 0.0005.
+With another pitch method the pitch check gives 0.80. Its
+[scripts](../../experiments/cat_identity_check) are kept as they ran, with fixed container paths.
+This is a second implementation on the same recordings by another AI agent, not new cats.
+
+It found no leakage and no bug that changes the outcome. The harness makes three choices the plan
+does not state: it clips intervals at 0 and 1, averages block means for the ten-way centroids, and
+breaks ties in cat order by counts per cell.
+
+### Attacks on the result, all post hoc
+
+| Rival | What would have broken the finding | What happened |
+| --- | --- | --- |
+| Fixed coloring by the headset | Chance once spectral tilt or averages are removed | Held: 0.84 without tilt, 0.74 from variation alone, 0.71 from pitch alone |
+| Loudness | Chance at equal level | Held: 0.86 at equal level with added noise |
+| Different headset units | Noise floor that marks the cat across sessions | Not seen: 0.52 |
+| Sessions that are really one recording | Shared audio between sessions | None found |
+| Background inside the meow | Chance after mixing in other cats' background | Held: 0.83 |
+| One or two cats carry it | Collapse without them | Meow held at 0.79 or more in all 45 pairs of cats removed |
+| Sex or pitch alone | Chance within a sex or without pitch | Held: 0.94 and 0.80 |
+
+**Where it is weaker.** These concern the second half of the claim, that the meow beats the background:
+
+- Removing two cats at a time pushes that p above 0.01 in 12 of 45 cases and above 0.05 in 2 (worst 0.068).
+- Shuffling whole cat-days, a stricter unit than the plan's blocks, gives p between 0.003 and
+  0.055 for it, depending on weighting. The meow against chance stays at p ≤ 0.0001 there.
+- The plan's simulation did not include effects shared by a cat's whole day. With large ones, the
+  primary test falsely passes 0.01 in 1.3–1.7% of studies instead of at most 1.1%.
+- The handles are a limited control. Even within one recording they match cats only 77–79% of the time.
+- Peak level (0.72) and one property of the digital samples (0.63) carry some identity.
+
+**Corrections to the plan's sources.** The 12 homes and 2 shelters in Russo and coauthors cover all
+27 of their cats, not only the 14 in the meow analysis. The ten cats here were 1 to 13 years old,
+which the plan omits. [MeowSense](https://github.com/sbor3937/MeowSense) had already blamed
+recognition of the cat for inflated random splits on these clips, and should have been listed.
+
+## Conclusion
+
+In one home, ten Maine Coons' meows carried cat-specific acoustic cues that matched across
+sessions reported a month apart (pairwise accuracy 0.87, chance 0.50). Background at the edges of
+the same clips did not show this (0.50), though that control is weak. We found no earlier test of
+individual identity on these recordings.
+
+This does not show that the cue is purely the voice, that it is separate from age or body size,
+that it holds for other cats, or that cats or people use it.
+
+**Strongest surviving confound:** a collar or headset fitted slightly differently for each cat, or
+age and size, which the file names do not give.
+
+**For the translator:** a model trained on several cats can mix up who is calling with what is
+happening. Evaluation must keep a cat's sessions apart, and learning each cat's own baseline is
+now a design requirement to test, not an optional extra.
 
 ## Next test
 
@@ -236,8 +324,10 @@ verified, and without them this design cannot be repeated.
 
 ## Handoffs and track record
 
-- Track ID: new, to be numbered from its PR. Parent: C01. Plan commit: pending.
+- Track ID: new, to be numbered from its PR. Parent: C01. Plan commit: `ae60694`.
+  [PR #9](https://github.com/lazarevtill/pets2human/pull/9).
 - Track owner: @lazarevtill. Data steward and analyst: Claude Code (Opus 5.5), one agent in both
-  roles. Checker: not yet assigned.
-- Output so far: this plan, the harness, tests and simulation. Unresolved: freezing, the single
-  scoring run, an independent replay.
+  roles; a coordinating agent reviewed the plan and ran the score. Checker: a separate agent.
+- Unresolved: no human has checked the audio or the code, and there is no replication on new cats.
+- Records: [log](../../LOG.md), [sources](../../SOURCES.md), [discovery review](../../DISCOVERY_REVIEWS.md),
+  [proposed finding](../../discoveries/README.md).

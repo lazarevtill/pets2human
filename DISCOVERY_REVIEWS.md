@@ -8,5 +8,6 @@ The maintainer checks the proposed discovery impact against the reviewed revisio
 | --- | --- | --- | --- |
 | 2026-12-21 | Repository setup | No discovery changed | [Synthetic checks](experiments/README.md) verify software behavior, not real animal behavior. |
 | 2026-12-21 | [PR #2](https://github.com/lazarevtill/pets2human/pull/2) | No discovery changed | Source use and credit clarified; no experimental inputs or results changed. |
+| 2026-12-21 | [PR #9](https://github.com/lazarevtill/pets2human/pull/9) | **Proposes the first bounded finding** | [Cat identity](research/runs/2026-12-21-cat-identity-one-household.md): in one home, ten cats' meows matched across sessions a month apart (0.87, chance 0.50); edge background did not (0.50). Survived a blind replay and seven post hoc attacks on the same recordings. Not repeated on new cats; headset fit, age and size remain open. |
 
 [PR #5](https://github.com/lazarevtill/pets2human/pull/5) · 2026-12-21 · No discovery changed. The project goal was clarified; no evidence was added, removed or reclassified.

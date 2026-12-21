@@ -20,6 +20,7 @@ can run an independently scoped attempt; link the overlapping work.
 | 2026-12-21 | Setup; repository launch | Establish tracks, roles and contribution workflow | Infrastructure only; no scientific result | See source ledger | Claim one test with a draft PR |
 
 | 2026-12-21 | Docs; @lazarevtill; [PR #2](https://github.com/lazarevtill/pets2human/pull/2) | Specify lawful reuse and attribution | Documentation only; no scientific result | S07 | Maintainer review |
+| 2026-12-21 | T-9, @lazarevtill, [PR #9](https://github.com/lazarevtill/pets2human/pull/9) | Do ten cats in one home keep a recognizable meow across sessions, beyond background? | [Supported within scope](research/runs/2026-12-21-cat-identity-one-household.md): pairwise accuracy 0.871 (0.720 to 1.000), background 0.505, difference 0.366 (0.021 to 0.712), p = 0.00025; 187 clips, 10 cats, 1 home. Naming one of ten across sessions: 39% | S03, S40–S44 | Repeat on new cats with verified session labels |
 
 Append contribution rows; don't replace failed results with later successes. Keep the
 track status and owner current. When revising the same PR, update its linked entry

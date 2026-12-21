@@ -18,6 +18,7 @@ Check consent, privacy and animal-welfare requirements separately. Keep raw reco
 | 2026-12-21 | Repository setup | Track scoping only | S01–S05 cited for feasibility; no recordings fetched or tested. S06 informed repository workflow. |
 
 | 2026-12-21 | @lazarevtill · [PR #2](https://github.com/lazarevtill/pets2human/pull/2) | Source-use policy | S07 informs attribution fields; no new animal recordings used. |
+| 2026-12-21 | @lazarevtill, [PR #9](https://github.com/lazarevtill/pets2human/pull/9) | T-9, cat identity across sessions | S03 v1.0.2 `dataset.zip` (MD5 `b5fa911bcd6514e39dfef6876f747df4`): 187 clips scored, 252 for scaling only. Zenodo record CC BY-NC 4.0, which allows this non-commercial use with credit; only aggregate numbers are published. S40–S44 cited, nothing reused. MeowSense and Stowell and coauthors are cited in the run record and credited in [PR #1](https://github.com/lazarevtill/pets2human/pull/1). |
 
 ## Source ledger
 
@@ -31,6 +32,11 @@ Check consent, privacy and animal-welfare requirements separately. Keep raw reco
 | S06 | DenisSergeevitch and contributors, [whales2human](https://github.com/DenisSergeevitch/whales2human) | Reference for the task queue, source and discovery records, and contributor/maintainer sequence. No whale recordings or results reused. |
 
 | S07 | Creative Commons community, [Creative Commons attribution guidance](https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution) | Reference for source, creator, license and modification notices; no text or media republished. |
+| S40 | Russo, Schild and Knörnschild, [individual information in meows and purrs](https://doi.org/10.1038/s41598-025-31536-7), 2025 | Prior finding, cited only. |
+| S41 | Sedova and coauthors, [identity in meows of captive feral cats](https://doi.org/10.1163/1568539x-bja10239), 2023 | Prior finding, cited only. Abstract read. |
+| S42 | Schalz, Meekings and Dickins, [people telling cats apart by meow](https://escholarship.org/uc/item/304034cn), 2021 | Prior finding, cited only. |
+| S43 | Prato-Previde and coauthors, [human classification of cat vocalizations](https://doi.org/10.3390/ani10122390), 2020 | Source of the one-month gap between sessions for the ten cats. Cited only. |
+| S44 | Wallington and Lighten, [recording context in acoustic re-identification](https://doi.org/10.64898/2026.10.08.757537), preprint, 2026 | Method reference, cited only. |
 
 For a new use, record the exact version/checksum, auditable subset identifier, relevant
 terms, collection and annotation credits, transform and role in the test. Link reused
