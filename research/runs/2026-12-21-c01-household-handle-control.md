@@ -1,6 +1,6 @@
 # Run: C01 · do meows beat their own background on unseen households?
 
-- Status: proposed (plan frozen; nothing scored yet)
+- Status: **inconclusive** (plan frozen in `9e4c0ad`, scored once)
 - Species and scope: cats; CatMeows only; three recorded situations (brushing, waiting for
   food, isolation in an unfamiliar place)
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
@@ -107,4 +107,118 @@ handles arm would not prove that background is harmless.
 
 ## Results
 
-Not run.
+Scored once from a clean checkout of `9e4c0ad`. [Aggregate output](2026-12-21-c01-household-handle-control.json).
+
+**Verdict under the frozen rule: inconclusive. This is not evidence that meows carry
+situation information to unseen households, and not evidence that they don't.**
+
+| Held-out households, 439 clips | Macro-F1 | 95% interval | Accuracy | F1 brushing / food / isolation |
+| --- | --- | --- | --- | --- |
+| Most frequent label | 0.223 | – | 0.501 | 0 / 0 / 0.668 |
+| Guessing by label prior | 0.325 | – | – | – |
+| Vocal core | 0.376 | 0.254 to 0.434 | 0.385 | 0.355 / 0.284 / 0.490 |
+| Handles only | 0.394 | 0.316 to 0.508 | 0.415 | 0.468 / 0.241 / 0.474 |
+| Vocal minus handles | −0.018 | −0.192 to 0.110 | | |
+
+- Neither comparison passes: the vocal interval includes the label prior, and Δ includes 0.
+- The background explanation is not established either. The handles interval also reaches
+  below the prior, and shuffling labels between session blocks gives p = 0.16 for handles and
+  p = 0.15 for the vocal core.
+- Both arms are less accurate than always answering "isolation".
+- The handles got more clips right than the meow in 8 of 11 households; the vocal arm led
+  mainly in the largest one (86 against 58 of 187).
+
+Confusion, actual rows and predicted columns in the order brushing, food, isolation:
+vocal `[[43,63,21],[30,41,21],[42,93,85]]`, handles `[[69,29,29],[35,26,31],[64,69,87]]`.
+Support is 127 / 92 / 220. Per-household counts are in the aggregate output.
+
+**Prespecified sensitivity checks**
+
+| Check | Clips / homes | Vocal | Handles | Δ (95% interval) |
+| --- | --- | --- | --- | --- |
+| Handles cut to outer 0.25 s | 439 / 11 | 0.376 | 0.371 | 0.006 (−0.131 to 0.095) |
+| Core at least 20 dB above handles | 406 / 11 | 0.353 | 0.386 | −0.033 (−0.196 to 0.075) |
+| Largest household removed | 252 / 10 | 0.388 | 0.388 | −0.000 (−0.106 to 0.079) |
+| Vocal without duration | 439 / 11 | 0.416 | 0.394 | 0.022 (−0.131 to 0.101) |
+
+Every Δ interval includes 0. Without duration, the vocal interval (0.334 to 0.448) sits just
+above the prior. That is one of several exploratory checks and does not change the verdict.
+
+The plan's check 3 did not define "peaks". The harness compares the loudest 25 ms frames. The
+checker compared single samples, which keeps 361 clips; Δ is about −0.03 either way.
+
+### Independent replay
+
+A separate Claude agent wrote its own implementation from the plan text, with its own filterbank
+and Newton solver, and saved its numbers before opening the harness or the results. All 439
+predictions agree in both arms, and the verdict is the same. It confirmed the dropped clip:
+sample-identical to another clip of the same cat, situation and session over 1.59 s. It found no
+leakage and no bug that affects the result. This is a second implementation on the same
+recordings by another AI agent, not a replication on new cats.
+
+### Post hoc challenges
+
+Chosen by the checker after the result was known. Features and classifier are unchanged; the
+analyst reproduced the point estimates with the original harness.
+
+| Change | Vocal | Handles | What it suggests |
+| --- | --- | --- | --- |
+| None: households held out | 0.376 | 0.394 | Frozen test |
+| Cats held out, 21 folds | 0.373 | 0.446 | Sharing a household may help the background arm (+0.05, −0.00 to 0.12) |
+| Random session blocks, 11 folds | 0.460 | 0.442 | In familiar homes the pipeline appears to read situation, about equally from both arms (against shuffled blocks, p ≈ 0.007 and 0.024) |
+| Random clips, 11 folds | 0.572 | 0.502 | Random splits overstate transfer by 0.20 (vocal) and 0.11 (handles) |
+| Households held out, each cat's mean removed | 0.455 | 0.407 | A cat-specific offset may hide a vocal signal |
+
+- Random clips still score 0.501 and 0.439 when labels are shuffled between session blocks, so
+  most of that score comes from recognizing the session, not the situation.
+- Removing each cat's mean uses that cat's other unlabeled clips, so it is a different task.
+  The vocal arm then beats shuffled labels (p = 0.002), but its lead over the handles is still
+  uncertain (0.049, interval −0.033 to 0.123). Treat it as a hypothesis for new data.
+
+## Conclusion
+
+With this fixed pipeline on 11 CatMeows households, neither a meow advantage over matched
+background nor its absence was shown. Scores from random clip splits, and from cat-held-out
+splits that divide a shared household, should not be read as transfer to new households.
+
+**Remaining confounds and limits**
+
+- Situation and place are tied together in this dataset, so no split of it can separate them fully.
+- One household supplies 43% of clips and 10 of 21 cats; two households have a single situation
+  or nearly so. Intervals from 11 households are rough, and they hold the fitted models fixed.
+- Features are simple averages. A stronger model could find a signal this one misses.
+- Handles sit near the recorder's codec floor, and the vocal core also contains background.
+- These are three recorded situations, not needs, feelings or meanings.
+
+**One next discriminating test.** On households outside CatMeows, using existing permitted
+recordings where the situations share a room, freeze the per-cat-mean version in advance and ask
+whether the vocal arm beats matched handles. A Δ interval above 0 would support a vocal signal;
+one below 0 would count against it.
+
+## Reproduce
+
+Download `dataset.zip` from Zenodo under its terms, check the MD5, and extract the WAV files
+outside the repository. From the repository root, with Python 3.13:
+
+```sh
+pip install -r experiments/c01_requirements.txt
+python -m unittest discover -s tests
+python -m experiments.c01_handle_control WAV_DIR
+```
+
+The scoring run took 23 seconds with 8 worker processes. The [checker's scripts](../../experiments/c01_check)
+are kept exactly as they ran, with fixed paths: copy them to a scratch directory mounted at `/c`,
+then run `replay.py /d`, `perm.py`, `challenge.py`, `extra.py` and `dup.py /d`, with the WAV files at `/d`.
+Never commit the prediction files they write; those contain clip names.
+
+## Handoffs and track record
+
+- Track C01; parent: [cat context transfer](../../theories/current/cat-context.md); plan commit
+  `9e4c0ad`; [PR #1](https://github.com/lazarevtill/pets2human/pull/1)
+- Track owner: @lazarevtill. Data steward and analyst: Claude Code (Opus 5.5), one agent in both
+  roles. Checker: a second Claude agent started without the result.
+- Steward output: source terms, checksum, label audit. Analyst output: harness, tests, aggregate
+  JSON. Checker output: blind replay, code review, post hoc challenges.
+- Unresolved: no human has checked the audio or the code, and there is no fresh-data replication.
+- Records: [log](../../LOG.md), [sources](../../SOURCES.md), [discovery review](../../DISCOVERY_REVIEWS.md).
+  Proposed discovery impact: none.
