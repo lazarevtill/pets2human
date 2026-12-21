@@ -5,7 +5,7 @@
   (plan frozen in `303c410`, Amendment 1 in `ad7cf37`, reserved dogs scored once)
 - Species and scope: dogs; S02 only; young dogs playing with a familiar person in one laboratory
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5)
-  is track owner, data steward, analyst and self-checker
+  is track owner, data steward and analyst; a separate Claude agent independently rebuilt the test
 - Date: 2026-12-21. Runtime: standard library only; identical output on Python 3.13 and 3.15.2
 - [Aggregate output](2026-12-21-d01-annotation-agreement.json), SHA-256
   `420c31c7e2a38a0da492abeecdf76e604d6add7e21633034bd7c37a98209a8ad`
@@ -181,6 +181,16 @@ Joining pants less than 1 s apart gives 0.22 (0.16 to 0.28).
   assignment solver, measured time on a 10 ms grid and resampled dates with NumPy. It gives the same
   221 of 857 matches, the same means (0.2496 at 100 ms, 0.5065 at 1 s, 0.736 and 0.556 for time) and an
   interval of 0.18 to 0.31. Same data and same agent, so this checks the arithmetic, not the finding.
+- **Independent count.** A separate Claude agent got only the frozen plan and the two raw files, and wrote
+  [its own code](../../experiments/pant_boundary_agreement_check/blind_check.py). It found the same 221 of 857 pairs, mean
+  dog F1 0.2496 (0.1847 to 0.3064) and verdict, and the same scores for all nine rules. It saw no numbers, but recent commit
+  titles in its session gave away the direction. This is a second implementation on the same tables, not new dogs.
+  It counts 118 relabelled and 92 added pants instead of 113 and 97: five pants share a border with another sound and
+  overlap it by less than a microsecond, which this harness treats as touching.
+- **One incomplete session, found by that agent after scoring.** In one reserved session the reviewed layer stops 142 s before
+  the recording ends, while the first pass goes on with 23 more pants. They count as unmatched here. Without them the mean is 0.26
+  (0.19 to 0.32), and without the whole session 0.23 (0.17 to 0.29). The verdict holds. Whether the stop is
+  deliberate is not documented.
 - **After scoring, exploratory.** The two lowest dogs (0.00 and 0.02) were inspected for a file mix-up. The
   first is the dog with a different unit, above. In the second, 45 of 57 pants were cut, joined, relabelled or
   marked only by the reviewer. Without
@@ -193,6 +203,8 @@ Joining pants less than 1 s apart gives 0.22 (0.16 to 0.28).
   reviewer started from the first pass, which pulls agreement up. It overlooked that mistakes in the draft pull it
   down. So this cannot tell a hard task from a weak draft, and two careful experts working separately could agree
   more or less than this.
+- **The reviewed layer is not complete everywhere** (one session, above). Any run that reads silence there as "no dog sound" is
+  affected in that session, including earlier runs in this repository. They were not recomputed.
 - **Few people.** One reviewer and three first-pass annotators, one of whom made 15 of the 22 reserved sessions.
   Another team with a stricter definition of a bout could do better.
 - The low result was expected from five explored dogs. The reserved dogs had been used by D01 and T-11 for
@@ -218,15 +230,26 @@ trained experts can meet the rule. Contacting the authors is the maintainer's de
 set -eu
 work=$(mktemp -d)
 base=https://zenodo.org/api/records/23806945/files
-curl -fsSL "$base/04%20Annotations.zip/content" -o "$work/04"
-curl -fsSL "$base/05%20Metadata.csv/content" -o "$work/05"
+curl -fsSL --retry 5 --retry-all-errors "$base/04%20Annotations.zip/content" -o "$work/04"
+curl -fsSL --retry 5 --retry-all-errors "$base/05%20Metadata.csv/content" -o "$work/05"
 unzip -q "$work/04" -x '__MACOSX/*' '*.DS_Store' -d "$work/tables"
 python3 -m unittest tests.test_pant_boundary_agreement
 python3 -m experiments.pant_boundary_agreement "$work/05" "$work/tables" --score > "$work/result.json"
 diff -u research/runs/2026-12-21-d01-annotation-agreement.json "$work/result.json"
 ```
 
-It takes a few seconds. The runner stops unless the tables match the pinned release. Hidden macOS files
+Zenodo refuses some requests. If the retries fail, the same files are under
+`https://zenodo.org/records/23806945/files/04%20Annotations.zip?download=1` and `.../05%20Metadata.csv?download=1`. The
+MD5 values in the plan identify them, wherever they come from.
+
+The independent count needs NumPy and SciPy and takes about a minute:
+
+```sh
+mkdir "$work/check" && cp "$work/04" "$work/check/annotations.zip" && cp "$work/05" "$work/check/metadata.csv"
+python3 -I experiments/pant_boundary_agreement_check/blind_check.py "$work/check"
+```
+
+The main run takes a few seconds. The runner stops unless the tables match the pinned release. Hidden macOS files
 from the archive count as a mismatch, hence the `-x`.
 
 ## Handoffs and track record
@@ -234,6 +257,7 @@ from the archive count as a mismatch, hence the `-x`.
 - **Track and PR:** D01, [PR #16](https://github.com/lazarevtill/pets2human/pull/16). Parent:
   [PR #3](https://github.com/lazarevtill/pets2human/pull/3). Plan `303c410`, draft opened after it, Amendment 1
   and harness `ad7cf37`, then one scoring pass.
-- **Roles:** Claude Code (Opus 5.5) for @lazarevtill filled all four. There was no independent checker.
+- **Roles:** Claude Code (Opus 5.5) for @lazarevtill was owner, data steward and analyst. Checker: a separate Claude agent
+  that saw the plan and the raw tables, not the code or the numbers.
 - **Open:** whether independent experts agree more or less, and which unit the project should use.
 - **Records:** [log](../../LOG.md), [sources](../../SOURCES.md), [discovery review](../../DISCOVERY_REVIEWS.md).
