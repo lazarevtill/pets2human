@@ -38,3 +38,7 @@ rather than creating a second record for the same result.
 ### 2026-12-21 · Goal clarification
 
 [PR #5](https://github.com/lazarevtill/pets2human/pull/5), @lazarevtill: clarified that the project aims to build a translator; no result or experiment changed. No external inputs. Next: continue the open research tracks.
+
+### 2026-12-21 · DogSpeak audio gate
+
+[PR #17](https://github.com/lazarevtill/pets2human/pull/17), @lazarevtill: the dataset guide now says that new DogSpeak audio work needs its own documented reuse basis. No result or experiment changed. No external inputs. Next: the remaining items of [issue #14](https://github.com/lazarevtill/pets2human/issues/14).

@@ -78,6 +78,10 @@ entries and note explicitly if no external material was used. Keep source files 
 
 [PR #5](https://github.com/lazarevtill/pets2human/pull/5), @lazarevtill: original project wording; no external material used.
 
+### 2026-12-21 · DogSpeak audio gate
+
+[PR #17](https://github.com/lazarevtill/pets2human/pull/17), @lazarevtill: the dataset guide restates the open S01 gap. No external material used.
+
 ### S02 Dog play pant
 
 Laura V. Cuaya, Paula Pérez-Fraga, Raúl Hernández-Pérez, Louisa Pillwax, Ines
