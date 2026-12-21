@@ -1,6 +1,6 @@
 # Run: do a cat's meows change in length as calls accumulate in one session?
 
-- Status: **contradicted** within scope: no shared change of about 25% in call length (plan frozen in `e625bb8`, scored once)
+- Status: **contradicted** within scope: the shared trend lies inside the ±0.25 Kendall tau margin (plan frozen in `e625bb8`, scored once)
 - Species and scope: cats; CatMeows only; successive meows inside one recorded session
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
   (Opus 5.5) acts as data steward and analyst; an independent check is still to be assigned
@@ -193,7 +193,8 @@ status line and the pointer to the checker's scripts have changed.
 
 **Verdict under the frozen rule: contradicted.** Later meows were not longer or shorter in any
 direction the ten households shared, and the interval stays inside the ±0.25 margin. The harness
-prints this outcome as "no shared change of 25%".
+prints this outcome as "no shared change of 25%". This historical label uses a simulation
+to interpret the rank margin. The direct duration interval still includes a 25% increase.
 
 | Measure | Units | Tau | 95% interval | p |
 | --- | --- | --- | --- | --- |
@@ -242,8 +243,8 @@ It found four places where the harness departs from the plan's wording. None cha
 
 ## Conclusion
 
-In these ten homes there was no shared direction of change in meow length with call order. By the
-rank test fixed in advance, a shared steady change of about 25% is unlikely. This does not show
+In these ten homes the data contradict a shared trend of absolute Kendall tau ≥ 0.25.
+The direct estimate of duration change was +5.7% (interval −4.5% to +26.7%). This does not show
 that no cat or home changes, that smaller changes are absent, or anything about pitch, elapsed
 time or meaning.
 
@@ -252,7 +253,7 @@ the input unit for duration.
 
 ## Handoffs and track record
 
-- Track: new, call order. Parent: [cat context transfer](../../theories/current/cat-context.md).
+- Track: T-8, call order. Parent: [cat context transfer](../../theories/current/cat-context.md).
   Plan commit
   `e625bb8`; [PR #8](https://github.com/lazarevtill/pets2human/pull/8).
 - Track owner: @lazarevtill. Data steward and analyst: Claude Code (Opus 5.5), one agent in both
