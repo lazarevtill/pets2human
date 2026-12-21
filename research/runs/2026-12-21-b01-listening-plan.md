@@ -155,6 +155,6 @@ The maintainer decides on the plan and looks for two listeners. Then the scripts
 
 ## Handoffs and track record
 
-- Track: B01, PR_LINK. Parent: [B01 play sessions](2026-12-21-b01-play-human-response.md), [PR #7](https://github.com/lazarevtill/pets2human/pull/7)
+- Track: B01, [PR #25](https://github.com/lazarevtill/pets2human/pull/25). Plan commit `5c5818b`. Parent: [B01 play sessions](2026-12-21-b01-play-human-response.md), [PR #7](https://github.com/lazarevtill/pets2human/pull/7)
 - Track owner, plan and simulation: Claude Code (Opus 5.5). Data steward, listeners, analyst and checker: not assigned.
 - Shared records: [log](../../LOG.md), [sources](../../SOURCES.md), [discovery review](../../DISCOVERY_REVIEWS.md). Proposed discovery impact: none.
