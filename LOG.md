@@ -24,3 +24,7 @@ can run an independently scoped attempt; link the overlapping work.
 Append contribution rows; don't replace failed results with later successes. Keep the
 track status and owner current. When revising the same PR, update its linked entry
 rather than creating a second record for the same result.
+
+### 2026-12-21 · Goal clarification
+
+[PR #5](https://github.com/lazarevtill/pets2human/pull/5), @lazarevtill: clarified that the project aims to build a translator; no result or experiment changed. No external inputs. Next: continue the open research tracks.

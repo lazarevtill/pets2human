@@ -181,6 +181,12 @@ With this fixed pipeline on 11 CatMeows households, neither a meow advantage ove
 background nor its absence was shown. Scores from random clip splits, and from cat-held-out
 splits that divide a shared household, should not be read as transfer to new households.
 
+**What this means for the translator** (added after scoring, when the project goal was restated in
+[PR #5](https://github.com/lazarevtill/pets2human/pull/5)). A translator has to work in homes it has
+never heard and beat the background there. This test does not show that yet, so a score from random
+or cat-held-out clips is not enough to ship on. It also raises, but does not settle, whether a
+translator needs a short calibration on each cat.
+
 **Remaining confounds and limits**
 
 - Situation and place are tied together in this dataset, so no split of it can separate them fully.
