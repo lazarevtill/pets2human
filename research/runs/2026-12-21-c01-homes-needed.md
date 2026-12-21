@@ -105,7 +105,8 @@ plan was frozen, and that version was chosen after C01's result, so its small sp
 - **Shape.** Drawing new homes from the 11 observed ones gives 28% at 16 homes and 61% at 34, close to the *t*-test figures.
 - **Tiny homes.** Without the two homes that have fewer than 10 clips: 57 homes again (27 to 201).
 - **Self-check, second route.** A separate script with no shared code simulated the *t* test: 57 homes at the observed spread, 29
-  and 171 at its limits, 30% power at 16 homes and 57% at 34. Same data and same agent, so this checks the arithmetic only.
+  and 171 at its limits, 30% power at 16 homes and 57% at 34. Same data and same agent, so this checks the arithmetic only. The
+  [independent check](#results-of-amendment-1--2026-12-21-code-2fc1330-run-once-7-seconds) later rebuilt these figures from the clips.
 - Six tests cover textbook sample sizes, the interval's coverage and the verdict.
 
 ### Limits
@@ -211,10 +212,17 @@ per home and situation. **Not seen:** any score per home for this version, or an
 - **Tiny homes.** Without the two 5-clip homes this version needs 36 homes (18 to 126). With unlimited clips per home, 33. Neither
   settles 34.
 
-**Self-check, second route.** A separate script used the [C01 checker's own features and solver](../../experiments/c01_check/core.py), its
-own counts and a simulated *t* test. It gave the same averages, spreads, refitted spreads, *p* value and all four homes-needed
-figures. Same data and same agent, and the script is not published, so this checks the arithmetic only. Four new tests cover the
-mean removal, the jackknife, the paired comparison and the verdict.
+**Independent check · 2026-12-22.** A second agent got only the frozen plan text and the clips, without any code or result from
+this run, and wrote [its own code](../../experiments/c01_homes_check/blind_check.py). It found the same counts in all 11 homes for
+both versions, including the frozen ones it had never seen. It also got the same spreads, homes needed with their intervals,
+refitted spreads, *p* value and checks. It noted two points, both after the result:
+
+- Clip-count noise from its plug-in estimate gives a spread of about 0.165, a little below the plan's rough 0.18.
+- Some homes hold nearly one situation (in two homes, 45 of 48 and 20 of 20 clips are isolation). There *d* mostly shows which label
+  each arm favours, which adds spread unrelated to the meow.
+
+My own [second route](../../experiments/c01_homes_check/second_route.py), with the C01 checker's features and solver, agrees too.
+Four tests cover the mean removal, the jackknife, the paired comparison and the verdict.
 
 **What this changes**
 
@@ -250,11 +258,14 @@ curl -fL --retry 5 --retry-all-errors -o dataset.zip https://zenodo.org/api/reco
 unzip -q dataset.zip -d WAVS
 env/bin/python -m unittest tests.test_c01_cat_mean_removed
 env/bin/python -m experiments.c01_cat_mean_removed WAVS/dataset | diff - research/runs/2026-12-21-c01-cat-mean-removed.json
+env/bin/python -I experiments/c01_homes_check/blind_check.py WAVS/dataset    # independent check; writes out.json here
+env/bin/python -I experiments/c01_homes_check/second_route.py WAVS/dataset
 ```
 
 ## Handoffs and track record
 
 - **Track and PR:** C01, [PR #24](https://github.com/lazarevtill/pets2human/pull/24). Parent: [PR #1](https://github.com/lazarevtill/pets2human/pull/1).
-- **Roles:** Claude Code (Opus 5.5) for @lazarevtill filled all four. There was no independent checker.
+- **Roles:** Claude Code (Opus 5.5) for @lazarevtill was owner, data steward and analyst. A second Claude agent that saw only the
+  plan text and the clips rebuilt both parts on 2026-12-22.
 - **Open:** recordings from new homes, for the frozen-model test above.
 - **Records:** [log](../../LOG.md), [sources](../../SOURCES.md), [discovery review](../../DISCOVERY_REVIEWS.md).
