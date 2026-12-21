@@ -26,6 +26,10 @@ Project publication is limited to original work and permitted non-identifying su
 Keep private inputs and outputs outside Git. The [MIT notice](LICENSE) travels with
 copies or substantial portions of the software.
 
+The source distribution omits the research directory. For the evidence linked
+below, open the [run records at the audited revision](https://github.com/lazarevtill/pets2human/tree/809518fb1ce29d5b9797b9083c7c6a55a2a807e6f03bd5e9e68393924371b4fb/research/runs)
+or the [PR #20 review amendment](https://github.com/lazarevtill/pets2human/blob/e3fe2455bebac641517d19e4e1248a9c9ac1cb570d3057f17d466ea8cdbd25e1/research/runs/2026-12-21-license-alignment.md#review-amendment--2026-12-21).
+
 ## Use log
 
 | Date | Accountable owner and PR | Track or result | Source IDs and actual use |

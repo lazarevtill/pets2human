@@ -30,14 +30,14 @@ with a permitted alternative, a source audit or a synthetic check.
 | [S01 DogSpeak](https://huggingface.co/datasets/ArlingtonCL2/DogSpeak_Dataset) | `34c9047dcff6744700ce772d6acb313884ba8b14` | Metadata and bark clips. Local noncommercial analysis and training under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Follow the [S01 conditions](../SOURCES.md#s01-dogspeak-reuse), including the disclosure about undocumented video-owner permission. |
 | [S02 Dog play pant](https://doi.org/10.5281/zenodo.23806945) | `10.5281/zenodo.23806945` | Session audio (03), annotations (04), metadata (05) and readme (07). [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Include [collection and annotation credits](../SOURCES.md#s02-dog-play-pant). Video is outside this check. |
 | [S03 CatMeows](https://doi.org/10.5281/zenodo.4008297) | `1.0.2` | Audio (dataset.zip and extras.zip). Follow the archive’s [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) and noncommercial scientific research terms. Acknowledge the authors and follow the [publication citation requirement](../SOURCES.md#s03-catmeows). |
-| [S30 Dog listener reactions](https://doi.org/10.1038/s41598-026-46906-y) | `10.1038/s41598-026-46906-y` | Trial counts from supplementary table 1 with references 3 and 4. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Check the [file digests](../research/runs/2026-12-21-dog-call-reactions.md). Keep named rows private. Playback audio is outside this basis. |
-| [S45 Feline age prediction](https://github.com/aster-droide/feline-age-prediction) | `3d02295bef1500d2b2500a124596f77010181391` | Public Git tree recount for the replication audit. The [repository license](https://github.com/aster-droide/feline-age-prediction/blob/3d02295bef1500d2b2500a124596f77010181391/license) states CC BY 4.0. [Unresolved consent and origin terms](../research/runs/2026-12-21-cat-identity-replication.md) block audio reuse. |
+| [S30 Dog listener reactions](https://doi.org/10.1038/s41598-026-46906-y) | `10.1038/s41598-026-46906-y` | Trial counts from supplementary table 1 with references 3 and 4. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Check the [file digests](https://github.com/lazarevtill/pets2human/blob/809518fb1ce29d5b9797b9083c7c6a55a2a807e6f03bd5e9e68393924371b4fb/research/runs/2026-12-21-dog-call-reactions.md). Keep named rows private. Playback audio is outside this basis. |
+| [S45 Feline age prediction](https://github.com/aster-droide/feline-age-prediction) | `3d02295bef1500d2b2500a124596f77010181391` | Public Git tree recount for the replication audit. The [repository license](https://github.com/aster-droide/feline-age-prediction/blob/3d02295bef1500d2b2500a124596f77010181391/license) states CC BY 4.0. [Unresolved consent and origin terms](https://github.com/lazarevtill/pets2human/blob/809518fb1ce29d5b9797b9083c7c6a55a2a807e6f03bd5e9e68393924371b4fb/research/runs/2026-12-21-cat-identity-replication.md) block audio reuse. |
 
 ## Label and grouping limits
 
 - **DogSpeak** contains bark sequences from 156 dogs (77,202 clips) with identity,
   breed and sex labels. It lacks context and intent labels. Merge dog_7a and dog_7b
-  as one identity. Hold out whole dogs. Random splits [inflated breed scores](../research/runs/2026-12-21-dogspeak-split-inflation.md).
+  as one identity. Hold out whole dogs. Random splits [inflated breed scores](https://github.com/lazarevtill/pets2human/blob/809518fb1ce29d5b9797b9083c7c6a55a2a807e6f03bd5e9e68393924371b4fb/research/runs/2026-12-21-dogspeak-split-inflation.md).
   One sound is filed under eight dogs. Check hashes, source overlap and near-duplicates.
   CATVD may overlap.
 - **Dog play pant** covers 30 sessions with 17 young dogs, all in play. Audio,
@@ -47,7 +47,7 @@ with a permitted alternative, a source audit or a synthetic check.
   Contexts and breeds are limited. Use existing records only. Never recreate
   isolation. Group by household across animals and sessions. One
   clip has a mistyped owner code and duplicates another clip, and ten cats share
-  one owner ([audit](../research/runs/2026-12-21-c01-household-handle-control.md)).
+  one owner ([audit](https://github.com/lazarevtill/pets2human/blob/809518fb1ce29d5b9797b9083c7c6a55a2a807e6f03bd5e9e68393924371b4fb/research/runs/2026-12-21-c01-household-handle-control.md)).
 - **S30** records listener behavior in published trials. **S45** lacks verified
   session dates and documented background audio for the proposed replication.
 - [Abzaliev et al.](https://aclanthology.org/2024.lrec-main.1432/) report dog

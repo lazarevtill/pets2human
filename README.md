@@ -85,6 +85,10 @@ Inspired by the open research format of [whales2human](https://github.com/DenisS
 
 ## Source use and credit
 
+The Python source archive includes the benchmark and source inventory. Open the
+[repository guide](https://github.com/lazarevtill/pets2human#readme) for the complete
+research records, contributor guides and illustrations.
+
 The [MIT license](LICENSE) covers this project's original software and accompanying documentation.
 Keep the copyright and permission notice with copies or substantial portions. Third-party data,
 publications and dependencies retain their own terms.
