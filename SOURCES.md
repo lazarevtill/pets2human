@@ -11,10 +11,30 @@ For each source, record the title, original authors or rights holders, and colle
 
 Check consent, privacy and animal-welfare requirements separately. Keep raw recordings, private identifiers and restricted artifacts out of the repository even if local analysis is permitted. If the basis for the intended use is unclear, document the gap, link to the original when appropriate and do not ingest, train on, or republish the material until the scope is resolved. See [Creative Commons’ attribution guidance](https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution) for CC-licensed material.
 
+### Source inventory
+
+The [offline inventory](docs/datasets.md#offline-source-inventory) lists prior
+examples from the use log. Finding an entry grants no permission for a new use.
+Check each exact input and intended output against the policy above. The
+[existing S01 decision](#s01-dogspeak-reuse) retains its original limits.
+
+Retain supplied credit, copyright, license and disclaimer notices, link to the source
+and terms, and identify modifications. For CC material, check [attribution](https://creativecommons.org/licenses/by/4.0/),
+[noncommercial use](https://creativecommons.org/licenses/by-nc/4.0/) and
+[ShareAlike](https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en) as applicable.
+Project publication is limited to original work and permitted non-identifying summaries.
+Keep private inputs and outputs outside Git. The [MIT notice](LICENSE) travels with
+copies or substantial portions of the software.
+
+The source distribution omits the research directory. For the evidence linked
+below, open the [run records at the audited revision](https://github.com/lazarevtill/pets2human/tree/809518fb1ce29d5b9797b9083c7c6a55a2a807e6f03bd5e9e68393924371b4fb/research/runs)
+or the [PR #20 review amendment](https://github.com/lazarevtill/pets2human/blob/e3fe2455bebac641517d19e4e1248a9c9ac1cb570d3057f17d466ea8cdbd25e1/research/runs/2026-12-21-license-alignment.md#review-amendment--2026-12-21).
+
 ## Use log
 
 | Date | Accountable owner and PR | Track or result | Source IDs and actual use |
 | --- | --- | --- | --- |
+| 2026-12-21 | @lazarevtill, [PR #20](https://github.com/lazarevtill/pets2human/pull/20) | [Software and reuse audit](research/runs/2026-12-21-license-alignment.md) | Checked the public release and license metadata for S01, S02, S03, S30 and S45 against the versions below. S07, S12, S50, the [MIT text](https://opensource.org/license/mit) and [PyPA packaging guidance](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license) informed credit and packaging. Recorded prior subsets and purposes. Withdrew the broad use decisions after the S30 counterexample. The inventory grants no new permissions. No media, third-party software or datasets copied. |
 | 2026-12-21 | Repository setup | Track scoping only | S01–S05 cited for feasibility; no recordings fetched or tested. S06 informed repository workflow. |
 | 2026-12-21 | @lazarevtill, [PR #1](https://github.com/lazarevtill/pets2human/pull/1) | C01, household-held-out background control | S03 v1.0.2 `dataset.zip` (MD5 `b5fa911bcd6514e39dfef6876f747df4`): 439 of 440 clips scored, `extras.zip` not fetched. S08, S10 and S11 supplied prior results; S09 supplied the background-only control. Basis: both stated licenses allow this non-commercial research use with credit. Clips were read, cut and reduced to aggregate counts; no audio or source identifier is published. |
 | 2026-12-21 | @lazarevtill · [PR #2](https://github.com/lazarevtill/pets2human/pull/2) | Source-use policy | S07 informs attribution fields; no new animal recordings used. |
@@ -34,7 +54,7 @@ Check consent, privacy and animal-welfare requirements separately. Keep raw reco
 | --- | --- | --- |
 | S01 | Lekhak, Wang, Dang and Zhu, [DogSpeak authors' release](https://huggingface.co/datasets/ArlingtonCL2/DogSpeak_Dataset) | Web bark sequences with identity and metadata, not situation labels. The [pinned card](https://huggingface.co/datasets/ArlingtonCL2/DogSpeak_Dataset/blob/34c9047dcff6744700ce772d6acb313884ba8b14/README.md#license) states [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Used in T-6 at revision `34c9047dcff6744700ce772d6acb313884ba8b14`. **Open gap:** the clips come from YouTube and TikTok channels. On 2026-12-21 the pinned card, the [authors' repository README](https://github.com/Lekhak123/DogSpeak-A-Canine-Vocalization-Classification-Dataset) (`75b4373`) and the full text of S12 were searched. They state the license and that a web crawler collected the videos, but say nothing about the channel owners' permission or platform terms. The authors were not asked. On 2026-12-21 the project owner, told of this gap, allowed local, non-commercial analysis and training for T-6 on the basis of the authors' license. Later that day the owner accepted the same license as the basis for new local, non-commercial analysis and training, under [these conditions](#s01-dogspeak-reuse). The gap itself stays open, and publishing audio, features or models needs its own decision. |
 | S02 | Cuaya and coauthors, [dataset paper](https://www.nature.com/articles/s41597-026-09095-x) and [Zenodo release](https://doi.org/10.5281/zenodo.23806945) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) confirmed for the 2026-10-30 release. [D01 use and credit](#s02-dog-play-pant). |
-| S03 | Luca Andrea Ludovico, Giorgio Presti, Simona Cannas, Monica Battini and Silvana Mattiello, [CatMeows 1.0.2](https://doi.org/10.5281/zenodo.4008297) | Cat, owner and session metadata and recorded situations. The Zenodo release specifies [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The [dataset paper](https://doi.org/10.1007/978-3-030-67835-7_20) mentions CC BY 4.0. The run follows the stricter archive terms. No new recording interventions. |
+| S03 | Luca Andrea Ludovico, Giorgio Presti, Simona Cannas, Monica Battini and Silvana Mattiello, [CatMeows 1.0.2](https://doi.org/10.5281/zenodo.4008297) | Cat, owner and session metadata and recorded situations. The Zenodo release specifies [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The [dataset paper](https://doi.org/10.1007/978-3-030-67835-7_20) mentions CC BY 4.0. Follow the [archive terms and citation instructions](#s03-catmeows) for each use. No new recording interventions. |
 | S04 | Schötz, van de Weijer and Eklund, [context and cat meow prosody](https://doi.org/10.1016/j.applanim.2023.106146) | Research reference, not a reuse license for underlying audio. |
 | S05 | Abzaliev, Pérez-Espinosa and Mihalcea, [dog-bark classification](https://aclanthology.org/2024.lrec-main.1432/) | Prior method and tasks, not permission to obtain its corpus. |
 | S06 | DenisSergeevitch and contributors, [whales2human](https://github.com/DenisSergeevitch/whales2human) | Reference for the task queue, source and discovery records, and contributor/maintainer sequence. No whale recordings or results reused. |
@@ -50,7 +70,7 @@ Check consent, privacy and animal-welfare requirements separately. Keep raw reco
 | S23 | Siebert and coauthors, [dwarf goat isolation calls](https://doi.org/10.1016/j.applanim.2011.01.003) | Prior finding, cited only. |
 | S24 | Green and coauthors, [infant cries within a bout](https://doi.org/10.1111/j.1467-8624.1998.tb06187.x) | Prior finding, cited only. Abstract read. |
 | S25 | Watson and coauthors, [meerkat call bouts](https://doi.org/10.1098/rsos.241351), 2024 | Prior finding, cited only. |
-| S30 | Faragó and coauthors, [dogs' reactions to vocalizations of dogs, humans and chimpanzees](https://doi.org/10.1038/s41598-026-46906-y), 2026 | Published playback results for 237 dogs with supplementary data and scripts, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). |
+| S30 | Faragó and coauthors, [Dogs’ reactions to motivations and emotions in conspecific and heterospecific vocalizations](https://doi.org/10.1038/s41598-026-46906-y), 2026 | [Supplementary table and analysis](#s30-listener-reactions), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). |
 | S31 | Nieuwenhuis, Forstmann and Wagenmakers, [erroneous analyses of interactions](https://doi.org/10.1038/nn.2886) | Method reference, cited only. |
 | S32 | Kroodsma, [pseudoreplication in playback experiments](https://doi.org/10.1016/S0003-3472(05)80180-0) | Method reference, cited only. |
 | S33 | Huber and coauthors, [dogs' responses to human and dog emotional sounds](https://doi.org/10.1007/s10071-017-1092-8) | Prior finding, cited only. |
@@ -73,6 +93,34 @@ Check consent, privacy and animal-welfare requirements separately. Keep raw reco
 For a new use, record the exact version/checksum, auditable subset identifier, relevant
 terms, collection and annotation credits, transform and role in the test. Link reused
 entries and note explicitly if no external material was used. Keep source files outside Git.
+
+### S03 CatMeows
+
+Luca Andrea Ludovico, Giorgio Presti, Simona Cannas, Monica Battini and Silvana
+Mattiello, [CatMeows 1.0.2](https://doi.org/10.5281/zenodo.4008297).
+Apply [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) for noncommercial
+scientific research on the archive. Acknowledge the authors. For scientific publication,
+the archive asks for the most relevant of two citations.
+
+- Ludovico et al., [CatMeows: A Publicly-Available Dataset of Cat Vocalizations](https://doi.org/10.1007/978-3-030-67835-7_20), 2021.
+- Ntalampiras et al., [Automatic Classification of Cat Vocalizations Emitted in Different Contexts](https://doi.org/10.3390/ani9080543), 2019 (S08).
+
+The archive states narrower terms than the dataset paper. See the use log for the
+subsets and transformations in PRs #1, #8 and #9. Keep all identifiers private.
+
+### S30 Listener reactions
+
+Tamás Faragó, Lilla Kocsis, Beatrix Laczi, Irene Rojas Atares, Paula Pérez Fraga,
+Morgane Audiguier, Soufiane Bel Rhali, Katie E. Slocombe, Enikő Kubinyi and Attila
+Andics, [Scientific Reports, 2026](https://doi.org/10.1038/s41598-026-46906-y).
+The [B01 run](research/runs/2026-12-21-dog-call-reactions.md) reduced the published trial
+table to counts, applying the authors’ exclusion. Follow [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+for the cited supplement, subject to any separate file notices. Do not include the named
+rows or assume that this basis applies to the original playback sounds.
+
+### S50 Citation
+
+Margaret Cychosz and Adriana Weisleder, [Infrequent Child-Directed Speech Is Bursty and May Draw Infant Vocalizations](https://arxiv.org/abs/2603.23797), 2026. Cited for prior work only.
 
 ### 2026-12-21 · Goal clarification
 

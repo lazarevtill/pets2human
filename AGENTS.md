@@ -53,4 +53,10 @@ and the relevant [dog](research/dogs.md) or [cat](research/cats.md) track. Use t
    input; no empty claims or draft spam. [Maintainer review](REVIEW.md) checks the exact head
    revision and decides independently. Contributors do not merge their own submissions.
 
-Before using external material, apply the [source-use and attribution policy](SOURCES.md#source-use-and-attribution) and record the basis for the exact use. Cite original creators and link both the source and its terms. Attribution is not permission; missing or conflicting terms block the affected use.
+Before using external material, apply the [source-use and attribution policy](SOURCES.md#source-use-and-attribution).
+Use the [offline inventory](docs/datasets.md#offline-source-inventory) to find prior uses.
+It grants no permissions. Check the input and intended output separately. Record the exact
+basis, original creators, links to the source and terms, and changes. Apply existing decisions
+only within their stated scope. For an unlisted use, investigate the terms directly.
+If rights remain missing or conflicting, stop that use and complete a permitted alternative
+or audit. A source decision never grants GitHub permissions.

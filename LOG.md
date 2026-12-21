@@ -42,3 +42,12 @@ rather than creating a second record for the same result.
 ### 2026-12-21 · DogSpeak reuse
 
 [PR #17](https://github.com/lazarevtill/pets2human/pull/17), @lazarevtill: the authors' license is recorded as the basis for new local, non-commercial DogSpeak analysis and training, with [conditions](SOURCES.md#s01-dogspeak-reuse). Publishing clips, features or models stays a separate decision. No result or experiment changed. No external inputs. Next: any DogSpeak test follows those conditions.
+
+### 2026-12-21 · License alignment
+
+[PR #20](https://github.com/lazarevtill/pets2human/pull/20), @lazarevtill.
+[Audited](research/runs/2026-12-21-license-alignment.md) the MIT software distribution and
+five source records. After review, withdrew the S30 training match and all other use
+decisions. The [inventory](docs/datasets.md#offline-source-inventory) now reports prior
+uses only. No animal result changed. Next, verify the actual subset, purpose and output
+against primary terms for each new use.
