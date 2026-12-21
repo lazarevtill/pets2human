@@ -190,6 +190,8 @@ Chosen by the checker after its replay. They cannot change the verdict.
   points (−1.7 to 3.5).
 - **The drop is not robust.** An interval suited to 9 dates is −7.5 to 1.0. With 15 s blocks or 1.5 s of
   silence the interval includes 0. No single dog or date drives the sign.
+- **One session's reviewed labels stop 142 s before its recording ends**, while the first annotation layer goes on. Found later, in
+  [PR #16](https://github.com/lazarevtill/pets2human/pull/16). This run read that stretch as silence. Without it the gain is −3.4 points (−6.8 to −0.2) and the verdict is the same.
 - **No variant finds a response.** Among 19 other settings, only calls of 0.5 s or less gave a positive gain
   (5.4 points, −0.3 to 11.5; 6 dogs). A human sound can itself shorten a call, so that split partly
   selects on the outcome.
@@ -239,6 +241,22 @@ done
 The harness stops if either file is not the pinned release. Output was byte-identical on Python 3.11,
 3.13 and 3.15, SHA-256 `c3d40181a1b7dec8445c831103d362ee3e163d5d97c9007592c1ad6b23b481df`. The
 known-truth table uses seeds 1 and 2 with 24 runs each for shares 0, 0.05, 0.1 and 0.2.
+
+To repeat the primary estimate without the stretch that has no reviewed labels:
+
+```sh
+python3 - "$work" <<'EOF'
+import sys
+from pathlib import Path
+from experiments import b01_human_response as b01
+sessions = b01.load(Path(sys.argv[1]))
+for s in sessions:
+    labeled = (s["human"] | s["dog_bits"]).bit_length()
+    if s["n"] - labeled > 1000:  # 100 ms steps; true for one session
+        s["n"] = labeled
+print(b01.estimate(sessions, draws=1000)[1])  # gain -0.0336, interval -0.0679 to -0.0021
+EOF
+```
 
 The other files in [the check folder](../../experiments/b01_human_response_check) are the checker's
 scripts exactly as they ran, with fixed paths: put them in `/tmp/claude-501/checker/code` and the two
