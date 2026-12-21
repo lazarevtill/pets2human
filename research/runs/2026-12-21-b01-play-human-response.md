@@ -244,6 +244,20 @@ The other files in [the check folder](../../experiments/b01_human_response_check
 scripts exactly as they ran, with fixed paths: put them in `/tmp/claude-501/checker/code` and the two
 data files in `/tmp/claude-501/checker/data`.
 
+The counts 36 of 50 and 5 of 50 above come from `ch_plant.py`, in two runs of 25 simulated worlds each. It also needs no packages. Continuing in the same shell:
+
+```sh
+mkdir -p "$work/checker/data"
+cp -R experiments/b01_human_response_check "$work/checker/code"
+cp "$work/04" "$work/05" "$work/checker/data"
+cd "$work/checker/code"
+# added replies, share of overlapping speech lost, worlds, seed
+python3 ch_plant.py 0.1 0.6 25 1  # contradicted 0.68 = 17
+python3 ch_plant.py 0.1 0.6 25 2  # contradicted 0.76 = 19; together 36 of 50
+python3 ch_plant.py 0.2 0.6 25 1  # contradicted 0.08 = 2
+python3 ch_plant.py 0.2 0.6 25 2  # contradicted 0.12 = 3; together 5 of 50
+```
+
 ## Handoffs and track record
 
 - Track B01; parent: [recipient response](../../theories/current/recipient-response.md); plan commit
