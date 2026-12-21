@@ -20,6 +20,8 @@ ANIMAL = {"cats": '(cat OR cats OR kitten* OR feline* OR "Felis catus")',
 HUB = {"cats": ["cat sound", "cat audio", "meow", "purr", "feline", "kitten", "pet sound", "animal sound"],
        "dogs": ["dog sound", "dog audio", "bark", "growl", "canine", "puppy", "pet sound", "animal sound"]}
 TYPES = ("dataset", "collection", "audiovisual", "sound")
+DATACITE = "https://api.datacite.org/dois"
+PAGES = 100  # per record type; 200 records each, far above any audit so far
 
 
 def datacite_query(species):
@@ -58,17 +60,29 @@ def merge(batches):
     return sorted(rows.values(), key=lambda r: r["id"])
 
 
+def datacite_pages(url, fetch):
+    """Follow DataCite's own next links only; a foreign link, a repeat or too many pages is an error."""
+    seen = set()
+    while url:
+        if url.split("?")[0] != DATACITE:
+            raise ValueError(f"next link leaves {DATACITE}: {url}")
+        if url in seen or len(seen) == PAGES:
+            raise ValueError(f"repeated page or more than {PAGES} pages: {url}")
+        seen.add(url)
+        page = fetch(url)
+        yield page
+        url = page.get("links", {}).get("next") if page["data"] else None
+
+
 def search(species, fetch=get):
     batches, counts = [], {}
     for kind in TYPES:
         name = f"datacite:{kind}"
-        url = "https://api.datacite.org/dois?" + urllib.parse.urlencode(
+        url = DATACITE + "?" + urllib.parse.urlencode(
             {"query": datacite_query(species), "resource-type-id": kind, "page[size]": 200, "page[cursor]": 1})
         items = []
-        while url:
-            page = fetch(url)
+        for page in datacite_pages(url, fetch):
             items += [datacite_row(i) for i in page["data"]]
-            url = page.get("links", {}).get("next") if page["data"] else None
             time.sleep(0.2)
         counts[name] = {"total": page["meta"]["total"] if not items else len(items)}
         batches.append((name, items))
