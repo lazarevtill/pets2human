@@ -10,5 +10,6 @@ The maintainer checks the proposed discovery impact against the reviewed revisio
 | 2026-12-21 | Repository setup | No discovery changed | [Synthetic checks](experiments/README.md) verify software behavior, not real animal behavior. |
 | 2026-12-21 | [PR #1](https://github.com/lazarevtill/pets2human/pull/1) | No discovery changed | [C01 on CatMeows](research/runs/2026-12-21-c01-household-handle-control.md) is inconclusive: neither a vocal signal beyond background nor its absence was shown on 11 held-out households. Replayed by a second agent on the same recordings, not replicated on new cats. |
 | 2026-12-21 | [PR #2](https://github.com/lazarevtill/pets2human/pull/2) | No discovery changed | Source use and credit clarified; no experimental inputs or results changed. |
+| 2026-12-21 | [PR #13](https://github.com/lazarevtill/pets2human/pull/13) | No discovery changed | [Human voice to dog](research/runs/2026-12-21-b01-vocal-contingency.md): designed, checked for power and deliberately not scored, because too few dogs could answer it. This says nothing about whether dogs respond. |
 
 [PR #5](https://github.com/lazarevtill/pets2human/pull/5) · 2026-12-21 · No discovery changed. The project goal was clarified; no evidence was added, removed or reclassified.

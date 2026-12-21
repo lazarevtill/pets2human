@@ -19,6 +19,7 @@ Check consent, privacy and animal-welfare requirements separately. Keep raw reco
 | 2026-12-21 | @lazarevtill, [PR #1](https://github.com/lazarevtill/pets2human/pull/1) | C01, household-held-out background control | S03 v1.0.2 `dataset.zip` (MD5 `b5fa911bcd6514e39dfef6876f747df4`): 439 of 440 clips scored, `extras.zip` not fetched. S08, S10 and S11 supplied prior results; S09 supplied the background-only control. Basis: both stated licenses allow this non-commercial research use with credit. Clips were read, cut and reduced to aggregate counts; no audio or source identifier is published. |
 | 2026-12-21 | @lazarevtill · [PR #2](https://github.com/lazarevtill/pets2human/pull/2) | Source-use policy | S07 informs attribution fields; no new animal recordings used. |
 | 2026-12-21 | @lazarevtill · [PR #3](https://github.com/lazarevtill/pets2human/pull/3) | [D01 pant boundaries](research/runs/2026-12-21-d01-pant-boundaries.md) | [S02](#s02-dog-play-pant) · Local energy analysis of 30 play sessions with reviewed Pant and Human intervals. Published aggregate counts and metrics. |
+| 2026-12-21 | @lazarevtill, [PR #13](https://github.com/lazarevtill/pets2human/pull/13) | B01, feasibility of a human-voice-to-dog test | S02, Zenodo [10.5281/zenodo.23806945](https://doi.org/10.5281/zenodo.23806945), CC BY 4.0, which allows reuse with credit: annotations and metadata of the explored dogs analyzed, usable moments counted in the reserved dogs, session audio of explored dogs used for a label audit. Only aggregate numbers are published. S46–S50 cited, nothing reused. |
 
 ## Source ledger
 
@@ -35,6 +36,11 @@ Check consent, privacy and animal-welfare requirements separately. Keep raw reco
 | S09 | Stowell, Petrusková, Šálek and Linhart, [identification across recording conditions](https://doi.org/10.1098/rsif.2018.0940) | Method reference: test background-only audio to expose recording confounds. Cited only; no text or data reused. |
 | S10 | sbor3937, [MeowSense](https://github.com/sbor3937/MeowSense) | Cat-held-out scores on S03, cited as reported on 2026-12-21 (commit `cdefdc5`). No license detected by GitHub, so no code or data reused. |
 | S11 | ATHARV-IIT-BOMBAY, [meow-decoder](https://github.com/ATHARV-IIT-BOMBAY/meow-decoder) | Cat-held-out scores on S03, including a quietest-20% control, cited as reported on 2026-12-21 (commit `6c37cd5`, MIT). No code or data reused. |
+| S46 | Demartsev and coauthors, [vocal turn-taking in meerkats](https://doi.org/10.1016/j.cub.2018.09.065), 2018 | Prior finding, cited only. |
+| S47 | Rooney, Bradshaw and Robinson, [dogs' responses to human play signals](https://doi.org/10.1006/anbe.2000.1661), 2001 | Prior finding, cited only. |
+| S48 | Mitchell, [commands as play signals in dog–human play](https://doi.org/10.1007/s10071-021-01469-5), 2021 | Prior finding, cited only. |
+| S49 | Ritwika and coauthors, [bursts in infant and caregiver voices](https://arxiv.org/abs/2505.01545), 2025 | Method reference, cited only. |
+| S50 | [Bursty child-directed speech and infant vocalizations](https://arxiv.org/abs/2603.23797), 2026 | Prior finding, cited only. |
 
 For a new use, record the exact version/checksum, auditable subset identifier, relevant
 terms, collection and annotation credits, transform and role in the test. Link reused
