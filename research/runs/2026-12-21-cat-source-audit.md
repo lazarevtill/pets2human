@@ -54,8 +54,9 @@ and its [amendment](../../experiments/source_audit/plan-amendment-1.md).
 
 The registry marks are [listed by record](../../experiments/source_audit/cats-registry.csv). The downloaded registry list has SHA-256
 `d5f58297`…; it changes as records are added, so a later run will not match it exactly.
-The search now follows only DataCite's own next links and stops with an error on a repeated page or after 100 pages. That limit was
-added after review. Rerunning both species with it returned the same 352 cat and 399 dog records.
+The search now follows only DataCite's own next links and stops with an error on a repeated page or after 100 pages. It never follows a redirect,
+for either registry. These limits were added after review. Rerun with them, it returned the same 352 cat and 399 dog records. A second rerun that evening
+added one record to each list, a new simulation of pet-food supplements without recordings.
 
 **License marks.** Column `S1` needs both terms and no gap in who could grant them. Column `S1_licence_basis` follows
 [the owner's rule for DogSpeak](../../SOURCES.md#s01-dogspeak-reuse): the authors' license is enough for local, non-commercial analysis with credit.

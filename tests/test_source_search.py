@@ -1,7 +1,12 @@
 """Invented registry replies; no network and no animal data."""
+import email
+import io
 import unittest
+import urllib.error
+import urllib.response
+from unittest import mock
 
-from experiments.source_search import DATACITE, HUB, PAGES, TYPES, datacite_pages, search
+from experiments.source_search import DATACITE, HUB, PAGES, TYPES, datacite_pages, get, search
 
 
 def doi(name, **attributes):
@@ -50,6 +55,24 @@ class SourceSearch(unittest.TestCase):
             self.assertEqual(walk(lambda n: link), [DATACITE + "?page=0"])
         self.assertEqual(len(walk(lambda n: DATACITE + "?page=1")), 2)
         self.assertEqual(len(walk(lambda n: f"{DATACITE}?page={n}")), PAGES)
+
+    def test_redirects_are_not_followed(self):
+        asked = []
+
+        def https_open(handler, request):
+            asked.append(request.full_url)
+            code = 200 if request.full_url.endswith("ok") else 302
+            headers = email.message_from_string(f"Location: {DATACITE}?ok\n\n")
+            reply = urllib.response.addinfourl(io.BytesIO(b'{"data": []}'), headers, request.full_url, code)
+            reply.msg = "made up"
+            return reply
+
+        with mock.patch("urllib.request.HTTPSHandler.https_open", https_open):
+            self.assertEqual(get(DATACITE + "?ok"), {"data": []})
+            with self.assertRaises(urllib.error.HTTPError) as error:
+                get(DATACITE + "?page=1")
+            error.exception.close()
+        self.assertEqual(asked, [DATACITE + "?ok", DATACITE + "?page=1"])
 
 
 if __name__ == "__main__":

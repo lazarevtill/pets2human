@@ -28,9 +28,17 @@ def datacite_query(species):
     return f"titles.title:{ANIMAL[species]} AND (titles.title:{SOUND} OR descriptions.description:{SOUND})"
 
 
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args):
+        return None  # urllib then raises HTTPError, so only the address that was checked is ever read
+
+
+OPENER = urllib.request.build_opener(NoRedirect)
+
+
 def get(url):
     request = urllib.request.Request(url, headers={"User-Agent": "source-search"})
-    with urllib.request.urlopen(request, timeout=60) as reply:
+    with OPENER.open(request, timeout=60) as reply:
         return json.load(reply)
 
 
