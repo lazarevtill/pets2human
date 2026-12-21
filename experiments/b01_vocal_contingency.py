@@ -52,9 +52,14 @@ def bouts(events):
 def verdict(adjusted_p, interval):
     """adjusted_p is the Holm-adjusted p over the program's five primary tests."""
     if adjusted_p < 0.05:
-        return "supported within scope: dog starts " + ("sooner" if interval[0] > 1 else "later")
+        low, high = interval
+        if low is not None and low > 1:
+            return "supported within scope: dog starts sooner"
+        if high is not None and high < 1:
+            return "supported within scope: dog starts later"
+        return "inconclusive"
     if None not in interval and interval[0] > 0.8 and interval[1] < 1.25:
-        return "contradicted: no change of 20% or more"
+        return "contradicted: interval inside the 0.8 to 1.25 margin"
     return "inconclusive"
 
 
@@ -101,6 +106,25 @@ def load(folder, part, layer="SecondLayer"):
     return dogs
 
 
+def eligible_cues(human, dog, seconds, shift, quiet=QUIET):
+    """Select cue offsets using only session limits and silence through the dead time.
+
+    Inputs are two-column bout arrays. The second result counts dog starts through
+    each cutoff, so scoring can find the next onset without repeating this search.
+    """
+    start, end = [(human[:, i, None] + shift).ravel() for i in (0, 1)]
+    done = np.searchsorted(dog[:, 0], end + DEAD, side="right")
+    last_end = np.r_[-np.inf, dog[:, 1]][done]
+    ok = (start >= quiet) & (end + END <= seconds) & (last_end <= start - quiet)
+    return end[ok], done[ok]
+
+
+def cue_count(human, dog, seconds):
+    """Count unshifted cues without looking up responses or building a baseline."""
+    human, dog = [np.asarray(b, float).reshape(-1, 2) for b in (human, dog)]
+    return len(eligible_cues(human, dog, seconds, 0.0)[0])
+
+
 def look(human, dog, seconds, shift, quiet=QUIET, voice_free=True):
     """Dog onsets and dog-silent seconds after each human bout moved by each shift.
 
@@ -109,17 +133,14 @@ def look(human, dog, seconds, shift, quiet=QUIET, voice_free=True):
     exposure, because a voice can hide a dog sound.
     """
     human, dog = [np.array(b, float).reshape(-1, 2) for b in (human, dog)]
-    start, end = [(human[:, i, None] + shift).ravel() for i in (0, 1)]
-    done = np.searchsorted(dog[:, 0], end + DEAD, side="right")
-    last_end, onset = np.r_[-np.inf, dog[:, 1]][done], np.r_[dog[:, 0], np.inf][done]
-    ok = (start >= quiet) & (end + END <= seconds) & (last_end <= start - quiet)
-    end, onset, voice = end[ok], onset[ok], human + [0, DEAD]
+    end, done = eligible_cues(human, dog, seconds, shift, quiet)
+    onset, voice = np.r_[dog[:, 0], np.inf][done], human + [0, DEAD]
     knots = np.r_[0, voice.ravel(), 1e6]
     free = np.diff(knots) * (np.arange(len(knots) - 1) % 2 == 0) if voice_free else np.diff(knots)
     clock = lambda t: np.interp(t, knots, np.r_[0, np.cumsum(free)])
     audible = onset >= np.r_[-np.inf, voice[:, 1]][np.searchsorted(voice[:, 0], onset, side="right")]
     hit = (onset <= end + END) & (audible | (not voice_free))
-    return hit.sum(), (clock(np.minimum(onset, end + END)) - clock(end + DEAD)).sum(), ok.sum()
+    return hit.sum(), (clock(np.minimum(onset, end + END)) - clock(end + DEAD)).sum(), len(end)
 
 
 def table(dogs, **options):
@@ -164,13 +185,13 @@ def run(folder, part, support=False):
     dogs = load(folder, part)
     order = sorted(dogs, key=lambda k: -sum(len(h) + len(d) for h, d, _ in dogs[k]))
     data = [dogs[k] for k in order]
-    primary = table(data)
-    cues = primary[:, 4].astype(int)
+    cues = np.array([sum(cue_count(*session) for session in sessions) for sessions in data])
     out = {"part": part, "dogs": len(data), "sessions": sum(map(len, data)),
            "human_bouts": sum(len(h) for d in data for h, _, _ in d), "usable_cues": int(cues.sum()),
            "usable_cues_per_dog": {f"D{i + 1:02d}": int(c) for i, c in enumerate(cues)}}
     if support:
         return out
+    primary = table(data)
     first = load(folder, part, "FirstLayer")
     return {**out, "primary": report(primary),
             "per_dog_onsets_and_expected": {

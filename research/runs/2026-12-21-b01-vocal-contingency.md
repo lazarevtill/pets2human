@@ -1,12 +1,12 @@
 # Run: B01 · does a silent dog start a sound sooner or later after a human voice stops?
 
-- Status: **blocked by support**. The test is designed and checked, and was deliberately not scored:
-  12 dogs with 134 usable moments would miss a doubling of the dog's response more often than not
+- Status: **blocked by support**. No primary test was performed on the reserved dogs.
+  With 134 usable moments, simulations missed a doubling more often than they detected it.
 - Species and scope: dogs; one lab; dog–human play; the recipient is the dog
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
   (Opus 5.5) acts as data steward and analyst
 - Date: 2026-12-21. Runtime: Python 3.13, [pinned package](../../experiments/b01_vocal_contingency_requirements.txt)
-- Command: `python -m experiments.b01_vocal_contingency DATA_DIR --part reserved`
+- Command: `python -m experiments.b01_vocal_contingency DATA_DIR --part reserved --support`
 
 ## Plan
 
@@ -139,9 +139,9 @@ and each party's own rhythm are set from the explored dogs. "Strict" is p < 0.01
 
 ### Checked against the reserved dogs
 
-The table above assumes 77 to 90 usable moments. Before closing this direction, the coordinating
-agent ran `--support`, which counts usable moments in the reserved sessions and reads no
-response. The real number is higher: **134, from 9 dogs**, and 6 of them have eight or more. An earlier
+The table above assumes 77 to 90 usable moments. The coordinating agent ran `--support`
+to count usable moments in the reserved sessions. The real number is higher at
+**134, from 9 dogs**, and 6 of them have eight or more. An earlier
 draft called the simulated power "likely optimistic"; that was wrong. With simulated moments
 [matched to the real count](../../experiments/b01_vocal_contingency_support_power.py) (300 studies per row):
 
@@ -155,17 +155,23 @@ draft called the simulated power "likely optimistic"; that was wrong. With simul
 More silence would not fix it: at about 200 and 260 moments a doubling is still found only 40% and
 38% of the time. The limit is the number of dogs.
 
-**Decision: not scored.** A plausible effect, up to a doubling, would be missed more often than found.
-If it were found, its size would be hard to trust. Keeping the sessions unscored for this question
-costs nothing and leaves the plan usable. Not scoring is not evidence that dogs do or do not respond. The
-program's correction family stays at five tests, which is stricter for the other four.
+**Decision.** Stop before estimating the rate ratio or running the primary test. Simulated studies
+missed a doubling more often than they detected it. This gives no evidence about whether dogs
+respond. The correction family stays at five tests, which is stricter for the other four.
+
+**Correction during review.** At `6de74c9`, the support command printed only counts of
+eligible cues, but internally built the full table of onsets and exposure at actual and shifted
+times. It returned before calculating the effect, interval or p-value. The corrected command
+checks silence through 0.2 seconds after each cue and session length, then stops before looking
+up the next onset. A regression test fails if this path calls either scoring function.
+Use fresh groups for a confirmatory study.
 
 ## Already inspected
 
 - *Explored dogs:* everything, including lag profiles and a rate ratio in both directions. This exact statistic: 23
   onsets, R = 1.13, no interval possible with four contributing dogs.
-- *Reserved dogs:* session lengths, label counts by type, and the number of usable moments per dog. No
-  response was looked up.
+- *Reserved dogs:* session lengths, label counts by type and usable moments per dog were inspected.
+  The original support command also computed response counts internally as documented above.
 - *PR #7:* only its plan as first committed. It scores the opposite direction on all 17 dogs,
   including the reserved ones, and its before-call control touches this outcome. No later commit,
   result or comment was read.
@@ -207,7 +213,9 @@ program's correction family stays at five tests, which is stricter for the other
 pip install -r experiments/b01_vocal_contingency_requirements.txt
 python -m unittest discover -s tests
 python -m experiments.b01_vocal_contingency_simulation 1200
+python -m experiments.b01_vocal_contingency_support_power
 python -m experiments.b01_vocal_contingency DATA_DIR --part explored
+python -m experiments.b01_vocal_contingency DATA_DIR --part reserved --support
 ```
 
 DATA_DIR holds the release's metadata table, saved as `meta.csv`, and the unpacked annotation archive.
@@ -218,7 +226,11 @@ Keep it outside Git.
 - Track B01; parent: [recipient response](../../theories/current/recipient-response.md); sibling: PR #7
 - Track owner: @lazarevtill. Data steward and analyst: Claude Code (Opus 5.5), one agent in both roles
 - [PR #13](https://github.com/lazarevtill/pets2human/pull/13). A coordinating agent reviewed the plan, corrected the
-  power statement and decided not to score. No independent agent or person has checked this record.
+  power statement and decided against running the primary test.
+- Maintainer check: an independent interval-overlap count and the corrected support command
+  agreed on all 12 per-dog counts. The 22 reserved sessions had 316 human bouts and 134 eligible
+  cues. Replaying 300 synthetic studies with a doubled rate (bout share 0.25) reproduced
+  122 detections at 0.05 and 37 at 0.01. No new animal responses were scored in review.
 - What would unblock it: the same kind of annotated play recordings from about 48 dogs, with speaker
   identity marked.
 - Records: [log](../../LOG.md), [sources](../../SOURCES.md), [discovery review](../../DISCOVERY_REVIEWS.md).

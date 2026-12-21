@@ -3,6 +3,7 @@ import random
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from experiments import b01_vocal_contingency as b01
 from experiments import b01_vocal_contingency_simulation as sim
@@ -24,6 +25,9 @@ class PlanRulesTest(unittest.TestCase):
     def test_verdict(self):
         self.assertTrue(b01.verdict(.04, (1.1, 2)).endswith("sooner"))
         self.assertTrue(b01.verdict(.04, (.4, .9)).endswith("later"))
+        self.assertTrue(b01.verdict(.04, (None, .9)).endswith("later"))
+        self.assertTrue(b01.verdict(.04, (1.1, None)).endswith("sooner"))
+        self.assertEqual(b01.verdict(.04, (None, None)), "inconclusive")
         self.assertEqual(b01.verdict(.06, (1.1, 2)), "inconclusive")  # lost to Holm
         self.assertTrue(b01.verdict(.9, (.9, 1.2)).startswith("contradicted"))
         self.assertEqual(b01.verdict(.9, (None, 1.2)), "inconclusive")
@@ -33,6 +37,15 @@ class PlanRulesTest(unittest.TestCase):
 class EstimatorTest(unittest.TestCase):
     def look(self, human, dog, **options):
         return [round(float(v), 6) for v in b01.look(human, dog, 100, b01.np.zeros(1), **options)]
+
+    def test_cue_count_uses_only_session_limits_and_silence_through_dead_time(self):
+        human = [[1, 2]]
+        self.assertEqual(b01.cue_count([], [], 4), 0)
+        self.assertEqual(b01.cue_count(human, [], 4), 1)
+        self.assertEqual(b01.cue_count(human, [], 3.99), 0)
+        self.assertEqual(b01.cue_count([[.99, 2]], [], 4), 0)
+        self.assertEqual(b01.cue_count(human, [[2.2, 3]], 4), 0)
+        self.assertEqual(b01.cue_count(human, [[2.201, 3]], 4), 1)
 
     def test_resumed_and_running_sounds_are_not_responses(self):
         human = [[10, 11], [20, 21], [30, 31], [40, 41]]
@@ -76,7 +89,9 @@ class EstimatorTest(unittest.TestCase):
             self.assertEqual((result["dogs"], result["sessions"]), (7, 7))
             self.assertEqual(result["primary"], result["secondary"]["first_layer_labels"])
             self.assertEqual(b01.run(root, "explored")["sessions"], 4)
-            support = b01.run(root, "reserved", support=True)
+            with patch.object(b01, "table", side_effect=AssertionError("computed outcome table")), \
+                    patch.object(b01, "look", side_effect=AssertionError("looked up a response")):
+                support = b01.run(root, "reserved", support=True)
             self.assertEqual(support["usable_cues"], result["primary"]["cues"])
             self.assertFalse({"primary", "secondary", "per_dog_onsets_and_expected"} & set(support))
             for secret in ("SECRET", "NAME", "2000-01"):
