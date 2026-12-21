@@ -1,3 +1,5 @@
+import hashlib
+import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -7,6 +9,30 @@ from experiments import dogspeak_split_audit as d
 
 
 class SamplingTest(unittest.TestCase):
+    def test_listing_is_pinned_even_when_the_cached_names_match(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            saved = root / "files.csv"
+            saved.write_text("b,second,4\na,first,3\n")
+            digest = hashlib.sha256(b"a\tfirst\t3\nb\tsecond\t4\n").hexdigest()
+            with mock.patch.object(d, "LISTING_SHA256", digest):
+                self.assertEqual(len(d.listing(root)), 2)
+                saved.write_text("a,first,3\nb,first,4\n")
+                with self.assertRaisesRegex(ValueError, "pinned release"):
+                    d.listing(root)
+
+    def test_substitution_stops_admission_before_decoding(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "clips").mkdir()
+            (root / "clips" / "example").write_bytes(b"changed")
+            rows = [{"dog_id": "test", "filename": "example"}]
+            with mock.patch.object(d, "metadata", return_value=rows), \
+                    mock.patch.object(d, "CLIPS", 1), mock.patch.object(d, "read") as decode:
+                with self.assertRaisesRegex(ValueError, "pinned release"):
+                    d.admit(root)
+                decode.assert_not_called()
+
     def test_sample_is_capped_repeatable_and_skips_small_dogs(self):
         rows = [{"dog_id": f"dog_{dog}", "filename": f"{i}_husky_M_dog_{dog}.wav"}
                 for dog, n in ((1, 19), (2, 20), (3, 500)) for i in range(n)]

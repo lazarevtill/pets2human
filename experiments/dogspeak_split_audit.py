@@ -38,6 +38,9 @@ except ImportError:  # the other steps and the offline CI need no third-party pa
 
 REVISION = "34c9047dcff6744700ce772d6acb313884ba8b14"
 METADATA_SHA256 = "558bcba08d3fd4f21a89a1e7e8be2937637a5826cf59b37886c914453bb6ef05"
+# Derived from the pinned release tree. The sample includes spares before exclusions.
+LISTING_SHA256 = "1de2d72c123ce5d7a1efcead60b476b6f40243d601a1caf47834518d7876595e"
+CANDIDATES_SHA256 = "860cd77f6f842e2e0ede1deba76dc686275b5789a63a1b14fde9bd66c0602b11"
 SOURCE = f"https://huggingface.co/datasets/ArlingtonCL2/DogSpeak_Dataset/resolve/{REVISION}/"
 TREE = ("https://huggingface.co/api/datasets/ArlingtonCL2/DogSpeak_Dataset/tree/"
         f"{REVISION}/dogspeak_released")
@@ -97,6 +100,15 @@ def fetch(folder):
     return {"clips_present": len(names)}
 
 
+def require_digest(rows, expected):
+    """Hash sorted, tab-separated rows with LF endings, without printing identifiers."""
+    digest = hashlib.sha256()
+    for row in sorted(rows):
+        digest.update(("\t".join(map(str, row)) + "\n").encode())
+    if digest.hexdigest() != expected:
+        raise ValueError("file listing or sampled clips differ from the pinned release")
+
+
 def listing(folder):
     """Published SHA-256 and size of every clip, read from the file listing, not the audio."""
     saved = folder / "files.csv"
@@ -116,7 +128,9 @@ def listing(folder):
         with saved.open("w", newline="") as stream:
             csv.writer(stream).writerows(files)
     with saved.open(newline="") as stream:
-        return [(name, digest, int(size)) for name, digest, size in csv.reader(stream)]
+        files = [(name, digest, int(size)) for name, digest, size in csv.reader(stream)]
+    require_digest(files, LISTING_SHA256)
+    return files
 
 
 def copies(rows, files):
@@ -153,8 +167,11 @@ def read(path):
 def admit(folder):
     """First CLIPS usable clips per dog: long enough, not silent, PCM unique in the sample."""
     chosen = sample(metadata(folder))
-    pcm = {r["filename"]: read(folder / "clips" / r["filename"])
-           for clips in chosen.values() for r in clips}
+    names = [r["filename"] for clips in chosen.values() for r in clips]
+    clips_dir = folder / "clips"
+    require_digest(((n, hashlib.sha256((clips_dir / n).read_bytes()).hexdigest()) for n in names),
+                   CANDIDATES_SHA256)
+    pcm = {n: read(clips_dir / n) for n in names}
     copies, dropped, rows = Counter(pcm.values()), Counter(), []
     for dog, clips in chosen.items():
         good = []

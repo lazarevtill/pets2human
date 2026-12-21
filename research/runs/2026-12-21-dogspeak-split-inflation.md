@@ -139,11 +139,10 @@ of at least 0.2 s.
 | shared between dogs of different breeds, and of different sexes | 2 sounds |
 | most dogs on one sound | **8 dogs, all five breeds, both sexes** |
 
-One 1.66 s recording cannot come from eight dogs, so at least seven of the eight dog labels are
-wrong. The labels split across five breeds and evenly by sex, so at least five breed labels and four
-sex labels are wrong too. The paper calls the dog IDs "guaranteed" because each channel shows one
-dog; this sound is a counterexample. A stock sound effect would explain it, but that was not checked. Exact
-copies are rare (13 of 77,202 clips between dogs), so they cannot explain a large split gap.
+One 1.66 s recording appears under eight dog IDs spanning five breeds and both sexes.
+If the recording contains a single dog, at least seven dog labels for that recording are wrong.
+The repeated files cannot establish which dog made the sound. A stock sound effect is another
+untested explanation. The split test excludes exact PCM copies among the sampled candidates.
 Re-encoded copies are not counted; the near-copy search suggests more exist. A separate script
 recounted the table from the saved listing and agreed. That is a self-check.
 
@@ -201,6 +200,26 @@ held-out p = 0.005. The same agent wrote it, so this is a self-check on the same
 **Fits outside the scoring run.** While the run was in progress, a timing script fitted each of the
 three models for one fold draw on the real clips. It printed only durations. No score was seen and
 nothing was changed.
+
+### Maintainer verification
+
+The pinned metadata and public file listing reproduced all 77,202 entries and the three
+cross-dog groups of identical files. The seeded selection produced 3,344 candidates. Applying
+the file-size threshold and exact-file exclusions to that listing gave the reported class
+totals for 126 dogs and 2,520 clips. Metadata alone cannot check silent audio or PCM equality
+across files with different headers.
+
+The rounded confusion matrix above gives approximately 0.431 macro-F1. The reported arm
+means differ by 0.068. The contributor's second implementation agreed on the direction
+and approximate gap. Review covered the metadata, aggregates, split logic and synthetic
+tests. It did not repeat the audio fits, bootstrap or permutations.
+
+After scoring, the reader gained two input checks. The `copies` command checks the sorted
+listing of file name, object digest and byte size. Before decoding, `audit` and `score`
+check the sorted candidate names and SHA-256 file digests against the release. Both
+checks hash tab-separated UTF-8 rows with LF endings. The expected digests are in
+[the reader](../../experiments/dogspeak_split_audit.py). These checks protect future
+replays. They cannot verify a prior local cache retroactively.
 
 ## Limits
 
