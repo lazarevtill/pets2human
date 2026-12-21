@@ -8,5 +8,5 @@ play; no intent labels. See [S02](../../SOURCES.md) and the [dog track](../../re
 
 **Tests so far.** [Two energy rules](../../research/runs/2026-12-21-d01-pant-boundaries.md) matched almost no
 pants within 100 ms. [The first annotation pass](../../research/runs/2026-12-21-d01-annotation-agreement.md)
-does not meet that rule either: mean dog F1 0.25 against the reviewed layer. Report that human score beside any
-detector, and settle first whether the unit is a single pant or a bout.
+matches only 221 of 857 reviewed pants under that rule (mean dog F1 0.25). Report that score beside any
+detector as a reference, not a ceiling, and settle first whether the unit is a single pant or a bout.

@@ -1,6 +1,7 @@
 # Run: do two annotation passes agree on where a dog's pants start and end?
 
-- Status: **contradicted within scope**: the first annotation pass does not meet D01's 100 ms rule
+- Status: **contradicted within scope**: the first annotation pass does not reproduce the reviewed pants under
+  D01's 100 ms rule
   (plan frozen in `303c410`, Amendment 1 in `ad7cf37`, reserved dogs scored once)
 - Species and scope: dogs; S02 only; young dogs playing with a familiar person in one laboratory
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5)
@@ -128,13 +129,16 @@ verdict is therefore expected to be "contradicted".
 
 ## Results · 2026-12-21
 
-**At 100 ms, the first pass matched 221 of 857 reviewed pants. Mean dog F1 was 0.25 (95% interval 0.18 to
-0.31), so D01's rule is stricter than these annotators can meet.** The value stays between 0.23 and 0.27
+**The first annotation pass did not reproduce the expert-reviewed pants under D01's rule: it matched 221 of 857,
+mean dog F1 0.25 (95% interval 0.18 to 0.31).** Most of the gap is not fine timing: 379 pants (44%) were cut or
+joined differently, labelled as another sound, or missing from the first pass, and 257 (30%) had an edge moved by
+more than 100 ms. This does not show how precise people *can* be (see Limits). The value stays between 0.23 and 0.27
 whichever date is left out. By dog it runs from 0.00 to 0.41, so no dog reached 1/2.
 
 **Disagreement alone does not explain D01's result.** The lower bound, 0.18, is far above the planned 0.04.
-D01's better detector scored 0.004 on the same dogs, about 2% of what the first pass reached. The rule was too
-strict, and the detectors were also poor.
+D01's better detector scored 0.004 on the same dogs, about 2% of what the first pass reached. The first pass has
+a head start, because the reviewer left both edges untouched in 83 of the 221 matches. Without those, 138 of 857
+pants (16%) still match, against 17 (2%) for the detector.
 
 | Scoring rule (12 dogs, 22 sessions) | Mean dog F1 (95% interval) | Shifted copy |
 | --- | --- | --- |
@@ -167,8 +171,8 @@ Joining pants less than 1 s apart gives 0.22 (0.16 to 0.28).
 
 - Edges are the smaller problem. Where the two passes marked the same single pant, 67% of starts and
   68% of ends were within 100 ms. The larger problem is what counts as one pant, and whether it is a pant.
-- The unit differs most in one dog: the first pass marked 206 pants, the reviewer 11 long bouts. That dog
-  scores 0 at 100 ms, although the shared pant time is 0.84.
+- The unit differs most in one dog, where the first pass marked far more, shorter pants than the reviewer. That
+  dog scores 0 at 100 ms, although the shared pant time is 0.84.
 - In 83 pants the reviewer left both edges untouched. They make up 38% of the 221 matches.
 
 ### Checks
@@ -178,15 +182,17 @@ Joining pants less than 1 s apart gives 0.22 (0.16 to 0.28).
   221 of 857 matches, the same means (0.2496 at 100 ms, 0.5065 at 1 s, 0.736 and 0.556 for time) and an
   interval of 0.18 to 0.31. Same data and same agent, so this checks the arithmetic, not the finding.
 - **After scoring, exploratory.** The two lowest dogs (0.00 and 0.02) were inspected for a file mix-up. The
-  first is the 206-against-11 case. In the second, 45 of 57 pants were cut, joined, relabelled or
+  first is the dog with a different unit, above. In the second, 45 of 57 pants were cut, joined, relabelled or
   marked only by the reviewer. Without
   them the mean is 0.30, still far below 1/2.
 - Eleven synthetic tests cover the matching, controls, change labels and verdict.
 
 ### Limits
 
-- **Not independent.** The reviewer edited the first pass. Two people working separately would probably
-  agree less, but this release cannot show it.
+- **A draft against its correction, not two judges.** The plan called low agreement informative because the
+  reviewer started from the first pass, which pulls agreement up. It overlooked that mistakes in the draft pull it
+  down. So this cannot tell a hard task from a weak draft, and two careful experts working separately could agree
+  more or less than this.
 - **Few people.** One reviewer and three first-pass annotators, one of whom made 15 of the 22 reserved sessions.
   Another team with a stricter definition of a bout could do better.
 - The low result was expected from five explored dogs. The reserved dogs had been used by D01 and T-11 for
@@ -195,16 +201,16 @@ Joining pants less than 1 s apart gives 0.22 (0.16 to 0.28).
 
 ### What this changes
 
-- **For the next D01 test:** do not read a low 100 ms score as failure without the human score beside it. Report the
-  first pass on the same sessions as a reference (the table above), and subtract a shifted copy when scoring by time.
+- **For the next D01 test:** report the first pass on the same sessions beside any detector (the table above). It is
+  a reference point, not a ceiling. Subtract a shifted copy when scoring by time.
 - **Before that:** decide whether the unit is a single pant or a bout. The passes disagree on this more than on edges.
 - **For the translator:** pant *time* is something these annotators roughly share. Exact pant *events* are not, so a
   feature that depends on counting pants or timing their edges inherits this disagreement.
 
 **One next discriminating test.** The paper describes a second expert who annotated 20% of the recordings
 independently, but those files are not in the release. If the authors share them, run this harness on
-them against the reviewed layer. Agreement above 1/2 at 100 ms would overturn this result for
-trained experts. Contacting the authors is the maintainer's decision.
+them against the reviewed layer. Agreement above 1/2 at 100 ms would show that
+trained experts can meet the rule. Contacting the authors is the maintainer's decision.
 
 ## Reproduce
 
