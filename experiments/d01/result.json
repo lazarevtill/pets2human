@@ -1,0 +1,301 @@
+{
+  "sessions": 30,
+  "windows": 7361,
+  "max_cross_session_r": 0.981755,
+  "test": {
+    "paired_95_interval": [
+      -0.001752,
+      0.003213
+    ],
+    "omit_largest_dog": [
+      -0.000317,
+      0.000248
+    ],
+    "omit_largest_date": [
+      0.000792
+    ],
+    "dogs_with_band_gain": 3,
+    "dogs_tied": 5,
+    "dogs": [
+      {
+        "broadband": {
+          "tp": 0,
+          "fp": 582,
+          "fn": 11,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "band": {
+          "tp": 0,
+          "fp": 592,
+          "fn": 11,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      {
+        "broadband": {
+          "tp": 0,
+          "fp": 359,
+          "fn": 30,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "band": {
+          "tp": 0,
+          "fp": 399,
+          "fn": 30,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      {
+        "broadband": {
+          "tp": 1,
+          "fp": 212,
+          "fn": 30,
+          "precision": 0.004695,
+          "recall": 0.032258,
+          "f1": 0.008197
+        },
+        "band": {
+          "tp": 0,
+          "fp": 269,
+          "fn": 31,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      {
+        "broadband": {
+          "tp": 0,
+          "fp": 186,
+          "fn": 50,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "band": {
+          "tp": 0,
+          "fp": 228,
+          "fn": 50,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      {
+        "broadband": {
+          "tp": 0,
+          "fp": 257,
+          "fn": 57,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "band": {
+          "tp": 0,
+          "fp": 260,
+          "fn": 57,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      {
+        "broadband": {
+          "tp": 1,
+          "fp": 317,
+          "fn": 65,
+          "precision": 0.003145,
+          "recall": 0.015152,
+          "f1": 0.005208
+        },
+        "band": {
+          "tp": 2,
+          "fp": 420,
+          "fn": 64,
+          "precision": 0.004739,
+          "recall": 0.030303,
+          "f1": 0.008197
+        }
+      },
+      {
+        "broadband": {
+          "tp": 1,
+          "fp": 395,
+          "fn": 68,
+          "precision": 0.002525,
+          "recall": 0.014493,
+          "f1": 0.004301
+        },
+        "band": {
+          "tp": 1,
+          "fp": 412,
+          "fn": 68,
+          "precision": 0.002421,
+          "recall": 0.014493,
+          "f1": 0.004149
+        }
+      },
+      {
+        "broadband": {
+          "tp": 2,
+          "fp": 542,
+          "fn": 90,
+          "precision": 0.003676,
+          "recall": 0.021739,
+          "f1": 0.006289
+        },
+        "band": {
+          "tp": 2,
+          "fp": 622,
+          "fn": 90,
+          "precision": 0.003205,
+          "recall": 0.021739,
+          "f1": 0.005587
+        }
+      },
+      {
+        "broadband": {
+          "tp": 1,
+          "fp": 332,
+          "fn": 96,
+          "precision": 0.003003,
+          "recall": 0.010309,
+          "f1": 0.004651
+        },
+        "band": {
+          "tp": 3,
+          "fp": 412,
+          "fn": 94,
+          "precision": 0.007229,
+          "recall": 0.030928,
+          "f1": 0.011719
+        }
+      },
+      {
+        "broadband": {
+          "tp": 1,
+          "fp": 334,
+          "fn": 109,
+          "precision": 0.002985,
+          "recall": 0.009091,
+          "f1": 0.004494
+        },
+        "band": {
+          "tp": 0,
+          "fp": 385,
+          "fn": 110,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      {
+        "broadband": {
+          "tp": 0,
+          "fp": 239,
+          "fn": 122,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "band": {
+          "tp": 0,
+          "fp": 472,
+          "fn": 122,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        }
+      },
+      {
+        "broadband": {
+          "tp": 5,
+          "fp": 710,
+          "fn": 117,
+          "precision": 0.006993,
+          "recall": 0.040984,
+          "f1": 0.011947
+        },
+        "band": {
+          "tp": 9,
+          "fp": 860,
+          "fn": 113,
+          "precision": 0.010357,
+          "recall": 0.07377,
+          "f1": 0.018163
+        }
+      }
+    ],
+    "primary": {
+      "mean_paired_gain": 0.000227,
+      "broadband": {
+        "tp": 12,
+        "fp": 4465,
+        "fn": 845,
+        "precision": 0.00268,
+        "recall": 0.014002,
+        "f1": 0.004499,
+        "mean_dog_f1": 0.003757
+      },
+      "band": {
+        "tp": 17,
+        "fp": 5331,
+        "fn": 840,
+        "precision": 0.003179,
+        "recall": 0.019837,
+        "f1": 0.005479,
+        "mean_dog_f1": 0.003985
+      }
+    },
+    "shifted": {
+      "mean_paired_gain": -0.002397,
+      "broadband": {
+        "tp": 11,
+        "fp": 4466,
+        "fn": 846,
+        "precision": 0.002457,
+        "recall": 0.012835,
+        "f1": 0.004124,
+        "mean_dog_f1": 0.003873
+      },
+      "band": {
+        "tp": 6,
+        "fp": 5343,
+        "fn": 851,
+        "precision": 0.001122,
+        "recall": 0.007001,
+        "f1": 0.001934,
+        "mean_dog_f1": 0.001476
+      }
+    },
+    "without_human": {
+      "mean_paired_gain": 0.000211,
+      "broadband": {
+        "tp": 11,
+        "fp": 3867,
+        "fn": 741,
+        "precision": 0.002837,
+        "recall": 0.014628,
+        "f1": 0.004752,
+        "mean_dog_f1": 0.00431
+      },
+      "band": {
+        "tp": 16,
+        "fp": 4679,
+        "fn": 736,
+        "precision": 0.003408,
+        "recall": 0.021277,
+        "f1": 0.005875,
+        "mean_dog_f1": 0.004521
+      }
+    }
+  }
+}
