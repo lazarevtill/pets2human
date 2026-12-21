@@ -130,6 +130,54 @@ calculation on them unchanged, with the same interval rule: 34 homes are enough 
 at or below 34. With 11 homes in the pilot that takes an observed spread of about 0.11 or less. A spread near 0.26 would mean that version is no
 easier to test per home. This reuses spent recordings, so it can only plan a study.
 
+## Amendment 1 · 2026-12-21, plan written before any score per home was computed
+
+**Why.** The next test above needs C01's model refitted, which the first plan ruled out. The owner has now approved that
+refit. The first plan and its result stand unchanged.
+
+**Question.** Is C01 easier to repeat when each cat's mean is removed from the sound features?
+
+**Claim under test.** *With each cat's mean removed, 34 new homes give at least an 80% chance of detecting a 10-point advantage.*
+Thirty-four is the size of the audit's best candidate collection.
+
+**Input.** The 439 CatMeows 1.0.2 clips C01 admitted ([S03](../../SOURCES.md#source-ledger), CC BY-NC 4.0), checked by C01's own
+digest. All are spent: C01 scored them many times. Nothing here can confirm anything about cats.
+
+**Method.** C01's features, model, scaling and one-home-out folds, unchanged. The only change is the one its checker used: in both
+arms, subtract from every feature that cat's average over all its clips. This uses the held-out cats' own clips without their labels.
+Then the primary calculation above, unchanged, on the new counts per home. Nothing is tuned.
+
+**Must hold first.** The pooled scores must match C01's published ones for this version (0.455 vocal, 0.407 background) and for the
+frozen one (its JSON). Otherwise stop.
+
+| Interval for the homes needed | Verdict on "34 homes are enough" |
+| --- | --- |
+| Lower end above 34 (a spread of about 0.29 or more) | **Contradicted** |
+| Upper end at or below 34 (about 0.115 or less) | **Supported** |
+| Otherwise | Inconclusive |
+
+**This published rule can hardly return "supported".** Clip-count noise alone would give a spread near 0.18 in homes this unequal,
+if the arms were independent (two homes have 5 clips each). I noticed that only now. The rule stays, because changing it
+after publishing it would be worse, but an inconclusive verdict must not be read as "34 might do".
+
+**Also reported, whatever it shows**
+
+1. *Do the two versions differ in spread?* Both are scored on the same 11 homes, so their spreads are compared as a pair
+   (Pitman–Morgan test, two-sided 0.05). With 11 homes only a large difference would show.
+2. *Shared training homes* (raised in review). Leave out one home entirely, refit everything on the other ten, and take the mean
+   advantage; do this for each home. The jackknife spread of those means includes retraining. With no retraining effect it equals the
+   plain spread. Reported for both versions, with the homes needed at that spread. No verdict depends on it.
+3. The first plan's checks 1 to 4 for the new counts, and the average advantage per home with its interval.
+
+**Rival explanations.** A smaller spread may mean only that the centred model guesses more evenly, not that it hears more, so
+accuracy per arm is shown too. Three of the 21 cats (32 clips) were recorded in one situation only; removing their mean also
+removes what that situation did to the sound.
+
+**Already seen.** The pooled scores and interval of this version, from which check 5 above gave about 14 homes on macro-F1; the clips
+per home and situation. **Not seen:** any score per home for this version, or any jackknife figure.
+
+**Stop.** One run of the published script, then a second route with C01's independent checker code. Output is aggregate only.
+
 ## Reproduce
 
 ```sh
