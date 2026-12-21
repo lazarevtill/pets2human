@@ -3,7 +3,7 @@
 - Status: **blocked**. No clip was played, decoded or scored. This record is a source audit.
 - Species and scope: cats; the public recordings of van Toor, Qazi and Paladini (2025)
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
-  (Opus 5.5) acted as data steward; no independent check yet
+  (Opus 5.5) acted as data steward. See the separate checks under Handoffs below.
 - Date: 2026-12-21. Runtime: Python 3.11 and 3.13, standard library only
 - Command: `python -m experiments.cat_identity_replication TREE.json` (the script's header says
   how to get `TREE.json`)
@@ -73,8 +73,8 @@ the audio stays unused until this is settled.
 Whether scraps of background survive inside the clips was not checked, because that needs the
 audio. No label marks them.
 
-This control cannot be skipped. Each cat here comes with its own home and phone, so a stable room
-or phone sound would look exactly like a stable voice.
+This control cannot be skipped. Most candidate cats have distinct contributor numbers. A stable room
+or phone sound could therefore look like a stable voice. Actual homes and phones are unverified.
 
 ### 3. No recording has a date
 
@@ -183,4 +183,7 @@ column.
 - Track owner: @lazarevtill. Data steward: Claude Code (Opus 5.5). Checker:
   a coordinating agent checked the consent wording against the paper and reran the counts; the
   Freesound license counts were not independently repeated.
+- Maintainer replay: the pinned Git tree reproduced the listing digest and counts, including
+  112 codes, 23 candidates, 240 clips and 86 recordings. This replay used only the public
+  listing. It did not repeat the header, tag or Freesound checks or score any audio.
 - Unresolved: contact with either group of authors, which is the owner's decision.
