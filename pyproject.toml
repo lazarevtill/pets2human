@@ -1,6 +1,16 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "pets2human"
 version = "0.1.0"
 description = "Offline audio benchmark starter; generated fixtures are not animal evidence."
 requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = []
+
+[tool.setuptools]
+packages = ["pets2human"]
+include-package-data = false

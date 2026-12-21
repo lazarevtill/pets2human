@@ -48,7 +48,7 @@ The [first CatMeows test](research/runs/2026-12-21-c01-household-handle-control.
 
 | Evidence stage | Repository status |
 | --- | --- |
-| Detect a vocal event reliably | [D01](research/runs/2026-12-21-d01-pant-boundaries.md) matched 12 and 17 of 857 annotated pant events on held-out dogs. Both energy rules had under 2% recall. |
+| Detect a vocal event reliably | [D01](research/runs/2026-12-21-d01-pant-boundaries.md) matched 12 and 17 of 857 annotated pant events on held-out dogs. Both energy rules had under 2% recall. Under the same rule, the first human annotation pass matched [221 of 857](research/runs/2026-12-21-d01-annotation-agreement.md) of the expert-reviewed pants, often because the two passes differ on what counts as one pant. |
 | Generalize situational patterns to new households | [C01](research/runs/2026-12-21-c01-household-handle-control.md) is inconclusive. A test in new households remains open. |
 | Predict a recipient response beyond prior behavior | A [reanalysis of published playback trials](research/runs/2026-12-21-dog-call-reactions.md) found a larger difference in first moves across call types for the dog recordings. The result was uncertain when grouped by recording set. In [recorded play sessions](research/runs/2026-12-21-b01-play-human-response.md), annotated human sounds were no more likely after a dog’s call than at matched times. The test could miss infrequent replies or speech masked by the dog. |
 | Explain meaning or translate | Not established; classification alone cannot support this claim. |
@@ -85,4 +85,14 @@ Inspired by the open research format of [whales2human](https://github.com/DenisS
 
 ## Source use and credit
 
-Use materials only when the intended use is allowed by applicable law and by any terms that apply. Cite the original creators, link the source and applicable license or terms, and identify any changes. A citation does not grant permission to copy, redistribute, or relicense material. See [the source-use policy](SOURCES.md#source-use-and-attribution).
+The Python source archive includes the benchmark and source inventory. Open the
+[repository guide](https://github.com/lazarevtill/pets2human#readme) for the complete
+research records, contributor guides and illustrations.
+
+The [MIT license](LICENSE) covers this project's original software and accompanying documentation.
+Keep the copyright and permission notice with copies or substantial portions. Third-party data,
+publications and dependencies retain their own terms.
+
+Use the [offline inventory](docs/datasets.md#offline-source-inventory) to find prior
+examples, such as `python3 -m pets2human.reuse S03 1.0.2`. It provides references only.
+Check the exact input, purpose and output under the [source-use policy](SOURCES.md#source-use-and-attribution).
