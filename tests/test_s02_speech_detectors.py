@@ -1,4 +1,11 @@
+import contextlib
+import io
+import json
+import random
+import tempfile
 import unittest
+from pathlib import Path
+from unittest import mock
 
 try:
     import numpy as np
@@ -26,7 +33,23 @@ class SpeechDetectors(unittest.TestCase):
 
     def test_only_four_dates_are_explored(self):
         rows = [{"Recording_date": f"d{i:02}", "Audio_file": f"s{i}.wav", "ID_dog": str(i)} for i in range(17)]
-        self.assertEqual(len(det.explored(rows)), 4)
+        days = [r["Recording_date"] for r in rows]
+        random.Random(20261221).shuffle(days)
+        self.assertEqual({dog for _, dog in det.explored(rows)}, {str(int(day[1:])) for day in days[:4]})
+
+    def test_shares_count_moments_over_half(self):
+        scores = {(place, d): np.array([.4, .4, .6, .9]) for d in ("Silero", "YAMNet") for place in
+                  ("human, no dog sound", "human during a dog sound", "dog sound, no human", "silence")}
+        done = "dog", scores, {"dog sound, no human": [[0, 1]], "silence": [[.5, 1]]}
+        pool = mock.MagicMock()
+        pool.return_value.__enter__.return_value.map.return_value = [done]
+        with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()) as out, \
+                mock.patch.multiple(det, PINS={}, explored=lambda rows: [], Pool=pool):
+            Path(folder, "05").write_text("")
+            det.main(Path(folder))
+        result = json.loads(out.getvalue())
+        self.assertEqual(result["share_flagged"]["Silero: silence"]["pooled"], .5)  # the mean score is .575
+        self.assertEqual(result["planted_silero"]["silence"]["added_share"], .5)
 
 
 if __name__ == "__main__":

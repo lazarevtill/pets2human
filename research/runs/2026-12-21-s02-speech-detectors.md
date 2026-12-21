@@ -27,8 +27,8 @@ Software would be blind to those labels by design. This check asks whether it he
 - **A looser setting does not rescue it.** If 5% of the time without a person may be flagged by mistake, Silero finds
   23% of person time outside dog sounds and 42% during them; YAMNet finds
   41% and 48%.
-- **The dog's sound is not the main problem.** Each marked human sound was copied, at its own loudness, into other moments of the same
-  recording. Silero newly flagged 12% of the copies placed in dog sounds and 13% of those placed in quiet.
+- **The dog's sound is not the main problem.** The 128 stretches of human voice that were clear of dog sounds and at least 0.3 s long
+  were copied, at their own loudness, into other moments of the same recording; 80 of them come from one dog. Silero newly flagged 12% of the copies placed in dog sounds and 13% of those placed in quiet.
 - **It depends on the dog's session.** For the five dogs, Silero flags 47%, 20%, 9%, 0%, 1% of person time
   without a dog sound. One dog gives 61% of that time and another only 0.2 s, so the pooled figures lean on few dogs.
 
