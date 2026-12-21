@@ -101,8 +101,9 @@ of at least 0.2 s.
 | shared between dogs of different breeds, and of different sexes | 2 sounds |
 | most dogs on one sound | **8 dogs, all five breeds, both sexes** |
 
-One 1.66 s sound cannot come from eight dogs of five breeds, so most of those clips carry a wrong
-dog, breed and sex label. A stock sound effect would explain it, but that was not checked. Exact
+One 1.66 s recording cannot come from eight dogs, so at least seven of the eight dog labels are
+wrong. The labels split across five breeds and evenly by sex, so at least five breed labels and four
+sex labels are wrong too. A stock sound effect would explain it, but that was not checked. Exact
 copies are rare (13 of 77,202 clips between dogs), so they cannot explain a large split gap.
 Re-encoded copies are not counted; the near-copy search suggests more exist. A separate script
 recounted the table from the saved listing and agreed. That is a self-check.
@@ -110,3 +111,11 @@ recounted the table from the saved listing and agreed. That is a self-check.
 ## Results
 
 Not run.
+
+## Handoffs and track record
+
+- Track T-6, tests [H2](../../docs/protocol.md); frozen plan commit `c152405`; [PR #6](https://github.com/lazarevtill/pets2human/pull/6)
+- Owner @lazarevtill. Data steward and analyst: Claude Code (Opus 5.5). Checker: open; the copy
+  recount above is a self-check
+- Records: [log](../../LOG.md), [sources](../../SOURCES.md) S01 and S12,
+  [discovery review](../../DISCOVERY_REVIEWS.md) (no change proposed)

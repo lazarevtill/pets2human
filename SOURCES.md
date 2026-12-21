@@ -18,12 +18,13 @@ Check consent, privacy and animal-welfare requirements separately. Keep raw reco
 | 2026-12-21 | Repository setup | Track scoping only | S01–S05 cited for feasibility; no recordings fetched or tested. S06 informed repository workflow. |
 
 | 2026-12-21 | @lazarevtill · [PR #2](https://github.com/lazarevtill/pets2human/pull/2) | Source-use policy | S07 informs attribution fields; no new animal recordings used. |
+| 2026-12-21 | @lazarevtill, [PR #6](https://github.com/lazarevtill/pets2human/pull/6) | T-6, split inflation and release audit | S01 at `34c9047`: metadata and published checksums of all 77,202 clips; 3,344 clips downloaded for local, non-commercial analysis, 2,520 admitted. Basis: CC BY-NC-SA 4.0. Changes: counts only; no audio, file name or dog ID published. S12 cited for methods. |
 
 ## Source ledger
 
 | ID | Original credit and stable link | Material and terms |
 | --- | --- | --- |
-| S01 | Zhu and coauthors, [DogSpeak authors' release](https://huggingface.co/datasets/ArlingtonCL2/DogSpeak_Dataset) | Web bark sequences with identity and metadata, not situation labels. Dataset card CC BY-NC-SA 4.0; pin exact revision. |
+| S01 | Zhu and coauthors, [DogSpeak authors' release](https://huggingface.co/datasets/ArlingtonCL2/DogSpeak_Dataset) | Web bark sequences with identity and metadata, not situation labels. Dataset card CC BY-NC-SA 4.0; pin exact revision. Used in T-6 at revision `34c9047dcff6744700ce772d6acb313884ba8b14`. The clips come from YouTube and TikTok channels; the card does not document the channel owners' permission, so no audio is republished. |
 | S02 | Cuaya and coauthors, [annotated dog–human play recordings](https://www.nature.com/articles/s41597-026-09095-x) | Audio, video and labels from play; paper describes CC BY 4.0. Confirm archive-specific terms and exact version before use. |
 | S03 | Ludovico, Ntalampiras and coauthors, [CatMeows](https://doi.org/10.5281/zenodo.4008297) | Cat/owner/session metadata and recorded situations. Verify the release terms before downloading; no new recording interventions. |
 | S04 | Schötz, van de Weijer and Eklund, [context and cat meow prosody](https://doi.org/10.1016/j.applanim.2023.106146) | Research reference, not a reuse license for underlying audio. |
@@ -31,6 +32,7 @@ Check consent, privacy and animal-welfare requirements separately. Keep raw reco
 | S06 | DenisSergeevitch and contributors, [whales2human](https://github.com/DenisSergeevitch/whales2human) | Reference for the task queue, source and discovery records, and contributor/maintainer sequence. No whale recordings or results reused. |
 
 | S07 | Creative Commons community, [Creative Commons attribution guidance](https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution) | Reference for source, creator, license and modification notices; no text or media republished. |
+| S12 | Lekhak, Wang, Dang and Zhu, [DogSpeak paper](https://doi.org/10.1145/3746027.3758298), ACM Multimedia 2025 | How S01 was collected, denoised and split. Read as excerpts of the [author copy](https://kenzhu2000.github.io/papers/acmmm25-dogspeak.pdf); cited only, nothing reused. |
 
 For a new use, record the exact version/checksum, auditable subset identifier, relevant
 terms, collection and annotation credits, transform and role in the test. Link reused
