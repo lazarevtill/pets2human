@@ -92,7 +92,7 @@ above and one independent replay.
   edges found in another clip at r > 0.98, 16 of 20 were in the same household and same
   situation. This hints that some handles repeat within a session.
 - Published results on the same clips: 2019 class recalls of 93–100%
-  ([S07](https://doi.org/10.3390/ani9080543), split not checked here); cat-held-out accuracy of 0.49–0.60 against a
+  ([S08](https://doi.org/10.3390/ani9080543), split not checked here); cat-held-out accuracy of 0.49–0.60 against a
   0.50 majority ([MeowSense](https://github.com/sbor3937/MeowSense)); and, cat-held-out,
   65.9% for whole clips and 60.9% for the quietest 20% of each clip
   ([meow-decoder](https://github.com/ATHARV-IIT-BOMBAY/meow-decoder)). The last one makes the
@@ -213,6 +213,8 @@ Never commit the prediction files they write; those contain clip names.
 
 ## Handoffs and track record
 
+- Plan text since freezing: only the status line and one source label (S07 became S08, to avoid a
+  clash with PR #2) have changed.
 - Track C01; parent: [cat context transfer](../../theories/current/cat-context.md); plan commit
   `9e4c0ad`; [PR #1](https://github.com/lazarevtill/pets2human/pull/1)
 - Track owner: @lazarevtill. Data steward and analyst: Claude Code (Opus 5.5), one agent in both
