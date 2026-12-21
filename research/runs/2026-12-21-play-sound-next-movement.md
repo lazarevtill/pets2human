@@ -1,7 +1,7 @@
 # Run: can the type of a dog's play sound be tested against its next movement?
 
 - Status: **blocked** for growls and barks: too few of them. A wider comparison is possible but needs a person to check the video.
-- Species and scope: dogs; S02 only. Feasibility check on the five explored dogs and the printed totals. No label, sound or video of the 12 reserved dogs was read.
+- Species and scope: dogs; S02 only. Feasibility check on the five explored dogs and the printed totals. This run read no label, sound or video of the 12 reserved dogs. They are not fresh, though: [D01](2026-12-21-d01-pant-boundaries.md), [B01 play sessions](2026-12-21-b01-play-human-response.md) and [T-11](2026-12-21-play-pant-rhythm.md) already scored them.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5)
 - Date: 2026-12-21. Runtime: Python 3.13 or newer, standard library
 - Command: `python -m experiments.s02_movement_power "05 Metadata.csv" "04 Annotations.zip"`
@@ -10,7 +10,7 @@
 ## Why
 
 [T-11](2026-12-21-play-pant-rhythm.md) ended by proposing to test sound type and order against the dog's next movement, coded from video with the sound off.
-This run asks whether S02 can carry that test before anyone freezes a plan and uses up the reserved dogs.
+This run asks whether S02 can carry that test before anyone freezes a plan and scores the reserved dogs again, this time on movement.
 
 ## Answer
 
@@ -73,6 +73,7 @@ On new recordings with more growling and barking dogs, compare movement after gr
 
 With S02 alone, pants against all voiced sounds is the only version with a fair chance. It would first need a person to confirm, for each dog,
 that picture and sound match and that the boxes sit on the dog. It also leans on grunts, and the paper names pant–grunt among the pairs its two experts labeled differently.
+The reserved dogs' sound labels were already used in three tests, so a positive result would still need new dogs to confirm it.
 
 ## Handoffs and track record
 
