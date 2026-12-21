@@ -1,0 +1,295 @@
+{
+ "dogs": 12,
+ "sessions": 22,
+ "dates": 7,
+ "verdict": "contradicted: these annotators do not meet the 100 ms rule",
+ "rules": {
+  "both_100ms": {
+   "mean": 0.2496,
+   "ci95": [
+    0.1847,
+    0.3064
+   ],
+   "one_date_out": [
+    0.2347,
+    0.2723
+   ],
+   "shifted": 0.0019,
+   "usable": false
+  },
+  "start_100ms": {
+   "mean": 0.4189,
+   "ci95": [
+    0.3171,
+    0.4997
+   ],
+   "one_date_out": [
+    0.4007,
+    0.4537
+   ],
+   "shifted": 0.0311,
+   "usable": false
+  },
+  "both_200ms": {
+   "mean": 0.332,
+   "ci95": [
+    0.2436,
+    0.4241
+   ],
+   "one_date_out": [
+    0.3127,
+    0.3622
+   ],
+   "shifted": 0.0073,
+   "usable": false
+  },
+  "start_200ms": {
+   "mean": 0.4835,
+   "ci95": [
+    0.3713,
+    0.5722
+   ],
+   "one_date_out": [
+    0.4673,
+    0.5225
+   ],
+   "shifted": 0.0624,
+   "usable": false
+  },
+  "both_500ms": {
+   "mean": 0.4317,
+   "ci95": [
+    0.326,
+    0.5174
+   ],
+   "one_date_out": [
+    0.4129,
+    0.471
+   ],
+   "shifted": 0.0364,
+   "usable": false
+  },
+  "start_500ms": {
+   "mean": 0.5705,
+   "ci95": [
+    0.4491,
+    0.6586
+   ],
+   "one_date_out": [
+    0.5535,
+    0.6157
+   ],
+   "shifted": 0.1563,
+   "usable": false
+  },
+  "both_1s": {
+   "mean": 0.5065,
+   "ci95": [
+    0.3833,
+    0.5995
+   ],
+   "one_date_out": [
+    0.4878,
+    0.5525
+   ],
+   "shifted": 0.1117,
+   "usable": false
+  },
+  "half_overlap": {
+   "mean": 0.4567,
+   "ci95": [
+    0.3377,
+    0.5174
+   ],
+   "one_date_out": [
+    0.4385,
+    0.4973
+   ],
+   "shifted": 0.0572,
+   "usable": false
+  },
+  "shared_time": {
+   "mean": 0.7365,
+   "ci95": [
+    0.7025,
+    0.7933
+   ],
+   "one_date_out": [
+    0.727,
+    0.7536
+   ],
+   "shifted": 0.4049,
+   "usable": false
+  }
+ },
+ "first_usable_rule": null,
+ "shared_time_above_shift": {
+  "mean": 0.5556,
+  "ci95": [
+   0.4699,
+   0.6417
+  ],
+  "one_date_out": [
+   0.5311,
+   0.5847
+  ],
+  "usable": false,
+  "confirmed": false
+ },
+ "dog_f1_both_100ms": [
+  0.0,
+  0.018,
+  0.172,
+  0.243,
+  0.272,
+  0.279,
+  0.283,
+  0.31,
+  0.315,
+  0.338,
+  0.35,
+  0.414
+ ],
+ "clock_control": {
+  "mean": 0.2647,
+  "ci95": [
+   0.1946,
+   0.3242
+  ],
+  "one_date_out": [
+   0.2484,
+   0.2888
+  ]
+ },
+ "bout_control": {
+  "both_100ms": {
+   "mean": 0.2204,
+   "ci95": [
+    0.1579,
+    0.28
+   ],
+   "one_date_out": [
+    0.2022,
+    0.2404
+   ]
+  },
+  "start_100ms": {
+   "mean": 0.4043,
+   "ci95": [
+    0.2993,
+    0.4925
+   ],
+   "one_date_out": [
+    0.3819,
+    0.4362
+   ]
+  },
+  "both_200ms": {
+   "mean": 0.2936,
+   "ci95": [
+    0.2063,
+    0.3827
+   ],
+   "one_date_out": [
+    0.2734,
+    0.3237
+   ]
+  },
+  "start_200ms": {
+   "mean": 0.4767,
+   "ci95": [
+    0.3808,
+    0.5669
+   ],
+   "one_date_out": [
+    0.456,
+    0.5092
+   ]
+  },
+  "both_500ms": {
+   "mean": 0.3819,
+   "ci95": [
+    0.2763,
+    0.4786
+   ],
+   "one_date_out": [
+    0.3634,
+    0.4167
+   ]
+  },
+  "start_500ms": {
+   "mean": 0.5635,
+   "ci95": [
+    0.4666,
+    0.6596
+   ],
+   "one_date_out": [
+    0.5436,
+    0.5967
+   ]
+  },
+  "both_1s": {
+   "mean": 0.459,
+   "ci95": [
+    0.3491,
+    0.5533
+   ],
+   "one_date_out": [
+    0.4412,
+    0.4958
+   ]
+  },
+  "half_overlap": {
+   "mean": 0.4825,
+   "ci95": [
+    0.4174,
+    0.5339
+   ],
+   "one_date_out": [
+    0.4663,
+    0.5018
+   ]
+  },
+  "shared_time": {
+   "mean": 0.7501,
+   "ci95": [
+    0.7179,
+    0.8061
+   ],
+   "one_date_out": [
+    0.7377,
+    0.7641
+   ]
+  }
+ },
+ "changes": {
+  "reviewed_pants": {
+   "moved_edge": 257,
+   "relabelled": 113,
+   "same": 221,
+   "cut_or_joined": 169,
+   "only_here": 97
+  },
+  "first_pass_pants": {
+   "moved_edge": 257,
+   "same": 221,
+   "cut_or_joined": 401,
+   "only_here": 81,
+   "relabelled": 4
+  },
+  "untouched_within_1ms": 83,
+  "one_to_one_pairs": 478,
+  "start_shift_s_quartiles": [
+   -0.1322,
+   0.0,
+   0.0
+  ],
+  "end_shift_s_quartiles": [
+   0.0,
+   0.0,
+   0.1016
+  ],
+  "starts_within_100ms": 0.6695,
+  "ends_within_100ms": 0.6799
+ }
+}

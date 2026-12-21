@@ -131,6 +131,10 @@ class Listening(unittest.TestCase):
         self.assertEqual({p.name for p in self.out.iterdir()}, {"A", "B", "key.csv"})
         self.assertNotEqual((self.out / "A/001.wav").read_bytes(), (self.out / "B/001.wav").read_bytes())
         key = list(csv.DictReader(io.StringIO((self.out / "key.csv").read_text())))
+        for row in key:
+            path = self.out / row["listener"] / f"{int(row['number']):03}.wav"
+            rate, data = wavfile.read(path)
+            self.assertEqual((int(row["frames"]), int(row["rate"])), (len(data), rate))
         added = [r for r in key if r["kind"] == "added" and r["listener"] == "A"]
         self.assertEqual({(p, d): sum((r["place"], r["level_db"]) == (p, d) for r in added) for p in ("dog", "quiet") for d in ("0", "-6")},
                          {("dog", "0"): 24, ("dog", "-6"): 24, ("quiet", "0"): 24, ("quiet", "-6"): 24})
@@ -187,7 +191,15 @@ class Listening(unittest.TestCase):
 
     def test_mark_files_must_be_complete_and_valid(self):
         path = self.root / "marks.csv"
-        key = {1: {"first": 180, "core_end": 400}, 2: {"first": 0, "core_end": 200}}
+        key = {1: {"first": 180, "core_end": 399, "frames": 11000, "rate": 500},
+               2: {"first": 0, "core_end": 200, "frames": 11000, "rate": 500}}
+        path.write_text("piece,start,end,sure\n1,21,22,yes\n2,,,\n")
+        self.assertEqual(check.read_marks(path, key)[1], [(39, 40, True)])
+        for end in ("22.001", "23", "99", "inf", "nan"):
+            with self.subTest(end=end):
+                path.write_text(f"piece,start,end,sure\n1,1,{end},yes\n2,,,\n")
+                with self.assertRaisesRegex(ValueError, "bad mark"):
+                    check.read_marks(path, key)
         for text, problem in (("1,,,\n", "no row for 1"), ("1,,,\n2,,,\n3,,,\n", "unknown piece"),
                               ("1,2,1,yes\n2,,,\n", "bad mark"), ("1,12.3,123.4,yes\n2,,,\n", "bad mark"), ("1,1,2,maybe\n2,,,\n", "bad mark")):
             path.write_text("piece,start,end,sure\n" + text)
@@ -204,7 +216,7 @@ def bits(*stretches):
 class Rules(unittest.TestCase):
     """Seven dates with one 40 s session each: pants at 1-5 s and 6-10 s, a growl at 21-25 s."""
 
-    def score(self, published, a, b, unsure=()):
+    def score(self, published, a, b, unsure=(), donors=24, misses=()):
         """published: voices in steps. a, b: marks as (start, end, core) in session seconds, the same in every session."""
         session = {"n": 400, "dog": 0, "human": bits(*published), "pant": bits((10, 50), (60, 100)),
                    "dog_bits": bits((10, 50), (60, 100), (210, 250))}
@@ -220,14 +232,23 @@ class Rules(unittest.TestCase):
                     for i in range(7):
                         for core, first in ((0, 0), (200, 180)):
                             number += 1
-                            key.writerow([name, number, "main", f"s{i}", first, core, core + 200, "", "", "", ""])
+                            key.writerow([name, number, "main", f"s{i}", first, core, core + 200, "", "", "", "",
+                                          22 * RATE, RATE, number, ""])
                             rows.append(f"{number},,,")
                             rows += [f"{number},{s - first / 10},{e - first / 10},{'no' if (name, s) in unsure else 'yes'}"
                                      for s, e, c in marks if c == core]
-                    for place, start in (("dog", 30), ("quiet", 130)):
-                        number += 1
-                        key.writerow([name, number, "added", "s0", 0, 0, 200, start, start + 4, place, 0])
-                        rows.append(f"{number},{start / 10},{start / 10 + .4},yes")
+                    # Reuse the same insertion points. B receives the pairs in reverse order.
+                    order = range(1, donors + 1)
+                    for donor in (order if name == "A" else reversed(order)):
+                        for place, start in (("dog", 30), ("quiet", 130)):
+                            number += 1
+                            piece = 14 + 2 * donor - (place == "dog")
+                            key.writerow([name, number, "added", "s0", 0, 0, 200, start, start + 4, place, 0,
+                                          22 * RATE, RATE, piece, donor])
+                            if name == "B" and (donor, place) in misses:
+                                rows.append(f"{number},,,")
+                            else:
+                                rows.append(f"{number},{start / 10},{start / 10 + .4},yes")
                     files[name].write_text("piece,start,end,sure\n" + "\n".join(rows) + "\n")
             with mock.patch.multiple(check, load=lambda root, practice: sessions, b01_again=lambda s: None):
                 return check.score(None, out, files)
@@ -237,6 +258,22 @@ class Rules(unittest.TestCase):
 
     def steps(self, *marks):
         return [(round(s * 10), round(e * 10)) for s, e, _ in marks]
+
+    def test_repeated_coordinates_do_not_reuse_listener_b_marks(self):
+        marks = [self.PANT, self.OUT]
+        got = self.score(self.steps(self.OUT), marks, marks, misses={(1, "dog")})
+        added = got["added_voices"]
+        self.assertEqual((added["heard_in_dog_sounds"], added["heard_in_quiet"], added["ratio"]), (23, 24, 23 / 24))
+        self.assertEqual((got["calibration_passed"], got["verdict"]), (True, "supported"))
+
+    def test_sparse_or_undefined_calibration_blocks_a_verdict(self):
+        marks = [self.PANT, self.OUT]
+        few = self.score(self.steps(self.OUT), marks, marks, donors=23)
+        silent = self.score(self.steps(self.OUT), marks, marks, misses={(i, "quiet") for i in range(1, 25)})
+        self.assertEqual(few["added_voices"]["ratio"], 1)
+        self.assertIsNone(silent["added_voices"]["ratio"])
+        for got in (few, silent):
+            self.assertEqual((got["calibration_passed"], got["verdict"]), (False, "inconclusive"))
 
     def test_a_voice_between_two_close_calls_is_during_dog_sound(self):
         marks = [self.GAP, self.OUT]
@@ -281,17 +318,41 @@ class Parts(unittest.TestCase):
         self.assertEqual(check.overlap([(0b0111, 0b0110), (0, 0b1)]), 4 / 6)
         self.assertIsNone(check.overlap([(0, 0)]))
 
-    def test_added_voice_does_not_count_where_a_real_voice_may_be(self):
-        row = {"session": "s", "core_start": 0, "place": "dog", "voice_start": 10, "voice_end": 15}
-        quiet = {**row, "place": "quiet", "core_start": 200, "voice_start": 210, "voice_end": 215}
-        marks = {"A": {1: [], 2: [(1, 1.5, True)], 3: [], 4: [(21, 21.4, True)]}}
-        marks["B"] = {**marks["A"], 1: [(1.2, 1.4, False)]}  # unsure, but enough to leave the copy out
-        original = {name: {("s", 0): 1, ("s", 200): 3} for name in "AB"}
-        added = [({"A": 2, "B": 2}, row), ({"A": 4, "B": 4}, quiet)]
+    def test_both_placements_are_excluded_for_one_unsure_mark_in_the_original(self):
+        added = []
+        marks = {name: {0: []} for name in "AB"}
+        original = {name: {("s", 0): 0} for name in "AB"}
+        for donor in (1, 2, 3):
+            for place, offset in (("dog", 0), ("quiet", 10)):
+                start = donor + offset
+                row = {"session": "s", "core_start": 0, "pair_id": donor, "place": place,
+                       "voice_start": start * 10, "voice_end": start * 10 + 5}
+                added.append(({"A": start, "B": start}, row))
+                for name in "AB":
+                    marks[name][start] = [(start, start + .5, donor != 3)]
+        self.assertEqual(check.heard_ratio(added, marks, original)["ratio"], 1)
+        marks["B"][0] = [(1.2, 1.4, False)]
         got = check.heard_ratio(added, marks, original)
-        self.assertEqual((got["of"], got["of_quiet"], got["heard_in_quiet"], got["ratio"]), (0, 1, 1, 0))
-        marks["B"][4] = [(21, 21.4, False)]  # hearing an added voice takes a sure mark
-        self.assertEqual(check.heard_ratio(added, marks, original)["heard_in_quiet"], 0)
+        self.assertEqual(got["excluded_by_condition"], {"dog": 1, "quiet": 0})
+        self.assertEqual((got["excluded_pairs"], got["of"], got["of_quiet"]), (1, 2, 2))
+        self.assertEqual((got["heard_in_quiet"], got["heard_in_dog_sounds"], got["ratio"]), (1, 1, 1))
+        marks["A"][0] = [(11, 11.4, True)]
+        got = check.heard_ratio(added, marks, original)
+        self.assertEqual((got["excluded_by_condition"], got["excluded_pairs"]), ({"dog": 1, "quiet": 1}, 1))
+
+    def test_keys_need_one_matching_row_per_listener_and_complete_pairs(self):
+        rows = [[name, i, "added", "s", 0, 0, 200, 30, 34, place, 0, 11000, 500, i, 1]
+                for name in "AB" for i, place in enumerate(("dog", "quiet"), 1)]
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "key.csv"
+            for bad in (rows[:-1], rows + [rows[0]], rows[::2],
+                        rows[:-1] + [["B", 1, *rows[-1][2:]]],
+                        rows[:-1] + [rows[-1][:-2] + [1, 1]],
+                        rows[:-1] + [rows[-1][:-1] + [2]]):
+                with self.subTest(bad=bad), self.assertRaises(ValueError):
+                    with path.open("w", newline="") as f:
+                        csv.writer(f).writerows([check.FIELDS, *bad])
+                    check.read_key(path)
 
 
 if __name__ == "__main__":

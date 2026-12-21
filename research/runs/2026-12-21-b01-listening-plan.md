@@ -81,17 +81,25 @@ would explain the whole shortfall. The 95% interval leaves out one recording dat
 
 1. **Agreement.** Using "sure" marks, twice the time both marked divided by the sum of what each marked must be at least 0.7, both during dog sounds and outside them.
    Overlap is used, not exact edges, because this dataset's two layers agree on both edges within 100 ms for only 221 of 857 pants ([PR #16](https://github.com/lazarevtill/pets2human/pull/16)).
-2. **Added voices.** One counts as heard if both listeners mark it "sure" in the altered copy. If either marks that moment in the original, even
-   "unsure", the copy is left out, because a real voice may be there.
-   H is the share heard in dog sounds divided by the share heard in quiet, at most 1. It shows what the listeners lose under dog sounds themselves.
+2. **Added voices.** A placement counts as heard when both listeners mark it "sure". Each donor
+   voice appears once in dog sound and once in quiet, at the same level. If either listener marks
+   the corresponding time in either original, even "unsure", exclude **both** copies. Report how many
+   placements triggered exclusion in each condition, how many pairs were lost, and how many remain.
+   The two trigger counts can include the same donor. Calculate H on the remaining complete pairs as the
+   fraction heard in dog sound divided by the fraction heard in quiet, capped at 1. Without any quiet
+   detections H is undefined. Distinguish this from a measured zero in dog sound.
+3. **Minimum calibration sample.** Require at least 24 complete pairs out of the planned 48 and a defined
+   H for a directional verdict. This is a proposed minimum of half the planned pairs, chosen before any
+   listening. It is a safeguard against sparse calibration, with no claim of statistical power. Show the
+   descriptive counts and ratio by level even if the combined sample fails this check.
 
 **Verdict.** The limit is 33 points, which would explain half of the shortfall: voices would then truly be 25% rarer during dog sounds, not 50%.
 
 | Verdict on "missed voices explain at least half of the shortfall" | Rule |
 | --- | --- |
-| Contradicted | Agreement passes, and 1 − H × (1 − upper end of the interval) is below 33 points |
-| Supported | Agreement passes, the interval is above 0, the main number is at least 33 points, and it stays above 0 when only pants count as dog sounds |
-| Inconclusive | Anything else, including a failed agreement check |
+| Contradicted | Agreement and calibration pass, and 1 − H × (1 − upper end of the interval) is below 33 points |
+| Supported | Agreement and calibration pass, the interval is above 0, the main number is at least 33 points, and it stays above 0 when only pants count as dog sounds |
+| Inconclusive | Anything else, including failed agreement, fewer than 24 complete pairs or undefined H |
 
 "Contradicted" assumes the worst: that the annotators also missed every voice the listeners lose. For example, if H is 0.9, the interval must end below 26 points.
 The pants rule is there because a listener can mistake a growl or moan for a voice. Pants are less voice-like.
@@ -125,7 +133,7 @@ over dates or 40% on one date, and small or large differences between dates.
 | All | 50 points | 92% to 100% | 0% | 0% to 8% |
 
 **It can tell all from nothing, but often not the cases in between.** Assumed: both listeners confirm 80% of the published voices, H is 0.9, and the published labels lack 5% of voices outside dog
-sounds. The simulation leaves out the agreement check and the pants rule, so real chances are lower. [All counts and results](2026-12-21-b01-listening-plan.json).
+sounds. The simulation leaves out the agreement check, calibration sample rule and pants rule, so real chances are lower. [All counts and results](2026-12-21-b01-listening-plan.json).
 
 ## Privacy and access
 
@@ -143,7 +151,7 @@ sounds. The simulation leaves out the agreement check and the pants rule, so rea
 
 ## Changes since the plan was frozen
 
-All were made on 2026-12-21, before anyone listened.
+Changes 1–3 were made on 2026-12-21. All changes precede any listening.
 
 1. **Unlabeled time is left out** (`6364626`), because one session's reviewed labels stop early.
 2. **The limit was wrong and is now 33 points, not 16.** The first version took it from B01's count of voices starting *inside* a call, but scored voices *during* dog sounds with gaps closed. The script
@@ -156,6 +164,22 @@ All were made on 2026-12-21, before anyone listened.
    - An automated reviewer found that file dates could have shown which pieces belong together, and that the script dropped the quieter channel of stereo recordings. Both are fixed.
 
 After review, the simulation script was also corrected to end a session at its last label of any kind, as the plan already said. It had used the last voice or dog call. No count or result changed.
+
+### Proposed calibration amendment · 2026-12-22
+
+[Review](https://github.com/lazarevtill/pets2human/pull/25#issuecomment-7926168150) identified two problems.
+The insertion time can repeat. Give each piece a unique private ID shared across the two listeners'
+different numbering schemes. Require exactly one matching key row per listener. Give each donor
+pair its own private ID linking exactly one dog placement and one quiet placement. Keep both IDs
+in the steward's key only. Excluding placements separately can change the mix of donors and distort H.
+Use complete pairs and the minimum above.
+
+Codex checked the scorer on invented data. With 24 pairs sharing insertion times and one missed dog
+placement, it counted 23 dog hits and 24 quiet hits. Excluding one dog placement in the three-donor
+example left two pairs and H = 1. With 23 pairs or no quiet detections the verdict was inconclusive.
+The scorer also rejected missing and duplicate key rows and marks beyond the rendered duration.
+The label-only replay reproduced the simulation and the planned 250 main, 96 altered and 24 repeated
+pieces. No new listener or animal evidence.
 
 ## Already seen
 
@@ -187,7 +211,10 @@ python3 -m experiments.b01_listening places "$work"   # counts from the labels o
 ```
 
 The other two commands, `pieces` and `score`, are for the steward and the analyst, and only after the conditions [above](#before-anyone-listens). `pieces` refuses to write inside this repository.
-It gives the listeners numbered files in different orders and keeps the key apart. `score` stops if a mark file skips a piece or a mark runs past its end, prints totals only, and prints the hashes of both mark files.
+It gives the listeners numbered files in different orders and keeps the key apart. The private key records each
+piece's frame count and sample rate. Use keys generated with these fields. A mark must start at or after zero
+and end within the piece. The scorer rejects invalid times and missing pieces before calculating any result.
+It reports totals and the hashes of both mark files.
 
 ## Limits
 
@@ -195,7 +222,7 @@ It gives the listeners numbered files in different orders and keeps the key apar
 - Both listeners could mistake the same dog sound for a voice. The pants rule reduces this but does not remove it.
 - Closing 2-second gaps does not remove the labeling effect for longer voices.
 - One laboratory, 12 dogs. The 0.7 agreement limit and "half of the shortfall" are choices, fixed here before any mark exists.
-- The 50 and 33 points come from one count of 326 voices and are used as if exact. H is also used without its uncertainty; 48 added voices per place give it an error of several points.
+- The 50 and 33 points come from one count of 326 voices and are used as if exact. H is also used without its uncertainty; the 48 planned pairs give it an error of several points, and exclusions reduce the effective sample.
 
 ## Next step
 

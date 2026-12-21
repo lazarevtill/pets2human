@@ -32,7 +32,8 @@ CORE, MARGIN = 200, 20  # 100 ms steps: 20 s that count, 2 s to hear on each sid
 VOICES, REPEATS, PRACTICE = 48, 24, 20
 SHORTEST, LONGEST = 3, 15  # steps; length of a test voice
 AGREE = .7
-FIELDS = "listener number kind session first core_start core_end voice_start voice_end place level_db".split()
+MIN_PAIRS = 24
+FIELDS = "listener number kind session first core_start core_end voice_start voice_end place level_db frames rate piece_id pair_id".split()
 
 
 def load(root, practice=False):
@@ -86,7 +87,7 @@ def added_voices(sessions, rng):
         for dog in rng.sample(sorted(waiting), len(waiting)):
             if waiting[dog] and len(out) < 2 * VOICES:
                 i, start, end, options = waiting[dog].pop()
-                out += [{"session": i, "voice": (start, end), "at": rng.choice(options[place]), "place": place,
+                out += [{"pair_id": len(out) // 2 + 1, "session": i, "voice": (start, end), "at": rng.choice(options[place]), "place": place,
                          "level_db": -6 * (len(out) // 2 % 2)} for place in ("dog", "quiet")]
     return out
 
@@ -156,7 +157,7 @@ def write_pieces(root, out, practice=0):
                 for name in "AB":
                     wavfile.write(Path(draft) / f"{name}{numbers[name][k]:03}.wav", rate, sound)
                     rows.append([name, numbers[name][k], p["kind"], s["stem"], first, *p["core"], *voice,
-                                 p.get("place", ""), p.get("level_db", "")])
+                                 p.get("place", ""), p.get("level_db", ""), len(sound), rate, k + 1, p.get("pair_id", "")])
         # Pieces were drafted session by session. Neither the order of saving nor a file time may show that.
         for path in sorted(Path(draft).iterdir()):
             final = out / path.name[0] / path.name[1:]
@@ -187,8 +188,10 @@ def read_marks(path, key):
             if not (row["start"] or row["end"] or row["sure"]):
                 continue
             start, end = float(row["start"]), float(row["end"])
-            first, last = key[number]["first"] / 10, (key[number]["core_end"] + MARGIN) / 10
-            if not 0 <= start < end <= last - first + .1 or row["sure"] not in ("yes", "no"):
+            # Use the exact rendered length, including the available margins on short end pieces.
+            first = key[number]["first"] / 10
+            duration = key[number]["frames"] / key[number]["rate"]
+            if not 0 <= start < end <= duration or row["sure"] not in ("yes", "no"):
                 raise ValueError(f"{path.name}: bad mark in piece {number}")
             marks[number].append((start + first, end + first, row["sure"] == "yes"))
     missing = [n for n, m in marks.items() if m is None]
@@ -243,24 +246,78 @@ def overlap(pairs):
     return 2 * sum((a & b).bit_count() for a, b in pairs) / total if total else None
 
 
+def read_key(path):
+    """Match the two permutations by private piece ID, even for identical insertion times."""
+    keys = {"A": {}, "B": {}}
+    pieces = defaultdict(dict)
+    with open(path, newline="") as f:
+        rows = csv.DictReader(f)
+        if rows.fieldnames != FIELDS:
+            raise ValueError("expected a key with exact durations, piece IDs and donor-pair IDs")
+        for row in rows:
+            if None in row or None in row.values():
+                raise ValueError("incomplete or oversized key row")
+            for k in FIELDS:
+                if k not in ("listener", "kind", "session", "place") and row[k]:
+                    row[k] = int(row[k])
+            name, number, piece = row["listener"], row["number"], row["piece_id"]
+            if name not in keys or any(not row[k] or row[k] <= 0 for k in ("piece_id", "number", "frames", "rate")):
+                raise ValueError("invalid listener, piece or duration")
+            if number in keys[name] or name in pieces[piece]:
+                raise ValueError("duplicate listener number or piece ID")
+            pieces[piece][name] = number
+            keys[name][number] = row
+    if not pieces:
+        raise ValueError("empty key")
+    added, pairs = [], defaultdict(dict)
+    for numbers in pieces.values():
+        if set(numbers) != {"A", "B"}:
+            raise ValueError("missing listener for piece")
+        row, other = (keys[name][numbers[name]] for name in "AB")
+        if any(row[k] != other[k] for k in FIELDS if k not in ("listener", "number")):
+            raise ValueError("inconsistent piece metadata")
+        pair, place = row["pair_id"], row["place"]
+        if row["kind"] in ("main", "repeat"):
+            if pair != "" or place:
+                raise ValueError("unexpected donor on unaltered piece")
+            continue
+        if (row["kind"] != "added" or not pair or pair < 1 or place not in ("dog", "quiet")
+                or place in pairs[pair] or row["level_db"] not in (0, -6)):
+            raise ValueError("invalid donor placement")
+        start, end = row["voice_start"], row["voice_end"]
+        if (start == "" or end == "" or not row["core_start"] <= start < end <= row["core_end"]
+                or not SHORTEST <= end - start <= LONGEST):
+            raise ValueError("invalid donor time")
+        pairs[pair][place] = (row["session"], row["level_db"], end - start)
+        added.append((numbers, row))
+    if any(len(pair) != 2 or pair["dog"] != pair["quiet"] for pair in pairs.values()):
+        raise ValueError("incomplete or inconsistent donor pair")
+    return keys, added
+
+
 def heard_ratio(added, marks, original):
-    """Share of added voices both listeners hear in dog sounds, relative to quiet, at most 1."""
-    shares = {}
-    for place in ("dog", "quiet"):
-        heard = tried = 0
-        for numbers, row in added:
-            if row["place"] != place:
-                continue
-            touching = lambda name, number: [sure for start, end, sure in marks[name][number]
-                                             if start * 10 < row["voice_end"] and end * 10 > row["voice_start"]]
-            if any(touching(name, original[name][row["session"], row["core_start"]]) for name in "AB"):
-                continue  # a real voice may be there, even if the listener was unsure
-            tried += 1
-            heard += all(any(touching(name, numbers[name])) for name in "AB")
-        shares[place] = heard, tried
-    (dog, dogs), (quiet, quiets) = shares["dog"], shares["quiet"]
-    return {"heard_in_dog_sounds": dog, "of": dogs, "heard_in_quiet": quiet, "of_quiet": quiets,
-            "ratio": min(1, dog / dogs / (quiet / quiets)) if dogs and quiet else 0}
+    """Compare the same eligible donors in both conditions. No quiet hits means H is undefined."""
+    hits = {"dog": set(), "quiet": set()}
+    triggers = {"dog": 0, "quiet": 0}
+    donors, excluded = set(), set()
+    for numbers, row in added:
+        donor, place = row["pair_id"], row["place"]
+        donors.add(donor)
+
+        def touching(name, number):
+            return [sure for start, end, sure in marks[name][number]
+                    if start * 10 < row["voice_end"] and end * 10 > row["voice_start"]]
+
+        if any(touching(name, original[name][row["session"], row["core_start"]]) for name in "AB"):
+            triggers[place] += 1  # even an unsure mark on the original excludes both placements
+            excluded.add(donor)
+        elif all(any(touching(name, numbers[name])) for name in "AB"):
+            hits[place].add(donor)
+    total = len(donors - excluded)
+    dog, quiet = (len(hits[place] - excluded) for place in ("dog", "quiet"))
+    return {"heard_in_dog_sounds": dog, "of": total, "heard_in_quiet": quiet, "of_quiet": total,
+            "excluded_by_condition": triggers, "excluded_pairs": len(excluded), "complete_pairs": total,
+            "ratio": min(1, dog / quiet) if quiet else None}
 
 
 def b01_again(sessions):
@@ -272,14 +329,10 @@ def b01_again(sessions):
 
 
 def score(root, out, files):
-    keys = {"A": {}, "B": {}}
-    with open(out / "key.csv", newline="") as f:
-        for row in csv.DictReader(f):
-            row.update({k: int(row[k]) for k in FIELDS if k not in ("listener", "kind", "session", "place") and row[k]})
-            keys[row["listener"]][row["number"]] = row
+    keys, added = read_key(out / "key.csv")
     marks = {name: read_marks(path, keys[name]) for name, path in files.items()}
     stems = {row["session"] for row in keys["A"].values()}
-    practice = not any(row["kind"] == "added" for row in keys["A"].values())
+    practice = not added
     sessions = [s for s in load(root, practice) if s["stem"] in stems]
 
     def timeline(name, keep):
@@ -304,9 +357,6 @@ def score(root, out, files):
         return report
 
     original = {name: {(r["session"], r["core_start"]): n for n, r in keys[name].items() if r["kind"] == "main"} for name in "AB"}
-    where = lambda r: (r["session"], r["voice_start"], r["place"])
-    second = {where(r): n for n, r in keys["B"].items() if r["kind"] == "added"}
-    added = [({"A": n, "B": second[where(r)]}, r) for n, r in keys["A"].items() if r["kind"] == "added"]
     heard = heard_ratio(added, marks, original)
 
     def voices(a, b, join=both):
@@ -316,7 +366,9 @@ def score(root, out, files):
     pants, pants_number = tally(sessions, agreed, lambda s: power.closed(s["pant"]), outside)
     counts = power.shortfall([{**s, "dog_bits": closed(s)} for s in sessions])
     limit = power.limits(counts)[1]
-    verdict = power.verdict(*number, heard["ratio"], limit) if passed and number else "inconclusive"
+    calibrated = heard["complete_pairs"] >= MIN_PAIRS and heard["ratio"] is not None
+    report["calibration_passed"] = calibrated
+    verdict = power.verdict(*number, heard["ratio"], limit) if passed and calibrated and number else "inconclusive"
     if verdict == "supported" and not (pants_number and pants_number[0] > 0):
         verdict = "inconclusive"
     either = lambda a, b: union(a + b)
