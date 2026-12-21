@@ -3,3 +3,6 @@
 Choose one species and one claim. Include the prediction, falsifier, sources, data terms, frozen split, command and output. State what was not tested. Null results and leakage findings are useful; keep findings separate from speculation. Use issues for experiment proposals and pull requests for documented changes.
 
 Only use licensed existing recordings or voluntarily provided, passively captured material with informed permission. No induced fear, isolation, deprivation, confrontation or playback designed to provoke a response. Stop recording if the animal disengages or shows discomfort. Do not publish owner voices, images, location, identifiers, or raw recordings here. Veterinary or welfare judgments are outside this project's scope.
+
+For agent-assisted work, use the [prompt pack](PROMPTS.md) and attach a payload-free
+[run record](research/runs/_template.md). Keep publication separate from running an experiment.

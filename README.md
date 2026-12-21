@@ -9,6 +9,21 @@ Can a model recover a recording context on animals it has never heard, after rem
 | [Dogs](research/dogs.md) | Segment vocal events in annotated play recordings; separately test context only when appropriate labels are available. | DogSpeak does not label context or intent; play-only recordings cannot establish cross-context classification. |
 | [Cats](research/cats.md) | Replicate context classification on CatMeows, holding out cats and owners together. | Three recorded situations are not a dictionary of meows. |
 
+## Give a task to your agent
+
+Copy this into your coding or research agent with this repository open:
+
+```text
+Read AGENTS.md and follow .agents/skills/autoresearch/SKILL.md in pets2human.
+Choose one cat or dog question. Run one reproducible test against a plausible
+alternative explanation, or audit a data blocker if the required inputs are
+unavailable. Use authorized existing data and keep raw recordings out of Git.
+Return a local patch, commands, result or blocker, and draft PR text. Do not publish.
+```
+
+[More prompts](PROMPTS.md): cat context, dog segmentation, independent replication and
+a separate opt-in publication clause.
+
 ## Reproduce the offline smoke test
 
 Python 3.11+, no network or third-party dependencies. Run from the repository root:
