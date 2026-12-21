@@ -150,7 +150,8 @@ points at the call.
 ### Correction to the plan
 
 The plan says an upper end below 0.05 "rules out a response to 1 call in 20 or more". **That is
-wrong.** The checker found it, and a rerun with the frozen harness confirms it. Below, one dog's calls
+wrong.** The checker found it, and simulations with the frozen harness confirm it. They use 100 slides
+per run, as the plan's known-truth runs did, instead of the scored run's 1,000. Below, one dog's calls
 are paired with another dog's human, so no response is possible, and replies are then planted:
 
 | Planted reply | Contradicted | Inconclusive | Supported |
@@ -183,8 +184,8 @@ Chosen by the checker after its replay. They cannot change the verdict.
   short, or people may wait for the dog to stop. These annotations cannot tell which. The slide
   correction removes that dependence and so cannot fix it.
 - **Missed overlap would weaken the test further.** In the checker's simulations with 60% of human
-  sounds during calls lost, "contradicted" still comes up in 72% of 50 runs with a reply to 1 call in 10,
-  and in 12% with 1 in 5.
+  sounds during calls lost, "contradicted" still comes up in 36 of 50 runs with a reply to 1 call in 10,
+  and in 5 of 50 with 1 in 5. These use 100 slides and 1,000 date resamples per run.
 - **The drop below zero may come from that.** Counting only steps without dog sound, the gain is 0.9
   points (−1.7 to 3.5).
 - **The drop is not robust.** An interval suited to 9 dates is −7.5 to 1.0. With 15 s blocks or 1.5 s of
