@@ -113,10 +113,12 @@ above 0 counted as support. The plan above stays as written; these rules replace
 ## Source gap: blocks the split test
 
 DogSpeak's authors license it CC BY-NC-SA 4.0, which allows non-commercial sharing and adaptation.
-The clips were cut from other people's YouTube and TikTok videos. On 2026-12-21 the dataset card, the
-authors' repository and the paper were checked for the channel owners' permission or platform terms, and nothing was
-found. Whether the authors' license covers local model training here is therefore unclear, and the
-[source policy](../../SOURCES.md#source-use-and-attribution) then says not to ingest or train.
+The clips were cut from other people's YouTube and TikTok videos: the paper describes a web crawler
+collecting about 59,700 videos from 156 channels. On 2026-12-21 its collection sections were read and
+its full text, the dataset card and the authors' repository README were searched for permission,
+consent, ethics and platform terms. They say nothing about the channel owners' permission. The
+authors were not asked. Whether their license covers local model training here is therefore unclear,
+and the [source policy](../../SOURCES.md#source-use-and-attribution) then says not to ingest or train.
 
 - **Done before this was treated as blocking:** 3,344 clips were downloaded and 2,520 measured locally.
   The eligibility counts and the near-copy search come from them. No further use is made of the audio.
@@ -138,7 +140,8 @@ of at least 0.2 s.
 
 One 1.66 s recording cannot come from eight dogs, so at least seven of the eight dog labels are
 wrong. The labels split across five breeds and evenly by sex, so at least five breed labels and four
-sex labels are wrong too. A stock sound effect would explain it, but that was not checked. Exact
+sex labels are wrong too. The paper calls the dog IDs "guaranteed" because each channel shows one
+dog; this sound is a counterexample. A stock sound effect would explain it, but that was not checked. Exact
 copies are rare (13 of 77,202 clips between dogs), so they cannot explain a large split gap.
 Re-encoded copies are not counted; the near-copy search suggests more exist. A separate script
 recounted the table from the saved listing and agreed. That is a self-check.
