@@ -45,6 +45,43 @@ class SamplingTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "disagree"):
             d.copies(rows, files[1:])
 
+    def test_verdict_needs_size_and_the_same_sign_in_every_fold_draw(self):
+        self.assertEqual(d.verdict([0.02, 0.2], [0.1, 0.1]), "supported within scope")
+        self.assertEqual(d.verdict([0.02, 0.2], [0.2, -0.01]), "inconclusive")
+        self.assertEqual(d.verdict([0.01, 0.06], [0.04, 0.04]), "inconclusive")
+        self.assertEqual(d.verdict([0.01, 0.04], [0.02, 0.02]), "contradicted")
+        self.assertEqual(d.verdict([-0.02, 0.2], [0.1, 0.1]), "inconclusive")
+
+
+@unittest.skipIf(d.np is None, "needs experiments/dogspeak_requirements.txt")
+class SplitTest(unittest.TestCase):
+    def setUp(self):
+        self.label = d.np.repeat(d.np.arange(5), 6)
+        self.other = d.np.tile([0, 1], 15)
+        self.rng = d.np.random.default_rng(0)
+
+    def test_folds_hold_out_whole_dogs_and_random_folds_do_not(self):
+        fold = d.dog_folds(self.label * 2 + self.other, self.rng)
+        self.assertEqual(set(d.np.bincount(fold)), {6})
+        mixed = d.random_folds(30, self.rng).reshape(30, d.CLIPS)
+        self.assertTrue(all(set(row) == set(range(d.FOLDS)) for row in mixed))
+
+    def test_shuffle_keeps_the_other_label_balanced(self):
+        fake = d.shuffled(self.label, self.other, self.rng)
+        for o in (0, 1):
+            self.assertEqual(sorted(fake[self.other == o]), sorted(self.label[self.other == o]))
+        self.assertFalse((fake == self.label).all())
+
+    def test_planted_identity_inflates_only_the_random_split(self):
+        noise = self.rng.normal(size=(600, 40))
+        identity = d.np.repeat(self.rng.normal(size=(30, 40)) * 5, d.CLIPS, 0)
+        mixed, held = d.macro_f1(d.arms(identity + noise, self.label, self.other, [1])[0].sum(1))
+        self.assertGreater(mixed, 0.95)
+        self.assertLess(held, 0.45)
+        planted = d.np.repeat(d.np.eye(5)[self.label] * 8, d.CLIPS, 0)
+        held = d.arms(d.np.c_[planted, noise], self.label, self.other, [1])[0, 1]
+        self.assertGreater(d.macro_f1(held.sum(0)), 0.95)
+
 
 if __name__ == "__main__":
     unittest.main()

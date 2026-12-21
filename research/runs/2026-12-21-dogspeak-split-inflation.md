@@ -1,13 +1,13 @@
 # Run: DogSpeak · does a random clip split overstate breed recognition on unheard dogs?
 
-- Status: **blocked** for the split test (plan frozen; no model fitted; see
-  [the source gap](#source-gap-blocks-the-split-test)). The release audit below is complete.
+- Status: proposed (plan frozen; owner cleared the [source gap](#source-gap-and-owner-decision) for
+  local use; not scored yet). The release audit below is complete.
 - Species and scope: dogs; DogSpeak only; breed and sex are dataset metadata, not situation or intent
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
   (Opus 5.5) acts as data steward and analyst
 - Date: 2026-12-21. Runtime: Python 3.11+ for `fetch`, `audit` and `copies` (standard library only)
-- Commands: `python3 -m experiments.dogspeak_split_audit copies DIR` (no audio). `fetch` and `audit`
-  need the audio and stay paused with the split test
+- Commands: `python3 -m experiments.dogspeak_split_audit copies DIR` (no audio), then `fetch DIR`,
+  `audit DIR` and `score DIR`. Only `score` needs [pinned packages](../../experiments/dogspeak_requirements.txt)
 
 ## Plan, frozen before any model was fitted
 
@@ -110,7 +110,7 @@ above 0 counted as support. The plan above stays as written; these rules replace
   the chance level only, without a p-value.
 - Check 3 is now part of the decision rule. Everything else is unchanged.
 
-## Source gap: blocks the split test
+## Source gap and owner decision
 
 DogSpeak's authors license it CC BY-NC-SA 4.0, which allows non-commercial sharing and adaptation.
 The clips were cut from other people's YouTube and TikTok videos: the paper describes a web crawler
@@ -121,10 +121,11 @@ authors were not asked. Whether their license covers local model training here i
 and the [source policy](../../SOURCES.md#source-use-and-attribution) then says not to ingest or train.
 
 - **Done before this was treated as blocking:** 3,344 clips were downloaded and 2,520 measured locally.
-  The eligibility counts and the near-copy search come from them. No further use is made of the audio.
+  The eligibility counts and the near-copy search come from them.
 - **Not affected:** the release audit, which reads only the authors' metadata and published checksums.
-- **To unblock:** the accountable owner records here and in SOURCES.md whether local, non-commercial
-  training on S01 may proceed, and on what basis. Otherwise T-6 ends with the release audit.
+- **Decision, 2026-12-21, before any model was fitted:** @lazarevtill, told of this gap, allowed local,
+  non-commercial training on S01 for T-6. Basis: the authors' CC BY-NC-SA 4.0 license. No audio,
+  features or model may be published. The gap itself stays open for any other use.
 
 ## Release audit: complete, descriptive
 
@@ -148,7 +149,7 @@ recounted the table from the saved listing and agreed. That is a self-check.
 
 ## Results
 
-Split test not run: blocked.
+Not scored yet.
 
 ## Handoffs and track record
 
