@@ -3,7 +3,7 @@
 - Status: **inconclusive, falsifier met**: a timing effect of the size sought is ruled out (plan frozen in `f40951b`, scored once)
 - Species and scope: dogs; S02 only; young dogs playing with a familiar person in one laboratory
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
-  (Opus 5.5) is data steward and analyst; checker not yet assigned
+  (Opus 5.5) is data steward and analyst; a separate Claude agent independently rebuilt the test
 - Date: 2026-12-21. Runtime: Python 3.13 (tests also pass on 3.11), standard library only
 - Command: `python -m experiments.play_pant_rhythm METADATA.csv ANNOTATIONS --score`
 
@@ -221,8 +221,8 @@ no bug that changes a number, and three things to put right:
 ## Conclusion
 
 In 10 scoreable dogs, speeding up or slowing down across the last three sound onsets did not
-detectably predict, on average, whether a next sound within 10 s was of another type. An average
-AUC outside 0.40–0.60 is ruled out for dogs like these. This does not cover tempo itself, silences,
+detectably predict, on average, whether a next sound within 10 s was of another type. The 95%
+interval for the average AUC lies within the prespecified 0.40–0.60 margin. This does not cover tempo itself, silences,
 sound durations or whether any sound follows; a small average effect, up to about 0.55, and effects
 in single dogs remain possible.
 
@@ -234,7 +234,7 @@ predict the dog's next observable movement, coded from video with the sound off.
 
 ## Handoffs and track record
 
-- Track: new; related work [D01 PR #3](https://github.com/lazarevtill/pets2human/pull/3) (same
+- Track: T-11; related work [D01 PR #3](https://github.com/lazarevtill/pets2human/pull/3) (same
   recordings, boundary detection). Plan commit `f40951b`;
   [PR #11](https://github.com/lazarevtill/pets2human/pull/11).
 - Track owner: @lazarevtill. Data steward and analyst: Claude Code (Opus 5.5), one agent in both
