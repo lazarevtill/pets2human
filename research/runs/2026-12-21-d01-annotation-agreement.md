@@ -99,3 +99,26 @@ scored and no model is fitted. Budget: minutes on one CPU core.
 **Known limits before scoring.** One laboratory, one kind of play and one reviewer. Few first-pass annotators,
 so this measures these people's habits, not annotators in general. Sessions of one date share a set-up.
 Nothing here says what a pant means.
+
+## Amendment 1 · 2026-12-21, before the reserved dogs were read
+
+**No rule qualified.** On the five explored dogs none of the nine rules met the usability bar. The closest
+were start within 500 ms (mean dog F1 0.65, needs 0.67) and shared pant time (0.85, but the shifted copy
+already scores 0.54, because these dogs pant for much of the session). By the plan, that is the
+answer to the second question, and no rule is carried forward. All nine are still reported for the reserved
+dogs, as description only.
+
+**One measure added, chosen after seeing the explored dogs.** Shared pant time fails only because chance is
+high, so the shifted score is subtracted: *(F1 − shifted F1) ÷ (1 − shifted F1)* for each dog. A shifted copy
+scores 0 and identical layers score 1. The bar stays the plan's 2/3. Explored dogs: mean 0.68, and 0.65
+with one date left out, so it is borderline. It is *confirmed* on the reserved dogs only if the mean is at
+least 2/3 there and stays so when any single date is left out. The primary test is unchanged.
+
+**One count added.** Reviewed pants with both edges within 1 ms of the first pass, meaning the reviewer
+left them as they were: 46 of 437 on the explored dogs. These agree without a second judgement.
+
+**One fix.** For shared time, a shifted pant that runs past the end of the session now continues at its
+start. Before, it was cut, which made unrelated synthetic layers score 0.04 instead of about 0.02.
+
+**Explored dogs, primary measure:** mean dog F1 0.28 (0.20 to 0.39), and 0.002 when shifted. The primary
+verdict is therefore expected to be "contradicted".
