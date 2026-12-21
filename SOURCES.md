@@ -27,6 +27,7 @@ Check consent, privacy and animal-welfare requirements separately. Keep raw reco
 | 2026-12-21 | @lazarevtill, [PR #11](https://github.com/lazarevtill/pets2human/pull/11) | T-11, timing between play sounds | S02, Zenodo [10.5281/zenodo.23806945](https://doi.org/10.5281/zenodo.23806945), CC BY 4.0, which allows reuse with credit: `04 Annotations.zip` and `05 Metadata.csv` scored, session audio used only to check whether single breaths are visible (checksums in the run record). Only aggregate numbers are published. S35–S38 cited, nothing reused. |
 | 2026-12-21 | @lazarevtill, [PR #12](https://github.com/lazarevtill/pets2human/pull/12) | Source audit for a T-9 replication | S45 at commit `3d02295b`: file names, sizes, hashes, WAV headers and text tags read; no audio opened, analyzed or republished. The replay used only the public Git tree. Permission for identity analysis remains unresolved. |
 | 2026-12-21 | @lazarevtill, [PR #13](https://github.com/lazarevtill/pets2human/pull/13) | B01, feasibility of a human-voice-to-dog test | S02, Zenodo [10.5281/zenodo.23806945](https://doi.org/10.5281/zenodo.23806945), CC BY 4.0, which allows reuse with credit: annotations and metadata of the explored dogs analyzed, reserved eligibility counted (original code also computed onset counts internally, no primary test), session audio of explored dogs used for a label audit. Only aggregate numbers are published. S46–S50 cited, nothing reused. |
+| 2026-12-21 | @lazarevtill, [PR #NN](https://github.com/lazarevtill/pets2human/pull/NN) | T-11, feasibility of a movement test | S02, CC BY 4.0, which allows analysis and adaptation with credit: files 04 and 05 (SHA-256 in the script) counted for five explored dogs, and totals from Table 2 of the paper. Their combined video and parts of the raw recordings were reduced to boxes and movement numbers, then deleted. S66 and S67 (Apache 2.0) were run unchanged. Only counts are published. |
 
 ## Source ledger
 
@@ -69,6 +70,8 @@ Check consent, privacy and animal-welfare requirements separately. Keep raw reco
 | S48 | Mitchell, [commands as play signals in dog–human play](https://doi.org/10.1007/s10071-021-01469-5), 2021 | Prior finding, cited only. |
 | S49 | Ritwika and coauthors, [bursts in infant and caregiver voices](https://arxiv.org/abs/2505.01545), 2025 | Method reference, cited only. |
 | S50 | [Bursty child-directed speech and infant vocalizations](https://arxiv.org/abs/2603.23797), 2026 | Prior finding, cited only. |
+| S66 | Peng and coauthors, [D-FINE](https://github.com/Peterande/D-FINE), small COCO model [as packaged for Transformers](https://huggingface.co/ustc-community/dfine-small-coco), revision `f79e65b5` | Object detector, [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). Run unchanged; not redistributed. |
+| S67 | Megvii, [YOLOX](https://github.com/Megvii-BaseDetection/YOLOX), small model [as packaged by OpenCV](https://huggingface.co/opencv/object_detection_yolox) | Object detector used as a second opinion on one dog, [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). Run unchanged; not redistributed. |
 
 For a new use, record the exact version/checksum, auditable subset identifier, relevant
 terms, collection and annotation credits, transform and role in the test. Link reused
