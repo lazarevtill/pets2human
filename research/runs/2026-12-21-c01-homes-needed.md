@@ -222,14 +222,14 @@ refitted spreads, *p* value and checks. It noted two points, both after the resu
   each arm favours, which adds spread unrelated to the meow.
 
 My own [second route](../../experiments/c01_homes_check/second_route.py), with the C01 checker's features and solver, agrees too.
-Four tests cover the mean removal, the jackknife, the paired comparison and the verdict.
+Five tests cover the mean removal, the jackknife, the paired comparison, the verdict and stopping on a mismatch.
 
 **What this changes**
 
 - **For asking others for recordings:** at the spreads seen here, 34 homes would find a 10-point advantage 57% to 59% of the time and
   an advantage of about 13 points 80% of the time, if shared training is no issue. This test alone is a weak reason to ask.
 - **For the design:** train the model once on CatMeows, freeze it, and score every new home once. The new homes' scores then share
-  one fixed model, so the independence that these figures assume holds for that model.
+  one fixed model. This removes variation from refitting across folds. The homes still need independent sampling.
 - **For C01:** still inconclusive. The adjusted version's lead over the background is unconfirmed and sensitive to one home.
 
 **One next discriminating test.** On new homes only: a model trained on CatMeows and frozen in advance, scored once, homes counted
@@ -246,21 +246,47 @@ archive terms are followed.
 ## Reproduce
 
 ```sh
-python3.13 -m venv env && env/bin/pip install -r experiments/c01_requirements.txt
-env/bin/python -m unittest tests.test_c01_homes_needed
-env/bin/python -m experiments.c01_homes_needed | diff - research/runs/2026-12-21-c01-homes-needed.json
+set -eu
+work=$(mktemp -d)
+python3.13 -m venv "$work/env"
+"$work/env/bin/python" -m pip install -r experiments/c01_requirements.txt
+"$work/env/bin/python" -m unittest tests.test_c01_homes_needed
+"$work/env/bin/python" -m experiments.c01_homes_needed | diff - research/runs/2026-12-21-c01-homes-needed.json
 ```
 
 It takes seconds and downloads no recordings. Amendment 1 needs the CatMeows clips, unpacked outside the repository under their terms:
 
 ```sh
-curl -fL --retry 5 --retry-all-errors -o dataset.zip https://zenodo.org/api/records/4008297/files/dataset.zip/content
-unzip -q dataset.zip -d WAVS
-env/bin/python -m unittest tests.test_c01_cat_mean_removed
-env/bin/python -m experiments.c01_cat_mean_removed WAVS/dataset | diff - research/runs/2026-12-21-c01-cat-mean-removed.json
-env/bin/python -I experiments/c01_homes_check/blind_check.py WAVS/dataset    # independent check; writes out.json here
-env/bin/python -I experiments/c01_homes_check/second_route.py WAVS/dataset
+curl -fL --retry 5 --retry-all-errors -o "$work/dataset.zip" https://zenodo.org/api/records/4008297/files/dataset.zip/content
+"$work/env/bin/python" - "$work/dataset.zip" <<'PYTHON'
+import hashlib
+import sys
+from pathlib import Path
+if hashlib.sha256(Path(sys.argv[1]).read_bytes()).hexdigest() != "214000280e6ef33b10e39ef063ccc1f2f83d789ab57f2a5d111da63b06f659ae":
+    raise SystemExit("unexpected CatMeows archive")
+PYTHON
+unzip -q "$work/dataset.zip" -d "$work/WAVS"
+"$work/env/bin/python" -m unittest tests.test_c01_cat_mean_removed
+"$work/env/bin/python" -m experiments.c01_cat_mean_removed "$work/WAVS/dataset" | diff - research/runs/2026-12-21-c01-cat-mean-removed.json
+repo=$(pwd)
+(
+  cd "$work"
+  "$work/env/bin/python" -I "$repo/experiments/c01_homes_check/blind_check.py" "$work/WAVS/dataset"
+  "$work/env/bin/python" -I "$repo/experiments/c01_homes_check/second_route.py" "$work/WAVS/dataset"
+)
 ```
+
+The independent checker writes its aggregate report to `$work/out.json`.
+
+### Maintainer review · 22 December 2026
+
+The first script checked the two published comparisons only after computing the follow-up statistics.
+The revised script checks both before refitting on reduced cohorts. A mismatch in either comparison
+now stops the run. Synthetic tests cover both failures. Codex reran the revised script with the
+pinned archive for this noncommercial review. The aggregate output matched the original JSON
+byte for byte. The replay used the same recordings. A separate calculation from the published
+counts confirmed the estimates of 57 and 55 homes and the inconclusive verdict for 34 homes.
+The proposed [new-home study](https://github.com/lazarevtill/pets2human/pull/26) still lacks eligible data.
 
 ## Handoffs and track record
 

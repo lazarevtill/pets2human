@@ -1,4 +1,6 @@
+import json
 import unittest
+from unittest.mock import patch
 
 try:
     import numpy as np
@@ -10,6 +12,23 @@ except ImportError:
 
 @unittest.skipIf(c is None, "needs experiments/c01_requirements.txt")
 class CatMeanRemovedTest(unittest.TestCase):
+    def test_stop_before_refits_when_a_published_score_disagrees(self):
+        rows = [("x.wav", "B", "home", ("cat", "B", "0"))]
+        published = {"primary": {"clips": 439}, "households": []}
+        correct = (published["primary"], [])
+        for bad in ([({"clips": 438}, [])], [correct, ({**c.KNOWN, "vocal_macro_f1": 0.1}, [])]):
+            with (self.subTest(stage=len(bad)),
+                  patch.object(c, "admit", return_value=(rows, 0)),
+                  patch.object(c, "read", return_value={"vocal": [1.0], "handles": [1.0]}),
+                  patch.object(c, "C01") as pilot,
+                  patch.object(c, "per_home", side_effect=bad) as compare,
+                  patch.object(c, "version") as refit):
+                pilot.read_text.return_value = json.dumps(published)
+                with self.assertRaisesRegex(ValueError, "does not reproduce|do not reproduce"):
+                    c.run("unused")
+                self.assertEqual(compare.call_count, len(bad))
+                refit.assert_not_called()
+
     def test_removes_each_cats_mean_and_nothing_else(self):
         x, cat = np.array([[1.0, 5], [3, 5], [10, 0]]), np.array(["a", "a", "b"])
         self.assertEqual(c.remove_cat_means(x, cat).tolist(), [[-1, 0], [1, 0], [0, 0]])
@@ -31,7 +50,8 @@ class CatMeanRemovedTest(unittest.TestCase):
         rng = np.random.default_rng(3)
         y, home = np.tile([0, 1, 2], 40), np.repeat(np.arange(8), 15)
         signal, noise = np.eye(3)[y] * 6 + rng.normal(0, 1, (120, 3)), rng.normal(0, 1, (120, 3))
-        d, out = c.version(signal, noise, y, home)
+        comparison = c.per_home(signal, noise, y, home)
+        d, out = c.version(signal, noise, y, home, comparison)
         self.assertGreater(d.min(), 0.2)
         self.assertEqual(sum(sum(h["support"].values()) for h in out["households"]), 120)
         self.assertGreater(out["pooled"]["vocal_macro_f1"], 0.95)

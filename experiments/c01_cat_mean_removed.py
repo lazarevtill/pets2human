@@ -15,7 +15,7 @@ import numpy as np
 from scipy.stats import pearsonr, t
 
 from experiments.c01_handle_control import LABELS, admit, compare, read
-from experiments.c01_homes_needed import C01, TARGET, homes_needed, primary, report, verdict
+from experiments.c01_homes_needed import C01, TARGET, homes_needed, report, verdict
 
 CANDIDATE = 34  # homes in the audit's best candidate collection
 KNOWN = {"vocal_macro_f1": 0.455, "handles_macro_f1": 0.407}  # C01's record, this version
@@ -49,8 +49,9 @@ def same_spread(a, b):
     return {"spread_ratio": float(b.std(ddof=1) / a.std(ddof=1)), "p": float(pearsonr(a + b, a - b)[1])}
 
 
-def version(vocal, handles, y, home):
-    summary, homes = per_home(vocal, handles, y, home)
+def version(vocal, handles, y, home, comparison):
+    """Run the follow-up analyses with an already checked full-cohort comparison."""
+    summary, homes = comparison
     d = advantage(homes)
     without = [advantage(per_home(vocal[k], handles[k], y[k], home[k])[1]).mean()
                for k in (home != h for h in np.unique(home))]
@@ -75,13 +76,17 @@ def run(folder):
     home = np.array([order.index(o) for o in owner])
     sound = [read(Path(folder) / r[0]) for r in rows]
     arms = [np.array([s[k] for s in sound]) for k in ("vocal", "handles")]
-    frozen, before = version(*arms, y, home)
-    if before["pooled"] != published["primary"] or before["households"] != [
+    # Check both published comparisons before any leave-one-home-out refits or planning statistics.
+    original = per_home(*arms, y, home)
+    if original[0] != published["primary"] or original[1] != [
             {k: v for k, v in h.items() if k != "id"} for h in published["households"]]:
         raise ValueError("C01's published result does not reproduce")
-    removed, after = version(*(remove_cat_means(x, cat) for x in arms), y, home)
-    if any(round(after["pooled"][k], 3) != v for k, v in KNOWN.items()):
+    centered = [remove_cat_means(x, cat) for x in arms]
+    adjusted = per_home(*centered, y, home)
+    if any(round(adjusted[0][k], 3) != v for k, v in KNOWN.items()):
         raise ValueError("C01's published scores for this version do not reproduce")
+    frozen, before = version(*arms, y, home, original)
+    removed, after = version(*centered, y, home, adjusted)
     return {"each_cats_mean_removed": after, "frozen_pipeline": before,
             "removed_versus_frozen": same_spread(frozen, removed)}
 

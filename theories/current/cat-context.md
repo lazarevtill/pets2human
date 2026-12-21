@@ -15,3 +15,6 @@ Both ranges are wide (29 to 171 and 28 to 163), so 11 homes cannot tell which ve
 scores as independent, although their models share training homes. A rough, probably too high estimate that counts this is 167 and
 132 homes. A model trained once on CatMeows and frozen before scoring new homes would avoid the overlap. The adjusted version's
 small lead over background is unconfirmed and sensitive to one home.
+
+The [follow-up plan](https://github.com/lazarevtill/pets2human/pull/26) would test a single fixed model.
+The [source audit](../../research/runs/2026-12-21-cat-source-audit.md) found no eligible new collection.
