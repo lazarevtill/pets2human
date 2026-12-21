@@ -41,8 +41,8 @@ The ranges cover 35% or 50% of sounds having usable video, and sounds spread eve
 A second agent measured this on the explored dogs with an open detector that draws boxes around dogs. Nobody looked at the boxes.
 **These figures were not repeated**, because the video was deleted afterwards.
 
-- **Finding the dog:** a box in 75% and 69% of frames for the two camera views, from 16% to 94% by session. For four of the five dogs the two
-  views agreed fairly well on how much the dog moved (rank correlation 0.68 to 0.83 in four sessions with enough data; 0.35 in a fifth).
+- **Finding the dog:** a box in 75% and 69% of frames for the two camera views, from 16% to 94% by session. For three of the five dogs the two
+  views agreed fairly well on how much the dog moved (rank correlation 0.68 to 0.83 in four sessions). For a fourth they agreed poorly (0.35), and the fifth had too little data.
 - **Usable sounds:** 189 of 437 pants and 41 of 117 growls had movement one second before and after. For growls with no other
   sound type within a second, 3 were left. One dog's video was coded for only its first two minutes, which lowers the pant count.
 - **Missing video:** the combined video covers 76% of the annotated time. One session is absent and another dog has 61 of 408 seconds.
