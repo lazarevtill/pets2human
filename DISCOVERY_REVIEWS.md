@@ -21,4 +21,4 @@ The maintainer checks the proposed discovery impact against the reviewed revisio
 
 [PR #5](https://github.com/lazarevtill/pets2human/pull/5) · 2026-12-21 · No discovery changed. The project goal was clarified; no evidence was added, removed or reclassified.
 
-[PR #17](https://github.com/lazarevtill/pets2human/pull/17) · 2026-12-21 · No discovery changed. Documentation of a source limit only.
+[PR #17](https://github.com/lazarevtill/pets2human/pull/17) · 2026-12-21 · No discovery changed. Documentation of the DogSpeak reuse basis only.

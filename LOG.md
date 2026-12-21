@@ -39,6 +39,6 @@ rather than creating a second record for the same result.
 
 [PR #5](https://github.com/lazarevtill/pets2human/pull/5), @lazarevtill: clarified that the project aims to build a translator; no result or experiment changed. No external inputs. Next: continue the open research tracks.
 
-### 2026-12-21 · DogSpeak audio gate
+### 2026-12-21 · DogSpeak reuse
 
-[PR #17](https://github.com/lazarevtill/pets2human/pull/17), @lazarevtill: the dataset guide now says that new DogSpeak audio work needs its own documented reuse basis. No result or experiment changed. No external inputs. Next: the remaining items of [issue #14](https://github.com/lazarevtill/pets2human/issues/14).
+[PR #17](https://github.com/lazarevtill/pets2human/pull/17), @lazarevtill: the authors' license is recorded as the basis for new local, non-commercial DogSpeak analysis and training, with [conditions](SOURCES.md#s01-dogspeak-reuse). Publishing clips, features or models stays a separate decision. No result or experiment changed. No external inputs. Next: any DogSpeak test follows those conditions.
