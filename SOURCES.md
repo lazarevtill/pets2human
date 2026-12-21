@@ -3,6 +3,14 @@
 Read the primary dataset terms before obtaining files. [Known dataset boundaries](docs/datasets.md)
 apply to every run. Paper access and dataset reuse are different permissions.
 
+## Source use and attribution
+
+Use material only when the particular use is permitted under applicable law and any binding terms. Record the basis for each use: a compatible license or permission, public-domain status for the intended use, or a specific applicable legal exception. Access, analysis, model training and public redistribution are different uses; clearance for one is not clearance for all. Publicly accessible does not mean openly licensed. Attribution does not cure an unauthorized use.
+
+For each source, record the title, original authors or rights holders, and collection and annotation credit where relevant; a link to the primary source (DOI or canonical record); the release/version and the link to the license or terms; the exact subset and purpose; and any modifications. Cite the source next to the claim as well as in the ledger. Respect restrictions such as non-commercial, no-derivatives and share-alike where applicable. The project’s MIT license applies to original project work, not to third-party material.
+
+Check consent, privacy and animal-welfare requirements separately. Keep raw recordings, private identifiers and restricted artifacts out of the repository even if local analysis is permitted. If the basis for the intended use is unclear, document the gap, link to the original when appropriate and do not ingest, train on, or republish the material until the scope is resolved. See [Creative Commons’ attribution guidance](https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution) for CC-licensed material.
+
 ## Use log
 
 | Date | Accountable owner and PR | Track or result | Source IDs and actual use |
