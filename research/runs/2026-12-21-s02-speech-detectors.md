@@ -76,7 +76,7 @@ diff research/runs/2026-12-21-s02-speech-detectors.json "$work/result.json"
 ## Limits
 
 - Five dogs, one laboratory. No interval is given, because five dogs are too few for a useful one.
-- "Human" marks any human sound, including laughter and perhaps noises that are not speech. People were asked to stay quiet, so much of it is faint.
+- "Human" marks any human voice: speech, laughter or other vocal sounds ([paper](https://www.nature.com/articles/s41597-026-09095-x), Table 2). Caregivers were asked to make as little noise as possible, which may leave much of it faint.
 - Only two general-purpose detectors were tried, without training them on this data. A model trained for this room might do better.
 - The first agent also found that the first audio track is a mix of the other two for three dogs. This was not checked again.
 - The first agent tested its setup once on a sample speech file that states no license. It was deleted, and no number depends on it.
