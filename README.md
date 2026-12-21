@@ -2,7 +2,9 @@
 
 ![Illustrative bark and meow waveforms; not recorded audio](assets/pets-waveforms.svg)
 
-Open bioacoustics research on dogs and cats. **Not a translator.**
+**We're building an open translator for cat and dog vocalizations.**
+
+pets2human is the research project behind it. The long-term goal is to explain, in human language, what a cat or dog may be communicating, with evidence and uncertainty. The current repository is a research workbench; it does not yet ship a validated translator.
 
 Can a model recover a recording context on animals it has never heard, after removing owner speech and background clues? This is a testable question. Predicting a label does not establish what an animal meant, understood, or felt.
 

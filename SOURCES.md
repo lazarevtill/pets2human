@@ -35,3 +35,7 @@ Check consent, privacy and animal-welfare requirements separately. Keep raw reco
 For a new use, record the exact version/checksum, auditable subset identifier, relevant
 terms, collection and annotation credits, transform and role in the test. Link reused
 entries and note explicitly if no external material was used. Keep source files outside Git.
+
+### 2026-12-21 · Goal clarification
+
+[PR #5](https://github.com/lazarevtill/pets2human/pull/5), @lazarevtill: original project wording; no external material used.
