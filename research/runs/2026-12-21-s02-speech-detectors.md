@@ -92,7 +92,13 @@ diff research/runs/2026-12-21-s02-speech-detectors.json "$work/result.json"
 
 Two people label human speech in all 22 sessions of the reserved dogs from the existing audio, without the dog labels, with some planted clips to measure
 what they miss. Freeze that plan before anyone listens. B01 already scored these dogs with the existing labels, so this would check that result, not confirm it on fresh dogs.
-It needs two volunteers, so it is blocked until the maintainer finds them. The plan is tracked in [#23](https://github.com/lazarevtill/pets2human/issues/23).
+The [draft plan](https://github.com/lazarevtill/pets2human/pull/25) for [issue #23](https://github.com/lazarevtill/pets2human/issues/23) still requires maintainer approval and two listeners.
+
+## Maintainer check
+
+The four synthetic tests passed. From the published shares, the net increases are 11.8 percentage
+points across 128 placements in dog sounds and 12.9 across 127 in quiet. These are descriptive
+comparisons on different placements. The maintainer check did not rerun the acoustic models.
 
 ## Handoffs and track record
 
