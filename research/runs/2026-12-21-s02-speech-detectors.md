@@ -1,7 +1,7 @@
 # Run: can an open speech detector find the human voices in dog-play recordings?
 
 - Status: **contradicted, exploratory**. Two open detectors miss most of the marked human sounds, with or without a dog sound on top.
-- Species and scope: dogs and people in S02 play sessions; five explored dogs, 8 recordings. The 12 reserved dogs were not read.
+- Species and scope: dogs and people in S02 play sessions; five explored dogs, 8 recordings. This run did not read the 12 reserved dogs, but they are not fresh: [D01](2026-12-21-d01-pant-boundaries.md), [B01 play sessions](2026-12-21-b01-play-human-response.md) and [T-11](2026-12-21-play-pant-rhythm.md) already scored them.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5)
 - Date: 2026-12-21. Runtime: Python 3.13 with [pinned packages](../../experiments/s02_speech_detectors_requirements.txt)
 - Command: `python -m experiments.s02_speech_detectors DATA_DIR`
@@ -84,7 +84,8 @@ diff research/runs/2026-12-21-s02-speech-detectors.json "$work/result.json"
 ## Next test
 
 Two people label human speech in all 22 sessions of the reserved dogs from the existing audio, without the dog labels, with some planted clips to measure
-what they miss. Freeze that plan before anyone listens. It needs two volunteers, so it is blocked until the maintainer finds them.
+what they miss. Freeze that plan before anyone listens. B01 already scored these dogs with the existing labels, so this would check that result, not confirm it on fresh dogs.
+It needs two volunteers, so it is blocked until the maintainer finds them.
 
 ## Handoffs and track record
 
