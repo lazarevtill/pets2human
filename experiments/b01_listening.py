@@ -14,8 +14,11 @@ import csv
 import hashlib
 import io
 import json
+import os
 import random
+import shutil
 import sys
+import tempfile
 from collections import defaultdict
 from pathlib import Path
 from zipfile import ZipFile
@@ -105,14 +108,13 @@ def layout(sessions, practice=0):
 
 
 def recording(archive, stem):
-    """The louder channel as floats near full scale, by one factor for the whole session."""
+    """Samples by channel as floats near full scale, by one factor for the whole session."""
     import numpy as np
     from scipy.io import wavfile
     name, = [n for n in archive.namelist() if n.endswith(f"/{stem}.wav") and "__MACOSX" not in n]
     rate, x = wavfile.read(io.BytesIO(archive.read(name)))
     x = x.astype(np.float32).reshape(len(x), -1)
     x -= x.mean(0)
-    x = x[:, (x ** 2).mean(0).argmax()]
     return rate, x * .9 / np.quantile(np.abs(x), .9999)
 
 
@@ -127,7 +129,7 @@ def render(rate, x, piece):
         voice = x[at(start):at(end)]
         edge = np.minimum(np.arange(len(voice)), np.arange(len(voice))[::-1]) / max(1, rate // 50)
         begin = at(piece["at"]) - at(first)
-        out[begin:begin + len(voice)] += voice * np.minimum(1, edge) * 10 ** (piece["level_db"] / 20)
+        out[begin:begin + len(voice)] += voice * np.minimum(1, edge)[:, None] * 10 ** (piece["level_db"] / 20)
     return (np.clip(out, -1, 1) * 32767).astype(np.int16), first
 
 
@@ -143,7 +145,7 @@ def write_pieces(root, out, practice=0):
     for name in "AB":
         (out / name).mkdir(parents=True)  # stops if pieces were already written here
     rows = []
-    with ZipFile(root / "03") as archive:
+    with ZipFile(root / "03") as archive, tempfile.TemporaryDirectory(dir=out) as draft:
         for i, s in enumerate(sessions):
             mine = [k for k, p in enumerate(pieces) if p["session"] == i]
             rate, x = recording(archive, s["stem"]) if mine else (0, None)
@@ -152,9 +154,14 @@ def write_pieces(root, out, practice=0):
                 sound, first = render(rate, x, p)
                 voice = (p["at"], p["at"] + p["voice"][1] - p["voice"][0]) if p["kind"] == "added" else ("", "")
                 for name in "AB":
-                    wavfile.write(out / name / f"{numbers[name][k]:03}.wav", rate, sound)
+                    wavfile.write(Path(draft) / f"{name}{numbers[name][k]:03}.wav", rate, sound)
                     rows.append([name, numbers[name][k], p["kind"], s["stem"], first, *p["core"], *voice,
                                  p.get("place", ""), p.get("level_db", "")])
+        # Pieces were drafted session by session. Neither the order of saving nor a file time may show that.
+        for path in sorted(Path(draft).iterdir()):
+            final = out / path.name[0] / path.name[1:]
+            shutil.copyfile(path, final)
+            os.utime(final, (0, 0))
     with open(out / "key.csv", "w", newline="") as f:
         csv.writer(f).writerows([FIELDS, *sorted(rows)])
     return count(pieces)
@@ -180,9 +187,9 @@ def read_marks(path, key):
             if not (row["start"] or row["end"] or row["sure"]):
                 continue
             start, end = float(row["start"]), float(row["end"])
-            if not 0 <= start < end or row["sure"] not in ("yes", "no"):
+            first, last = key[number]["first"] / 10, (key[number]["core_end"] + MARGIN) / 10
+            if not 0 <= start < end <= last - first + .1 or row["sure"] not in ("yes", "no"):
                 raise ValueError(f"{path.name}: bad mark in piece {number}")
-            first = key[number]["first"] / 10
             marks[number].append((start + first, end + first, row["sure"] == "yes"))
     missing = [n for n, m in marks.items() if m is None]
     if missing:
@@ -236,7 +243,7 @@ def overlap(pairs):
     return 2 * sum((a & b).bit_count() for a, b in pairs) / total if total else None
 
 
-def heard_ratio(added, marks, original, sure):
+def heard_ratio(added, marks, original):
     """Share of added voices both listeners hear in dog sounds, relative to quiet, at most 1."""
     shares = {}
     for place in ("dog", "quiet"):
@@ -244,12 +251,12 @@ def heard_ratio(added, marks, original, sure):
         for numbers, row in added:
             if row["place"] != place:
                 continue
-            touch = lambda name, number: any(sure(m) and m[0] * 10 < row["voice_end"] and m[1] * 10 > row["voice_start"]
-                                             for m in marks[name][number])
-            if any(touch(name, original[name][row["session"], row["core_start"]]) for name in "AB"):
-                continue  # a real voice may be there
+            touching = lambda name, number: [sure for start, end, sure in marks[name][number]
+                                             if start * 10 < row["voice_end"] and end * 10 > row["voice_start"]]
+            if any(touching(name, original[name][row["session"], row["core_start"]]) for name in "AB"):
+                continue  # a real voice may be there, even if the listener was unsure
             tried += 1
-            heard += all(touch(name, numbers[name]) for name in "AB")
+            heard += all(any(touching(name, numbers[name])) for name in "AB")
         shares[place] = heard, tried
     (dog, dogs), (quiet, quiets) = shares["dog"], shares["quiet"]
     return {"heard_in_dog_sounds": dog, "of": dogs, "heard_in_quiet": quiet, "of_quiet": quiets,
@@ -300,7 +307,7 @@ def score(root, out, files):
     where = lambda r: (r["session"], r["voice_start"], r["place"])
     second = {where(r): n for n, r in keys["B"].items() if r["kind"] == "added"}
     added = [({"A": n, "B": second[where(r)]}, r) for n, r in keys["A"].items() if r["kind"] == "added"]
-    heard = heard_ratio(added, marks, original, lambda m: m[2])
+    heard = heard_ratio(added, marks, original)
 
     def voices(a, b, join=both):
         return {s["stem"]: join(a[s["stem"]], b[s["stem"]]) for s in sessions}
@@ -313,7 +320,7 @@ def score(root, out, files):
     if verdict == "supported" and not (pants_number and pants_number[0] > 0):
         verdict = "inconclusive"
     either = lambda a, b: union(a + b)
-    levels = {f"{level} dB": heard_ratio([x for x in added if x[1]["level_db"] == level], marks, original, lambda m: m[2])
+    levels = {f"{level} dB": heard_ratio([x for x in added if x[1]["level_db"] == level], marks, original)
               for level in (0, -6)}
     again = {name: overlap((b01.audible([m[:2] for m in marks[name][n] if m[2]], 10 ** 5),
                             b01.audible([m[:2] for m in marks[name][original[name][r["session"], r["core_start"]]] if m[2]], 10 ** 5))

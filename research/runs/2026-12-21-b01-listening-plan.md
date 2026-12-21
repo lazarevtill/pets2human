@@ -56,7 +56,8 @@ Each session counts only up to the end of its last label in the reviewed layer. 
   Each voice is added twice within its own recording, once in a dog sound and once in quiet, where neither annotation layer marks a person within 0.5 s. Every second voice is made 6 dB quieter.
 - **24 unaltered repeats**, to see how often a listener agrees with their own earlier marks.
 
-With 250 main pieces, that is about 2.4 hours of sound for each listener. Each session is scaled by one factor to near full volume. Marking takes longer; measure how much longer in practice.
+With 250 main pieces, that is about 2.4 hours of sound for each listener. Each session keeps its channels and is scaled by one factor to near full volume.
+The listeners get numbered files with identical dates, so nothing shows which pieces belong together. Marking takes longer; measure how much longer in practice.
 
 **What listeners mark.** The start and end of every human vocal sound: speech, laughter or anything else made with the voice. Each mark is "sure" or "unsure". A piece without a voice is
 noted as empty, so that a skipped piece shows. They may see the
@@ -80,8 +81,8 @@ would explain the whole shortfall. The 95% interval leaves out one recording dat
 
 1. **Agreement.** Using "sure" marks, twice the time both marked divided by the sum of what each marked must be at least 0.7, both during dog sounds and outside them.
    Overlap is used, not exact edges, because this dataset's two layers agree on both edges within 100 ms for only 221 of 857 pants ([PR #16](https://github.com/lazarevtill/pets2human/pull/16)).
-2. **Added voices.** One counts as heard if both listeners mark it in the altered copy. If either marks that moment in the original,
-   the copy is left out, because a real voice may be there.
+2. **Added voices.** One counts as heard if both listeners mark it "sure" in the altered copy. If either marks that moment in the original, even
+   "unsure", the copy is left out, because a real voice may be there.
    H is the share heard in dog sounds divided by the share heard in quiet, at most 1. It shows what the listeners lose under dog sounds themselves.
 
 **Verdict.** The limit is 33 points, which would explain half of the shortfall: voices would then truly be 25% rarer during dog sounds, not 50%.
@@ -152,6 +153,7 @@ All were made on 2026-12-21, before anyone listened.
    - Three of the 12 dogs have fewer than the four clean voices the plan asked for. The voices now come from the dogs in turn, and the same voice is tried in both places.
    - An added voice counted as not heard if a listener had marked the same moment in the original. That would have punished finding a real missed voice. Such copies are now left out.
    - The plan did not say that agreement uses "sure" marks, that voices during other dog sounds are left out of the pants number, or how loud the pieces are.
+   - An automated reviewer found that file dates could have shown which pieces belong together, and that the script dropped the quieter channel of stereo recordings. Both are fixed.
 
 After review, the simulation script was also corrected to end a session at its last label of any kind, as the plan already said. It had used the last voice or dog call. No count or result changed.
 
@@ -185,7 +187,7 @@ python3 -m experiments.b01_listening places "$work"   # counts from the labels o
 ```
 
 The other two commands, `pieces` and `score`, are for the steward and the analyst, and only after the conditions [above](#before-anyone-listens). `pieces` refuses to write inside this repository.
-It gives the listeners numbered files in different orders and keeps the key apart. `score` stops if a mark file skips a piece, prints totals only, and prints the hashes of both mark files.
+It gives the listeners numbered files in different orders and keeps the key apart. `score` stops if a mark file skips a piece or a mark runs past its end, prints totals only, and prints the hashes of both mark files.
 
 ## Limits
 

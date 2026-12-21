@@ -126,6 +126,9 @@ class Listening(unittest.TestCase):
                 check.write_pieces(self.root, self.out)
         names = {f"{k:03}.wav" for k in range(1, made["main"] + made["added"] + made["repeat"] + 1)}
         self.assertEqual([{p.name for p in (self.out / x).iterdir()} for x in "AB"], [names, names])
+        # Nothing but the sound and its number: a file time or a leftover draft could undo the shuffle.
+        self.assertEqual({p.stat().st_mtime for x in "AB" for p in (self.out / x).iterdir()}, {0})
+        self.assertEqual({p.name for p in self.out.iterdir()}, {"A", "B", "key.csv"})
         self.assertNotEqual((self.out / "A/001.wav").read_bytes(), (self.out / "B/001.wav").read_bytes())
         key = list(csv.DictReader(io.StringIO((self.out / "key.csv").read_text())))
         added = [r for r in key if r["kind"] == "added" and r["listener"] == "A"]
@@ -138,7 +141,7 @@ class Listening(unittest.TestCase):
             self.assertTrue(int(row["core_start"]) / 10 <= start and end <= int(row["core_end"]) / 10)
 
     def test_only_the_voice_is_added(self):
-        x = np.random.default_rng(2).uniform(-.4, .4, 60 * RATE).astype(np.float32)
+        x = np.random.default_rng(2).uniform(-.4, .4, (60 * RATE, 1)).astype(np.float32)
         plain = {"kind": "main", "core": (200, 400)}
         loud, quiet = ({**plain, "kind": "added", "voice": (500, 506), "at": 300, "level_db": d} for d in (0, -6))
         (a, first), (b, _), (c, _) = (check.render(RATE, x, p) for p in (plain, loud, quiet))
@@ -147,6 +150,21 @@ class Listening(unittest.TestCase):
         self.assertTrue(12 * RATE <= changed[0] < changed[-1] < 12.6 * RATE)
         louder, softer = (np.abs(v.astype(float) - a).sum() for v in (b, c))
         self.assertAlmostEqual(softer / louder, .5, delta=.01)
+
+    def test_both_channels_are_kept(self):
+        loud, quiet = (np.sin(np.arange(10 * RATE) / k) * size for k, size in ((3, 20000), (5, 2000)))
+        wav = io.BytesIO()
+        wavfile.write(wav, RATE, np.stack([loud, quiet], 1).astype(np.int16))
+        with ZipFile(self.root / "03", "w") as archive:
+            archive.writestr("x/s.wav", wav.getvalue())
+        with ZipFile(self.root / "03") as archive:
+            rate, x = check.recording(archive, "s")
+        plain = {"kind": "main", "core": (0, 100)}
+        sound, _ = check.render(rate, x, plain)
+        altered, _ = check.render(rate, x, {**plain, "kind": "added", "voice": (50, 55), "at": 20, "level_db": 0})
+        self.assertEqual((sound.shape, altered.shape), ((10 * RATE, 2), (10 * RATE, 2)))
+        self.assertTrue((sound != altered).any(0).all())
+        self.assertAlmostEqual(np.abs(sound[:, 0].astype(float)).mean() / np.abs(sound[:, 1].astype(float)).mean(), 10, delta=.2)
 
     def test_practice_uses_other_dogs_and_gives_agreement_only(self):
         with invent(self.root, 20, lambda k, v: True):
@@ -169,9 +187,9 @@ class Listening(unittest.TestCase):
 
     def test_mark_files_must_be_complete_and_valid(self):
         path = self.root / "marks.csv"
-        key = {1: {"first": 180}, 2: {"first": 0}}
+        key = {1: {"first": 180, "core_end": 400}, 2: {"first": 0, "core_end": 200}}
         for text, problem in (("1,,,\n", "no row for 1"), ("1,,,\n2,,,\n3,,,\n", "unknown piece"),
-                              ("1,2,1,yes\n2,,,\n", "bad mark"), ("1,1,2,maybe\n2,,,\n", "bad mark")):
+                              ("1,2,1,yes\n2,,,\n", "bad mark"), ("1,12.3,123.4,yes\n2,,,\n", "bad mark"), ("1,1,2,maybe\n2,,,\n", "bad mark")):
             path.write_text("piece,start,end,sure\n" + text)
             with self.assertRaisesRegex(ValueError, problem):
                 check.read_marks(path, key)
@@ -267,11 +285,13 @@ class Parts(unittest.TestCase):
         row = {"session": "s", "core_start": 0, "place": "dog", "voice_start": 10, "voice_end": 15}
         quiet = {**row, "place": "quiet", "core_start": 200, "voice_start": 210, "voice_end": 215}
         marks = {"A": {1: [], 2: [(1, 1.5, True)], 3: [], 4: [(21, 21.4, True)]}}
-        marks["B"] = {**marks["A"], 1: [(1.2, 1.4, True)]}
+        marks["B"] = {**marks["A"], 1: [(1.2, 1.4, False)]}  # unsure, but enough to leave the copy out
         original = {name: {("s", 0): 1, ("s", 200): 3} for name in "AB"}
         added = [({"A": 2, "B": 2}, row), ({"A": 4, "B": 4}, quiet)]
-        got = check.heard_ratio(added, marks, original, lambda m: m[2])
-        self.assertEqual((got["of"], got["of_quiet"], got["ratio"]), (0, 1, 0))
+        got = check.heard_ratio(added, marks, original)
+        self.assertEqual((got["of"], got["of_quiet"], got["heard_in_quiet"], got["ratio"]), (0, 1, 1, 0))
+        marks["B"][4] = [(21, 21.4, False)]  # hearing an added voice takes a sure mark
+        self.assertEqual(check.heard_ratio(added, marks, original)["heard_in_quiet"], 0)
 
 
 if __name__ == "__main__":
