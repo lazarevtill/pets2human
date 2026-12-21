@@ -8,3 +8,5 @@
 | [CatMeows, authors’ Zenodo record](https://doi.org/10.5281/zenodo.4008297) | 440 sounds; brushing, waiting for food and isolation labels, with animal, owner and session identifiers. | Small, limited contexts and breeds. Verify the pinned source terms before fetching or redistributing. Use existing records only; do not recreate isolation for this project. Group by household, not by raw owner code: one clip has a mistyped owner code and duplicates another clip, and ten cats share one owner ([audit](../research/runs/2026-12-21-c01-household-handle-control.md)). |
 
 Do not commit sourced audio, video, identifying metadata, private manifests or credentials. Record source URL, license, version, digest, rights and transformation notes privately for approved data. Public results use aggregate counts and reproducible code, not private records. Repository licensing does not change dataset terms.
+
+The reviewed annotations of Cuaya et al. are an edited copy of their first pass. Under a rule of 100 ms at both edges, the two [agree on 221 of 857 pants](../research/runs/2026-12-21-d01-annotation-agreement.md) from 12 dogs. Treat pant edges and pant counts as approximate.

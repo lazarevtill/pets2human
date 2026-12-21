@@ -1,10 +1,13 @@
 # Run: do two annotation passes agree on where a dog's pants start and end?
 
-- Status: **proposed** (plan only, nothing compared yet)
+- Status: **contradicted within scope**: the first annotation pass does not meet D01's 100 ms rule
+  (plan frozen in `303c410`, Amendment 1 in `ad7cf37`, reserved dogs scored once)
 - Species and scope: dogs; S02 only; young dogs playing with a familiar person in one laboratory
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5)
   is track owner, data steward, analyst and self-checker
-- Date: 2026-12-21. Runtime: Python 3.13, standard library only
+- Date: 2026-12-21. Runtime: standard library only; identical output on Python 3.13 and 3.15.2
+- [Aggregate output](2026-12-21-d01-annotation-agreement.json), SHA-256
+  `420c31c7e2a38a0da492abeecdf76e604d6add7e21633034bd7c37a98209a8ad`
 
 ## Plan
 
@@ -122,3 +125,109 @@ start. Before, it was cut, which made unrelated synthetic layers score 0.04 inst
 
 **Explored dogs, primary measure:** mean dog F1 0.28 (0.20 to 0.39), and 0.002 when shifted. The primary
 verdict is therefore expected to be "contradicted".
+
+## Results · 2026-12-21
+
+**At 100 ms, the first pass matched 221 of 857 reviewed pants. Mean dog F1 was 0.25 (95% interval 0.18 to
+0.31), so D01's rule is stricter than these annotators can meet.** The value stays between 0.23 and 0.27
+whichever date is left out. By dog it runs from 0.00 to 0.41, so no dog reached 1/2.
+
+**Disagreement alone does not explain D01's result.** The lower bound, 0.18, is far above the planned 0.04.
+D01's better detector scored 0.004 on the same dogs, about 2% of what the first pass reached. The rule was too
+strict, and the detectors were also poor.
+
+| Scoring rule (12 dogs, 22 sessions) | Mean dog F1 (95% interval) | Shifted copy |
+| --- | --- | --- |
+| **Both edges within 100 ms (primary)** | **0.25 (0.18 to 0.31)** | 0.00 |
+| Start within 100 ms | 0.42 (0.32 to 0.50) | 0.03 |
+| Both edges within 200 ms | 0.33 (0.24 to 0.42) | 0.01 |
+| Start within 200 ms | 0.48 (0.37 to 0.57) | 0.06 |
+| Both edges within 500 ms | 0.43 (0.33 to 0.52) | 0.04 |
+| Start within 500 ms | 0.57 (0.45 to 0.66) | 0.16 |
+| Both edges within 1 s | 0.51 (0.38 to 0.60) | 0.11 |
+| Overlap at least half | 0.46 (0.34 to 0.52) | 0.06 |
+| Shared pant time | 0.74 (0.70 to 0.79) | 0.40 |
+| Shared time above the shifted copy (Amendment 1) | 0.56 (0.47 to 0.64) | 0 by definition |
+
+**No scoring rule passed.** None of the nine reached 2/3 with a low shifted score, and the measure added in
+Amendment 1 was **not confirmed** (0.56, needs 0.67).
+
+**The rivals do not rescue agreement.** The best single clock offset per session gives 0.26 (0.19 to 0.32).
+Joining pants less than 1 s apart gives 0.22 (0.16 to 0.28).
+
+**What the reviewer changed** (reviewed pants, 857)
+
+| Change | Pants | Share |
+| --- | ---: | ---: |
+| Same at 100 ms | 221 | 26% |
+| One-to-one, but an edge moved more than 100 ms | 257 | 30% |
+| Cut or joined differently | 169 | 20% |
+| The first pass had another dog sound there | 113 | 13% |
+| The first pass had no dog sound there | 97 | 11% |
+
+- Edges are the smaller problem. Where the two passes marked the same single pant, 67% of starts and
+  68% of ends were within 100 ms. The larger problem is what counts as one pant, and whether it is a pant.
+- The unit differs most in one dog: the first pass marked 206 pants, the reviewer 11 long bouts. That dog
+  scores 0 at 100 ms, although the shared pant time is 0.84.
+- In 83 pants the reviewer left both edges untouched. They make up 38% of the 221 matches.
+
+### Checks
+
+- **Self-check, second route.** A separate script read the archive with pandas, matched with SciPy's
+  assignment solver, measured time on a 10 ms grid and resampled dates with NumPy. It gives the same
+  221 of 857 matches, the same means (0.2496 at 100 ms, 0.5065 at 1 s, 0.736 and 0.556 for time) and an
+  interval of 0.18 to 0.31. Same data and same agent, so this checks the arithmetic, not the finding.
+- **After scoring, exploratory.** The two lowest dogs (0.00 and 0.02) were inspected for a file mix-up. The
+  first is the 206-against-11 case. In the second, 45 of 57 pants were cut, joined, relabelled or
+  marked only by the reviewer. Without
+  them the mean is 0.30, still far below 1/2.
+- Eleven synthetic tests cover the matching, controls, change labels and verdict.
+
+### Limits
+
+- **Not independent.** The reviewer edited the first pass. Two people working separately would probably
+  agree less, but this release cannot show it.
+- **Few people.** One reviewer and three first-pass annotators, one of whom made 15 of the 22 reserved sessions.
+  Another team with a stricter definition of a bout could do better.
+- The low result was expected from five explored dogs. The reserved dogs had been used by D01 and T-11 for
+  other questions.
+- One laboratory, young dogs, play only. Nothing here is about what a pant means.
+
+### What this changes
+
+- **For the next D01 test:** do not read a low 100 ms score as failure without the human score beside it. Report the
+  first pass on the same sessions as a reference (the table above), and subtract a shifted copy when scoring by time.
+- **Before that:** decide whether the unit is a single pant or a bout. The passes disagree on this more than on edges.
+- **For the translator:** pant *time* is something these annotators roughly share. Exact pant *events* are not, so a
+  feature that depends on counting pants or timing their edges inherits this disagreement.
+
+**One next discriminating test.** The paper describes a second expert who annotated 20% of the recordings
+independently, but those files are not in the release. If the authors share them, run this harness on
+them against the reviewed layer. Agreement above 1/2 at 100 ms would overturn this result for
+trained experts. Contacting the authors is the maintainer's decision.
+
+## Reproduce
+
+```sh
+set -eu
+work=$(mktemp -d)
+base=https://zenodo.org/api/records/23806945/files
+curl -fsSL "$base/04%20Annotations.zip/content" -o "$work/04"
+curl -fsSL "$base/05%20Metadata.csv/content" -o "$work/05"
+unzip -q "$work/04" -x '__MACOSX/*' '*.DS_Store' -d "$work/tables"
+python3 -m unittest tests.test_pant_boundary_agreement
+python3 -m experiments.pant_boundary_agreement "$work/05" "$work/tables" --score > "$work/result.json"
+diff -u research/runs/2026-12-21-d01-annotation-agreement.json "$work/result.json"
+```
+
+It takes a few seconds. The runner stops unless the tables match the pinned release. Hidden macOS files
+from the archive count as a mismatch, hence the `-x`.
+
+## Handoffs and track record
+
+- **Track and PR:** D01, [PR #16](https://github.com/lazarevtill/pets2human/pull/16). Parent:
+  [PR #3](https://github.com/lazarevtill/pets2human/pull/3). Plan `303c410`, draft opened after it, Amendment 1
+  and harness `ad7cf37`, then one scoring pass.
+- **Roles:** Claude Code (Opus 5.5) for @lazarevtill filled all four. There was no independent checker.
+- **Open:** whether independent experts agree more or less, and which unit the project should use.
+- **Records:** [log](../../LOG.md), [sources](../../SOURCES.md), [discovery review](../../DISCOVERY_REVIEWS.md).
