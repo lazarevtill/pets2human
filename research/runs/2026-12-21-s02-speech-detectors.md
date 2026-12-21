@@ -1,6 +1,6 @@
 # Run: can an open speech detector find the human voices in dog-play recordings?
 
-- Status: **contradicted, exploratory**. Two open detectors miss most of the marked human sounds, with or without a dog sound on top.
+- Status: **contradicted, exploratory**. Two open detectors miss most of the marked human sounds, both during dog sounds and outside them.
 - Species and scope: dogs and people in S02 play sessions; five explored dogs, 8 recordings. This run did not read the 12 reserved dogs, but they are not fresh: [D01](2026-12-21-d01-pant-boundaries.md), [B01 play sessions](2026-12-21-b01-play-human-response.md) and [T-11](2026-12-21-play-pant-rhythm.md) already scored them.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5)
 - Date: 2026-12-21. Runtime: Python 3.13 with [pinned packages](../../experiments/s02_speech_detectors_requirements.txt)
@@ -27,8 +27,15 @@ Software would be blind to those labels by design. This check asks whether it he
 - **A looser setting does not rescue it.** If 5% of the time without a person may be flagged by mistake, Silero finds
   23% of person time outside dog sounds and 42% during them; YAMNet finds
   41% and 48%.
-- **The dog's sound is not the main problem.** The 128 stretches of human voice that were clear of dog sounds and at least 0.3 s long
-  were copied, at their own loudness, into other moments of the same recording; 80 of them come from one dog. Silero newly flagged 12% of the copies placed in dog sounds and 13% of those placed in quiet.
+- **Copied voices are rarely found in either place (exploratory).** Stretches of human voice at least 0.3 s long and clear of dog sounds
+  were copied, at their own loudness, into other moments of the same recording. Silero scored each moment without and with the copy:
+
+  | Copies placed in | Stretches | Newly flagged with the copy | No longer flagged with it | Newly flagged, by dog |
+  | --- | --- | --- | --- | --- |
+  | A dog sound, no person | 128 | 12.1% | 0.3% | 33%, 21%, 22%, 0%, 5% |
+  | Neither | 127 | 13.0% | 0.1% | 36%, 23%, 24%, 17%, 5% |
+
+  This does not show whether dog sounds hide voices from the detector. The two rows use different moments, and one dog supplies 80 of the stretches.
 - **It depends on the dog's session.** For the five dogs, Silero flags 47%, 20%, 9%, 0%, 1% of person time
   without a dog sound. One dog gives 61% of that time and another only 0.2 s, so the pooled figures lean on few dogs.
 
@@ -51,10 +58,10 @@ This does not show that the B01 labels are right, and it was not used to recompu
 ## Check
 
 One Claude Code agent did this first with its own scripts, on the same recordings. The track owner then wrote the script published here from the
-definitions, not from that code. Silero finds 9% in both and YAMNet 16% in both. For the copies, the second run gives
-12% in dog sounds and 13% in quiet; the first gave 10% and 13%. Both are the same model and used the same recordings, so this
+definitions, not from that code. Silero finds 9% in both and YAMNet 16% in both. For the copies, only the net change
+can be compared: 12% in dog sounds and 13% in quiet here, against 10% and 13% in the first run. Newly and no longer flagged moments were counted separately only here. Both are the same model and used the same recordings, so this
 is a repeat of the calculation, not new evidence. An early version of the published script averaged scores instead of counting them; the
-comparison exposed it, and it was fixed before these numbers were written. [Tests](../../tests/test_s02_speech_detectors.py) cover the moment rules and the threshold on made-up labels.
+comparison exposed it, and it was fixed before these numbers were written. [Tests](../../tests/test_s02_speech_detectors.py) cover the moment rules, the threshold, and a gain and a loss in the same stretch, on made-up labels.
 
 ## Reproduce
 
@@ -85,7 +92,7 @@ diff research/runs/2026-12-21-s02-speech-detectors.json "$work/result.json"
 
 Two people label human speech in all 22 sessions of the reserved dogs from the existing audio, without the dog labels, with some planted clips to measure
 what they miss. Freeze that plan before anyone listens. B01 already scored these dogs with the existing labels, so this would check that result, not confirm it on fresh dogs.
-It needs two volunteers, so it is blocked until the maintainer finds them.
+It needs two volunteers, so it is blocked until the maintainer finds them. The plan is tracked in [#23](https://github.com/lazarevtill/pets2human/issues/23).
 
 ## Handoffs and track record
 

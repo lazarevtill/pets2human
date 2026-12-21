@@ -123,8 +123,13 @@ class Detectors:
         return np.array(out)
 
 
+def changes(before, after):
+    """Shares of paired moments flagged without the added voice, newly flagged with it, and no longer flagged with it."""
+    return [before.mean(), (after & ~before).mean(), (before & ~after).mean()]
+
+
 def plants(x, reviewed, first, n, silero, rng):
-    """Add each clean human bout at its own level to other moments; return detected share before and after."""
+    """Add each clean human bout at its own level to other moments; return one row of `changes` per bout."""
     s = strata(reviewed, first, n)
     clean = mask(reviewed, n, lambda k: k == "Human") & ~mask(reviewed + first, n, lambda k: k != "Human", .1)
     out = {"dog sound, no human": [], "silence": []}
@@ -145,7 +150,7 @@ def plants(x, reviewed, first, n, silero, rng):
                 pairs += [quiet, np.clip(loud, -1, 1)]
             if pairs:
                 p = silero(np.array(pairs))[:, CONTEXT * SR // HOP:-(-(CONTEXT * SR + c) // HOP)].max(1) >= .5
-                out[where].append([p[::2].mean(), p[1::2].mean()])
+                out[where].append(changes(p[::2], p[1::2]))
     return out
 
 
@@ -185,11 +190,11 @@ def main(folder):
             result["found_when_threshold_lets_through"][f"{detector}: {place}"] = {
                 f"{rate:.0%}": round(found_at(join(place, detector, dogs), other, rate), 3) for rate in (.01, .05)}
     for place in places[2:]:
-        by_dog = [np.array([q for d, _, p in done if d == dog for q in p[place]]).reshape(-1, 2) for dog in dogs]
+        by_dog = [np.array([q for d, _, p in done if d == dog for q in p[place]]).reshape(-1, 3) for dog in dogs]
         every = np.concatenate(by_dog)
-        result["planted_silero"][place] = {"bouts": len(every), "already_flagged": show(every[:, 0]),
-                                           "added_share": show(every[:, 1] - every[:, 0]),
-                                           "added_by_dog": [show(a[:, 1] - a[:, 0]) for a in by_dog]}
+        result["planted_silero"][place] = {"bouts_by_dog": list(map(len, by_dog)), "flagged_without_voice": show(every[:, 0])}
+        for column, change in ((1, "newly_flagged"), (2, "no_longer_flagged")):
+            result["planted_silero"][place][change] = {"pooled": show(every[:, column]), "by_dog": [show(a[:, column]) for a in by_dog]}
     print(json.dumps(result, indent=1))
 
 

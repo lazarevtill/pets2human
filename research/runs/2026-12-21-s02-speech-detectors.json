@@ -133,28 +133,64 @@
  },
  "planted_silero": {
   "dog sound, no human": {
-   "bouts": 128,
-   "already_flagged": 0.018,
-   "added_share": 0.118,
-   "added_by_dog": [
-    0.308,
-    0.206,
-    0.216,
-    0.0,
-    0.05
-   ]
+   "bouts_by_dog": [
+    13,
+    17,
+    17,
+    1,
+    80
+   ],
+   "flagged_without_voice": 0.018,
+   "newly_flagged": {
+    "pooled": 0.121,
+    "by_dog": [
+     0.333,
+     0.206,
+     0.216,
+     0.0,
+     0.05
+    ]
+   },
+   "no_longer_flagged": {
+    "pooled": 0.003,
+    "by_dog": [
+     0.026,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
   },
   "silence": {
-   "bouts": 127,
-   "already_flagged": 0.005,
-   "added_share": 0.129,
-   "added_by_dog": [
-    0.361,
-    0.225,
-    0.235,
-    0.167,
-    0.05
-   ]
+   "bouts_by_dog": [
+    12,
+    17,
+    17,
+    1,
+    80
+   ],
+   "flagged_without_voice": 0.005,
+   "newly_flagged": {
+    "pooled": 0.13,
+    "by_dog": [
+     0.361,
+     0.225,
+     0.235,
+     0.167,
+     0.052
+    ]
+   },
+   "no_longer_flagged": {
+    "pooled": 0.001,
+    "by_dog": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.002
+    ]
+   }
   }
  }
 }

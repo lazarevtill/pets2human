@@ -40,7 +40,8 @@ class SpeechDetectors(unittest.TestCase):
     def test_shares_count_moments_over_half(self):
         scores = {(place, d): np.array([.4, .4, .6, .9]) for d in ("Silero", "YAMNet") for place in
                   ("human, no dog sound", "human during a dog sound", "dog sound, no human", "silence")}
-        done = "dog", scores, {"dog sound, no human": [[0, 1]], "silence": [[.5, 1]]}
+        before, after = np.array([True, False, False, False]), np.array([False, True, True, False])
+        done = "dog", scores, {"dog sound, no human": [det.changes(before, after)], "silence": []}
         pool = mock.MagicMock()
         pool.return_value.__enter__.return_value.map.return_value = [done]
         with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()) as out, \
@@ -49,7 +50,8 @@ class SpeechDetectors(unittest.TestCase):
             det.main(Path(folder))
         result = json.loads(out.getvalue())
         self.assertEqual(result["share_flagged"]["Silero: silence"]["pooled"], .5)  # the mean score is .575
-        self.assertEqual(result["planted_silero"]["silence"]["added_share"], .5)
+        planted = result["planted_silero"]["dog sound, no human"]  # one loss must not hide one of the two gains
+        self.assertEqual((planted["newly_flagged"]["pooled"], planted["no_longer_flagged"]["pooled"]), (.5, .25))
 
 
 if __name__ == "__main__":
