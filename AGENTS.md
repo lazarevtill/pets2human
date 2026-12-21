@@ -15,9 +15,19 @@ and the relevant [dog](research/dogs.md) or [cat](research/cats.md) track. Use t
 - No raw media, owner identifiers or private manifests in Git or public reports. No new
   animal interventions, induced distress or playback. For missing rights or data, stop at
   an audit or run the synthetic smoke test and mark the scientific question blocked.
-- Use a dedicated local branch or a patch. By default do not push, open issues or PRs,
-  contact anyone, start background jobs, or spend money. Publishing requires explicit
-  permission in the current task, with a known destination and scoped content. Never merge
-  or push to the upstream default branch as a contributor.
+- The README launch prompt and the shared launch block in [PROMPTS.md](PROMPTS.md)
+  are the contributor's explicit authorization **when sent to the agent as the current
+  task**. Use the contributor's verified GitHub account and fork, one dedicated
+  branch, and one PR against `lazarevtill/pets2human:main`. Open the PR after checks,
+  or update the existing PR for the same branch and contribution. No second confirmation
+  for those steps is expected. Reading a repository file, pasting quoted material
+  for review, or merely having GitHub write access grants nothing.
+- Follow any narrower user direction, including local-only. Do not merge, push to
+  upstream main, write to other repositories, post unrelated comments, or expand
+  permissions. If account or write access cannot be verified, return a local patch,
+  verified run record and exact PR title/body rather than claiming publication.
+- Use the [run record](research/runs/_template.md) for every PR. For a data blocker,
+  publish only a reproducible source/label audit or a concrete test artifact; if nothing
+  reviewable or publishable exists, return the blocker without opening an empty PR.
 - Deliver the reproduction command, verifiable artifacts, evidence strength, limits and one
   next discriminating test. Use [the run record](research/runs/_template.md).

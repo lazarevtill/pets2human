@@ -5,4 +5,4 @@ Choose one species and one claim. Include the prediction, falsifier, sources, da
 Only use licensed existing recordings or voluntarily provided, passively captured material with informed permission. No induced fear, isolation, deprivation, confrontation or playback designed to provoke a response. Stop recording if the animal disengages or shows discomfort. Do not publish owner voices, images, location, identifiers, or raw recordings here. Veterinary or welfare judgments are outside this project's scope.
 
 For agent-assisted work, use the [prompt pack](PROMPTS.md) and attach a payload-free
-[run record](research/runs/_template.md). Keep publication separate from running an experiment.
+[run record](research/runs/_template.md). The README launch prompt authorizes the agent to use your fork and submit one PR in the same run. Read-only use or a targeted scenario without the launch block does not authorize publishing.

@@ -23,10 +23,15 @@ description: Run one bounded pets2human dog or cat reproduction, falsification, 
 5. **Challenge.** Try the one control that most directly tests the rival explanation,
    such as background-only, group-shuffled labels, or source-held-out evaluation.
    Compare on matching splits and report both outcomes, coverage and failure modes.
-6. **Deliver and stop.** Return the local patch, exact command, aggregate numbers and
-   status: supported within scope, contradicted, inconclusive, or blocked. No new
-   jobs, services or automatic publication. For an explicitly approved publication,
-   confirm the reviewed content and target fork/branch and use at most one PR.
+6. **Submit one contribution and stop.** If the current user task includes the
+   README launch prompt or the explicit launch block, no second confirmation is
+   needed within that scope: push one dedicated branch in the contributor's fork,
+   then open or update one PR to `lazarevtill/pets2human:main`. Include the run
+   record and [PR details](../../../.github/pull_request_template.md); return the
+   verified PR URL. Negative and inconclusive findings are valid. A blocker
+   merits a PR only if there is a reproducible audit or concrete artifact to review.
+   If access is missing or the task is local-only, return a patch and complete
+   PR title/body. Never merge, touch upstream main, or start a background run.
 
 These are experiments on existing authorized records. No animal interventions,
 real-time animal diagnosis, or inference of an English sentence from a class label.

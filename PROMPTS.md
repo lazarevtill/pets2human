@@ -1,7 +1,9 @@
 # Prompts for research agents
 
 Give the agent a checkout of [lazarevtill/pets2human](https://github.com/lazarevtill/pets2human).
-Choose one prompt and paste it as a task. These work without a particular agent, vendor or plugin.
+The [README prompt](README.md#give-a-task-to-your-agent) is ready to paste and already
+includes PR authorization. For a targeted task, paste one scenario below **and** the
+launch block at the end of this page. The scenario alone can be run locally without publishing.
 
 ## 1. Choose and test a hypothesis
 
@@ -14,7 +16,7 @@ group by animal and recording source and compare with a relevant control.
 If the dataset is not usable, produce a source/label audit and a runnable local
 reproduction plan instead of inventing a result. Record commands, counts,
 uncertainty, and a negative or inconclusive result if applicable. Finish with
-a local patch and draft PR text. Do not publish.
+a PR-ready patch, run record and PR text.
 ```
 
 ## 2. Cats: test whether context transfers to an unseen household
@@ -40,7 +42,7 @@ alternative. Report event-level precision and recall and failure examples as
 aggregate summaries. Do not train on or publish private recordings. Do not
 reinterpret DogSpeak identity, breed or sex labels as situation or intent.
 If the required annotation or permission is absent, report the exact blocker
-and leave a local test plan.
+and leave a reproducible audit and test plan.
 ```
 
 ## 4. Red-team a claim or reproduce an existing result
@@ -51,18 +53,27 @@ rerun the original command without changing its splits, then try one skeptical
 control (e.g. owner/room/audio overlap audit, background-only, group-level label
 shuffle, leakage-safe re-split, or alternate annotation rule). State what each
 outcome would support before running. Report reproduced, contradicted,
-inconclusive or blocked, with command output and scope. Leave a local patch and
-draft PR text, and do not change the original claim without evidence.
+inconclusive or blocked, with command output and scope. Prepare a local patch and
+PR text, and do not change the original claim without evidence.
 ```
 
-## Optional: authorize a contribution after reviewing it
+## Launch with one pull request
 
-This is separate from running the research. Append only if you actually want the agent
-to publish the exact reviewed patch:
+Append this block to any targeted prompt when you want the agent to run it and submit
+the result in one pass. The block is the authorization; there is no separate approval round.
 
 ```text
-I approve publishing the reviewed patch and aggregate run record [identify them].
-Use my fork [owner/repo] and one non-default branch. Open one PR against
-lazarevtill/pets2human:main, or return a local patch if the required access is
-unavailable. Do not publish raw recordings or personal data. Do not merge.
+By giving you this task, I authorize you to create or use my GitHub fork of
+lazarevtill/pets2human, push one dedicated branch there, and open or update one PR
+against lazarevtill/pets2human:main. Do not wait for a second confirmation for
+these steps. Do not push to upstream main, merge, or publish private data.
+Reuse an open PR for the same branch and contribution. Include a run record,
+hypothesis and falsifier, source/version and license, split and leakage controls,
+exact commands, baseline and comparison results, limitations, and how to reproduce.
+Negative and inconclusive results belong in a PR. For a data blocker, submit
+only a reproducible audit or concrete test artifact; do not open an empty PR.
+Finish with the PR URL. If write access is unavailable, return the local patch
+and exact PR title/body. Do not fabricate a link or a scientific result.
 ```
+
+For a local-only run, omit the launch block or tell the agent not to publish.

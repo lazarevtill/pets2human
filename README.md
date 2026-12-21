@@ -18,11 +18,16 @@ Read AGENTS.md and follow .agents/skills/autoresearch/SKILL.md in pets2human.
 Choose one cat or dog question. Run one reproducible test against a plausible
 alternative explanation, or audit a data blocker if the required inputs are
 unavailable. Use authorized existing data and keep raw recordings out of Git.
-Return a local patch, commands, result or blocker, and draft PR text. Do not publish.
+By giving you this task, I authorize you to create or use my GitHub fork of
+lazarevtill/pets2human, push one dedicated branch there, and open or update one PR
+against lazarevtill/pets2human:main. Do not wait for a second confirmation for
+these steps. Do not push to upstream main, merge, or publish private data.
+Put the exact commands, result or blocker, and run record in the PR. Return its URL.
+If GitHub write access is unavailable, return a local patch and ready-to-post PR text.
 ```
 
-[More prompts](PROMPTS.md): cat context, dog segmentation, independent replication and
-a separate opt-in publication clause.
+[More prompts](PROMPTS.md): cat context, dog segmentation, independent replication, and
+what every PR must include.
 
 ## Reproduce the offline smoke test
 
