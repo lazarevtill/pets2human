@@ -41,6 +41,9 @@ undecided G2 sets drop out, because nothing shows that the video owners agreed.
 
 **Undecided, and what would settle each**
 
+Seven sources have an undecided mark for at least one test. That gives ten undecided source–test pairs
+because The Sounds of Play appears under all four tests.
+
 | Source | Test | Missing |
 | --- | --- | --- |
 | [The Sounds of Play](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7612027), preprint | all four | Full text not read. It may describe the S02 recordings |
@@ -80,7 +83,8 @@ search, 144 marks can be compared: **137 agree and 7 differ. One is a test verdi
 the sound measurements are enough", kept as unknown. The table keeps the stricter mark
 for a need and the more open verdict for a test. The other three came from the registries and were marked by the checker and the track owner.
 
-The two readers counted 108 and 107 usable trials in the set that passed. A third count from the table gave 107.
+The two readers counted 108 and 107 trials with usable behavior labels in S51. A third count gave 107.
+These counts do not supply the missing caller or recording for any trial.
 
 A fourth agent then compared this record with the tables and the checker's notes. It found the growls disagreement, which had been
 recorded as agreement, and the unchecked spectrogram set listed below. Both are corrected or disclosed here.

@@ -5,6 +5,11 @@ The [README prompt](README.md#give-a-task-to-your-agent) is ready to paste and a
 includes PR authorization. For a targeted task, paste one scenario below **and** the
 launch block at the end of this page. The scenario alone can be run locally without publishing.
 
+For all scenarios, verify the [basis for each use](SOURCES.md#source-use-and-attribution)
+before obtaining data and before publishing results. A prior example supplies context only.
+If terms conflict, continue with permitted sources or a concrete audit.
+Publication still requires the authorization below.
+
 ## 1. Choose and test a hypothesis
 
 ```text
