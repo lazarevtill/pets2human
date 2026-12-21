@@ -4,14 +4,15 @@
 - Species and scope: dogs and people in S02 play sessions; the 22 sessions of the 12 reserved dogs (80 labeled minutes, 7 recording dates)
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5) wrote the plan
 - Date: 2026-12-21. Task: [issue #23](https://github.com/lazarevtill/pets2human/issues/23)
-- Plan frozen in `5c5818b`. Amended once, before any listening: time after a session's last published label is now left out, see [Material](#material).
+- Plan frozen in `5c5818b`. Amended twice before any listening, see [Changes](#changes-since-the-plan-was-frozen).
 - This is planning only. It does not allow anyone to recruit people, share recordings or start listening.
 
 ## Question
 
 [B01](2026-12-21-b01-play-human-response.md) found that people were not marked as making a sound more often after a dog's call.
-It also found that, over all 30 sessions, 181 human sounds start inside a dog call, where 268 would be expected if the two were unrelated. One explanation is that the
-annotators missed voices under the dog's own sound. **Do two listeners who cannot see the labels hear human sounds there that the published labels lack?**
+Its check also found fewer human sounds during dog calls than expected if the two were unrelated. In the sessions used here, 129 published voices start during a dog sound, as
+defined [below](#scoring), where about 185 would be expected. **That is half the rate seen outside dog sounds.** One explanation is that the annotators missed voices under the
+dog's own sound. **Do two listeners who cannot see the labels hear voices there that the published labels lack?**
 
 | Explanation of the shortfall | What the listeners would show |
 | --- | --- |
@@ -69,24 +70,26 @@ instructions once and use 20 new pieces. If that fails too, stop.
 **During a dog sound** means inside a published dog call, with gaps of up to 2 s between calls closed. The gaps matter: the dataset ends a run of pants when another
 sound interrupts it. A voice the annotators noticed therefore sits *between* two calls and a missed one *inside* a call, which would fake the effect we are looking for.
 
-**Main number.** Take the human sounds that both listeners marked "sure", where their marks overlap for at least 0.1 s. A sound is *missing* if no published human sound comes within 0.2 s of it.
-The main number is the share missing during dog sounds minus the share missing outside them, over all dogs together. The 95% interval leaves out one recording date at a time (Student's t, 6 degrees of freedom).
+**Main number.** Take the voices that both listeners marked "sure", where their marks overlap for at least 0.1 s. The published labels *contain* one if a published human sound comes within 0.2 s of it.
+Let X be the share contained during dog sounds and Y the share contained outside them, over all dogs together. **The main number is 1 − X/Y:** 0 points means dog sounds make no difference, and 50 points
+would explain the whole shortfall. The 95% interval leaves out one recording date at a time (Student's t, 6 degrees of freedom).
 
 **Checks on the listeners, before the main number is computed:**
 
 1. **Agreement.** In 100 ms steps, twice the time both marked divided by the sum of what each marked must be at least 0.7, both during dog sounds and outside them.
    Overlap is used, not exact edges, because this dataset's two layers agree on both edges within 100 ms for only 221 of 857 pants ([PR #16](https://github.com/lazarevtill/pets2human/pull/16)).
 2. **Added voices.** One counts as heard if both listeners mark it in the altered copy and neither marks that moment in the original.
-   The share heard in dog sounds must be at least 0.85 of the share heard in quiet. A bigger loss could hide half of the shortfall from the listeners too.
+   H is the share heard in dog sounds divided by the share heard in quiet, at most 1. It shows what the listeners lose under dog sounds themselves.
 
-**Verdict.** Missing 87 of 268 sounds, 32%, would explain the whole shortfall. Half of that is 16 points.
+**Verdict.** The limit is 33 points, which would explain half of the shortfall: voices would then truly be 25% rarer during dog sounds, not 50%.
 
 | Verdict on "missed voices explain at least half of the shortfall" | Rule |
 | --- | --- |
-| Contradicted | Both checks pass and the whole interval is below 16 points |
-| Supported | Agreement passes, the interval is above 0, the main number is at least 16 points, and it stays above 0 when only pants count as dog sounds |
+| Contradicted | Agreement passes, and 1 − H × (1 − upper end of the interval) is below 33 points |
+| Supported | Agreement passes, the interval is above 0, the main number is at least 33 points, and it stays above 0 when only pants count as dog sounds |
 | Inconclusive | Anything else, including a failed agreement check |
 
+"Contradicted" assumes the worst: that the annotators also missed every voice the listeners lose. For example, if H is 0.9, the interval must end below 26 points.
 The pants rule is there because a listener can mistake a growl or moan for a voice. Pants are less voice-like.
 
 **Disagreements stay disagreements.** Nobody discusses or changes marks, and there is no third judge. The main number uses only sounds both marked. Also report, without
@@ -101,22 +104,23 @@ Only if agreement passes, B01's calculation is repeated unchanged on these 22 se
 Both results are reported side by side as a reanalysis of dogs already used. **Neither can turn B01 into "supported".**
 
 - *Supported here:* B01's "no response found" rests on labels that miss voices, and needs new recordings with separate microphones.
-- *Contradicted here:* missed voices are not the main reason. People waiting, or voices cutting calls, remain possible.
+- *Contradicted here:* missed voices are not the main reason, though some may be missed. People waiting for the dog remains possible.
 - *Inconclusive here:* B01 keeps its open question.
 
 ## Can it reach a verdict?
 
-[A simulation](../../experiments/b01_listening_power.py) with made-up sounds gives these chances. Each range covers sounds spread evenly over dates or 40% on one date, and small or large differences between dates.
+[The script](../../experiments/b01_listening_power.py) counts the shortfall in the published labels and derives both limits from it. It then makes up results. Each range covers voices spread evenly
+over dates or 40% on one date, and small or large differences between dates.
 
-| True extra share missing during dog sounds | Supported | Contradicted | Inconclusive |
-| --- | --- | --- | --- |
-| 0 points (nothing extra missed) | 0% to 1% | 54% to 95% | 5% to 45% |
-| 16 points (half of the shortfall) | 20% to 46% | 2% to 6% | 51% to 75% |
-| 32 points (all of it) | 73% to 100% | 0% | 0% to 27% |
+| Missed voices truly explain | Main number | Supported | Contradicted | Inconclusive |
+| --- | --- | --- | --- | --- |
+| None of the shortfall | 0 points | 0% | 77% to 100% | 0% to 23% |
+| Less than half | 17 points | 0% to 1% | 24% to 41% | 59% to 75% |
+| Half | 33 points | 36% to 48% | 0% to 1% | 52% to 64% |
+| All | 50 points | 92% to 100% | 0% | 0% to 8% |
 
-**It can tell all from nothing, but usually not half from either.** Assumed: 328 published human sounds in these sessions ([D01](2026-12-21-d01-pant-boundaries.md)), half of them during dog
-sounds; both listeners confirm 80%; the published labels miss 5% outside dog sounds. On the practice dogs, 126 of 253 human sounds start during a dog sound as defined here
-(counted once, code not published). The simulation leaves out the listener checks and the pants rule, so real chances are lower. [All settings and results](2026-12-21-b01-listening-plan.json).
+**It can tell all from nothing, but often not the cases in between.** Assumed: both listeners confirm 80% of the published voices, H is 0.9, and the published labels lack 5% of voices outside dog
+sounds. The simulation leaves out the agreement check and the pants rule, so real chances are lower. [All counts and results](2026-12-21-b01-listening-plan.json).
 
 ## Privacy and access
 
@@ -132,17 +136,29 @@ sounds; both listeners confirm 80%; the published labels miss 5% outside dog sou
 2. The listeners agree in writing to the task and to how their marks are used. If they work through an institution, it confirms whether ethics approval is needed.
 3. The scripts that make and score the pieces are written, tested on made-up marks, and committed. **They do not exist yet.**
 
+## Changes since the plan was frozen
+
+Both were made on 2026-12-21, before anyone listened.
+
+1. **Unlabeled time is left out** (`6364626`), because one session's reviewed labels stop early.
+2. **The limit was wrong and is now 33 points, not 16.** The first version took it from B01's count of voices starting *inside* a call, but scored voices *during* dog sounds with gaps closed. The script
+   now derives the limit from the same definition and sessions that will be scored. The main number became a ratio, and a fixed 0.85 limit for added voices became the worst-case rule. An automated reviewer found the mismatch.
+
 ## Already seen
 
-The plan's author has read the published labels of the practice dogs, and B01, D01 and T-11's results on the reserved dogs. For the amendment, B01's
-calculation was repeated once without the unlabeled stretch, which read the reserved labels but gave the same verdict. No recording was opened, and no listener marks exist.
+The plan's author has read the published labels of the practice dogs, and the results of B01, D01 and T-11 on the reserved dogs. For the two changes, scripts read the reserved dogs'
+published labels again: to repeat B01's calculation without the unlabeled stretch, and to count the shortfall. No recording was opened, and no listener marks exist.
 
 ## Reproduce
 
-No packages and no data are needed. From the repository root:
+No packages are needed. From the repository root:
 
 ```sh
-python3 -m experiments.b01_listening_power | diff research/runs/2026-12-21-b01-listening-plan.json -
+work=$(mktemp -d)
+base=https://zenodo.org/api/records/23806945/files
+curl -fsSL "$base/04%20Annotations.zip/content" -o "$work/04"
+curl -fsSL "$base/05%20Metadata.csv/content" -o "$work/05"
+python3 -m experiments.b01_listening_power "$work" | diff research/runs/2026-12-21-b01-listening-plan.json -
 python3 -m unittest discover -s tests -p 'test_b01_listening_power.py'
 ```
 
@@ -151,7 +167,8 @@ python3 -m unittest discover -s tests -p 'test_b01_listening_power.py'
 - Voices too faint for both listeners stay invisible. Added voices show how often that happens only for voices the annotators could hear.
 - Both listeners could mistake the same dog sound for a voice. The pants rule reduces this but does not remove it.
 - Closing 2-second gaps does not remove the labeling effect for longer voices.
-- One laboratory, 12 dogs. The 0.7, 0.85 and 16-point limits are choices, fixed here before any mark exists.
+- One laboratory, 12 dogs. The 0.7 agreement limit and "half of the shortfall" are choices, fixed here before any mark exists.
+- The 50 and 33 points come from one count of 326 voices and are used as if exact. H is also used without its uncertainty; 48 added voices per place give it an error of several points.
 
 ## Next step
 

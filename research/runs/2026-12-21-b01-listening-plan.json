@@ -1,171 +1,162 @@
 {
+ "published_labels": {
+  "voices": 326,
+  "during_dog_sounds": 129,
+  "expected_during": 184.9,
+  "rate_during_relative_to_outside": 0.5
+ },
+ "explains_all": 0.5,
+ "limit_explains_half": 0.333,
  "assumed": {
-  "dates": 7,
-  "sounds_each_place": 130,
-  "missed_outside": 0.05,
-  "margin": 0.16,
+  "confirmed": 0.8,
+  "heard_ratio": 0.9,
+  "lacking_outside": 0.05,
   "runs": 1000
  },
  "chance_of_each_verdict": [
   {
-   "sounds": "dates alike",
+   "voices": "dates alike",
    "sd_between_dates": 0.05,
-   "extra_missed": 0,
+   "explained": "none",
+   "true_main_number": 0,
    "supported": 0.0,
-   "contradicted": 0.95,
-   "inconclusive": 0.05
+   "contradicted": 1.0,
+   "inconclusive": 0.0
   },
   {
-   "sounds": "dates alike",
+   "voices": "dates alike",
    "sd_between_dates": 0.05,
-   "extra_missed": 0.08,
-   "supported": 0.03,
-   "contradicted": 0.43,
-   "inconclusive": 0.55
+   "explained": "half of the limit",
+   "true_main_number": 0.167,
+   "supported": 0.0,
+   "contradicted": 0.41,
+   "inconclusive": 0.59
   },
   {
-   "sounds": "dates alike",
+   "voices": "dates alike",
    "sd_between_dates": 0.05,
-   "extra_missed": 0.16,
-   "supported": 0.45,
-   "contradicted": 0.02,
-   "inconclusive": 0.53
-  },
-  {
-   "sounds": "dates alike",
-   "sd_between_dates": 0.05,
-   "extra_missed": 0.24,
-   "supported": 0.93,
+   "explained": "half",
+   "true_main_number": 0.333,
+   "supported": 0.48,
    "contradicted": 0.0,
-   "inconclusive": 0.07
+   "inconclusive": 0.52
   },
   {
-   "sounds": "dates alike",
+   "voices": "dates alike",
    "sd_between_dates": 0.05,
-   "extra_missed": 0.32,
+   "explained": "all",
+   "true_main_number": 0.5,
    "supported": 1.0,
    "contradicted": 0.0,
    "inconclusive": 0.0
   },
   {
-   "sounds": "dates alike",
+   "voices": "dates alike",
    "sd_between_dates": 0.15,
-   "extra_missed": 0,
+   "explained": "none",
+   "true_main_number": 0,
+   "supported": 0.0,
+   "contradicted": 0.86,
+   "inconclusive": 0.14
+  },
+  {
+   "voices": "dates alike",
+   "sd_between_dates": 0.15,
+   "explained": "half of the limit",
+   "true_main_number": 0.167,
    "supported": 0.01,
-   "contradicted": 0.54,
-   "inconclusive": 0.45
-  },
-  {
-   "sounds": "dates alike",
-   "sd_between_dates": 0.15,
-   "extra_missed": 0.08,
-   "supported": 0.04,
-   "contradicted": 0.27,
-   "inconclusive": 0.69
-  },
-  {
-   "sounds": "dates alike",
-   "sd_between_dates": 0.15,
-   "extra_missed": 0.16,
-   "supported": 0.21,
-   "contradicted": 0.06,
+   "contradicted": 0.26,
    "inconclusive": 0.73
   },
   {
-   "sounds": "dates alike",
+   "voices": "dates alike",
    "sd_between_dates": 0.15,
-   "extra_missed": 0.24,
-   "supported": 0.55,
+   "explained": "half",
+   "true_main_number": 0.333,
+   "supported": 0.36,
    "contradicted": 0.01,
-   "inconclusive": 0.45
+   "inconclusive": 0.64
   },
   {
-   "sounds": "dates alike",
+   "voices": "dates alike",
    "sd_between_dates": 0.15,
-   "extra_missed": 0.32,
-   "supported": 0.82,
+   "explained": "all",
+   "true_main_number": 0.5,
+   "supported": 0.96,
    "contradicted": 0.0,
-   "inconclusive": 0.18
+   "inconclusive": 0.04
   },
   {
-   "sounds": "one date has 40%",
+   "voices": "one date has 40%",
    "sd_between_dates": 0.05,
-   "extra_missed": 0,
+   "explained": "none",
+   "true_main_number": 0,
    "supported": 0.0,
-   "contradicted": 0.87,
-   "inconclusive": 0.13
+   "contradicted": 0.98,
+   "inconclusive": 0.02
   },
   {
-   "sounds": "one date has 40%",
+   "voices": "one date has 40%",
    "sd_between_dates": 0.05,
-   "extra_missed": 0.08,
-   "supported": 0.03,
-   "contradicted": 0.35,
-   "inconclusive": 0.62
-  },
-  {
-   "sounds": "one date has 40%",
-   "sd_between_dates": 0.05,
-   "extra_missed": 0.16,
-   "supported": 0.46,
-   "contradicted": 0.03,
-   "inconclusive": 0.51
-  },
-  {
-   "sounds": "one date has 40%",
-   "sd_between_dates": 0.05,
-   "extra_missed": 0.24,
-   "supported": 0.89,
-   "contradicted": 0.0,
-   "inconclusive": 0.11
-  },
-  {
-   "sounds": "one date has 40%",
-   "sd_between_dates": 0.05,
-   "extra_missed": 0.32,
-   "supported": 0.97,
-   "contradicted": 0.0,
-   "inconclusive": 0.03
-  },
-  {
-   "sounds": "one date has 40%",
-   "sd_between_dates": 0.15,
-   "extra_missed": 0,
+   "explained": "half of the limit",
+   "true_main_number": 0.167,
    "supported": 0.0,
-   "contradicted": 0.58,
-   "inconclusive": 0.42
+   "contradicted": 0.41,
+   "inconclusive": 0.59
   },
   {
-   "sounds": "one date has 40%",
+   "voices": "one date has 40%",
+   "sd_between_dates": 0.05,
+   "explained": "half",
+   "true_main_number": 0.333,
+   "supported": 0.48,
+   "contradicted": 0.0,
+   "inconclusive": 0.52
+  },
+  {
+   "voices": "one date has 40%",
+   "sd_between_dates": 0.05,
+   "explained": "all",
+   "true_main_number": 0.5,
+   "supported": 1.0,
+   "contradicted": 0.0,
+   "inconclusive": 0.0
+  },
+  {
+   "voices": "one date has 40%",
    "sd_between_dates": 0.15,
-   "extra_missed": 0.08,
-   "supported": 0.06,
+   "explained": "none",
+   "true_main_number": 0,
+   "supported": 0.0,
+   "contradicted": 0.77,
+   "inconclusive": 0.23
+  },
+  {
+   "voices": "one date has 40%",
+   "sd_between_dates": 0.15,
+   "explained": "half of the limit",
+   "true_main_number": 0.167,
+   "supported": 0.01,
    "contradicted": 0.24,
-   "inconclusive": 0.7
-  },
-  {
-   "sounds": "one date has 40%",
-   "sd_between_dates": 0.15,
-   "extra_missed": 0.16,
-   "supported": 0.2,
-   "contradicted": 0.05,
    "inconclusive": 0.75
   },
   {
-   "sounds": "one date has 40%",
+   "voices": "one date has 40%",
    "sd_between_dates": 0.15,
-   "extra_missed": 0.24,
-   "supported": 0.49,
+   "explained": "half",
+   "true_main_number": 0.333,
+   "supported": 0.37,
    "contradicted": 0.01,
-   "inconclusive": 0.49
+   "inconclusive": 0.62
   },
   {
-   "sounds": "one date has 40%",
+   "voices": "one date has 40%",
    "sd_between_dates": 0.15,
-   "extra_missed": 0.32,
-   "supported": 0.73,
+   "explained": "all",
+   "true_main_number": 0.5,
+   "supported": 0.92,
    "contradicted": 0.0,
-   "inconclusive": 0.27
+   "inconclusive": 0.08
   }
  ]
 }
