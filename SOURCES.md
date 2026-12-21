@@ -18,6 +18,7 @@ Check consent, privacy and animal-welfare requirements separately. Keep raw reco
 | 2026-12-21 | Repository setup | Track scoping only | S01–S05 cited for feasibility; no recordings fetched or tested. S06 informed repository workflow. |
 | 2026-12-21 | @lazarevtill, [PR #1](https://github.com/lazarevtill/pets2human/pull/1) | C01, household-held-out background control | S03 v1.0.2 `dataset.zip` (MD5 `b5fa911bcd6514e39dfef6876f747df4`): 439 of 440 clips scored, `extras.zip` not fetched. S08, S10 and S11 supplied prior results; S09 supplied the background-only control. Basis: both stated licenses allow this non-commercial research use with credit. Clips were read, cut and reduced to aggregate counts; no audio or source identifier is published. |
 | 2026-12-21 | @lazarevtill · [PR #2](https://github.com/lazarevtill/pets2human/pull/2) | Source-use policy | S07 informs attribution fields; no new animal recordings used. |
+| 2026-12-21 | @lazarevtill, [PR #12](https://github.com/lazarevtill/pets2human/pull/12) | Source audit for a T-9 replication | S45 at commit `3d02295b`: file names, sizes, hashes, WAV headers and text tags read; no audio opened, analyzed or republished. Terms for this use are unresolved, so the audio stays unused. |
 
 ## Source ledger
 
@@ -34,6 +35,7 @@ Check consent, privacy and animal-welfare requirements separately. Keep raw reco
 | S09 | Stowell, Petrusková, Šálek and Linhart, [identification across recording conditions](https://doi.org/10.1098/rsif.2018.0940) | Method reference: test background-only audio to expose recording confounds. Cited only; no text or data reused. |
 | S10 | sbor3937, [MeowSense](https://github.com/sbor3937/MeowSense) | Cat-held-out scores on S03, cited as reported on 2026-12-21 (commit `cdefdc5`). No license detected by GitHub, so no code or data reused. |
 | S11 | ATHARV-IIT-BOMBAY, [meow-decoder](https://github.com/ATHARV-IIT-BOMBAY/meow-decoder) | Cat-held-out scores on S03, including a quietest-20% control, cited as reported on 2026-12-21 (commit `6c37cd5`, MIT). No code or data reused. |
+| S45 | van Toor, Qazi and Paladini, [feline age prediction](https://doi.org/10.1038/s41598-025-17986-z), 2025, with a [public repository](https://github.com/aster-droide/feline-age-prediction) | Cropped meows labeled by age, cat and recording number. Repository labeled CC BY 4.0; consent wording and some Freesound origins leave the terms for this project's use unresolved. |
 
 For a new use, record the exact version/checksum, auditable subset identifier, relevant
 terms, collection and annotation credits, transform and role in the test. Link reused

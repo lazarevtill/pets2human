@@ -20,6 +20,7 @@ can run an independently scoped attempt; link the overlapping work.
 | 2026-12-21 | Setup; repository launch | Establish tracks, roles and contribution workflow | Infrastructure only; no scientific result | See source ledger | Claim one test with a draft PR |
 | 2026-12-21 | C01, @lazarevtill, [PR #1](https://github.com/lazarevtill/pets2human/pull/1) | Do meows beat the background of the same clips on unseen households? | [Inconclusive](research/runs/2026-12-21-c01-household-handle-control.md): macro-F1 0.376 vocal, 0.394 background, 0.325 label prior; difference −0.018 (−0.192 to 0.110); 439 clips, 11 households | S03, S08–S11 | Test per-cat centring, frozen in advance, on new households where situations share a room |
 | 2026-12-21 | Docs; @lazarevtill; [PR #2](https://github.com/lazarevtill/pets2human/pull/2) | Specify lawful reuse and attribution | Documentation only; no scientific result | S07 | Maintainer review |
+| 2026-12-21 | T-9 replication, @lazarevtill, [PR #12](https://github.com/lazarevtill/pets2human/pull/12) | Can the cat-identity test be repeated on 23 other cats? | [Blocked](research/runs/2026-12-21-cat-identity-replication.md): recordings can be told apart, but reuse terms, background audio and dates are missing. Nothing scored | S45 | Maintainer decides whether to ask the authors for terms, uncut audio and a dated recording table |
 
 Append contribution rows; don't replace failed results with later successes. Keep the
 track status and owner current. When revising the same PR, update its linked entry

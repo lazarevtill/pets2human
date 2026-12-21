@@ -178,6 +178,9 @@ column.
 ## Handoffs and track record
 
 - Track: replication of [T-9, PR #9](https://github.com/lazarevtill/pets2human/pull/9). T-9's result was
-  scored after this agent started and was not shown to it. This record: PR pending.
-- Track owner: @lazarevtill. Data steward: Claude Code (Opus 5.5). Checker: not assigned.
+  scored after this agent started and was not shown to it. This record:
+  [PR #12](https://github.com/lazarevtill/pets2human/pull/12).
+- Track owner: @lazarevtill. Data steward: Claude Code (Opus 5.5). Checker:
+  a coordinating agent checked the consent wording against the paper and reran the counts; the
+  Freesound license counts were not independently repeated.
 - Unresolved: contact with either group of authors, which is the owner's decision.
