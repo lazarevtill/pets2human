@@ -84,7 +84,7 @@ copies or substantial portions of the software.
 | S47 | Rooney, Bradshaw and Robinson, [dogs' responses to human play signals](https://doi.org/10.1006/anbe.2000.1661), 2001 | Prior finding, cited only. |
 | S48 | Mitchell, [commands as play signals in dog–human play](https://doi.org/10.1007/s10071-021-01469-5), 2021 | Prior finding, cited only. |
 | S49 | Ritwika and coauthors, [bursts in infant and caregiver voices](https://arxiv.org/abs/2505.01545), 2025 | Method reference, cited only. |
-| S50 | Margaret Cychosz and Adriana Weisleder, [Infrequent Child-Directed Speech Is Bursty and May Draw Infant Vocalizations](https://arxiv.org/abs/2603.23797), 2026 | Prior finding, cited only. |
+| S50 | [Bursty child-directed speech and infant vocalizations](https://arxiv.org/abs/2603.23797), 2026 | Prior finding, cited only. |
 
 For a new use, record the exact version/checksum, auditable subset identifier, relevant
 terms, collection and annotation credits, transform and role in the test. Link reused
@@ -113,6 +113,10 @@ The [B01 run](research/runs/2026-12-21-dog-call-reactions.md) reduced the publis
 table to counts, applying the authors’ exclusion. Follow [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 for the cited supplement, subject to any separate file notices. Do not include the named
 rows or assume that this basis applies to the original playback sounds.
+
+### S50 Citation
+
+Margaret Cychosz and Adriana Weisleder, [Infrequent Child-Directed Speech Is Bursty and May Draw Infant Vocalizations](https://arxiv.org/abs/2603.23797), 2026. Cited for prior work only.
 
 ### 2026-12-21 · Goal clarification
 
