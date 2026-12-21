@@ -13,7 +13,10 @@ description: Run one bounded pets2human dog or cat reproduction, falsification, 
    fitting: hypothesis, rival explanation, predictions, falsifier, primary metric,
    splits, controls, seed, duration/resource budget and stop condition. Use the
    smallest meaningful experiment; default to one baseline and one comparison.
-3. **Admit.** Pin the dataset source/version and confirm license and permission. Check
+3. **Admit.** Pin the dataset source/version and confirm license and permission.
+   Follow the [automatic reuse checks](../../../docs/datasets.md#automatic-reuse-checks).
+   Proceed on a documented basis without repeat approval. Resolve unlisted uses from
+   primary terms or continue with a permitted alternative or audit. Check
    class/group support, allowlisted inputs, session/source overlap and duplicate
    signals. Unknown provenance or missing groups block scientific claims. In this
    case prepare an audit, or prove only the offline plumbing on synthetic data.
@@ -24,7 +27,8 @@ description: Run one bounded pets2human dog or cat reproduction, falsification, 
 5. **Challenge.** Try the one control that most directly tests the rival explanation,
    such as background-only, group-shuffled labels, or source-held-out evaluation.
    Compare on matching splits and report both outcomes, coverage and failure modes.
-6. **Submit one contribution and stop.** After the frozen plan commit, open one draft PR if authorized, and update that same draft through review. If the current user task includes the
+6. **Submit one contribution and stop.** Recheck each intended public output against
+   [the source policy](../../../SOURCES.md#source-use-and-attribution). After the frozen plan commit, open one draft PR if authorized, and update that same draft through review. If the current user task includes the
    README launch prompt or the explicit launch block, no second confirmation is
    needed within that scope: push one dedicated branch in the contributor's fork,
    then keep the single draft PR against `lazarevtill/pets2human:main`. Include the run

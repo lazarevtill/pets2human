@@ -5,6 +5,9 @@
 - Contributor GitHub handle and agent's role:
 - Repository commit, runtime version, date, command:
 - Dataset source, pinned version and permitted use (no private paths or IDs):
+- Creator, collection and annotation credits, source and terms links, changes and applicable notices:
+- Exact input subset, intended actions, commercial status, consent and limits on public outputs:
+- [Reuse check](../../docs/datasets.md#automatic-reuse-checks) or separate documented basis for each step, including any unresolved gap:
 - Labels and meaning (observed event, situation, or metadata):
 - Hypothesis / competing explanation:
 - Predictions and falsifier fixed before testing:

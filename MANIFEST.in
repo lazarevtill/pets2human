@@ -1,0 +1,5 @@
+# Ship the package tests with their reference documents. Research harnesses
+# and their experiment-specific tests run from the repository checkout.
+prune tests
+include tests/test_benchmark.py tests/test_licensing.py
+include CITATION.cff SOURCES.md docs/datasets.md

@@ -85,4 +85,12 @@ Inspired by the open research format of [whales2human](https://github.com/DenisS
 
 ## Source use and credit
 
-Use materials only when the intended use is allowed by applicable law and by any terms that apply. Cite the original creators, link the source and applicable license or terms, and identify any changes. A citation does not grant permission to copy, redistribute, or relicense material. See [the source-use policy](SOURCES.md#source-use-and-attribution).
+The [MIT license](LICENSE) covers this project's original software and accompanying documentation.
+Keep the copyright and permission notice with copies or substantial portions. Third-party data,
+publications and dependencies retain their own terms.
+
+For authorized research, [check the exact source and use](docs/datasets.md#automatic-reuse-checks).
+Proceed without another owner decision when the conditions hold. For example, run
+`python3 -m pets2human.reuse S03 1.0.2 audio analyze` before local noncommercial CatMeows research.
+If rights remain unclear, document the gap and continue with an eligible alternative or a source audit.
+Follow the [source-use and attribution policy](SOURCES.md#source-use-and-attribution).
