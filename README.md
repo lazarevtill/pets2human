@@ -42,12 +42,12 @@ what every PR must include.
 
 ## Discoveries so far
 
-No real-animal result has been accepted in this repository yet. The fixture checks the pipeline, not the animals. See the [discoveries index](discoveries/README.md) for the evidence required to add a finding.
+The [first CatMeows test](research/runs/2026-12-21-c01-household-handle-control.md) was **inconclusive**. On 439 clips from 11 held-out households, the vocal core with duration scored 0.376 macro-F1 and the surrounding audio scored 0.394. The uncertainty interval for the difference included zero. No translation claim follows from this comparison. See the [discoveries index](discoveries/README.md) for the evidence required to add a finding.
 
 | Evidence stage | Repository status |
 | --- | --- |
 | Detect a vocal event reliably | Proposed on D01; validated on synthetic plumbing only. |
-| Generalize situational patterns to new households | Proposed on C01; no accepted result. |
+| Generalize situational patterns to new households | [C01](research/runs/2026-12-21-c01-household-handle-control.md) is inconclusive. A test in new households remains open. |
 | Predict a recipient response beyond prior behavior | Proposed on B01; eligible synchronized evidence not established. |
 | Explain meaning or translate | Not established; classification alone cannot support this claim. |
 
@@ -77,7 +77,7 @@ Both synthetic fixtures use the same deliberately simple signals, not simulated 
 
 ## Test an idea
 
-Start with [hypotheses and evaluation](docs/protocol.md), [datasets and licenses](docs/datasets.md), and [contributing](CONTRIBUTING.md). Replications, counterexamples and negative results are welcome. This repository contains no animal recordings or real-data results. Do not use it to diagnose animals or infer distress from audio alone.
+Start with [hypotheses and evaluation](docs/protocol.md), [datasets and licenses](docs/datasets.md), and [contributing](CONTRIBUTING.md). Replications, counterexamples and negative results are welcome. This repository publishes [run records](LOG.md#contributions) and aggregate results. It ships no raw recordings. Do not use it to diagnose animals or infer distress from audio alone.
 
 Inspired by the open research format of [whales2human](https://github.com/DenisSergeevitch/whales2human). This is an independent project.
 

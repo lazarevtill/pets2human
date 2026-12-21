@@ -10,6 +10,7 @@ aggregate only: households are numbered by size and no source identifier appears
 
 import argparse
 import csv
+import hashlib
 import json
 import os
 import re
@@ -31,12 +32,8 @@ HANDLE, EDGE = 4000, 3200  # 0.5 s documented handle; outer 0.4 s kept as backgr
 NAME = re.compile(r"([BFI])_(\w{5})_(?:EU|MC)_(?:FI|FN|MI|MN)_(\w{5})_(\d)\d\d\.wav")
 
 
-def admit(names):
-    """Return admitted (name, label, household, block) rows and the number dropped.
-
-    One cat lives in one household, so a cat's minority owner code is a filename
-    error. The audit showed the only such clip repeats another clip of that cat.
-    """
+def _parse(names):
+    """Group by the majority code. Only the pinned release justifies an exclusion."""
     parsed = []
     for name in sorted(names):
         match = NAME.fullmatch(name)
@@ -50,6 +47,24 @@ def admit(names):
     rows = [(name, label, owner, (cat, label, session))
             for name, label, cat, owner, session in parsed if owner == home[cat]]
     return rows, len(parsed) - len(rows)
+
+
+def admit(folder):
+    """Refuse changes to CatMeows 1.0.2, including the one verified duplicate."""
+    files = sorted(Path(folder).glob("*.wav"))
+    if len(files) != 440:
+        raise ValueError("expected 440 CatMeows clips")
+    rows, dropped = _parse(p.name for p in files)
+    if dropped != 1 or len(rows) != 439:
+        raise ValueError("expected exactly one owner mismatch")
+    if len({r[3][0] for r in rows}) != 21 or len({r[2] for r in rows}) != 11:
+        raise ValueError("expected 21 cats in 11 households")
+    digest = hashlib.sha256()
+    for path in files:
+        digest.update(path.name.encode() + b"\0" + hashlib.sha256(path.read_bytes()).digest())
+    if digest.hexdigest() != "ed7ba34838b9972f28cc029eecf16042f42f5671d8582677dbfd4f15fa3b3256":
+        raise ValueError("WAV names or contents differ from CatMeows 1.0.2")
+    return rows, dropped
 
 
 def verdict(vocal_ci, delta_ci, prior):
@@ -183,7 +198,10 @@ def detail(table):
 
 
 def run(folder, *, permutations=1000, predictions=None):
-    rows, dropped = admit(p.name for p in Path(folder).glob("*.wav"))
+    return _evaluate(folder, *admit(folder), permutations, predictions)
+
+
+def _evaluate(folder, rows, dropped, permutations, predictions=None):
     y = np.array([LABELS.index(r[1]) for r in rows])
     homes = {}
     for _, label, owner, _ in rows:

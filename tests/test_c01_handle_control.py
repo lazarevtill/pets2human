@@ -10,13 +10,29 @@ class NamingAndVerdictTest(unittest.TestCase):
     def test_miscoded_owner_does_not_become_a_new_household(self):
         names = ["B_AAA01_MC_FN_OWN01_101.wav", "F_AAA01_MC_FN_OWN01_201.wav",
                  "F_AAA01_MC_FN_OWN10_201.wav", "I_BBB01_EU_FN_OWN02_401.wav"]
-        rows, dropped = c01.admit(names)
+        rows, dropped = c01._parse(names)
         self.assertEqual((len(rows), dropped), (3, 1))
         self.assertEqual({r[2] for r in rows}, {"OWN01", "OWN02"})
 
     def test_unknown_name_is_refused(self):
         with self.assertRaisesRegex(ValueError, "unexpected clip name"):
-            c01.admit(["X_AAA01_MC_FN_OWN01_101.wav"])
+            c01._parse(["X_AAA01_MC_FN_OWN01_101.wav"])
+
+    def test_incomplete_changed_or_extra_mismatch_refused_before_scoring(self):
+        with tempfile.TemporaryDirectory() as folder:
+            paths = [Path(folder) / f"B_CAT{i % 21:02d}_MC_FN_OWN{i % 21 % 11:02d}_{i:03d}.wav"
+                     for i in range(440)]
+            for path in paths[:-1]:
+                path.touch()
+            with self.assertRaisesRegex(ValueError, "440"):
+                c01.run(folder)
+            paths[-1].touch()
+            paths[0].rename(Path(folder) / "B_CAT00_MC_FN_OTHER_000.wav")
+            with self.assertRaisesRegex(ValueError, "names or contents"):
+                c01.run(folder)
+            paths[1].rename(Path(folder) / "B_CAT01_MC_FN_OTHER_001.wav")
+            with self.assertRaisesRegex(ValueError, "one owner mismatch"):
+                c01.run(folder)
 
     def test_verdict_needs_both_comparisons(self):
         self.assertEqual(c01.verdict((.4, .6), (.05, .2), .33), "supported within scope")
@@ -44,7 +60,8 @@ class PlantedSignalTest(unittest.TestCase):
                         with wave.open(str(Path(folder) / name), "wb") as audio:
                             audio.setparams((1, 2, 8000, 0, "NONE", "not compressed"))
                             audio.writeframes(x.astype("<i2").tobytes())
-            return c01.run(folder, permutations=19)
+            rows, dropped = c01._parse(p.name for p in Path(folder).glob("*.wav"))
+            return c01._evaluate(folder, rows, dropped, permutations=19)
 
     def test_signal_in_one_arm_only(self):
         for where, other in (("vocal", "handles"), ("handles", "vocal")):

@@ -116,7 +116,8 @@ situation information to unseen households, and not evidence that they don't.**
 | --- | --- | --- | --- | --- |
 | Most frequent label | 0.223 | – | 0.501 | 0 / 0 / 0.668 |
 | Guessing by label prior | 0.325 | – | – | – |
-| Vocal core | 0.376 | 0.254 to 0.434 | 0.385 | 0.355 / 0.284 / 0.490 |
+| Vocal core with duration (primary) | 0.376 | 0.254 to 0.434 | 0.385 | 0.355 / 0.284 / 0.490 |
+| Vocal core without duration (sensitivity) | 0.416 | 0.334 to 0.448 | — | — |
 | Handles only | 0.394 | 0.316 to 0.508 | 0.415 | 0.468 / 0.241 / 0.474 |
 | Vocal minus handles | −0.018 | −0.192 to 0.110 | | |
 
@@ -211,6 +212,12 @@ pip install -r experiments/c01_requirements.txt
 python -m unittest discover -s tests
 python -m experiments.c01_handle_control WAV_DIR
 ```
+
+During maintainer review the runner gained an input check before fitting. It
+requires 440 WAVs, the single audited exclusion, 439 retained clips, 21 cats
+and 11 households. It checks a digest of all sorted WAV filenames and contents
+against the pinned archive, including the excluded recording. The scoring code
+and the frozen decision rule are unchanged.
 
 The scoring run took 23 seconds with 8 worker processes. The [checker's scripts](../../experiments/c01_check)
 are kept exactly as they ran, with fixed paths: copy them to a scratch directory mounted at `/c`,
