@@ -1,6 +1,6 @@
 # Run: do a cat's meows change in length as calls accumulate in one session?
 
-- Status: **proposed** (plan frozen; nothing scored)
+- Status: **contradicted** within scope: no shared change of about 25% in call length (plan frozen in `e625bb8`, scored once)
 - Species and scope: cats; CatMeows only; successive meows inside one recorded session
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
   (Opus 5.5) acts as data steward and analyst; an independent check is still to be assigned
@@ -182,13 +182,79 @@ python -m experiments.cat_call_order WAV_DIR SEQUENCE_DIR --audit
 python -m experiments.cat_call_order WAV_DIR SEQUENCE_DIR
 ```
 
-`SEQUENCE_DIR` is the `sequences` folder of `extras.zip`. One scoring run, no retuning.
+`SEQUENCE_DIR` is the `sequences` folder of `extras.zip`. One scoring run, no retuning. The
+[checker's scripts](../../experiments/cat_call_order_check) are kept as they ran, with fixed container paths.
+
+## Results
+
+Scored once from a clean export of `e625bb8`. [Aggregate output](2026-12-21-cat-call-order.json).
+Everything above this heading is the frozen plan; only the
+status line and the pointer to the checker's scripts have changed.
+
+**Verdict under the frozen rule: contradicted.** Later meows were not longer or shorter in any
+direction the ten households shared, and the interval stays inside the ±0.25 margin. The harness
+prints this outcome as "no shared change of 25%".
+
+| Measure | Units | Tau | 95% interval | p |
+| --- | --- | --- | --- | --- |
+| **Call length (primary)** | 10 households | −0.042 | −0.159 to 0.131 | 0.51 |
+| Background level (control) | 10 households | 0.096 | 0.018 to 0.188 | 0.025 |
+| Time within 15 dB of peak | 10 households | 0.076 | −0.040 to 0.277 | 0.21 |
+| Order-verified audio only | 6 households | −0.002 | −0.333 to 0.204 | 1.0 |
+| Isolation minus home | 6 households | 0.026 | −0.392 to 0.657 | 0.84 |
+| Cats as units | 20 cats | −0.016 | −0.127 to 0.130 | 0.80 |
+
+Average change from first to last call, as description: +5.7%, interval −4.5% to 26.7%.
+
+- The primary p is above 0.05, so the test cannot pass Holm correction in the family of five.
+- **The background rises within sessions**, by about 0.7 dB. That is not the outcome, and its p is
+  not corrected for the other checks. It does warn against reading loudness trends in these clips.
+
+### Independent replay
+
+A separate Claude agent rebuilt the test from the plan and saved its numbers before opening the
+harness or the result. The primary test, every other call-length measure and the verdict match. It
+located 149 clips in the uncut audio and confirmed the order correction: 116 of 119 steps agree
+before it, 119 after. This is a second implementation on the same recordings by another AI agent,
+not a replication on new cats.
+
+It found four places where the harness departs from the plan's wording. None changes the verdict:
+
+- Each segment's mean is subtracted before power is measured. Without that the background control
+  is 0.108 (p = 0.016) instead of 0.096.
+- Isolation minus home uses weights the plan does not state. Square-root weights give 0.027, p = 0.81.
+- Clips count as located above r = 0.98; the plan reports that all exceeded 0.999.
+- The outcome is printed as "no shared change of 25%" instead of "contradicted".
+
+### Post hoc challenges
+
+- *Can the test see 25%?* A 25% lengthening planted in the real durations gives tau 0.28 to 0.29.
+  It is found in at least 98% of runs at p ≤ 0.05 and is never called "no change".
+- *Is 25% excluded on every scale?* No. The percent interval reaches +26.7%. Without the smallest
+  household, which has one 3-call session, it is −6.3% to 20.2%.
+- *Do opposite trends cancel?* Households do not differ more than shuffling allows (p = 0.23), but ten
+  give little power. Sessions do (p ≈ 0.007), mostly in isolation; without two of them p = 0.04,
+  and the 15 dB measure shows nothing (p = 0.75). Similar neighbouring calls could also cause this.
+- *Does the rising background explain the null?* Adjusting for it leaves tau at −0.040.
+
+## Conclusion
+
+In these ten homes there was no shared direction of change in meow length with call order. By the
+rank test fixed in advance, a shared steady change of about 25% is unlikely. This does not show
+that no cat or home changes, that smaller changes are absent, or anything about pitch, elapsed
+time or meaning.
+
+**For the translator:** nothing here justifies a history model for call length. A single clip stays
+the input unit for duration.
 
 ## Handoffs and track record
 
 - Track: new, call order. Parent: [cat context transfer](../../theories/current/cat-context.md).
-  Plan commit and PR: to be added when frozen.
+  Plan commit
+  `e625bb8`; [PR #8](https://github.com/lazarevtill/pets2human/pull/8).
 - Track owner: @lazarevtill. Data steward and analyst: Claude Code (Opus 5.5), one agent in both
-  roles. Checker: not yet assigned.
+  roles; a coordinating agent reviewed the plan and ran the score. Checker: a separate agent.
 - Steward output: checksums, terms, eligibility and the time-order audit. Analyst output: harness, tests and
-  simulation. Unresolved: freezing, the single scoring run and an independent replay.
+  simulation. Checker output: blind replay, code review and challenges below. No human has checked
+  the audio or the code, and there is no fresh-data replication.
+- Records: [log](../../LOG.md), [sources](../../SOURCES.md), [discovery review](../../DISCOVERY_REVIEWS.md).

@@ -20,6 +20,7 @@ can run an independently scoped attempt; link the overlapping work.
 | 2026-12-21 | Setup; repository launch | Establish tracks, roles and contribution workflow | Infrastructure only; no scientific result | See source ledger | Claim one test with a draft PR |
 
 | 2026-12-21 | Docs; @lazarevtill; [PR #2](https://github.com/lazarevtill/pets2human/pull/2) | Specify lawful reuse and attribution | Documentation only; no scientific result | S07 | Maintainer review |
+| 2026-12-21 | T-8, @lazarevtill, [PR #8](https://github.com/lazarevtill/pets2human/pull/8) | Do a cat's meows get longer or shorter as calls accumulate in one session? | [Contradicted within scope](research/runs/2026-12-21-cat-call-order.md): tau −0.042 (−0.159 to 0.131), p = 0.51; 395 calls, 70 sessions, 10 households. No shared change of about 25% | S03, S20–S25 | On new permitted recordings with clock times, separate elapsed time from the number of calls |
 
 Append contribution rows; don't replace failed results with later successes. Keep the
 track status and owner current. When revising the same PR, update its linked entry

@@ -8,5 +8,6 @@ The maintainer checks the proposed discovery impact against the reviewed revisio
 | --- | --- | --- | --- |
 | 2026-12-21 | Repository setup | No discovery changed | [Synthetic checks](experiments/README.md) verify software behavior, not real animal behavior. |
 | 2026-12-21 | [PR #2](https://github.com/lazarevtill/pets2human/pull/2) | No discovery changed | Source use and credit clarified; no experimental inputs or results changed. |
+| 2026-12-21 | [PR #8](https://github.com/lazarevtill/pets2human/pull/8) | No discovery changed; one idea set aside | [Call order](research/runs/2026-12-21-cat-call-order.md): meow length shows no shared trend within sessions in 10 CatMeows households, and a change of about 25% is unlikely. Replayed blind by a second agent on the same recordings. |
 
 [PR #5](https://github.com/lazarevtill/pets2human/pull/5) · 2026-12-21 · No discovery changed. The project goal was clarified; no evidence was added, removed or reclassified.
