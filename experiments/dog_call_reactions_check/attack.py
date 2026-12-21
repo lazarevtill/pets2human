@@ -44,7 +44,7 @@ def ex2(srcs):
     for s in srcs: o=conv(o,en(T(s)))
     x=(T('Dog')[0][0],T('Dog')[1][0]); S=(x[0]+sum(T(s)[0][0] for s in srcs),x[1]+sum(T(s)[1][0] for s in srcs))
     w={k:v*o.get((S[0]-k[0],S[1]-k[1]),0) for k,v in d.items()}; t=sum(w.values()); return sum(v for v in w.values() if v<=w[x])/t
-print('exact conditional 2df p (probability order), all others:',ex2(O)); 
+print('exact conditional 2df p (probability order), all others:',ex2(O));
 for drop in O: print('   without',drop,ex2([s for s in O if s!=drop]))
 for s in O: print('   dog vs only',s,ex2([s]), 'hostile 1df LR',lr([r for r in M if r['src'] in('Dog',s)],[s_[0],s_[SRC.index(s)],A],[dg(A)])['p'])
 NoCP=[r for r in M if not(r['src']=='Chimp' and r['ctx']=='P')]
@@ -61,7 +61,7 @@ def z(tau):
 for tau in (0,.25,.5,.75,1,1.5): print('  set SD',tau,'z',round(z(tau),2),'p',2*stats.norm.sf(z(tau)))
 for a in (.01,.05): print('  tipping SD for p=',a,optimize.brentq(lambda t:2*stats.norm.sf(z(t))-a,0,10))
 # profile-likelihood upper bound of tau from the three others
-def ll(t,k): 
+def ll(t,k):
     V=v+t*t; m=(th/V).sum()/(1/V).sum(); return -.5*(np.log(V)+(th-m)**2/V).sum()-.5*math.log((1/V).sum())
 g=np.linspace(0,8,8001); lls=np.array([ll(t,0) for t in g]); print('  REML tau',g[lls.argmax()],'95% upper (REML profile)',g[lls>=lls.max()-1.92].max())
 print('  ranks: dog is highest of 4 log ORs -> smallest possible exchangeable-set p = 1/4 one-sided')

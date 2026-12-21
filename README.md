@@ -42,13 +42,15 @@ what every PR must include.
 
 ## Discoveries so far
 
+**Matching cats across sessions.** In [one household with ten cats](research/runs/2026-12-21-cat-identity-one-household.md), the model matched pairs of cats across sessions with 87% accuracy using meows and 50% using surrounding audio. Identifying one cat among all ten reached 39% balanced accuracy. Headset fit, age or size could contribute. The result has yet to be replicated in other homes and says nothing about what a meow means.
+
 The [first CatMeows test](research/runs/2026-12-21-c01-household-handle-control.md) was **inconclusive**. On 439 clips from 11 held-out households, the vocal core with duration scored 0.376 macro-F1 and the surrounding audio scored 0.394. The uncertainty interval for the difference included zero. No translation claim follows from this comparison. See the [discoveries index](discoveries/README.md) for the evidence required to add a finding.
 
 | Evidence stage | Repository status |
 | --- | --- |
 | Detect a vocal event reliably | [D01](research/runs/2026-12-21-d01-pant-boundaries.md) matched 12 and 17 of 857 annotated pant events on held-out dogs. Both energy rules had under 2% recall. |
 | Generalize situational patterns to new households | [C01](research/runs/2026-12-21-c01-household-handle-control.md) is inconclusive. A test in new households remains open. |
-| Predict a recipient response beyond prior behavior | Proposed on B01; eligible synchronized evidence not established. |
+| Predict a recipient response beyond prior behavior | A [reanalysis of published playback trials](research/runs/2026-12-21-dog-call-reactions.md) found a larger difference in first moves across call types for the dog recordings. The result was uncertain when grouped by recording set. Prediction in natural interactions remains open. |
 | Explain meaning or translate | Not established; classification alone cannot support this claim. |
 
 ## How to join

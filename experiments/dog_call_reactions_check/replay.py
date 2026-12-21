@@ -105,7 +105,7 @@ out['check2']=c2
 med=statistics.median(r['age'] for r in rows); medm=statistics.median(r['age'] for r in rows if r['y'] is not None)
 out['check3']={'median_237':med,'median_movers':medm,'res':run(rows,nonag,strat=lambda r:(r['Sex'],r['age']>med))}
 # check4
-def logor(t): 
+def logor(t):
     a,b,c,e=t[0]+.5,t[1]-t[0]+.5,t[2]+.5,t[3]-t[2]+.5; return math.log(a*e/(b*c))
 L={k[0]:logor(t) for k,t in g.items()}; o=np.array([L[s] for s in SRC[1:]])
 se=o.std(ddof=1)*math.sqrt(1+1/3); t=(L['Dog']-o.mean())/se; q=stats.t.ppf(.975,2)
