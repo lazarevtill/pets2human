@@ -19,6 +19,7 @@ Check consent, privacy and animal-welfare requirements separately. Keep raw reco
 | 2026-12-21 | @lazarevtill, [PR #1](https://github.com/lazarevtill/pets2human/pull/1) | C01, household-held-out background control | S03 v1.0.2 `dataset.zip` (MD5 `b5fa911bcd6514e39dfef6876f747df4`): 439 of 440 clips scored, `extras.zip` not fetched. S08, S10 and S11 supplied prior results; S09 supplied the background-only control. Basis: both stated licenses allow this non-commercial research use with credit. Clips were read, cut and reduced to aggregate counts; no audio or source identifier is published. |
 | 2026-12-21 | @lazarevtill · [PR #2](https://github.com/lazarevtill/pets2human/pull/2) | Source-use policy | S07 informs attribution fields; no new animal recordings used. |
 | 2026-12-21 | @lazarevtill · [PR #3](https://github.com/lazarevtill/pets2human/pull/3) | [D01 pant boundaries](research/runs/2026-12-21-d01-pant-boundaries.md) | [S02](#s02-dog-play-pant) · Local energy analysis of 30 play sessions with reviewed Pant and Human intervals. Published aggregate counts and metrics. |
+| 2026-12-21 | @lazarevtill, [PR #8](https://github.com/lazarevtill/pets2human/pull/8) | T-8, meow length and call order | S03 v1.0.2 `dataset.zip` (MD5 `b5fa911bcd6514e39dfef6876f747df4`) and `extras.zip` (MD5 `7663bb5e1de2c808beeb202a52dc99ab`): 395 clips scored, uncut audio used to check order. Zenodo record CC BY-NC 4.0, which allows this non-commercial use with credit; only aggregate numbers are published. S20–S25 cited for prior findings, no text or data reused. |
 
 ## Source ledger
 
@@ -35,6 +36,12 @@ Check consent, privacy and animal-welfare requirements separately. Keep raw reco
 | S09 | Stowell, Petrusková, Šálek and Linhart, [identification across recording conditions](https://doi.org/10.1098/rsif.2018.0940) | Method reference: test background-only audio to expose recording confounds. Cited only; no text or data reused. |
 | S10 | sbor3937, [MeowSense](https://github.com/sbor3937/MeowSense) | Cat-held-out scores on S03, cited as reported on 2026-12-21 (commit `cdefdc5`). No license detected by GitHub, so no code or data reused. |
 | S11 | ATHARV-IIT-BOMBAY, [meow-decoder](https://github.com/ATHARV-IIT-BOMBAY/meow-decoder) | Cat-held-out scores on S03, including a quietest-20% control, cited as reported on 2026-12-21 (commit `6c37cd5`, MIT). No code or data reused. |
+| S20 | Szenczi and coauthors, [kitten separation calls over time](https://pubmed.ncbi.nlm.nih.gov/37805083) | Prior finding, cited only. Abstract and excerpts read. |
+| S21 | Scheumann and coauthors, [kitten isolation calls](https://pmc.ncbi.nlm.nih.gov/articles/PMC3551667) | Prior finding and the source of the 25% margin, which compares handled with undisturbed kittens. Cited only. |
+| S22 | Massenet and coauthors, [puppy whines during separation](https://doi.org/10.1098/rstb.2024.0022) | Prior finding, cited only. |
+| S23 | Siebert and coauthors, [dwarf goat isolation calls](https://doi.org/10.1016/j.applanim.2011.01.003) | Prior finding, cited only. |
+| S24 | Green and coauthors, [infant cries within a bout](https://doi.org/10.1111/j.1467-8624.1998.tb06187.x) | Prior finding, cited only. Abstract read. |
+| S25 | Watson and coauthors, [meerkat call bouts](https://doi.org/10.1098/rsos.241351), 2024 | Prior finding, cited only. |
 
 For a new use, record the exact version/checksum, auditable subset identifier, relevant
 terms, collection and annotation credits, transform and role in the test. Link reused
