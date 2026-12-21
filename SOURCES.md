@@ -3,11 +3,21 @@
 Read the primary dataset terms before obtaining files. [Known dataset boundaries](docs/datasets.md)
 apply to every run. Paper access and dataset reuse are different permissions.
 
+## Source use and attribution
+
+Use material only when the particular use is permitted under applicable law and any binding terms. Record the basis for each use: a compatible license or permission, public-domain status for the intended use, or a specific applicable legal exception. Access, analysis, model training and public redistribution are different uses; clearance for one is not clearance for all. Publicly accessible does not mean openly licensed. Attribution does not cure an unauthorized use.
+
+For each source, record the title, original authors or rights holders, and collection and annotation credit where relevant; a link to the primary source (DOI or canonical record); the release/version and the link to the license or terms; the exact subset and purpose; and any modifications. Cite the source next to the claim as well as in the ledger. Respect restrictions such as non-commercial, no-derivatives and share-alike where applicable. The project’s MIT license applies to original project work, not to third-party material.
+
+Check consent, privacy and animal-welfare requirements separately. Keep raw recordings, private identifiers and restricted artifacts out of the repository even if local analysis is permitted. If the basis for the intended use is unclear, document the gap, link to the original when appropriate and do not ingest, train on, or republish the material until the scope is resolved. See [Creative Commons’ attribution guidance](https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution) for CC-licensed material.
+
 ## Use log
 
 | Date | Accountable owner and PR | Track or result | Source IDs and actual use |
 | --- | --- | --- | --- |
 | 2026-12-21 | Repository setup | Track scoping only | S01–S05 cited for feasibility; no recordings fetched or tested. S06 informed repository workflow. |
+
+| 2026-12-21 | @lazarevtill · [PR #2](https://github.com/lazarevtill/pets2human/pull/2) | Source-use policy | S07 informs attribution fields; no new animal recordings used. |
 
 ## Source ledger
 
@@ -19,6 +29,8 @@ apply to every run. Paper access and dataset reuse are different permissions.
 | S04 | Schötz, van de Weijer and Eklund, [context and cat meow prosody](https://doi.org/10.1016/j.applanim.2023.106146) | Research reference, not a reuse license for underlying audio. |
 | S05 | Abzaliev, Pérez-Espinosa and Mihalcea, [dog-bark classification](https://aclanthology.org/2024.lrec-main.1432/) | Prior method and tasks, not permission to obtain its corpus. |
 | S06 | DenisSergeevitch and contributors, [whales2human](https://github.com/DenisSergeevitch/whales2human) | Reference for the task queue, source and discovery records, and contributor/maintainer sequence. No whale recordings or results reused. |
+
+| S07 | Creative Commons community, [Creative Commons attribution guidance](https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution) | Reference for source, creator, license and modification notices; no text or media republished. |
 
 For a new use, record the exact version/checksum, auditable subset identifier, relevant
 terms, collection and annotation credits, transform and role in the test. Link reused

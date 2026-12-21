@@ -78,3 +78,7 @@ Both synthetic fixtures use the same deliberately simple signals, not simulated 
 Start with [hypotheses and evaluation](docs/protocol.md), [datasets and licenses](docs/datasets.md), and [contributing](CONTRIBUTING.md). Replications, counterexamples and negative results are welcome. This repository contains no animal recordings or real-data results. Do not use it to diagnose animals or infer distress from audio alone.
 
 Inspired by the open research format of [whales2human](https://github.com/DenisSergeevitch/whales2human). This is an independent project.
+
+## Source use and credit
+
+Use materials only when the intended use is allowed by applicable law and by any terms that apply. Cite the original creators, link the source and applicable license or terms, and identify any changes. A citation does not grant permission to copy, redistribute, or relicense material. See [the source-use policy](SOURCES.md#source-use-and-attribution).

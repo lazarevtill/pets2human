@@ -35,3 +35,5 @@ What the evidence does not establish, and one test that could change the conclus
 - [ ] Added a dated DISCOVERY_REVIEWS.md entry with evidence or no change.
 - [ ] Changed the README only if a supported finding changed.
 - [ ] Preserved the original plan and earlier outcomes.
+
+- [ ] For each external input, I credited the original creators, linked the primary source and terms, and recorded why the intended use and any published material are permitted under the [source-use policy](../SOURCES.md#source-use-and-attribution).
