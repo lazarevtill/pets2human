@@ -16,7 +16,7 @@ Check consent, privacy and animal-welfare requirements separately. Keep raw reco
 | Date | Accountable owner and PR | Track or result | Source IDs and actual use |
 | --- | --- | --- | --- |
 | 2026-12-21 | Repository setup | Track scoping only | S01–S05 cited for feasibility; no recordings fetched or tested. S06 informed repository workflow. |
-
+| 2026-12-21 | @lazarevtill, [PR #1](https://github.com/lazarevtill/pets2human/pull/1) | C01, household-held-out background control | S03 v1.0.2 `dataset.zip` (MD5 `b5fa911bcd6514e39dfef6876f747df4`): 439 of 440 clips scored, `extras.zip` not fetched. S08, S10 and S11 supplied prior results; S09 supplied the background-only control. Basis: both stated licenses allow this non-commercial research use with credit. Clips were read, cut and reduced to aggregate counts; no audio or source identifier is published. |
 | 2026-12-21 | @lazarevtill · [PR #2](https://github.com/lazarevtill/pets2human/pull/2) | Source-use policy | S07 informs attribution fields; no new animal recordings used. |
 | 2026-12-21 | @lazarevtill, [PR #9](https://github.com/lazarevtill/pets2human/pull/9) | T-9, cat identity across sessions | S03 v1.0.2 `dataset.zip` (MD5 `b5fa911bcd6514e39dfef6876f747df4`): 187 clips scored, 252 for scaling only. Zenodo record CC BY-NC 4.0, which allows this non-commercial use with credit; only aggregate numbers are published. S40–S44 cited, nothing reused. MeowSense and Stowell and coauthors are cited in the run record and credited in [PR #1](https://github.com/lazarevtill/pets2human/pull/1). |
 
@@ -26,12 +26,15 @@ Check consent, privacy and animal-welfare requirements separately. Keep raw reco
 | --- | --- | --- |
 | S01 | Zhu and coauthors, [DogSpeak authors' release](https://huggingface.co/datasets/ArlingtonCL2/DogSpeak_Dataset) | Web bark sequences with identity and metadata, not situation labels. Dataset card CC BY-NC-SA 4.0; pin exact revision. |
 | S02 | Cuaya and coauthors, [annotated dog–human play recordings](https://www.nature.com/articles/s41597-026-09095-x) | Audio, video and labels from play; paper describes CC BY 4.0. Confirm archive-specific terms and exact version before use. |
-| S03 | Ludovico, Ntalampiras and coauthors, [CatMeows](https://doi.org/10.5281/zenodo.4008297) | Cat/owner/session metadata and recorded situations. Verify the release terms before downloading; no new recording interventions. |
+| S03 | Luca Andrea Ludovico, Giorgio Presti, Simona Cannas, Monica Battini and Silvana Mattiello, [CatMeows 1.0.2](https://doi.org/10.5281/zenodo.4008297) | Cat, owner and session metadata and recorded situations. The Zenodo release specifies [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The [dataset paper](https://doi.org/10.1007/978-3-030-67835-7_20) mentions CC BY 4.0. The run follows the stricter archive terms. No new recording interventions. |
 | S04 | Schötz, van de Weijer and Eklund, [context and cat meow prosody](https://doi.org/10.1016/j.applanim.2023.106146) | Research reference, not a reuse license for underlying audio. |
 | S05 | Abzaliev, Pérez-Espinosa and Mihalcea, [dog-bark classification](https://aclanthology.org/2024.lrec-main.1432/) | Prior method and tasks, not permission to obtain its corpus. |
 | S06 | DenisSergeevitch and contributors, [whales2human](https://github.com/DenisSergeevitch/whales2human) | Reference for the task queue, source and discovery records, and contributor/maintainer sequence. No whale recordings or results reused. |
-
 | S07 | Creative Commons community, [Creative Commons attribution guidance](https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution) | Reference for source, creator, license and modification notices; no text or media republished. |
+| S08 | Ntalampiras and coauthors, [context classification of cat vocalizations](https://doi.org/10.3390/ani9080543) | Prior result on the S03 recordings, CC BY 4.0 article. Cited, not copied; read as abstract and result excerpts, not in full. |
+| S09 | Stowell, Petrusková, Šálek and Linhart, [identification across recording conditions](https://doi.org/10.1098/rsif.2018.0940) | Method reference: test background-only audio to expose recording confounds. Cited only; no text or data reused. |
+| S10 | sbor3937, [MeowSense](https://github.com/sbor3937/MeowSense) | Cat-held-out scores on S03, cited as reported on 2026-12-21 (commit `cdefdc5`). No license detected by GitHub, so no code or data reused. |
+| S11 | ATHARV-IIT-BOMBAY, [meow-decoder](https://github.com/ATHARV-IIT-BOMBAY/meow-decoder) | Cat-held-out scores on S03, including a quietest-20% control, cited as reported on 2026-12-21 (commit `6c37cd5`, MIT). No code or data reused. |
 | S40 | Russo, Schild and Knörnschild, [individual information in meows and purrs](https://doi.org/10.1038/s41598-025-31536-7), 2025 | Prior finding, cited only. |
 | S41 | Sedova and coauthors, [identity in meows of captive feral cats](https://doi.org/10.1163/1568539x-bja10239), 2023 | Prior finding, cited only. Abstract read. |
 | S42 | Schalz, Meekings and Dickins, [people telling cats apart by meow](https://escholarship.org/uc/item/304034cn), 2021 | Prior finding, cited only. |
