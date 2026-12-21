@@ -1,0 +1,217 @@
+{
+ "verdict": "contradicted",
+ "primary": {
+  "cues": 411,
+  "dogs": 15,
+  "dates": 9,
+  "gain": -0.033,
+  "interval": [
+   -0.0664,
+   -0.0023
+  ],
+  "answered_rate": 0.0844,
+  "matched_rate": 0.1058,
+  "offset_removed": 0.0116,
+  "p_one_sided": 0.989
+ },
+ "before_call_placebo": {
+  "cues": 186,
+  "dogs": 12,
+  "dates": 9,
+  "gain": -0.0046,
+  "interval": [
+   -0.0368,
+   0.0333
+  ],
+  "answered_rate": 0.1384,
+  "matched_rate": 0.1434,
+  "offset_removed": -0.0004,
+  "p_one_sided": 0.6144
+ },
+ "call_minus_placebo": {
+  "dogs": 12,
+  "dates": 9,
+  "gain": -0.0261,
+  "interval": [
+   -0.0593,
+   0.0112
+  ]
+ },
+ "omit_largest": {
+  "dog": -0.037,
+  "date": -0.0364
+ },
+ "sensitivity": {
+  "window_to_1.1_s": {
+   "cues": 411,
+   "dogs": 15,
+   "dates": 9,
+   "gain": -0.0272,
+   "interval": [
+    -0.0457,
+    -0.0118
+   ],
+   "answered_rate": 0.0287,
+   "matched_rate": 0.0438,
+   "offset_removed": 0.0122,
+   "p_one_sided": 0.99
+  },
+  "window_to_4.1_s": {
+   "cues": 411,
+   "dogs": 15,
+   "dates": 9,
+   "gain": -0.0566,
+   "interval": [
+    -0.1036,
+    -0.0173
+   ],
+   "answered_rate": 0.1813,
+   "matched_rate": 0.2268,
+   "offset_removed": 0.0111,
+   "p_one_sided": 1.0
+  },
+  "blocks_of_60_s": {
+   "cues": 461,
+   "dogs": 15,
+   "dates": 9,
+   "gain": -0.04,
+   "interval": [
+    -0.0804,
+    0.0007
+   ],
+   "answered_rate": 0.0983,
+   "matched_rate": 0.1316,
+   "offset_removed": 0.0067,
+   "p_one_sided": 0.995
+  },
+  "pant_cues": {
+   "cues": 344,
+   "dogs": 15,
+   "dates": 9,
+   "gain": -0.031,
+   "interval": [
+    -0.0698,
+    0.0089
+   ],
+   "answered_rate": 0.0852,
+   "matched_rate": 0.1012,
+   "offset_removed": 0.0149,
+   "p_one_sided": 0.9453
+  },
+  "other_call_cues": {
+   "cues": 67,
+   "dogs": 5,
+   "dates": 4,
+   "gain": -0.0431,
+   "interval": [
+    -0.0964,
+    0.0374
+   ],
+   "answered_rate": 0.1463,
+   "matched_rate": 0.1937,
+   "offset_removed": -0.0043,
+   "p_one_sided": 0.7662
+  },
+  "first_annotation_layer": {
+   "cues": 474,
+   "dogs": 17,
+   "dates": 11,
+   "gain": -0.0178,
+   "interval": [
+    -0.0359,
+    -0.0011
+   ],
+   "answered_rate": 0.0753,
+   "matched_rate": 0.0815,
+   "offset_removed": 0.0115,
+   "p_one_sided": 0.9204
+  }
+ },
+ "dogs": [
+  {
+   "cues": 3,
+   "answered": 0,
+   "expected_from_matched": 0.0
+  },
+  {
+   "cues": 4,
+   "answered": 0,
+   "expected_from_matched": 0.0
+  },
+  {
+   "cues": 5,
+   "answered": 0,
+   "expected_from_matched": 0.7143
+  },
+  {
+   "cues": 8,
+   "answered": 1,
+   "expected_from_matched": 0.2941
+  },
+  {
+   "cues": 8,
+   "answered": 1,
+   "expected_from_matched": 0.7848
+  },
+  {
+   "cues": 12,
+   "answered": 0,
+   "expected_from_matched": 1.5302
+  },
+  {
+   "cues": 18,
+   "answered": 0,
+   "expected_from_matched": 0.0
+  },
+  {
+   "cues": 19,
+   "answered": 0,
+   "expected_from_matched": 0.0
+  },
+  {
+   "cues": 19,
+   "answered": 0,
+   "expected_from_matched": 0.4091
+  },
+  {
+   "cues": 23,
+   "answered": 2,
+   "expected_from_matched": 0.7603
+  },
+  {
+   "cues": 24,
+   "answered": 1,
+   "expected_from_matched": 4.2245
+  },
+  {
+   "cues": 24,
+   "answered": 5,
+   "expected_from_matched": 5.5721
+  },
+  {
+   "cues": 34,
+   "answered": 5,
+   "expected_from_matched": 7.9523
+  },
+  {
+   "cues": 42,
+   "answered": 7,
+   "expected_from_matched": 7.0079
+  },
+  {
+   "cues": 52,
+   "answered": 5,
+   "expected_from_matched": 4.5386
+  },
+  {
+   "cues": 55,
+   "answered": 4,
+   "expected_from_matched": 3.7939
+  },
+  {
+   "cues": 61,
+   "answered": 12,
+   "expected_from_matched": 9.9073
+  }
+ ]
+}

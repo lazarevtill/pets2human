@@ -22,3 +22,11 @@ test labeled as such; inability to run a test does not disprove the theory.
   [Plan](https://github.com/lazarevtill/pets2human/commit/f40951ba45a19ab029048d14dc519f35d2fa9baf2de1f4729288e033f41bd962) ·
   [S02 comparison and controls](../../research/runs/2026-12-21-play-pant-rhythm.md) ·
   [PR #11](https://github.com/lazarevtill/pets2human/pull/11)
+- **B01, a frequent spoken reply to a dog's call during play.** In 15 dogs, annotated
+  human sounds were not more likely in the two seconds after a call than at matched
+  moments: −3.3 points (95% interval −6.6 to −0.2), below the planned 5-point margin.
+  The margin proved lenient, so rare replies and replies hidden under the dog's own
+  sound are not excluded, and the [track](../current/recipient-response.md) stays open.
+  [Plan](https://github.com/lazarevtill/pets2human/commit/9cef35a135da7a85adc54cbbb1daf4fcacc463ea1ddf5a54ac3dfc53b4b014b2) ·
+  [S02 comparison and controls](../../research/runs/2026-12-21-b01-play-human-response.md) ·
+  [PR #7](https://github.com/lazarevtill/pets2human/pull/7)
