@@ -27,6 +27,7 @@ Check consent, privacy and animal-welfare requirements separately. Keep raw reco
 | 2026-12-21 | @lazarevtill, [PR #11](https://github.com/lazarevtill/pets2human/pull/11) | T-11, timing between play sounds | S02, Zenodo [10.5281/zenodo.23806945](https://doi.org/10.5281/zenodo.23806945), CC BY 4.0, which allows reuse with credit: `04 Annotations.zip` and `05 Metadata.csv` scored, session audio used only to check whether single breaths are visible (checksums in the run record). Only aggregate numbers are published. S35–S38 cited, nothing reused. |
 | 2026-12-21 | @lazarevtill, [PR #12](https://github.com/lazarevtill/pets2human/pull/12) | Source audit for a T-9 replication | S45 at commit `3d02295b`: file names, sizes, hashes, WAV headers and text tags read; no audio opened, analyzed or republished. The replay used only the public Git tree. Permission for identity analysis remains unresolved. |
 | 2026-12-21 | @lazarevtill, [PR #13](https://github.com/lazarevtill/pets2human/pull/13) | B01, feasibility of a human-voice-to-dog test | S02, Zenodo [10.5281/zenodo.23806945](https://doi.org/10.5281/zenodo.23806945), CC BY 4.0, which allows reuse with credit: annotations and metadata of the explored dogs analyzed, reserved eligibility counted (original code also computed onset counts internally, no primary test), session audio of explored dogs used for a label audit. Only aggregate numbers are published. S46–S50 cited, nothing reused. |
+| 2026-12-21 | @lazarevtill, [PR #18](https://github.com/lazarevtill/pets2human/pull/18) | T-18, cat source audit | Public pages, licenses, papers and tables of 42 sources read to decide whether they could be used; each is named with its license in the [decision table](experiments/source_audit/cats.csv). S11 `benchmark/wild_labels.csv` (MIT), S40 supplement (CC BY 4.0) and S45 file names (CC BY 4.0): homes, cats, dates and situations counted. S04, S42, S54, S55 and S61–S63: pages, papers or metadata only. No recording was fetched, and nothing was republished. |
 
 ## Source ledger
 
@@ -69,6 +70,11 @@ Check consent, privacy and animal-welfare requirements separately. Keep raw reco
 | S48 | Mitchell, [commands as play signals in dog–human play](https://doi.org/10.1007/s10071-021-01469-5), 2021 | Prior finding, cited only. |
 | S49 | Ritwika and coauthors, [bursts in infant and caregiver voices](https://arxiv.org/abs/2505.01545), 2025 | Method reference, cited only. |
 | S50 | [Bursty child-directed speech and infant vocalizations](https://arxiv.org/abs/2603.23797), 2026 | Prior finding, cited only. |
+| S54 | DataCite, [public metadata search](https://support.datacite.org/docs/api) | Dataset titles, creators and licenses, [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Used to list candidate records. |
+| S55 | Hugging Face, [dataset search](https://huggingface.co/datasets) | Names and public cards of listed datasets. Each set keeps its own license; none is reused here. |
+| S61 | Hirsch, van de Weijer and Schötz, [cat–human communication pilot](https://portal.research.lu.se/files/239402649) | Recordings of 19 cat–person pairs, not released. The paper plans a CC BY-NC release. Paper read; no data obtained. |
+| S62 | Museum für Naturkunde Berlin, [Animal Sound Archive](https://suche.tierstimmenarchiv.de/) | 147 domestic-cat records; 53 state CC BY-SA, 7 CC BY-NC-SA and 87 no terms. Some 1950s sessions distressed the animals. [GBIF](https://www.gbif.org/dataset/b7ec1bf8-819b-11e2-bad2-00145eb45e9a) states different terms for the same files. Record text only. |
+| S63 | Van Belle, [video clips of a thesis on cats in multi-cat homes](https://doi.org/10.17605/osf.io/94bn3), 2026 | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Record page read; clips and thesis not opened. |
 
 For a new use, record the exact version/checksum, auditable subset identifier, relevant
 terms, collection and annotation credits, transform and role in the test. Link reused
