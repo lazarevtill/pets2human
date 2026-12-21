@@ -1,0 +1,6 @@
+[project]
+name = "pets2human"
+version = "0.1.0"
+description = "Offline audio benchmark starter; generated fixtures are not animal evidence."
+requires-python = ">=3.11"
+dependencies = []

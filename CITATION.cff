@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Cite this repository for the benchmark code or research protocol, not as evidence of translation."
+title: "pets2human: open bioacoustics research on dog and cat communication"
+type: software
+authors:
+  - given-names: Anatoly
+    family-names: Lazarev
+repository-code: https://github.com/lazarevtill/pets2human
+version: 0.1.0
+license: MIT
+keywords:
+  - bioacoustics
+  - animal communication
+  - dogs
+  - cats
+  - reproducibility
