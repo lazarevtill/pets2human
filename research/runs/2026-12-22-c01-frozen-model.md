@@ -1,6 +1,7 @@
 # Run: does a meow model frozen on CatMeows beat its background in new homes?
 
-- Status: **blocked**: no eligible recordings from new homes are known. The plan and scoring code are ready to run
+- Status: **blocked**: no eligible recordings from new homes are known. Plan frozen in `398b58a`; the scoring code
+  and a synthetic smoke test are ready
 - Species and scope: cats; the next [C01](2026-12-21-c01-household-handle-control.md) test, on homes that took no part in training
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5) is track owner,
   analyst and self-checker
@@ -62,9 +63,50 @@ situations are not known to include these three.
 
 **Stop.** One scoring run per new collection. Until one exists, only a synthetic smoke test is run.
 
+## Synthetic smoke test · 2026-12-22 (code at this PR's head)
+
+No result about cats. Synthetic clips only check that the script runs and does not invent an advantage.
+
+- **Unit tests** (3): the manifest rules (columns, labels, dropping homes under 10 clips, stopping under 16 homes); the verdict
+  in both directions on planted guesses; and a full run on synthetic clips with a tone in the core, with CatMeows' admission check
+  replaced. There both versions call the meow "supported".
+- **Full run with the real training data.** Trained on the 439 CatMeows clips, scored on 16 synthetic homes of 12 tone clips each.
+  The models never heard such sounds, and both versions were inconclusive at chance level (mean advantage −0.005 and +0.031). The
+  run took 5 seconds. Its output was not kept, and the synthetic clips were deleted.
+
+**Limits**
+
+- **Three CatMeows cats have one situation only** (32 clips). Removing their mean also removes their situation, so the secondary
+  version trains on less. A new collection with such cats has the same problem.
+- **Homes with one situation measure bias, not the meow.** In such a home, *d* mostly shows which label each arm favours. The plan
+  does not require several situations per home; in CatMeows, 2 of 11 homes had nearly one situation. The independent checker in
+  PR #24 raised this.
+- **The frozen model inherits CatMeows' recording setup.** A new microphone or way of cutting clips could lower both arms.
+- **The sizes above come from refitted models**, so they guide the number of homes only roughly.
+
+**Sources and permission.** Training uses Ludovico, Presti, Cannas, Battini and Mattiello,
+[CatMeows 1.0.2](https://doi.org/10.5281/zenodo.4008297), [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/); cite
+[Ludovico et al. 2021](https://doi.org/10.1007/978-3-030-67835-7_20). Use: local, non-commercial model fitting on 439 of 440 clips.
+Nothing derived from them is published here: no clips, file names, cat or owner codes, features, predictions or models. Whoever runs
+the script downloads CatMeows under its terms, and the new collection's own terms decide whether its counts may be shared.
+
+**One next discriminating test.** This one, on the first collection that qualifies. Without new data nothing further can be
+learned here, and whether to ask anyone for recordings is the maintainer's decision.
+
+## Reproduce
+
+```sh
+python3.13 -m venv env && env/bin/pip install -r experiments/c01_requirements.txt
+env/bin/python -m unittest tests.test_c01_frozen_model
+env/bin/python -m experiments.c01_frozen_model CATMEOWS_WAVS NEW_WAVS MANIFEST.csv
+```
+
+`CATMEOWS_WAVS` holds the clips from `dataset.zip` (Zenodo record 4008297, MD5 `b5fa911bcd6514e39dfef6876f747df4`). The script
+checks them against C01's digest. It prints aggregate JSON only.
+
 ## Handoffs and track record
 
-- **Track and PR:** C01, draft PR (number added after it opens). Parent: [PR #1](https://github.com/lazarevtill/pets2human/pull/1);
+- **Track and PR:** C01, [PR #26](https://github.com/lazarevtill/pets2human/pull/26). Parent: [PR #1](https://github.com/lazarevtill/pets2human/pull/1);
   sizes from [PR #24](https://github.com/lazarevtill/pets2human/pull/24).
 - **Roles:** Claude Code (Opus 5.5) for @lazarevtill wrote the plan and code. A data holder would run it and share the output.
 - **Open:** recordings from at least 16 new homes that meet the list above, and terms that allow this use.
