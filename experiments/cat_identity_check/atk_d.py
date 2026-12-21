@@ -18,7 +18,7 @@ def scan(hp):
                 out.append((r.max(),int(y[i]),int(y[j]),i,j,e,seg.std(),int(r.argmax())))
     return out
 for hp in (0,300):
-    o=scan(hp); 
+    o=scan(hp);
     for nm,q in(('same cat',[a for a in o if a[1]==a[2]]),('other cat',[a for a in o if a[1]!=a[2]])):
         v=np.array([a[0] for a in q]); print('high-pass',hp,nm,'other session number n',len(v),'>.8',(v>.8).sum(),'>.9',(v>.9).sum(),'max',v.max().round(3))
     top=sorted([a for a in o if a[1]==a[2]],reverse=True)[:8]

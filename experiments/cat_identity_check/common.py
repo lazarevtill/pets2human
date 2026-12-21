@@ -78,7 +78,7 @@ class Design:
     def acc(s,B,filt=None,perm=None,detail=False):
         """perm: (n,blocks) array: perm[k,b]= index of block whose vector sits at slot b."""
         G=B@B.T; m=[t for t in s.m if filt is None or filt(t)]
-        I=np.array([t[4:] for t in m]); 
+        I=np.array([t[4:] for t in m]);
         if perm is None: perm=np.arange(len(B))[None]
         ai,aj,bi,bj=[perm[:,I[:,k]] for k in range(4)]
         d=G[ai,bi]+G[aj,bj]-G[ai,bj]-G[aj,bi]

@@ -42,7 +42,7 @@ what every PR must include.
 
 ## Discoveries so far
 
-**One bounded finding.** In one home, ten cats' meows carried cat-specific cues that matched across sessions reported a month apart, while the background of the same clips, a weak control, did not ([evidence and limits](research/runs/2026-12-21-cat-identity-one-household.md)). It has not been repeated on other cats, and it says nothing about what a meow means. For a translator, it suggests learning each cat's own baseline.
+**Matching cats across sessions.** In [one household with ten cats](research/runs/2026-12-21-cat-identity-one-household.md), the model matched pairs of cats across sessions with 87% accuracy using meows and 50% using surrounding audio. Identifying one cat among all ten reached 39% balanced accuracy. Headset fit, age or size could contribute. The result has yet to be replicated in other homes and says nothing about what a meow means.
 
 The [first CatMeows test](research/runs/2026-12-21-c01-household-handle-control.md) was **inconclusive**. On 439 clips from 11 held-out households, the vocal core with duration scored 0.376 macro-F1 and the surrounding audio scored 0.394. The uncertainty interval for the difference included zero. No translation claim follows from this comparison. See the [discoveries index](discoveries/README.md) for the evidence required to add a finding.
 

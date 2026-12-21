@@ -45,7 +45,7 @@ N=65536; X=[c['x']-c['x'].mean() for c in test]; F=np.array([np.fft.rfft(x,N) fo
 mx=collections.defaultdict(list)
 for i in range(len(X)):
     for seg in (X[i][:3200],X[i][-3200:]):
-        Q=np.conj(np.fft.rfft(seg,N)); nq=np.sqrt((seg**2).sum()); 
+        Q=np.conj(np.fft.rfft(seg,N)); nq=np.sqrt((seg**2).sum());
         if seg.std()<2: continue
         for j in range(len(X)):
             if i==j: continue

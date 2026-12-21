@@ -12,7 +12,7 @@ for a,q in z.items():
     c=B-np.array([B[cell==k].mean(0) for k in range(9)])[cell]; BB[a]=c*np.sqrt(49/40)     # ALL real between-block spread incl. cat differences
 def one(arg):
     seed,rho,scale,hetero=arg; rng=np.random.default_rng([8,seed]); means={}
-    g1=rng.normal(size=(49,49)); day=rng.normal(size=(10,4,49)); 
+    g1=rng.normal(size=(49,49)); day=rng.normal(size=(10,4,49));
     if hetero: hs=np.exp(rng.normal(0,.5,10))
     else: hs=np.ones(10)
     w=np.sqrt(1-rho)*g1+np.sqrt(rho)*day[cat,ses]            # weights over blocks: Gaussian with the real covariance

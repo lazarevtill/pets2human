@@ -316,7 +316,7 @@ age and size, which the file names do not give.
 
 **For the translator:** a model trained on several cats can mix up who is calling with what is
 happening. Evaluation must keep a cat's sessions apart, and learning each cat's own baseline is
-now a design requirement to test, not an optional extra.
+now a hypothesis to test on new households.
 
 ## Next test
 
@@ -327,7 +327,7 @@ verified, and without them this design cannot be repeated.
 
 ## Handoffs and track record
 
-- Track ID: new, to be numbered from its PR. Parent: C01. Plan commit: `ae60694`.
+- Track ID: T-9. Parent: C01. Plan commit: `ae60694`.
   [PR #9](https://github.com/lazarevtill/pets2human/pull/9).
 - Track owner: @lazarevtill. Data steward and analyst: Claude Code (Opus 5.5), one agent in both
   roles; a coordinating agent reviewed the plan and ran the score. Checker: a separate agent.

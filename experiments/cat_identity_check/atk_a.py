@@ -27,7 +27,7 @@ def env(c):
     k=ceps(core(c)); z=(k-k.mean(0))/(k.std(0)+1e-9); return np.r_[(z[:,:1]*z[:,1:]).mean(0),(z**3).mean(0)]
 test_('a4 mean and SD removed, shape only',env)
 def edge(c):
-    k=ceps(core(c)); e=k[:,0]; pk=e.max(); q=(e>pk-25*np.log(10)/10*np.sqrt(20))&(e<pk-8*np.log(10)/10*np.sqrt(20)); 
+    k=ceps(core(c)); e=k[:,0]; pk=e.max(); q=(e>pk-25*np.log(10)/10*np.sqrt(20))&(e<pk-8*np.log(10)/10*np.sqrt(20));
     return summ(k[q]) if q.sum()>4 else summ(k)
 test_('a5 frames 8-25 dB below the peak only',edge)
 # level and hardware fingerprint
