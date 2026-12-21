@@ -7,6 +7,7 @@ The maintainer checks the proposed discovery impact against the reviewed revisio
 | Date | PR | Impact | Reason and evidence |
 | --- | --- | --- | --- |
 | 2026-12-21 | Repository setup | No discovery changed | [Synthetic checks](experiments/README.md) verify software behavior, not real animal behavior. |
+| 2026-12-21 | [PR #1](https://github.com/lazarevtill/pets2human/pull/1) | No discovery changed | [C01 on CatMeows](research/runs/2026-12-21-c01-household-handle-control.md) is inconclusive: neither a vocal signal beyond background nor its absence was shown on 11 held-out households. Replayed by a second agent on the same recordings, not replicated on new cats. |
 | 2026-12-21 | [PR #2](https://github.com/lazarevtill/pets2human/pull/2) | No discovery changed | Source use and credit clarified; no experimental inputs or results changed. |
 | 2026-12-21 | [PR #8](https://github.com/lazarevtill/pets2human/pull/8) | No discovery changed; one idea set aside | [Call order](research/runs/2026-12-21-cat-call-order.md): meow length shows no shared trend within sessions in 10 CatMeows households, and a change of about 25% is unlikely. Replayed blind by a second agent on the same recordings. |
 
