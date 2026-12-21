@@ -50,7 +50,7 @@ and its [amendment](../../experiments/source_audit/plan-amendment-1.md).
 | Search | Found | Kept |
 | --- | --- | --- |
 | Web: 12 fixed queries, first 20 results each | 240 results | 85 results about 30 sources, plus 4 from one reference step. 155 dropped: 143 on CatMeows or built on it, 7 without cat recordings of their own, 5 on other subjects |
-| Registries: DataCite and Hugging Face, fixed queries | 352 records | 17 records about 8 more sources. Of the rest, 15 were already found, 5 are general animal-sound sets, 3 are CatMeows and 312 show no cat recordings by title |
+| Registries: DataCite and Hugging Face, fixed queries | 352 records | 16 records about 8 more sources. Of the rest, 16 were already found, 5 are general animal-sound sets, 3 are CatMeows and 312 show no cat recordings by title |
 
 The registry marks are [listed by record](../../experiments/source_audit/cats-registry.csv). The downloaded registry list has SHA-256
 `d5f58297`…; it changes as records are added, so a later run will not match it exactly.
