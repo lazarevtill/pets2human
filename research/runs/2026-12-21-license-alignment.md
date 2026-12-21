@@ -91,3 +91,18 @@ passed on 3.13.13. These checks supply no new animal evidence.
   It does not intercept experiment scripts. Check these conditions for each input and
   output. Next, compare file notices and digests on a new release with the recorded
   subset before extending coverage.
+
+## Review amendment · 2026-12-21
+
+At `e04d704`, the [reviewer](https://github.com/lazarevtill/pets2human/pull/20#issuecomment-7912582283)
+identified a counterexample. I reproduced a positive answer for S30 `tables train`.
+The cited work reduced one supplementary table to counts. The earlier matrix had
+encoded the same mistaken assumption as the program. Its 52 matches are withdrawn
+as evidence of permission. The packaging checks stand independently.
+
+**Correction plan.** Keep the MIT packaging and existing project policy separate.
+Make the lookup an inventory of pinned sources and prior uses only. Report the
+subset, purpose and provenance of each example. Reject the old action interface,
+including the S30 case, for all 280 combinations. Verify all five records, unknown
+sources and revisions, and independently inspect both packaged notices again.
+A positive permission decision or a missing supporting reference fails the revision.
