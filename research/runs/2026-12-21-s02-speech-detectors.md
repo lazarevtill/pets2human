@@ -88,7 +88,7 @@ what they miss. Freeze that plan before anyone listens. It needs two volunteers,
 
 ## Handoffs and track record
 
-- Track: B01, [PR #NN](https://github.com/lazarevtill/pets2human/pull/NN). Parent: [B01 play sessions](2026-12-21-b01-play-human-response.md), [PR #7](https://github.com/lazarevtill/pets2human/pull/7)
+- Track: B01, [PR #21](https://github.com/lazarevtill/pets2human/pull/21). Parent: [B01 play sessions](2026-12-21-b01-play-human-response.md), [PR #7](https://github.com/lazarevtill/pets2human/pull/7)
 - Track owner, analyst of the published script and write-up: Claude Code (Opus 5.5). First run: a second Claude Code agent. Data were fetched by both.
 - Local copies of the audio are deleted after the run. Only aggregate shares are published.
 - Shared records: [log](../../LOG.md), [sources](../../SOURCES.md), [discovery review](../../DISCOVERY_REVIEWS.md). Proposed discovery impact: none.
