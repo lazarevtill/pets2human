@@ -1,0 +1,15 @@
+{
+ "admitted": 439,
+ "dropped_miscoded_duplicates": 1,
+ "label_order": ["B", "F", "I"],
+ "class_support": {"B": 127, "F": 92, "I": 220},
+ "blocks": 101,
+ "verdict": "inconclusive",
+ "prior": {"majority_macro_f1": 0.2226, "proportional_guess_macro_f1": 0.3247, "reference": 0.3247},
+ "primary": {"clips": 439, "households": 11, "vocal_macro_f1": 0.3763, "vocal_ci95": [0.2538, 0.4343], "handles_macro_f1": 0.3942, "handles_ci95": [0.3159, 0.5079], "delta": -0.0179, "delta_ci95": [-0.1918, 0.1097]},
+ "block_permutation": {"vocal": {"null_mean": 0.318, "p": 0.1499}, "handles": {"null_mean": 0.3408, "p": 0.1628}},
+ "vocal": {"accuracy": 0.385, "per_class_f1": {"B": 0.3554, "F": 0.2837, "I": 0.4899}, "confusion_actual_rows_predicted_columns": [[43, 63, 21], [30, 41, 21], [42, 93, 85]]},
+ "handles": {"accuracy": 0.4146, "per_class_f1": {"B": 0.4678, "F": 0.2407, "I": 0.4741}, "confusion_actual_rows_predicted_columns": [[69, 29, 29], [35, 26, 31], [64, 69, 87]]},
+ "households": [{"id": "H01", "support": {"B": 57, "F": 39, "I": 91}, "vocal_correct": 86, "handles_correct": 58}, {"id": "H02", "support": {"B": 26, "F": 2, "I": 26}, "vocal_correct": 8, "handles_correct": 20}, {"id": "H03", "support": {"B": 0, "F": 3, "I": 45}, "vocal_correct": 20, "handles_correct": 35}, {"id": "H04", "support": {"B": 10, "F": 11, "I": 10}, "vocal_correct": 13, "handles_correct": 16}, {"id": "H05", "support": {"B": 10, "F": 14, "I": 3}, "vocal_correct": 9, "handles_correct": 11}, {"id": "H06", "support": {"B": 4, "F": 8, "I": 15}, "vocal_correct": 15, "handles_correct": 6}, {"id": "H07", "support": {"B": 11, "F": 10, "I": 0}, "vocal_correct": 5, "handles_correct": 9}, {"id": "H08", "support": {"B": 0, "F": 0, "I": 20}, "vocal_correct": 3, "handles_correct": 14}, {"id": "H09", "support": {"B": 4, "F": 4, "I": 6}, "vocal_correct": 6, "handles_correct": 5}, {"id": "H10", "support": {"B": 3, "F": 1, "I": 1}, "vocal_correct": 2, "handles_correct": 4}, {"id": "H11", "support": {"B": 2, "F": 0, "I": 3}, "vocal_correct": 2, "handles_correct": 4}],
+ "sensitivity_exploratory": {"handles_outer_250ms_only": {"clips": 439, "households": 11, "vocal_macro_f1": 0.3763, "vocal_ci95": [0.2538, 0.4343], "handles_macro_f1": 0.3709, "handles_ci95": [0.3044, 0.4469], "delta": 0.0055, "delta_ci95": [-0.1307, 0.0953]}, "clips_with_20db_core_to_handle_gap": {"clips": 406, "households": 11, "vocal_macro_f1": 0.3529, "vocal_ci95": [0.2263, 0.4095], "handles_macro_f1": 0.3858, "handles_ci95": [0.3182, 0.4785], "delta": -0.0329, "delta_ci95": [-0.1956, 0.0748]}, "without_largest_household": {"clips": 252, "households": 10, "vocal_macro_f1": 0.3877, "vocal_ci95": [0.2911, 0.4558], "handles_macro_f1": 0.3877, "handles_ci95": [0.3316, 0.4331], "delta": -0.0, "delta_ci95": [-0.1062, 0.0788]}, "vocal_without_duration": {"clips": 439, "households": 11, "vocal_macro_f1": 0.4161, "vocal_ci95": [0.3336, 0.4477], "handles_macro_f1": 0.3942, "handles_ci95": [0.3159, 0.5079], "delta": 0.0219, "delta_ci95": [-0.1308, 0.1009]}}
+}
