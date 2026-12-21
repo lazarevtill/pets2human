@@ -75,8 +75,8 @@ the two arms varied widely from home to home: the standard deviation was 0.26 (0
 **All these figures treat the 11 home scores as independent, and they are not.** Each score came from a model trained on the
 other ten homes, so any two of those models share nine training homes. Neither the *t* test nor the resampling below models how
 the scores would move if the models were trained on other homes. Read 57 as an estimate that takes C01's models as given, and
-29 to 171 as a range under that assumption, not as a calibrated planning interval. Amendment 1 estimates what the overlap could
-add: at C01's size, 167 homes instead of 57.
+29 to 171 as a range under that assumption, not as a calibrated planning interval. Amendment 1 gives a rough,
+probably too high estimate of what the overlap could add: 167 homes instead of 57 at C01's size.
 
 | New homes | Chance of finding a 10-point advantage | Smallest advantage found 80% of the time |
 | ---: | ---: | ---: |
@@ -183,8 +183,8 @@ per home and situation. **Not seen:** any score per home for this version, or an
 
 ### Results of Amendment 1 · 2026-12-21 (code `2fc1330`, run once, 7 seconds)
 
-**Removing each cat's mean does not make C01 easier to repeat: 55 homes instead of 57 (28 to 163). The verdict on 34 homes is
-inconclusive, as the plan expected.** Both of C01's published scores reproduced first.
+**There is no evidence that removing each cat's mean makes C01 easier to repeat: 55 homes (28 to 163) against 57. The verdict on
+34 homes is inconclusive, as the plan expected.** Both of C01's published scores reproduced first.
 
 | | Frozen pipeline | Each cat's mean removed |
 | --- | ---: | ---: |
@@ -196,14 +196,18 @@ inconclusive, as the plan expected.** Both of C01's published scores reproduced 
 | Spread when refitting is counted | 0.46 | 0.41 |
 | Homes needed at that spread | 167 | 132 |
 
-- **The two spreads are practically the same** (ratio 0.98, *p* = 0.94). Check 5's figure of about 14 homes for this version came from
-  macro-F1 pooled over clips. It does not carry over to homes counted equally.
-- **The shared training homes matter.** Leaving out one home and refitting moves the average much more than the plain spread
-  implies. At C01's size the figure for 10 points would be 167 homes instead of 57. This is no forecast: this jackknife tends to
-  overestimate, it is itself noisy with 11 homes, and retraining should matter less as training homes are added. It does show that
-  57 may be well too low.
-- **Better by one home.** In one home of 27 clips the adjusted meow got 17 right and the background 4. Without that home the average
-  advantage falls from +2 to −2 points, or to −8 when the model is refitted. I looked at this after the result.
+- **Eleven homes cannot tell the two spreads apart.** Their ratio is 0.98 (*p* = 0.94), but its 95% interval runs from 0.50 to 1.89.
+  With the frozen spread as it is, that means anything from 16 to 199 homes for the adjusted version. The interval comes from turning
+  the planned paired test around and was added after the result (correlation between the two versions' home advantages: 0.33).
+- **No support for "about 14 homes".** Check 5 gave that figure for this version from macro-F1 pooled over clips. With homes counted
+  equally the estimate is 55.
+- **Shared training homes may matter.** Leaving out one home and refitting moves the average more than the plain spread implies.
+  Taken at face value, 10 points would need 167 homes instead of 57. That is a rough figure and no forecast: this jackknife tends to
+  overestimate, it is noisy with 11 homes, no interval compares 0.46 with 0.26, and retraining should matter less as training homes
+  are added. Few homes drive it: the 187-clip home supplies 31% of the frozen version's jackknife variance, and one 27-clip home
+  supplies 60% of the adjusted version's.
+- **The adjusted version's lead is sensitive to that 27-clip home.** There its meow got 17 right and the background 4. Without that
+  home the average advantage falls from +2 to −2 points, or to −8 when the model is refitted. I picked this home after seeing the result.
 - **Tiny homes.** Without the two 5-clip homes this version needs 36 homes (18 to 126). With unlimited clips per home, 33. Neither
   settles 34.
 
@@ -214,11 +218,11 @@ mean removal, the jackknife, the paired comparison and the verdict.
 
 **What this changes**
 
-- **For asking others for recordings:** 34 homes would not reliably show a 10-point advantage with either version. They would show
-  about 13 points or more, if shared training is no issue. That alone does not justify a request.
+- **For asking others for recordings:** at the spreads seen here, 34 homes would find a 10-point advantage 57% to 59% of the time and
+  an advantage of about 13 points 80% of the time, if shared training is no issue. This test alone is a weak reason to ask.
 - **For the design:** train the model once on CatMeows, freeze it, and score every new home once. The new homes' scores then share
   one fixed model, so the independence that these figures assume holds for that model.
-- **For C01:** still inconclusive. Its adjusted version is not the promising lead it looked like.
+- **For C01:** still inconclusive. The adjusted version's lead over the background is unconfirmed and sensitive to one home.
 
 **One next discriminating test.** On new homes only: a model trained on CatMeows and frozen in advance, scored once, homes counted
 equally. It needs recordings with at least two situations per cat, 10 or more clips per home and a clear non-commercial licence.

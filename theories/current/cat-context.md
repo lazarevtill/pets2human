@@ -11,6 +11,7 @@ non-vocal handles of the same clips as the control. It was inconclusive, so the 
 
 **Size of the next test.** Detecting a 10-point advantage over background, if there is one, needs
 [about 57 homes](../../research/runs/2026-12-21-c01-homes-needed.md) with C01's frozen pipeline and 55 with each cat's mean removed.
-Both ranges are wide (29 to 171 and 28 to 163) and treat C01's home scores as independent. Their models share training homes, and
-counting that could raise the figures to 167 and 132 at C01's size. A model trained once on CatMeows and frozen before scoring new
-homes would avoid the overlap. The adjusted version's small lead over background rests on one home.
+Both ranges are wide (29 to 171 and 28 to 163), so 11 homes cannot tell which version is easier to test. They also treat C01's home
+scores as independent, although their models share training homes. A rough, probably too high estimate that counts this is 167 and
+132 homes. A model trained once on CatMeows and frozen before scoring new homes would avoid the overlap. The adjusted version's
+small lead over background is unconfirmed and sensitive to one home.
