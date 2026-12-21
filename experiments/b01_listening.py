@@ -1,0 +1,356 @@
+"""Prepare and score the blinded B01 listening check. Nobody may listen, and no recording may be processed, before the
+conditions in research/runs/2026-12-21-b01-listening-plan.md are met. That record defines every rule used here.
+
+    python -m experiments.b01_listening places DIR                    count test voices and pieces; reads labels only
+    python -m experiments.b01_listening pieces DIR OUT [practice1|practice2]     data steward: write the sound pieces
+    python -m experiments.b01_listening score DIR OUT A.csv B.csv      analyst: once, after both listeners finished
+
+DIR holds files 03 (recordings, only for pieces), 04 and 05 of Zenodo 23806945. OUT must lie outside this repository.
+OUT/A and OUT/B go to the listeners. OUT/key.csv must not. A mark file has the columns piece, start, end, sure
+(yes or no), in seconds from the start of the piece. A piece without a voice gets one row with only its number.
+"""
+
+import csv
+import hashlib
+import io
+import json
+import random
+import sys
+from collections import defaultdict
+from pathlib import Path
+from zipfile import ZipFile
+
+from experiments import b01_human_response as b01
+from experiments import b01_listening_power as power
+
+SHA_03 = "339465a8754e5ad85356e1221a244135b54d7ada19acf5b7ba908c5aa4c61389"
+SEED = 20261221
+CORE, MARGIN = 200, 20  # 100 ms steps: 20 s that count, 2 s to hear on each side
+VOICES, REPEATS, PRACTICE = 48, 24, 20
+SHORTEST, LONGEST = 3, 15  # steps; length of a test voice
+AGREE = .7
+FIELDS = "listener number kind session first core_start core_end voice_start voice_end place level_db".split()
+
+
+def load(root, practice=False):
+    """Reserved (or practice) sessions with both label layers, cut after the last reviewed label."""
+    rows = list(csv.DictReader(io.StringIO((root / "05").read_text("utf-8-sig")), delimiter=";"))
+    out = []
+    for row, second, first, end in zip(rows, b01.load(root), b01.load(root, "first"), power.last_labels(root), strict=True):
+        out.append({**second, "stem": Path(row["Audio_file"]).stem, "n": min(second["n"], end),
+                    "any_human": second["human"] | first["human"], "any_dog": second["dog_bits"] | first["dog_bits"]})
+    days = sorted({s["day"] for s in out})
+    random.Random(SEED).shuffle(days)
+    return [s for s in out if (s["day"] in days[:4]) == practice]
+
+
+def runs(bits):
+    """Stretches of set bits as (first step, step after the last)."""
+    while bits:
+        start = (bits & -bits).bit_length() - 1
+        rest = bits >> start
+        length = (~rest & rest + 1).bit_length() - 1
+        yield start, start + length
+        bits ^= (1 << length) - 1 << start
+
+
+def fits(bits, length):
+    """Steps at which `length` set steps in a row begin, all within one core."""
+    out = bits
+    for j in range(1, length):
+        out &= bits >> j
+    return [k for start, end in runs(out) for k in range(start, end) if k // CORE == (k + length - 1) // CORE]
+
+
+def added_voices(sessions, rng):
+    """Up to VOICES copied voices, taken from the dogs in turn. Each is placed twice in its own recording."""
+    waiting = defaultdict(list)
+    for i, s in enumerate(sessions):
+        whole = (1 << s["n"]) - 1
+        calm = whole & ~b01.around(s["any_human"], -5, 5)
+        places = {"dog": s["dog_bits"] & calm, "quiet": calm & ~power.closed(s["dog_bits"]) & ~s["any_dog"]}
+        clear = ~b01.around(s["any_dog"], -1, 1)
+        for start, end in runs(s["human"] & whole):
+            length = end - start
+            if SHORTEST <= length <= LONGEST and not (1 << end) - (1 << start) & ~clear:
+                options = {name: fits(bits, length) for name, bits in places.items()}
+                if all(options.values()):
+                    waiting[s["dog"]].append((i, start, end, options))
+    for voices in waiting.values():
+        rng.shuffle(voices)
+    out = []
+    while len(out) < 2 * VOICES and any(waiting.values()):
+        for dog in rng.sample(sorted(waiting), len(waiting)):
+            if waiting[dog] and len(out) < 2 * VOICES:
+                i, start, end, options = waiting[dog].pop()
+                out += [{"session": i, "voice": (start, end), "at": rng.choice(options[place]), "place": place,
+                         "level_db": -6 * (len(out) // 2 % 2)} for place in ("dog", "quiet")]
+    return out
+
+
+def layout(sessions, practice=0):
+    """Every piece once, unnumbered: main pieces, altered copies and unaltered repeats."""
+    rng = random.Random(SEED + practice)
+    main = [{"kind": "main", "session": i, "core": (k, min(k + CORE, s["n"]))}
+            for i, s in enumerate(sessions) for k in range(0, s["n"], CORE)]
+    if practice:
+        # The second round must not reuse pieces of the first.
+        random.Random(SEED).shuffle(main)
+        return main[PRACTICE * (practice - 1):PRACTICE * practice]
+    added = []
+    for v in added_voices(sessions, rng):
+        k = v["at"] // CORE * CORE
+        added.append({"kind": "added", "core": (k, min(k + CORE, sessions[v["session"]]["n"])), **v})
+    return main + added + [{**p, "kind": "repeat"} for p in rng.sample(main, min(REPEATS, len(main)))]
+
+
+def recording(archive, stem):
+    """The louder channel as floats near full scale, by one factor for the whole session."""
+    import numpy as np
+    from scipy.io import wavfile
+    name, = [n for n in archive.namelist() if n.endswith(f"/{stem}.wav") and "__MACOSX" not in n]
+    rate, x = wavfile.read(io.BytesIO(archive.read(name)))
+    x = x.astype(np.float32).reshape(len(x), -1)
+    x -= x.mean(0)
+    x = x[:, (x ** 2).mean(0).argmax()]
+    return rate, x * .9 / np.quantile(np.abs(x), .9999)
+
+
+def render(rate, x, piece):
+    """Samples of one piece, and the step at which it starts."""
+    import numpy as np
+    first = max(0, piece["core"][0] - MARGIN)
+    at = lambda step: round(step * rate / 10)
+    out = x[at(first):at(piece["core"][1] + MARGIN)].copy()
+    if piece["kind"] == "added":
+        start, end = piece["voice"]
+        voice = x[at(start):at(end)]
+        edge = np.minimum(np.arange(len(voice)), np.arange(len(voice))[::-1]) / max(1, rate // 50)
+        begin = at(piece["at"]) - at(first)
+        out[begin:begin + len(voice)] += voice * np.minimum(1, edge) * 10 ** (piece["level_db"] / 20)
+    return (np.clip(out, -1, 1) * 32767).astype(np.int16), first
+
+
+def write_pieces(root, out, practice=0):
+    from scipy.io import wavfile
+    if Path(__file__).resolve().parents[1] in (out.resolve(), *out.resolve().parents):
+        raise ValueError("write the pieces outside the repository")
+    if hashlib.sha256((root / "03").read_bytes()).hexdigest() != SHA_03:
+        raise ValueError("file 03 is not the pinned release")
+    sessions = load(root, bool(practice))
+    pieces = layout(sessions, practice)
+    numbers = {name: random.Random(f"{SEED}{name}{practice}").sample(range(1, len(pieces) + 1), len(pieces)) for name in "AB"}
+    for name in "AB":
+        (out / name).mkdir(parents=True)  # stops if pieces were already written here
+    rows = []
+    with ZipFile(root / "03") as archive:
+        for i, s in enumerate(sessions):
+            mine = [k for k, p in enumerate(pieces) if p["session"] == i]
+            rate, x = recording(archive, s["stem"]) if mine else (0, None)
+            for k in mine:
+                p = pieces[k]
+                sound, first = render(rate, x, p)
+                voice = (p["at"], p["at"] + p["voice"][1] - p["voice"][0]) if p["kind"] == "added" else ("", "")
+                for name in "AB":
+                    wavfile.write(out / name / f"{numbers[name][k]:03}.wav", rate, sound)
+                    rows.append([name, numbers[name][k], p["kind"], s["stem"], first, *p["core"], *voice,
+                                 p.get("place", ""), p.get("level_db", "")])
+    with open(out / "key.csv", "w", newline="") as f:
+        csv.writer(f).writerows([FIELDS, *sorted(rows)])
+    return count(pieces)
+
+
+def count(pieces):
+    """Totals only."""
+    out = {kind: sum(p["kind"] == kind for p in pieces) for kind in ("main", "added", "repeat")}
+    out["minutes_to_hear"] = round(sum(p["core"][1] - p["core"][0] + 2 * MARGIN for p in pieces) / 600)
+    out["added_quieter"] = sum(p.get("level_db") == -6 for p in pieces)
+    return out
+
+
+def read_marks(path, key):
+    """{piece number: [(start, end, sure)]} in session seconds. Every piece needs a row."""
+    marks = {number: None for number in key}
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        for row in csv.DictReader(f):
+            number = int(row["piece"])
+            if number not in marks:
+                raise ValueError(f"{path.name}: unknown piece {number}")
+            marks[number] = marks[number] or []
+            if not (row["start"] or row["end"] or row["sure"]):
+                continue
+            start, end = float(row["start"]), float(row["end"])
+            if not 0 <= start < end or row["sure"] not in ("yes", "no"):
+                raise ValueError(f"{path.name}: bad mark in piece {number}")
+            first = key[number]["first"] / 10
+            marks[number].append((start + first, end + first, row["sure"] == "yes"))
+    missing = [n for n, m in marks.items() if m is None]
+    if missing:
+        raise ValueError(f"{path.name}: no row for {len(missing)} pieces, such as {missing[0]}")
+    return marks
+
+
+def union(marks):
+    out = []
+    for start, end in sorted(marks):
+        if out and start <= out[-1][1]:
+            out[-1] = out[-1][0], max(end, out[-1][1])
+        else:
+            out.append((start, end))
+    return out
+
+
+def both(a, b):
+    """Stretches of at least 0.1 s marked in both lists."""
+    found = [(max(p[0], q[0]), min(p[1], q[1])) for p in union(a) for q in union(b)]
+    return [(s, e) for s, e in found if e - s >= .1 - 1e-9]
+
+
+def tally(sessions, voices, during, outside):
+    """main_number of the voices, split by where they start; None if it cannot be calculated."""
+    dates = {s["day"]: [0, 0, 0, 0] for s in sessions}
+    for s in sessions:
+        for start, end in voices[s["stem"]]:
+            step = int(round(start * 10, 6))
+            if step >= s["n"]:
+                continue
+            place = 0 if during(s) >> step & 1 else 2 if outside(s) >> step & 1 else None
+            if place is not None:
+                near = b01.audible([(max(0, start - .2), end + .2)], s["n"])
+                dates[s["day"]][place] += bool(near & s["human"])
+                dates[s["day"]][place + 1] += 1
+    rows = list(dates.values())
+    totals = [sum(column) for column in zip(*rows)]
+    try:
+        number = power.main_number(rows)
+    except ZeroDivisionError:  # no voice in one of the places once a date is left out
+        number = None
+    return {"contained_during": totals[0], "voices_during": totals[1], "contained_outside": totals[2],
+            "voices_outside": totals[3], "main_number": number and [round(x, 4) for x in number]}, number
+
+
+def overlap(pairs):
+    """Twice the shared time over the sum of both times, in 100 ms steps; None if nobody marked anything."""
+    pairs = list(pairs)
+    total = sum(a.bit_count() + b.bit_count() for a, b in pairs)
+    return 2 * sum((a & b).bit_count() for a, b in pairs) / total if total else None
+
+
+def heard_ratio(added, marks, original, sure):
+    """Share of added voices both listeners hear in dog sounds, relative to quiet, at most 1."""
+    shares = {}
+    for place in ("dog", "quiet"):
+        heard = tried = 0
+        for numbers, row in added:
+            if row["place"] != place:
+                continue
+            touch = lambda name, number: any(sure(m) and m[0] * 10 < row["voice_end"] and m[1] * 10 > row["voice_start"]
+                                             for m in marks[name][number])
+            if any(touch(name, original[name][row["session"], row["core_start"]]) for name in "AB"):
+                continue  # a real voice may be there
+            tried += 1
+            heard += all(touch(name, numbers[name]) for name in "AB")
+        shares[place] = heard, tried
+    (dog, dogs), (quiet, quiets) = shares["dog"], shares["quiet"]
+    return {"heard_in_dog_sounds": dog, "of": dogs, "heard_in_quiet": quiet, "of_quiet": quiets,
+            "ratio": min(1, dog / dogs / (quiet / quiets)) if dogs and quiet else 0}
+
+
+def b01_again(sessions):
+    """B01's calculation, unchanged; None if too few of its cues are left."""
+    try:
+        return b01.estimate(sessions, draws=1000)[1]
+    except ZeroDivisionError:
+        return None
+
+
+def score(root, out, files):
+    keys = {"A": {}, "B": {}}
+    with open(out / "key.csv", newline="") as f:
+        for row in csv.DictReader(f):
+            row.update({k: int(row[k]) for k in FIELDS if k not in ("listener", "kind", "session", "place") and row[k]})
+            keys[row["listener"]][row["number"]] = row
+    marks = {name: read_marks(path, keys[name]) for name, path in files.items()}
+    stems = {row["session"] for row in keys["A"].values()}
+    practice = not any(row["kind"] == "added" for row in keys["A"].values())
+    sessions = [s for s in load(root, practice) if s["stem"] in stems]
+
+    def timeline(name, keep):
+        """Marks per session from the main pieces that start in the 20 s that count."""
+        lines = defaultdict(list)
+        for number, row in keys[name].items():
+            if row["kind"] == "main":
+                lines[row["session"]] += [(a, b) for a, b, sure in marks[name][number]
+                                          if keep(sure) and row["core_start"] <= round(a * 10, 6) < row["core_end"]]
+        return lines
+
+    certain, all_marks = ({name: timeline(name, keep) for name in "AB"} for keep in (bool, lambda sure: True))
+    closed = lambda s: power.closed(s["dog_bits"])
+    outside = lambda s: (1 << s["n"]) - 1 & ~closed(s)
+    bits = lambda name, s: b01.audible(union(certain[name][s["stem"]]), s["n"])
+    agreement = {place: overlap((bits("A", s) & where(s), bits("B", s) & where(s)) for s in sessions)
+                 for place, where in (("during", closed), ("outside", outside))}
+    passed = all(x is not None and x >= AGREE for x in agreement.values())
+    report = {"marks_sha256": {name: hashlib.sha256(path.read_bytes()).hexdigest() for name, path in files.items()},
+              "agreement": agreement, "agreement_passed": passed}
+    if practice:
+        return report
+
+    original = {name: {(r["session"], r["core_start"]): n for n, r in keys[name].items() if r["kind"] == "main"} for name in "AB"}
+    where = lambda r: (r["session"], r["voice_start"], r["place"])
+    second = {where(r): n for n, r in keys["B"].items() if r["kind"] == "added"}
+    added = [({"A": n, "B": second[where(r)]}, r) for n, r in keys["A"].items() if r["kind"] == "added"]
+    heard = heard_ratio(added, marks, original, lambda m: m[2])
+
+    def voices(a, b, join=both):
+        return {s["stem"]: join(a[s["stem"]], b[s["stem"]]) for s in sessions}
+    agreed = voices(certain["A"], certain["B"])
+    main, number = tally(sessions, agreed, closed, outside)
+    pants, pants_number = tally(sessions, agreed, lambda s: power.closed(s["pant"]), outside)
+    counts = power.shortfall([{**s, "dog_bits": closed(s)} for s in sessions])
+    limit = power.limits(counts)[1]
+    verdict = power.verdict(*number, heard["ratio"], limit) if passed and number else "inconclusive"
+    if verdict == "supported" and not (pants_number and pants_number[0] > 0):
+        verdict = "inconclusive"
+    either = lambda a, b: union(a + b)
+    levels = {f"{level} dB": heard_ratio([x for x in added if x[1]["level_db"] == level], marks, original, lambda m: m[2])
+              for level in (0, -6)}
+    again = {name: overlap((b01.audible([m[:2] for m in marks[name][n] if m[2]], 10 ** 5),
+                            b01.audible([m[:2] for m in marks[name][original[name][r["session"], r["core_start"]]] if m[2]], 10 ** 5))
+                           for n, r in keys[name].items() if r["kind"] == "repeat") for name in "AB"}
+    unheard = [0, 0]
+    for s in sessions:
+        found = b01.around(bits("A", s) | bits("B", s), -2, 2)
+        for start, end in runs(s["human"] & (1 << s["n"]) - 1):
+            unheard[not closed(s) >> start & 1] += not (1 << end) - (1 << start) & found
+    report |= {"verdict": verdict, "limit": round(limit, 4), "main": main, "added_voices": heard, "pants_only": pants,
+               "cannot_change_the_verdict": {
+                   "marked_by_either": tally(sessions, voices(certain["A"], certain["B"], either), closed, outside)[0],
+                   "unsure_counted": tally(sessions, voices(all_marks["A"], all_marks["B"]), closed, outside)[0],
+                   "listener_A": tally(sessions, voices(certain["A"], certain["A"]), closed, outside)[0],
+                   "listener_B": tally(sessions, voices(certain["B"], certain["B"]), closed, outside)[0],
+                   "gaps_not_closed": tally(sessions, agreed, lambda s: s["dog_bits"], lambda s: ~s["dog_bits"])[0],
+                   "added_voices_by_level": levels, "agreement_with_own_repeats": again,
+                   "published_voices_nobody_heard": {"during": unheard[0], "outside": unheard[1]}}}
+    if passed:
+        relabeled = [{**s, "human": b01.audible(agreed[s["stem"]], s["n"])} for s in sessions]
+        report["b01_on_these_sessions"] = {"published_voices": b01_again(sessions), "listeners_voices": b01_again(relabeled)}
+    return report
+
+
+def main(command, root, *rest):
+    root = Path(root)
+    if command == "places":
+        result = count(layout(load(root)))
+    elif command == "pieces":
+        practice = {"practice1": 1, "practice2": 2}[rest[1]] if len(rest) > 1 else 0
+        result = write_pieces(root, Path(rest[0]), practice)
+    elif command == "score":
+        result = score(root, Path(rest[0]), {"A": Path(rest[1]), "B": Path(rest[2])})
+    else:
+        raise SystemExit(__doc__)
+    print(json.dumps(result, indent=1))
+
+
+if __name__ == "__main__":
+    main(*sys.argv[1:])

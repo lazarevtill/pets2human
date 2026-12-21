@@ -67,6 +67,12 @@ def shortfall(sessions, draws=1000):
             "rate_during_relative_to_outside": round(seen / expected / ((voices - seen) / (voices - expected)), 3)}
 
 
+def limits(counts):
+    """Main numbers that would explain the whole shortfall, and half of it."""
+    whole = 1 - counts["rate_during_relative_to_outside"]
+    return whole, 1 - (1 - whole) / (1 - whole / 2)
+
+
 def main_number(dates):
     """1 - X / Y with a leave-one-date-out interval. X and Y: shares of the listeners' voices that the published
     labels contain, during and outside dog sounds. A date is (contained, all) during, then (contained, all) outside."""
@@ -101,8 +107,7 @@ def world(rng, true, vary, weights, during, outside):
 
 def main(root, runs=1000):
     counts = shortfall(reserved(b01.load(root), last_labels(root)))
-    whole = 1 - counts["rate_during_relative_to_outside"]  # main number that would explain the whole shortfall
-    limit = 1 - (1 - whole) / (1 - whole / 2)  # main number that would leave half of it
+    whole, limit = limits(counts)
     during, outside = counts["during_dog_sounds"], counts["voices"] - counts["during_dog_sounds"]
     rng, table = random.Random(SEED), []
     for name, weights in WEIGHTS.items():

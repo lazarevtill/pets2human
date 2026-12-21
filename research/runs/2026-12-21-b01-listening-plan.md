@@ -1,10 +1,10 @@
 # Plan: did the annotators miss human voices during dog sounds?
 
-- Status: **proposed and blocked.** The plan is ready, but it needs two listeners and the maintainer's go-ahead. No listening has started.
+- Status: **proposed and blocked.** The plan and its scripts are ready, but it needs two listeners and the maintainer's go-ahead. No listening has started.
 - Species and scope: dogs and people in S02 play sessions; the 22 sessions of the 12 reserved dogs (80 labeled minutes, 7 recording dates)
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5) wrote the plan
 - Date: 2026-12-21. Task: [issue #23](https://github.com/lazarevtill/pets2human/issues/23)
-- Plan frozen in `5c5818b`. Amended twice before any listening, see [Changes](#changes-since-the-plan-was-frozen).
+- Plan frozen in `5c5818b`. Amended three times before any listening, see [Changes](#changes-since-the-plan-was-frozen).
 - This is planning only. It does not allow anyone to recruit people, share recordings or start listening.
 
 ## Question
@@ -52,33 +52,36 @@ Each session counts only up to the end of its last label in the reviewed layer. 
 **Pieces, in one random order for each listener:**
 
 - **Main pieces.** This part of every session is cut into 20-second pieces, played with 2 extra seconds on each side. Only marks that start in the middle 20 seconds count.
-- **96 altered copies of main pieces.** Each has one human voice added, copied from the same dog's sessions: a published human sound of 0.3 to 1.5 s, clear of dog
-  sounds. For each dog, four go into dog sounds and four into quiet, where neither annotation layer marks a person within 0.5 s. Half keep their own level and half are 6 dB quieter.
-  If a dog has too few suitable voices or places, use what exists and report the number.
+- **96 altered copies of main pieces.** Each has one human voice added. The 48 voices are published human sounds of 0.3 to 1.5 s, clear of dog sounds, taken from the dogs in turn.
+  Each voice is added twice within its own recording, once in a dog sound and once in quiet, where neither annotation layer marks a person within 0.5 s. Every second voice is made 6 dB quieter.
 - **24 unaltered repeats**, to see how often a listener agrees with their own earlier marks.
 
-That is about two and a half hours of sound for each listener. Marking takes longer; measure how much longer in practice.
+With 250 main pieces, that is about 2.4 hours of sound for each listener. Each session is scaled by one factor to near full volume. Marking takes longer; measure how much longer in practice.
 
-**What listeners mark.** The start and end of every human vocal sound: speech, laughter or anything else made with the voice. Each mark is "sure" or "unsure". They may see the
+**What listeners mark.** The start and end of every human vocal sound: speech, laughter or anything else made with the voice. Each mark is "sure" or "unsure". A piece without a voice is
+noted as empty, so that a skipped piece shows. They may see the
 sound's spectrogram. Both use wired headphones and the same software, and keep one volume after practice. They write down no words.
 
 **Practice.** 20 pieces from the practice sessions, without showing the published labels. If the listeners agree on less than 0.7 (defined below), clarify the
-instructions once and use 20 new pieces. If that fails too, stop.
+instructions once and use 20 other pieces. If that fails too, stop.
 
 ## Scoring
 
 **During a dog sound** means inside a published dog call, with gaps of up to 2 s between calls closed. The gaps matter: the dataset ends a run of pants when another
 sound interrupts it. A voice the annotators noticed therefore sits *between* two calls and a missed one *inside* a call, which would fake the effect we are looking for.
 
-**Main number.** Take the voices that both listeners marked "sure", where their marks overlap for at least 0.1 s. The published labels *contain* one if a published human sound comes within 0.2 s of it.
+All comparisons use steps of 100 ms.
+
+**Main number.** A voice is a stretch of at least 0.1 s that both listeners marked "sure". The published labels *contain* one if a published human sound comes within 0.2 s of it.
 Let X be the share contained during dog sounds and Y the share contained outside them, over all dogs together. **The main number is 1 − X/Y:** 0 points means dog sounds make no difference, and 50 points
 would explain the whole shortfall. The 95% interval leaves out one recording date at a time (Student's t, 6 degrees of freedom).
 
 **Checks on the listeners, before the main number is computed:**
 
-1. **Agreement.** In 100 ms steps, twice the time both marked divided by the sum of what each marked must be at least 0.7, both during dog sounds and outside them.
+1. **Agreement.** Using "sure" marks, twice the time both marked divided by the sum of what each marked must be at least 0.7, both during dog sounds and outside them.
    Overlap is used, not exact edges, because this dataset's two layers agree on both edges within 100 ms for only 221 of 857 pants ([PR #16](https://github.com/lazarevtill/pets2human/pull/16)).
-2. **Added voices.** One counts as heard if both listeners mark it in the altered copy and neither marks that moment in the original.
+2. **Added voices.** One counts as heard if both listeners mark it in the altered copy. If either marks that moment in the original,
+   the copy is left out, because a real voice may be there.
    H is the share heard in dog sounds divided by the share heard in quiet, at most 1. It shows what the listeners lose under dog sounds themselves.
 
 **Verdict.** The limit is 33 points, which would explain half of the shortfall: voices would then truly be 25% rarer during dog sounds, not 50%.
@@ -91,6 +94,7 @@ would explain the whole shortfall. The 95% interval leaves out one recording dat
 
 "Contradicted" assumes the worst: that the annotators also missed every voice the listeners lose. For example, if H is 0.9, the interval must end below 26 points.
 The pants rule is there because a listener can mistake a growl or moan for a voice. Pants are less voice-like.
+Voices during other dog sounds are left out of that number.
 
 **Disagreements stay disagreements.** Nobody discusses or changes marks, and there is no third judge. The main number uses only sounds both marked. Also report, without
 changing the verdict: sounds that either marked, "unsure" marks counted as sure, each listener alone, each added-voice level, each listener's self-agreement, results with gaps not closed, and published
@@ -134,22 +138,27 @@ sounds. The simulation leaves out the agreement check and the pants rule, so rea
 
 1. The maintainer approves this plan and the sharing of pieces with two named people.
 2. The listeners agree in writing to the task and to how their marks are used. If they work through an institution, it confirms whether ethics approval is needed.
-3. The scripts that make and score the pieces are written, tested on made-up marks, and committed. **They do not exist yet.**
+3. The practice round shows that the script can read the real recordings. So far it has run only on invented ones.
 
 ## Changes since the plan was frozen
 
-Both were made on 2026-12-21, before anyone listened.
+All were made on 2026-12-21, before anyone listened.
 
 1. **Unlabeled time is left out** (`6364626`), because one session's reviewed labels stop early.
 2. **The limit was wrong and is now 33 points, not 16.** The first version took it from B01's count of voices starting *inside* a call, but scored voices *during* dog sounds with gaps closed. The script
    now derives the limit from the same definition and sessions that will be scored. The main number became a ratio, and a fixed 0.85 limit for added voices became the worst-case rule. An automated reviewer found the mismatch.
 
-After review, the script was also corrected to end a session at its last label of any kind, as the plan already said. It had used the last voice or dog call. No count or result changed.
+3. **Writing the scripts exposed gaps in the plan.**
+   - Three of the 12 dogs have fewer than the four clean voices the plan asked for. The voices now come from the dogs in turn, and the same voice is tried in both places.
+   - An added voice counted as not heard if a listener had marked the same moment in the original. That would have punished finding a real missed voice. Such copies are now left out.
+   - The plan did not say that agreement uses "sure" marks, that voices during other dog sounds are left out of the pants number, or how loud the pieces are.
+
+After review, the simulation script was also corrected to end a session at its last label of any kind, as the plan already said. It had used the last voice or dog call. No count or result changed.
 
 ## Already seen
 
-The plan's author has read the published labels of the practice dogs, and the results of B01, D01 and T-11 on the reserved dogs. For the two changes, scripts read the reserved dogs'
-published labels again: to repeat B01's calculation without the unlabeled stretch, and to count the shortfall. No recording was opened, and no listener marks exist.
+The plan's author has read the published labels of the practice dogs, and the results of B01, D01 and T-11 on the reserved dogs. For the changes, scripts read the reserved dogs'
+published labels again: to repeat B01's calculation without the unlabeled stretch, to count the shortfall, and to count places for added voices. No recording was opened, and no listener marks exist.
 
 ## Reproduce
 
@@ -164,6 +173,20 @@ python3 -m experiments.b01_listening_power "$work" | diff research/runs/2026-12-
 python3 -m unittest discover -s tests -p 'test_b01_listening_power.py'
 ```
 
+## Scripts
+
+[One script](../../experiments/b01_listening.py) makes the pieces and scores the marks. [Its tests](../../tests/test_b01_listening.py) invent 30 recordings and two listeners whose correct answers are known.
+They check that missed voices are found, that people who wait for the dog are not mistaken for missed voices, and that each verdict rule works.
+
+```sh
+pip install -r experiments/b01_listening_requirements.txt
+python3 -m unittest discover -s tests -p 'test_b01_listening.py'
+python3 -m experiments.b01_listening places "$work"   # counts from the labels only: 250 main, 96 altered, 24 repeats
+```
+
+The other two commands, `pieces` and `score`, are for the steward and the analyst, and only after the conditions [above](#before-anyone-listens). `pieces` refuses to write inside this repository.
+It gives the listeners numbered files in different orders and keeps the key apart. `score` stops if a mark file skips a piece, prints totals only, and prints the hashes of both mark files.
+
 ## Limits
 
 - Voices too faint for both listeners stay invisible. Added voices show how often that happens only for voices the annotators could hear.
@@ -174,7 +197,7 @@ python3 -m unittest discover -s tests -p 'test_b01_listening_power.py'
 
 ## Next step
 
-The maintainer decides on the plan and looks for two listeners. Then the scripts are written and tested before practice starts.
+The maintainer decides on the plan and looks for two listeners. Then the practice round can start.
 
 ## Handoffs and track record
 

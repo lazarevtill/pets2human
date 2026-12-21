@@ -1,0 +1,278 @@
+"""Invented recordings, labels and listeners. No animal or human data."""
+import csv
+import hashlib
+import io
+import random
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+from zipfile import ZipFile
+
+from experiments import b01_human_response as b01
+from experiments import b01_listening as check
+
+try:
+    import numpy as np
+    from scipy.io import wavfile
+except ImportError:
+    np = None
+
+RATE, LENGTH = 500, 120  # samples per s, seconds per session
+
+
+def dog_sounds():
+    return [(t + 1, t + 5) for t in range(0, LENGTH, 10)]
+
+
+def real_voices(during_every):
+    """(start, end, during a dog sound?). Outside dog sounds there is one voice every 20 s."""
+    return ([(t + 2, t + 2.6, True) for t in range(0, LENGTH, during_every)] +
+            [(t + 7.5, t + 8, False) for t in range(0, LENGTH, 20)])
+
+
+def invent(root, during_every, published):
+    """30 sessions on 11 dates. published(number, voice) tells whether the annotators noticed a voice."""
+    noise = np.random.default_rng(1)
+    with ZipFile(root / "03", "w") as sound, ZipFile(root / "04", "w") as tables:
+        for i in range(30):
+            voices = [v for k, v in enumerate(real_voices(during_every)) if published(k, v)]
+            second = [(a, b, "Pant", "calls") for a, b in dog_sounds()] + [(a, b, "Human", "noise") for a, b, _ in voices]
+            tables.writestr(f"x/SecondLayer/s{i}.Table", "tmin\ttext\ttmax\ttier\n" +
+                            "".join(f"{a}\t{kind}\t{b}\t{tier}\n" for a, b, kind, tier in [*second, (119, 119.9, "Sneeze", "calls")]))
+            tables.writestr(f"x/FirstLayer/s{i}.txt", "Begin Time (s)\tEnd Time (s)\tAnnotation\n" +
+                            "".join(f"{a}\t{b}\t{'L' if kind == 'Human' else 'E'}\n" for a, b, kind, _ in second))
+            wav = io.BytesIO()
+            wavfile.write(wav, RATE, (noise.uniform(-.5, .5, LENGTH * RATE) * 32767).astype(np.int16))
+            sound.writestr(f"x/s{i}.wav", wav.getvalue())
+    (root / "05").write_text("Audio_file;ID_dog;Recording_date;Total_duration-s\n" +
+                             "".join(f"s{i}.wav;dog{i % 11};day{i % 11:02};{LENGTH}\n" for i in range(30)))
+    return mock.patch.multiple(check, SHA_03=hashlib.sha256((root / "03").read_bytes()).hexdigest())
+
+
+def listen(out, name, voices, hears):
+    """Mark every real voice, and each added voice that hears(row) allows. Returns the mark file."""
+    path = out.parent / f"{name}.csv"
+    with open(out / "key.csv") as f, open(path, "w", newline="") as g:
+        write = csv.writer(g)
+        write.writerow(["piece", "start", "end", "sure"])
+        for row in csv.DictReader(f):
+            if row["listener"] != name:
+                continue
+            first, last = int(row["first"]) / 10, int(row["core_end"]) / 10 + 2
+            found = [(a, b) for a, b, _ in voices if first <= a and b <= last]
+            if row["kind"] == "added" and hears(row):
+                found.append((int(row["voice_start"]) / 10, int(row["voice_end"]) / 10))
+            for a, b in found:
+                write.writerow([row["number"], round(a - first, 3), round(b - first, 3), "yes"])
+            if not found:
+                write.writerow([row["number"], "", "", ""])
+    return path
+
+
+@unittest.skipIf(np is None, "needs numpy and scipy")
+class Listening(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root, self.out = Path(folder.name) / "data", Path(folder.name) / "pieces"
+        self.root.mkdir()
+        patch = mock.patch.object(b01, "MD5", {})
+        patch.start()
+        self.addCleanup(patch.stop)
+
+    def run_check(self, during_every, published, hears_a=lambda row: True, hears_b=lambda row: True, deaf=False):
+        with invent(self.root, during_every, published):
+            check.write_pieces(self.root, self.out)
+        voices = real_voices(during_every)
+        a = listen(self.out, "A", voices, hears_a)
+        b = listen(self.out, "B", [] if deaf else voices, hears_b)
+        return check.score(self.root, self.out, {"A": a, "B": b})
+
+    def test_missed_voices_are_found(self):
+        # Voices during dog sounds are as common as outside them, but the annotators noticed only every second one.
+        got = self.run_check(20, lambda k, v: not v[2] or k % 2, hears_b=lambda row: row["place"] == "quiet" or int(row["number"]) % 2)
+        self.assertEqual(got["agreement"], {"during": 1, "outside": 1})
+        self.assertAlmostEqual(got["main"]["main_number"][0], .5)
+        self.assertEqual(got["main"]["contained_outside"], got["main"]["voices_outside"])
+        self.assertEqual(got["verdict"], "supported")
+        voices = got["added_voices"]
+        self.assertEqual(voices["heard_in_quiet"], voices["of_quiet"])
+        self.assertTrue(0 < voices["heard_in_dog_sounds"] < voices["of"])
+        self.assertAlmostEqual(voices["ratio"], voices["heard_in_dog_sounds"] / voices["of"])
+        self.assertEqual(got["cannot_change_the_verdict"]["published_voices_nobody_heard"], {"during": 0, "outside": 0})
+        self.assertEqual(got["cannot_change_the_verdict"]["agreement_with_own_repeats"], {"A": 1, "B": 1})
+
+    def test_people_who_wait_for_the_dog_are_not_missed_voices(self):
+        got = self.run_check(60, lambda k, v: True)
+        self.assertAlmostEqual(got["main"]["main_number"][0], 0)
+        self.assertEqual((got["added_voices"]["ratio"], got["verdict"]), (1, "contradicted"))
+
+    def test_voices_the_listeners_lose_block_contradicted(self):
+        got = self.run_check(60, lambda k, v: True, hears_a=lambda row: row["place"] == "quiet")
+        self.assertEqual((got["added_voices"]["ratio"], got["verdict"]), (0, "inconclusive"))
+
+    def test_disagreement_gives_no_verdict(self):
+        got = self.run_check(20, lambda k, v: not v[2] or k % 2, deaf=True)
+        self.assertEqual((got["agreement_passed"], got["verdict"]), (False, "inconclusive"))
+        self.assertNotIn("b01_on_these_sessions", got)
+
+    def test_pieces_are_blind_complete_and_outside_git(self):
+        with invent(self.root, 20, lambda k, v: True):
+            with self.assertRaisesRegex(ValueError, "outside the repository"):
+                check.write_pieces(self.root, Path(check.__file__).parent / "pieces")
+            made = check.write_pieces(self.root, self.out)
+            with self.assertRaises(FileExistsError):
+                check.write_pieces(self.root, self.out)
+        names = {f"{k:03}.wav" for k in range(1, made["main"] + made["added"] + made["repeat"] + 1)}
+        self.assertEqual([{p.name for p in (self.out / x).iterdir()} for x in "AB"], [names, names])
+        self.assertNotEqual((self.out / "A/001.wav").read_bytes(), (self.out / "B/001.wav").read_bytes())
+        key = list(csv.DictReader(io.StringIO((self.out / "key.csv").read_text())))
+        added = [r for r in key if r["kind"] == "added" and r["listener"] == "A"]
+        self.assertEqual({(p, d): sum((r["place"], r["level_db"]) == (p, d) for r in added) for p in ("dog", "quiet") for d in ("0", "-6")},
+                         {("dog", "0"): 24, ("dog", "-6"): 24, ("quiet", "0"): 24, ("quiet", "-6"): 24})
+        for row in added:
+            start, end = int(row["voice_start"]) / 10, int(row["voice_end"]) / 10
+            self.assertEqual(any(a <= start and end <= b for a, b in dog_sounds()), row["place"] == "dog")
+            self.assertFalse(any(a < end and start < b for a, b, _ in real_voices(20)))
+            self.assertTrue(int(row["core_start"]) / 10 <= start and end <= int(row["core_end"]) / 10)
+
+    def test_only_the_voice_is_added(self):
+        x = np.random.default_rng(2).uniform(-.4, .4, 60 * RATE).astype(np.float32)
+        plain = {"kind": "main", "core": (200, 400)}
+        loud, quiet = ({**plain, "kind": "added", "voice": (500, 506), "at": 300, "level_db": d} for d in (0, -6))
+        (a, first), (b, _), (c, _) = (check.render(RATE, x, p) for p in (plain, loud, quiet))
+        self.assertEqual((first, len(a)), (180, 24 * RATE))
+        changed = np.flatnonzero(a != b)
+        self.assertTrue(12 * RATE <= changed[0] < changed[-1] < 12.6 * RATE)
+        louder, softer = (np.abs(v.astype(float) - a).sum() for v in (b, c))
+        self.assertAlmostEqual(softer / louder, .5, delta=.01)
+
+    def test_practice_uses_other_dogs_and_gives_agreement_only(self):
+        with invent(self.root, 20, lambda k, v: True):
+            check.write_pieces(self.root, self.out)
+            main = {r["session"] for r in csv.DictReader(io.StringIO((self.out / "key.csv").read_text()))}
+            seen = []
+            for round_ in (1, 2):
+                out = self.out.parent / f"practice{round_}"
+                self.assertEqual(check.write_pieces(self.root, out, round_)["main"], 20)
+                rows = list(csv.DictReader(io.StringIO((out / "key.csv").read_text())))
+                self.assertFalse(main & {r["session"] for r in rows})
+                seen.append({(r["session"], r["core_start"]) for r in rows})
+            self.assertFalse(seen[0] & seen[1])
+            days = [f"day{i:02}" for i in range(11)]
+            random.Random(20261221).shuffle(days)
+            self.assertEqual({f"day{int(s[1:]) % 11:02}" for s in main}, set(days[4:]))
+        files = {name: listen(out, name, real_voices(20), None) for name in "AB"}
+        got = check.score(self.root, out, files)
+        self.assertEqual((set(got), got["agreement_passed"]), ({"marks_sha256", "agreement", "agreement_passed"}, True))
+
+    def test_mark_files_must_be_complete_and_valid(self):
+        path = self.root / "marks.csv"
+        key = {1: {"first": 180}, 2: {"first": 0}}
+        for text, problem in (("1,,,\n", "no row for 1"), ("1,,,\n2,,,\n3,,,\n", "unknown piece"),
+                              ("1,2,1,yes\n2,,,\n", "bad mark"), ("1,1,2,maybe\n2,,,\n", "bad mark")):
+            path.write_text("piece,start,end,sure\n" + text)
+            with self.assertRaisesRegex(ValueError, problem):
+                check.read_marks(path, key)
+        path.write_text("piece,start,end,sure\n1,1,2.5,no\n2,,,\n")
+        self.assertEqual(check.read_marks(path, key), {1: [(19, 20.5, False)], 2: []})
+
+
+def bits(*stretches):
+    return sum((1 << end) - (1 << start) for start, end in stretches)
+
+
+class Rules(unittest.TestCase):
+    """Seven dates with one 40 s session each: pants at 1-5 s and 6-10 s, a growl at 21-25 s."""
+
+    def score(self, published, a, b, unsure=()):
+        """published: voices in steps. a, b: marks as (start, end, core) in session seconds, the same in every session."""
+        session = {"n": 400, "dog": 0, "human": bits(*published), "pant": bits((10, 50), (60, 100)),
+                   "dog_bits": bits((10, 50), (60, 100), (210, 250))}
+        sessions = [{**session, "stem": f"s{i}", "day": i} for i in range(7)]
+        with tempfile.TemporaryDirectory() as folder:
+            out, files = Path(folder), {}
+            with open(out / "key.csv", "w", newline="") as f:
+                key = csv.writer(f)
+                key.writerow(check.FIELDS)
+                for name, marks in (("A", a), ("B", b)):
+                    files[name] = out / f"{name}.csv"
+                    rows, number = [], 0
+                    for i in range(7):
+                        for core, first in ((0, 0), (200, 180)):
+                            number += 1
+                            key.writerow([name, number, "main", f"s{i}", first, core, core + 200, "", "", "", ""])
+                            rows.append(f"{number},,,")
+                            rows += [f"{number},{s - first / 10},{e - first / 10},{'no' if (name, s) in unsure else 'yes'}"
+                                     for s, e, c in marks if c == core]
+                    for place, start in (("dog", 30), ("quiet", 130)):
+                        number += 1
+                        key.writerow([name, number, "added", "s0", 0, 0, 200, start, start + 4, place, 0])
+                        rows.append(f"{number},{start / 10},{start / 10 + .4},yes")
+                    files[name].write_text("piece,start,end,sure\n" + "\n".join(rows) + "\n")
+            with mock.patch.multiple(check, load=lambda root, practice: sessions, b01_again=lambda s: None):
+                return check.score(None, out, files)
+
+    PANT, GAP, PANT2 = (2, 2.5, 0), (5.2, 5.6, 0), (7, 7.5, 0)
+    GROWL, GROWL2, OUT, OUT2 = (21.5, 22, 200), (23.5, 24, 200), (12, 12.5, 0), (30, 30.5, 200)
+
+    def steps(self, *marks):
+        return [(round(s * 10), round(e * 10)) for s, e, _ in marks]
+
+    def test_a_voice_between_two_close_calls_is_during_dog_sound(self):
+        marks = [self.GAP, self.OUT]
+        got = self.score(self.steps(*marks), marks, marks)
+        self.assertEqual((got["main"]["voices_during"], got["main"]["voices_outside"]), (7, 7))
+        self.assertEqual(got["cannot_change_the_verdict"]["gaps_not_closed"]["voices_outside"], 14)
+
+    def test_marks_that_start_in_the_margin_are_ignored(self):
+        margin = (20.5, 20.9, 0)
+        got = self.score(self.steps(self.OUT), [self.OUT, margin], [self.OUT, margin])
+        self.assertEqual((got["main"]["voices_during"], got["main"]["voices_outside"]), (0, 7))
+
+    def test_unsure_marks_count_only_in_the_side_table(self):
+        marks = [self.PANT, self.PANT2, self.OUT]
+        got = self.score(self.steps(*marks), marks, marks, unsure={("B", 2)})
+        self.assertEqual(got["main"]["voices_during"], 7)
+        self.assertEqual(got["cannot_change_the_verdict"]["unsure_counted"]["voices_during"], 14)
+
+    def test_low_agreement_in_one_place_blocks_a_clear_number(self):
+        marks = [self.PANT, self.OUT]
+        sure = self.score(self.steps(self.OUT), marks, marks)
+        self.assertEqual((sure["main"]["main_number"][0], sure["verdict"]), (1, "supported"))
+        got = self.score(self.steps(self.OUT), marks, [*marks, (14, 18, 0)])
+        self.assertEqual((got["main"]["main_number"][0], got["agreement"]["during"], got["verdict"]), (1, 1, "inconclusive"))
+
+    def test_voices_missed_only_under_growls_are_not_enough(self):
+        marks = [self.PANT, self.PANT2, self.GROWL, self.GROWL2, self.OUT, self.OUT2]
+        growls = self.score(self.steps(self.PANT, self.PANT2, self.OUT, self.OUT2), marks, marks)
+        spread = self.score(self.steps(self.PANT, self.GROWL, self.OUT, self.OUT2), marks, marks)
+        self.assertEqual([got["main"]["main_number"][0] for got in (growls, spread)], [.5, .5])
+        self.assertEqual([got["pants_only"]["main_number"][0] for got in (growls, spread)], [0, .5])
+        self.assertEqual([got["verdict"] for got in (growls, spread)], ["inconclusive", "supported"])
+
+
+class Parts(unittest.TestCase):
+    def test_runs_and_fits(self):
+        self.assertEqual(list(check.runs(0b1110110)), [(1, 3), (4, 7)])
+        self.assertEqual(check.fits((1 << 204) - (1 << 196), 3), [196, 197, 200, 201])  # never across a piece border
+
+    def test_marks_are_joined_and_compared(self):
+        self.assertEqual(check.both([(0, 1), (1, 2), (5, 6)], [(.5, 1.5), (5.95, 7)]), [(.5, 1.5)])
+        self.assertEqual(check.overlap([(0b0111, 0b0110), (0, 0b1)]), 4 / 6)
+        self.assertIsNone(check.overlap([(0, 0)]))
+
+    def test_added_voice_does_not_count_where_a_real_voice_may_be(self):
+        row = {"session": "s", "core_start": 0, "place": "dog", "voice_start": 10, "voice_end": 15}
+        quiet = {**row, "place": "quiet", "core_start": 200, "voice_start": 210, "voice_end": 215}
+        marks = {"A": {1: [], 2: [(1, 1.5, True)], 3: [], 4: [(21, 21.4, True)]}}
+        marks["B"] = {**marks["A"], 1: [(1.2, 1.4, True)]}
+        original = {name: {("s", 0): 1, ("s", 200): 3} for name in "AB"}
+        added = [({"A": 2, "B": 2}, row), ({"A": 4, "B": 4}, quiet)]
+        got = check.heard_ratio(added, marks, original, lambda m: m[2])
+        self.assertEqual((got["of"], got["of_quiet"], got["ratio"]), (0, 1, 0))
+
+
+if __name__ == "__main__":
+    unittest.main()
