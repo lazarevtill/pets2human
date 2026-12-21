@@ -1,9 +1,9 @@
 """Does a random clip split overstate breed recognition on unheard dogs in DogSpeak?
 Plan: research/runs/2026-12-21-dogspeak-split-inflation.md
 
-    python -m experiments.dogspeak_split_audit fetch DIR    # pinned metadata and sampled clips
+    python -m experiments.dogspeak_split_audit copies DIR   # byte-identical files, no audio needed
+    python -m experiments.dogspeak_split_audit fetch DIR    # sampled clips; see the source gap first
     python -m experiments.dogspeak_split_audit audit DIR    # counts only, no model
-    python -m experiments.dogspeak_split_audit copies DIR   # byte-identical files, whole release
 
 DIR stays outside Git. Printed output is aggregate only; no dog or file name appears.
 """
@@ -47,6 +47,8 @@ def sample(rows):
 
 
 def metadata(folder):
+    folder.mkdir(parents=True, exist_ok=True)
+    download("metadata.csv", folder / "metadata.csv")
     raw = (folder / "metadata.csv").read_bytes()
     if hashlib.sha256(raw).hexdigest() != METADATA_SHA256:
         raise ValueError("metadata.csv is not the pinned version")
@@ -75,7 +77,6 @@ def download_clip(name, folder):
 
 def fetch(folder):
     (folder / "clips").mkdir(parents=True, exist_ok=True)
-    download("metadata.csv", folder / "metadata.csv")
     names = [r["filename"] for clips in sample(metadata(folder)).values() for r in clips]
     with ThreadPoolExecutor(24) as pool:
         list(pool.map(lambda n: download_clip(n, folder), names))

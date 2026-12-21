@@ -1,11 +1,13 @@
 # Run: DogSpeak · does a random clip split overstate breed recognition on unheard dogs?
 
-- Status: proposed (plan frozen; no model fitted). The release audit below is complete.
+- Status: **blocked** for the split test (plan frozen; no model fitted; see
+  [the source gap](#source-gap-blocks-the-split-test)). The release audit below is complete.
 - Species and scope: dogs; DogSpeak only; breed and sex are dataset metadata, not situation or intent
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
   (Opus 5.5) acts as data steward and analyst
 - Date: 2026-12-21. Runtime: Python 3.11+ for `fetch`, `audit` and `copies` (standard library only)
-- Commands: `python3 -m experiments.dogspeak_split_audit fetch|audit|copies DIR`
+- Commands: `python3 -m experiments.dogspeak_split_audit copies DIR` (no audio). `fetch` and `audit`
+  need the audio and stay paused with the split test
 
 ## Plan, frozen before any model was fitted
 
@@ -89,6 +91,39 @@ decisive numbers by a second route.
 settings cannot be separated. Clips were already denoised and trimmed, so no background-only control is
 possible. Neither arm says anything about situation, meaning or feeling.
 
+## Amendment 1, 2026-12-21, before any model was fitted
+
+An advisor review pointed out that one draw of the folds could decide the verdict, and that any gap
+above 0 counted as support. The plan above stays as written; these rules replace the matching parts.
+
+- **Fold draws.** Both arms are scored on 20 fold draws, seeds 20261221 to 20261240. The primary gap
+  is the mean over the draws.
+- **Interval.** Each of the 10,000 dog resamples recomputes that mean, with the same resampled dogs in
+  every draw and arm.
+- **Supported within scope:** the interval lies above 0, the mean gap is at least 0.05, **and** the gap
+  is above 0 in all 20 draws.
+- **Contradicted (falsifier):** the interval's upper end is below 0.05, so any gap is too small to matter.
+- **Inconclusive:** anything else, including a gap whose sign depends on the fold draw.
+- **Shuffled labels.** 200 permutations instead of 1,000. Each is averaged over 20 fold draws, so real
+  and shuffled scores are the same statistic. This applies to breed and sex.
+- **Support vector machine.** 20 fold draws with real labels; 200 permutations with one draw each, for
+  the chance level only, without a p-value.
+- Check 3 is now part of the decision rule. Everything else is unchanged.
+
+## Source gap: blocks the split test
+
+DogSpeak's authors license it CC BY-NC-SA 4.0, which allows non-commercial sharing and adaptation.
+The clips were cut from other people's YouTube and TikTok videos. On 2026-12-21 the dataset card, the
+authors' repository and the paper were checked for the channel owners' permission or platform terms, and nothing was
+found. Whether the authors' license covers local model training here is therefore unclear, and the
+[source policy](../../SOURCES.md#source-use-and-attribution) then says not to ingest or train.
+
+- **Done before this was treated as blocking:** 3,344 clips were downloaded and 2,520 measured locally.
+  The eligibility counts and the near-copy search come from them. No further use is made of the audio.
+- **Not affected:** the release audit, which reads only the authors' metadata and published checksums.
+- **To unblock:** the accountable owner records here and in SOURCES.md whether local, non-commercial
+  training on S01 may proceed, and on what basis. Otherwise T-6 ends with the release audit.
+
 ## Release audit: complete, descriptive
 
 `copies` compares the published SHA-256 of all 77,202 files; no audio is needed. Counts cover clips
@@ -110,7 +145,7 @@ recounted the table from the saved listing and agreed. That is a self-check.
 
 ## Results
 
-Not run.
+Split test not run: blocked.
 
 ## Handoffs and track record
 
