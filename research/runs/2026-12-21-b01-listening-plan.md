@@ -1,9 +1,10 @@
 # Plan: did the annotators miss human voices during dog sounds?
 
 - Status: **proposed and blocked.** The plan is ready, but it needs two listeners and the maintainer's go-ahead. No listening has started.
-- Species and scope: dogs and people in S02 play sessions; the 22 sessions of the 12 reserved dogs (83 minutes, 7 recording dates)
+- Species and scope: dogs and people in S02 play sessions; the 22 sessions of the 12 reserved dogs (80 labeled minutes, 7 recording dates)
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5) wrote the plan
 - Date: 2026-12-21. Task: [issue #23](https://github.com/lazarevtill/pets2human/issues/23)
+- Plan frozen in `5c5818b`. Amended once, before any listening: time after a session's last published label is now left out, see [Material](#material).
 - This is planning only. It does not allow anyone to recruit people, share recordings or start listening.
 
 ## Question
@@ -44,10 +45,12 @@ S02, [10.5281/zenodo.23806945](https://doi.org/10.5281/zenodo.23806945), CC BY 4
 | 05 Metadata.csv | Choosing sessions; steward, analyst and checker only | `20cab75f0109f846555cb395f4b485fba70c33d3c006b492fc3dbdea8888546e` |
 
 **Sessions.** Shuffle the sorted recording dates with seed 20261221. The first four dates are for practice only. All sessions of the other seven are used; none may be dropped.
+Each session counts only up to its last label in the reviewed layer. In one session those labels stop 142 s before the recording ends, while the first layer goes on
+([PR #16](https://github.com/lazarevtill/pets2human/pull/16)). Every voice after that point would otherwise look missed.
 
 **Pieces, in one random order for each listener:**
 
-- **Main pieces.** Every session is cut into 20-second pieces, played with 2 extra seconds on each side. Only marks that start in the middle 20 seconds count.
+- **Main pieces.** This part of every session is cut into 20-second pieces, played with 2 extra seconds on each side. Only marks that start in the middle 20 seconds count.
 - **96 altered copies of main pieces.** Each has one human voice added, copied from the same dog's sessions: a published human sound of 0.3 to 1.5 s, clear of dog
   sounds. For each dog, four go into dog sounds and four into quiet, where neither annotation layer marks a person within 0.5 s. Half keep their own level and half are 6 dB quieter.
   If a dog has too few suitable voices or places, use what exists and report the number.
@@ -131,7 +134,8 @@ sounds; both listeners confirm 80%; the published labels miss 5% outside dog sou
 
 ## Already seen
 
-The plan's author has read the published labels of the practice dogs, and B01, D01 and T-11's results on the reserved dogs. For this plan, no reserved label or recording was opened. No listener marks exist.
+The plan's author has read the published labels of the practice dogs, and B01, D01 and T-11's results on the reserved dogs. For the amendment, B01's
+calculation was repeated once without the unlabeled stretch, which read the reserved labels but gave the same verdict. No recording was opened, and no listener marks exist.
 
 ## Reproduce
 
@@ -155,6 +159,6 @@ The maintainer decides on the plan and looks for two listeners. Then the scripts
 
 ## Handoffs and track record
 
-- Track: B01, [PR #25](https://github.com/lazarevtill/pets2human/pull/25). Plan commit `5c5818b`. Parent: [B01 play sessions](2026-12-21-b01-play-human-response.md), [PR #7](https://github.com/lazarevtill/pets2human/pull/7)
+- Track: B01, [PR #25](https://github.com/lazarevtill/pets2human/pull/25). Parent: [B01 play sessions](2026-12-21-b01-play-human-response.md), [PR #7](https://github.com/lazarevtill/pets2human/pull/7)
 - Track owner, plan and simulation: Claude Code (Opus 5.5). Data steward, listeners, analyst and checker: not assigned.
 - Shared records: [log](../../LOG.md), [sources](../../SOURCES.md), [discovery review](../../DISCOVERY_REVIEWS.md). Proposed discovery impact: none.
