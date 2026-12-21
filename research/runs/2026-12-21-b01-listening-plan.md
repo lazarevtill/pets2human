@@ -46,7 +46,7 @@ S02, [10.5281/zenodo.23806945](https://doi.org/10.5281/zenodo.23806945), CC BY 4
 | 05 Metadata.csv | Choosing sessions; steward, analyst and checker only | `20cab75f0109f846555cb395f4b485fba70c33d3c006b492fc3dbdea8888546e` |
 
 **Sessions.** Shuffle the sorted recording dates with seed 20261221. The first four dates are for practice only. All sessions of the other seven are used; none may be dropped.
-Each session counts only up to its last label in the reviewed layer. In one session those labels stop 142 s before the recording ends, while the first layer goes on
+Each session counts only up to the end of its last label in the reviewed layer. Any label counts here, including shakes and sneezes, because it shows that the reviewer got that far. In one session those labels stop 142 s before the recording ends, while the first layer goes on
 ([PR #16](https://github.com/lazarevtill/pets2human/pull/16)). Every voice after that point would otherwise look missed.
 
 **Pieces, in one random order for each listener:**
@@ -143,6 +143,8 @@ Both were made on 2026-12-21, before anyone listened.
 1. **Unlabeled time is left out** (`6364626`), because one session's reviewed labels stop early.
 2. **The limit was wrong and is now 33 points, not 16.** The first version took it from B01's count of voices starting *inside* a call, but scored voices *during* dog sounds with gaps closed. The script
    now derives the limit from the same definition and sessions that will be scored. The main number became a ratio, and a fixed 0.85 limit for added voices became the worst-case rule. An automated reviewer found the mismatch.
+
+After review, the script was also corrected to end a session at its last label of any kind, as the plan already said. It had used the last voice or dog call. No count or result changed.
 
 ## Already seen
 

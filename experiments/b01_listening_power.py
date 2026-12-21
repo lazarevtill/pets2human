@@ -6,10 +6,14 @@ DIR holds files 04 (annotations zip) and 05 (metadata csv) of Zenodo 23806945. N
 Definitions and the verdict rule: research/runs/2026-12-21-b01-listening-plan.md.
 """
 
+import csv
+import io
 import json
+import math
 import random
 import sys
 from pathlib import Path
+from zipfile import ZipFile
 
 from experiments import b01_human_response as b01
 
@@ -31,12 +35,25 @@ def closed(dog):
     return out
 
 
-def reserved(sessions):
+def last_labels(root):
+    """End of each session's last reviewed label of any kind, in steps, in metadata order like b01.load."""
+    ends = []
+    with ZipFile(root / "04") as tables:
+        paths = {Path(p).name.split(".")[0]: p for p in tables.namelist()
+                 if "/SecondLayer/" in p and p.endswith(".Table") and not p.startswith("__MACOSX")}
+        for m in csv.DictReader(io.StringIO((root / "05").read_text("utf-8-sig")), delimiter=";"):
+            text = tables.read(paths[Path(m["Audio_file"]).stem]).decode("utf-8-sig")
+            ends.append(max(math.ceil(round(float(r["tmax"]) * 10, 6))
+                            for r in csv.DictReader(io.StringIO(text), delimiter="\t")))
+    return ends
+
+
+def reserved(sessions, ends):
     """Sessions of the last seven shuffled dates, cut after the last reviewed label."""
     days = sorted({s["day"] for s in sessions})
     random.Random(SEED).shuffle(days)
-    return [{**s, "n": (s["human"] | s["dog_bits"]).bit_length(), "dog_bits": closed(s["dog_bits"])}
-            for s in sessions if s["day"] in days[4:]]
+    return [{**s, "n": min(s["n"], end), "dog_bits": closed(s["dog_bits"])}
+            for s, end in zip(sessions, ends, strict=True) if s["day"] in days[4:]]
 
 
 def shortfall(sessions, draws=1000):
@@ -83,7 +100,7 @@ def world(rng, true, vary, weights, during, outside):
 
 
 def main(root, runs=1000):
-    counts = shortfall(reserved(b01.load(root)))
+    counts = shortfall(reserved(b01.load(root), last_labels(root)))
     whole = 1 - counts["rate_during_relative_to_outside"]  # main number that would explain the whole shortfall
     limit = 1 - (1 - whole) / (1 - whole / 2)  # main number that would leave half of it
     during, outside = counts["during_dog_sounds"], counts["voices"] - counts["during_dog_sounds"]

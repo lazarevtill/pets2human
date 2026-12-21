@@ -1,5 +1,8 @@
 import random
+import tempfile
 import unittest
+from pathlib import Path
+from zipfile import ZipFile
 
 from experiments import b01_listening_power as power
 
@@ -10,9 +13,20 @@ class ListeningPower(unittest.TestCase):
         self.assertEqual(power.closed(dog), (1 << 23) - 1 | 1 << 44)
 
     def test_reserved_sessions_end_at_the_last_label(self):
+        # A sneeze is no voice or call, but it shows that the reviewer got that far. The session goes on until 90 s.
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "05").write_text("Audio_file\n" + "".join(f"s{i}.wav\n" for i in range(11)))
+            with ZipFile(root / "04", "w") as tables:
+                for i in range(11):
+                    tables.writestr(f"x/SecondLayer/s{i}.Table",
+                                    "tmin\ttext\ttmax\n30\tHuman\t30.1\n41\tSneeze\t41.53\n0.5\tPant\t0.6\n")
+                tables.writestr("x/FirstLayer/s0.txt", "ignored")
+            ends = power.last_labels(root)
         sessions = [{"day": f"d{i}", "dog": i, "n": 900, "human": 1 << 300, "dog_bits": 1 << 5} for i in range(11)]
-        got = power.reserved(sessions)
-        self.assertEqual((len(got), {s["n"] for s in got}), (7, {301}))
+        got = power.reserved(sessions, ends)
+        self.assertEqual((len(got), {s["n"] for s in got}), (7, {416}))
+        self.assertEqual({s["n"] for s in power.reserved(sessions, [950] * 11)}, {900})  # never past the recording
 
     def test_shortfall_of_voices_that_avoid_the_dog(self):
         # The dog fills half of the session. All ten voices start in the other half.
