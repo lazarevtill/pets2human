@@ -24,12 +24,20 @@ __pycache__/
 *.joblib
 *.ckpt
 manifest.csv
-metadata.csv
+[Mm][Ee][Tt][Aa][Dd][Aa][Tt][Aa].csv
 meta.csv
 files.csv
-private.csv
+[Pp][Rr][Ii][Vv][Aa][Tt][Ee].csv
 *MOESM1_ESM.csv
 predictions.csv
+# Zenodo 23806945 and the short download names in the D01 and B01 run records.
+0[3457]
+05 [Mm]etadata.csv
+05%20[Mm]etadata.csv
+07 [Rr]eadme.txt
+07%20[Rr]eadme.txt
+04 Annotations/
+*.[Tt]able
 *.egg-info/
 /dist/
 /build/

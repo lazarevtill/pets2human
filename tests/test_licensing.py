@@ -14,6 +14,17 @@ from pets2human import reuse
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def research_payload(path):
+    p = Path(path.lower().replace("%20", " "))
+    suffixes = {".wav", ".flac", ".mp3", ".m4a", ".ogg", ".mp4", ".mov", ".webm",
+                ".zip", ".parquet", ".npy", ".npz", ".pt", ".pth", ".onnx", ".safetensors",
+                ".pkl", ".joblib", ".ckpt", ".table"}
+    private = {"manifest.csv", "metadata.csv", "meta.csv", "files.csv", "private.csv",
+               "predictions.csv", "05 metadata.csv", "07 readme.txt", "03", "04", "05", "07"}
+    return (p.suffix in suffixes or p.name in private or p.name.endswith("moesm1_esm.csv")
+            or p.parts[0] in {"runs", "data"} or "04 annotations" in p.parts)
+
+
 class ReuseTest(unittest.TestCase):
     def decision(self, source, material, action, commercial=False):
         argv = [source, reuse.SOURCES[source].revision, material, action]
@@ -92,16 +103,23 @@ class PublicationTest(unittest.TestCase):
                     self.assertIn(f"`{material}`", entry)
 
     @unittest.skipUnless((ROOT / ".git").exists(), "needs a Git checkout")
+    def test_source_download_names(self):
+        # Synthetic paths outside the usual data directories. No files are created.
+        samples = ("03 Play session recordings.zip", "04 Annotations.zip", "05 Metadata.csv",
+                   "05%20Metadata.csv", "07 Readme.txt", "04 Annotations/FirstLayer/x.txt",
+                   "example.Table", "03", "04", "05", "07", "PRIVATE.csv", "METADATA.csv")
+        paths = [f"scratch/{sample}" for sample in samples]
+        for path in paths:
+            self.assertTrue(research_payload(path), path)
+        self.assertFalse(research_payload("research/runs/2026-12-21-d01-pant-boundaries.md"))
+        ignored = subprocess.check_output(
+            ["git", "-c", "core.ignorecase=false", "check-ignore", "--no-index", "--stdin"],
+            input="\n".join(paths) + "\n", text=True, cwd=ROOT)
+        self.assertCountEqual(paths, ignored.splitlines())
+
+    @unittest.skipUnless((ROOT / ".git").exists(), "needs a Git checkout")
     def test_no_tracked_research_payloads(self):
         # Inspect staged names only. Never read media or print private file names in CI.
         names = subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT).split(b"\0")
-        suffixes = {".wav", ".flac", ".mp3", ".m4a", ".ogg", ".mp4", ".mov", ".webm",
-                    ".zip", ".parquet", ".npy", ".npz", ".pt", ".pth", ".onnx", ".safetensors",
-                    ".pkl", ".joblib", ".ckpt"}
-        private = {"manifest.csv", "metadata.csv", "meta.csv", "files.csv", "private.csv",
-                   "predictions.csv"}
-        paths = [Path(name.decode(errors="surrogateescape").lower()) for name in names if name]
-        found = sum(p.suffix in suffixes or p.name in private or p.name.endswith("moesm1_esm.csv")
-                    or p.parts[0] in {"runs", "data"}
-                    for p in paths)
+        found = sum(research_payload(name.decode(errors="surrogateescape")) for name in names if name)
         self.assertEqual(found, 0, "inspect tracked inputs locally and remove private payloads")
