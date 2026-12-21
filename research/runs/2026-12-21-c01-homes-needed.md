@@ -1,13 +1,15 @@
 # Run: how many homes would settle whether a cat's meow beats its background?
 
 - Status: **contradicted within scope**: 16 homes are too few for a repeat of C01 (plan frozen in `326d23f`,
-  code in `d914661`, computed once)
+  code in `d914661`, computed once). [Amendment 1](#amendment-1--2026-12-21-plan-written-before-any-score-per-home-was-computed)
+  (plan `f8b688e`, code `2fc1330`): **inconclusive** for 34 homes with each cat's mean removed
 - Species and scope: cats; a planning calculation for the next [C01](2026-12-21-c01-household-handle-control.md)
   test. It uses C01's published counts. It says nothing new about cats
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5)
   is track owner, data steward, analyst and self-checker
 - Date: 2026-12-21. Python 3.13, `experiments/c01_requirements.txt`
-- [Output](2026-12-21-c01-homes-needed.json), SHA-256 `d94861d0cfcf0ab61413310cf5d0d4c174151b32da7d2e5a4b12ead56d6f3803`
+- [Output](2026-12-21-c01-homes-needed.json), SHA-256 `d94861d0cfcf0ab61413310cf5d0d4c174151b32da7d2e5a4b12ead56d6f3803`;
+  [Amendment 1 output](2026-12-21-c01-cat-mean-removed.json), SHA-256 `8e265eec62dbdca157c1b9cb012c47d1ddf410609dd2183addf14231d9b4df86`
 
 ## Plan
 
@@ -73,7 +75,8 @@ the two arms varied widely from home to home: the standard deviation was 0.26 (0
 **All these figures treat the 11 home scores as independent, and they are not.** Each score came from a model trained on the
 other ten homes, so any two of those models share nine training homes. Neither the *t* test nor the resampling below models how
 the scores would move if the models were trained on other homes. Read 57 as an estimate that takes C01's models as given, and
-29 to 171 as a range under that assumption, not as a calibrated planning interval.
+29 to 171 as a range under that assumption, not as a calibrated planning interval. Amendment 1 estimates what the overlap could
+add: at C01's size, 167 homes instead of 57.
 
 | New homes | Chance of finding a 10-point advantage | Smallest advantage found 80% of the time |
 | ---: | ---: | ---: |
@@ -178,6 +181,56 @@ per home and situation. **Not seen:** any score per home for this version, or an
 
 **Stop.** One run of the published script, then a second route with C01's independent checker code. Output is aggregate only.
 
+### Results of Amendment 1 · 2026-12-21 (code `2fc1330`, run once, 7 seconds)
+
+**Removing each cat's mean does not make C01 easier to repeat: 55 homes instead of 57 (28 to 163). The verdict on 34 homes is
+inconclusive, as the plan expected.** Both of C01's published scores reproduced first.
+
+| | Frozen pipeline | Each cat's mean removed |
+| --- | ---: | ---: |
+| Average home: meow / background labelled correctly | 36% / 51% | 48% / 46% |
+| Average advantage per home, points (95% interval) | −15 (−33 to +2) | +2 (−15 to +20) |
+| Spread between homes | 0.264 | 0.258 |
+| Homes needed for 10 points (95% interval) | 57 (29 to 171) | 55 (28 to 163) |
+| Chance of finding 10 points with 34 homes | 57% | 59% |
+| Spread when refitting is counted | 0.46 | 0.41 |
+| Homes needed at that spread | 167 | 132 |
+
+- **The two spreads are practically the same** (ratio 0.98, *p* = 0.94). Check 5's figure of about 14 homes for this version came from
+  macro-F1 pooled over clips. It does not carry over to homes counted equally.
+- **The shared training homes matter.** Leaving out one home and refitting moves the average much more than the plain spread
+  implies. At C01's size the figure for 10 points would be 167 homes instead of 57. This is no forecast: this jackknife tends to
+  overestimate, it is itself noisy with 11 homes, and retraining should matter less as training homes are added. It does show that
+  57 may be well too low.
+- **Better by one home.** In one home of 27 clips the adjusted meow got 17 right and the background 4. Without that home the average
+  advantage falls from +2 to −2 points, or to −8 when the model is refitted. I looked at this after the result.
+- **Tiny homes.** Without the two 5-clip homes this version needs 36 homes (18 to 126). With unlimited clips per home, 33. Neither
+  settles 34.
+
+**Self-check, second route.** A separate script used the [C01 checker's own features and solver](../../experiments/c01_check/core.py), its
+own counts and a simulated *t* test. It gave the same averages, spreads, refitted spreads, *p* value and all four homes-needed
+figures. Same data and same agent, and the script is not published, so this checks the arithmetic only. Four new tests cover the
+mean removal, the jackknife, the paired comparison and the verdict.
+
+**What this changes**
+
+- **For asking others for recordings:** 34 homes would not reliably show a 10-point advantage with either version. They would show
+  about 13 points or more, if shared training is no issue. That alone does not justify a request.
+- **For the design:** train the model once on CatMeows, freeze it, and score every new home once. The new homes' scores then share
+  one fixed model, so the independence that these figures assume holds for that model.
+- **For C01:** still inconclusive. Its adjusted version is not the promising lead it looked like.
+
+**One next discriminating test.** On new homes only: a model trained on CatMeows and frozen in advance, scored once, homes counted
+equally. It needs recordings with at least two situations per cat, 10 or more clips per home and a clear non-commercial licence.
+None is known; the [source audit](https://github.com/lazarevtill/pets2human/pull/18) lists the candidates.
+
+**Sources and permission.** Ludovico, Presti, Cannas, Battini and Mattiello, [CatMeows 1.0.2](https://doi.org/10.5281/zenodo.4008297),
+[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/); cite [Ludovico et al. 2021](https://doi.org/10.1007/978-3-030-67835-7_20).
+Used: `dataset.zip` (MD5 `b5fa911bcd6514e39dfef6876f747df4`), 439 of 440 clips, for local, non-commercial analysis and model fitting.
+Changes: clips reduced to sound features, then to counts per numbered home. Published: those counts and original code. Not published:
+clips, file names, cat or owner codes, features, predictions or models. Open gap: the dataset paper names CC BY 4.0; the stricter
+archive terms are followed.
+
 ## Reproduce
 
 ```sh
@@ -186,11 +239,18 @@ env/bin/python -m unittest tests.test_c01_homes_needed
 env/bin/python -m experiments.c01_homes_needed | diff - research/runs/2026-12-21-c01-homes-needed.json
 ```
 
-It takes seconds and downloads no recordings.
+It takes seconds and downloads no recordings. Amendment 1 needs the CatMeows clips, unpacked outside the repository under their terms:
+
+```sh
+curl -fL --retry 5 --retry-all-errors -o dataset.zip https://zenodo.org/api/records/4008297/files/dataset.zip/content
+unzip -q dataset.zip -d WAVS
+env/bin/python -m unittest tests.test_c01_cat_mean_removed
+env/bin/python -m experiments.c01_cat_mean_removed WAVS/dataset | diff - research/runs/2026-12-21-c01-cat-mean-removed.json
+```
 
 ## Handoffs and track record
 
 - **Track and PR:** C01, [PR #24](https://github.com/lazarevtill/pets2human/pull/24). Parent: [PR #1](https://github.com/lazarevtill/pets2human/pull/1).
 - **Roles:** Claude Code (Opus 5.5) for @lazarevtill filled all four. There was no independent checker.
-- **Open:** the spread between homes of the version with each cat's mean removed.
+- **Open:** recordings from new homes, for the frozen-model test above.
 - **Records:** [log](../../LOG.md), [sources](../../SOURCES.md), [discovery review](../../DISCOVERY_REVIEWS.md).

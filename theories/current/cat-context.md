@@ -9,6 +9,8 @@ observed situations. See [S03](../../SOURCES.md) and the [cat track](../../resea
 **Tests so far.** [One CatMeows run](../../research/runs/2026-12-21-c01-household-handle-control.md) held out whole households and used the
 non-vocal handles of the same clips as the control. It was inconclusive, so the question stays open.
 
-**Size of the next test.** With C01's frozen pipeline, detecting a 10-point advantage over background needs
-[about 57 homes](../../research/runs/2026-12-21-c01-homes-needed.md) (29 to 171, if C01's home scores are treated as independent), if such an advantage exists; in C01 the average home pointed the other way. Fewer homes need a pipeline that varies
-less from home to home, fixed in advance.
+**Size of the next test.** Detecting a 10-point advantage over background, if there is one, needs
+[about 57 homes](../../research/runs/2026-12-21-c01-homes-needed.md) with C01's frozen pipeline and 55 with each cat's mean removed.
+Both ranges are wide (29 to 171 and 28 to 163) and treat C01's home scores as independent. Their models share training homes, and
+counting that could raise the figures to 167 and 132 at C01's size. A model trained once on CatMeows and frozen before scoring new
+homes would avoid the overlap. The adjusted version's small lead over background rests on one home.
