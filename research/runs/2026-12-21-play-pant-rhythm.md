@@ -1,6 +1,6 @@
 # Run: does the timing of a dog's last play sounds say what sound comes next?
 
-- Status: **proposed** (plan frozen; nothing scored)
+- Status: **inconclusive, falsifier met**: a timing effect of the size sought is ruled out (plan frozen in `f40951b`, scored once)
 - Species and scope: dogs; S02 only; young dogs playing with a familiar person in one laboratory
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
   (Opus 5.5) is data steward and analyst; checker not yet assigned
@@ -175,12 +175,66 @@ is about 0.07.
 
 ## Results
 
-Not scored.
+Scored once from a clean export of `f40951b`, on the 12 reserved dogs. [Aggregate output](2026-12-21-play-pant-rhythm.json).
+Everything above this heading is the frozen plan; only the status line has changed.
+
+**Verdict under the frozen rule: inconclusive, and the falsifier is met.** Speeding up or slowing
+down across three sounds did not predict whether the dog's next sound was of another type. The
+whole interval lies inside 0.40–0.60, so the timing idea is dropped at this scale.
+
+| Test | Dogs | AUC (0.5 = chance) | 95% interval | p |
+| --- | --- | --- | --- | --- |
+| **Primary** | 10 | 0.507 | 0.446 to 0.549 | 0.75 |
+| S1 same two minutes | 9 | 0.536 | 0.488 to 0.566 | 0.10 |
+| S2 no human sound nearby | 7 | 0.514 | 0.370 to 0.639 | 0.73 |
+| S3 close pieces joined | 8 | 0.551 | 0.504 to 0.589 | 0.047 |
+| S4 first annotation layer | 10 | 0.515 | 0.457 to 0.597 | 0.63 |
+
+Two of the 12 dogs had too little information to score. S3 is not a hint of an effect: corrected
+for four checks its p is 0.19, and it moves between 0.02 and 0.80 as the joining threshold changes.
+
+### Independent replay
+
+A separate Claude agent rebuilt the test from the plan and saved its numbers before opening the
+harness or the result. Every number matches, including 996 decision points. Its
+[scripts](../../experiments/play_pant_rhythm_check) are kept as they ran, with fixed container paths.
+This is a second implementation on the same annotations by another AI agent, not new dogs. It found
+no bug that changes a number, and three things to put right:
+
+- **A correction to the plan.** "Not computed on any dog" should read "not printed". A scratch
+  script did run the comparison on the five explored dogs, but printed only how much information
+  they held. Nobody saw the link before scoring, and the reserved dogs were not touched.
+- The harness does not evaluate the falsifier. It is applied here by hand from the printed interval.
+- S1 cuts time blocks at the onset of *c*, which the plan leaves open. Other choices give p from
+  0.02 to 0.20.
+
+### Post hoc challenges
+
+- *Could the test see an effect in these dogs?* An AUC of 0.62 planted in the real sequences is
+  found 94% of the time at 0.05. If dogs truly differed from each other, that falls to 63%.
+- *Do dogs go in opposite directions?* No sign of it (p = 0.79), but only large differences would show.
+- *Does exclusion rule 3 hide the effect?* Putting the 177 excluded moments back gives 0.498.
+
+## Conclusion
+
+In 10 scoreable dogs, speeding up or slowing down across the last three sound onsets did not
+detectably predict, on average, whether a next sound within 10 s was of another type. An average
+AUC outside 0.40–0.60 is ruled out for dogs like these. This does not cover tempo itself, silences,
+sound durations or whether any sound follows; a small average effect, up to about 0.55, and effects
+in single dogs remain possible.
+
+**For the translator:** leave this timing cue out for now, and spend annotation effort on sound
+labels rather than on precise onsets.
+
+**One next discriminating test.** On new permitted recordings, ask whether sound *type* and order
+predict the dog's next observable movement, coded from video with the sound off.
 
 ## Handoffs and track record
 
 - Track: new; related work [D01 PR #3](https://github.com/lazarevtill/pets2human/pull/3) (same
-  recordings, boundary detection). Plan commit and PR: pending, coordinator.
+  recordings, boundary detection). Plan commit `f40951b`;
+  [PR #11](https://github.com/lazarevtill/pets2human/pull/11).
 - Track owner: @lazarevtill. Data steward and analyst: Claude Code (Opus 5.5), one agent in both
-  roles. Checker: to be assigned, without sight of the result.
-- Unresolved: freeze, single scoring run, independent replay.
+  roles; a coordinating agent reviewed the plan and ran the score. Checker: a separate agent.
+- Unresolved: no human has checked this, and there is no replication on new dogs.
+- Records: [log](../../LOG.md), [sources](../../SOURCES.md), [discovery review](../../DISCOVERY_REVIEWS.md).

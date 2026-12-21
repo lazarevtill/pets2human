@@ -20,6 +20,7 @@ can run an independently scoped attempt; link the overlapping work.
 | 2026-12-21 | Setup; repository launch | Establish tracks, roles and contribution workflow | Infrastructure only; no scientific result | See source ledger | Claim one test with a draft PR |
 
 | 2026-12-21 | Docs; @lazarevtill; [PR #2](https://github.com/lazarevtill/pets2human/pull/2) | Specify lawful reuse and attribution | Documentation only; no scientific result | S07 | Maintainer review |
+| 2026-12-21 | T-11, @lazarevtill, [PR #11](https://github.com/lazarevtill/pets2human/pull/11) | Does speeding up or slowing down over three play sounds predict a dog's next sound type? | [Inconclusive, falsifier met](research/runs/2026-12-21-play-pant-rhythm.md): AUC 0.507 (0.446 to 0.549), p = 0.75, 10 of 12 reserved dogs. An average AUC outside 0.40–0.60 is ruled out | S02, S35–S38 | Test sound type and order against the dog's next movement, coded from muted video |
 
 Append contribution rows; don't replace failed results with later successes. Keep the
 track status and owner current. When revising the same PR, update its linked entry

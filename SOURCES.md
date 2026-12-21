@@ -18,6 +18,7 @@ Check consent, privacy and animal-welfare requirements separately. Keep raw reco
 | 2026-12-21 | Repository setup | Track scoping only | S01–S05 cited for feasibility; no recordings fetched or tested. S06 informed repository workflow. |
 
 | 2026-12-21 | @lazarevtill · [PR #2](https://github.com/lazarevtill/pets2human/pull/2) | Source-use policy | S07 informs attribution fields; no new animal recordings used. |
+| 2026-12-21 | @lazarevtill, [PR #11](https://github.com/lazarevtill/pets2human/pull/11) | T-11, timing between play sounds | S02, Zenodo [10.5281/zenodo.23806945](https://doi.org/10.5281/zenodo.23806945), CC BY 4.0, which allows reuse with credit: `04 Annotations.zip` and `05 Metadata.csv` scored, session audio used only to check whether single breaths are visible (checksums in the run record). Only aggregate numbers are published. S35–S38 cited, nothing reused. |
 
 ## Source ledger
 
@@ -31,6 +32,10 @@ Check consent, privacy and animal-welfare requirements separately. Keep raw reco
 | S06 | DenisSergeevitch and contributors, [whales2human](https://github.com/DenisSergeevitch/whales2human) | Reference for the task queue, source and discovery records, and contributor/maintainer sequence. No whale recordings or results reused. |
 
 | S07 | Creative Commons community, [Creative Commons attribution guidance](https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution) | Reference for source, creator, license and modification notices; no text or media republished. |
+| S35 | De Gregorio and coauthors, [rhythm in ape and human laughter](https://doi.org/10.1038/s42003-026-10499-z), 2026 | Prior finding, cited only. |
+| S36 | Jadoul and coauthors, [assumptions of rhythm-ratio analyses](https://doi.org/10.1111/nyas.70037) | Method reference, cited only. |
+| S37 | Huang and coauthors, [vocal sequencing in marmosets](https://doi.org/10.1101/2022.08.03.502601), preprint | Prior finding, cited only. |
+| S38 | Taylor, Reby and McComb, [dog growls in play and aggression](https://doi.org/10.1111/j.1439-0310.2009.01681.x) | Prior finding, cited only. |
 
 For a new use, record the exact version/checksum, auditable subset identifier, relevant
 terms, collection and annotation credits, transform and role in the test. Link reused
