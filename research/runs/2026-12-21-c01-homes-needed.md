@@ -77,6 +77,11 @@ the two arms varied widely from home to home: the standard deviation was 0.26 (0
 | 34 (the audit's best candidate) | 57% | 13 points |
 | 57 | 80% | 10 points |
 
+**This is the size needed *if* a 10-point advantage exists. It is not a sign that one is likely.** In the average C01 home the
+background beat the meow by 15 points (95% interval −33 to +2, *p* = 0.08; exploratory, computed after the result). Homes count
+equally there. Counting clips equally, as C01 did, the arms are close: −3 points in accuracy and −0.018 in macro-F1. Two of the
+homes have only 5 clips; without them the average is −10 points (−30 to +10).
+
 An advantage of 5 points would need 222 homes, 15 points 27, and 20 points 16.
 
 **More clips per home do not replace homes.** With unlimited clips in every home the spread would still be about 0.21, and
@@ -103,18 +108,20 @@ plan was frozen, and that version was chosen after C01's result, so its small sp
   for the repeat of C01. The conclusion for the repeat is therefore stronger than the claim: 11 homes have a 21% chance. Nothing
   here says how many homes the abstention test needs.
 - The count of 34 homes comes from the audit in [PR #18](https://github.com/lazarevtill/pets2human/pull/18) and was not checked again here.
-- Nothing here shows whether meows beat background. C01 stays inconclusive.
+- Nothing here shows that meows beat background, and the per-home average points the other way. C01 stays inconclusive.
 
 ### What this changes
 
-- **For new recordings:** do not repeat C01's frozen pipeline on 11 to 34 homes. "No difference" would most likely mean "too few homes".
-- **For asking others for data:** a set of 34 homes is worth a request only with a pipeline that varies less between homes, frozen in
-  advance, or for advantages of 13 points or more.
+- **For new recordings:** a null result from C01's frozen pipeline could not rule out a 10-point advantage. With 11, 16 and 34 homes
+  it would miss one 79%, 71% and 43% of the time.
+- **For asking others for data:** with 34 homes, this pipeline finds 13 points or more reliably. A smaller advantage needs a pipeline
+  that varies less between homes, fixed in advance.
 - **For the translator:** the meow's advantage must be shown across dozens of homes, not dozens of clips.
 
 **One next discriminating test.** Refit C01's harness with each cat's mean removed, publish its per-home counts, and run this
-calculation on them unchanged. If the spread stays near 0.26, that version's small number is an artefact of pooling and no known set
-is large enough. If it falls below about 0.20, 34 homes would do for 10 points. This reuses spent recordings, so it can only plan a study.
+calculation on them unchanged, with the same interval rule: 34 homes are enough only if the whole interval for the homes needed is
+at or below 34. With 11 homes in the pilot that takes an observed spread of about 0.11 or less. A spread near 0.26 would mean that version is no
+easier to test per home. This reuses spent recordings, so it can only plan a study.
 
 ## Reproduce
 
