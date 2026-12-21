@@ -5,6 +5,7 @@ description: Run one bounded pets2human dog or cat reproduction, falsification, 
 
 # pets2human autoresearch loop
 
+0. **Coordinate.** Use the [role table](../../../ROLES.md), [track queue](../../../LOG.md), and [bundled loop](references/commands/classic.md). Check open PRs before claiming a question and resume an existing draft for that question.
 1. **Orient.** Read the root AGENTS.md, the protocol and the species track. Inspect
    existing results, code and available data. Pick one species, target label and
    comparison, not a generic accuracy chase.
@@ -23,10 +24,10 @@ description: Run one bounded pets2human dog or cat reproduction, falsification, 
 5. **Challenge.** Try the one control that most directly tests the rival explanation,
    such as background-only, group-shuffled labels, or source-held-out evaluation.
    Compare on matching splits and report both outcomes, coverage and failure modes.
-6. **Submit one contribution and stop.** If the current user task includes the
+6. **Submit one contribution and stop.** After the frozen plan commit, open one draft PR if authorized, and update that same draft through review. If the current user task includes the
    README launch prompt or the explicit launch block, no second confirmation is
    needed within that scope: push one dedicated branch in the contributor's fork,
-   then open or update one PR to `lazarevtill/pets2human:main`. Include the run
+   then keep the single draft PR against `lazarevtill/pets2human:main`. Include the run
    record and [PR details](../../../.github/pull_request_template.md); return the
    verified PR URL. Negative and inconclusive findings are valid. A blocker
    merits a PR only if there is a reproducible audit or concrete artifact to review.
@@ -35,3 +36,5 @@ description: Run one bounded pets2human dog or cat reproduction, falsification, 
 
 These are experiments on existing authorized records. No animal interventions,
 real-time animal diagnosis, or inference of an English sentence from a class label.
+
+For every PR update the [experiment log](../../../LOG.md), [source use](../../../SOURCES.md) and [discovery review](../../../DISCOVERY_REVIEWS.md). A completed contribution goes ready; an unresolved one stays draft. See [maintainer review](../../../REVIEW.md).

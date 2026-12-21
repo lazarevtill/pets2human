@@ -22,3 +22,16 @@ What the evidence does not establish, and one test that could change the conclus
 - [ ] No raw recordings, identifying metadata or credentials are included.
 - [ ] Synthetic validation is labeled separately from animal evidence.
 - [ ] This PR does not claim translation, diagnosis or hidden intent.
+
+## Ownership and handoff
+
+- Track ID, parent work and frozen plan commit:
+- Accountable contributor and what the agent did:
+- Data steward, analyst and checker; note when the same person or agent filled roles:
+- Independent check, command and strongest alternative; if only a self-check, say so:
+
+- [ ] Updated LOG.md with this track, owner, actual PR and next step.
+- [ ] Updated SOURCES.md with credits and use, including reuse or no external inputs.
+- [ ] Added a dated DISCOVERY_REVIEWS.md entry with evidence or no change.
+- [ ] Changed the README only if a supported finding changed.
+- [ ] Preserved the original plan and earlier outcomes.

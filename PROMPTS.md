@@ -77,3 +77,22 @@ and exact PR title/body. Do not fabricate a link or a scientific result.
 ```
 
 For a local-only run, omit the launch block or tell the agent not to publish.
+
+## Role handoffs for one task
+
+Use these inside one owner's contribution. They never grant extra GitHub permissions.
+The [role table](ROLES.md) specifies the transferable artifacts.
+
+- **Owner:** Identify an unclaimed test, commit the plan and open one authorized draft.
+  Set the owners of data, analysis and independent check and return a single PR.
+- **Data steward:** Verify exact source version, reuse rights, label meaning and
+  group separation. Return the source-use entries and what you could not admit.
+- **Analyst:** Run the frozen comparison with commands and grouped results; preserve
+  failed attempts. Do not touch reserved groups during iteration.
+- **Independent checker:** Reproduce the decisive count without adopting the analyst's
+  conclusion, then test the strongest rival. Report disagreements to the owner.
+- **Maintainer:** Use the [review prompt](REVIEW.md#maintainers-agent-prompt) to produce
+  a review decision for one exact PR head. Do not merge without a separate decision.
+
+Where delegated workers are unavailable, perform the roles in order and say which
+checks were your own. Never present an identity or a replication that did not exist.

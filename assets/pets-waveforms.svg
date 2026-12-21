@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 240" role="img" aria-label="Illustrative bark and meow waveforms, not recordings">
+<rect width="960" height="240" rx="24" fill="#102325"/>
+<path d="M42 139H918" stroke="#416466" stroke-width="2"/>
+<path d="M42 139H107l9-12 7 35 9-74 7 100 9-90 8 58 10-18h68l6-21 7 47 9-84 7 89 9-49 9 18h129" fill="none" stroke="#7aefd2" stroke-width="4" stroke-linejoin="round"/>
+<path d="M510 139c42 0 48-42 82-37 18 3 19 63 41 61 22-2 29-55 46-44 16 10 32 29 47 26s29-6 49-6h143" fill="none" stroke="#ffd78d" stroke-width="4"/>
+<text x="42" y="59" fill="#edf8f6" font-size="32" font-family="system-ui,sans-serif">pets2human</text>
+<text x="42" y="202" fill="#b3d1ce" font-size="17" font-family="system-ui,sans-serif">DOG VOCALIZATIONS</text>
+<text x="510" y="202" fill="#e6d5b4" font-size="17" font-family="system-ui,sans-serif">CAT VOCALIZATIONS</text>
+</svg>

@@ -1,4 +1,6 @@
-# pets2human
+# Join pets2human research
+
+![Illustrative bark and meow waveforms; not recorded audio](assets/pets-waveforms.svg)
 
 Open bioacoustics research on dogs and cats. **Not a translator.**
 
@@ -14,20 +16,47 @@ Can a model recover a recording context on animals it has never heard, after rem
 Copy this into your coding or research agent with this repository open:
 
 ```text
-Read AGENTS.md and follow .agents/skills/autoresearch/SKILL.md in pets2human.
-Choose one cat or dog question. Run one reproducible test against a plausible
-alternative explanation, or audit a data blocker if the required inputs are
-unavailable. Use authorized existing data and keep raw recordings out of Git.
+Clone https://github.com/lazarevtill/pets2human and read AGENTS.md, ROLES.md,
+LOG.md, SOURCES.md and the repo's autoresearch skill. Select one unclaimed
+cat or dog test, or clearly scope an independent replication of an active one.
+Act as track owner; assign the data, analysis and independent-check roles or
+report which roles you performed yourself. Commit the plan before scoring and
+open a draft after that commit. Run and challenge one test on authorized data.
+Use recorded situations and observable behavior; don't infer translated words.
 By giving you this task, I authorize you to create or use my GitHub fork of
 lazarevtill/pets2human, push one dedicated branch there, and open or update one PR
 against lazarevtill/pets2human:main. Do not wait for a second confirmation for
 these steps. Do not push to upstream main, merge, or publish private data.
-Put the exact commands, result or blocker, and run record in the PR. Return its URL.
+Record the result, controls and roles in the draft. Update LOG.md, SOURCES.md and
+DISCOVERY_REVIEWS.md, then mark a complete contribution ready, including a
+negative result. Return the PR URL. Leave merging to the maintainer.
 If GitHub write access is unavailable, return a local patch and ready-to-post PR text.
 ```
 
 [More prompts](PROMPTS.md): cat context, dog segmentation, independent replication, and
 what every PR must include.
+
+[Current theories](theories/current/README.md) · [Failed theories](theories/failed/README.md) · [Experiment log](LOG.md) · [Open PRs](https://github.com/lazarevtill/pets2human/pulls) · [Sources](SOURCES.md) · [Review queue](REVIEW.md)
+
+## Discoveries so far
+
+No real-animal result has been accepted in this repository yet. The fixture checks the pipeline, not the animals. See the [discoveries index](discoveries/README.md) for the evidence required to add a finding.
+
+| Evidence stage | Repository status |
+| --- | --- |
+| Detect a vocal event reliably | Proposed on D01; validated on synthetic plumbing only. |
+| Generalize situational patterns to new households | Proposed on C01; no accepted result. |
+| Predict a recipient response beyond prior behavior | Proposed on B01; eligible synchronized evidence not established. |
+| Explain meaning or translate | Not established; classification alone cannot support this claim. |
+
+## How to join
+
+1. Pick an open track in the log and check existing PRs before starting.
+2. Commit a falsifiable plan and claim one task in a draft PR.
+3. Run the test, challenge it, and record who did and checked each part.
+4. Complete the three shared records and send the same PR for maintainer review.
+
+See [roles and handoffs](ROLES.md). The maintainer, not the contributor, decides what lands.
 
 ## Reproduce the offline smoke test
 

@@ -18,3 +18,11 @@
 - One next discriminating test:
 
 Keep synthetic validation separate from observations about animals.
+
+## Handoffs and track record
+
+- Track ID, parent contribution, exact plan commit, and verified PR:
+- Track owner / data steward / analyst / checker (actual person or agent; state role overlap):
+- Output from each role and unresolved responsibility:
+- Independent replay or self-check; separate fresh-data replication if any:
+- Links to contribution log, source-use row and proposed discovery impact:
