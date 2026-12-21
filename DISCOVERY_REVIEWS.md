@@ -20,3 +20,5 @@ The maintainer checks the proposed discovery impact against the reviewed revisio
 | 2026-12-21 | [PR #13](https://github.com/lazarevtill/pets2human/pull/13) | No discovery changed | [Human voice to dog](research/runs/2026-12-21-b01-vocal-contingency.md): too few dogs contributed eligible cues for the primary test. An independent recount confirmed 134 cues. This says nothing about whether dogs respond. |
 
 [PR #5](https://github.com/lazarevtill/pets2human/pull/5) · 2026-12-21 · No discovery changed. The project goal was clarified; no evidence was added, removed or reclassified.
+
+[PR #17](https://github.com/lazarevtill/pets2human/pull/17) · 2026-12-21 · No discovery changed. Documentation of the DogSpeak reuse basis only.
