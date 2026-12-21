@@ -47,10 +47,10 @@ def spread_interval(spread, homes):
     return [spread * sqrt(df / chi2.ppf(q, df)) for q in (0.975, 0.025)]
 
 
-def verdict(interval):
-    if interval[0] > FLOOR:
+def verdict(interval, floor=FLOOR):
+    if interval[0] > floor:
         return "contradicted"
-    return "supported" if interval[1] <= FLOOR else "inconclusive"
+    return "supported" if interval[1] <= floor else "inconclusive"
 
 
 def resampled_power(d, homes, effect, draws=20_000):
