@@ -38,3 +38,7 @@ rather than creating a second record for the same result.
 ### 2026-12-21 · Goal clarification
 
 [PR #5](https://github.com/lazarevtill/pets2human/pull/5), @lazarevtill: clarified that the project aims to build a translator; no result or experiment changed. No external inputs. Next: continue the open research tracks.
+
+### 2026-12-21 · DogSpeak reuse
+
+[PR #17](https://github.com/lazarevtill/pets2human/pull/17), @lazarevtill: the authors' license is recorded as the basis for new local, non-commercial DogSpeak analysis and training, with [conditions](SOURCES.md#s01-dogspeak-reuse). Publishing clips, features or models stays a separate decision. No result or experiment changed. No external inputs. Next: any DogSpeak test follows those conditions.

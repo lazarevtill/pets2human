@@ -32,7 +32,7 @@ Check consent, privacy and animal-welfare requirements separately. Keep raw reco
 
 | ID | Original credit and stable link | Material and terms |
 | --- | --- | --- |
-| S01 | Lekhak, Wang, Dang and Zhu, [DogSpeak authors' release](https://huggingface.co/datasets/ArlingtonCL2/DogSpeak_Dataset) | Web bark sequences with identity and metadata, not situation labels. The [pinned card](https://huggingface.co/datasets/ArlingtonCL2/DogSpeak_Dataset/blob/34c9047dcff6744700ce772d6acb313884ba8b14/README.md#license) states [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Used in T-6 at revision `34c9047dcff6744700ce772d6acb313884ba8b14`. **Open gap:** the clips come from YouTube and TikTok channels. On 2026-12-21 the pinned card, the [authors' repository README](https://github.com/Lekhak123/DogSpeak-A-Canine-Vocalization-Classification-Dataset) (`75b4373`) and the full text of S12 were searched. They state the license and that a web crawler collected the videos, but say nothing about the channel owners' permission or platform terms. The authors were not asked. On 2026-12-21 the project owner, told of this gap, allowed local, non-commercial analysis and training for T-6 on the basis of the authors' license. The gap itself stays open: no audio, features or models may be republished, and any other use needs its own decision. |
+| S01 | Lekhak, Wang, Dang and Zhu, [DogSpeak authors' release](https://huggingface.co/datasets/ArlingtonCL2/DogSpeak_Dataset) | Web bark sequences with identity and metadata, not situation labels. The [pinned card](https://huggingface.co/datasets/ArlingtonCL2/DogSpeak_Dataset/blob/34c9047dcff6744700ce772d6acb313884ba8b14/README.md#license) states [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Used in T-6 at revision `34c9047dcff6744700ce772d6acb313884ba8b14`. **Open gap:** the clips come from YouTube and TikTok channels. On 2026-12-21 the pinned card, the [authors' repository README](https://github.com/Lekhak123/DogSpeak-A-Canine-Vocalization-Classification-Dataset) (`75b4373`) and the full text of S12 were searched. They state the license and that a web crawler collected the videos, but say nothing about the channel owners' permission or platform terms. The authors were not asked. On 2026-12-21 the project owner, told of this gap, allowed local, non-commercial analysis and training for T-6 on the basis of the authors' license. Later that day the owner accepted the same license as the basis for new local, non-commercial analysis and training, under [these conditions](#s01-dogspeak-reuse). The gap itself stays open, and publishing audio, features or models needs its own decision. |
 | S02 | Cuaya and coauthors, [dataset paper](https://www.nature.com/articles/s41597-026-09095-x) and [Zenodo release](https://doi.org/10.5281/zenodo.23806945) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) confirmed for the 2026-10-30 release. [D01 use and credit](#s02-dog-play-pant). |
 | S03 | Luca Andrea Ludovico, Giorgio Presti, Simona Cannas, Monica Battini and Silvana Mattiello, [CatMeows 1.0.2](https://doi.org/10.5281/zenodo.4008297) | Cat, owner and session metadata and recorded situations. The Zenodo release specifies [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The [dataset paper](https://doi.org/10.1007/978-3-030-67835-7_20) mentions CC BY 4.0. The run follows the stricter archive terms. No new recording interventions. |
 | S04 | Schötz, van de Weijer and Eklund, [context and cat meow prosody](https://doi.org/10.1016/j.applanim.2023.106146) | Research reference, not a reuse license for underlying audio. |
@@ -77,6 +77,23 @@ entries and note explicitly if no external material was used. Keep source files 
 ### 2026-12-21 · Goal clarification
 
 [PR #5](https://github.com/lazarevtill/pets2human/pull/5), @lazarevtill: original project wording; no external material used.
+
+### S01 DogSpeak reuse
+
+[PR #17](https://github.com/lazarevtill/pets2human/pull/17), 2026-12-21. The project owner, @lazarevtill, accepts the authors' [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+license as the basis for **local, non-commercial analysis and training** on S01. This is
+a project decision, not legal clearance. A run needs no further decision from the owner if it:
+
+- pins the dataset revision, credits the authors and their paper (S12), links the license and says what was changed;
+- stays non-commercial;
+- publishes only aggregate results and original code; and
+- repeats in its run record that the published sources do not document permission from the video owners.
+
+**Publishing clips, features or trained models is a separate decision.** The license allows sharing adapted
+material non-commercially, with credit and under the same license. It covers only the rights the authors have
+authority to license, and this project's MIT license would not apply to that material. T-6 keeps its own
+[earlier decision](research/runs/2026-12-21-dogspeak-split-inflation.md#source-gap-and-owner-decision). No external
+material was used for this change.
 
 ### S02 Dog play pant
 
