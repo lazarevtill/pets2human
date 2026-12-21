@@ -259,8 +259,8 @@ EOF
 ```
 
 The other files in [the check folder](../../experiments/b01_human_response_check) are the checker's
-scripts exactly as they ran, with fixed paths: put them in `/tmp/claude-501/checker/code` and the two
-data files in `/tmp/claude-501/checker/data`.
+scripts exactly as they ran. They read the two data files from a folder `data` next to their own folder, as set up
+below. Only `replay.py` also needs a fixed folder, `/tmp/claude-501/checker`, where it writes its output.
 
 The counts 36 of 50 and 5 of 50 above come from `ch_plant.py`, in two runs of 25 simulated worlds each. It also needs no packages. Continuing in the same shell:
 
