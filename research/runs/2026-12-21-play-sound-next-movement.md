@@ -76,7 +76,7 @@ that picture and sound match and that the boxes sit on the dog. It also leans on
 
 ## Handoffs and track record
 
-- Track: T-11 follow-up, [PR #NN](https://github.com/lazarevtill/pets2human/pull/NN). Parent: [T-11](2026-12-21-play-pant-rhythm.md), [PR #11](https://github.com/lazarevtill/pets2human/pull/11)
+- Track: T-11 follow-up, [PR #22](https://github.com/lazarevtill/pets2human/pull/22). Parent: [T-11](2026-12-21-play-pant-rhythm.md), [PR #11](https://github.com/lazarevtill/pets2human/pull/11)
 - Track owner, published script and write-up: Claude Code (Opus 5.5). Video measurements: a second Claude Code agent, which also checked licenses.
 - Video, audio and boxes were deleted. Only counts are published.
 - Shared records: [log](../../LOG.md), [sources](../../SOURCES.md), [discovery review](../../DISCOVERY_REVIEWS.md). Proposed discovery impact: none.
