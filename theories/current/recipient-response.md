@@ -10,5 +10,7 @@ remains open; do not create recordings by provoking or playing sounds to animals
 
 **Tests so far.** A [playback reanalysis](../../research/runs/2026-12-21-dog-call-reactions.md) with dogs as
 listeners, and [one test in natural play](../../research/runs/2026-12-21-b01-play-human-response.md) with
-humans as listeners, which found no increase in human sounds after a call. The track stays open for
-independently annotated recordings and for responses other than sound.
+humans as listeners, which found no increase in annotated human sounds after a call.
+The [reverse direction](../../research/runs/2026-12-21-b01-vocal-contingency.md) had too few
+dogs for a reliable test. The track stays open for independently annotated recordings and
+for responses other than sound.

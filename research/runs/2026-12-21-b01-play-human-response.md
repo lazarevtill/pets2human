@@ -129,8 +129,10 @@ call than at matched moments.**
 | Just before the call (control) | 186 / 12 / 9 | 13.8% | 14.3% | −0.5 points | −3.7 to 3.3 |
 | Call minus control | 12 dogs | | | −2.6 points | −5.9 to 1.1 |
 
-Cues count every dog; rates and gains use the dogs with at least 5. The gain also removes the offset,
-which was 1.2 points at the call.
+The cue column includes all 17 dogs. The estimates include **404 of 411** call cues
+from 15 dogs and **171 of 186** control cues from 12 dogs with at least five cues each.
+The mean weights those dogs equally. The gain also removes the offset, which was 1.2
+points at the call.
 
 - None of the conditions for "supported" holds. The one-sided p is 0.99, and the gain stays negative
   without the dog (−3.7) or the date (−3.6) with the most cues.
@@ -212,8 +214,9 @@ on the same track, where the listeners were dogs.
   estimate. It did not decide this verdict.
 
 **One next discriminating test.** On the existing audio, have someone who cannot see the dog labels
-re-annotate human speech in the cue and matched windows, then run this harness unchanged. If the
-shortfall during calls disappears, missed overlap explains it; if it stays, people really do wait.
+re-annotate human speech in the cue and matched windows, then run this harness unchanged. A smaller shortfall
+during calls would support missed overlap as an explanation. If it persists, test whether
+people wait or the labeling rules cut calls short when a human sound starts.
 
 ## Reproduce
 
@@ -227,7 +230,9 @@ curl -fsSL "$base/05%20Metadata.csv/content" -o "$work/05"
 python3 -m unittest discover -s tests -p 'test_b01_human_response.py'
 python3 -m experiments.b01_human_response "$work" > "$work/result.json"
 diff research/runs/2026-12-21-b01-play-human-response.json "$work/result.json"
-python3 -m experiments.b01_human_response_check.known_truth "$work" 0.05 1 24
+for seed in 1 2; do
+  python3 -m experiments.b01_human_response_check.known_truth "$work" 0.05 "$seed" 24
+done
 ```
 
 The harness stops if either file is not the pinned release. Output was byte-identical on Python 3.11,

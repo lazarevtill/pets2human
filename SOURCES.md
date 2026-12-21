@@ -25,6 +25,7 @@ Check consent, privacy and animal-welfare requirements separately. Keep raw reco
 | 2026-12-21 | @lazarevtill, [PR #7](https://github.com/lazarevtill/pets2human/pull/7) | B01, human response during play | [S02](#s02-dog-play-pant) files 04 and 05 (MD5 in the [run record](research/runs/2026-12-21-b01-play-human-response.md)), CC BY 4.0, which allows reuse with credit. Interval times and labels were reduced to aggregate counts. No audio or video was fetched, and no dog codes, names or dates are published. |
 | 2026-12-21 | @lazarevtill, [PR #11](https://github.com/lazarevtill/pets2human/pull/11) | T-11, timing between play sounds | S02, Zenodo [10.5281/zenodo.23806945](https://doi.org/10.5281/zenodo.23806945), CC BY 4.0, which allows reuse with credit: `04 Annotations.zip` and `05 Metadata.csv` scored, session audio used only to check whether single breaths are visible (checksums in the run record). Only aggregate numbers are published. S35–S38 cited, nothing reused. |
 | 2026-12-21 | @lazarevtill, [PR #12](https://github.com/lazarevtill/pets2human/pull/12) | Source audit for a T-9 replication | S45 at commit `3d02295b`: file names, sizes, hashes, WAV headers and text tags read; no audio opened, analyzed or republished. The replay used only the public Git tree. Permission for identity analysis remains unresolved. |
+| 2026-12-21 | @lazarevtill, [PR #13](https://github.com/lazarevtill/pets2human/pull/13) | B01, feasibility of a human-voice-to-dog test | S02, Zenodo [10.5281/zenodo.23806945](https://doi.org/10.5281/zenodo.23806945), CC BY 4.0, which allows reuse with credit: annotations and metadata of the explored dogs analyzed, reserved eligibility counted (original code also computed onset counts internally, no primary test), session audio of explored dogs used for a label audit. Only aggregate numbers are published. S46–S50 cited, nothing reused. |
 
 ## Source ledger
 
@@ -47,11 +48,6 @@ Check consent, privacy and animal-welfare requirements separately. Keep raw reco
 | S23 | Siebert and coauthors, [dwarf goat isolation calls](https://doi.org/10.1016/j.applanim.2011.01.003) | Prior finding, cited only. |
 | S24 | Green and coauthors, [infant cries within a bout](https://doi.org/10.1111/j.1467-8624.1998.tb06187.x) | Prior finding, cited only. Abstract read. |
 | S25 | Watson and coauthors, [meerkat call bouts](https://doi.org/10.1098/rsos.241351), 2024 | Prior finding, cited only. |
-| S40 | Russo, Schild and Knörnschild, [individual information in meows and purrs](https://doi.org/10.1038/s41598-025-31536-7), 2025 | Prior finding, cited only. |
-| S41 | Sedova and coauthors, [identity in meows of captive feral cats](https://doi.org/10.1163/1568539x-bja10239), 2023 | Prior finding, cited only. Abstract read. |
-| S42 | Schalz, Meekings and Dickins, [people telling cats apart by meow](https://escholarship.org/uc/item/304034cn), 2021 | Prior finding, cited only. |
-| S43 | Prato-Previde and coauthors, [human classification of cat vocalizations](https://doi.org/10.3390/ani10122390), 2020 | Source of the one-month gap between sessions for the ten cats. Cited only. |
-| S44 | Wallington and Lighten, [recording context in acoustic re-identification](https://doi.org/10.64898/2026.10.08.757537), preprint, 2026 | Method reference, cited only. |
 | S30 | Faragó and coauthors, [dogs' reactions to vocalizations of dogs, humans and chimpanzees](https://doi.org/10.1038/s41598-026-46906-y), 2026 | Published playback results for 237 dogs with supplementary data and scripts, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). |
 | S31 | Nieuwenhuis, Forstmann and Wagenmakers, [erroneous analyses of interactions](https://doi.org/10.1038/nn.2886) | Method reference, cited only. |
 | S32 | Kroodsma, [pseudoreplication in playback experiments](https://doi.org/10.1016/S0003-3472(05)80180-0) | Method reference, cited only. |
@@ -60,7 +56,17 @@ Check consent, privacy and animal-welfare requirements separately. Keep raw reco
 | S36 | Jadoul and coauthors, [assumptions of rhythm-ratio analyses](https://doi.org/10.1111/nyas.70037) | Method reference, cited only. |
 | S37 | Huang and coauthors, [vocal sequencing in marmosets](https://doi.org/10.1101/2022.08.03.502601), preprint | Prior finding, cited only. |
 | S38 | Taylor, Reby and McComb, [dog growls in play and aggression](https://doi.org/10.1111/j.1439-0310.2009.01681.x) | Prior finding, cited only. |
+| S40 | Russo, Schild and Knörnschild, [individual information in meows and purrs](https://doi.org/10.1038/s41598-025-31536-7), 2025 | Prior finding, cited only. |
+| S41 | Sedova and coauthors, [identity in meows of captive feral cats](https://doi.org/10.1163/1568539x-bja10239), 2023 | Prior finding, cited only. Abstract read. |
+| S42 | Schalz, Meekings and Dickins, [people telling cats apart by meow](https://escholarship.org/uc/item/304034cn), 2021 | Prior finding, cited only. |
+| S43 | Prato-Previde and coauthors, [human classification of cat vocalizations](https://doi.org/10.3390/ani10122390), 2020 | Source of the one-month gap between sessions for the ten cats. Cited only. |
+| S44 | Wallington and Lighten, [recording context in acoustic re-identification](https://doi.org/10.64898/2026.10.08.757537), preprint, 2026 | Method reference, cited only. |
 | S45 | van Toor, Qazi and Paladini, [feline age prediction](https://doi.org/10.1038/s41598-025-17986-z), 2025, with a [public repository](https://github.com/aster-droide/feline-age-prediction) | Cropped meows labeled by age, cat and recording number. The [repository license](https://github.com/aster-droide/feline-age-prediction/blob/3d02295bef1500d2b2500a124596f77010181391/license) states CC BY 4.0. The consent wording and some Freesound origins leave the terms for this project's use unresolved. |
+| S46 | Demartsev and coauthors, [vocal turn-taking in meerkats](https://doi.org/10.1016/j.cub.2018.09.065), 2018 | Prior finding, cited only. |
+| S47 | Rooney, Bradshaw and Robinson, [dogs' responses to human play signals](https://doi.org/10.1006/anbe.2000.1661), 2001 | Prior finding, cited only. |
+| S48 | Mitchell, [commands as play signals in dog–human play](https://doi.org/10.1007/s10071-021-01469-5), 2021 | Prior finding, cited only. |
+| S49 | Ritwika and coauthors, [bursts in infant and caregiver voices](https://arxiv.org/abs/2505.01545), 2025 | Method reference, cited only. |
+| S50 | [Bursty child-directed speech and infant vocalizations](https://arxiv.org/abs/2603.23797), 2026 | Prior finding, cited only. |
 
 For a new use, record the exact version/checksum, auditable subset identifier, relevant
 terms, collection and annotation credits, transform and role in the test. Link reused
