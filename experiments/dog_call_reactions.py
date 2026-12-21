@@ -24,6 +24,7 @@ SHA256 = {"MOESM1_ESM.csv": "c89125df5357fd3b7d0753552dfe887254f2c2490706cdba6f3
           "MOESM4_ESM.rmd": "c748b1d74021b3d2bce776c3c6e6c644e5421dfd1da4d5c1840a1615c9337011"}
 SOURCES, CALLS = ("dog", "chimpanzee", "human", "speech"), ("distress", "agonistic", "play")
 FRIENDLY, POSITIVE = ("distress", "play"), ("play",)  # "non-hostile" and "positive" in the paper
+GROUPS = {"dog": (19, 20, 20), "chimpanzee": (19, 19, 20), "human": (21, 20, 20), "speech": (18, 21, 20)}
 SIZES = {"dog": (39, 20), "chimpanzee": (39, 19), "human": (41, 20), "speech": (38, 21)}  # Table 4
 
 
@@ -157,8 +158,16 @@ def show(x):
                                 parse_constant=str), indent=1))
 
 
+def require_groups(dogs):
+    """Refuse a table whose 12 groups differ from the paper's Table 4, in the order of CALLS."""
+    found = {s: tuple(sum((d["source"], d["call"]) == (s, c) for d in dogs) for c in CALLS) for s in SOURCES}
+    if found != GROUPS:
+        raise ValueError("group sizes differ from the published Table 4")
+
+
 def run(folder):
     dogs = load(folder)
+    require_groups(dogs)
     base = tables(dogs)
     ours, rest = (pooled([s for s in base if s[0] is flag]) for flag in (True, False))
     published = [round(odds_ratio(*t), 2) for t in (ours, rest)] + [ours[1] + ours[3], rest[1] + rest[3]]

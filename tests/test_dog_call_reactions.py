@@ -44,6 +44,13 @@ class DogCallReactions(unittest.TestCase):
         self.assertGreater(out["ratio"], 1)
         self.assertEqual(out["p_two_sided"] <= 0.05, out["ci95"][0] > 1)
 
+    def test_changed_group_sizes_are_refused(self):
+        dogs = [{"source": s, "call": c} for s, sizes in r.GROUPS.items()
+                for c, n in zip(r.CALLS, sizes) for _ in range(n)]
+        r.require_groups(dogs)
+        with self.assertRaisesRegex(ValueError, "Table 4"):
+            r.require_groups(dogs[1:])
+
     def test_verdict(self):
         self.assertEqual(r.verdict(0.2, 9.0), "inconclusive")
         self.assertEqual(r.verdict(0.004, 9.0), "supported within scope")

@@ -236,13 +236,16 @@ p is below 0.01, so it survives Holm correction across the five tests whatever t
 Check 4 is why the claim stops at these recordings. Every dog in a group heard the same calls, and
 three comparison sources are too few to show that dog calls in general do this.
 
+**Input check added after scoring.** Following the [maintainer's review of PR #1](https://github.com/lazarevtill/pets2human/pull/1),
+the runner now also stops unless all 12 group sizes match the paper's Table 4; it already checked the files' SHA-256. The scoring code and the decision rule are unchanged, and a rerun gives the same output.
+
 ### Independent replay
 
 A separate Claude agent rebuilt the test from the plan and saved its numbers before opening the
 harness or the result. Every number matches. Logistic models agree (ratio 12.3; with Firth's
-correction 11.0, p = 0.0007). It found one departure: the harness compares only the two study
+correction 11.0, p = 0.0007). It found one departure: the scored harness compared only the two study
 totals with the paper, not all 12 group sizes as the plan promises. The checker compared those, and
-they match. Its [scripts](../../experiments/dog_call_reactions_check) are kept as they ran, with fixed
+they match; the harness now does too. Its [scripts](../../experiments/dog_call_reactions_check) are kept as they ran, with fixed
 container paths. This is a replay of one published table, not a replication on new dogs.
 
 ### Corrections and post hoc challenges
