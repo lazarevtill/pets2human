@@ -53,6 +53,39 @@ class FrozenModelTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "columns"):
             c.manifest(self.dir / "cols.csv")
 
+    def test_ineligible_rows_cannot_create_a_sixteenth_home(self):
+        rows = [(f"{h}-{i}.wav", f"home{h}", f"cat{h}", "BFI"[i % 3]) for h in range(16) for i in range(10)]
+        path = self.dir / "m.csv"
+        for last, reason in [(rows[-2], "duplicate clip"), (("./15-8.wav", "home15", "cat15", "I"), "duplicate clip"),
+                             (("a.wav", "home15", "cat0", "B"), "one home"),
+                             (("a.wav", " ", "cat15", "B"), "complete fields"),
+                             (("a.wav", "home15", "", "B"), "complete fields"),
+                             (("", "home15", "cat15", "B"), "complete fields"),
+                             (("a.wav", "home15", "cat15"), "complete fields"),
+                             (("../a.wav", "home15", "cat15", "B"), "relative path")]:
+            write_manifest(path, rows[:-1] + [last])
+            with self.subTest(last=last), self.assertRaisesRegex(ValueError, reason):
+                c.manifest(path)
+
+    def test_tied_home_order_is_stable(self):
+        rows = [{"home": h, "situation": "F"} for h in ("h2", "h1", "h3", "h3")]
+        for order in (rows, rows[::-1]):
+            self.assertEqual(c.home_order(order), ["h3", "h1", "h2"])
+
+    def test_copies_and_outside_files_stop_before_fitting(self):
+        train, new = self.dir / "train", self.dir / "new"
+        train.mkdir()
+        new.mkdir()
+        rng = np.random.default_rng(3)
+        clip(train / "a.wav", "I", rng)
+        clip(new / "b.wav", "B", rng)
+        shutil.copyfile(train / "a.wav", new / "copy.wav")
+        shutil.copyfile(new / "b.wav", new / "repeat.wav")
+        (new / "outside.wav").symlink_to(train / "a.wav")
+        for name, reason in [("copy.wav", "overlap"), ("repeat.wav", "repeated"), ("outside.wav", "inside")]:
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, reason):
+                c.check_recordings(train, new, [{"clip": "b.wav"}, {"clip": name}])
+
     def test_verdict_follows_the_per_home_interval(self):
         rng = np.random.default_rng(1)
         y, home = np.tile([0, 1, 2], 160), np.repeat(np.arange(16), 30)

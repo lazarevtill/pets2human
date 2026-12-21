@@ -63,7 +63,7 @@ situations are not known to include these three.
 
 **Stop.** One scoring run per new collection. Until one exists, only a synthetic smoke test is run.
 
-## Synthetic smoke test · 2026-12-22 (code at this PR's head)
+## Initial synthetic smoke test · 2026-12-22 (before the admission checks below)
 
 No result about cats. Synthetic clips only check that the script runs and does not invent an advantage.
 
@@ -71,8 +71,28 @@ No result about cats. Synthetic clips only check that the script runs and does n
   in both directions on planted guesses; and a full run on synthetic clips with a tone in the core, with CatMeows' admission check
   replaced. There both versions call the meow "supported".
 - **Full run with the real training data.** Trained on the 439 CatMeows clips, scored on 16 synthetic homes of 12 tone clips each.
-  The models never heard such sounds, and both versions were inconclusive at chance level (mean advantage −0.005 and +0.031). The
+  Both versions were inconclusive at chance level (mean advantage −0.005 and +0.031). The
   run took 5 seconds. Its output was not kept, and the synthetic clips were deleted.
+
+## Admission checks added after review · 2026-12-22
+
+[Review](https://github.com/lazarevtill/pets2human/pull/26#issuecomment-7930791351) identified that repeated
+rows could make a nine-clip home appear eligible. The manifest must use distinct relative clip paths within
+the new collection and complete fields without surrounding whitespace. Give each cat a pseudonym unique
+across homes so the secondary analysis cannot pool two homes. Keep all codes and the manifest private.
+The holder must resolve any conflict against the original records before running the test.
+
+Before fitting, the script compares the PCM samples of every retained clip with the other retained clips
+and with CatMeows. Exact copies under other filenames stop the run. This cannot detect edited recordings
+or establish that the cats and households are new. The data holder must verify provenance and permission
+independently. Only share counts after checking the terms and reidentification risk of small groups.
+Ties in household size and label counts are broken by private home code for reproducible bootstrap draws.
+The codes and sample digests stay local.
+
+Codex ran all six tests with synthetic inputs. Repeated rows, missing IDs, a cat code shared by two homes,
+paths outside the collection and duplicate samples all stopped the run. Tied homes kept a stable order
+and the planted signal was recovered. No new collection was opened or scored. The model, outcomes,
+minimum sample and decision rule are unchanged.
 
 **Limits**
 
@@ -97,7 +117,8 @@ learned here, and whether to ask anyone for recordings is the maintainer's decis
 
 ```sh
 python3.13 -m venv env && env/bin/pip install -r experiments/c01_requirements.txt
-env/bin/python -m unittest tests.test_c01_frozen_model
+env/bin/python -m unittest discover -s tests -p test_c01_frozen_model.py
+# Only after the data and permissions above are verified
 env/bin/python -m experiments.c01_frozen_model CATMEOWS_WAVS NEW_WAVS MANIFEST.csv
 ```
 
@@ -108,5 +129,5 @@ checks them against C01's digest. It prints aggregate JSON only.
 
 - **Track and PR:** C01, [PR #26](https://github.com/lazarevtill/pets2human/pull/26). Parent: [PR #1](https://github.com/lazarevtill/pets2human/pull/1);
   sizes from [PR #24](https://github.com/lazarevtill/pets2human/pull/24).
-- **Roles:** Claude Code (Opus 5.5) for @lazarevtill wrote the plan and code. A data holder would run it and share the output.
+- **Roles:** Claude Code (Opus 5.5) for @lazarevtill wrote the plan and code. Codex addressed the admission review and ran synthetic checks. A data holder would verify eligibility and run it locally.
 - **Open:** recordings from at least 16 new homes that meet the list above, and terms that allow this use.

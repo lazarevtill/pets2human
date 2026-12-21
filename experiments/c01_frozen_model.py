@@ -5,12 +5,15 @@ Frozen plan: research/runs/2026-12-22-c01-frozen-model.md
 
 MANIFEST.csv has the columns clip, home, cat and situation (B, F or I). Clips are cut like CatMeows:
 one vocalization with 0.5 s before and after, mono 16-bit PCM WAV at 8 kHz. Run it where the new
-recordings are kept: the printed JSON is aggregate only, so it is all that needs to leave.
+recordings are kept. Use globally unique cat codes and relative clip paths. Check independent
+provenance and permission before running, and review the aggregate output before sharing.
 """
 
 import csv
+import hashlib
 import json
 import sys
+import wave
 from collections import Counter
 from math import sqrt
 from pathlib import Path
@@ -48,6 +51,18 @@ def manifest(path):
         if reader.fieldnames != COLUMNS:
             raise ValueError(f"manifest columns must be {COLUMNS}")
         rows = list(reader)
+    seen, cat_home = set(), {}
+    for row in rows:
+        if None in row or any(not v or not v.strip() or v != v.strip() for v in row.values()):
+            raise ValueError("expected complete fields without surrounding whitespace")
+        clip = Path(row["clip"])
+        if clip.is_absolute() or ".." in clip.parts or not clip.name:
+            raise ValueError("clip must be a relative path inside the new collection")
+        if clip in seen:
+            raise ValueError("duplicate clip in manifest")
+        seen.add(clip)
+        if cat_home.setdefault(row["cat"], row["home"]) != row["home"]:
+            raise ValueError("each cat code must belong to exactly one home")
     if any(r["situation"] not in LABELS for r in rows):
         raise ValueError("situation must be B, F or I")
     clips = Counter(r["home"] for r in rows)
@@ -56,6 +71,32 @@ def manifest(path):
     if homes < MIN_HOMES:
         raise ValueError(f"{homes} homes have {MIN_CLIPS} or more clips; the plan needs {MIN_HOMES}")
     return kept, len(clips) - homes
+
+
+def check_recordings(catmeows, folder, rows):
+    """Reject identical PCM samples, including renamed copies with different WAV metadata."""
+    def fingerprint(path):
+        with wave.open(str(path), "rb") as audio:
+            return hashlib.sha256(audio.readframes(audio.getnframes())).digest()
+
+    seen = {fingerprint(path) for path in Path(catmeows).glob("*.wav")}
+    root = Path(folder).resolve()
+    for row in rows:
+        path = (root / row["clip"]).resolve()
+        if not path.is_relative_to(root) or not path.is_file():
+            raise ValueError("expected an existing clip inside the new collection")
+        digest = fingerprint(path)
+        if digest in seen:
+            raise ValueError("repeated audio or overlap with CatMeows")
+        seen.add(digest)
+
+
+def home_order(rows):
+    """Keep C01's support ordering. Break ties deterministically before bootstrap draws."""
+    counts = {}
+    for r in rows:
+        counts.setdefault(r["home"], Counter())[r["situation"]] += 1
+    return sorted(counts, key=lambda h: (-counts[h].total(), *(-counts[h][c] for c in LABELS), h))
 
 
 def evaluate(vocal, background, y, home):
@@ -84,13 +125,13 @@ def features(folder, names):
 
 
 def run(catmeows, folder, path):
+    new, dropped = manifest(path)
     rows, _ = admit(catmeows)
+    check_recordings(catmeows, folder, new)
     train_y, train_cat = np.array([LABELS.index(r[1]) for r in rows]), np.array([r[3][0] for r in rows])
     train = features(catmeows, [r[0] for r in rows])
-    new, dropped = manifest(path)
     y, cat = np.array([LABELS.index(r["situation"]) for r in new]), np.array([r["cat"] for r in new])
-    count = {h: Counter(r["situation"] for r in new if r["home"] == h) for h in {r["home"] for r in new}}
-    order = sorted(count, key=lambda h: (-count[h].total(), *(-count[h][c] for c in LABELS)))
+    order = home_order(new)
     home = np.array([order.index(r["home"]) for r in new])
     test = features(folder, [r["clip"] for r in new])
     out = {"homes": len(order), "clips": len(new), "homes_dropped_under_10_clips": dropped,

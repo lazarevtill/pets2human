@@ -150,7 +150,8 @@ points at the call.
 ### Correction to the plan
 
 The plan says an upper end below 0.05 "rules out a response to 1 call in 20 or more". **That is
-wrong.** The checker found it, and a rerun with the frozen harness confirms it. Below, one dog's calls
+wrong.** The checker found it, and simulations with the frozen harness confirm it. They use 100 slides
+per run, as the plan's known-truth runs did, instead of the scored run's 1,000. Below, one dog's calls
 are paired with another dog's human, so no response is possible, and replies are then planted:
 
 | Planted reply | Contradicted | Inconclusive | Supported |
@@ -183,12 +184,14 @@ Chosen by the checker after its replay. They cannot change the verdict.
   short, or people may wait for the dog to stop. These annotations cannot tell which. The slide
   correction removes that dependence and so cannot fix it.
 - **Missed overlap would weaken the test further.** In the checker's simulations with 60% of human
-  sounds during calls lost, "contradicted" still comes up in 72% of 50 runs with a reply to 1 call in 10,
-  and in 12% with 1 in 5.
+  sounds during calls lost, "contradicted" still comes up in 36 of 50 runs with a reply to 1 call in 10,
+  and in 5 of 50 with 1 in 5. These use 100 slides and 1,000 date resamples per run.
 - **The drop below zero may come from that.** Counting only steps without dog sound, the gain is 0.9
   points (−1.7 to 3.5).
 - **The drop is not robust.** An interval suited to 9 dates is −7.5 to 1.0. With 15 s blocks or 1.5 s of
   silence the interval includes 0. No single dog or date drives the sign.
+- **One session's reviewed labels stop 142 s before its recording ends**, while the first annotation layer goes on. Found later, in
+  [PR #16](https://github.com/lazarevtill/pets2human/pull/16). This run read that stretch as silence. Without it the gain is −3.4 points (−6.8 to −0.2) and the verdict is the same.
 - **No variant finds a response.** Among 19 other settings, only calls of 0.5 s or less gave a positive gain
   (5.4 points, −0.3 to 11.5; 6 dogs). A human sound can itself shorten a call, so that split partly
   selects on the outcome.
@@ -239,9 +242,45 @@ The harness stops if either file is not the pinned release. Output was byte-iden
 3.13 and 3.15, SHA-256 `c3d40181a1b7dec8445c831103d362ee3e163d5d97c9007592c1ad6b23b481df`. The
 known-truth table uses seeds 1 and 2 with 24 runs each for shares 0, 0.05, 0.1 and 0.2.
 
+To repeat the primary estimate without the stretch that has no reviewed labels:
+
+```sh
+python3 - "$work" <<'EOF'
+import sys
+from pathlib import Path
+from experiments import b01_human_response as b01
+sessions = b01.load(Path(sys.argv[1]))
+for s in sessions:
+    labeled = (s["human"] | s["dog_bits"]).bit_length()
+    if s["n"] - labeled > 1000:  # 100 ms steps; true for one session
+        s["n"] = labeled
+print(b01.estimate(sessions, draws=1000)[1])  # gain -0.0336, interval -0.0679 to -0.0021
+EOF
+```
+
 The other files in [the check folder](../../experiments/b01_human_response_check) are the checker's
-scripts exactly as they ran, with fixed paths: put them in `/tmp/claude-501/checker/code` and the two
-data files in `/tmp/claude-501/checker/data`.
+scripts exactly as they ran. They read the two data files from a folder `data` next to their own folder, as set up
+below. Only `replay.py` also needs a fixed folder, `/tmp/claude-501/checker`, where it writes its output.
+
+The counts 36 of 50 and 5 of 50 above come from `ch_plant.py`, in two runs of 25 simulated worlds each. It also needs no packages. Continuing in the same shell:
+
+```sh
+mkdir -p "$work/checker/data"
+cp -R experiments/b01_human_response_check "$work/checker/code"
+cp "$work/04" "$work/05" "$work/checker/data"
+cd "$work/checker/code"
+# added replies, share of overlapping speech lost, worlds, seed
+python3 ch_plant.py 0.1 0.6 25 1  # contradicted 0.68 = 17
+python3 ch_plant.py 0.1 0.6 25 2  # contradicted 0.76 = 19; together 36 of 50
+python3 ch_plant.py 0.2 0.6 25 1  # contradicted 0.12 = 3
+python3 ch_plant.py 0.2 0.6 25 2  # contradicted 0.08 = 2; together 5 of 50
+```
+
+### Maintainer replay · [PR #15](https://github.com/lazarevtill/pets2human/pull/15)
+
+Codex reran the four commands on Python 3.13 using the same two pinned tables. The comments for the
+20% case originally assigned the two counts to the opposite seeds. The corrected total remains 5 of 50.
+The 10% case remains 36 of 50. This checks the simulated control on existing material. It adds no new dogs.
 
 ## Handoffs and track record
 

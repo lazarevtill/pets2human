@@ -55,3 +55,5 @@ with a permitted alternative, a source audit or a synthetic check.
   Access and rights to the underlying corpus require separate evidence.
 
 Do not commit sourced audio, video, identifying metadata, private manifests or credentials. Record source URL, license, version, digest, rights and transformation notes privately for approved data. Public results use aggregate counts and reproducible code, not private records. Repository licensing does not change dataset terms.
+
+The reviewed annotations of Cuaya et al. are an edited copy of their first pass. Under a rule of 100 ms at both edges, the two [agree on 221 of 857 pants](../research/runs/2026-12-21-d01-annotation-agreement.md) from 12 dogs. Treat pant edges and pant counts as approximate. In one session the reviewed layer stops 142 s before the recording ends although the first pass continues, so compare the last reviewed time with the session length before reading silence as "no dog sound".
