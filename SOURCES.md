@@ -22,6 +22,7 @@ Check consent, privacy and animal-welfare requirements separately. Keep raw reco
 | 2026-12-21 | @lazarevtill, [PR #8](https://github.com/lazarevtill/pets2human/pull/8) | T-8, meow length and call order | S03 v1.0.2 `dataset.zip` (MD5 `b5fa911bcd6514e39dfef6876f747df4`) and `extras.zip` (MD5 `7663bb5e1de2c808beeb202a52dc99ab`): 395 clips scored, uncut audio used to check order. Zenodo record CC BY-NC 4.0, which allows this non-commercial use with credit; only aggregate numbers are published. S20–S25 cited for prior findings, no text or data reused. |
 | 2026-12-21 | @lazarevtill, [PR #9](https://github.com/lazarevtill/pets2human/pull/9) | T-9, cat identity across sessions | S03 v1.0.2 `dataset.zip` (MD5 `b5fa911bcd6514e39dfef6876f747df4`): 187 clips scored, 252 for scaling only. Zenodo record CC BY-NC 4.0, which allows this non-commercial use with credit; only aggregate numbers are published. S40–S44 cited, nothing reused. MeowSense and Stowell and coauthors are cited in the run record and credited in [PR #1](https://github.com/lazarevtill/pets2human/pull/1). |
 | 2026-12-21 | @lazarevtill, [PR #10](https://github.com/lazarevtill/pets2human/pull/10) | B01, reanalysis of published playback trials | S30 supplementary files 1, 3 and 4 (SHA-256 in the run record), CC BY 4.0, which allows reuse with credit. 237 trials reduced to counts; the table lists dogs' names and stays outside Git. S31–S33 cited for method and prior findings. No sounds were played or fetched. |
+| 2026-12-21 | @lazarevtill, [PR #7](https://github.com/lazarevtill/pets2human/pull/7) | B01, human response during play | [S02](#s02-dog-play-pant) files 04 and 05 (MD5 in the [run record](research/runs/2026-12-21-b01-play-human-response.md)), CC BY 4.0, which allows reuse with credit. Interval times and labels were reduced to aggregate counts. No audio or video was fetched, and no dog codes, names or dates are published. |
 
 ## Source ledger
 
@@ -79,3 +80,6 @@ used files 03, 04, 05 and 07 (digests in the plan). We averaged channels, ranked
 frame energies, matched proposals to reviewed intervals and summarized errors
 by dog and recording date. No fitting, video use, source-file redistribution
 or release of identifying fields. The source retains its own license.
+
+[B01 play sessions](research/runs/2026-12-21-b01-play-human-response.md) used files 04 and 05 only: annotated
+intervals were placed on a 100 ms grid and compared by dog and recording date.

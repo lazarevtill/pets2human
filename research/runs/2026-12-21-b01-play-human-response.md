@@ -1,6 +1,8 @@
 # Run: B01 · does a dog's call make a human sound more likely in the next two seconds of play?
 
-- Status: **proposed** (plan frozen before scoring)
+- Status: **contradicted under the frozen rule** (plan frozen in `9cef35a`, scored once). Read it as
+  "no response found", not "no response exists": the rule turned out to be too lenient, see
+  [the correction](#correction-to-the-plan)
 - Species and scope: dogs; one lab; dog–human play; the recipient is a human
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
   (Opus 5.5) acts as data steward and analyst; a separately started agent checks the result
@@ -113,3 +115,139 @@ independent replay.
 independently labeled. "Human" does not say who spoke; a researcher was in the room. Caregivers
 were asked to be quiet at first and to encourage dogs that did not play. Silent responses such as
 movement or touch are invisible here. The authors note that pants may reflect exertion.
+
+## Results
+
+Scored once from a clean checkout of `9cef35a`. [Aggregate output](2026-12-21-b01-play-human-response.json).
+
+**In these sessions, annotated human sounds were not more likely 0.2 to 2.1 s after a dog began to
+call than at matched moments.**
+
+| Dogs weighted equally | Cues / dogs / dates | Human sound follows | At matched moments | Corrected gain | 95% interval |
+| --- | --- | --- | --- | --- | --- |
+| At the call | 411 / 15 / 9 | 8.4% | 10.6% | **−3.3 points** | −6.6 to −0.2 |
+| Just before the call (control) | 186 / 12 / 9 | 13.8% | 14.3% | −0.5 points | −3.7 to 3.3 |
+| Call minus control | 12 dogs | | | −2.6 points | −5.9 to 1.1 |
+
+Cues count every dog; rates and gains use the dogs with at least 5. The gain also removes the offset,
+which was 1.2 points at the call.
+
+- None of the conditions for "supported" holds. The one-sided p is 0.99, and the gain stays negative
+  without the dog (−3.7) or the date (−3.6) with the most cues.
+- The interval ends below 5 points, which is the frozen falsifier.
+
+| Check fixed in the plan | Cues / dogs | Corrected gain, points (95% interval) |
+| --- | --- | --- |
+| Window ends at 1.1 s | 411 / 15 | −2.7 (−4.6 to −1.2) |
+| Window ends at 4.1 s | 411 / 15 | −5.7 (−10.4 to −1.7) |
+| 60 s blocks | 461 / 15 | −4.0 (−8.0 to 0.1) |
+| Pant cues only | 344 / 15 | −3.1 (−7.0 to 0.9) |
+| Other calls only | 67 / 5 | −4.3 (−9.6 to 3.7) |
+| First annotation layer | 474 / 17 | −1.8 (−3.6 to −0.1) |
+
+### Correction to the plan
+
+The plan says an upper end below 0.05 "rules out a response to 1 call in 20 or more". **That is
+wrong.** The checker found it, and a rerun with the frozen harness confirms it. Below, one dog's calls
+are paired with another dog's human, so no response is possible, and replies are then planted:
+
+| Planted reply | Contradicted | Inconclusive | Supported |
+| --- | --- | --- | --- |
+| None | 39 of 48 | 9 | 0 |
+| 1 call in 20 | **26 of 48** | 19 | 3 |
+| 1 call in 10 | 5 of 48 | 26 | 17 |
+| 1 call in 5 | 0 of 48 | 9 | 39 |
+
+So the verdict counts against a frequent spoken reply, about 1 call in 5. It cannot exclude a
+reply to 1 call in 20, and only weakly speaks against 1 in 10. The plan's known-truth runs reported how
+often a real reply is "supported", but not how often it is wrongly "contradicted".
+
+### Independent replay
+
+A separate Claude agent wrote its own implementation from the plan text. It was given only the plan
+and the data, and reports that it opened neither the harness nor this result. At the call every count agrees: 404 cues from dogs with at least 5, 43 followed
+by a human sound, matched sum 47.489. Its gain is −3.3 points (−6.5 to −0.2) with the same verdict. In
+the control, cues and answers agree and the matched sums differ slightly (26.12 and 26.15), because it
+left all control cues out of the pool rather than only the current one. This is a second
+implementation on the same annotations by another AI agent, not a replication on new dogs.
+
+### Post hoc challenges
+
+Chosen by the checker after its replay. They cannot change the verdict.
+
+- **Human sounds are scarce while the dog is audible: the strongest rival.** 181 human sounds start
+  inside a call, against 268 (95% 247 to 291) when dog tracks are slid. At cues, dog sound fills
+  66% of the response window. Annotators may miss overlapping speech, a human sound may cut a call
+  short, or people may wait for the dog to stop. These annotations cannot tell which. The slide
+  correction removes that dependence and so cannot fix it.
+- **Missed overlap would weaken the test further.** In the checker's simulations with 60% of human
+  sounds during calls lost, "contradicted" still comes up in 72% of 50 runs with a reply to 1 call in 10,
+  and in 12% with 1 in 5.
+- **The drop below zero may come from that.** Counting only steps without dog sound, the gain is 0.9
+  points (−1.7 to 3.5).
+- **The drop is not robust.** An interval suited to 9 dates is −7.5 to 1.0. With 15 s blocks or 1.5 s of
+  silence the interval includes 0. No single dog or date drives the sign.
+- **No variant finds a response.** Among 19 other settings, only calls of 0.5 s or less gave a positive gain
+  (5.4 points, −0.3 to 11.5; 6 dogs). A human sound can itself shorten a call, so that split partly
+  selects on the outcome.
+
+## Conclusion
+
+In 15 young dogs at one lab, annotated human sounds were not more likely in the two seconds after a
+call began. A frequent spoken reply is unlikely here; a rare one, or one hidden under the
+dog's own sound, remains possible.
+
+This does not show that people ignore their dogs, or that calls quiet people. For the
+[translator goal](../../README.md), it means these annotations give no support for wording such as "your
+dog's call asks for an answer". It differs from the [playback reanalysis](2026-12-21-dog-call-reactions.md)
+on the same track, where the listeners were dogs.
+
+**Remaining confounds and limits**
+
+- Caregivers were asked to make little noise, so few spoken replies could be expected. Movement, touch
+  and gaze are not annotated.
+- One annotator labeled both parties, and "Human" does not separate the caregiver from the researcher.
+- Nine dates are few, one lab is one setting, and most cues are pants, which may reflect exertion.
+- The before-call control uses fewer, more isolated calls, so it is not a perfect twin of the main
+  estimate. It did not decide this verdict.
+
+**One next discriminating test.** On the existing audio, have someone who cannot see the dog labels
+re-annotate human speech in the cue and matched windows, then run this harness unchanged. If the
+shortfall during calls disappears, missed overlap explains it; if it stays, people really do wait.
+
+## Reproduce
+
+No packages are needed. The scoring run takes 6 seconds. From the repository root:
+
+```sh
+work=$(mktemp -d)
+base=https://zenodo.org/api/records/23806945/files
+curl -fsSL "$base/04%20Annotations.zip/content" -o "$work/04"
+curl -fsSL "$base/05%20Metadata.csv/content" -o "$work/05"
+python3 -m unittest discover -s tests -p 'test_b01_human_response.py'
+python3 -m experiments.b01_human_response "$work" > "$work/result.json"
+diff research/runs/2026-12-21-b01-play-human-response.json "$work/result.json"
+python3 -m experiments.b01_human_response_check.known_truth "$work" 0.05 1 24
+```
+
+The harness stops if either file is not the pinned release. Output was byte-identical on Python 3.11,
+3.13 and 3.15, SHA-256 `c3d40181a1b7dec8445c831103d362ee3e163d5d97c9007592c1ad6b23b481df`. The
+known-truth table uses seeds 1 and 2 with 24 runs each for shares 0, 0.05, 0.1 and 0.2.
+
+The other files in [the check folder](../../experiments/b01_human_response_check) are the checker's
+scripts exactly as they ran, with fixed paths: put them in `/tmp/claude-501/checker/code` and the two
+data files in `/tmp/claude-501/checker/data`.
+
+## Handoffs and track record
+
+- Track B01; parent: [recipient response](../../theories/current/recipient-response.md); plan commit
+  `9cef35a`; [PR #7](https://github.com/lazarevtill/pets2human/pull/7). The plan text is unchanged since
+  freezing; only the status line was updated.
+- Track owner: @lazarevtill. Data steward and analyst: Claude Code (Opus 5.5), one agent in both roles.
+  Checker: a second Claude agent, started before scoring and never shown the result.
+- Steward output: terms, checksums, label and coverage audit. Analyst output: harness, tests, aggregate
+  JSON, known-truth runs. Checker output: blind replay, challenges, the correction above.
+- Unresolved: no human has checked the annotations against the audio, and there is no fresh-data
+  replication. These dogs are spent for this question.
+- Records: [log](../../LOG.md), [sources](../../SOURCES.md), [discovery review](../../DISCOVERY_REVIEWS.md).
+  Proposed discovery impact: none.

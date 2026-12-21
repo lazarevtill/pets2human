@@ -7,3 +7,8 @@ plus the vocal cue. Require a plausible cue arrival, independent source and reci
 assignment, documented coverage and no already-started response. Use a matched
 time-shift or another appropriate control. If these data are absent, the question
 remains open; do not create recordings by provoking or playing sounds to animals.
+
+**Tests so far.** A [playback reanalysis](../../research/runs/2026-12-21-dog-call-reactions.md) with dogs as
+listeners, and [one test in natural play](../../research/runs/2026-12-21-b01-play-human-response.md) with
+humans as listeners, which found no increase in human sounds after a call. The track stays open for
+independently annotated recordings and for responses other than sound.
