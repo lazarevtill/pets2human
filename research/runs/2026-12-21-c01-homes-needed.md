@@ -70,6 +70,11 @@ that the answer depends on the pipeline. The spread of *d* over homes has not be
 points. Sixteen homes would find it 29% of the time, so the claim is contradicted.** In C01 the difference between
 the two arms varied widely from home to home: the standard deviation was 0.26 (0.18 to 0.46).
 
+**All these figures treat the 11 home scores as independent, and they are not.** Each score came from a model trained on the
+other ten homes, so any two of those models share nine training homes. Neither the *t* test nor the resampling below models how
+the scores would move if the models were trained on other homes. Read 57 as an estimate that takes C01's models as given, and
+29 to 171 as a range under that assumption, not as a calibrated planning interval.
+
 | New homes | Chance of finding a 10-point advantage | Smallest advantage found 80% of the time |
 | ---: | ---: | ---: |
 | 11 (C01; the audit's floor for its repeat) | 21% | 25 points |
@@ -103,6 +108,8 @@ plan was frozen, and that version was chosen after C01's result, so its small sp
 ### Limits
 
 - **A planning figure from 11 homes.** The interval is wide, and even its lower end assumes a bell-shaped spread.
+- **Overlapping training homes.** The 11 scores are treated as independent although their models share training data. Retraining
+  variability is not in any figure above, so the true uncertainty could be larger.
 - **It belongs to C01's pipeline and recordings.** A steadier model or more even recordings could need fewer homes.
 - **The plan joined two tests.** The audit asks for 16 homes for the *abstention* test, which compares something else, and only 11
   for the repeat of C01. The conclusion for the repeat is therefore stronger than the claim: 11 homes have a 21% chance. Nothing
