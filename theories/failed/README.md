@@ -14,7 +14,8 @@ test labeled as such; inability to run a test does not disprove the theory.
   [S03 comparison and controls](../../research/runs/2026-12-21-cat-call-order.md) ·
   [PR #8](https://github.com/lazarevtill/pets2human/pull/8)
 - **T-11, a large effect of changing tempo on the next dog sound type.**
-  After matching sound sequences and overall tempo, the mean AUC was 0.507
+  Within each dog, session and sequence of three sound types, the timing ratio
+  distinguished switches from repeats with a weighted mean AUC of 0.507
   (95% interval 0.446 to 0.549) in 10 of 12 reserved dogs, near chance (0.5).
   The interval met the planned 0.40–0.60 criterion. Smaller effects and differences
   between dogs remain inconclusive. The annotations often group many breaths into one pant bout.
