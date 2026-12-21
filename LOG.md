@@ -20,6 +20,7 @@ can run an independently scoped attempt; link the overlapping work.
 | 2026-12-21 | Setup; repository launch | Establish tracks, roles and contribution workflow | Infrastructure only; no scientific result | See source ledger | Claim one test with a draft PR |
 
 | 2026-12-21 | Docs; @lazarevtill; [PR #2](https://github.com/lazarevtill/pets2human/pull/2) | Specify lawful reuse and attribution | Documentation only; no scientific result | S07 | Maintainer review |
+| 2026-12-21 | B01 listener reactions, @lazarevtill, [PR #10](https://github.com/lazarevtill/pets2human/pull/10) | Does call type change a listening dog's first move more for dog calls than for human and chimpanzee calls? | [Supported for these recordings](research/runs/2026-12-21-dog-call-reactions.md); reanalysis, answer foreseeable: ratio of odds ratios 11.4 (2.2 to 68), p = 0.0019, 231 dogs that moved. One recording set per source: p = 0.08 | S30–S33 | Same contrast where dogs hear different recordings, with noisiness measured |
 
 Append contribution rows; don't replace failed results with later successes. Keep the
 track status and owner current. When revising the same PR, update its linked entry

@@ -18,6 +18,7 @@ Check consent, privacy and animal-welfare requirements separately. Keep raw reco
 | 2026-12-21 | Repository setup | Track scoping only | S01–S05 cited for feasibility; no recordings fetched or tested. S06 informed repository workflow. |
 
 | 2026-12-21 | @lazarevtill · [PR #2](https://github.com/lazarevtill/pets2human/pull/2) | Source-use policy | S07 informs attribution fields; no new animal recordings used. |
+| 2026-12-21 | @lazarevtill, [PR #10](https://github.com/lazarevtill/pets2human/pull/10) | B01, reanalysis of published playback trials | S30 supplementary files 1, 3 and 4 (SHA-256 in the run record), CC BY 4.0, which allows reuse with credit. 237 trials reduced to counts; the table lists dogs' names and stays outside Git. S31–S33 cited for method and prior findings. No sounds were played or fetched. |
 
 ## Source ledger
 
@@ -31,6 +32,10 @@ Check consent, privacy and animal-welfare requirements separately. Keep raw reco
 | S06 | DenisSergeevitch and contributors, [whales2human](https://github.com/DenisSergeevitch/whales2human) | Reference for the task queue, source and discovery records, and contributor/maintainer sequence. No whale recordings or results reused. |
 
 | S07 | Creative Commons community, [Creative Commons attribution guidance](https://wiki.creativecommons.org/wiki/Recommended_practices_for_attribution) | Reference for source, creator, license and modification notices; no text or media republished. |
+| S30 | Faragó and coauthors, [dogs' reactions to vocalizations of dogs, humans and chimpanzees](https://doi.org/10.1038/s41598-026-46906-y), 2026 | Published playback results for 237 dogs with supplementary data and scripts, CC BY 4.0. |
+| S31 | Nieuwenhuis, Forstmann and Wagenmakers, [erroneous analyses of interactions](https://doi.org/10.1038/nn.2886) | Method reference, cited only. |
+| S32 | Kroodsma, [pseudoreplication in playback experiments](https://doi.org/10.1016/S0003-3472(05)80180-0) | Method reference, cited only. |
+| S33 | Huber and coauthors, [dogs' responses to human and dog emotional sounds](https://doi.org/10.1007/s10071-017-1092-8) | Prior finding, cited only. |
 
 For a new use, record the exact version/checksum, auditable subset identifier, relevant
 terms, collection and annotation credits, transform and role in the test. Link reused

@@ -1,6 +1,6 @@
 # Run: B01 · does call type move a listening dog more when the caller is a dog?
 
-- Status: **proposed** (plan frozen; nothing scored)
+- Status: **supported within scope, for these recordings** (reanalysis, answer foreseeable; plan frozen in `ed29688`, scored once)
 - Species and scope: dogs as listeners; one published playback study, reanalyzed. This project
   plays no sounds to animals.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
@@ -202,12 +202,79 @@ python -m experiments.dog_call_reactions --simulate
 python -m experiments.dog_call_reactions SUPPLEMENT_DIR
 ```
 
+## Results
+
+Scored once from a clean export of `ed29688`. [Aggregate output](2026-12-21-dog-call-reactions.json).
+Everything above this heading is the frozen plan; only the status line has changed.
+
+**Verdict under the frozen rule: supported within scope, for these recordings.** The call-type
+effect on dogs' first moves was larger for dog calls than for the three other sources combined.
+
+| First move toward the speaker | Agonistic | Distress and play |
+| --- | --- | --- |
+| Dog calls | 8 of 19 | 33 of 38 |
+| Human, speech and chimpanzee calls | 44 of 59 | 79 of 115 |
+
+| Quantity | Estimate | 95% interval | p |
+| --- | --- | --- | --- |
+| **Ratio of odds ratios (primary)** | 11.4 | 2.2 to 68 | 0.0019 |
+| Difference in approach rate, dog calls | 45 points | 19 to 65 | – |
+| Same difference, other calls | −6 points | −19 to 9 | – |
+| Gap between those two | 51 points | 21 to 75 | – |
+
+p is below 0.01, so it survives Holm correction across the five tests whatever the others show.
+
+| Check | Ratio | 95% interval | p |
+| --- | --- | --- | --- |
+| 1. Positive against negative calls instead | 2.5 | 0.5 to 15 | 0.35 |
+| 1. Primary p doubled for the choice of contrast | – | – | 0.0038 |
+| 2. Weakest of 11 leave-one-condition-out runs (no dog distress) | 6.5 | 1.1 to 46 | 0.037 |
+| 2. No move counted as no approach | 10.5 | 2.2 to 57 | 0.0018 |
+| 3. Within sex and age half | 9.2 | 1.8 to 53 | 0.0048 |
+| **4. One recording set per source** | 11.4 | 0.46 to 280 | **0.08** |
+
+Check 4 is why the claim stops at these recordings. Every dog in a group heard the same calls, and
+three comparison sources are too few to show that dog calls in general do this.
+
+### Independent replay
+
+A separate Claude agent rebuilt the test from the plan and saved its numbers before opening the
+harness or the result. Every number matches. Logistic models agree (ratio 12.3; with Firth's
+correction 11.0, p = 0.0007). It found one departure: the harness compares only the two study
+totals with the paper, not all 12 group sizes as the plan promises. The checker compared those, and
+they match. Its [scripts](../../experiments/dog_call_reactions_check) are kept as they ran, with fixed
+container paths. This is a replay of one published table, not a replication on new dogs.
+
+### Corrections and post hoc challenges
+
+- **A possible confound the plan missed.** The first 51 rows of the table are all dog-call trials,
+  followed by the other sources, with only eight more dog-call rows near the end. If row order is
+  test order, which the paper does not say, caller species and testing period are mixed.
+- **A narrower "never tested".** The authors did fit source by motivation within the three other
+  sources. What was not tested is dog calls against the rest.
+- *Another contrast?* Testing all three call types jointly gives p = 0.0027.
+- *Is one source responsible?* Without chimpanzee play the ratio is 9.6 (p = 0.005); without any
+  chimpanzee calls p = 0.013. **Against human speech alone it is not shown**: 6.3 (0.89 to 50), p = 0.069.
+- *Latency* points the same way, but comes from the same dogs and first moves, so it is not separate support.
+
+## Conclusion
+
+In this foreseeable reanalysis of one study, the difference between agonistic and other calls in
+dogs' first moves was larger for dog calls than for the three other sources combined, for these
+recordings. It does not show that this holds for dog calls in general or against each source, that
+dogs ignore call type in other species, or that caller species is the cause. Noisiness and testing
+period remain open.
+
+**For the translator:** wording about a listening dog's reaction should be built from dog calls and
+dog listeners, not borrowed from human or chimpanzee sounds. No such wording is ready.
+
 ## Handoffs and track record
 
 - Track B01; parent: [recipient response](../../theories/current/recipient-response.md); plan commit
-  and PR: pending
+  `ed29688`; [PR #10](https://github.com/lazarevtill/pets2human/pull/10)
 - Track owner: @lazarevtill. Data steward and analyst: Claude Code (Opus 5.5), one agent in both
-  roles. Checker: to be assigned, and given the plan before any result.
+  roles; a coordinating agent reviewed the plan and ran the score. Checker: a separate agent, given
+  the plan before any result. No human has checked this yet.
 - Budget and stop: one scoring run, seconds of CPU time, no changes afterwards.
 - One next discriminating test: the same contrast on dogs that hear *different* growl, whine and play
   recordings, in existing permitted data, with noisiness measured. A ratio near 1 there would tie the
