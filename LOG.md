@@ -30,6 +30,8 @@ can run an independently scoped attempt; link the overlapping work.
 | 2026-12-21 | T-11, @lazarevtill, [PR #11](https://github.com/lazarevtill/pets2human/pull/11) | Does speeding up or slowing down over three play sounds predict a dog's next sound type? | [Inconclusive, falsifier met](research/runs/2026-12-21-play-pant-rhythm.md): AUC 0.507 (0.446 to 0.549), p = 0.75, 10 of 12 reserved dogs. The interval lies inside the planned 0.40–0.60 margin | S02, S35–S38 | Test sound type and order against the dog's next movement, coded from muted video |
 | 2026-12-21 | T-9 replication, @lazarevtill, [PR #12](https://github.com/lazarevtill/pets2human/pull/12) | Can the cat-identity test be repeated on 23 other cats? | [Blocked](research/runs/2026-12-21-cat-identity-replication.md): recordings can be told apart, but reuse terms, background audio and dates are missing. Nothing scored | S45 | Maintainer decides whether to ask the authors for terms, uncut audio and a dated recording table |
 | 2026-12-21 | B01 human voice to dog, @lazarevtill, [PR #13](https://github.com/lazarevtill/pets2human/pull/13) | Does a silent dog start a sound sooner or later after a human voice stops? | [Underpowered, no primary test](research/runs/2026-12-21-b01-vocal-contingency.md): 134 usable moments from 9 of 12 reserved dogs; simulations detected a doubling 41% of the time | S02, S46–S50 | Same kind of annotated play recordings from about 48 dogs, with speaker identity |
+| 2026-12-21 | T-18 cat source audit, @lazarevtill, [PR #18](https://github.com/lazarevtill/pets2human/pull/18) | Can any public cat recordings outside S03 carry a waiting cat test? | [Supported within scope: none found](research/runs/2026-12-21-cat-source-audit.md). 0 of 42 sources meets every need; 2 stay undecided. The closest sets are not released or have no terms for others | S04, S11, S40, S42, S45, S54, S55, S61–S63 | Maintainer decides whether to ask the Lund group for access to Meowsic under stated terms |
+| 2026-12-21 | B01 correction, @lazarevtill, [PR #15](https://github.com/lazarevtill/pets2human/pull/15) | Do the simulation totals and the result survive the annotation cutoff check? | [Replay](research/runs/2026-12-21-b01-play-human-response.md) confirms 36/50 and 5/50. Removing the long tail gives −3.4 points. The verdict stands | S02 | Check overlap with blinded human annotation before attributing the shortfall to behavior |
 
 Append contribution rows; don't replace failed results with later successes. Keep the
 track status and owner current. When revising the same PR, update its linked entry
@@ -38,3 +40,16 @@ rather than creating a second record for the same result.
 ### 2026-12-21 · Goal clarification
 
 [PR #5](https://github.com/lazarevtill/pets2human/pull/5), @lazarevtill: clarified that the project aims to build a translator; no result or experiment changed. No external inputs. Next: continue the open research tracks.
+
+### 2026-12-21 · DogSpeak reuse
+
+[PR #17](https://github.com/lazarevtill/pets2human/pull/17), @lazarevtill: the authors' license is recorded as the basis for new local, non-commercial DogSpeak analysis and training, with [conditions](SOURCES.md#s01-dogspeak-reuse). Publishing clips, features or models stays a separate decision. No result or experiment changed. No external inputs. Next: any DogSpeak test follows those conditions.
+
+### 2026-12-21 · License alignment
+
+[PR #20](https://github.com/lazarevtill/pets2human/pull/20), @lazarevtill.
+[Audited](research/runs/2026-12-21-license-alignment.md) the MIT software distribution and
+five source records. After review, withdrew the S30 training match and all other use
+decisions. The [inventory](docs/datasets.md#offline-source-inventory) now reports prior
+uses only. No animal result changed. Next, verify the actual subset, purpose and output
+against primary terms for each new use.

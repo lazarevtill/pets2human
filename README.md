@@ -85,4 +85,14 @@ Inspired by the open research format of [whales2human](https://github.com/DenisS
 
 ## Source use and credit
 
-Use materials only when the intended use is allowed by applicable law and by any terms that apply. Cite the original creators, link the source and applicable license or terms, and identify any changes. A citation does not grant permission to copy, redistribute, or relicense material. See [the source-use policy](SOURCES.md#source-use-and-attribution).
+The Python source archive includes the benchmark and source inventory. Open the
+[repository guide](https://github.com/lazarevtill/pets2human#readme) for the complete
+research records, contributor guides and illustrations.
+
+The [MIT license](LICENSE) covers this project's original software and accompanying documentation.
+Keep the copyright and permission notice with copies or substantial portions. Third-party data,
+publications and dependencies retain their own terms.
+
+Use the [offline inventory](docs/datasets.md#offline-source-inventory) to find prior
+examples, such as `python3 -m pets2human.reuse S03 1.0.2`. It provides references only.
+Check the exact input, purpose and output under the [source-use policy](SOURCES.md#source-use-and-attribution).

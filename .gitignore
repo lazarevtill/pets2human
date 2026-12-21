@@ -8,3 +8,36 @@ __pycache__/
 *.flac
 *.mp3
 *.mp4
+*.m4a
+*.mov
+*.ogg
+*.webm
+*.zip
+*.parquet
+*.npy
+*.npz
+*.pt
+*.pth
+*.onnx
+*.safetensors
+*.pkl
+*.joblib
+*.ckpt
+manifest.csv
+[Mm][Ee][Tt][Aa][Dd][Aa][Tt][Aa].csv
+meta.csv
+files.csv
+[Pp][Rr][Ii][Vv][Aa][Tt][Ee].csv
+*MOESM1_ESM.csv
+predictions.csv
+# Zenodo 23806945 and the short download names in the D01 and B01 run records.
+0[3457]
+05 [Mm]etadata.csv
+05%20[Mm]etadata.csv
+07 [Rr]eadme.txt
+07%20[Rr]eadme.txt
+04 Annotations/
+*.[Tt]able
+*.egg-info/
+/dist/
+/build/

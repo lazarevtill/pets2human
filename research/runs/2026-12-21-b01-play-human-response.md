@@ -272,9 +272,15 @@ cd "$work/checker/code"
 # added replies, share of overlapping speech lost, worlds, seed
 python3 ch_plant.py 0.1 0.6 25 1  # contradicted 0.68 = 17
 python3 ch_plant.py 0.1 0.6 25 2  # contradicted 0.76 = 19; together 36 of 50
-python3 ch_plant.py 0.2 0.6 25 1  # contradicted 0.08 = 2
-python3 ch_plant.py 0.2 0.6 25 2  # contradicted 0.12 = 3; together 5 of 50
+python3 ch_plant.py 0.2 0.6 25 1  # contradicted 0.12 = 3
+python3 ch_plant.py 0.2 0.6 25 2  # contradicted 0.08 = 2; together 5 of 50
 ```
+
+### Maintainer replay · [PR #15](https://github.com/lazarevtill/pets2human/pull/15)
+
+Codex reran the four commands on Python 3.13 using the same two pinned tables. The comments for the
+20% case originally assigned the two counts to the opposite seeds. The corrected total remains 5 of 50.
+The 10% case remains 36 of 50. This checks the simulated control on existing material. It adds no new dogs.
 
 ## Handoffs and track record
 
