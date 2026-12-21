@@ -18,8 +18,14 @@ The maintainer checks the proposed discovery impact against the reviewed revisio
 | 2026-12-21 | [PR #11](https://github.com/lazarevtill/pets2human/pull/11) | No discovery changed; one idea set aside | [Play-sound timing](research/runs/2026-12-21-play-pant-rhythm.md): the ratio of two successive intervals does not predict the next sound type at a useful size in 10 dogs. Replayed blind by a second agent on the same annotations. |
 | 2026-12-21 | [PR #12](https://github.com/lazarevtill/pets2human/pull/12) | No discovery changed | [Replication audit](research/runs/2026-12-21-cat-identity-replication.md): the open dataset considered for repeating T-9 cannot support it yet. T-9 remains unreplicated. |
 | 2026-12-21 | [PR #13](https://github.com/lazarevtill/pets2human/pull/13) | No discovery changed | [Human voice to dog](research/runs/2026-12-21-b01-vocal-contingency.md): too few dogs contributed eligible cues for the primary test. An independent recount confirmed 134 cues. This says nothing about whether dogs respond. |
+| 2026-12-21 | [PR #18](https://github.com/lazarevtill/pets2human/pull/18) | No discovery changed | [Cat source audit](research/runs/2026-12-21-cat-source-audit.md): a search for usable recordings, not evidence about cats. No set found outside CatMeows meets every need of a waiting test, and two stay undecided; C01, T-8 and T-9 still have no second dataset. A second agent marked 17 of 42 sources again without seeing the first marks; one verdict differed and stays undecided. |
 | 2026-12-21 | [PR #24](https://github.com/lazarevtill/pets2human/pull/24) | No discovery changed | [Homes needed](research/runs/2026-12-21-c01-homes-needed.md): a planning calculation. A repeat of C01's frozen pipeline needs about 57 homes to detect a 10-point advantage (29 to 171, treating C01's home scores as independent although their models share training homes; a rough, probably too high estimate that counts the overlap is 167). With each cat's mean removed the figure is 55 homes (28 to 163): no evidence that this version is easier to test, and its small lead is sensitive to one home. C01 stays inconclusive. Self-checked. |
 
 [PR #5](https://github.com/lazarevtill/pets2human/pull/5) · 2026-12-21 · No discovery changed. The project goal was clarified; no evidence was added, removed or reclassified.
 
 [PR #17](https://github.com/lazarevtill/pets2human/pull/17) · 2026-12-21 · No discovery changed. Documentation of the DogSpeak reuse basis only.
+
+[PR #20](https://github.com/lazarevtill/pets2human/pull/20) · 2026-12-21 · No discovery changed.
+The [license audit](research/runs/2026-12-21-license-alignment.md) checks packaging, attribution
+and prior uses. The S30 counterexample led to removing permission decisions from the
+lookup. No animal evidence changed. S45 audio remains outside scope.
