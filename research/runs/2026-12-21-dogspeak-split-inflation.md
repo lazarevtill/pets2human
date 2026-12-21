@@ -165,8 +165,9 @@ SHA-256 `a7394e0b2de056891a9484ffc5c0ca5185156ccd0b76b54f66dd16fd16c08f44`. 2,52
 The gap was 0.055 to 0.085 in the 20 fold draws, so every part of the amended rule is met.
 
 **Which explanation?** Both hold in part. With meaningless labels the random split still scored 0.10
-above chance, so it does reward recognizing dogs or channels. But that is 33% of its score above
-chance, less than the half set in the plan, so it is not mostly recognition.
+above chance, so it does reward recognizing dogs or channels. How much depends on the model. For the
+primary logistic regression it is 33% of the score above chance, below the half set in the plan. For
+the support vector machine it is 55%, above it.
 
 **Secondary checks**
 
@@ -176,7 +177,7 @@ chance, less than the half set in the plan, so it is not mostly recognition.
 | Breed, support vector machine | 0.5745 | 0.456; shuffled 0.201 | 0.119 (0.102–0.136) | 55% |
 
 - Sex on unheard dogs was not shown to beat chance.
-- The more flexible model gained more from the random split, mostly by recognizing dogs or channels.
+- The more flexible model gained more from the random split.
 - Exploratory: holding out consecutive file numbers within each dog scored 0.487, close to the random
   split. Neighbouring clips are not the main source of the gap, if file order follows source videos.
 
@@ -194,8 +195,8 @@ predicted columns in that order:
 
 **Second route.** A separate script, importing nothing from the harness, redid clip selection, features
 (SciPy), folds (scikit-learn splitters, other seeds) and scoring: random 0.497, held out 0.428, gap
-0.069 (0.056–0.083), 33% kept with meaningless labels, held-out p = 0.005. The same agent wrote it, so
-this is a self-check on the same recordings, not a replication.
+0.069 (0.056–0.083, from only 300 resamples over 5 fold draws), 33% kept with meaningless labels,
+held-out p = 0.005. The same agent wrote it, so this is a self-check on the same recordings, not a replication.
 
 **Fits outside the scoring run.** While the run was in progress, a timing script fitted each of the
 three models for one fold draw on the real clips. It printed only durations. No score was seen and
