@@ -22,6 +22,7 @@ PINS = ("20cab75f0109f846555cb395f4b485fba70c33d3c006b492fc3dbdea8888546e",
 PUBLISHED = {"Pant": (1294, 17), "Growl": (198, 10), "Bark/yelp": (48, 5), "Grunt": (163, 13), "Moan": (33, 5)}  # events, dogs
 CONTRASTS = {"growl and bark": ("Growl", "Bark/yelp"), "all voiced": ("Growl", "Bark/yelp", "Grunt", "Moan")}
 RESERVED, LEAST = 12, 4  # dogs; usable sounds of each kind a dog needs
+USABLE, SKEWS, EFFECTS = (.35, .5, 1), (.5, 2), (0, .5)  # assumed share of sounds with usable video; spread over dogs; true difference in SD
 
 
 def explored(meta, archive):
@@ -29,6 +30,9 @@ def explored(meta, archive):
     rows = list(csv.DictReader(io.StringIO(meta.decode("utf-8-sig")), delimiter=";"))
     days = sorted({r["Recording_date"] for r in rows})
     random.Random(SEED).shuffle(days)
+    ids = [{r["ID_dog"] for r in rows if (r["Recording_date"] in days[:4]) == part} for part in (True, False)]
+    if ids[0] & ids[1]:  # otherwise subtracting dogs from the published totals would be wrong
+        raise ValueError("a dog appears on both explored and reserved dates")
     events, dogs = Counter(), {}
     with zipfile.ZipFile(io.BytesIO(archive)) as files:
         for r in (r for r in rows if r["Recording_date"] in days[:4]):
@@ -36,7 +40,7 @@ def explored(meta, archive):
             for row in csv.DictReader(io.StringIO(files.read(name).decode("utf-8-sig")), delimiter="\t"):
                 events[row["text"].strip()] += 1
                 dogs.setdefault(row["text"].strip(), set()).add(r["ID_dog"])
-    return {k: (events[k], len(dogs.get(k, ()))) for k in PUBLISHED}
+    return {k: (events[k], len(dogs.get(k, ()))) for k in PUBLISHED}, len(ids[1])
 
 
 def signflip(values, weights):
@@ -52,10 +56,10 @@ def spread_out(rng, count, dogs, skew):
     return Counter(rng.choices(rng.sample(range(RESERVED), dogs), shares, k=count))
 
 
-def study(rng, left, kinds, usable, skew, effect, between=.3):
+def study(rng, left, kinds, usable, skew, effect, between=.3, pant_skew=3):
     """One simulated study: number of dogs that can be scored, and the p value over dogs."""
     voiced = sum((spread_out(rng, *left[k], skew) for k in kinds), Counter())
-    pants = spread_out(rng, *left["Pant"], 3)
+    pants = spread_out(rng, *left["Pant"], pant_skew)
     values, weights = [], []
     for dog in range(RESERVED):
         a, b = (sum(rng.random() < usable for _ in range(c[dog])) for c in (voiced, pants))
@@ -69,13 +73,16 @@ def study(rng, left, kinds, usable, skew, effect, between=.3):
 def main(meta, archive, runs=400):
     meta, archive = Path(meta).read_bytes(), Path(archive).read_bytes()
     assert (hashlib.sha256(meta).hexdigest(), hashlib.sha256(archive).hexdigest()) == PINS, "other release"
-    seen = explored(meta, archive)
+    seen, reserved = explored(meta, archive)
+    assert reserved == RESERVED, reserved
     left = {k: (n - seen[k][0], d - seen[k][1]) for k, (n, d) in PUBLISHED.items()}
-    out = {"explored_events_and_dogs": seen, "reserved_events_and_dogs": left, "power": []}
+    out = {"assumed": {"runs": runs, "seed": SEED, "reserved_dogs": reserved, "least_sounds_of_each_kind_per_dog": LEAST,
+                       "sd_between_dogs": .3, "pant_skew": 3, "test": "exact two-sided sign flip over dogs, inverse-variance weights"},
+           "explored_events_and_dogs": seen, "reserved_events_and_dogs": left, "power": []}
     for name, kinds in CONTRASTS.items():
-        for usable in (.35, .5):
-            for skew in (.5, 2):
-                for effect in (0, .5):
+        for usable in USABLE:
+            for skew in SKEWS:
+                for effect in EFFECTS:
                     done = [study(random.Random(f"{SEED}{name}{usable}{skew}{effect}{i}"), left, kinds, usable, skew, effect)
                             for i in range(runs)]
                     out["power"].append({"contrast": name, "usable_share": usable, "skew": skew, "true_difference_sd": effect,
