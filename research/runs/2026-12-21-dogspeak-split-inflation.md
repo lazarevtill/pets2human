@@ -1,7 +1,7 @@
 # Run: DogSpeak · does a random clip split overstate breed recognition on unheard dogs?
 
-- Status: proposed (plan frozen; owner cleared the [source gap](#source-gap-and-owner-decision) for
-  local use; not scored yet). The release audit below is complete.
+- Status: **supported within scope**, scored once. The owner cleared the
+  [source gap](#source-gap-and-owner-decision) for local use first. The release audit below is complete.
 - Species and scope: dogs; DogSpeak only; breed and sex are dataset metadata, not situation or intent
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
   (Opus 5.5) acts as data steward and analyst
@@ -147,14 +147,82 @@ copies are rare (13 of 77,202 clips between dogs), so they cannot explain a larg
 Re-encoded copies are not counted; the near-copy search suggests more exist. A separate script
 recounted the table from the saved listing and agreed. That is a self-check.
 
-## Results
+## Results, 2026-12-21
 
-Not scored yet.
+**On these clips, a random split overstated breed recognition by 0.068 macro-F1 (95% interval 0.056 to
+0.082).** Breed was still recognized above chance on dogs the model had never heard.
+
+Scored once at commit `397644a`, in 28 min 41 s on a busy laptop with 8 workers. Python 3.13; output
+SHA-256 `a7394e0b2de056891a9484ffc5c0ca5185156ccd0b76b54f66dd16fd16c08f44`. 2,520 clips, 126 dogs.
+
+| Breed, macro-F1 | Random clips | Dogs held out |
+| --- | --- | --- |
+| Real labels (95% interval) | 0.499 (0.461–0.536) | 0.431 (0.395–0.466) |
+| Range over 20 fold draws | 0.4905–0.510 | 0.421–0.440 |
+| Meaningless labels, mean (95% range) | 0.299 (0.274–0.324) | 0.200 (0.173–0.229) |
+| p, 200 permutations (smallest possible 0.005) | 0.005 | 0.005 |
+
+The gap was 0.055 to 0.085 in the 20 fold draws, so every part of the amended rule is met.
+
+**Which explanation?** Both hold in part. With meaningless labels the random split still scored 0.10
+above chance, so it does reward recognizing dogs or channels. But that is 33% of its score above
+chance, less than the half set in the plan, so it is not mostly recognition.
+
+**Secondary checks**
+
+| Check | Random clips | Dogs held out | Gap (95% interval) | Kept with meaningless labels |
+| --- | --- | --- | --- | --- |
+| Sex, logistic regression | 0.595 | 0.542; shuffled 0.510, p = 0.065 | 0.053 (0.0435–0.065) | 70% |
+| Breed, support vector machine | 0.5745 | 0.456; shuffled 0.201 | 0.119 (0.102–0.136) | 55% |
+
+- Sex on unheard dogs was not shown to beat chance.
+- The more flexible model gained more from the random split, mostly by recognizing dogs or channels.
+- Exploratory: holding out consecutive file numbers within each dog scored 0.487, close to the random
+  split. Neighbouring clips are not the main source of the gap, if file order follows source videos.
+
+Breed with dogs held out, by class (F1, clips): chihuahua 0.38, 400; German shepherd 0.43, 520; husky
+0.50, 480; pitbull 0.39, 500; shiba inu 0.45, 620. Mean confusion over fold draws, actual rows and
+predicted columns in that order:
+
+| | Chihuahua | German shepherd | Husky | Pitbull | Shiba inu |
+| --- | --- | --- | --- | --- | --- |
+| Chihuahua | 172.0 | 55.4 | 27.3 | 36.8 | 108.6 |
+| German shepherd | 61.2 | 217.8 | 67.8 | 92.4 | 80.8 |
+| Husky | 41.0 | 59.2 | 242.2 | 85.8 | 51.8 |
+| Pitbull | 58.4 | 103.8 | 84.8 | 191.0 | 62.0 |
+| Shiba inu | 162.0 | 54.4 | 63.2 | 73.5 | 267.0 |
+
+**Second route.** A separate script, importing nothing from the harness, redid clip selection, features
+(SciPy), folds (scikit-learn splitters, other seeds) and scoring: random 0.497, held out 0.428, gap
+0.069 (0.056–0.083), 33% kept with meaningless labels, held-out p = 0.005. The same agent wrote it, so
+this is a self-check on the same recordings, not a replication.
+
+**Fits outside the scoring run.** While the run was in progress, a timing script fitted each of the
+three models for one fold draw on the real clips. It printed only durations. No score was seen and
+nothing was changed.
+
+## Limits
+
+- The held-out breed signal may not be breed itself. Body size, or habits shared by channels for one
+  breed (rooms, microphones, platform), would look the same. This is the strongest surviving confound.
+- One dog is one channel, so "recognizing the dog" and "recognizing the recording" cannot be told apart.
+- Intervals resample dogs with predictions fixed; they leave out the variation from training on other
+  dogs. Results cover dogs with at least 20 usable clips.
+- Some labels are wrong (see the release audit), and five near-copies between dogs were kept.
+- Breed is metadata. Nothing here concerns situation, meaning or feeling.
+
+**What it means for the translator goal.** Scores from random clip splits should not be used as
+evidence that a model works on new animals. The size of the gap depends on the model, so it cannot be
+corrected with a fixed discount.
+
+**Next discriminating test.** Repeat the held-out arm for breeds of similar body size, such as German
+shepherd and husky, on dogs from another source with known weights. If the signal is only size or
+channel style, it should fall to chance.
 
 ## Handoffs and track record
 
 - Track T-6, tests [H2](../../docs/protocol.md); frozen plan commit `c152405`; [PR #6](https://github.com/lazarevtill/pets2human/pull/6)
-- Owner @lazarevtill. Data steward and analyst: Claude Code (Opus 5.5). Checker: open; the copy
-  recount above is a self-check
+- Owner @lazarevtill. Data steward, analyst and checker: Claude Code (Opus 5.5), so both recounts are
+  self-checks. An automated advisor reviewed the plan, source basis and scoring code, but ran nothing
 - Records: [log](../../LOG.md), [sources](../../SOURCES.md) S01 and S12,
-  [discovery review](../../DISCOVERY_REVIEWS.md) (no change proposed)
+  [discovery review](../../DISCOVERY_REVIEWS.md) (a methods result; no new finding about dogs proposed)
