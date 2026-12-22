@@ -240,11 +240,12 @@ pitbull 25, dog AUC 0.851 (0.739 to 0.941), clip AUC 0.715; chihuahua 20 vs Germ
 0.947 (0.876 to 0.996), clip AUC 0.781.
 
 **Verdict by the frozen rule: size-only contradicted.** The matched interval's lower end, 0.714, is above
-0.55 and p = 0.002 < 0.05. The positive control also separated (lower end 0.802 > 0.6), so the test was
-able to see a size difference. Within DogSpeak, the held-out breed signal T-6 found is not explained by
+0.55 and p = 0.002 < 0.05. The positive control also separated (lower end 0.802 > 0.6), so the test could
+separate a pair whose standard sizes differ about tenfold; as Amendment 1 notes, that does not show size
+is the cause there, because channel style is confounded too. Within DogSpeak, the held-out breed signal T-6 found is not explained by
 breed-standard body size alone: two breeds whose standard weights overlap almost entirely are told apart
-on unheard dogs nearly as well as two breeds that differ about tenfold. The size-mismatched pair scored
-higher, but the gap's interval includes zero.
+on unheard dogs. The size-mismatched pair scored higher by 0.076, and the gap's interval (−0.077 to
+0.230) includes zero, so this run cannot tell how the two pairs compare.
 
 **What this does not show.** It does not show that the voices differ. One dog is one channel, so channel
 style (room, microphone, platform, editing) remains a full explanation, as does call-type mix (huskies are
@@ -309,9 +310,21 @@ copied.
 - Output: frozen plan, data and terms check, breed-standard weights, blocker note, pre-scoring notes,
   harness and synthetic tests, one scoring run with its aggregate JSON, results, and this PR's rows in
   [LOG.md](../../LOG.md), [SOURCES.md](../../SOURCES.md) and [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md),
-  updated in place with the result. Unresolved: an independent check of the result
-- Independent check of the result: **pending**. So far only self-checks: the synthetic tests, all 21 test
-  modules passing, 0 broken links, and the subsample's sex split matching the plan
+  updated in place with the result
+- Self-checks by the runner: the synthetic tests, all 21 test modules passing, 0 broken links, and the
+  subsample's sex split matching the plan
+- Check of the result at head `27fdbf23a1755e66d05968b39fed5a4e4bc7665c1045dfccc56c453a79cf9d33`,
+  2026-12-22, by a second Claude agent (Opus 5.5). It was not blind: it read the plan, the results and the
+  PR body. It checked the commit order (plan, blocker, records and Amendment 1, harness and tests, results)
+  and that the frozen plan text is unchanged; checked the harness against the plan (model, folds, seeds,
+  dog resamples, shuffles within sex, the husky 12/8 subsample, no tuning step); found no private data in
+  the diff; passed all 21 test modules and 0 broken links; and reran the scoring command on the same local
+  DogSpeak copy (Python 3.13.13, numpy 2.3.5, scikit-learn 1.7.2, 2 min 03 s). The output was byte-identical
+  to the committed JSON, and every number in the run record, PR body, LOG and DISCOVERY_REVIEWS matched it.
+  It found only wording issues: a stale draft note below, an overstated positive-control sentence, "nearly
+  as well as" without the gap's interval, and records still saying the check was pending. This revision
+  fixes them without rescoring. This is a replay on the same data, not a replication on new dogs. Not
+  checked: whether the runner saw any score before committing the harness, which git history cannot show
 - Check of head `fae5843`, 2026-12-22, by a second Claude agent. It was not blind: it read the plan, the
   blocker and the PR body. It reran T-6's read-only `audit` (126 dogs, 2,520 clips, the same breed and sex
   counts; `metadata.csv` SHA-256 and the 3,344-clip count match), checked the confusion-matrix figures
@@ -322,4 +335,5 @@ copied.
   next test and the overlapping PRs were not stated; the route of the timing fit was not stated; the
   header claimed a command fixed with code that does not exist; and the PR body claimed terms links for
   the breed standards. This revision fixes all of these (rows added, Amendment 1, the notes above, the
-  header, and the terms of each standard). The PR stays a draft: the plan is unresolved
+  header, and the terms of each standard). At that revision the PR stayed a draft, because the result was
+  not yet scored
