@@ -99,3 +99,9 @@ class Seconds(unittest.TestCase):
         self.assertEqual(decide([.6]*4, [.2]*4), "contradicted within scope")
         self.assertEqual(decide([.9]*4, [.09, .09, .09, .11]), "inconclusive")
         self.assertEqual(decide([.9]*4, [.11]*4, dogs=11), "inconclusive")
+
+    def test_verifier_rejects_a_changed_count(self):
+        from experiments.pant_seconds_verify import match
+        match(1/3, 0.33333333, "rounded")
+        with self.assertRaisesRegex(ValueError, "count"):
+            match(1492, 1493, "count")

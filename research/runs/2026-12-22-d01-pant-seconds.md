@@ -1,6 +1,13 @@
 # D01 · Can two annotation passes locate the same seconds of panting?
 
-**Frozen plan · 2026-12-22.** Proposed by Codex for @lazarevtill, based on
+**Supported within scope · [results below](#results).** On 12 dogs the two
+passes agreed on sustained pant activity more often than expected from the
+amount of panting in each ten-second stretch. Their shared starting labels
+could account for the agreement.
+
+## Frozen plan · 2026-12-22
+
+Proposed by Codex for @lazarevtill, based on
 `ee2b248`. Parent [#16](https://github.com/lazarevtill/pets2human/pull/16) compared
 events, overlap and shared time. It found 221 of 857 reviewed pants matched at both
 edges within 100 ms. This audit asks a different question. Even if people divide
@@ -128,3 +135,112 @@ one blind reconstruction. No outcome or threshold changed.
 Before scoring, one synthetic assertion expected one hit for a reversed
 five-second pattern. Reversing the underlying list gives zero. The test now
 computes that expectation from the list. No change to the scoring code.
+
+
+## Results
+
+**The primary comparison cleared both predeclared thresholds.** For 12 dogs in
+22 sessions on seven dates, the mean dog F1 for a second at least half covered
+by pant labels was **0.748** (95% date bootstrap interval 0.708–0.799).
+The ten-second shuffle gave **0.523**. The paired gain was **0.225**
+(0.168–0.282). Both lower bounds exceed the proposed floors of 2/3 and 0.10.
+
+- Across 4,780 complete seconds, both marked 1,493 positive. The first pass
+  alone marked 189, the reviewed pass alone 648, and neither marked 2,450.
+  That is 1,682 first-pass positives and 2,141 reviewed positives. These
+  pooled counts describe support. The estimator weights each dog equally.
+- Leaving out each date in turn gave F1 of 0.737–0.771 and gains of
+  0.211–0.244. Removing the dog with most seconds gave 0.755 and 0.220.
+  All 10,000 resamples contributed. Trimming at the common endpoint excluded
+  187 whole seconds relative to the recorded durations.
+- The descriptive cohort had five different dogs, eight sessions on four dates,
+  2,507 complete seconds and eight trimmed whole seconds. F1 was 0.848 versus
+  0.637, a gain of 0.210 (0.148–0.301). It did not choose the rule.
+
+### All 30 comparisons
+
+The first numeric column gives aligned F1. The next five columns give the
+**gain over the named alternative** on the primary dogs, in F1 units. Each
+entry compares the same dogs and seconds. All 12 dogs contributed to each row.
+Only the first gain in the first row was used for the decision.
+
+| Target | Aligned | Local shuffle | Session shuffle | One second late | Reversed | Always positive |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Majority | 0.748 | 0.225 | 0.326 | 0.162 | 0.348 | 0.111 |
+| Any | 0.821 | 0.157 | 0.243 | 0.103 | 0.263 | 0.050 |
+| Full | 0.669 | 0.263 | 0.392 | 0.173 | 0.410 | 0.179 |
+| Start | 0.561 | 0.346 | 0.390 | 0.416 | 0.394 | 0.264 |
+| End | 0.586 | 0.376 | 0.419 | 0.418 | 0.431 | 0.292 |
+| Restart | 0.516 | 0.370 | 0.403 | 0.464 | 0.416 | 0.315 |
+
+[Full results](2026-12-22-d01-pant-seconds.json) include all control means,
+paired date intervals and deletion ranges in both cohorts, positive and
+negative counts, and anonymous per-dog primary results. In each control
+`shared` counts shared positives, using the expected count for a shuffle.
+
+[Thirty follow-up ideas](2026-12-22-d01-next-tests.md) map each observed difference to a possible challenge on new evidence.
+
+**Challenge.** The strongest primary rival was calling every second positive
+(F1 0.636). The mean gain over it was only 0.111 (0.034–0.232). In a post hoc
+check, **3 of 12 dogs** scored below this constant rule. For any overlap, the
+gain over always positive was 0.050 (−0.007 to 0.138), despite the highest
+aligned F1. This is why raw F1 alone is a poor reason to choose that target.
+A one-second delay still scored 0.586 on majority occupancy, consistent with
+persistence over time. Event starts, ends and restarts gave lower absolute
+agreement even when the gain over a shuffle was large.
+
+**Interpretation.** The two linked annotation passes share information about
+the location of sustained activity beyond local prevalence. Their agreement
+does not distinguish true timing from inherited marks. The fixed grid also
+hides subsecond errors, and trimming may favor well-marked stretches.
+The 100 ms boundary finding in [#16](2026-12-21-d01-annotation-agreement.md)
+stands. The new unit measures time occupied, not individual breaths. There
+are only seven primary dates, and the 29 descriptive intervals are marginal,
+without adjustment for selecting among comparisons. No detector was evaluated.
+
+**Next discriminating test.** On authorized play sessions from different dogs,
+use two independent annotations produced without access to each other. Freeze
+the same majority rule and ten-second shuffle. Report the constant-positive
+comparison per dog. If either prespecified threshold fails consistently,
+the shared edits or recording conditions here may be necessary for this result.
+
+## Reproduction and roles
+
+- D01 · [PR #27](https://github.com/lazarevtill/pets2human/pull/27) ·
+  [plan](https://github.com/lazarevtill/pets2human/commit/be0f2237337bbc69ce0958e5dce2b0855067e5416f307acc975257d67de8200a)
+  · [scoring code](https://github.com/lazarevtill/pets2human/commit/39747e57bf76d3e556f710dc70e12a61e6437465816384cca3c30cb77358ad0d).
+  CPython 3.11.18, standard library, 2026-12-22.
+- @lazarevtill is accountable. Codex coordinated, verified the terms, checked
+  group separation and ran the [bit-mask analysis](../../experiments/pant_seconds.py).
+  A separate Codex subagent saw only the plan and the inputs and wrote the
+  [independent recount](../../experiments/pant_seconds_recount.py) using an
+  interval sweep, sets and rational arithmetic. Both implementations agreed
+  on every target's margins, all 30 rival overlaps, F1 means and paired gains
+  to the reported precision in both cohorts. Both recovered the primary
+  intervals and deletion checks. These results use the same observations.
+- The [log](../../LOG.md), [credits](../../SOURCES.md) and
+  [discovery review](../../DISCOVERY_REVIEWS.md) record a qualification
+  of D01. The next owner needs independent annotations before testing transfer.
+
+From the repository root, after checking the S02 terms above, use an empty
+private directory outside Git. The scripts check the pinned input digests.
+Run the following on the completed PR revision.
+
+```sh
+set -eu
+work=$(mktemp -d)
+base=https://zenodo.org/api/records/23806945/files
+curl -fsSL "$base/07%20Readme.txt/content" -o "$work/07"
+curl -fsSL "$base/04%20Annotations.zip/content" -o "$work/04"
+curl -fsSL "$base/05%20Metadata.csv/content" -o "$work/05"
+python3.11 -m unittest discover -s tests -p test_pant_seconds.py
+python3.11 -m experiments.pant_seconds "$work" > "$work/result.json"
+cmp "$work/result.json" research/runs/2026-12-22-d01-pant-seconds.json
+python3.11 -m experiments.pant_seconds_recount "$work" > "$work/check.json"
+python3.11 -m experiments.pant_seconds_verify "$work/result.json" "$work/check.json"
+```
+
+Aggregate SHA-256 digests on the recorded runtime
+
+- `result.json` · `1b01f0a2848e63cf5cbd996315600db60d7ab437a1bb56fa320ffc5506d3a1aa`
+- `check.json` · `26fb9b93920c9b5fb3b71442b262a125bd67684fbf2a1ec37ae3905afbac4ecd`
