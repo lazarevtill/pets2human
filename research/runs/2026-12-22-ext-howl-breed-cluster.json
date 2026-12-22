@@ -1,0 +1,461 @@
+{
+ "input_sha256": "cb965a52ec3904a21fa98a0a899dc3db940b630872819ad9bc93817aef5ec99a",
+ "seed": 20261222,
+ "draws": 5000,
+ "eligibility": {
+  "rows": 204,
+  "dogs": 68,
+  "breeds": 28,
+  "dogs_without_3_parts": 0,
+  "duplicate_rows": 0,
+  "breed_root_one_to_one": true,
+  "single_dog_breeds": 13,
+  "ok": true
+ },
+ "published": {
+  "estimate": 0.042,
+  "t": 3.05,
+  "loglik": 128.064,
+  "lrt_chi2": 8.565
+ },
+ "pca_items": [
+  "Orient_owner",
+  "Prox_owner",
+  "Lie",
+  "Explore_lab",
+  "Touch_owner",
+  "Hearing",
+  "Stand",
+  "Move",
+  "Woof",
+  "Prox_exit",
+  "Howl",
+  "Bark-howl",
+  "Orient_exit",
+  "Head tilt",
+  "Moan",
+  "Yelp",
+  "Orient_sound",
+  "Growl_sum"
+ ],
+ "gate": {
+  "A": {
+   "component_rank": 1,
+   "loadings_ge_0.3": {
+    "Howl": 0.692,
+    "Bark-howl": 0.806,
+    "Moan": 0.652,
+    "Yelp": 0.631
+   },
+   "rotation_converged": true,
+   "score_min": -1.3320648105466173,
+   "rows_at_or_below_minus_1": 2,
+   "passed": false,
+   "error": "reply <= -1, transform undefined"
+  },
+  "B": {
+   "component_rank": 1,
+   "loadings_ge_0.3": {
+    "Howl": 0.692,
+    "Bark-howl": 0.806,
+    "Moan": 0.652,
+    "Yelp": 0.631
+   },
+   "rotation_converged": true,
+   "score_min": -1.0790893296059052,
+   "rows_at_or_below_minus_1": 2,
+   "passed": false,
+   "error": "reply <= -1, transform undefined"
+  }
+ },
+ "confirmatory": false,
+ "reference_audit_exploratory": {
+  "max_abs_loading_diff_vs_table1": 0.48650606247935074,
+  "worst_cell": [
+   "Move",
+   "Exit"
+  ],
+  "reply_loading_diff_max": 0.09809144823629842,
+  "six_component_variance_share": 0.6434733864836645,
+  "table1_cumulative_variance": 0.638,
+  "random_starts": 50,
+  "distinct_oblimin_optima": 1
+ },
+ "E1_rebuilt_reply_untransformed": {
+  "published_direction": -1,
+  "dog_mean_ols_estimate": -0.16020135159497634,
+  "breed_bootstrap": {
+   "low": -0.26570930833554035,
+   "high": 0.09520661341741288,
+   "width": 0.36091592175295323,
+   "discarded": 0,
+   "share_above_0": 0.1208,
+   "median": -0.15203094075765083
+  },
+  "dog_bootstrap": {
+   "low": -0.4529698455922717,
+   "high": 0.010198605618472543,
+   "width": 0.46316845121074424,
+   "discarded": 0,
+   "share_above_0": 0.034,
+   "median": -0.1498886486613731
+  },
+  "width_ratio_breed_to_dog": 0.7792325250338229,
+  "lobo_sign_flips": 0,
+  "lobo_min": -0.1881363682543598,
+  "lobo_max": -0.05947199372493432,
+  "decision_rule_reading": "not robust to breed grouping",
+  "sensitivity_30_clusters": {
+   "clusters": 30,
+   "breed_bootstrap": {
+    "low": -0.2662371201437626,
+    "high": 0.09998614044109456,
+    "width": 0.36622326058485716,
+    "discarded": 0,
+    "share_above_0": 0.1178,
+    "median": -0.15212277131247795
+   },
+   "lobo_sign_flips": 0
+  },
+  "control_breed_permutation_in_published_direction": {
+   "one_sided_p": 0.07318536292741452,
+   "two_sided_p": 0.1349730053989202
+  },
+  "leave_one_breed_out": {
+   "bull terrier": {
+    "dogs": 2,
+    "root_dist": 3018.9,
+    "estimate": -0.1881363682543598
+   },
+   "airedale terrier": {
+    "dogs": 6,
+    "root_dist": 1864.666667,
+    "estimate": -0.17421428008086395
+   },
+   "labrador retriever": {
+    "dogs": 4,
+    "root_dist": 2182.3,
+    "estimate": -0.17287454935393992
+   },
+   "briard": {
+    "dogs": 1,
+    "root_dist": 1920.0,
+    "estimate": -0.17124887493669666
+   },
+   "border collie": {
+    "dogs": 2,
+    "root_dist": 2504.0,
+    "estimate": -0.17093555912277875
+   },
+   "alaskan malamute": {
+    "dogs": 4,
+    "root_dist": 1614.9,
+    "estimate": -0.16661738053142608
+   },
+   "german shepherd dog": {
+    "dogs": 3,
+    "root_dist": 2265.4,
+    "estimate": -0.16600782370678088
+   },
+   "west highland white terrier": {
+    "dogs": 1,
+    "root_dist": 2291.4,
+    "estimate": -0.16523973747764584
+   },
+   "rottweiler": {
+    "dogs": 1,
+    "root_dist": 2240.7,
+    "estimate": -0.16395808066218887
+   },
+   "yorkshire terrier": {
+    "dogs": 1,
+    "root_dist": 2165.4,
+    "estimate": -0.16142399070329863
+   },
+   "english cocker spaniel": {
+    "dogs": 2,
+    "root_dist": 2420.0,
+    "estimate": -0.1612813003702925
+   },
+   "weimaraner": {
+    "dogs": 1,
+    "root_dist": 2177.0,
+    "estimate": -0.16103880476856983
+   },
+   "great dane": {
+    "dogs": 2,
+    "root_dist": 2160.8,
+    "estimate": -0.16060949900383653
+   },
+   "shih tzu": {
+    "dogs": 2,
+    "root_dist": 1955.6,
+    "estimate": -0.16048496989907343
+   },
+   "miniature poodle": {
+    "dogs": 1,
+    "root_dist": 2289.7,
+    "estimate": -0.16046179755759324
+   },
+   "shetland sheepdog": {
+    "dogs": 1,
+    "root_dist": 2560.1,
+    "estimate": -0.16022493184144043
+   },
+   "belgian shepherd dog - malinois": {
+    "dogs": 1,
+    "root_dist": 2018.333333,
+    "estimate": -0.1601877936046441
+   },
+   "vizsla": {
+    "dogs": 3,
+    "root_dist": 2242.857143,
+    "estimate": -0.15910445224111555
+   },
+   "great pyrenees": {
+    "dogs": 4,
+    "root_dist": 2070.2,
+    "estimate": -0.15840616469701
+   },
+   "pekingese": {
+    "dogs": 1,
+    "root_dist": 1818.3,
+    "estimate": -0.15831722623658614
+   },
+   "borzoi": {
+    "dogs": 2,
+    "root_dist": 2113.3,
+    "estimate": -0.1582115871788989
+   },
+   "akita inu": {
+    "dogs": 1,
+    "root_dist": 1702.8,
+    "estimate": -0.15774020884830514
+   },
+   "boxer": {
+    "dogs": 1,
+    "root_dist": 2744.1,
+    "estimate": -0.15391568994624694
+   },
+   "beagle": {
+    "dogs": 3,
+    "root_dist": 2485.5,
+    "estimate": -0.15298172237285226
+   },
+   "shiba inu": {
+    "dogs": 1,
+    "root_dist": 1470.25,
+    "estimate": -0.1514617398542152
+   },
+   "dachshund": {
+    "dogs": 8,
+    "root_dist": 1949.8,
+    "estimate": -0.14727469397486126
+   },
+   "jack russell terrier": {
+    "dogs": 1,
+    "root_dist": 2152.1,
+    "estimate": -0.14433363189362913
+   },
+   "siberian husky": {
+    "dogs": 8,
+    "root_dist": 1582.1,
+    "estimate": -0.05947199372493432
+   }
+  }
+ },
+ "E2_reply_time_percent": {
+  "published_direction": -1,
+  "dog_mean_ols_estimate": -0.9877160957776482,
+  "breed_bootstrap": {
+   "low": -2.133971693735755,
+   "high": 2.5187941109218435,
+   "width": 4.652765804657598,
+   "discarded": 0,
+   "share_above_0": 0.2558,
+   "median": -0.8652759546220653
+  },
+  "dog_bootstrap": {
+   "low": -3.9691515795679426,
+   "high": 0.9783323619656705,
+   "width": 4.947483941533613,
+   "discarded": 0,
+   "share_above_0": 0.1972,
+   "median": -0.8610400316060518
+  },
+  "width_ratio_breed_to_dog": 0.940430703695289,
+  "lobo_sign_flips": 1,
+  "lobo_min": -1.3716117476441256,
+  "lobo_max": 0.40898273225380405,
+  "decision_rule_reading": "not robust to breed grouping",
+  "sensitivity_30_clusters": {
+   "clusters": 30,
+   "breed_bootstrap": {
+    "low": -2.1625301065977065,
+    "high": 2.3966361584014266,
+    "width": 4.559166264999133,
+    "discarded": 0,
+    "share_above_0": 0.254,
+    "median": -0.8743448575143662
+   },
+   "lobo_sign_flips": 1
+  },
+  "control_breed_permutation_in_published_direction": {
+   "one_sided_p": 0.21375724855028994,
+   "two_sided_p": 0.41131773645270947
+  },
+  "leave_one_breed_out": {
+   "bull terrier": {
+    "dogs": 2,
+    "root_dist": 3018.9,
+    "estimate": -1.3716117476441256
+   },
+   "airedale terrier": {
+    "dogs": 6,
+    "root_dist": 1864.666667,
+    "estimate": -1.189371053444401
+   },
+   "border collie": {
+    "dogs": 2,
+    "root_dist": 2504.0,
+    "estimate": -1.0891736723267549
+   },
+   "labrador retriever": {
+    "dogs": 4,
+    "root_dist": 2182.3,
+    "estimate": -1.0857615419321498
+   },
+   "pekingese": {
+    "dogs": 1,
+    "root_dist": 1818.3,
+    "estimate": -1.0404030526508314
+   },
+   "rottweiler": {
+    "dogs": 1,
+    "root_dist": 2240.7,
+    "estimate": -1.0302892044858643
+   },
+   "great dane": {
+    "dogs": 2,
+    "root_dist": 2160.8,
+    "estimate": -1.0296433592180763
+   },
+   "alaskan malamute": {
+    "dogs": 4,
+    "root_dist": 1614.9,
+    "estimate": -1.0229178307477529
+   },
+   "briard": {
+    "dogs": 1,
+    "root_dist": 1920.0,
+    "estimate": -1.0221325348600954
+   },
+   "weimaraner": {
+    "dogs": 1,
+    "root_dist": 2177.0,
+    "estimate": -1.0087053239783863
+   },
+   "vizsla": {
+    "dogs": 3,
+    "root_dist": 2242.857143,
+    "estimate": -1.0064013813184987
+   },
+   "borzoi": {
+    "dogs": 2,
+    "root_dist": 2113.3,
+    "estimate": -1.004024083967762
+   },
+   "english cocker spaniel": {
+    "dogs": 2,
+    "root_dist": 2420.0,
+    "estimate": -1.0012766447910226
+   },
+   "miniature poodle": {
+    "dogs": 1,
+    "root_dist": 2289.7,
+    "estimate": -1.0010030391204643
+   },
+   "beagle": {
+    "dogs": 3,
+    "root_dist": 2485.5,
+    "estimate": -0.9958409511025351
+   },
+   "yorkshire terrier": {
+    "dogs": 1,
+    "root_dist": 2165.4,
+    "estimate": -0.993586421897117
+   },
+   "shih tzu": {
+    "dogs": 2,
+    "root_dist": 1955.6,
+    "estimate": -0.9910726120468057
+   },
+   "belgian shepherd dog - malinois": {
+    "dogs": 1,
+    "root_dist": 2018.333333,
+    "estimate": -0.9877375494045962
+   },
+   "great pyrenees": {
+    "dogs": 4,
+    "root_dist": 2070.2,
+    "estimate": -0.9853189866505662
+   },
+   "shetland sheepdog": {
+    "dogs": 1,
+    "root_dist": 2560.1,
+    "estimate": -0.9709685497686624
+   },
+   "german shepherd dog": {
+    "dogs": 3,
+    "root_dist": 2265.4,
+    "estimate": -0.9494073773886157
+   },
+   "akita inu": {
+    "dogs": 1,
+    "root_dist": 1702.8,
+    "estimate": -0.9480440674398471
+   },
+   "dachshund": {
+    "dogs": 8,
+    "root_dist": 1949.8,
+    "estimate": -0.9438962653323811
+   },
+   "west highland white terrier": {
+    "dogs": 1,
+    "root_dist": 2291.4,
+    "estimate": -0.9414434614130035
+   },
+   "boxer": {
+    "dogs": 1,
+    "root_dist": 2744.1,
+    "estimate": -0.9043800081312514
+   },
+   "jack russell terrier": {
+    "dogs": 1,
+    "root_dist": 2152.1,
+    "estimate": -0.8646831826656701
+   },
+   "shiba inu": {
+    "dogs": 1,
+    "root_dist": 1470.25,
+    "estimate": -0.8328126801036334
+   },
+   "siberian husky": {
+    "dogs": 8,
+    "root_dist": 1582.1,
+    "estimate": 0.40898273225380405
+   }
+  }
+ },
+ "verdict": "inconclusive: reference not reproduced; breed analyses exploratory",
+ "not_run": {
+  "secondary_2_breed_intercept": "blocked by the session's training guard",
+  "secondary_3_any_reply_held_out_breeds": "blocked by the session's training guard"
+ },
+ "versions": {
+  "python": "3.13.13",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "pandas": "3.1.2"
+ }
+}

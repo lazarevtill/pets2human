@@ -55,6 +55,7 @@ or the [PR #20 review amendment](https://github.com/lazarevtill/pets2human/blob/
 | 2026-12-21 | @lazarevtill, [PR #22](https://github.com/lazarevtill/pets2human/pull/22) | T-11, feasibility of a movement test | S02, CC BY 4.0, which allows analysis and adaptation with credit: files 04 and 05 (SHA-256 in the script) counted for five explored dogs, and totals from Table 2 of the paper. Their combined video and parts of the raw recordings were reduced to boxes and movement numbers, then deleted. S66 and S67 (Apache 2.0) were run unchanged. Only counts are published. |
 | 2026-12-21 | @lazarevtill, [PR #24](https://github.com/lazarevtill/pets2human/pull/24) | C01, homes needed for a repeat | S03, first through C01's [published aggregate counts](research/runs/2026-12-21-c01-household-handle-control.json) (CC BY-NC 4.0 source, credited in the ledger). Changes: per-home counts reduced to a spread and sample sizes. Amendment 1: `dataset.zip` fetched from Zenodo (MD5 `b5fa911bcd6514e39dfef6876f747df4`), 439 clips read locally for non-commercial model fitting with each cat's mean removed. Only counts per numbered home, scores and original code published; no clips, identifiers, features, predictions or models. |
 | 2026-12-21 | @lazarevtill, [PR #25](https://github.com/lazarevtill/pets2human/pull/25) | B01, plan for a blinded listening check | [S02](#s02-dog-play-pant), CC BY 4.0, which allows reuse with credit. Published aggregate counts from earlier runs, and the annotations, used to count human sounds during dog sounds and places for added test voices, and to repeat B01's calculation once. Technical runs before and after the clipping fix read the recordings by script, scaled each session, cut pieces and mixed in copies of voices from that session. All pieces were deleted unheard. Only aggregates and code are published. The calibration, CSV and pooling checks use synthetic fixtures. |
+| 2026-12-22 | @lazarevtill, [PR #53](https://github.com/lazarevtill/pets2human/pull/53) | T-53, howl replies and breed | [S75](#s75-howl-playback) Supplementary Data 1 (MOESM3, SHA-256 `cb965a52…`), CC BY 4.0, which allows analysis and adaptation with credit: 204 rows of behaviour percentages turned into a component score and dog-level regression coefficients (changes listed in the [run record](research/runs/2026-12-22-ext-howl-breed-cluster.md)). The R notebook (MOESM8) was read as text, not run. Tables S1 and S4 of the Supplementary Information (MOESM1) gave reference values. Supplementary Data 2 and 3 were fetched but not used. The `dog` column holds names and stays outside Git. No audio or video fetched. Output: aggregates and per-breed coefficients only. |
 
 ## Source ledger
 
@@ -109,6 +110,7 @@ or the [PR #20 review amendment](https://github.com/lazarevtill/pets2human/blob/
 | S65 | Google, [YAMNet for LiteRT](https://huggingface.co/litert-community/MediaPipe-AudioClassifier-YAMNet/tree/fcd63e19bd0a7a0d3d8c9c070af1898f7dd29675) | Sound classifier trained on AudioSet, [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). Run unchanged; not redistributed. |
 | S66 | Peng and coauthors, [D-FINE](https://github.com/Peterande/D-FINE), small COCO model [as packaged for Transformers](https://huggingface.co/ustc-community/dfine-small-coco), revision `f79e65b5` | Object detector, [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). Run unchanged; not redistributed. |
 | S67 | Megvii, [YOLOX](https://github.com/Megvii-BaseDetection/YOLOX), small model [as packaged by OpenCV](https://huggingface.co/opencv/object_detection_yolox) | Object detector used as a second opinion on one dog, [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0). Run unchanged; not redistributed. |
+| S75 | Fanni Lehoczki, Attila Andics, Arik Kershenbaum, Enikő Kubinyi, Daniela Passilongo, Holly Root-Gutteridge, Friederike Range, Vicente Palacios Sánchez, Lori Schmidt, Simon W. Townsend, Stuart K. Watson and Tamás Faragó, [Genetic distance from wolves affects family dogs' reactions towards howls](https://doi.org/10.1038/s42003-023-04450-9), Communications Biology 6:129, 2023 | Supplementary tables and R notebook, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [T-53 use](#s75-howl-playback). |
 
 For a new use, record the exact version/checksum, auditable subset identifier, relevant
 terms, collection and annotation credits, transform and role in the test. Link reused
@@ -183,3 +185,14 @@ or release of identifying fields. The source retains its own license.
 
 [B01 play sessions](research/runs/2026-12-21-b01-play-human-response.md) used files 04 and 05 only: annotated
 intervals were placed on a 100 ms grid and compared by dog and recording date.
+
+### S75 Howl playback
+
+Credit as in the ledger row above. The article's Rights statement gives
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for the article and its supplementary
+files (checked 2026-12-22). [T-53](research/runs/2026-12-22-ext-howl-breed-cluster.md) lists the
+files and digests. Changes: behaviour variables merged and dropped as in the authors' notebook, a
+component score rebuilt, parts averaged per dog, and regressions refitted. Supplementary Data 1
+lists dogs' names; keep them out of Git. The wolf-howl recording was not fetched and is not
+covered by this entry. The number skips S68 to S74 to avoid clashes with parallel branches; the
+maintainer may renumber.

@@ -1,14 +1,16 @@
-# Run: does the howl-reply link to wolf-likeness survive when breed, not dog, is the unit?
+# Run: T-53 · does the howl-reply link to wolf-likeness survive when breed, not dog, is the unit?
 
-- Status: **proposed** (plan frozen in this commit; nothing scored)
+- Status: **inconclusive**. The reference gate failed, so the frozen breed test did not run; the
+  breed analyses below are exploratory. Plan frozen in `326a051`; amendments `b5ef0fb` (before
+  scoring) and `2ada366` (after the gate failed).
 - Species and scope: dogs as listeners to recorded wolf howls; one published lab playback study,
   reanalyzed from its public tables. This project plays no sounds to animals.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
   (Opus 5.5) acts as track owner, data steward, analyst and first checker. An independent
   checker agent reviews the PR afterwards.
-- Repository commit, runtime version, date, command: branch from `49cad9a`; Python 3.13 in a
-  private virtual environment with pinned packages (file added with the code); 2026-12-22;
-  command recorded with the results.
+- Repository commit, runtime version, date, command: branch from `49cad9a`; Python 3.13.13,
+  numpy 2.4.6, scipy 1.17.1, pandas 3.1.2 ([requirements](../../experiments/howl_breed_cluster_requirements.txt));
+  2026-12-22; `python -I experiments/howl_breed_cluster.py MOESM3_CSV --out research/runs/2026-12-22-ext-howl-breed-cluster.json`
 
 > **This is not a blind test of the dogs.** The paper prints the dog-level answer. Nobody has
 > printed the breed-level one, and no outcome values were summarized before this commit
@@ -225,13 +227,129 @@ the result:
 The script now stops if any outcome is missing. The verdict stays *inconclusive* whatever E1 and
 E2 show: they are not the published outcome and were chosen after the gate failed.
 
+## Results (2026-12-22)
+
+**Verdict: inconclusive.** The public table cannot rebuild the published Reply score, so the
+frozen breed test of the published model could not run. On the two outcomes that can be rebuilt,
+the root distance × age interaction leans the published way, but no interval excludes zero, whether
+breeds or dogs are resampled. Output: [aggregates](2026-12-22-ext-howl-breed-cluster.json)
+(SHA-256 `9cf477fa96e52582c80e6e26509a590b9331dab7bcd02fa3a2543b54c8dc1224`).
+
+**Eligibility.** 204 rows, 68 dogs, 3 parts each, no duplicate rows, 28 breeds one-to-one with
+root distance (after amendment 1), 13 breeds with one dog.
+
+### Reference gate (step 1): failed
+
+| | Candidate A (R⁻¹P) | Candidate B (R⁻¹PΦ) | Published |
+| --- | --- | --- | --- |
+| Reply loadings ≥ 0.3 | Howl 0.69, Bark-howl 0.81, Moan 0.65, Yelp 0.63 | same | 0.686, 0.799, 0.665, 0.668 |
+| Lowest Reply score | −1.33 | −1.08 | above −1, since the transform was used |
+| Rows at or below −1 | 2 of 204 | 2 of 204 | none |
+| Refit of the interaction | not possible | not possible | 0.042, t = 3.050 |
+
+**Why it fails (exploratory audit).** Table 1 lists the same 18 variables. Oblimin reaches one
+optimum from 50 random starts in the script and from 200 in a scratch check. Its loadings still
+differ from Table 1 by up to 0.49 (Move on "Avoiding the exit"), and by up to 0.10 on the Reply
+component. Six components explain 0.644 of the variance here and 0.638 in Table 1, a number the
+rotation cannot change. The notebook also reads a `training` column that Supplementary Data 1 does
+not have. Both point to the same conclusion: the public table is not the exact file behind the
+published components.
+
+### Exploratory breed analyses (amendment 2)
+
+Dog-level least squares with the published terms. The published direction is **negative** on both
+scales. 5,000 draws, seed 20261222; no draw was discarded.
+
+| | E1: rebuilt Reply score, untransformed | E2: reply time, % |
+| --- | --- | --- |
+| Interaction, all 68 dogs | −0.160 | −0.99 |
+| **Breed bootstrap, 95%** (28 breeds) | **−0.266 to +0.095** | **−2.13 to +2.52** |
+| Dog bootstrap, 95% (68 dogs), the baseline | −0.453 to +0.010 | −3.97 to +0.98 |
+| Width, breed ÷ dog | 0.78 | 0.94 |
+| Leave one breed out | −0.188 to −0.059, no sign flip | −1.37 to +0.41, one flip |
+| 30 clusters (dachshunds split), breed bootstrap | −0.266 to +0.100, no flip | −2.16 to +2.40, one flip |
+| Control 1, breed permutation, one-sided p | 0.073 | 0.21 |
+| Frozen decision rule, read on this outcome | not robust | not robust |
+
+- Leaving out the 8 Siberian huskies moves both outcomes most: E1 shrinks from −0.160 to −0.059,
+  and E2 changes sign (+0.41). Leaving out the 2 bull terriers moves them the other way (−0.188 and
+  −1.37).
+- 73.5% of dogs never replied. The three most vocal dogs hold 49.8% of all reply time.
+- **Breed grouping did not widen the intervals here; it narrowed them.** Sandwich standard errors
+  agree: with breeds as clusters they are 0.58 (E1) and 0.68 (E2) times the dog-level ones. Few
+  clusters can make both too narrow. The fragility comes from a skewed outcome and a few dogs,
+  not from treating dogs of one breed as independent.
+- **Forecast.** Not testable on the planned outcome. On E1 and E2 the breed interval included 0,
+  as forecast, but it was narrower than the dog interval, not 1.2 times wider.
+
+### Void attempt, kept because it was seen
+
+Run 2 averaged each dog over its defined parts when 2 of its rows had an undefined transform (a
+bug, now a stop with a test). On that corrupted transformed outcome it printed: dog-level estimate
++0.029, breed bootstrap −0.020 to +0.051, dog bootstrap +0.002 to +0.059 (width ratio 1.26), no
+leave-one-out flip, permutation p 0.074. These numbers are not evidence. They hint that the
+transform, not breed grouping alone, matters. Only the exact published score can test that.
+
+### Not run
+
+Secondary 2 (breed random intercept) and secondary 3 (held-out-breed prediction of any reply): the
+session's training guard requires a user-approved gate, and no such approval exists for this
+automated run. The maintainer can allow them or drop them.
+
+### Self-check (second route, same data)
+
+[`howl_breed_cluster_check.py`](../../experiments/howl_breed_cluster_check.py) refits by normal
+equations, computes sandwich errors and runs its own breed bootstrap with another generator. It
+matches the main run: E1 −0.1602, breed interval −0.266 to +0.101; E2 −0.9877, −2.13 to +2.54. It
+shares the loading and score code, so it does not check the PCA rebuild. Unit tests check the
+rotation against statsmodels, the likelihood against scipy and the grouped resampling on synthetic
+data. An independent checker agent has not yet replayed this.
+
+### Evidence, limits and next test
+
+- **Evidence strength: weak, exploratory.** E1 and E2 were chosen after the gate failed and after
+  the void numbers were seen. Neither is the published outcome.
+- **Limits.** The published Reply score could not be rebuilt. 28 clusters, 13 of them one dog:
+  percentile and sandwich intervals can be too narrow. The score is computed once and held fixed.
+  The dog-level fit ignores per-part variances. Root distance moves with breed traits that were not
+  measured (size, work type, training). Reply is coded behaviour toward a recorded wolf, not
+  meaning. One lab sample.
+- **Conclusion.** This run neither confirms nor refutes the published interaction. It shows that
+  the public supplement does not reproduce the published Reply scale, and that on the outcomes it
+  can rebuild, the interval includes zero under both breed and dog resampling, with one breed
+  (Siberian huskies) carrying much of the effect.
+- **Next discriminating test.** The maintainer decides whether to ask the authors for the exact
+  analysis table behind Table 1 (the notebook reads a file with a `training` column). With it, the
+  frozen step 2 runs unchanged, and the gate shows whether it is the right table.
+
+**Reproduction** (about 40 s on 2 threads; the cached files are passed as arguments, never run):
+
+```
+uv venv --python 3.13 venv
+uv pip install --python venv/bin/python -r experiments/howl_breed_cluster_requirements.txt
+venv/bin/python -I experiments/howl_breed_cluster.py MOESM3_CSV --out research/runs/2026-12-22-ext-howl-breed-cluster.json
+venv/bin/python -I experiments/howl_breed_cluster_check.py MOESM3_CSV
+venv/bin/python -m unittest tests.test_howl_breed_cluster
+```
+
+### Attempt log
+
+1. Run 1: stopped at eligibility (30 breed strings). No score computed. Led to amendment 1.
+2. Run 2: gate failed; the bug produced the void numbers above. Led to amendment 2.
+3. Run 3: amended script, scored once; the numbers above. The self-check ran afterwards.
+
 ## Handoffs and track record
 
-- Track ID, parent contribution, exact plan commit, and verified PR: new track; ID and PR added
-  after GitHub assigns the number. Plan commit: this commit.
+- Track ID, parent contribution, exact plan commit, and verified PR: T-53, new track, no parent;
+  plan `326a051`; [PR #53](https://github.com/lazarevtill/pets2human/pull/53).
 - Track owner / data steward / analyst / checker: @lazarevtill accountable; Claude Code (Opus 5.5)
   in all four roles for this pass, the check being a self-check. An independent checker agent
   reviews the PR afterwards.
-- Output from each role and unresolved responsibility: pending.
-- Independent replay or self-check: pending.
-- Links to contribution log, source-use row and proposed discovery impact: added with the results.
+- Output from each role and unresolved responsibility: steward, source terms, digests, the
+  eligibility stop and the dog-name scan (0 names in any committed file); analyst, the gate, audit,
+  exploratory analyses and JSON; first checker, the second-route script. Open: an independent
+  replay, and a maintainer decision on the two guard-blocked secondaries and on asking for the data.
+- Independent replay or self-check: self-check only (above); independent checker pending.
+- Links to contribution log, source-use row and proposed discovery impact: [LOG.md](../../LOG.md),
+  [SOURCES.md S75](../../SOURCES.md#s75-howl-playback), [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md):
+  no discovery changed.
