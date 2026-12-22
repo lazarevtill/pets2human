@@ -239,6 +239,9 @@ is above 0.6. So the test neither supports the claim that relabelled sounds are 
 nor favours annotator inconsistency. The positive control passed, so this is not an insensitive model.
 
 Harness `experiments/d01_relabel_entropy.py` at commit `fba2720`, one run, 2 processes, 66 s wall time.
+The frozen budget said one process; the harness splits the per-session feature work over two, and this
+was not amended before scoring. It cannot change the numbers: that work is deterministic, `Pool.map` keeps
+session order, and the result checker's replay was byte-identical.
 Aggregate output: [2026-12-22-d01-relabel-intermediate.json](2026-12-22-d01-relabel-intermediate.json)
 (SHA-256 `b12ea8e0…dc2ac2b7`). Its pairing counts equal the frozen ones (1,554 pairs, 234 relabelled,
 13 qualifying dogs on 9 dates, 225 of their relabels); the harness refuses to score otherwise.
@@ -265,8 +268,8 @@ Aggregate output: [2026-12-22-d01-relabel-intermediate.json](2026-12-22-d01-rela
 - **Reading note:** SciPy warned that two of the 30 WAVs hold a non-data chunk it skipped. The sample data
   were read; the 30 headers had been checked before scoring (amendment 1).
 
-**Rivals.** Duration and level are handled by the decision quantity itself. Removing events under a human
-voice moves the estimate from 0.592 to 0.601, so a human voice does not explain it. Leaving out any one date
+**Rivals.** Duration and level are handled by the decision quantity itself. The estimate does not depend on the
+13 relabelled and 141 agreed events that touch a human voice: without them it is 0.601 instead of 0.592. Leaving out any one date
 keeps the estimate between 0.555 and 0.616.
 
 **Exploratory, decided after seeing the results (no test, no rule).** Stratifying by reviewed class instead of
@@ -336,12 +339,14 @@ recording dates. No new recordings, animal interventions or playback. No gap rem
   [PR #42](https://github.com/lazarevtill/pets2human/pull/42)
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill as owner, data
   steward and analyst. Checker of the plan: a second Claude Code (Opus 5.5) agent checked head `fdd0797`.
-  The check was not blind: it read the plan, this record and the PR body. **Checker of the result: pending.**
+  The check was not blind: it read the plan, this record and the PR body. Checker of the result: a second Claude Code (Opus 5.5) agent checked head
+  `218485085999a25852147529810fd05a1525db15e7d9b97fb80f4e13c00295f2` on 2026-12-22. The check was not blind:
+  it read the plan, this record and the PR body. Findings below
 - Resumed scoring, 2026-12-22: a second runner agent, Claude Code (Opus 5.5) for @lazarevtill as owner,
   data steward and analyst, verified that nothing had been scored, rechecked the MD5 values and the
   label-only counts, wrote and committed the harness and its tests (`fba2720`), scored once, and added the
-  result, the delay note and the log rows. The same agent filled all three roles; there is no independent
-  replay of the score yet
+  result, the delay note and the log rows. The same agent filled all three roles; the score was later
+  replayed by the result checker (below)
 - Output from each role and unresolved responsibility: plan, data check and label counts; scoring blocked by
   the training guard (above). The checker found one major issue: the [−1, 1] sample scale would change
   C01's features. Amendment 2 fixes it. It also found five minor issues. The pairing code was not
@@ -354,8 +359,16 @@ recording dates. No new recordings, animal interventions or playback. No gap rem
 - Independent replay or self-check: the checker rebuilt the label-only pairing with its own code from the
   plan text. Every count matched: 1,554 pairs, agreed and relabelled per class, the per-dog relabel counts,
   13 dogs on 9 dates, and 8 short events. It also confirmed the MD5 values of files 03 to 05, the WAV
-  headers (read from the stored zip), privacy of the diff, all test modules and the links. The score has
-  not been replayed: a checker can run the reproduce commands above and compare the JSON
+  headers (read from the stored zip), privacy of the diff, all test modules and the links. The result
+  checker confirmed the commit order (plan `036d967` holds only the record; amendments, harness and result
+  follow, and the plan body is unchanged), searched the added lines for all session stems, dog codes and
+  dates (no hits), checked the design against the plan and every published number against the JSON, and
+  ran all 22 test modules and the link checker (0 broken). It replayed both reproduce commands on the
+  local S02 files: the pairs and result JSONs were byte-identical to the committed ones. It found four
+  minor issues: wording in LOG.md and DISCOVERY_REVIEWS.md that implied an effect, a Rivals sentence that
+  explained an effect not shown, the 2-process deviation from the budget (disclosed but not labelled),
+  and these pending notes. All were fixed in wording only; nothing was rescored. It could not verify, beyond the git timing,
+  that the scorer ran only once
 - Links to contribution log, source-use row and proposed discovery impact: [LOG.md](../../LOG.md),
   [SOURCES.md use log](../../SOURCES.md#use-log) and [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md),
   one row each for PR #42; proposed impact: no discovery changed
