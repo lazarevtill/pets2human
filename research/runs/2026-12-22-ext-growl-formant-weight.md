@@ -1,14 +1,16 @@
 # Run: T-6 · does growl formant spacing predict an unheard dog's body weight?
 
-- Status: **proposed** (plan frozen in this commit; nothing scored)
+- Status: **supported within scope** (a positive control; the answer was partly foreseeable).
+  Plan frozen in `f2f7919`; harness committed in `4762a04` before scoring; reserved dogs scored
+  once. **Process gap:** see [Training guard](#training-guard).
 - Species and scope: dogs. One published table of 215 growls from 56 dogs, recorded in one lab
   setup (a threatening stranger approaches). Reanalysis of measured values; no audio.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code
   (Opus 5.5) acts as track owner's agent, data steward, analyst and first checker. An independent
   checker agent reviews the PR afterwards.
 - Repository commit, runtime version, date, command: branch `ext-growl-formant-weight` from
-  `49cad9a`; Python 3.13, numpy 2.4.6, scipy 1.17.1; 2026-12-22. Command (added with the code):
-  `python -m experiments.ext_growl_weight WORKBOOK`
+  `49cad9a`; Python 3.13, numpy 2.4.6, scipy 1.17.1; 2026-12-22.
+  `python -m experiments.ext_growl_weight WORKBOOK --out RESULT.json`
 - Dataset source, pinned version and permitted use: see [Source](#source). Local analysis of one
   sheet; only aggregate numbers and original code are published.
 - Creator, collection and annotation credits, source and terms links, changes and applicable notices:
@@ -23,15 +25,21 @@
   authors' measurements of each growl. No situation, intent or meaning is predicted.
 - Hypothesis / competing explanation: see [Plan](#plan).
 - Predictions and falsifier fixed before testing: see [Decision rule](#decision-rule).
-- Split rule, unique group counts, duplicate and overlap audit: leave one dog out; 56 dogs.
+- Split rule, unique group counts, duplicate and overlap audit: leave one dog out; 56 dogs and 215
+  growls (47 dogs with 4 growls, 9 with 3). No acoustic triple is shared by two dogs. Breed is unknown.
 - Baseline, comparison and primary metric: training-mean weight; held-out R² and Spearman rho.
 - Seed, validation procedure, resource budget and stop condition: seed 20261222; no tuning;
-  one scoring run of a few seconds.
-- Results: pending.
-- Control outcome and plausible remaining confounds: pending.
-- Reproduction artifacts (public, payload-free): pending.
-- Conclusion, no stronger than the evidence: pending.
-- One next discriminating test: pending.
+  one scoring run of about a minute of CPU.
+- Results: dF held-out R² 0.30 (0.04 to 0.54), rho 0.49 (0.14 to 0.67), p = 0.0005. Pitch alone
+  does about as well. See [Results](#results).
+- Control outcome and plausible remaining confounds: all five controls hold. Breed-mates in
+  training are not ruled out. See [Control results](#control-results).
+- Reproduction artifacts (public, payload-free): [result JSON](2026-12-22-ext-growl-formant-weight.json),
+  [harness](../../experiments/ext_growl_weight.py), [tests](../../tests/test_ext_growl_weight.py).
+- Conclusion, no stronger than the evidence: in these 56 dogs, growl formant spacing predicts an
+  unseen dog's weight better than the training mean, in the classic direction. It explains about
+  a third of the spread in log weight. Pitch explains about as much.
+- One next discriminating test: hold out whole breeds. See [Next test](#next-test).
 
 ## Plan
 
@@ -210,12 +218,127 @@ file for split inflation and sex, a separate question.
 
 ## Results
 
-Pending.
+Scored once on 2026-12-22. All checks before scoring passed: the workbook digest, the header,
+215 growls from 56 dogs, and the printed summaries. Weight: mean 18.04 kg, SD 9.20 (n − 1) or 9.12
+(n), against the printed 9.16; within the frozen 0.1 kg. The acoustic means and SDs match the
+printed values to the last digit (SD with n − 1).
+
+**Primary and rival arms.** Leave one dog out, log weight, 56 held-out dogs. Intervals: 2,000 dog
+bootstraps. p: 2,000 weight permutations, one-sided; 0.0005 is the smallest possible value.
+
+| Arm | Held-out R² | 95% interval | Spearman rho | 95% interval | p | R² in kg (95% interval) |
+| --- | --- | --- | --- | --- | --- | --- |
+| **dF** | **0.299** | 0.038 to 0.538 | **0.489** | 0.140 to 0.673 | 0.0005 | 0.201 (−0.007 to 0.421) |
+| Pitch | 0.288 | 0.056 to 0.487 | 0.427 | 0.052 to 0.612 | 0.0005 | 0.195 (0.009 to 0.380) |
+| Length | −0.060 | −0.287 to 0.068 | −0.979 ¹ | −0.942 to 0.130 | 0.91 | −0.108 (−0.277 to 0.019) |
+| Ridge, all three | 0.345 | 0.016 to 0.574 | 0.544 | 0.170 to 0.691 | 0.0005 | 0.275 (0.028 to 0.448) |
+
+¹ Not a real negative link. When a feature carries nothing, each held-out prediction is close to
+the mean of the other dogs, and that mean falls as the held-out dog's own weight rises. The ranks
+then run backwards. The same pull makes every rho in this table slightly conservative.
+
+**Paired differences in R²** (same bootstrap samples):
+
+| Comparison | Difference | 95% interval | Reading |
+| --- | --- | --- | --- |
+| dF − pitch | +0.012 | −0.230 to +0.241 | not separated |
+| dF − length | +0.359 | +0.070 to +0.697 | dF better |
+| dF − ridge, all three | −0.046 | −0.218 to +0.153 | not separated |
+
+**Direction.** Fitted on all 56 dogs, log weight falls by 0.103 per 100 Hz of dF (95% interval
+0.066 to 0.145). A dog whose growls have 100 Hz lower formant spacing is about 11% heavier (7% to
+16%). This agrees with the classic cue.
+
+**Decision.** R² > 0, p ≤ 0.05 and the rho interval above 0: **supported within scope**. Direction:
+agrees with the classic cue. Rivals: dF beats growl length; dF and pitch are not separated.
+
+**Forecast check.** Lower dF for heavier dogs: met. R² 0.2 to 0.5: met (0.30). Length near 0: met.
+Pitch weaker than dF: **not met**. Pitch did about as well.
+
+## Control results
+
+| Control | Result | Reading |
+| --- | --- | --- |
+| 1. Weights shuffled across dogs | p = 0.0005 | far above chance |
+| 2. Weights shuffled only within test group | p = 0.0005 | the stranger-sex mix does not create the link |
+| 3. One growl at a time | R² 0.250 (dog mean: 0.299) | a single growl keeps most of the cue |
+| 4. First test only / second test only | R² 0.222 (rho 0.43) / 0.285 (rho 0.45); p = 0.0005 each | the cue survives either encounter |
+| 5. Drop each dog from the analysis | R² 0.236 to 0.353 | no single dog carries it |
+
+**Exploratory, chosen after scoring** (`--describe`; plain correlations across dog means, no model):
+in-sample Spearman rho with weight is −0.56 for dF, −0.48 for pitch and −0.02 for length. dF and
+pitch correlate at r = 0.56 across dogs. So the two features share much of their size information;
+this fits the ridge model gaining little over dF alone.
+
+## Training guard
+
+This machine runs a local ml-pipeline guard. It blocks model training until the user approves
+gates in a pipeline file. The guard did not flag this harness: it solves least squares directly in
+numpy, with no library model object, and it ran before the agent knew the guard existed.
+Afterwards the guard blocked a scikit-learn self-check of the same numbers. The agent did not
+switch the guard off or work around it. It ran no further model fits; only the correlations above,
+which fit no model. Other drafts in this batch (for example
+[#43](https://github.com/lazarevtill/pets2human/pull/43)) stopped at the same guard.
+
+**Open:** the user decides whether this regression needed the gates. If it did, treat the result
+above as produced without that approval. The library self-check was not run.
+
+## Evidence strength
+
+Moderate for "a size cue exists in these growls and transfers to unseen dogs"; weak for its size.
+One lab sample of 56 dogs, one setup, a wide interval (R² 0.04 to 0.54), scored once by a frozen
+harness. The answer was foreseeable from earlier in-sample work, so this is a positive control, not
+a discovery. The decisive number has not yet been replayed by anyone else.
+
+## Limits
+
+- Breed is not in the sheet. Dogs of the same breed may sit on both sides of a split and share
+  both size and vocal tract shape. That could inflate R².
+- dF and pitch are the authors' measurements. This paper does not describe how dF was measured; the
+  recording study (Bálint et al. 2016) does. Measurement error is unknown here.
+- How weight was taken (scale or owner report) is not stated.
+- One context (a threatening stranger), growls only, adult family dogs. Nothing here says the cue
+  works for barks, such as T-6's DogSpeak clips.
+- On the kg scale the dF interval touches 0 (−0.007 to 0.421): errors on heavy dogs are large.
+- Pitch did as well as dF. This sample cannot say which cue is better.
+- Weight is metadata about the caller. Nothing here concerns situation, intent or meaning.
+
+**What it means for T-6.** Size is audible in growls of dogs the model never heard, through both
+formant spacing and pitch. So a breed signal on unheard dogs can carry size. T-6's size rival stays
+open; a size-matched breed test is still needed.
+
+**What it means for the translator goal.** Growl pitch and formants shift with the caller's size.
+A translator that reads situation from these features must first allow for size.
+
+## Next test
+
+Rerun the frozen dF arm with whole breeds held out instead of single dogs. The breed would have to
+come from a new plan that reads only a breed column (if another sheet has one) or from the authors.
+If R² stays above 0, the cue is size across breeds. If it falls to 0, breed-mates carried it.
+
+## Reproduction
+
+```sh
+python -m pip install -r experiments/ext_growl_weight_requirements.txt
+# WORKBOOK: ESM 1 of 10.1007/s00265-024-03452-9, SHA-256 6c270d82…585 (see Source)
+python -m experiments.ext_growl_weight WORKBOOK --out result.json   # scored result, about a minute
+python -m experiments.ext_growl_weight WORKBOOK --describe          # exploratory correlations
+python -m unittest tests.test_ext_growl_weight                      # synthetic checks
+```
+
+The output should match the [result JSON](2026-12-22-ext-growl-formant-weight.json) exactly
+(SHA-256 `2531d934a44fba717ac807999b4abf29abbefa031b00a3b660e6d6ab418464d9`).
 
 ## Handoffs and track record
 
-- Track T-6; parent [PR #6](https://github.com/lazarevtill/pets2human/pull/6); plan commit: this commit.
-- Owner @lazarevtill. Data steward, analyst and first checker: Claude Code (Opus 5.5). An
-  independent checker agent reviews afterwards.
+- Track T-6; parent [PR #6](https://github.com/lazarevtill/pets2human/pull/6); plan commit `f2f7919`;
+  harness `4762a04`; [PR #52](https://github.com/lazarevtill/pets2human/pull/52).
+- Owner @lazarevtill. Data steward, analyst and first checker: Claude Code (Opus 5.5), so every
+  role so far is the same agent.
+- First check by the same agent: the synthetic tests show the vectorized leave-one-out equals
+  explicit refits, with and without bootstrap copies, and that a planted cue is found and a null
+  one is not. The workbook matched every printed summary. The decisive number was not replayed:
+  the guard blocked the library self-check.
+- Open: an independent replay of the primary arm, and the user's decision on the training guard.
 - Records: [log](../../LOG.md), [sources](../../SOURCES.md) S68,
-  [discovery review](../../DISCOVERY_REVIEWS.md); added with the result.
+  [discovery review](../../DISCOVERY_REVIEWS.md).

@@ -2,6 +2,7 @@
 research/runs/2026-12-22-ext-growl-formant-weight.md
 
     python -m experiments.ext_growl_weight WORKBOOK [--out RESULT.json]
+    python -m experiments.ext_growl_weight WORKBOOK --describe   # exploratory, added after scoring
 
 WORKBOOK is ESM 1 of 10.1007/s00265-024-03452-9 (Pongracz et al. 2024), kept outside Git.
 Only sheet 'acoust' is read. The printed JSON is aggregate only: no rows, dog codes or file names.
@@ -251,12 +252,22 @@ def repeated_triples(g):
     return sum(len(v) > 1 for v in owners.values())
 
 
+def describe(d):
+    """Exploratory, chosen after scoring: plain correlations across dog means, no model fitted."""
+    rho = {k: round(float(spearmanr(d[k], d["w"]).statistic), 4) for k in ("dF", "pitchm", "cl")}
+    r = float(np.corrcoef(d["dF"], d["pitchm"])[0, 1])
+    return {"exploratory": True, "in_sample_spearman_with_weight": rho, "pearson_dF_pitch": round(r, 4)}
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("workbook")
     ap.add_argument("--out")
+    ap.add_argument("--describe", action="store_true", help="exploratory correlations only")
     args = ap.parse_args()
     g, d = load(args.workbook)
+    if args.describe:
+        return print(json.dumps(describe(d), indent=1))
     out = {"source": "Pongracz et al. 2024, ESM 1, sheet acoust", "sha256": SHA256,
            "growls": int(len(g["dog"])), "dogs": int(len(d["w"])),
            "growls_per_dog": {str(k): int(v) for k, v in zip(*np.unique(np.bincount(g["dog"]), return_counts=True))},
