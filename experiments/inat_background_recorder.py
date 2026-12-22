@@ -70,7 +70,7 @@ def decode(path, rate):
         parts = [o.to_ndarray() for frame in f.decode(stream) for o in resampler.resample(frame)]
         parts += [o.to_ndarray() for o in resampler.resample(None)]
         info = (stream.codec_context.name, stream.codec_context.sample_rate)
-    return np.concatenate(parts, axis=1).mean(0), info
+    return np.concatenate(parts, axis=1).mean(0, dtype=float), info  # float64, as T-9 (fixed after scoring)
 
 
 _yam = None
@@ -128,13 +128,22 @@ def measure(path):
 
 
 def peak_similarity(template, y):
-    """Highest normalized cross-correlation of `template` anywhere in `y`."""
+    """Highest normalized cross-correlation of `template` anywhere in `y`, in float64.
+
+    Windows more than 80 dB below the loudest window of `y` are skipped: a running sum cannot
+    resolve their energy. (Fixed after scoring: the first run summed float32 and gave r up to 716.)
+    """
     from scipy.signal import correlate
+    template, y = np.asarray(template, float), np.asarray(y, float)
     if len(y) < len(template) or not template.any():
         return 0.
     energy = np.r_[0, np.cumsum(y ** 2)]
-    window = np.sqrt(np.maximum(energy[len(template):] - energy[:-len(template)], 1e-9))
-    return float((correlate(y, template, "valid", "fft") / (np.linalg.norm(template) * window)).max())
+    window = energy[len(template):] - energy[:-len(template)]
+    ok = window > 1e-8 * window.max()
+    if not ok.any():
+        return 0.
+    r = correlate(y, template, "valid", "fft")[ok] / (np.linalg.norm(template) * np.sqrt(window[ok]))
+    return float(r.max())
 
 
 def near_copies(cache, records):

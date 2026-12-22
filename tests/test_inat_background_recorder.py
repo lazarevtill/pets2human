@@ -95,6 +95,13 @@ class Frames(unittest.TestCase):
         self.assertGreater(study.peak_similarity(y[3000:5000], y), .99)
         self.assertLess(study.peak_similarity(np.random.default_rng(9).normal(size=2000), y), .2)
 
+    def test_near_copy_similarity_survives_quiet_float32_stretches(self):
+        rng = np.random.default_rng(10)
+        y = np.r_[rng.normal(size=400000), 1e-3 * rng.normal(size=20000), rng.normal(size=8000)].astype(np.float32)
+        template = rng.normal(size=2000).astype(np.float32)
+        self.assertLess(study.peak_similarity(template, y), .2)
+        self.assertGreater(study.peak_similarity(y[-5000:-3000], y), .99)
+
 
 if __name__ == "__main__":
     unittest.main()
