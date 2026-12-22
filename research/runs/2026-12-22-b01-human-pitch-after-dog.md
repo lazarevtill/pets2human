@@ -27,11 +27,11 @@
   SHA-256 below. Local, non-commercial analysis; no model is fitted. The readme reports that
   caregivers gave explicit consent for public sharing and reuse of identifiable audio and video;
   that covers caregivers' voices only. Some utterances may be the researchers' (the paper says a
-  researcher was in the room and sometimes gave guidance); they are among the dataset's authors,
-  who released the recordings under CC BY 4.0, but no separate consent for their voices is
-  documented. Either way, nothing voice-derived is published:
-  no audio, no pitch tracks, no per-utterance values, no dog codes, names or dates. Published:
-  code, counts, per-dog differences sorted by size without identifiers, pooled scores and intervals
+  researcher was in the room and sometimes gave guidance). The recordings were released under
+  CC BY 4.0. Speaker roles are unlabelled and no separate consent is documented for any researcher
+  voices. Public outputs comprise code, counts, per-dog differences sorted by size without
+  identifiers, pooled scores and intervals. They exclude audio, pitch tracks, per-utterance
+  values, dog codes, names and dates
 - Documented basis for each step and any unresolved gap: CC BY 4.0 permits analysis and adaptation
   with credit and a notice of changes; S02 files were analyzed under the same terms in PRs #3, #7,
   #13, #16, #21, #22 and #25 (see their [use-log rows](../../SOURCES.md#use-log)). No gap in the
@@ -276,10 +276,9 @@ reviewed by Paula Pérez-Fraga ([Zenodo 10.5281/zenodo.23806945](https://doi.org
 release of 2026-10-30; [paper](https://doi.org/10.1038/s41597-026-09095-x)). Terms:
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), which permits analysis and adaptation
 with credit and a notice of changes. The readme reports caregivers' explicit consent to public
-sharing and reuse of identifiable audio and video, which covers caregivers' voices. Researchers'
-voices, which some utterances may be, are those of the dataset's authors, who released the
-recordings under CC BY 4.0; no separate consent for them is documented, and only aggregates are
-published. Subset: files 03, 04 and 05 for the 19 sessions of 10 eligible dogs (all 30 sessions'
+sharing and reuse of identifiable audio and video, which covers caregivers' voices. The
+release does not identify the speaker of each utterance or document separate consent for any
+researcher voices. Only aggregate measurements are published. Subset: files 03, 04 and 05 for the 19 sessions of 10 eligible dogs (all 30 sessions'
 annotations were counted).
 Actions: audio read locally by script, averaged over channels, high-pass filtered, cut at annotated
 human intervals and reduced to one pitch and one level number per interval, then to per-dog

@@ -4,9 +4,12 @@ from unittest import mock
 try:
     import numpy as np
     import scipy  # noqa: F401
-    from experiments import b01_human_pitch as hp
-except ModuleNotFoundError:
-    np = None
+except ModuleNotFoundError as exc:
+    if exc.name not in {"numpy", "scipy"}:
+        raise
+    raise unittest.SkipTest("needs numpy and scipy") from exc
+
+from experiments import b01_human_pitch as hp
 
 SR = 48000
 
@@ -33,7 +36,6 @@ def synthetic(shift, seed, dogs=10, days=7, per_class=8):
     return rows
 
 
-@unittest.skipIf(np is None, "needs numpy and scipy")
 class HumanPitchTest(unittest.TestCase):
     def test_units_follow_the_two_second_rule(self):
         dog = [(3.0, 4.0)]
