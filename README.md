@@ -44,6 +44,8 @@ what every PR must include.
 
 **Matching cats across sessions.** In [one household with ten cats](research/runs/2026-12-21-cat-identity-one-household.md), the model matched pairs of cats across sessions with 87% accuracy using meows and 50% using surrounding audio. Identifying one cat among all ten reached 39% balanced accuracy. Headset fit, age or size could contribute. The result has yet to be replicated in other homes and says nothing about what a meow means.
 
+**Telling dog play sounds apart.** On [17 young dogs from recording dates the model never heard](research/runs/2026-12-22-s02-sound-type-vs-background.md), 0.3 s of a play sound separated the reviewer's types Pant, Growl, Grunt and Other at 0.46 macro-F1. The 0.3 s of background just before the sound scored 0.21, below guessing (0.24). The reviewer chose the types by ear, so this is a check that the labels carry to new dogs without a background shortcut. It says nothing about what the sounds mean.
+
 The [first CatMeows test](research/runs/2026-12-21-c01-household-handle-control.md) was **inconclusive**. On 439 clips from 11 held-out households, the vocal core with duration scored 0.376 macro-F1 and the surrounding audio scored 0.394. The uncertainty interval for the difference included zero. No translation claim follows from this comparison. See the [discoveries index](discoveries/README.md) for the evidence required to add a finding.
 
 | Evidence stage | Repository status |

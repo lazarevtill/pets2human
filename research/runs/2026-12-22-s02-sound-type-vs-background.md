@@ -1,13 +1,15 @@
 # Run: do dog play-sound types beat their own background on dogs from held-out dates?
 
-- Status: **proposed** (plan frozen in this commit; nothing scored)
+- Status: **supported within scope** (plan frozen in `5ff46cf`, harness committed in `c1d8678`,
+  scored once)
 - Species and scope: dogs; S02 Dog play pant only; reviewed sound-type labels during
   dog–human social play in one laboratory
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
   (Opus 5.5) acts as track owner, data steward and analyst; checker pending
-- Repository commit, runtime version, date, command: this plan commit; Python 3.13, numpy
-  2.3.5, scipy 1.16.3, scikit-learn 1.7.2; 2026-12-22;
-  `python -I -m experiments.s02_sound_type_background DATA_DIR` (to be written after this commit)
+- Repository commit, runtime version, date, command: plan `5ff46cf`, scored at `c1d8678`;
+  Python 3.13, numpy 2.3.5, scipy 1.16.3, scikit-learn 1.7.2; 2026-12-22;
+  `python -I experiments/s02_sound_type_background.py DATA_DIR` (the plan wrote `-m`; see
+  [deviations](#deviations))
 - Dataset source, pinned version and permitted use: S02, Zenodo
   [10.5281/zenodo.23806945](https://doi.org/10.5281/zenodo.23806945), release of 2026-10-30,
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), which allows analysis and
@@ -134,12 +136,132 @@ interval may be wide. All dogs are young and recorded in one laboratory. Pant do
 before any score is printed may be fixed and rerun, and the fix recorded. Nothing is changed
 after scores are seen; anything decided later is labelled exploratory.
 
+## Results (2026-12-22)
+
+Scored once at `c1d8678` in 70 s with 2 processes. [Aggregate output](2026-12-22-s02-sound-type-vs-background.json).
+
+**Verdict under the frozen rule: supported within scope.** The difference interval lies above
+0 and the vocal interval lies above the label prior. On dogs from recording dates it never
+heard, 0.3 s of a reviewed play sound tells Pant, Growl, Grunt and Other apart better than
+0.3 s of the same session just before the sound.
+
+| Leave one date out: 1,608 events, 11 dates, 17 dogs | Macro-F1 | 95% date interval | Accuracy | F1 Pant / Growl / Grunt / Other |
+| --- | --- | --- | --- | --- |
+| Guessing by training label shares (prior) | 0.243 | – | – | – |
+| Vocal 0.3 s from onset (primary) | 0.463 | 0.425 to 0.494 | 0.553 | 0.684 / 0.507 / 0.341 / 0.320 |
+| Clean background 0.3 s before | 0.214 | 0.172 to 0.244 | 0.262 | 0.348 / 0.109 / 0.127 / 0.273 |
+| **Vocal minus background** | **0.249** | **0.199 to 0.299** | | |
+| Duration only (secondary) | 0.358 | 0.293 to 0.407 | 0.534 | 0.731 / 0.190 / 0.318 / 0.192 |
+| Vocal minus duration | 0.105 | 0.039 to 0.189 | | |
+
+Support is 1,144 / 135 / 118 / 211. No event was dropped for a vocal window past the end of
+its recording. Confusion, actual rows and predicted columns in the order Pant, Growl, Grunt,
+Other: vocal `[[644,49,119,332],[9,76,49,1],[12,30,63,13],[74,10,21,106]]`, background
+`[[265,266,244,369],[48,27,30,30],[31,29,29,29],[36,38,36,101]]`.
+
+- The background arm is **not informative**: its macro-F1 is below the label prior, and its
+  interval only reaches it (0.244). In this setup, the room, microphone, date and the 0.3 s
+  before a sound do not carry its type to new dates.
+- The vocal arm got more events right than the background arm in **all 17 dogs**. Its
+  per-dog accuracy ranged from 0.38 to 0.89.
+- Annotated length alone carries much of the type: the duration arm beats the prior and
+  scores Pant best (0.731). The spectral summary adds 0.105 macro-F1 (0.039 to 0.189).
+- The main vocal error is Pant called Other (332 of 1,144 pants, 29%) or Grunt (119).
+  Growl is the clearest class: 76 of 135 correct and only 9 called Pant.
+
+**Prespecified checks** (refitted on the subset, same folds and draws rule)
+
+| Check | Events / dates | Prior | Vocal | Background | Vocal minus background (95% interval) |
+| --- | --- | --- | --- | --- | --- |
+| Events touching a human voice dropped | 1,446 / 11 | 0.242 | 0.476 | 0.221 | 0.256 (0.209 to 0.298) |
+| Shotgun microphone only (3 cardioid sessions dropped) | 1,414 / 10 | 0.242 | 0.459 | 0.228 | 0.231 (0.166 to 0.313) |
+
+Both checks keep the difference interval above 0 and the background below the prior.
+264 eligible events (16%) are shorter than the 0.3 s window: Pant 97, Growl 21, Grunt 60,
+Other 86. For these, the vocal window also holds what follows the sound.
+
+**Self-check, not independent.** After scoring, the same agent rewrote the pipeline from the
+plan text in [separate code](../../experiments/s02_sound_type_background_check.py): a 1 ms
+grid search for the window, cepstra rebuilt from C01's documented recipe, a scikit-learn
+pipeline with `LeaveOneGroupOut`, and `f1_score`. It found 1,607 events (one Growl's window
+falls differently on the grid), vocal 0.462, background 0.218 and a difference of 0.244
+(0.197 to 0.293, seed 7, 2,000 date draws). This is a replay on the same data by the same
+agent. It is not an independent check or a replication.
+
+### Deviations
+
+1. The plan's command used `-m`. Under `-I` the working directory is off the import path, so
+   the script is run by path and adds the repository root itself. The code is unchanged.
+2. Annotations were read from the pinned `04 Annotations.zip`, not the extracted
+   `SecondLayer` folder. The tables are the same.
+3. As the plan states, audio was read with `scipy.io.wavfile`. The editor's note to read audio
+   in the environment with `soundfile` was not followed, because that environment has no
+   scikit-learn. scipy warned twice that it skipped a non-audio chunk; samples are read
+   from the data chunk.
+
+### Conclusion
+
+For 17 young dogs from one laboratory, the expert's play-sound types are carried by the
+sound and transfer to dogs and dates the model never heard. A fixed, untuned 26-number
+summary recovers them at macro-F1 0.46 against 0.21 for the background just before. This is
+a positive control for dog sound typing, not a step toward meaning. The reviewer assigned the
+types by listening to these sounds, so some separability was expected. What the test adds:
+the separation is not a background or date shortcut, and it goes beyond sound length.
+
+**Limits.** One reviewer's labels, and an earlier run found the first annotation pass
+[matched only a quarter of the reviewed pants](2026-12-21-d01-annotation-agreement.md). How
+another listener would draw the boundaries is untested. "Other" is a mixed class. The
+background comes only from before the sound and may be up to 5 s earlier. C01's features run
+at 16 kHz with an 8 kHz filterbank, so the bands are not true mel bands. Eleven dates, one
+room, two microphone types and only young dogs. Audio was not searched for copies
+shared between sessions; each dog sits in one fold, so a copy would have to cross dogs. The result does not show what a sound
+means, how dogs perceive it or whether the types matter to anyone.
+
+**One next discriminating test.** Repeat the comparison on events at least 0.3 s long, so the
+vocal window holds only the sound, against duration and background. Freeze the plan before
+scoring. If the spectral summary no longer beats duration there, the 0.105 gain came from
+what follows short sounds, not from the sounds.
+
+### Reproduce
+
+```sh
+# DATA_DIR holds 03, 04 and 05 from Zenodo 10.5281/zenodo.23806945 (checksums above)
+python -m unittest tests.test_s02_sound_type_background
+python -I experiments/s02_sound_type_background.py DATA_DIR > out.json
+python -I experiments/s02_sound_type_background_check.py DATA_DIR   # self-check
+```
+
+### Sources and permission
+
+S02, Dog play pant, by Laura V. Cuaya, Paula Pérez-Fraga, Raúl Hernández-Pérez, Louisa
+Pillwax, Ines Waldecker, Csenge Reisinger, Tamás Faragó, Sasha Winkler, Ludwig Huber and
+Claus Lamm, collected at the BARKS Lab, Eötvös Loránd University. Annotated by Louisa
+Pillwax, Csenge Reisinger and Liene Kruskopa, reviewed by Paula Pérez-Fraga
+([Zenodo record](https://doi.org/10.5281/zenodo.23806945),
+[data descriptor](https://www.nature.com/articles/s41597-026-09095-x)). The record and readme
+give [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and report caregiver consent
+for sharing and reuse. That license allows analysis, adaptation and sharing with credit and a
+notice of changes. Subset: all 30 play-session recordings (`03`), the reviewed annotation
+layer (`04`) and the metadata (`05`), checksums as above. Actions: audio downloaded once to a
+private folder, read locally, resampled, cut into 0.3 s windows, reduced to 26 numbers each
+and used to fit local logistic regressions; no listening, no video, no raw recordings
+(`02`). Published: aggregate counts, scores and intervals, dogs numbered by event count, and
+original code. Not published: audio, features, predictions, models, file names, dog codes,
+names and dates. Changes are listed above. No gap was found for this use.
+
 ## Handoffs and track record
 
-- Track ID, parent contribution, exact plan commit, and verified PR: NEW; plan in this
-  commit; PR to follow
+- Track ID, parent contribution, exact plan commit, and verified PR: T-39, a new track; plan
+  `5ff46cf`, harness `c1d8678`;
+  [PR #39](https://github.com/lazarevtill/pets2human/pull/39)
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill
-  as owner, data steward and analyst; checker pending
-- Output from each role and unresolved responsibility: plan only
-- Independent replay or self-check: pending
-- Links to contribution log, source-use row and proposed discovery impact: added with results
+  as owner, data steward and analyst (roles overlap); independent checker pending
+- Output from each role and unresolved responsibility: steward checked terms, checksums,
+  counts and the window rule before the plan; analyst wrote the harness, tests and one
+  scoring run. Open: an independent replay from the plan by someone else, and maintainer review
+- Independent replay or self-check: self-check only (same agent, separate code, same data):
+  difference 0.244 against 0.249. No replication on new dogs
+- Links to contribution log, source-use row and proposed discovery impact:
+  [LOG](../../LOG.md#contributions), [SOURCES use log](../../SOURCES.md#use-log),
+  [DISCOVERY_REVIEWS](../../DISCOVERY_REVIEWS.md). Proposes a bounded positive-control finding
+
