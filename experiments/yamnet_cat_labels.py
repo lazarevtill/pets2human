@@ -1,6 +1,10 @@
 """Do YAMNet's cat call classes agree with the call type a person names? (T-76)
 
     python -m experiments.yamnet_cat_labels INAT_DIR KAPPEL_DIR BEH_WAV YAMNET_DIR SCRATCH_DIR OUT_JSON
+    python -m experiments.yamnet_cat_labels explore KAPPEL_DIR BEH_WAV YAMNET_DIR SCRATCH_DIR OUT_JSON
+
+The second form, run after the first, adds exploratory checks chosen after the results were seen: what YAMNet
+hears in the expert excerpts across all 521 classes, per-class recall intervals, and ties in the saved scores.
 
 INAT_DIR holds observations/page_*.json, sounds/ and sounds_manifest.tsv from the frozen iNaturalist query.
 KAPPEL_DIR holds the six ethogram videos named in EXPERT, BEH_WAV the BEH 3829 supplement, YAMNET_DIR
@@ -171,13 +175,13 @@ class Yamnet:
         self.net.allocate_tensors()
         self.i, self.o = self.net.get_input_details()[0], self.net.get_output_details()[0]
 
-    def __call__(self, x):
-        """Scores of the four call classes and Cat for each window, shape (windows, 5)."""
+    def __call__(self, x, rows=ROWS):
+        """Scores of the four call classes and Cat (or of `rows`) for each window."""
         out = []
         for w in windows(x):
             self.net.set_tensor(self.i["index"], w.reshape(self.i["shape"]))
             self.net.invoke()
-            out.append(self.net.get_tensor(self.o["index"])[0][ROWS])
+            out.append(self.net.get_tensor(self.o["index"])[0][rows])
         return np.array(out)
 
 
@@ -286,7 +290,40 @@ def analyse(private):
     }
 
 
+def explore(args):
+    kappel, beh, yamnet, scratch, out = map(Path, args)
+    private, result = json.loads((scratch / "scores_private.json").read_text()), json.loads(out.read_text())
+    names = (yamnet / "yamnet_label_list.txt").read_text().splitlines()
+    net, top = Yamnet(yamnet), {}
+    for name, path in [*((n, kappel / n) for n in EXPERT), ("BEH 3829 Audio file.wav", beh)]:
+        s = net(decode(path, scratch), slice(None))
+        top[name] = {"top3_mean": {names[i]: round(float(s[:, i].mean()), 4) for i in s.mean(0).argsort()[::-1][:3]},
+                     "max_hiss": round(float(s[:, 79].max()), 4), "max_caterwaul": round(float(s[:, 80].max()), 4)}
+    inat = private["inat"]
+    human, groups = np.array([r["label"] for r in inat]), [r["observer"] for r in inat]
+    pred = np.array([predict(np.asarray(r["scores"])) for r in inat])
+    recall = {c: bootstrap(groups, human, pred, lambda a, b, c=c: np.mean(b[a == c] == c) if (a == c).any() else np.nan)
+              for c in ORDER if (human == c).sum() >= 5}
+    ties = 0
+    for r in inat:
+        s = np.asarray(r["scores"])[:, :4]
+        q = np.sort(s[s.max(1) > THR].mean(0)) if (s.max(1) > THR).any() else None
+        ties += q is not None and q[-1] == q[-2]
+    result["exploratory"] = {"expert_all_classes": top, "recall_ci95_observer_bootstrap": {c: v[0] for c, v in recall.items()},
+                             "inat_items_decided_by_a_tie": int(ties),
+                             "inat_windows": {"total": len(w := np.vstack([r["scores"] for r in inat])),
+                                              "over_threshold": dict(zip(ORDER + ["Cat"], (w > THR).sum(0).tolist())),
+                                              "max": dict(zip(ORDER + ["Cat"], w.max(0).round(4).tolist()))},
+                             "note": "Chosen after the results were seen. Scores are quantized to steps of 1/256, so "
+                                     "exact ties can occur; argmax then takes the earlier class in ORDER."}
+    out.write_text(json.dumps(result, indent=1) + "\n")
+    return result["exploratory"]
+
+
 if __name__ == "__main__":
+    if len(sys.argv) == 7 and sys.argv[1] == "explore":
+        print(json.dumps(explore(sys.argv[2:]), indent=1))
+        sys.exit()
     if len(sys.argv) != 7:
         sys.exit(__doc__)
     result = analyse(score(sys.argv[1:6]))

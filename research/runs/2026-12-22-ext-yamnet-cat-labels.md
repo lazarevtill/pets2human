@@ -1,6 +1,6 @@
 # Run: do YAMNet's cat call classes agree with the call types people name?
 
-- Status: **proposed, plan frozen**. Nothing has been scored.
+- Status: **supported within scope, for Meow against Purr only; weak.** Kappa 0.585 (95% interval 0.335 to 0.815) on 30 observations from 23 observers. The plan's bar was met, but the interval reaches below 0.4. Hiss had no labelled items and never scored above 0.1; Caterwaul was named twice and missed both times.
 - Species and scope: domestic cats. Sound-event labels only. iNaturalist observations with licensed sounds (primary arm), and published ethogram excerpts labelled by researchers (secondary arm, reported apart).
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.5) acts as track owner, data steward, analyst and first checker in sequence. An independent checker agent reviews the PR afterwards.
 - Repository commit, runtime version, date, command: branch `ext-yamnet-cat-labels` from `49cad9a`; Python 3.13 with [pinned packages](../../experiments/yamnet_cat_labels_requirements.txt) and macOS `afconvert`; 2026-12-22. Command: `python -m experiments.yamnet_cat_labels INAT_DIR KAPPEL_DIR BEH_WAV YAMNET_DIR SCRATCH_DIR OUT_JSON`
@@ -106,12 +106,133 @@ They hold AAC streams (ADTS), not MP3. `afconvert` picks its parser from the fil
 The script now gives such files to `afconvert` through a link ending in `.aac`. All 419 files then decode.
 This is still `afconvert`; PyAV is not needed. No audio had been scored when this was decided.
 
-## Results
+## Results (scored once, 2026-12-22)
 
-Not yet run.
+The script ran once on the plan's rules, at commit `2ad2ae5`, in 24 s. Aggregate output: [JSON](2026-12-22-ext-yamnet-cat-labels.json).
+
+### Who was eligible
+
+| Step | Observations |
+| --- | --- |
+| In the frozen query | 343 |
+| No CC licence on the observation | 22 |
+| Sound shared with an earlier observation | 0 |
+| No description | 178 |
+| Description names no call word | 112 |
+| Names two types or an unmapped one | 1 |
+| **Eligible and scored** | **30, from 23 observers** |
+
+All 419 files decoded. Hiss was named by no eligible observation.
+
+### Primary result
+
+**Kappa 0.585, 95% observer-bootstrap interval 0.335 to 0.815.** No resample was undefined.
+
+| Named by the observer | Items | YAMNet: Meow | Purr | Hiss | Caterwaul | none | Recall |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Meow | 11 | **7** | 1 | 0 | 0 | 3 | 0.64 |
+| Purr | 17 | 0 | **16** | 0 | 0 | 1 | 0.94 |
+| Hiss | 0 | | | | | | |
+| Caterwaul | 2 | 1 | 1 | 0 | **0** | 0 | 0 of 2 |
+
+- Accuracy 0.767 (0.565 to 0.917). The majority baseline (always Purr) scores 0.567, with kappa 0.
+- Macro recall over the three named types 0.53; the baseline's is 0.33.
+- Coverage: 26 of 30 items had a qualifying window. The four without one were 3 Meow and 1 Purr.
+- YAMNet's generic Cat class passed 0.1 on the same 26 items, and on none of the 4 without a call class.
+- Precision, from the table: 7 of 8 Meow predictions and 16 of 18 Purr predictions were named that way.
+
+**Verdict under the frozen rule: supported within scope** (kappa at least 0.4, interval above 0).
+In practice this is a test of **Meow against Purr**. They make up 28 of the 30 items.
+The forecast (kappa about 0.3) was too low. Purr did better than forecast; Hiss and Caterwaul did as badly as forecast.
+
+### Expert excerpts (secondary, descriptive)
+
+| File | Label | Prediction | Qualifying windows | Mean of the label class there |
+| --- | --- | --- | --- | --- |
+| Kappel meow | Meow | **Meow** | 3 of 7 | 0.56 |
+| Kappel purr | Purr | **Purr** | 7 of 31 | 0.21 |
+| BEH 3829, 6 meows | Meow | **Meow** | 13 of 14 | 0.67 |
+| Kappel hiss | Hiss | none | 0 of 6 | (Hiss at most 0.004) |
+| Kappel spit | Hiss | none | 0 of 6 | (Hiss at most 0.004) |
+| Kappel yowl | Caterwaul | Purr, by a tie | 1 of 8 | 0.148, equal to Purr |
+| Kappel copulatory cry | Caterwaul | Meow | 15 of 39 | 0.27, Meow 0.34 |
+
+Three of seven are right: both meows and the purr. **Both hiss excerpts get no call class at all. Neither Caterwaul excerpt is named Caterwaul.**
+The yowl prediction is an exact tie. YAMNet's scores come in steps of 1/256, and the rule takes the earlier class in its order. This tie rule was not written in the plan.
+No iNaturalist item was decided by a tie.
+
+### Checks named in the plan
+
+| Check | Items | Kappa (95% interval) | Meow recall | Purr recall |
+| --- | --- | --- | --- | --- |
+| Primary | 30 | 0.585 (0.335 to 0.815) | 7/11 | 16/17 |
+| Threshold 0.05 | 30 | 0.632 (0.380 to 0.854) | 7/11 | 17/17 |
+| Threshold 0.2 | 30 | 0.551 (0.348 to 0.761) | 6/11 | 16/17 |
+| Window vote instead of mean | 30 | 0.585 (0.335 to 0.815) | 7/11 | 16/17 |
+| One observation per observer | 23 | 0.508 (0.275 to 0.761) | 6/10 | 10/11 |
+| Largest observer (5 items) left out | 25 | 0.531 (0.276 to 0.772) | 6/10 | 12/13 |
+| Items with a qualifying window only | 26 | 0.759 (0.461 to 1.000) | 7/8 | 16/16 |
+
+- **Rival 1, poor word labels:** partly. On expert labels YAMNet also gets Meow and Purr right and Hiss and Caterwaul wrong. So the Hiss and Caterwaul failure is not only a labelling problem.
+- **Rival 2, majority class:** no. YAMNet beats the always-Purr baseline on accuracy and macro recall, and kappa corrects for chance.
+- **Rival 3, one observer:** no. With one item per observer, or without the largest observer, kappa stays above 0.5. Those intervals reach down to about 0.28.
+- **Rival 4, threshold or rule:** no. Kappa stays between 0.55 and 0.63.
+- **Rival 5, a cat is heard but not the call:** small. Of 7 misses, 4 had no window where any cat class, including the generic Cat, passed 0.1. On items with a qualifying window, kappa is 0.76.
+
+### Exploratory (chosen after seeing the results)
+
+- **What YAMNet hears instead.** Over all 521 classes, the expert hiss excerpt is heard mostly as Speech, Breathing and Snoring. The spit excerpt is heard as Silence, Cap gun and Gunshot. The yowl excerpt is heard as Speech, Animal and Wild animals. The hiss and yowl videos may contain human speech.
+- **Hiss never fires.** In all 1,448 iNaturalist windows the Hiss score stays at or below 0.059. Purr passes 0.1 in 437 windows, Meow in 55, Caterwaul in 39.
+- **Per-class recall intervals** (observer bootstrap): Meow 0.33 to 0.91, Purr 0.78 to 1.00.
+- **Label audit by reading.** I read the 30 eligible descriptions privately. In two, the named call may not be in the recording. One asks whether the sound was a yowl. In the other, the cats went quiet once recording started. Both counted as disagreements. Without them, kappa is 0.663 on 28 items (no interval computed). Two other Meow misses say the call is faint or was recorded by chance.
+
+### First check (self-check, not independent)
+
+A second route on the same saved scores: scikit-learn's kappa gives 0.585. A separately written observer bootstrap (4,000 resamples, another seed) gives 0.326 to 0.820. I wrote both routes, so this checks arithmetic only.
+
+## Evidence strength
+
+**Weak.** One frozen test met its bar on 30 observations from 23 observers. The interval is wide and its lower end is below 0.4.
+It covers Meow against Purr only. The labels are observers' words, not blind listening labels. Self-checked, not yet checked by an independent agent.
+
+## Limits
+
+- Hiss was never named in an eligible description, and Caterwaul only twice. Their failure rests on 2 iNaturalist items and 4 expert excerpts.
+- The rule reads English words only. Two eligible descriptions are partly in Spanish or Italian and passed on their English words. Negation is not handled.
+- An item is a whole observation. It can hold several calls and other sounds.
+- iNaturalist users mostly record their own cats close up at home. Long purr recordings may be easier than field recordings with other sounds.
+- The expert excerpts are short videos. Some may contain human voices.
+- YAMNet's training data (AudioSet) may hold similar recordings. Overlap was not checked.
+- Nothing here says what any call means. A Meow label is a sound class, not a message.
+
+## What follows for Q23
+
+- **Meow and Purr** can serve as coarse, automatic sound labels in an open-data test, with this kappa and interval stated, and with misses on quiet calls expected.
+- **Hiss and Caterwaul** cannot. Q23 stays blocked for them, or needs labels from people.
+
+## One next discriminating test
+
+**Are YAMNet's Meow and Purr specific to those calls?** Score the six ethogram excerpts that map to no YAMNet class (trill, chatter, chirp, growl, yawn, sneeze), same record and licence, with this frozen rule.
+Freeze the bar first: if YAMNet names Meow or Purr on more than one of the six, the two classes are not specific enough to label calls for Q23.
+
+## Reproduction
+
+```sh
+uv venv --python 3.13 venv && uv pip install --python venv/bin/python -r experiments/yamnet_cat_labels_requirements.txt
+venv/bin/python -m experiments.yamnet_cat_labels INAT_DIR KAPPEL_DIR BEH_WAV YAMNET_DIR SCRATCH_DIR research/runs/2026-12-22-ext-yamnet-cat-labels.json
+venv/bin/python -m experiments.yamnet_cat_labels explore KAPPEL_DIR BEH_WAV YAMNET_DIR SCRATCH_DIR research/runs/2026-12-22-ext-yamnet-cat-labels.json
+python -m unittest tests.test_yamnet_cat_labels
+```
+
+- Needs macOS (`afconvert`). The script checks the MD5 of each expert file, the SHA-256 of `yamnet.tflite`, and the SHA-256 of each iNaturalist sound against the manifest.
+- INAT_DIR holds the frozen query's API pages as `observations/page_*.json`, each sound as `sounds/<sound id>.<ext>`, and `sounds_manifest.tsv` with `sound_id` and `sha256` columns.
+  The pages used here have SHA-256 `7e98b724901b6d87278e111136aea1e256dd89fed1060482d42903eb3eec7a69` and `da9cbe4ca02f7949f2c00a50973ee1b1023e336f8ee74efd4520fe5f1af22472`.
+  They hold user names and places, so they stay private. iNaturalist records can change, so a new fetch may not give the same 30 items.
+- The private scratch (per-item scores with IDs) was deleted after the record was written.
 
 ## Handoffs and track record
 
-- Track ID: `[NEW]` until GitHub assigns a PR number. Parent: Q20 of the open-data batch; gates Q23. Related: T-18 ([PR #18](https://github.com/lazarevtill/pets2human/pull/18)) for the source counts, [PR #21](https://github.com/lazarevtill/pets2human/pull/21) for the YAMNet runtime. [PR #68](https://github.com/lazarevtill/pets2human/pull/68) checks YAMNet on dog clips, not cat call types.
-- Track owner, data steward, analyst and first checker: Claude Code (Opus 5.5) for @lazarevtill, in sequence. Independent checker: a separate agent after the PR is ready.
+- Track ID: **T-76**, [PR #76](https://github.com/lazarevtill/pets2human/pull/76); plan commit `f022aa5`, scoring code and Amendment 1 at `2ad2ae5`. Opened as `[NEW]`. Parent: Q20 of the open-data batch; gates Q23. Related: T-18 ([PR #18](https://github.com/lazarevtill/pets2human/pull/18)) for the source counts, [PR #21](https://github.com/lazarevtill/pets2human/pull/21) for the YAMNet runtime. [PR #68](https://github.com/lazarevtill/pets2human/pull/68) checks YAMNet on dog clips, not cat call types.
+- Track owner, data steward, analyst and first checker: Claude Code (Opus 5.5) for @lazarevtill, in sequence. The steward step checked terms, digests and the eligibility funnel; the analyst step wrote and ran the script; the first check was the second-route recount above. Independent checker: a separate agent, after the PR is ready. Unresolved: no blind listening labels exist for these recordings.
+- Records: [LOG.md](../../LOG.md), [SOURCES.md](../../SOURCES.md) use-log row and ledger rows S120, S121 and S41, [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md). Proposed discovery impact: none; this checks a tool, not cats.
 - Independence: no S01, S02 or S03 data. The repository has used YAMNet only for human speech in S02.
