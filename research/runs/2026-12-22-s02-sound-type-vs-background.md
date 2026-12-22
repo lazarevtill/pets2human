@@ -298,4 +298,3 @@ names and dates. Changes are listed above. No gap was found for this use.
 - Links to contribution log, source-use row and proposed discovery impact:
   [LOG](../../LOG.md#contributions), [SOURCES use log](../../SOURCES.md#use-log),
   [DISCOVERY_REVIEWS](../../DISCOVERY_REVIEWS.md). Proposes a bounded positive-control finding
-
