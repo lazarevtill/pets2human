@@ -1,6 +1,8 @@
 # Run: does the type of cat call played change whether a listening cat approaches?
 
-- Status: **proposed** (plan frozen before any outcome value was read)
+- Status: **blocked** for the assigned held-out question (part A unscored: the local training guard
+  needs the user's approval). Part B, scored once: **no evidence** that call type changes approach
+  in these cats (p = 0.72); valence contrast **inconclusive** (+15 points, −1 to +31; Holm p = 0.18)
 - Species and scope: cats; one published playback study; 24 cats in 13 homes, 4 calls each
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code
   (Opus 5.5) acts as track owner's agent, data steward, analyst and first checker. An
@@ -184,11 +186,99 @@ python -m experiments.cat_call_approach --simulate
 python -m experiments.cat_call_approach "PROCESSED/data_auditory.csv" --raw "RAW/RAW_auditory.csv"
 ```
 
+## Results
+
+Part B scored once, from harness commit `e0adfb2`, in 9 s on one process.
+[Aggregate output](2026-12-22-ext-cat-call-approach-homes.json) (SHA-256 `8736f9dc…74d7`).
+Everything above this heading is the frozen plan; only its status line changed.
+
+### Part A: blocked, not scored
+
+The guard refused to save the part A scorer, a leave-one-home-out scikit-learn
+`LogisticRegression`. Its message misread the held-out-home mask as fitting on the test
+split. With no `ml_pipeline/PIPELINE.md`, its code refuses any model fit anyway. The guard was
+neither switched off nor worked around. No model was fitted, and no held-out prediction exists.
+
+**Exact missing input:** the user's ml-pipeline gate approval for this frozen plan, recorded in
+`ml_pipeline/PIPELINE.md`, or the user runs part A once as frozen.
+
+### Input
+
+- 96 trials; 95 eligible. One hiss trial was excluded because its order is 5, outside 1 to 4.
+  It was not approached.
+- 24 cats in 13 homes: two homes with 4 cats, five with 2, six with 1. 23 cats have all four calls.
+- Raw table agreement: the frozen check counts 71 trials as different. All 71 are trials where the
+  processed table has 120 and the raw table has `NA` for `Appr_lat`. Both mean "did not approach".
+  No approach decision differs, and home, order and day agree everywhere. The check did not
+  expect this coding; that is a fault of the check, not of the data.
+- Design: trill is fully balanced over order and day. The others are not: hiss came second only
+  3 times and third 8 times. Day 3 has 4 trials.
+
+### Approach counts
+
+| Call | Approached | Mean residual after order and day (points) | Household-bootstrap 95% |
+| --- | --- | --- | --- |
+| Hiss | 5 of 23 | −6.1 | −17.2 to +6.2 |
+| Yowl | 5 of 24 | −3.6 | −18.1 to +12.0 |
+| Trill | 8 of 24 | +6.1 | −8.3 to +21.0 |
+| Purr | 7 of 24 | +3.4 | −14.8 to +28.3 |
+
+Overall 25 of 95 trials (26%). By order position: 9, 4, 6 and 6 of about 24. By day: 15 of 45,
+10 of 46 and 0 of 4.
+
+### Tests
+
+| Test | Units | Result | p | Holm p |
+| --- | --- | --- | --- | --- |
+| **B1 call type, within cat, after order and day** | 95 trials, 24 cats | statistic 0.233 | 0.72 | 0.72 |
+| **B2 valence, positive minus negative** | 13 homes | +15.4 points (−0.6 to +30.6) | 0.090 | 0.18 |
+| Check: B1 unadjusted | 95 trials | statistic 0.258 | 0.72 | — |
+| Check: B1, cat out of sight under 60 s | 72 trials, 23 cats, 12 homes | statistic 0.235 | 0.75 | — |
+
+**Verdict under the frozen rule.**
+
+- B1: no evidence that call type changes approach in these cats, beyond order and day. The
+  forecast null holds. The check without adjustment and the check on visible cats agree.
+- B2: inconclusive. Positive calls were approached more often, the direction of the authors'
+  preregistered hypothesis H2. But the interval reaches just below zero and p is 0.09.
+- With this power (table above), neither result rules out effects of the simulated sizes. A hiss
+  that cuts the odds of approach to a quarter would be missed about half the time.
+
+### Challenges (exploratory, after scoring)
+
+- *Does the excluded trial matter?* It is a non-approached hiss. Including it would only move
+  hiss from 5 of 23 to 5 of 24.
+- *Do the cats who left the view drive the null?* No. Keeping only the 72 trials with under 60 s
+  out of sight gives the same answer (p = 0.75).
+- *Is the null a coding artefact?* The raw and processed tables agree on every approach decision.
+
+## Conclusion
+
+In this playback study, the type of cat call played did not detectably change whether a cat came
+within 50 cm of the speaker, beyond order and test day. A valence difference of up to about 30
+points is still possible. This is an in-sample result about 24 cats and 12 recordings. It says
+nothing about prediction in new homes, which part A was to test, and nothing about what a call
+means to a cat.
+
+**For the translator:** this sample gives no support for using a cat's approach to a speaker as
+a readout of the call type it heard.
+
+**Evidence strength:** weak. One study, 24 cats, one trial per call per cat, low power, a
+coarse outcome and no held-out prediction. A same-data self-check only.
+
+**One next discriminating test.** Score part A once, as frozen, after the user approves model
+fitting. If it also finds nothing, a better test needs more cats from an existing study, not
+another analysis of these 24.
+
 ## Handoffs and track record
 
 - Track: B01, recipient response. Parent: [recipient response](../../theories/current/recipient-response.md).
-  Plan commit: this commit. PR: to be opened as a draft.
+  Plan commit: `e0d8df4`. PR: [#74](https://github.com/lazarevtill/pets2human/pull/74), draft.
 - Track owner: @lazarevtill. Data steward, analyst and first checker: Claude Code (Opus 5.5),
   one agent in all three roles. Checker: a separate agent, after the PR is opened.
-- Records: [log](../../LOG.md), [sources](../../SOURCES.md), [discovery review](../../DISCOVERY_REVIEWS.md),
-  updated with the result.
+- Steward output: digests, terms, eligibility, the raw table comparison and the cause of its 71
+  differences. Analyst output: the part B harness, simulation, tests and one scoring run.
+  First check: the unit tests and the exploratory challenges above, by the same agent.
+- Unresolved: part A needs the user's model-fitting approval. No independent replay yet, and no
+  replication on new cats.
+- Records: [log](../../LOG.md), [sources](../../SOURCES.md), [discovery review](../../DISCOVERY_REVIEWS.md).
