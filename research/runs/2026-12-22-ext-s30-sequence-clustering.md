@@ -1,6 +1,6 @@
 # Run: B01 · do dogs that heard the same random sound sequence make the same first move?
 
-- Status: **proposed** (plan frozen before any sequence-by-move count)
+- Status: **blocked** by the study design: each dog heard its own sequence (plan frozen in `4f895af`, power in `d1d9782`, scored once at `d1d9782`)
 - Species and scope: dogs as listeners in one published playback study (S30), reanalyzed. This
   project plays no sounds to animals.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code
@@ -155,12 +155,118 @@ python -m experiments.s30_sequence_clustering SUPPLEMENT_DIR
 
 ## Results
 
-Not yet scored. Simulated power and controls 1 and 2 were committed first, before any outcome was read: [power output](2026-12-22-ext-s30-sequence-clustering-power.json).
+Scored once at `d1d9782`. [Aggregate output](2026-12-22-ext-s30-sequence-clustering.json).
+[Power output](2026-12-22-ext-s30-sequence-clustering-power.json), committed before any outcome was read.
+Everything above this heading is the frozen plan; only the status line has changed.
+
+**Verdict under the frozen rule: blocked by design.** No two dogs in any group heard the same
+sequence, so the question cannot be answered from these files. This is neither support nor
+contradiction of PR #10's assumption from the data.
+
+| Check | Result |
+| --- | --- |
+| Dogs, after the authors' exclusion | 237 (231 moved) |
+| Groups where two dogs share a sequence | 0 of 12; 237 sequences for 237 dogs |
+| Sequence prefixes per group | 1 in every group; numbers within the script's 44 cycles |
+| Primary statistic, all 12 groups | 231, the number of dogs that moved, as predicted |
+| Within-group null: distinct values, p | 1 value, p = 1 |
+| Secondary, dog calls only | 57, 1 value, p = 1 |
+
+**Power and controls** (2,000 simulated studies per cell, 999 permutations each):
+
+| Design | SD 0 | SD 0.5 | SD 1.0 | SD 1.0, dog calls only |
+| --- | --- | --- | --- | --- |
+| A. Actual: one sequence per dog | 0% | 0% | 0% | 0% |
+| B. Premise: 4 sequences per group, about 5 dogs each | 5.2% | 24% | 81% | 36% |
+| C. Next test: first recording known | 5.2% | 12% | 52% | 25% |
+
+- Control 1, calibration: passed. At SD 0, B and C reject 5.2% to 5.8% (range 2% to 8% required).
+- Control 2, positive control: passed. B at SD 1.0 rejects 81% (more than 10% required).
+- Control 3, mechanical: passed. The real data's null has exactly one value.
+
+**First-move latency, pooled over the 231 dogs that moved** (planned description, not a test):
+quartiles 2.0, 6.2 and 14.3 s from playback onset; 45% within 5 s. The column has no unit; the
+values are read as seconds. A dog-call sequence holds 10 recordings and their pauses in about
+60 s, so roughly 6 s each. At least about half of first moves therefore come after the first
+recording.
+Design C's assumption holds for only part of the dogs.
+
+**Self-check by a second route.** A separate pandas count from the raw table, not using the
+harness, found 237 dogs, 237 distinct group-and-sequence pairs, at most 1 dog per sequence, 231
+movers, both moves in all 12 groups, and so a statistic of 231. Same agent, same table: a
+self-check, not an independent replay.
+
+### Exploratory, added after scoring
+
+The task's premise of "about 5 dogs per sequence" matches one thing in the table: sequence
+*numbers* recur across groups, 2 to 9 dogs per number (median 5). By the script, number *i* in
+two groups names two unrelated sequences built in separate runs. A shared number could matter
+only if it tracked something shared, such as test day. One run, decided after the score:
+each group's approach rate removed, moves shuffled within group, 20,000 draws, seed
+`[20261222, 3]`.
+
+| Sequence numbers shared across | Numbers | Statistic | p |
+| --- | --- | --- | --- |
+| All 12 groups | 44 | 43.3 | 0.51 |
+| Dog-call groups only | 37 | 44.2 | 0.27 |
+
+No sign that dogs sharing a number moved alike. Its power was not simulated, so this is not
+evidence that no such factor exists.
+
+Command: `python -m experiments.s30_sequence_clustering SUPPLEMENT_DIR --exploratory`.
+
+## Conclusion
+
+The question cannot be answered from the S30 files. The authors gave every dog its own random
+sequence and used each sequence once, and the table confirms it. So:
+
+- Sequence order adds no shared unit within a group beyond the dog itself. Shared sequences cannot
+  have made PR #10's dog-level p-value too small, because there were none. Other shared factors
+  (testing period, experimenter, room) are outside this test.
+- Within a group, every dog heard the same recordings in a different order. PR #10's claim stays
+  scoped to "these recordings". Whether particular recordings drive first moves is still open.
+
+**Evidence strength:** strong for the design fact (the table, the paper's methods text and the
+script agree), none for any claim about dogs. **For the translator:** nothing about meaning.
+
+**Limits.** Random assignment of sequences is the authors' statement. The published script is the
+dog-call version: it handles 10 recordings and pauses of exactly 1.5 or 3 s, while the paper
+reports 12 to 35 recordings for other groups and pauses of 0.5 to 1.5 or 2 to 3 s. No seed was
+set, so the sequences cannot be regenerated. Latency is read as seconds. The exploratory check
+was chosen after the score and was not power-checked.
+
+**One next discriminating test.** The script writes each sequence's order, pauses included, to
+`ord_<type>.txt`. Those files are not in the supplement. With them and the recording lengths,
+each dog's first move can be matched to the recording playing at that moment. A within-group
+test of that recording against the move would show whether particular recordings drive first
+moves. With first recordings only, simulated power is 52% for SD 1.0 in log odds across all 12
+groups and 25% for dog calls only. Asking the authors for these files is the maintainer's
+decision.
+
+## Reproduce the full run
+
+Put supplementary files 1, 2 and 4 in an empty directory outside the repository, then:
+
+```sh
+python -m unittest discover -s tests
+python -m experiments.s30_sequence_clustering --simulate              # about 4 CPU minutes
+python -m experiments.s30_sequence_clustering SUPPLEMENT_DIR
+python -m experiments.s30_sequence_clustering SUPPLEMENT_DIR --exploratory
+```
+
+Python 3.13, numpy 2.4.6 (`experiments/s30_sequence_clustering_requirements.txt`). The scored run and the power run used `OMP_NUM_THREADS=2`.
 
 ## Handoffs and track record
 
 - Track B01; parent: [PR #10](https://github.com/lazarevtill/pets2human/pull/10) and
-  [recipient response](../../theories/current/recipient-response.md). Plan commit: this commit.
+  [recipient response](../../theories/current/recipient-response.md). Plan commit `4f895af`;
+  power commit `d1d9782`; [PR #63](https://github.com/lazarevtill/pets2human/pull/63).
 - Track owner: @lazarevtill. Data steward, analyst and first self-check: Claude Code (Opus 5.5),
   one agent in all three roles. Independent checker: a separate agent, after the PR is ready.
-- Budget and stop: one scoring run, minutes of CPU time.
+- Output: plan, harness, test, power output, one scoring run, one self-check, one exploratory run.
+  Unresolved: the per-dog playback orders.
+- Independent replay: not yet. No fresh-data replication.
+- Budget and stop: one scoring run, minutes of CPU time. No changes to the scoring code after it ran;
+  the exploratory function and its flag were added afterwards.
+- Records: [LOG.md](../../LOG.md), [SOURCES.md](../../SOURCES.md#use-log) and
+  [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md) rows for PR #63.

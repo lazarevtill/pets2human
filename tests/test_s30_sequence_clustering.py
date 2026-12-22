@@ -2,11 +2,15 @@ import tempfile
 import unittest
 from pathlib import Path
 
-import numpy as np
+try:
+    import numpy as np
 
-from experiments import s30_sequence_clustering as s
+    from experiments import s30_sequence_clustering as s
+except ImportError:
+    s = None
 
 
+@unittest.skipIf(s is None, "needs experiments/s30_sequence_clustering_requirements.txt")
 class SequenceClustering(unittest.TestCase):
     def test_one_dog_per_sequence_cannot_be_tested(self):
         rng = np.random.default_rng(1)
@@ -25,6 +29,14 @@ class SequenceClustering(unittest.TestCase):
         null = s.simulate(np.random.default_rng(3), s.makers("C_next_test_first_recording"), 0.0, 300, 199)
         self.assertGreater(strong, 0.8)
         self.assertLess(null, 0.1)
+
+    def test_number_shared_across_groups(self):
+        rng = np.random.default_rng(4)
+        numbers = np.arange(8)
+        planted = [(numbers, (numbers < 4).astype(float)) for _ in range(6)]  # numbers 0-3 always approach
+        self.assertLess(s.number_test(planted, 999, rng)["p"], 0.01)
+        mixed = [(rng.permutation(8), (numbers < 4).astype(float)) for _ in range(6)]
+        self.assertEqual(s.number_test(mixed, 999, rng)["numbers"], 8)
 
     def test_loader_and_gate(self):
         head = ("name\tSex\tAge\tContext\tsound\tspecies\ttype\tInitial_reaction\t"

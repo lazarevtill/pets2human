@@ -3,6 +3,7 @@ Frozen plan: research/runs/2026-12-22-ext-s30-sequence-clustering.md
 
     python -m experiments.s30_sequence_clustering --simulate        # power and controls, no data
     python -m experiments.s30_sequence_clustering SUPPLEMENT_DIR    # score the published table
+    python -m experiments.s30_sequence_clustering SUPPLEMENT_DIR --exploratory  # added after scoring
 
 SUPPLEMENT_DIR holds supplementary files 1 (CSV), 2 (Praat) and 4 (R script) of
 10.1038/s41598-026-46906-y, kept outside Git. The printed JSON is aggregate only.
@@ -85,6 +86,25 @@ def simulation(studies=STUDIES, perms=PERMS):
     return out
 
 
+def number_test(groups, draws, rng):
+    """Exploratory, added after scoring. groups: [(sequence numbers, y)]; a number recurs across groups.
+
+    Each group's own approach rate is removed; statistic = sum over numbers of (O - E)^2 / V.
+    Null: moves shuffled within group, so who shares a number across groups is random.
+    """
+    size = 1 + max(int(x.max()) for x, _ in groups)
+    total, var = 0, np.zeros(size)
+    for numbers, y in groups:
+        onehot, rate = np.eye(size)[numbers], y.mean()
+        var += onehot.sum(0) * rate * (1 - rate)
+        ys = np.vstack([y, rng.permuted(np.tile(y, (draws, 1)), axis=1)])
+        total = total + (ys - rate) @ onehot
+    keep = var > 0
+    stat = (total[:, keep] ** 2 / var[keep]).sum(1)
+    return {"statistic": float(stat[0]), "p": float((stat >= stat[0] - 1e-9).sum() / (1 + draws)),
+            "numbers": int(keep.sum())}
+
+
 def load(folder, verify=True):
     """PR #10's dogs (authors' exclusion applied, files 1 and 4 checked) plus sequence and latency."""
     dogs = r.load(folder, verify)
@@ -159,11 +179,30 @@ def run(folder):
             "share_within_5_s": float((late <= 5).mean())}}
 
 
+def exploratory(folder):
+    """Added after scoring: do dogs that share a sequence number across groups move alike?"""
+    dogs = load(folder)[0]
+    out = {}
+    for name, sources in (("all_12_groups", r.SOURCES), ("dog_calls_only", ("dog",))):
+        groups = []
+        for s in sources:
+            for c in r.CALLS:
+                moved = [d for d in dogs if (d["source"], d["call"]) == (s, c) and d["approach"] is not None]
+                groups.append((np.array([int(re.sub(r"\D", "", d["sequence"])) for d in moved]),
+                               np.array([d["approach"] for d in moved], float)))
+        out[f"exploratory_number_across_{name}"] = number_test(groups, DRAWS, np.random.default_rng([SEED, 3]))
+    return out
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("folder", type=Path, nargs="?")
     parser.add_argument("--simulate", action="store_true")
+    parser.add_argument("--exploratory", action="store_true", help="sequence number shared across groups")
     args = parser.parse_args()
     if not args.simulate and not args.folder:
         parser.error("give SUPPLEMENT_DIR or --simulate")
-    r.show(simulation() if args.simulate else run(args.folder))
+    if args.exploratory:
+        r.show(exploratory(args.folder))
+    else:
+        r.show(simulation() if args.simulate else run(args.folder))
