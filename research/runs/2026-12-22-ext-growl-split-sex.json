@@ -1,0 +1,117 @@
+{
+ "acoust": {
+  "growls": 215,
+  "dogs": 56,
+  "growls_per_dog": {
+   "3": 9,
+   "4": 47
+  },
+  "growls_per_test": {
+   "1": 106,
+   "2": 109
+  },
+  "first_g": {
+   "dogs_with_more_than_one_code": 0,
+   "dogs_per_code": {
+    "f": 18,
+    "g": 23,
+    "m": 15
+   },
+   "growls_per_code": {
+    "f": 68,
+    "g": 88,
+    "m": 59
+   },
+   "dog_totals_reachable_by_joining_codes": [
+    0,
+    15,
+    18,
+    23,
+    33,
+    38,
+    41,
+    56
+   ],
+   "meets_stop_rule_for_dog_sex": false
+  },
+  "second_g_by_first_g": {
+   "growls": {
+    "f|2": 68,
+    "g|1": 44,
+    "g|2": 44,
+    "m|1": 59
+   },
+   "dogs": {
+    "f": {
+     "constant": 18
+    },
+    "g": {
+     "varies within dog": 23
+    },
+    "m": {
+     "constant": 15
+    }
+   }
+  }
+ },
+ "paper": {
+  "dogs": 56,
+  "growls": 215,
+  "males": 30,
+  "females": 26,
+  "two_male": 15,
+  "two_female": 18,
+  "mixed": 23
+ },
+ "other_sheets": {
+  "Title page": {
+   "rows": 9,
+   "columns": 1,
+   "sex_or_gender_columns": [],
+   "has_dog_column": false
+  },
+  "subjects": {
+   "rows": 546,
+   "columns": 19,
+   "sex_or_gender_columns": [
+    "sex"
+   ],
+   "has_dog_column": false
+  },
+  "pairs": {
+   "rows": 57,
+   "columns": 57
+  },
+  "data": {
+   "rows": 10203,
+   "columns": 98,
+   "sex_or_gender_columns": [
+    "s_gender1",
+    "s_gender2",
+    "sex",
+    "ownergender"
+   ],
+   "has_dog_column": false
+  },
+  "Sheet5": {
+   "rows": 7838,
+   "columns": 16,
+   "sex_or_gender_columns": [],
+   "has_dog_column": false
+  },
+  "subject final": {
+   "rows": 273,
+   "columns": 20,
+   "sex_or_gender_columns": [
+    "sex"
+   ],
+   "has_dog_column": false
+  }
+ },
+ "verdict": "g is not dog sex: stop rule met, nothing scored",
+ "playback_sheet_check": {
+  "acoust_growls_found": 215,
+  "first_g_equals_group": 215,
+  "second_g_equals_s_gender": 215
+ }
+}

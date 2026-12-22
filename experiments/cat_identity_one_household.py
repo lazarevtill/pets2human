@@ -95,10 +95,19 @@ def summary(*segments):
 
 def pitch(core):
     """Median, 10-90% spread and last-minus-first-third change of log2 F0 (100-1333 Hz).
+    Unlike the spectrum, pitch cannot be changed by how a headset sits."""
+    f0, voiced = track(core)
+    f0 = f0[voiced] if voiced.sum() > 2 else f0
+    third = max(len(f0) // 3, 1)
+    return np.r_[np.median(f0), np.subtract(*np.percentile(f0, [90, 10])), f0[-third:].mean() - f0[:third].mean()]
 
-    Boersma (1993): autocorrelation of 50 ms Hann frames divided by that of the window, at eighth-
-    sample steps; the shortest period within 90% of the best wins. Unlike the spectrum, pitch
-    cannot be changed by how a headset sits.
+
+def track(core):
+    """Log2 F0 and voicing of each 50 ms frame, every 10 ms (frame k starts at sample 80k).
+
+    Boersma (1993): autocorrelation of Hann frames divided by that of the window, at eighth-
+    sample steps; the shortest period within 90% of the best wins. Voiced: peak at least 0.6 and
+    energy within 25 dB of the loudest frame.
     """
     f, window = framed(core - core.mean(), 400), np.hanning(400)
     power = np.abs(np.fft.rfft(np.vstack([f, np.ones(400)]) * window, 1024)) ** 2
@@ -108,10 +117,7 @@ def pitch(core):
     peak = (mid >= left) & (mid > right) & (mid >= .9 * mid.max(1, keepdims=True))
     f0 = np.log2(8 * RATE / (48 + np.where(peak.any(1), peak.argmax(1), mid.argmax(1))))
     level = (f ** 2).sum(1)
-    voiced = (mid.max(1) >= .6) & (level >= level.max() * 10 ** -2.5)
-    f0 = f0[voiced] if voiced.sum() > 2 else f0
-    third = max(len(f0) // 3, 1)
-    return np.r_[np.median(f0), np.subtract(*np.percentile(f0, [90, 10])), f0[-third:].mean() - f0[:third].mean()]
+    return f0, (mid.max(1) >= .6) & (level >= level.max() * 10 ** -2.5)
 
 
 def read(path):
