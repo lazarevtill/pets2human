@@ -1,13 +1,15 @@
 # Run: does cats' rebound to their own name survive including cats that did not habituate?
 
-- Status: **proposed** (plan frozen before the data table was opened)
+- Status: **inconclusive** under the frozen rule (stop rule 3 cap). Plan frozen in `f2b5033`
+  before the data table was opened; harness committed in `67cdd28` before the single scoring run.
 - Species and scope: domestic cats as listeners to human speech. A reanalysis of one published
   habituation study. This project plays no sounds to animals.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code
   (Opus 5.5) acts as track owner agent, data steward, analyst and first self-check. An
   independent checker agent reviews the PR afterwards.
 - Repository commit, runtime version, date, command: branch `ext-own-name-selection` from
-  `49cad9a`; Python 3.13, standard library only; 2026-12-22; command fixed in the result section.
+  `49cad9a`; Python 3.13 with scipy 1.17.1 and pypdf 6.1.1; 2026-12-22;
+  `python -I experiments/own_name_selection.py XLSX PDF` (see [Results](#results-2026-12-22)).
 - Dataset source, pinned version and permitted use: see [Source](#source).
 - Creator, collection and annotation credits, source and terms links, changes and applicable
   notices: see [Source](#source).
@@ -26,12 +28,20 @@
   some cats took part in more than one experiment; see [Robustness](#robustness-checks).
 - Baseline, comparison and primary metric: see [Primary test](#primary-test).
 - Seed, validation procedure, resource budget and stop condition: seed 20261222; one scoring run
-  of under a minute; stop rules below.
-- Results: not yet run.
-- Control outcome and plausible remaining confounds: not yet run.
-- Reproduction artifacts: not yet run.
-- Conclusion: not yet run.
-- One next discriminating test: not yet run.
+  (47 s CPU); stop rules below.
+- Results: [below](#results-2026-12-22). Experiment 1, every cat: +0.64 on the 0–3 scale (95%
+  interval +0.07 to +1.20), exact p = 0.052. Selection alone predicts +0.18 (−0.27 to +0.63) for
+  the habituated cats; they show +0.95.
+- Control outcome and plausible remaining confounds: the selection-only null does not explain the
+  Experiment 1 habituated rebound, but does explain those of Experiments 3 and 4. Remaining: the
+  name is the most familiar word; the null's shape is assumed.
+- Reproduction artifacts: [aggregate JSON](2026-12-22-ext-own-name-selection.json),
+  [harness](../../experiments/own_name_selection.py),
+  [exploratory check](../../experiments/own_name_selection_explore.py),
+  [self-check](../../experiments/own_name_selection_check/self_check.py),
+  [tests](../../tests/test_own_name_selection.py).
+- Conclusion: see [Conclusion](#conclusion).
+- One next discriminating test: see [Next test](#next-test).
 
 ## Plan
 
@@ -212,12 +222,165 @@ was computed. No analysis choice in the plan changed.
   the same.
 - *Tests* on synthetic inputs only: [tests/test_own_name_selection.py](../../tests/test_own_name_selection.py).
 
+## Results (2026-12-22)
+
+Scored once, from the repository root, with the [requirements](../../experiments/own_name_selection_requirements.txt)
+installed and the two supplementary files passed by path:
+
+```sh
+python -I experiments/own_name_selection.py 41598_2019_40616_MOESM2_ESM.xlsx 41598_2019_40616_MOESM1_ESM.pdf
+```
+
+The output is the [aggregate JSON](2026-12-22-ext-own-name-selection.json) (SHA-256
+`d51312ee165a9d5ff9dbd03da4b50c593d02e7e1cffc901ad19f4e417ef0bb7f`). It holds no cat or owner IDs.
+Scores are response magnitudes on the 0–3 scale. d = own name minus noun 4, so a positive d is a
+rebound. The paper prints t with the opposite sign.
+
+**Reproduction.** Every printed count matched: 16, 34, 29 and 33 cats; 11, 6 + 9, 21 and 20
+habituated; 9, 6, 3, 13 and 13 that rose. The habituated paired t matched for Experiment 3 (2.46)
+and Experiment 4 (2.10), but not for Experiment 1: 3.20 against the printed 3.34. Stop rule 3
+therefore caps the Experiment 1 verdict at inconclusive.
+
+### Primary: Experiment 1, every cat
+
+16 cats from 11 owners.
+
+| Cats | n | Mean d | 95% interval (bootstrap) | Rose / fell | Exact sign-flip p |
+| --- | --- | --- | --- | --- | --- |
+| **All** | 16 | **+0.64** | +0.07 to +1.20 | 12 / 4 | **0.052** |
+| Habituated (the paper's subset) | 11 | +0.95 | +0.40 to +1.52 | 9 / 2 | 0.012 |
+| Not habituated (left out by the paper) | 5 | −0.04 | −1.10 to +1.06 | 3 / 2 | 1.00 |
+
+Reported beside it, not the primary test: a paired t on all 16 cats gives 2.15, p = 0.048.
+
+### Rival: selection alone
+
+10,000 simulated Experiment 1 studies under the plateau null, where the name is just a fifth noun:
+
+- The habituated cats' expected rebound is **+0.18** (95% range −0.27 to +0.63). The observed +0.95
+  lies above that range. 0.04% of runs reached it.
+- The paper's analysis (habituated cats, paired t, p ≤ 0.05, positive) reported a rebound in
+  **10.3%** of these studies. A paired t on all cats did so in 2.4%, close to the nominal 2.5%.
+
+### Verdict
+
+**Inconclusive under the frozen rule**, because the printed t was not reproduced (stop rule 3).
+Without the cap the rule would read "falsifier met": with every cat counted, the exact p is 0.052,
+just above 0.05. The second condition held. Selection alone does not explain the Experiment 1
+habituated rebound.
+
+### Robustness checks (pre-declared; cannot change the verdict)
+
+| Check | Result |
+| --- | --- |
+| Homes as the unit (11 owners; 5 with two cats) | mean +0.85, exact p = 0.027 |
+| One cat left out at a time | p from 0.015 to 0.10 |
+| The 5 cats left out, alone | −0.04, p = 1.00 |
+| Sensitivity null 1, continued decline | expected −0.01 (−0.44 to +0.43); observed above |
+| Sensitivity null 2, exchangeable | expected +0.42 (−0.30 to +1.10); observed inside, 6.6% of runs at or above |
+
+### Secondary: Experiment 4, unfamiliar speakers
+
+33 cats from 21 owners. All cats: **+0.13** (−0.18 to +0.43), 19 rose, 13 fell, 1 tied, exact
+p = 0.43. The 20 habituated cats: +0.38 (+0.04 to +0.74), t = 2.10 as printed. Selection alone
+predicts +0.20 (−0.06 to +0.47), so the observed rebound lies inside the range; 8.7% of runs reached
+it. Under the same rule as the primary, the falsifier is met on both conditions. The paper's
+analysis reported a rebound in **29%** of simulated no-discrimination studies of this size. Homes
+as the unit: +0.23, p = 0.16.
+
+### Descriptive: Experiments 2 and 3
+
+| Group | All cats: mean d, exact p | Habituated: n, mean d | Selection alone: expected (95% range) | Paper's analysis reports a rebound under the null |
+| --- | --- | --- | --- | --- |
+| Exp 3, nouns, multi-cat homes and café (29) | +0.06, p = 0.74 | 21, +0.32 | +0.17 (−0.13 to +0.46) | 18% |
+| Exp 2, other cats' names, homes (24) | −0.17, p = 0.42 | 6, +1.11 | +0.43 (−0.10 to +0.95) | 31% |
+| Exp 2, other cats' names, café (10) | −0.27, p = 0.46 | 9, −0.09 | +0.06 (−0.44 to +0.56) | 4% |
+
+In Experiment 2 the 18 home cats the paper left out responded less to their own name than to the
+fourth name: −0.60, 16 of 18 fell, exact p = 0.0017. The 6 kept cats all rose, above the
+selection-only range. Selection works both ways: the cats left out were those with a high fourth
+score.
+
+Sensitivity nulls move the "reports a rebound" shares. Continued decline gives 2.0% (Exp 1), 16%
+(Exp 4), 3.3% (Exp 3) and 44% (Exp 2 homes); the exchangeable null gives 17%, 35%, 36% and 29%.
+
+### Exploratory, after scoring
+
+Decided after the results; these do not change the verdict.
+
+- *Why the t differs* ([script](../../experiments/own_name_selection_explore.py)). The printed
+  Experiment 1 t equals the unpaired t on the same 11 cats, 3.344. In those cats, noun 4 and
+  own-name scores correlate at −0.13. A random-intercept model then estimates the cat variance at
+  zero and returns the unpaired t. So the table is the one the paper analysed. The cap's trigger
+  is a model detail, not different data. In Experiments 3 and 4 the correlation is positive (0.64
+  and 0.21) and the paired t matches.
+- *Floor.* Of the 5 Experiment 1 cats left out, 4 responded more to noun 4 than to noun 1 and 1
+  scored the same. A floor of non-responding cats does not drive the all-cat result.
+
+### Self-check
+
+A [second implementation](../../experiments/own_name_selection_check/self_check.py) by the same
+agent, with its own XLSX parsing of the printed averages, enumeration of all 65,536 sign patterns,
+and a 200,000-run numpy plateau null with another generator. It gives 16 cats, 11 habituated,
+mean d +0.6437, exact p 0.05194, and a null of +0.178 (−0.271 to +0.634). This is a self-check,
+not an independent replay.
+
+### Forecast
+
+The planner forecast that the rebound shrinks but may survive. It shrank from +0.95 to +0.64 and
+missed 0.05 by 0.002.
+
+## Conclusion
+
+In Experiment 1, the own-name rebound is not a product of selection alone. With every cat counted
+it is +0.64 on a 0–3 scale, but the frozen exact test gives p = 0.052, and the verdict is capped
+at inconclusive. In Experiments 3 and 4, counting every cat removes the rebound, and the published
+rebound of the habituated cats lies within what selection alone produces. Under a plateau model,
+the paper's subset analysis reports a rebound in 10% to 31% of studies where cats do not tell the
+name from other words. The evidence that cats pick out their name rests mainly on Experiment 1,
+and there it sits at the 0.05 boundary when every cat counts. This does not show that cats fail
+to recognise their names. It shows that the published analysis overstates the evidence.
+
+**Evidence strength.** Moderate for the method point: in these data the habituated-only analysis
+cannot separate a rebound from selection in Experiments 3 and 4. Weak either way for the
+Experiment 1 all-cat rebound, which sits at the boundary (exact 0.052, paired t 0.048, homes
+0.027, leave-one-out 0.015 to 0.10). One reanalysis of one published table, self-checked, not yet
+independently replayed.
+
+**Limits.**
+
+- The plateau null assumes normal cat and trial effects clipped to 0–3. The size of the selection
+  effect, and the 10–31% shares, depend on that model; the sensitivity nulls bracket it.
+- A reanalysis of one table. Clips, raters and stimuli are not re-examined. Owner stands in for
+  home, and owners were paired with cats by table position.
+- 16 cats in Experiment 1. Some cats took part in several experiments, so the experiments are not
+  independent samples.
+- Familiarity: the name is the word the cat hears most. This run cannot separate recognising the
+  name by its sound from responding to any very familiar word.
+- An orienting response to the name says nothing about what the name means to the cat.
+
+## Next test
+
+Run this frozen harness, unchanged and before opening the scores, on a habituation dataset that
+includes a control arm in which cats hear a fifth noun instead of their name, with the same
+habituation rule. The control arm measures the selection rebound directly, with no model. If the
+name arm's rebound beats the control arm's with every cat counted, the Experiment 1 result is
+supported; if not, it is selection. This project runs no new playback, so it needs an existing
+dataset of that design or one shared by its authors.
+
 ## Handoffs and track record
 
-- Track ID, parent contribution, exact plan commit, and verified PR: [NEW]; ID set after GitHub
-  assigns the PR number. Plan commit: this commit.
-- Track owner / data steward / analyst / checker: @lazarevtill accountable; Claude Code (Opus
-  5.5) as owner agent, steward, analyst and self-check; independent checker agent afterwards.
-- Output from each role and unresolved responsibility: pending.
-- Independent replay or self-check: pending.
-- Links to contribution log, source-use row and proposed discovery impact: added with the result.
+- Track ID, parent contribution, exact plan commit, and verified PR: T-75 (new track, opened as
+  [NEW]); no parent. Plan commit `f2b5033`; harness commit `67cdd28`;
+  [PR #75](https://github.com/lazarevtill/pets2human/pull/75).
+- Track owner / data steward / analyst / checker: @lazarevtill accountable. Claude Code (Opus
+  5.5) acted as owner agent, data steward, analyst and self-checker: one agent in sequence. An
+  independent checker agent reviews afterwards.
+- Output from each role and unresolved responsibility: steward, source terms, digests, layout
+  audit and owner pairing (above); analyst, the harness, single run and JSON; self-check, a
+  second implementation of the decisive numbers. Open: the independent replay.
+- Independent replay or self-check: self-check only so far (see [Self-check](#self-check)). No
+  fresh-data replication exists.
+- Links to contribution log, source-use row and proposed discovery impact: [LOG.md](../../LOG.md),
+  [SOURCES.md](../../SOURCES.md) (S93), [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md):
+  qualifies a published finding; no project discovery changed.

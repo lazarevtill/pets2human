@@ -1,0 +1,687 @@
+{
+ "source": "10.1038/s41598-019-40616-4, supplementary files 2 (XLSX) and 1 (PDF)",
+ "sha256": {
+  "xlsx": "18c94ec3ab4263ea1b8e96f331c25c344bcd81b1e8c2b303391c70ee096d04ee",
+  "pdf": "41dcc8c57e0358327105504ac82ed6dc5441f9f8f981b87ce81098008b9ffb13"
+ },
+ "seed": 20261222,
+ "runs": 10000,
+ "bootstrap": 10000,
+ "raters": {
+  "exp1": 10,
+  "exp2": 6,
+  "exp3": 6,
+  "exp4": 9
+ },
+ "role": {
+  "exp1": "primary",
+  "exp4": "secondary",
+  "exp3": "descriptive",
+  "exp2_home": "descriptive",
+  "exp2_cafe": "descriptive"
+ },
+ "sign": "d = own name minus noun 4; positive is a rebound. The paper prints t for noun 4 minus name.",
+ "exp1": {
+  "cats": 16,
+  "eligible": 16,
+  "complete": 16,
+  "all_cats": {
+   "n": 16,
+   "mean": 0.6437,
+   "p_signflip": 0.05194,
+   "p_method": "exact",
+   "rose": 12,
+   "fell": 4,
+   "tied": 0,
+   "paired_t": 2.154,
+   "p_paired_t": 0.04792,
+   "ci95_bootstrap": [
+    0.06875,
+    1.2
+   ]
+  },
+  "habituated_only": {
+   "n": 11,
+   "mean": 0.9545,
+   "p_signflip": 0.01172,
+   "p_method": "exact",
+   "rose": 9,
+   "fell": 2,
+   "tied": 0,
+   "paired_t": 3.2,
+   "p_paired_t": 0.00949,
+   "ci95_bootstrap": [
+    0.4,
+    1.518
+   ]
+  },
+  "not_habituated": {
+   "n": 5,
+   "mean": -0.04,
+   "p_signflip": 1.0,
+   "p_method": "exact",
+   "rose": 3,
+   "fell": 2,
+   "tied": 0,
+   "paired_t": -0.06227,
+   "p_paired_t": 0.9533,
+   "ci95_bootstrap": [
+    -1.1,
+    1.06
+   ]
+  },
+  "homes_as_unit": {
+   "n": 11,
+   "mean": 0.8455,
+   "p_signflip": 0.02734,
+   "p_method": "exact",
+   "rose": 9,
+   "fell": 2,
+   "tied": 0,
+   "paired_t": 2.664,
+   "p_paired_t": 0.02375,
+   "cats_per_home": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "leave_one_cat_out_p": [
+   0.01483,
+   0.1006
+  ],
+  "nulls": {
+   "plateau": {
+    "runs": 10000,
+    "runs_without_habituated_cats": 0,
+    "runs_with_under_two_habituated": 0,
+    "habituated_mean": 12.0,
+    "expected_rebound": 0.1779,
+    "range95": [
+     -0.269,
+     0.6319
+    ],
+    "share_at_or_above_observed": 0.0004,
+    "share_published_analysis_reports_rebound": 0.1028,
+    "share_all_cat_paired_t_reports_rebound": 0.0236
+   },
+   "continued_decline": {
+    "runs": 10000,
+    "runs_without_habituated_cats": 0,
+    "runs_with_under_two_habituated": 0,
+    "habituated_mean": 12.0,
+    "expected_rebound": -0.007365,
+    "range95": [
+     -0.4408,
+     0.4302
+    ],
+    "share_at_or_above_observed": 9.999e-05,
+    "share_published_analysis_reports_rebound": 0.0204,
+    "share_all_cat_paired_t_reports_rebound": 0.0027
+   },
+   "exchangeable": {
+    "runs": 10000,
+    "runs_without_habituated_cats": 0,
+    "runs_with_under_two_habituated": 4,
+    "habituated_mean": 7.62,
+    "expected_rebound": 0.4236,
+    "range95": [
+     -0.3,
+     1.1
+    ],
+    "share_at_or_above_observed": 0.06559,
+    "share_published_analysis_reports_rebound": 0.1749,
+    "share_all_cat_paired_t_reports_rebound": 0.0274
+   }
+  },
+  "reproduction": {
+   "printed": {
+    "cats": 16,
+    "habituated": 11,
+    "rose": 9,
+    "t": -3.34
+   },
+   "cats": true,
+   "habituated": true,
+   "rose": true,
+   "t_within_0.01": false
+  },
+  "verdict_rule": "inconclusive: published numbers not reproduced"
+ },
+ "exp4": {
+  "cats": 33,
+  "eligible": 33,
+  "complete": 33,
+  "all_cats": {
+   "n": 33,
+   "mean": 0.1279,
+   "p_signflip": 0.4312,
+   "p_method": "exact",
+   "rose": 19,
+   "fell": 13,
+   "tied": 1,
+   "paired_t": 0.8244,
+   "p_paired_t": 0.4158,
+   "ci95_bootstrap": [
+    -0.1818,
+    0.4276
+   ]
+  },
+  "habituated_only": {
+   "n": 20,
+   "mean": 0.3833,
+   "p_signflip": 0.05143,
+   "p_method": "exact",
+   "rose": 13,
+   "fell": 6,
+   "tied": 1,
+   "paired_t": 2.101,
+   "p_paired_t": 0.04925,
+   "ci95_bootstrap": [
+    0.04444,
+    0.7444
+   ]
+  },
+  "not_habituated": {
+   "n": 13,
+   "mean": -0.265,
+   "p_signflip": 0.333,
+   "p_method": "exact",
+   "rose": 6,
+   "fell": 7,
+   "tied": 0,
+   "paired_t": -1.075,
+   "p_paired_t": 0.3034,
+   "ci95_bootstrap": [
+    -0.7692,
+    0.1626
+   ]
+  },
+  "homes_as_unit": {
+   "n": 21,
+   "mean": 0.2275,
+   "p_signflip": 0.1639,
+   "p_method": "exact",
+   "rose": 10,
+   "fell": 10,
+   "tied": 1,
+   "paired_t": 1.465,
+   "p_paired_t": 0.1583,
+   "cats_per_home": [
+    4,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "leave_one_cat_out_p": [
+   0.1588,
+   0.7037
+  ],
+  "nulls": {
+   "plateau": {
+    "runs": 10000,
+    "runs_without_habituated_cats": 0,
+    "runs_with_under_two_habituated": 0,
+    "habituated_mean": 20.36,
+    "expected_rebound": 0.2018,
+    "range95": [
+     -0.05974,
+     0.466
+    ],
+    "share_at_or_above_observed": 0.08739,
+    "share_published_analysis_reports_rebound": 0.2941,
+    "share_all_cat_paired_t_reports_rebound": 0.0243
+   },
+   "continued_decline": {
+    "runs": 10000,
+    "runs_without_habituated_cats": 0,
+    "runs_with_under_two_habituated": 0,
+    "habituated_mean": 20.36,
+    "expected_rebound": 0.1355,
+    "range95": [
+     -0.1234,
+     0.3976
+    ],
+    "share_at_or_above_observed": 0.0319,
+    "share_published_analysis_reports_rebound": 0.1587,
+    "share_all_cat_paired_t_reports_rebound": 0.0058
+   },
+   "exchangeable": {
+    "runs": 10000,
+    "runs_without_habituated_cats": 0,
+    "runs_with_under_two_habituated": 0,
+    "habituated_mean": 15.29,
+    "expected_rebound": 0.3052,
+    "range95": [
+     -0.05186,
+     0.6581
+    ],
+    "share_at_or_above_observed": 0.3283,
+    "share_published_analysis_reports_rebound": 0.3524,
+    "share_all_cat_paired_t_reports_rebound": 0.023
+   }
+  },
+  "reproduction": {
+   "printed": {
+    "cats": 33,
+    "habituated": 20,
+    "rose": 13,
+    "t": -2.1
+   },
+   "cats": true,
+   "habituated": true,
+   "rose": true,
+   "t_within_0.01": true
+  },
+  "verdict_rule": "falsifier met: the rebound depends on the habituation exclusion"
+ },
+ "exp3": {
+  "cats": 29,
+  "eligible": 29,
+  "complete": 29,
+  "all_cats": {
+   "n": 29,
+   "mean": 0.05747,
+   "p_signflip": 0.7359,
+   "p_method": "exact",
+   "rose": 15,
+   "fell": 11,
+   "tied": 3,
+   "paired_t": 0.3778,
+   "p_paired_t": 0.7084,
+   "ci95_bootstrap": [
+    -0.2356,
+    0.3391
+   ]
+  },
+  "habituated_only": {
+   "n": 21,
+   "mean": 0.3175,
+   "p_signflip": 0.02802,
+   "p_method": "exact",
+   "rose": 13,
+   "fell": 6,
+   "tied": 2,
+   "paired_t": 2.46,
+   "p_paired_t": 0.02312,
+   "ci95_bootstrap": [
+    0.07917,
+    0.5635
+   ]
+  },
+  "not_habituated": {
+   "n": 8,
+   "mean": -0.625,
+   "p_signflip": 0.1406,
+   "p_method": "exact",
+   "rose": 2,
+   "fell": 5,
+   "tied": 1,
+   "paired_t": -1.813,
+   "p_paired_t": 0.1127,
+   "ci95_bootstrap": [
+    -1.23,
+    -6.939e-17
+   ]
+  },
+  "homes_as_unit": {
+   "n": 4,
+   "mean": 0.04796,
+   "p_signflip": 0.7499,
+   "p_method": "1000000 random flips",
+   "rose": 2,
+   "fell": 2,
+   "tied": 0,
+   "paired_t": 0.3536,
+   "p_paired_t": 0.747,
+   "cats_per_home": [
+    11,
+    9,
+    5,
+    4
+   ]
+  },
+  "leave_one_cat_out_p": [
+   0.406,
+   0.9687
+  ],
+  "nulls": {
+   "plateau": {
+    "runs": 10000,
+    "runs_without_habituated_cats": 0,
+    "runs_with_under_two_habituated": 0,
+    "habituated_mean": 21.15,
+    "expected_rebound": 0.165,
+    "range95": [
+     -0.13,
+     0.4607
+    ],
+    "share_at_or_above_observed": 0.1503,
+    "share_published_analysis_reports_rebound": 0.1803,
+    "share_all_cat_paired_t_reports_rebound": 0.0263
+   },
+   "continued_decline": {
+    "runs": 10000,
+    "runs_without_habituated_cats": 0,
+    "runs_with_under_two_habituated": 0,
+    "habituated_mean": 21.15,
+    "expected_rebound": 0.01776,
+    "range95": [
+     -0.2713,
+     0.3077
+    ],
+    "share_at_or_above_observed": 0.0208,
+    "share_published_analysis_reports_rebound": 0.0329,
+    "share_all_cat_paired_t_reports_rebound": 0.0012
+   },
+   "exchangeable": {
+    "runs": 10000,
+    "runs_without_habituated_cats": 0,
+    "runs_with_under_two_habituated": 0,
+    "habituated_mean": 13.36,
+    "expected_rebound": 0.3463,
+    "range95": [
+     -0.02778,
+     0.7425
+    ],
+    "share_at_or_above_observed": 0.5586,
+    "share_published_analysis_reports_rebound": 0.3563,
+    "share_all_cat_paired_t_reports_rebound": 0.0276
+   }
+  },
+  "reproduction": {
+   "printed": {
+    "cats": 29,
+    "habituated": 21,
+    "rose": 13,
+    "t": -2.46
+   },
+   "cats": true,
+   "habituated": true,
+   "rose": true,
+   "t_within_0.01": true
+  },
+  "verdict_rule": "falsifier met: the rebound depends on the habituation exclusion"
+ },
+ "exp2_home": {
+  "cats": 24,
+  "eligible": 24,
+  "complete": 24,
+  "all_cats": {
+   "n": 24,
+   "mean": -0.1736,
+   "p_signflip": 0.4181,
+   "p_method": "exact",
+   "rose": 7,
+   "fell": 16,
+   "tied": 1,
+   "paired_t": -0.8562,
+   "p_paired_t": 0.4007,
+   "ci95_bootstrap": [
+    -0.5556,
+    0.2083
+   ]
+  },
+  "habituated_only": {
+   "n": 6,
+   "mean": 1.111,
+   "p_signflip": 0.03125,
+   "p_method": "exact",
+   "rose": 6,
+   "fell": 0,
+   "tied": 0,
+   "paired_t": 4.909,
+   "p_paired_t": 0.00444,
+   "ci95_bootstrap": [
+    0.7222,
+    1.528
+   ]
+  },
+  "not_habituated": {
+   "n": 18,
+   "mean": -0.6019,
+   "p_signflip": 0.001694,
+   "p_method": "exact",
+   "rose": 1,
+   "fell": 16,
+   "tied": 1,
+   "paired_t": -3.733,
+   "p_paired_t": 0.001653,
+   "ci95_bootstrap": [
+    -0.9074,
+    -0.2963
+   ]
+  },
+  "homes_as_unit": {
+   "n": 5,
+   "mean": -0.195,
+   "p_signflip": 0.375,
+   "p_method": "exact",
+   "rose": 2,
+   "fell": 3,
+   "tied": 0,
+   "paired_t": -0.95,
+   "p_paired_t": 0.3959,
+   "cats_per_home": [
+    5,
+    5,
+    5,
+    5,
+    4
+   ]
+  },
+  "leave_one_cat_out_p": [
+   0.1779,
+   0.6583
+  ],
+  "nulls": {
+   "plateau": {
+    "runs": 10000,
+    "runs_without_habituated_cats": 0,
+    "runs_with_under_two_habituated": 3,
+    "habituated_mean": 8.167,
+    "expected_rebound": 0.4271,
+    "range95": [
+     -0.1035,
+     0.9469
+    ],
+    "share_at_or_above_observed": 0.006199,
+    "share_published_analysis_reports_rebound": 0.3074,
+    "share_all_cat_paired_t_reports_rebound": 0.0265
+   },
+   "continued_decline": {
+    "runs": 10000,
+    "runs_without_habituated_cats": 0,
+    "runs_with_under_two_habituated": 3,
+    "habituated_mean": 8.167,
+    "expected_rebound": 0.5297,
+    "range95": [
+     0.001674,
+     1.042
+    ],
+    "share_at_or_above_observed": 0.0139,
+    "share_published_analysis_reports_rebound": 0.4384,
+    "share_all_cat_paired_t_reports_rebound": 0.0916
+   },
+   "exchangeable": {
+    "runs": 10000,
+    "runs_without_habituated_cats": 0,
+    "runs_with_under_two_habituated": 0,
+    "habituated_mean": 11.2,
+    "expected_rebound": 0.3819,
+    "range95": [
+     -0.1,
+     0.85
+    ],
+    "share_at_or_above_observed": 0.0009999,
+    "share_published_analysis_reports_rebound": 0.2922,
+    "share_all_cat_paired_t_reports_rebound": 0.0231
+   }
+  },
+  "reproduction": {
+   "printed": {
+    "cats": 24,
+    "habituated": 6,
+    "rose": 6,
+    "t": null
+   },
+   "cats": true,
+   "habituated": true,
+   "rose": true,
+   "t_within_0.01": null
+  },
+  "verdict_rule": "falsifier met: the rebound depends on the habituation exclusion"
+ },
+ "exp2_cafe": {
+  "cats": 10,
+  "eligible": 10,
+  "complete": 10,
+  "all_cats": {
+   "n": 10,
+   "mean": -0.2667,
+   "p_signflip": 0.457,
+   "p_method": "exact",
+   "rose": 3,
+   "fell": 6,
+   "tied": 1,
+   "paired_t": -0.8251,
+   "p_paired_t": 0.4306,
+   "ci95_bootstrap": [
+    -0.8833,
+    0.3333
+   ]
+  },
+  "habituated_only": {
+   "n": 9,
+   "mean": -0.09259,
+   "p_signflip": 0.8125,
+   "p_method": "exact",
+   "rose": 3,
+   "fell": 5,
+   "tied": 1,
+   "paired_t": -0.3041,
+   "p_paired_t": 0.7688,
+   "ci95_bootstrap": [
+    -0.6296,
+    0.4815
+   ]
+  },
+  "not_habituated": {
+   "n": 1,
+   "mean": -1.833,
+   "p_signflip": 1.0,
+   "p_method": "exact",
+   "rose": 0,
+   "fell": 1,
+   "tied": 0,
+   "paired_t": null,
+   "p_paired_t": null,
+   "ci95_bootstrap": [
+    -1.833,
+    -1.833
+   ]
+  },
+  "homes_as_unit": {
+   "n": 1,
+   "mean": -0.2667,
+   "p_signflip": 1.0,
+   "p_method": "exact",
+   "rose": 0,
+   "fell": 1,
+   "tied": 0,
+   "paired_t": null,
+   "p_paired_t": null,
+   "cats_per_home": [
+    10
+   ]
+  },
+  "leave_one_cat_out_p": [
+   0.2422,
+   0.8125
+  ],
+  "nulls": {
+   "plateau": {
+    "runs": 10000,
+    "runs_without_habituated_cats": 0,
+    "runs_with_under_two_habituated": 0,
+    "habituated_mean": 9.333,
+    "expected_rebound": 0.05561,
+    "range95": [
+     -0.4409,
+     0.5603
+    ],
+    "share_at_or_above_observed": 0.7237,
+    "share_published_analysis_reports_rebound": 0.0398,
+    "share_all_cat_paired_t_reports_rebound": 0.0263
+   },
+   "continued_decline": {
+    "runs": 10000,
+    "runs_without_habituated_cats": 0,
+    "runs_with_under_two_habituated": 0,
+    "habituated_mean": 9.333,
+    "expected_rebound": -0.3254,
+    "range95": [
+     -0.7914,
+     0.1574
+    ],
+    "share_at_or_above_observed": 0.167,
+    "share_published_analysis_reports_rebound": 0.0007,
+    "share_all_cat_paired_t_reports_rebound": 0.0001
+   },
+   "exchangeable": {
+    "runs": 10000,
+    "runs_without_habituated_cats": 19,
+    "runs_with_under_two_habituated": 194,
+    "habituated_mean": 4.618,
+    "expected_rebound": 0.484,
+    "range95": [
+     -0.5,
+     1.5
+    ],
+    "share_at_or_above_observed": 0.8818,
+    "share_published_analysis_reports_rebound": 0.1015,
+    "share_all_cat_paired_t_reports_rebound": 0.0254
+   }
+  },
+  "reproduction": {
+   "printed": {
+    "cats": 10,
+    "habituated": 9,
+    "rose": 3,
+    "t": null
+   },
+   "cats": true,
+   "habituated": true,
+   "rose": true,
+   "t_within_0.01": null
+  },
+  "verdict_rule": "falsifier met: the rebound depends on the habituation exclusion"
+ },
+ "verdict": "inconclusive: published numbers not reproduced"
+}
