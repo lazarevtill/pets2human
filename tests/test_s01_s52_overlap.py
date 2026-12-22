@@ -124,6 +124,14 @@ class OverlapScreenTest(unittest.TestCase):
         self.assertEqual(dogs52["dog_000001"][1]["barkseq"].tolist(), [500000])
         self.assertEqual(audit52["unit_number_order_agrees_with_start_time"], 1.0)
 
+    def test_reach_finds_the_shortest_flaggable_run(self):
+        from experiments.s01_s52_overlap_reach import reach
+        rng = np.random.default_rng(5)
+        a, b = rng.integers(0, 200, 500), rng.integers(0, 200, 400)
+        self.assertEqual(reach(a, b, 1000), 10)
+        self.assertIsNone(reach(a[:9], b, 1000))
+        self.assertIsNone(reach(np.zeros(50, int), np.zeros(50, int), 1000))
+
 
 if __name__ == "__main__":
     unittest.main()

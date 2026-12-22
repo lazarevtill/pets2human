@@ -1,0 +1,273 @@
+{
+ "run": "S01/S52 ordered-duration overlap screen, T-6",
+ "plan_commit": "a454259",
+ "scored_commit": "2f5153689b7c43d5be1ab57d405f596c4753cb08a4cc8a5405eb54fb9af095fb",
+ "scored_utc": "2026-12-22T03:17Z",
+ "inputs": {
+  "s01": {
+   "revision": "34c9047dcff6744700ce772d6acb313884ba8b14",
+   "metadata_sha256": "558bcba08d3fd4f21a89a1e7e8be2937637a5826cf59b37886c914453bb6ef05",
+   "listing_sha256_t6": "1de2d72c123ce5d7a1efcead60b476b6f40243d601a1caf47834518d7876595e"
+  },
+  "s52": {
+   "revision": "39195df8ac43a69aa741e8b05d94c1449f5ab325",
+   "barkunit_metadata_tsv_sha256": "5ca7ff2e0f88a7b4de5c6c6703526a5cdea46b4bdac115520517bfd85a98e4bb",
+   "bytes": 30919547
+  }
+ },
+ "frozen_result": {
+  "s01": {
+   "dogs": 156,
+   "clips": 77202,
+   "clips_without_samples": 5,
+   "share_on_16ms_grid": 0.9947
+  },
+  "s52": {
+   "dogs": 125,
+   "rows": 79142,
+   "barkseqs": 55718,
+   "barkseqs_with_duration": 55369,
+   "unit_number_order_agrees_with_start_time": 0.9702
+  },
+  "s52_share_on_16ms_grid": {
+   "barkseq": 0.9977,
+   "bark_unit": 0.2705
+  },
+  "sequences_compared": [
+   "barkseq"
+  ],
+  "verdict": "inconclusive",
+  "same_breed": {
+   "tests": 3279,
+   "pairs": 3279,
+   "longest_run": 7,
+   "distinct_values_in_longest_run": 3,
+   "tests_by_run_10_means_10_plus": {
+    "0": 65,
+    "1": 519,
+    "2": 1080,
+    "3": 986,
+    "4": 466,
+    "5": 137,
+    "6": 22,
+    "7": 4
+   },
+   "tests_with_run_10_plus_and_family_p_below_0.001": 0,
+   "tests_with_family_p_below_0.05": 0,
+   "smallest_log10_family_p": -0.102,
+   "tests_with_a_shared_8gram": 0,
+   "most_shared_8grams_in_one_test": 0,
+   "s01_dogs_in_a_flagged_test": {
+    "dogs": 0,
+    "of": 156,
+    "wilson95": [
+     0.0,
+     0.024
+    ]
+   },
+   "s52_dogs_in_a_flagged_test": {
+    "dogs": 0,
+    "of": 104,
+    "wilson95": [
+     0.0,
+     0.0356
+    ]
+   },
+   "by_sequence": {
+    "barkseq": {
+     "tests": 3279,
+     "longest_run": 7,
+     "tests_with_family_p_below_0.05": 0
+    }
+   },
+   "monte_carlo": {
+    "smallest_p": 0.001,
+    "tests_with_p_at_floor": 5
+   },
+   "by_breed": {
+    "chihuahua": {
+     "tests": 950,
+     "longest_run": 7,
+     "tests_with_family_p_below_0.05": 0
+    },
+    "german_shepherd": {
+     "tests": 416,
+     "longest_run": 7,
+     "tests_with_family_p_below_0.05": 0
+    },
+    "husky": {
+     "tests": 341,
+     "longest_run": 6,
+     "tests_with_family_p_below_0.05": 0
+    },
+    "pitbull": {
+     "tests": 252,
+     "longest_run": 6,
+     "tests_with_family_p_below_0.05": 0
+    },
+    "shiba_inu": {
+     "tests": 1320,
+     "longest_run": 7,
+     "tests_with_family_p_below_0.05": 0
+    }
+   }
+  },
+  "different_breed_control": {
+   "tests": 16221,
+   "pairs": 16221,
+   "verdict_rule": "inconclusive",
+   "longest_run": 9,
+   "distinct_values_in_longest_run": 2,
+   "tests_by_run_10_means_10_plus": {
+    "0": 250,
+    "1": 2488,
+    "2": 5692,
+    "3": 4878,
+    "4": 2205,
+    "5": 565,
+    "6": 117,
+    "7": 18,
+    "8": 5,
+    "9": 3
+   },
+   "tests_with_run_10_plus_and_family_p_below_0.001": 0,
+   "tests_with_family_p_below_0.05": 0,
+   "smallest_log10_family_p": -1.185,
+   "tests_with_a_shared_8gram": 8,
+   "most_shared_8grams_in_one_test": 3,
+   "s01_dogs_in_a_flagged_test": {
+    "dogs": 0,
+    "of": 156,
+    "wilson95": [
+     0.0,
+     0.024
+    ]
+   },
+   "s52_dogs_in_a_flagged_test": {
+    "dogs": 0,
+    "of": 125,
+    "wilson95": [
+     0.0,
+     0.0298
+    ]
+   },
+   "by_sequence": {
+    "barkseq": {
+     "tests": 16221,
+     "longest_run": 9,
+     "tests_with_family_p_below_0.05": 0
+    }
+   }
+  },
+  "null_check_shuffles_reaching_k_observed_vs_bound": {
+   "1": [
+    3214000,
+    3214000.0
+   ],
+   "2": [
+    2658992,
+    2792842.0
+   ],
+   "3": [
+    1444037,
+    1696111.9
+   ],
+   "4": [
+    426896,
+    571794.7
+   ],
+   "5": [
+    53404,
+    78812.3
+   ],
+   "6": [
+    3765,
+    5668.9
+   ]
+  },
+  "cpu_seconds": 81.9
+ },
+ "exploratory_after_scoring": {
+  "note": "Not part of the frozen rule; computed after the verdict was known.",
+  "flaggable_run_same_breed_barkseq": {
+   "pairs": 3279,
+   "pairs_too_short_to_flag": 732,
+   "pairs_with_a_sequence_under_10": 730,
+   "flaggable_run_min_median_p90_max": [
+    10,
+    10,
+    10,
+    15
+   ],
+   "pairs_flaggable_at_10": 2471
+  },
+  "tests_with_run_at_least_k_same_vs_different_breed": {
+   "4": {
+    "same_breed": [
+     629,
+     3279
+    ],
+    "different_breed": [
+     2913,
+     16221
+    ]
+   },
+   "5": {
+    "same_breed": [
+     163,
+     3279
+    ],
+    "different_breed": [
+     708,
+     16221
+    ]
+   },
+   "6": {
+    "same_breed": [
+     26,
+     3279
+    ],
+    "different_breed": [
+     143,
+     16221
+    ]
+   },
+   "7": {
+    "same_breed": [
+     4,
+     3279
+    ],
+    "different_breed": [
+     26,
+     16221
+    ]
+   }
+  },
+  "same_breed_tests_with_run_at_least_k_shuffle_expected_vs_observed": {
+   "1": {
+    "shuffle_expected_tests": 3214.0,
+    "observed_tests": 3214
+   },
+   "2": {
+    "shuffle_expected_tests": 2659.0,
+    "observed_tests": 2695
+   },
+   "3": {
+    "shuffle_expected_tests": 1444.0,
+    "observed_tests": 1615
+   },
+   "4": {
+    "shuffle_expected_tests": 426.9,
+    "observed_tests": 629
+   },
+   "5": {
+    "shuffle_expected_tests": 53.4,
+    "observed_tests": 163
+   },
+   "6": {
+    "shuffle_expected_tests": 3.8,
+    "observed_tests": 26
+   }
+  }
+ }
+}

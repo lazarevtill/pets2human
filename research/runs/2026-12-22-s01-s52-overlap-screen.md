@@ -1,12 +1,14 @@
 # Run: do DogSpeak and CATVD share recordings? A metadata-only ordered-duration screen
 
-- Status: **proposed**. Plan frozen in this commit, before any duration was compared across the two releases
+- Status: **inconclusive** under the frozen rule (plan frozen in `a454259`, scored once at `2f51536`):
+  no same-breed pair was flagged, but the longest same-breed run, 7, is above the rule's limit of 5
 - Species and scope: dogs; DogSpeak (S01) and the Canine Age Transition Vocalization Dataset (S52,
   "CATVD"); metadata and file sizes only, no audio. Breed is dataset metadata, not situation or intent
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5)
   acts as track owner, data steward and analyst; independent checker not yet assigned
 - Date: 2026-12-22. Runtime: Python 3.13, NumPy and the standard library
 - Command (fixed before scoring): `python -I -m experiments.s01_s52_overlap S01_DIR S52_DIR` from the repository root
+  (it cannot import the repository under `-I`; the run used `python -I experiments/s01_s52_overlap.py`, see [Deviations](#deviations))
 
 ## Question
 
@@ -147,16 +149,144 @@ cutting pipeline rather than shared recordings.
 Stop if a digest differs, a duration cannot be parsed, or both CATVD sequences fail the grid check. One
 process, under 15 minutes; scored once. Any later analysis is labelled exploratory.
 
-## Results
+## Results, 2026-12-22 (scored once at `2f51536`)
 
-Not yet scored.
+**Verdict: inconclusive under the frozen rule.** No same-breed test came near the threshold. The smallest
+family-wise p was 0.79, and no pair shared even one run of 8 durations. But the longest same-breed run
+was 7 durations, and "no ordered overlap found" required at most 5. **0 of 104** CATVD dogs (Wilson 95%
+interval 0% to 3.6%) and **0 of 156** DogSpeak dogs (0% to 2.4%) appeared in a flagged test.
+
+**Grid check.** CATVD barkseq durations: 99.77% on the 16 ms grid, compared. CATVD bark units: 27.05%,
+**not compared** under the stop rule. DogSpeak: 99.47% (descriptive). Only one CATVD sequence was
+compared, so under the frozen rule the family is T = 3,279 tests, not 6,558.
+
+| Barkseq durations, release order | Same breed (decides) | Different-breed control |
+| --- | --- | --- |
+| Tests (pairs) | 3,279 | 16,221 |
+| Longest run | 7 (4 tests) | 9 (3 tests) |
+| Distinct values in one longest run | 3 | 2 |
+| Tests with a run of 6 or more | 26 (0.79%) | 143 (0.88%) |
+| Tests with a run of 5 or more | 163 (5.0%) | 708 (4.4%) |
+| Tests sharing an 8-gram | 0 | 8 (at most 3 in one test) |
+| Tests with family-wise p < 0.05 | 0 | 0 |
+| Smallest family-wise p | 0.79 | 0.065 |
+| DogSpeak dogs in a flagged test | 0 of 156 (0% to 2.4%) | 0 of 156 (0% to 2.4%) |
+| CATVD dogs in a flagged test | 0 of 104 (0% to 3.6%) | 0 of 125 (0% to 3.0%) |
+
+Same-breed tests by run length (0 to 7): 65, 519, 1,080, 986, 466, 137, 22, 4. By breed, the longest
+run was 7 for chihuahua, German shepherd and shiba inu, and 6 for husky and pitbull. No breed had a
+flagged test. All numbers are in the [JSON record](2026-12-22-s01-s52-overlap-screen.json).
+
+**Controls and checks.**
+
+- *Monte Carlo null.* Five tests had the floor p of 1/1,001 because none of the 1,000 shuffles reached
+  their run. As the deviation note predicted, Bonferroni over 3,279 tests cannot take such a p below 1.
+- *Null bound validity.* For k = 1 to 6, the shuffles that reached a run of k, summed over tests, never
+  exceeded the bound's expected count. Examples: k = 5, 53,404 against 78,812; k = 6, 3,765 against 5,669.
+- *Different-breed control.* These pairs should share no recordings if breed labels agree. They had runs
+  of 6 or more at the same rate as same-breed pairs, and their longest run (9) was longer.
+- *Order check.* Within a barkseq, bark-unit numbers follow start times in 97.0% of consecutive steps.
+  Nothing in either release shows whether barkseq numbers or DogSpeak file numbers follow recording time.
+
+**Exploratory, after the verdict was known** (not part of the rule; numbers in the JSON record):
+
+- *More long runs than shuffles, equally in both families.* Same-breed tests with a run of 6 or more:
+  26 observed, 3.8 expected under the shuffles. With a run of 5 or more: 163 against 53.4. With 4 or
+  more: 629 against 427. The different-breed pairs show the same excess at the same rates. The likeliest
+  explanation is order structure that both releases have, such as neighbouring clips of similar length.
+  Shared same-breed recordings would not explain it. So the shuffle null understates chance runs. Nothing
+  was flagged, so the verdict does not change, but a positive result would have had to beat this control.
+- *Reach.* [`s01_s52_overlap_reach.py`](../../experiments/s01_s52_overlap_reach.py) asks how long a shared
+  ordered stretch must be to be flagged under the frozen bound. In 2,471 of 3,279 same-breed pairs, a
+  stretch of 10 barkseqs would have been flagged; among the flaggable pairs, the longest needed was 15.
+  732 pairs could not be flagged at any length, 730 of them because one dog has fewer than 10 clips or barkseqs.
+
+**What this shows.** No DogSpeak dog shares an ordered stretch of 8 or more barkseq durations with a
+CATVD dog of the same breed. Shorter shared runs (up to 7) occur at the same rate between breeds, which
+fits chance for these sequences. Both releases place nearly all clip lengths on a 256-sample grid (99.5%
+and 99.8%), consistent with a cutting step the two releases share. Bark units are not on that grid.
+
+**What it does not show.** It does not show that the releases share no dogs or recordings, and
+the evidence is asymmetric. Overlap would be missed in these cases:
+
+- either release's numbering does not follow recording order;
+- clips were recut, trimmed or padded differently, since a 16 ms change breaks a run;
+- the shared dogs are among those with fewer than 10 clips or barkseqs;
+- DogSpeak clips correspond to CATVD bark units, which were not compared;
+- breed labels differ between the releases.
+
+The CATVD card's warning still stands, so do not pool the two releases in one evaluation without an
+audio-level check.
+
+### Deviations
+
+1. *Invocation, before scoring.* `python -I -m experiments.s01_s52_overlap` cannot import the repository,
+   because isolated mode leaves the working directory off the import path. The run used
+   `python -I experiments/s01_s52_overlap.py`, which runs the same code (commit `2f51536`, before scoring).
+2. *One CATVD sequence.* The frozen grid rule removed the bark-unit sequence. The rule says what happens
+   then, so this is reported here, not changed.
+3. *After scoring.* The reach script and the comparisons with shuffles and between families are exploratory.
+
+### Reproduce
+
+```sh
+# S01: metadata.csv and files.csv (the published listing), as in T-6; reads no audio
+python3 -m experiments.dogspeak_split_audit copies S01_DIR
+# S52: the metadata table only, into a new empty folder
+mkdir S52_DIR && curl -L -o S52_DIR/barkunit_metadata.tsv \
+  https://huggingface.co/datasets/ArlingtonCL2/Canine-Age-Transition-Vocalization-Dataset/resolve/39195df8ac43a69aa741e8b05d94c1449f5ab325/barkunit_metadata.tsv
+shasum -a 256 S52_DIR/barkunit_metadata.tsv   # 5ca7ff2e0f88a7b4de5c6c6703526a5cdea46b4bdac115520517bfd85a98e4bb
+python -I experiments/s01_s52_overlap.py S01_DIR S52_DIR PRIVATE_DIR   # frozen screen
+python -I experiments/s01_s52_overlap_reach.py S01_DIR S52_DIR         # exploratory reach
+python -m unittest tests.test_s01_s52_overlap                          # synthetic checks
+```
+
+Python 3.13.13, NumPy 2.3.5, one process: 82 CPU seconds (about 3 minutes of wall time on a shared
+machine). The harness exits if a digest differs. `PRIVATE_DIR` receives the list of flagged tests,
+which here holds only its header.
+
+### Sources and permission
+
+- **S01 DogSpeak**, by Hridayesh Lekhak, Theron S. Wang, Tuan M. Dang and Kenny Q. Zhu. [Release](https://huggingface.co/datasets/ArlingtonCL2/DogSpeak_Dataset)
+  at `34c9047`, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), paper [S12](https://doi.org/10.1145/3746027.3758298).
+  Used under the [S01 conditions](../../SOURCES.md#s01-dogspeak-reuse): `metadata.csv` and the published file
+  listing (names, sizes and checksums of all 77,202 clips). No audio was opened. Changes: file sizes
+  were turned into durations and compared in release order.
+- **S52 CATVD**, by Hridayesh Lekhak, Tuan M. Dang, Theron S. Wang and Kenny Q. Zhu, released by ArlingtonCL2.
+  [Release](https://huggingface.co/datasets/ArlingtonCL2/Canine-Age-Transition-Vocalization-Dataset) at
+  `39195df8ac43a69aa741e8b05d94c1449f5ab325`, [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+  as the card states, paper [10.1145/3746027.3758175](https://doi.org/10.1145/3746027.3758175). Only
+  `barkunit_metadata.tsv` was downloaded, into a new folder outside Git. Columns used: dog, breed, barkseq
+  and bark-unit numbers, the two durations, and unit start times for the order check. No audio shard was
+  fetched. Changes: durations were rounded to 16 ms and compared in release order.
+- **Basis and actions.** Both licenses allow this non-commercial analysis with credit. Only aggregate counts
+  and original code are published, so no adapted material is shared and ShareAlike does not apply.
+- **Not published.** No dog ID, video ID, file name, duration list or per-pair table. The private list of
+  flagged tests, which is empty, stays outside Git.
+- **Open gap.** Both releases come from web videos (YouTube and TikTok for DogSpeak, YouTube for CATVD).
+  Neither documents permission from the video owners. This run used no audio from either.
+
+### One next discriminating test
+
+Run an order-free audio match. Fetch CATVD's barkseq shard (2.45 GB), which would first need an owner
+decision on S52 audio like [the S01 one](../../SOURCES.md#s01-dogspeak-reuse). Hash the PCM and compare
+spectral fingerprints with the 3,344 DogSpeak clips already downloaded, using same-breed pairs as the test
+and different-breed pairs as the control. A match there would show that this screen missed overlap
+because of order or cutting. No match across the sampled dogs would bound the overlap among them.
 
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit and PR: T-6, parent [PR #6](https://github.com/lazarevtill/pets2human/pull/6)
-  and the [T-19 audit](2026-12-21-dog-source-audit.md); plan commit and PR are recorded when opened
-- Track owner / data steward / analyst / checker: @lazarevtill accountable; Claude Code (Opus 5.5) as owner,
-  data steward and analyst in one session; checker pending
-- Output from each role and unresolved responsibility: plan only; an independent recount is unassigned
-- Independent replay or self-check: not yet
-- Links to contribution log, source-use row and proposed discovery impact: added with the results
+  and the [T-19 audit](2026-12-21-dog-source-audit.md). Plan commit `a454259`; harness `2f51536`, scored once;
+  [PR #67](https://github.com/lazarevtill/pets2human/pull/67)
+- Track owner / data steward / analyst / checker: @lazarevtill is accountable. Claude Code (Opus 5.5) filled
+  the owner, data steward and analyst roles in one session. Checker pending
+- Output from each role and unresolved responsibility: steward, source terms, digests, eligibility and
+  privacy; analyst, the harness, one scoring run and the exploratory reach. Unresolved: an independent
+  recount of the longest runs and family-wise p, and the audio-level test, which needs an owner decision
+- Independent replay or self-check: self-check only. Synthetic tests check hashed runs against a direct
+  search, the bound against shuffled frequencies, and the bitmask null against the direct search; a planted
+  30-duration overlap is flagged and random data is not. On the real data, the null bound held for k = 1 to 6.
+  No independent replay
+- Links: [LOG.md](../../LOG.md) row, [SOURCES.md](../../SOURCES.md#use-log) use row, and [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md)
+  (no discovery changed)
