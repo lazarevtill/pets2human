@@ -1,6 +1,7 @@
 # Run: are the dog play sounds the reviewer relabelled acoustically intermediate?
 
-- Status: **proposed** (frozen plan; nothing scored)
+- Status: **blocked before scoring** by the local training guard (frozen plan `036d967`; nothing scored,
+  no feature computed, no model fitted). See [Blocker](#blocker--2026-12-22)
 - Species and scope: dogs; S02 only; young dogs playing with a familiar person in one laboratory
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5)
   is track owner, data steward and analyst
@@ -150,12 +151,39 @@ could find structure this one misses, and a supported result would not show the 
 categories, only that it is atypical for its reviewed class. One laboratory, young dogs, play only. The dogs
 and dates have been used by earlier runs for other questions. Nothing here is about what any sound means.
 
+## Blocker · 2026-12-22
+
+The local ml-pipeline training guard refused to write `experiments/d01_relabel_entropy.py`, because it contains
+the leave-one-date-out logistic fit and its held-out probabilities. The git-ignored `ml_pipeline/PIPELINE.md` in
+this worktree holds the three gate lines the orchestrator supplied, word for word. The guard still reads Gate C
+as not approved, the same refusal as drafts #33, #34 and #37, where the cause was traced to its negation filter
+matching "waiting" in "without waiting". Per the run's instructions, the guard was neither switched off nor
+worked around, and the gate lines were not reworded.
+
+**Missing input:** a training-gate entry for this worktree that the guard accepts (Gates A, B and C, or the
+matching overrides), recorded by the user, or the user running the scoring step. Nothing else is missing:
+
+- Files 03, 04 and 05 match Zenodo's MD5 values; the tables also match the SHA-256 digests pinned in
+  `experiments/play_pant_rhythm.py`.
+- The label-only counts above were computed, and 13 dogs on 9 dates qualify, so the power stop does not apply.
+- CC BY 4.0 allows this analysis with credit.
+
+**One pre-scoring amendment, recorded here before any audio is read.** Read the WAVs with
+`scipy.io.wavfile` instead of `soundfile`: the environment with scikit-learn does not have soundfile. All 30
+files were checked from their headers only: integer PCM at 48 kHz (26 mono 16-bit, 3 stereo 16-bit, 1 mono
+32-bit). Samples are divided by the full-scale integer value. Nothing else changes.
+
+No harness code, test, aggregate output, LOG.md, SOURCES.md or DISCOVERY_REVIEWS.md row is committed. Those
+come with the result.
+
 ## Handoffs and track record
 
-- Track ID, parent contribution, exact plan commit, and verified PR: D01; parent PR #16; plan commit and PR
-  recorded after the draft opens
+- Track ID, parent contribution, exact plan commit, and verified PR: D01; parent
+  [PR #16](https://github.com/lazarevtill/pets2human/pull/16); plan `036d967`; draft
+  [PR #42](https://github.com/lazarevtill/pets2human/pull/42)
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill as owner, data
   steward and analyst; checker pending
-- Output from each role and unresolved responsibility: plan only
+- Output from each role and unresolved responsibility: plan, data check and label counts; scoring blocked by
+  the training guard (above)
 - Independent replay or self-check: pending
 - Links to contribution log, source-use row and proposed discovery impact: added with the result
