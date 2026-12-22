@@ -22,7 +22,7 @@ def frame(n=6):
 @unittest.skipIf(s is None, "needs experiments/separation_whine_srd_requirements.txt")
 class SeparationWhineAudit(unittest.TestCase):
     def test_each_dog_is_excluded_once_by_its_first_failing_rule(self):
-        d = frame(6)
+        d = frame(7)
         d.loc[0, "SRD"] = np.nan
         d.loc[0, "age"] = np.nan  # also lacks age; counted only under SRD
         d.loc[1, "PC2: escape"] = np.nan
@@ -30,14 +30,32 @@ class SeparationWhineAudit(unittest.TestCase):
         d.loc[3, "jitter"] = np.nan
         d.loc[4, "SRD"] = "Yes"
         d.loc[5, "whining"] = "wav missing"
+        d.loc[6, ["f0 whines", "whining"]] = [np.nan, "wav missing"]  # blank f0 cell, not 0
         primary, every, excluded = s.prepare(d)
         per = {c: int(c == "jitter") for c in s.WHINE}
         self.assertEqual(excluded, {"SRD missing": 1, "age, sex, neuter or behaviour score missing": 1,
-                                    "no f0 whines": 1, "of which missing, per measure": per,
-                                    "a whine measure missing": 1})
+                                    "of which f0 cell blank": 1, "f0 whines not 1": 2,
+                                    "of which missing, per measure": per, "a whine measure missing": 1})
         self.assertEqual(sorted(primary["srd"]), [0.0, 1.0])
         # the presence check keeps dogs without f0 whines or whine measures, but not "wav missing"
         self.assertEqual(len(every), 3)
+
+    def test_hnr_summary_counts_the_dropped_dogs_and_ignores_the_label(self):
+        d = frame(5)
+        d.loc[0, "HNR"] = np.nan
+        d.loc[1, ["HNR", "jitter"]] = np.nan
+        d.loc[[0, 1], "number of f0 whines"] = 2.0
+        d.loc[[0, 2], "NLP occurrence"] = 0.0
+        d.loc[3, "f0 whines"] = 0.0  # fails an earlier rule, so not described
+        d.loc[3, "HNR"] = np.nan
+        h = s.hnr_exclusion(s.columns(d))
+        self.assertEqual(h, {"dogs_with_f0_whines": 4, "of_which_hnr_missing": 2, "passing_first_three_rules": 4,
+                             "hnr_missing_only": 1,
+                             "hnr_missing": {"dogs": 2, "median_f0_whines": 2.0, "nlp_yes": 1},
+                             "hnr_present": {"dogs": 2, "median_f0_whines": 10.0, "nlp_yes": 1},
+                             "eligible_without_nlp": 1, "check7_dogs": 3})
+        d["SRD"] = "Yes"
+        self.assertEqual(s.hnr_exclusion(s.columns(d)), h)
 
     def test_unknown_levels_and_non_binary_nlp_stop_the_audit(self):
         d = frame(2)

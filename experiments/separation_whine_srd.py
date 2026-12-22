@@ -2,8 +2,9 @@
 
 Applies the frozen eligibility rules of research/runs/2026-12-22-ext-separation-whine-srd.md to the
 public table of Marx et al. 2021 (Sci Rep 11:4468, CC BY 4.0) and reports counts only: exclusions by
-reason, class counts, label prior, duplicate audit and the plan's stop rule. No dog IDs, breeds or
-per-dog rows are written. Scoring waits for the ml-pipeline gate approvals.
+reason, class counts, label prior, duplicate audit, the plan's stop rule and a label-free summary of
+the dogs the HNR rule drops. No dog IDs, breeds or per-dog rows are written. The frozen scoring harness
+is not written yet: this run was not allowed to fit models.
 
 Usage: python experiments/separation_whine_srd.py MOESM2_PATH --out OUT.json
 """
@@ -33,8 +34,8 @@ def code(series, levels):
     return series.map(levels).astype(float)
 
 
-def prepare(df):
-    """Frozen eligibility. Returns (primary dogs, all dogs with whining known, exclusions by first failing reason)."""
+def columns(df):
+    """Coded columns, one row per dog."""
     d = pd.DataFrame({
         "srd": code(df["SRD"], YES_NO), "male": code(df["sex"], {"Male": 1, "Female": 0}),
         "neutered": code(df["neut"], YES_NO), "age": pd.to_numeric(df["age"]),
@@ -45,18 +46,44 @@ def prepare(df):
         d[c] = pd.to_numeric(df[c])
     if set(d["NLP occurrence"].dropna()) - {0, 1}:
         raise ValueError("NLP occurrence is not 0/1")
+    return d
+
+
+def prepare(df):
+    """Frozen eligibility. Returns (primary dogs, all dogs with whining known, exclusions by first failing reason)."""
+    d = columns(df)
     reasons = [("SRD missing", d["srd"].isna()),
                ("age, sex, neuter or behaviour score missing", d[BASE].isna().any(axis=1)),
-               ("no f0 whines", d["f0"] != 1),
+               ("f0 whines not 1", d["f0"] != 1),
                ("a whine measure missing", d[WHINE].isna().any(axis=1))]
     keep, excluded = pd.Series(True, index=d.index), {}
     for name, bad in reasons:
+        if name == "f0 whines not 1":
+            excluded["of which f0 cell blank"] = int((keep & d["f0"].isna()).sum())
         if name == "a whine measure missing":
             excluded["of which missing, per measure"] = {c: int((keep & d[c].isna()).sum()) for c in WHINE}
         excluded[name] = int((keep & bad).sum())
         keep &= ~bad
     every = d["srd"].notna() & d[BASE].notna().all(axis=1) & d["whining"].notna()
     return d[keep], d[every], excluded
+
+
+def hnr_exclusion(d):
+    """Label-free description of the dogs the HNR rule drops (SRD is used only through its missingness)."""
+    passed = d[d["srd"].notna() & d[BASE].notna().all(axis=1) & (d["f0"] == 1)]
+    gap = passed["HNR"].isna()
+    others = [c for c in WHINE if c != "HNR"]
+
+    def side(x):
+        return {"dogs": int(len(x)), "median_f0_whines": float(x["number of f0 whines"].median()),
+                "nlp_yes": int((x["NLP occurrence"] == 1).sum())}
+    return {"dogs_with_f0_whines": int((d["f0"] == 1).sum()),
+            "of_which_hnr_missing": int(((d["f0"] == 1) & d["HNR"].isna()).sum()),
+            "passing_first_three_rules": int(len(passed)),
+            "hnr_missing_only": int((gap & passed[others].notna().all(axis=1)).sum()),
+            "hnr_missing": side(passed[gap]), "hnr_present": side(passed[~gap]),
+            "eligible_without_nlp": int((passed[WHINE].notna().all(axis=1) & (passed["NLP occurrence"] == 0)).sum()),
+            "check7_dogs": int(passed[others].notna().all(axis=1).sum())}
 
 
 def counts(y):
@@ -74,6 +101,7 @@ def audit(df):
             "exact_duplicate_rows_without_id": int(df.drop(columns=["Dog ID"]).duplicated().sum()),
             "excluded_by_first_reason": excluded, "eligible": counts(y),
             "check6_all_dogs_with_whining_known": counts(every["srd"]) | {"whining_yes": int(every["whining"].sum())},
+            "label_free_hnr_exclusion": hnr_exclusion(columns(df)),
             "stop_rule_passes": bool(passes)}
 
 

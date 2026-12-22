@@ -1,9 +1,10 @@
 # Run: do whine measures add to observed separation behaviour in flagging owner-reported separation problems?
 
 - Status: **blocked** at the scoring step. Plan frozen in `e527598`. The eligibility audit ran
-  ([below](#eligibility-audit--2026-12-22)); no model was fitted and nothing was scored. The local
-  ml-pipeline guard refuses any model fit until the user signs off its checkpoints, and this unattended
-  run cannot obtain that.
+  ([below](#eligibility-audit--2026-12-22)); no model was fitted and nothing was scored. The frozen
+  scoring harness is not yet written or run: it needs a model fit that this unattended run was not
+  allowed to make ([Blocker](#blocker)). Revised after an independent check
+  ([changes](#changes-after-independent-check--2026-12-22)).
 - Species and scope: dogs. One published lab separation test of family dogs, reanalysed from its
   public table. No audio is used. This project plays no sounds and runs no animal test.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.5)
@@ -14,7 +15,8 @@
   `python experiments/separation_whine_srd.py MOESM2_PATH --out research/runs/2026-12-22-ext-separation-whine-srd.json`
   (eligibility audit only, see below)
 - Track: T-60, [PR #60](https://github.com/lazarevtill/pets2human/pull/60), opened as `[NEW]` and renamed.
-- Source: S69 in the [ledger](../../SOURCES.md#source-ledger).
+- Source: S160 in the [ledger](../../SOURCES.md#source-ledger) (first entered as S69, which another open PR
+  had already taken).
 
 ## Plan
 
@@ -126,23 +128,27 @@ self-check. No audio, no contact with anyone, no new animal work.
 
 ## Eligibility audit · 2026-12-22
 
-Run once after the plan commit, with no model and no score. Output:
+Run once after the plan commit, with no model and no score (output SHA-256 `91c43dda…3e4e85`). Rerun
+after the independent check, with the same counts and two added label-free fields. Output:
 [`2026-12-22-ext-separation-whine-srd.json`](2026-12-22-ext-separation-whine-srd.json), SHA-256
-`91c43dda8c6c2fe65734a685430c99d57eeb005bb7531a9c022b135b3e3d4e85`. Counts only.
+`577229168339e1ce4c1ac3c97e471cf5dfdc2503f2e76468f2bb4ccde4f49b0f`. Counts only.
 
 | Step | Dogs |
 | --- | --- |
 | Rows in the table (unique Dog IDs, no duplicate rows) | 167 |
 | Excluded: owner answer missing | 8 |
 | Excluded: age, sex, neuter or a behaviour score missing | 8 |
-| Excluded: no f0 whines | 39 |
+| Excluded: `f0 whines` not 1 (37 zero, 2 blank cells) | 39 |
 | Excluded: a whine measure missing (HNR 28, jitter 1, entropy 1) | 28 |
 | **Eligible for the primary test** | **84: 41 reported yes, 43 no (prior 0.49)** |
 | Check 6 sample: whining yes or no and a complete baseline | 149: 57 yes, 92 no (prior 0.38); 128 whined |
 
-**What this changes.** The plan expected about 121 dogs, the paper's count of dogs with f0 whines. HNR
-is missing for 28 of them, so the frozen rule keeps 84. The stop rule (at least 60 dogs and 10 per class)
-still passes. With 84 dogs, a test fold holds about 17 dogs, and the interval of an AUC gain will be wide.
+**What this changes.** The plan expected about 121 dogs, the paper's count of dogs with f0 whines. Of
+those 121, 9 fail the owner-answer or baseline rules, which leaves 112. Then 28 lack a whine measure (27
+lack only HNR; 1 lacks HNR, jitter and entropy), which leaves 84. Across all 121, HNR is missing for 30.
+The stop rule (at least 60 dogs and 10 per class) still passes. With 84 dogs, a test fold holds about 17
+dogs, and the interval of an AUC gain will be wide. (Corrected after the independent check; the first
+version said "HNR is missing for 28 of them, so the frozen rule keeps 84", which skipped the 9.)
 
 **Already seen now.** The class counts and priors above. The owner-reported share is higher among the
 eligible dogs (0.49) than in the check 6 sample (0.38). This hints at the answer of check 6, which is
@@ -156,17 +162,64 @@ without HNR: five whine measures, on every dog that passes the first three rules
 Same folds rule, seed, model and interval. It is reported beside the primary and does not change the
 verdict rule. Reason: 28 of the dogs with f0 whines lack only HNR, and dropping them could select dogs.
 
+*Correction after the independent check:* 27 of the 112 dogs that pass the first three rules lack only
+HNR; one more lacks HNR, jitter and entropy and stays out of check 7. Check 7 therefore has **111 dogs**.
+Its class counts were not computed and stay unseen until scoring.
+
 ## Blocker
 
-The analysis needs a logistic regression fitted on training folds. On this machine an ml-pipeline guard
-denies any fitting code until the user signs off its first two checkpoints in `ml_pipeline/PIPELINE.md`
-(one after data inspection and a problem contract, one after preprocessing and a model rationale). This
-run is unattended. A workflow message is not the user's sign-off, and the guard says not to route around
-it. So no harness that fits a model was written, and nothing was scored.
+The frozen harness is not yet written or run. It needs a logistic regression fitted on training folds,
+and this unattended run was not allowed to fit models. The restriction is a setting of the agent's local
+environment, not part of this repository: it denies model-fitting code until the maintainer approves it.
+A workflow message is not that approval, so the run did not route around it. Nothing in this repository
+or the data blocks the test.
 
-**Exact missing input.** The user's sign-off of those two checkpoints for this test, or the user switching
-the guard off for this project. Then: add the scoring harness exactly as frozen above (plus check 7), run
-it once, and complete this record.
+**Exact missing input.** One scoring run of the frozen plan, with Amendments 1 and 2, by a runner allowed
+to fit models: the maintainer, a contributor, or this agent once the maintainer approves it. That runner
+adds the harness exactly as frozen, runs it once, and completes this record.
+
+## Changes after independent check · 2026-12-22
+
+An independent agent checked head `60b054b` and asked for fixes
+([comment](https://github.com/lazarevtill/pets2human/pull/60#issuecomment-7937261331)). It reproduced the
+audit byte for byte, recounted it with other code, and found no scoring code in either commit. Nothing
+was scored before or after these changes. The plan above is unchanged.
+
+1. **Source ID.** PR #50 added its own S69 seven minutes before this PR did. This source is now S160 in
+   SOURCES.md, LOG.md, this record and the PR body. S160 is not used on any open branch as of this
+   revision.
+2. **Count path.** The text in "What this changes" skipped 9 dogs; it is corrected above. Amendment 1 now
+   states that check 7 has 111 dogs, not 112. The "no f0 whines" row is relabelled: 37 dogs have 0 and 2
+   have a blank cell. The script now reports the blank cells, and a unit test covers them.
+3. **The HNR rule selects dogs that whine a lot.** Label-free counts, now in the JSON (`SRD` used only
+   through its missingness). Of the 112 dogs that pass the first three rules, the 28 without HNR made a
+   median of 2.5 f0 whines, against 32.5 for the 84 with HNR. They had non-linear phenomena less often: 12
+   of 28, against 71 of 84. See the limits below.
+4. **Ledger title.** The S160 row now gives the exact title: *Occurrences of non-linear phenomena and vocal
+   harshness in dog whines as indicators of stress and ageing*.
+5. **Bootstrap over repeats, settled before scoring.** See Amendment 2.
+6. **Blocker wording.** The blocker and the LOG next action no longer point to files outside this
+   repository. They say what is missing: one scoring run by a runner allowed to fit models.
+
+### Amendment 2 · 2026-12-22, after the independent check, before any score
+
+A clarification of the frozen interval, made with no fitting code written and no score seen. In each of
+the 2,000 draws, dogs are resampled once with replacement within each `SRD` class. The same resampled
+dogs are used in all 20 repeats. In each repeat, each model's AUC is computed on the resampled dogs from
+that repeat's fixed out-of-fold probabilities. The draw's Δ is the mean over the 20 repeats of (AUC full −
+AUC baseline). The interval is the 2.5th and 97.5th percentiles of the 2,000 draw values. Each model's
+own AUC interval uses the same draws and the mean over repeats. The point estimate stays the frozen Δ on
+the original dogs. Checks 3 to 7 use the same rule on their own folds. Check 1 needs no bootstrap: each
+shuffle runs the 20 repeats and keeps their mean Δ.
+
+### Limits added before scoring
+
+- The primary covers mostly dogs that whined a lot. The HNR rule drops 28 dogs that whined little and had
+  non-linear phenomena less often. A primary result must not be read as covering all whining dogs. Check
+  7 (111 dogs) is the closest comparison that keeps them.
+- Within the 84 eligible dogs, only 13 have no non-linear phenomena. Check 4 (NLP occurrence alone) can
+  therefore show little, whatever the true link.
+- Whether HNR missingness relates to the owner's answer was not computed and stays unseen until scoring.
 
 ## Results
 
@@ -178,12 +231,16 @@ Not scored.
   principle of testing a vocal cue beyond prior behaviour, on a new sample. Plan commit `e527598`,
   [PR #60](https://github.com/lazarevtill/pets2human/pull/60) (draft).
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill fills the first
-  three roles. Self-check of the audit: the unit test plants each exclusion once and checks the stop rule.
-  The independent checker is a separate agent.
-- Output from each role and unresolved responsibility: steward, source row S69 and the audit above;
-  analyst, stopped before fitting. The scoring stays with the track owner once the guard allows it.
-- Independent replay: pending. A checker can recount the audit with the command above.
+  three roles. Self-check of the audit: the unit tests plant each exclusion once, check the stop rule, and
+  check that the HNR summary does not change when the labels change. The independent checker is a
+  separate agent.
+- Output from each role and unresolved responsibility: steward, source row S160 and the audit above;
+  analyst, stopped before fitting. The scoring stays open for a runner allowed to fit models.
+- Independent replay: an independent agent reproduced the audit byte for byte and recounted it with its own
+  code ([comment](https://github.com/lazarevtill/pets2human/pull/60#issuecomment-7937261331)). Its fixes
+  are listed above. Same data, no replication.
 - Contribution log, source use and discovery impact: [LOG.md](../../LOG.md), [SOURCES.md](../../SOURCES.md)
   and [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md) rows for PR #60. No discovery changed.
-- One next discriminating test: the frozen primary, scored once when the guard allows it. A gain of at
-  least 0.05 with an interval above 0 would support the claim; an interval below 0.05 would contradict it.
+- One next discriminating test: the frozen primary, with Amendments 1 and 2, scored once by a runner
+  allowed to fit models. A gain of at least 0.05 with an interval above 0 would support the claim; an
+  interval below 0.05 would contradict it.
