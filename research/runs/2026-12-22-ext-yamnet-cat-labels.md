@@ -1,8 +1,8 @@
 # Run: do YAMNet's cat call classes agree with the call types people name?
 
-- Status: **supported within scope, for Meow against Purr only; weak.** Kappa 0.585 (95% interval 0.335 to 0.815) on 30 observations from 23 observers. The plan's bar was met, but the interval reaches below 0.4. Hiss had no labelled items and never scored above 0.1; Caterwaul was named twice and missed both times.
+- Status: **supported within scope, for Meow against Purr only; weak.** Kappa 0.585 (95% interval 0.335 to 0.815) on 30 observations from 23 observers. The plan's bar was met, but the interval reaches below 0.4. Whether Meow and Purr also fire on other calls was not tested. Hiss had no labelled items and never scored above 0.1; Caterwaul was named twice and missed both times. Independently checked at `bb910cf`; see [Changes after independent check](#changes-after-independent-check-2026-12-22).
 - Species and scope: domestic cats. Sound-event labels only. iNaturalist observations with licensed sounds (primary arm), and published ethogram excerpts labelled by researchers (secondary arm, reported apart).
-- Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.5) acts as track owner, data steward, analyst and first checker in sequence. An independent checker agent reviews the PR afterwards.
+- Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.5) acts as track owner, data steward, analyst and first checker in sequence. A separate checker agent reviewed the PR afterwards.
 - Repository commit, runtime version, date, command: branch `ext-yamnet-cat-labels` from `49cad9a`; Python 3.13 with [pinned packages](../../experiments/yamnet_cat_labels_requirements.txt) and macOS `afconvert`; 2026-12-22. Command: `python -m experiments.yamnet_cat_labels INAT_DIR KAPPEL_DIR BEH_WAV YAMNET_DIR SCRATCH_DIR OUT_JSON`
 
 ## Question
@@ -158,6 +158,9 @@ The forecast (kappa about 0.3) was too low. Purr did better than forecast; Hiss 
 | Kappel copulatory cry | Caterwaul | Meow | 15 of 39 | 0.27, Meow 0.34 |
 
 Three of seven are right: both meows and the purr. **Both hiss excerpts get no call class at all. Neither Caterwaul excerpt is named Caterwaul.**
+At window level Caterwaul does fire. It is the top call class in 5 of the 15 qualifying windows of the copulatory cry, with a highest score of 0.74, but loses to Meow on the mean.
+It also scores on meows: its mean is 0.24 over the 13 qualifying windows of the BEH 3829 meows.
+So Caterwaul did not win any item here and did not separate cries from meows. This rests on 4 items.
 The yowl prediction is an exact tie. YAMNet's scores come in steps of 1/256, and the rule takes the earlier class in its order. This tie rule was not written in the plan.
 No iNaturalist item was decided by a tie.
 
@@ -190,10 +193,24 @@ No iNaturalist item was decided by a tie.
 
 A second route on the same saved scores: scikit-learn's kappa gives 0.585. A separately written observer bootstrap (4,000 resamples, another seed) gives 0.326 to 0.820. I wrote both routes, so this checks arithmetic only.
 
+## Changes after independent check (2026-12-22)
+
+A separate checker agent reviewed head `bb910cf` ([comment](https://github.com/lazarevtill/pets2human/pull/76#issuecomment-7938604547)). It reran both commands to identical JSON.
+Its own second route, which does not import this code, found the same funnel (30 items, 23 observers), 1,448 windows, kappa 0.585 and the same confusion table. Its bootstrap (seed 7, 5,000 resamples) gave 0.318 to 0.812.
+It found no tuning, no use of reserved groups and no rights problem. It asked for wording fixes only. Nothing in the plan, code, scores or verdict changed.
+
+1. **SOURCES.md use-log row.** It said only the sounds of the 30 eligible observations were decoded. Amendment 1 decoded all 419 once, without scoring. The row now says so. The checker confirmed that 6 files fail as `.mp3`, all 6 are ADTS AAC, and all decode through the `.aac` link. All 419 carry CC0, CC BY, CC BY-SA, CC BY-NC or CC BY-NC-SA, so the use is covered.
+2. **Overclaim about Q23.** The record said "Meow and Purr can serve as coarse, automatic sound labels", and the PR body said "Q23 may use Meow and Purr as coarse sound labels". Eligibility dropped every description that named another call, so specificity was never tested. Both now say to check specificity first, as the LOG row and the next test already did. The Status line and Evidence strength say the same.
+3. **Caterwaul wording.** "Cannot" is replaced by "did not win any item and did not separate cries from meows". The window-level numbers are added under the expert table. They were already in the JSON (`qualifying_top_class_matches`, `mean_scores_qualifying`, `exploratory.expert_all_classes.max_caterwaul`); no new computation.
+4. **Check status.** LOG.md, DISCOVERY_REVIEWS.md, this record and the PR body now say the result was independently checked.
+
+Rerun for this revision: both commands from a clean scratch gave JSON byte-identical to the committed file; the scratch was deleted again. The full test suite passed again (154 tests, shared venv); after the text edits, `tests.test_licensing` and `tests.test_yamnet_cat_labels` passed again (13 tests).
+
 ## Evidence strength
 
 **Weak.** One frozen test met its bar on 30 observations from 23 observers. The interval is wide and its lower end is below 0.4.
-It covers Meow against Purr only. The labels are observers' words, not blind listening labels. Self-checked, not yet checked by an independent agent.
+It covers Meow against Purr only, and not whether either class fires on other calls. The labels are observers' words, not blind listening labels.
+Independently checked: a separate agent reran it to identical JSON, and its own second route gave the same 30 items and kappa (interval 0.318 to 0.812 at another seed).
 
 ## Limits
 
@@ -207,8 +224,8 @@ It covers Meow against Purr only. The labels are observers' words, not blind lis
 
 ## What follows for Q23
 
-- **Meow and Purr** can serve as coarse, automatic sound labels in an open-data test, with this kappa and interval stated, and with misses on quiet calls expected.
-- **Hiss and Caterwaul** cannot. Q23 stays blocked for them, or needs labels from people.
+- **Meow and Purr** are not yet cleared as labels. They told the two calls apart here, but eligibility dropped every description that named another call. So this test never asked whether they fire on trills, chirps, growls or other calls. Meow was also the prediction for one item named Caterwaul and for the expert copulatory cry. Check their specificity first (next test). If they pass, state this kappa and interval with them and expect misses on quiet calls.
+- **Hiss and Caterwaul** are not usable on this evidence. Hiss never fired. Caterwaul did not win any item and did not separate cries from meows. Q23 stays blocked for them, or needs labels from people.
 
 ## One next discriminating test
 
@@ -233,6 +250,6 @@ python -m unittest tests.test_yamnet_cat_labels
 ## Handoffs and track record
 
 - Track ID: **T-76**, [PR #76](https://github.com/lazarevtill/pets2human/pull/76); plan commit `f022aa5`, scoring code and Amendment 1 at `2ad2ae5`. Opened as `[NEW]`. Parent: Q20 of the open-data batch; gates Q23. Related: T-18 ([PR #18](https://github.com/lazarevtill/pets2human/pull/18)) for the source counts, [PR #21](https://github.com/lazarevtill/pets2human/pull/21) for the YAMNet runtime. [PR #68](https://github.com/lazarevtill/pets2human/pull/68) checks YAMNet on dog clips, not cat call types.
-- Track owner, data steward, analyst and first checker: Claude Code (Opus 5.5) for @lazarevtill, in sequence. The steward step checked terms, digests and the eligibility funnel; the analyst step wrote and ran the script; the first check was the second-route recount above. Independent checker: a separate agent, after the PR is ready. Unresolved: no blind listening labels exist for these recordings.
+- Track owner, data steward, analyst and first checker: Claude Code (Opus 5.5) for @lazarevtill, in sequence. The steward step checked terms, digests and the eligibility funnel; the analyst step wrote and ran the script; the first check was the second-route recount above. Independent checker: a separate agent at `bb910cf`, decision "fix needed, minor", all wording; fixed as listed above. Unresolved: no blind listening labels exist for these recordings.
 - Records: [LOG.md](../../LOG.md), [SOURCES.md](../../SOURCES.md) use-log row and ledger rows S120, S121 and S41, [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md). Proposed discovery impact: none; this checks a tool, not cats.
 - Independence: no S01, S02 or S03 data. The repository has used YAMNet only for human speech in S02.
