@@ -1,6 +1,7 @@
 # Run: DogSpeak · is dog identity mostly recording locality? Random clips versus distant file blocks
 
-- Status: **proposed**, plan frozen before any model was fitted for this question
+- Status: **blocked before scoring** by the local training guard ([blocker](#blocker-2026-12-22-before-any-model-was-fitted)).
+  Plan frozen in `62fdd456` before any model was fitted for this question
 - Species and scope: dogs; DogSpeak (S01) only; the same 126 dogs and 2,520 clips as
   [T-6](2026-12-21-dogspeak-split-inflation.md). "Dog" is the release's dog ID, which is one
   channel. Nothing here concerns situation, meaning or feeling
@@ -129,7 +130,28 @@ Score once, at most 2 processes, about 15 minutes. No retuning. If the run crash
 fixed and the run repeated; the record will say so. Anything decided after the scores are seen is
 labeled exploratory.
 
+## Blocker, 2026-12-22, before any model was fitted
+
+The plan above is unchanged. Writing the harness `experiments/dogspeak_identity_blocks.py` was refused
+by the local ml-pipeline training guard ("nothing is fit before Gate A"). The git-ignored
+`ml_pipeline/PIPELINE.md` in this worktree holds, word for word, the three gate lines the run's
+orchestrator supplied. The guard's negation filter matches "waiting" in "without waiting", so it
+reads none of them as given. The same cause stopped #33, #37, #43, #48 and #57. As instructed, the
+guard was neither switched off nor worked around.
+
+- **Done:** plan frozen and pushed; metadata and counts listed above; the harness was drafted but
+  never written to disk, run or committed.
+- **Not done:** no feature computed for this question, no model fitted, no score seen, no order check.
+- **Exact missing input:** an entry in that file, recorded by the user, that the guard accepts for
+  all three gates (A, B and C) and that avoids its negation words such as "waiting"; or the user runs
+  the scoring step.
+- **Next:** with an accepted entry, write the harness and synthetic tests as frozen, commit them
+  before scoring, score once and complete the records. LOG.md, SOURCES.md and DISCOVERY_REVIEWS.md
+  are deferred to that result, as in #57.
+
 ## Handoffs and track record
 
-- Track: NEW (renamed after the PR number is assigned); parent: T-6 ([PR #6](https://github.com/lazarevtill/pets2human/pull/6)); plan commit: this commit
-- Owner @lazarevtill. Data steward and analyst: Claude Code (Opus 5.5). Checker: pending
+- Track: T-65 ([PR #65](https://github.com/lazarevtill/pets2human/pull/65)); parent: T-6 ([PR #6](https://github.com/lazarevtill/pets2human/pull/6)); plan commit: `62fdd456`
+- Owner @lazarevtill. Data steward and analyst: Claude Code (Opus 5.5), which froze the plan, checked
+  data, counts and terms, and stopped at the guard. Checker: pending; nothing scored to check
+- Records: LOG.md, SOURCES.md (S01, S12) and DISCOVERY_REVIEWS.md deferred to the result
