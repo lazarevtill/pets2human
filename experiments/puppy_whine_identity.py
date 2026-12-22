@@ -27,8 +27,9 @@ BEHAVIOUR = ["nbr_wh", "dur_wh", "lat_first_wh"]
 INTENSITY = "mean_intensity_dB"
 
 
-def load(path):
-    """Eligible rows as (puppy, day, condition, litter, acoustic, behaviour, intensity) arrays."""
+def load(path, extra=()):
+    """Eligible rows as (puppy, day, condition, litter, acoustic, behaviour, intensity) arrays.
+    `extra` names more columns to return as floats (nan if empty); used by the exploratory checks."""
     with open(path, "rb") as f:
         if hashlib.sha256(f.read()).hexdigest() != SHA256:
             raise ValueError("database.xlsx does not match the frozen SHA-256")
@@ -49,7 +50,8 @@ def load(path):
         condition=np.array(pick("condition")),
         litter=np.array([litters.index(m) for m in mothers]),
         acoustic=num(ACOUSTIC), behaviour=num(BEHAVIOUR), intensity=num([INTENSITY]),
-        rows_total=len(body))
+        extra=np.array([[np.nan if v is None else float(v) for v in vals] for vals in zip(*(pick(n) for n in extra))])
+        if extra else None, rows_total=len(body))
 
 
 def scale(x, clip=3.0):

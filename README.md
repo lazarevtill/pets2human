@@ -44,6 +44,8 @@ what every PR must include.
 
 **Matching cats across sessions.** In [one household with ten cats](research/runs/2026-12-21-cat-identity-one-household.md), the model matched pairs of cats across sessions with 87% accuracy using meows and 50% using surrounding audio. Identifying one cat among all ten reached 39% balanced accuracy. Headset fit, age or size could contribute. The result has yet to be replicated in other homes and says nothing about what a meow means.
 
+**Matching puppies across days.** In [one published table of 35 Beagle puppies](research/runs/2026-12-22-ext-puppy-whine-identity.md), a puppy's 10-minute whine summary matched the same puppy on another day in 97% of pairwise tests (chance 50%), across four calming conditions, and in 94% within litters. These are the authors' averages over hundreds of whines on four consecutive days. The result is not yet repeated over weeks or for single whines, and says nothing about what a whine means.
+
 The [first CatMeows test](research/runs/2026-12-21-c01-household-handle-control.md) was **inconclusive**. On 439 clips from 11 held-out households, the vocal core with duration scored 0.376 macro-F1 and the surrounding audio scored 0.394. The uncertainty interval for the difference included zero. No translation claim follows from this comparison. See the [discoveries index](discoveries/README.md) for the evidence required to add a finding.
 
 | Evidence stage | Repository status |
