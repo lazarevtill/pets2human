@@ -1,6 +1,6 @@
 # Run: C01 · does a pitch-only meow arm beat the background on unseen households?
 
-- Status: **proposed** (plan only; nothing scored)
+- Status: **inconclusive** (plan frozen in `f0a01e4`, harness committed in `1e55899`, scored once)
 - Species and scope: cats; CatMeows only; three recorded situations (brushing, waiting for
   food, isolation in an unfamiliar place). These are situation labels, not meanings or intent.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
@@ -151,14 +151,142 @@ corrected. These clips have been used by several earlier tests, so this is a rea
 
 ## Results
 
-Not yet scored.
+Scored once on 2026-12-22 from a clean checkout of `1e55899`: 2 worker processes, 20 s wall time.
+[Aggregate output](2026-12-22-c01-pitch-only-arm.json), SHA-256
+`79950e1a64ebd4b90b380350aa8a389985b88d79451ef339a6e347560d3c0cc7`. The input check passed, and the
+recomputed handles score, interval, prior and per-cat-mean handles score equal C01's published values.
+No deviation from the plan.
+
+**Verdict under the frozen rule: inconclusive.** The pitch arm's interval contains the label prior,
+and the pitch-minus-handles interval contains 0. Neither falsifier is met: the Δ upper bound (0.030)
+is above 0 and the pitch upper bound (0.399) is above the prior (0.325). This is not evidence that
+pitch carries situation to unseen homes, and not evidence that it carries none.
+
+| Held-out households, 439 clips | Macro-F1 | 95% interval | Accuracy | F1 brushing / food / isolation |
+| --- | --- | --- | --- | --- |
+| Most frequent label | 0.223 | – | 0.501 | 0 / 0 / 0.668 |
+| Guessing by label prior (reference) | 0.325 | – | – | – |
+| **Pitch arm: F0 median, IQR, change, duration, flag (primary)** | **0.352** | **0.267 to 0.399** | 0.406 | 0.081 / 0.443 / 0.532 |
+| Handles only (C01, reproduced) | 0.394 | 0.316 to 0.508 | 0.415 | 0.468 / 0.241 / 0.474 |
+| **Pitch minus handles** | **−0.042** | **−0.176 to 0.030** | | |
+
+- Pitch confusion, actual rows and predicted columns in the order brushing, food, isolation:
+  `[[8,49,70],[8,54,30],[55,49,116]]`. Support 127 / 92 / 220. The pitch arm almost never gets
+  brushing right (8 of 127) and calls 55 isolation clips brushing.
+- The pitch arm got more clips right than the handles in 4 of 11 households (H01 69 against 58,
+  H06 13 against 6, H08 17 against 14, H09 7 against 5) and fewer in the other 7.
+
+**Also reported (planned; none can change the verdict)**
+
+| Check | Pitch side | 95% interval | Handles | Δ (95% interval) |
+| --- | --- | --- | --- | --- |
+| 1. Block permutation, 1,000 shuffles | p = 0.248 (null mean 0.315) | | C01: p = 0.163 | |
+| 2. Each cat's mean removed | 0.350 | 0.317 to 0.415 | 0.407 | −0.056 (−0.124 to 0.037) |
+| 4. Pitch without duration | 0.313 | 0.192 to 0.368 | 0.394 | −0.082 (−0.296 to 0.039) |
+| 5. Duration alone | 0.414 | 0.342 to 0.534 | 0.394 | 0.020 (−0.045 to 0.077) |
+
+3. Voicing by situation: 1 of 439 cores had fewer than 3 voiced frames (a brushing clip), so
+   imputation touched one clip. Mean share of voiced frames per core: brushing 0.72, food 0.79,
+   isolation 0.85.
+
+Reading of the checks (exploratory, made after seeing the scores):
+
+- **The pitch values add nothing measurable here.** Without duration the arm scores 0.313, below
+  the 0.325 prior (interval 0.192 to 0.368). Duration alone scores 0.414, more than the full arm
+  (0.352): adding the three F0 columns to duration lowers the score. Whatever the primary arm carries
+  appears to come from core length.
+- **Duration alone is the only arm here whose interval lies above the prior** (0.342 to 0.534), but
+  it does not beat the background either (Δ −0.045 to 0.077). Core length is the dataset authors' cut
+  minus 1 s, not a measured call length; [PR #31](https://github.com/lazarevtill/pets2human/pull/31)
+  found isolation cores 32% longer than food cores. This one interval is one of five checks and
+  carries no correction for multiple comparisons.
+- **Removing each cat's mean does not help pitch** (0.350 against 0.352), unlike the spectral meow
+  arm, which rose from 0.376 to 0.455 that way (#24). The cat-specific offset that helped the spectral
+  arm does not show up in these pitch summaries.
+- The voiced share rises from brushing to isolation. Whether that reflects the meows or the
+  background level of each place is not tested here.
+
+### Self-check (same agent, same features)
+
+`experiments/c01_pitch_arm_check.py` refits the three pitch-side arms with scikit-learn's own median
+imputer, scaler and `LeaveOneGroupOut` instead of C01's fold loop. It gives 0.3518, 0.3127 and 0.4140,
+identical to the harness. This checks the folds, imputation and classifier, not the F0 tracker or the
+features, and it is not an independent replay.
+
+## Conclusion
+
+With C01's classifier on 11 CatMeows households, a meow arm restricted to pitch summaries and core
+length neither beat the matched background nor was shown to fall short of it. The three F0 summaries
+without duration scored below the label prior; the arm's score appears to come from core length, which
+reflects the dataset authors' cut as much as the call. Within this scope, the narrow "pitch the room cannot fake"
+description does not recover the situation signal that C01's spectral meow arm also failed to show.
+
+**Remaining confounds and limits**
+
+- Eleven households, one with 43% of clips; intervals from 11 households are rough and hold the fitted
+  models fixed. The test was expected to be underpowered (about 57 homes, #24).
+- These clips have been analyzed by C01, T-8, T-9, #24, #28 and #31; this is a reanalysis of the same
+  recordings, not new evidence on new cats.
+- Three summary numbers per meow and a linear model. Contour shape, harmonics or a nonlinear model
+  could carry information these miss. The tracker has been checked only on synthetic tones, with no
+  octave correction, at 8 kHz after the source's coding.
+- Situation and place are tied in this dataset. Background noise can still shift the tracker's voicing
+  decision and octave choice, so "pitch" is not fully free of the room.
+- Situation labels are what the dataset authors recorded, not needs, feelings or meanings.
+
+**What this means for the translator.** A translator cannot rely on F0 summaries such as median, range
+or rise to tell these three situations apart in a home it has never heard. The length of a call may
+matter, but here it cannot be separated from how the clips were cut.
+
+**One next discriminating test.** Replace the cut length by the call's own voiced span (first to
+last voiced frame of the tracker, frozen before scoring) in the duration-only arm, with the same folds
+and handles. If the situation information is in the call's length, the voiced span keeps the 0.414
+duration score; if it comes from how much silence the cut kept, it falls toward the 0.325 prior. Same
+11 homes, so a reanalysis; new homes with situations that share a room would be needed to go further.
+
+## Reproduce
+
+Download `dataset.zip` from [Zenodo](https://doi.org/10.5281/zenodo.4008297) under its terms, check
+the MD5 `b5fa911bcd6514e39dfef6876f747df4`, and extract the WAV files outside the repository. From the
+repository root, with Python 3.13:
+
+```sh
+pip install -r experiments/c01_requirements.txt
+python -m unittest tests.test_c01_pitch_arm tests.test_c01_handle_control tests.test_cat_identity_one_household
+python -m experiments.c01_pitch_arm WAV_DIR > out.json
+diff out.json research/runs/2026-12-22-c01-pitch-only-arm.json
+python -m experiments.c01_pitch_arm_check WAV_DIR
+```
+
+The scoring run used `python -I` with the repository root added to `sys.path` and
+`runpy.run_module("experiments.c01_pitch_arm", run_name="__main__")`, which is equivalent. Output is
+deterministic: every random step uses seed 20261221.
+
+## Sources and permission
+
+S03, CatMeows 1.0.2 by Luca Andrea Ludovico, Giorgio Presti, Simona Cannas, Monica Battini and
+Silvana Mattiello ([Zenodo record](https://doi.org/10.5281/zenodo.4008297); [dataset paper](https://doi.org/10.1007/978-3-030-67835-7_20)).
+The Zenodo record states [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) for scientific
+research and non-commercial purposes; the paper says CC BY 4.0, and this run follows the stricter
+record. Subset: the 439 clips of `dataset.zip` that C01 admitted; `extras.zip` was not used. Actions:
+local reading, cutting, pitch tracking and fitting of logistic regression models, for non-commercial
+research. Published: code, aggregate counts, scores and intervals. Not published: audio, file names,
+cat, owner or session codes, per-clip features, predictions or models; the households are numbered as
+in C01. The F0 tracker is this repository's T-9 code (Boersma 1993, cited there); C01's code supplies
+everything else. No gap in permission for this use.
 
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: C01; parent
-  [C01 #1](https://github.com/lazarevtill/pets2human/pull/1); plan commit and PR to be recorded.
+  [C01 #1](https://github.com/lazarevtill/pets2human/pull/1); plan commit `f0a01e4`, harness `1e55899`;
+  [PR #38](https://github.com/lazarevtill/pets2human/pull/38).
 - Track owner / data steward / analyst / checker: @lazarevtill owner; Claude Code (Opus 5.5) for
   @lazarevtill as data steward and analyst (one agent in both roles); checker pending.
-- Output from each role and unresolved responsibility: plan only.
-- Independent replay or self-check; separate fresh-data replication if any: none yet.
-- Links to contribution log, source-use row and proposed discovery impact: added with the result.
+- Output from each role and unresolved responsibility: steward: source terms, input digest and
+  eligibility counts; analyst: harness, synthetic tests, one scoring run, aggregate JSON, self-check.
+  Unresolved: an independent checker's replay; no human has checked the audio or the code.
+- Independent replay or self-check; separate fresh-data replication if any: self-check only (above);
+  no fresh-data replication.
+- Links to contribution log, source-use row and proposed discovery impact: [log](../../LOG.md),
+  [sources](../../SOURCES.md), [discovery review](../../DISCOVERY_REVIEWS.md). Proposed discovery
+  impact: none.
