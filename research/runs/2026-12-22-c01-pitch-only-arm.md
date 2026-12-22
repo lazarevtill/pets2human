@@ -4,7 +4,8 @@
 - Species and scope: cats; CatMeows only; three recorded situations (brushing, waiting for
   food, isolation in an unfamiliar place). These are situation labels, not meanings or intent.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
-  (Opus 5.5) acts as data steward and analyst; checker pending
+  (Opus 5.5) acts as data steward and analyst; a second Claude agent (Opus 5.5) checked the head
+  on 2026-12-22, not blind (see Handoffs)
 - Repository commit, runtime version, date, command: plan written on `49cad9a` (main), 2026-12-22,
   Python 3.13 with [C01's pinned packages](../../experiments/c01_requirements.txt). Command, once
   the harness exists: `python -m experiments.c01_pitch_arm WAV_DIR`
@@ -166,7 +167,7 @@ pitch carries situation to unseen homes, and not evidence that it carries none.
 | --- | --- | --- | --- | --- |
 | Most frequent label | 0.223 | – | 0.501 | 0 / 0 / 0.668 |
 | Guessing by label prior (reference) | 0.325 | – | – | – |
-| **Pitch arm: F0 median, IQR, change, duration, flag (primary)** | **0.352** | **0.267 to 0.399** | 0.406 | 0.081 / 0.443 / 0.532 |
+| **Pitch arm: F0 median, IQR, change, duration, flag (primary)** | **0.352** | **0.267 to 0.399** | 0.405 | 0.081 / 0.443 / 0.532 |
 | Handles only (C01, reproduced) | 0.394 | 0.316 to 0.508 | 0.415 | 0.468 / 0.241 / 0.474 |
 | **Pitch minus handles** | **−0.042** | **−0.176 to 0.030** | | |
 
@@ -191,12 +192,15 @@ pitch carries situation to unseen homes, and not evidence that it carries none.
 
 Reading of the checks (exploratory, made after seeing the scores):
 
-- **The pitch values add nothing measurable here.** Without duration the arm scores 0.313, below
-  the 0.325 prior (interval 0.192 to 0.368). Duration alone scores 0.414, more than the full arm
-  (0.352): adding the three F0 columns to duration lowers the score. Whatever the primary arm carries
+- **The pitch values add nothing measurable here.** Without duration the arm's point estimate is
+  0.313, below the 0.325 prior, but its interval (0.192 to 0.368) contains the prior. Duration alone
+  scores 0.414, more than the full arm (0.352): adding the three F0 columns to duration lowers the
+  point estimate; no interval was computed for that difference. Whatever the primary arm carries
   appears to come from core length.
-- **Duration alone is the only arm here whose interval lies above the prior** (0.342 to 0.534), but
-  it does not beat the background either (Δ −0.045 to 0.077). Core length is the dataset authors' cut
+- **Duration alone is the only pitch-side arm whose interval lies above the prior** (0.342 to 0.534),
+  but it does not beat the background either (Δ −0.045 to 0.077). The background with each cat's mean
+  removed also clears the prior (0.407, 0.335 to 0.503), which fits the reading that the length signal
+  belongs to the cut or the background rather than the call. Core length is the dataset authors' cut
   minus 1 s, not a measured call length; [PR #31](https://github.com/lazarevtill/pets2human/pull/31)
   found isolation cores 32% longer than food cores. This one interval is one of five checks and
   carries no correction for multiple comparisons.
@@ -217,8 +221,9 @@ features, and it is not an independent replay.
 
 With C01's classifier on 11 CatMeows households, a meow arm restricted to pitch summaries and core
 length neither beat the matched background nor was shown to fall short of it. The three F0 summaries
-without duration scored below the label prior; the arm's score appears to come from core length, which
-reflects the dataset authors' cut as much as the call. Within this scope, the narrow "pitch the room cannot fake"
+without duration had a point estimate below the label prior (0.313, interval 0.192 to 0.368, which
+contains the prior); the arm's score appears to come from core length, which reflects the dataset
+authors' cut as much as the call. Within this scope, the narrow "pitch the room cannot fake"
 description does not recover the situation signal that C01's spectral meow arm also failed to show.
 
 **Remaining confounds and limits**
@@ -234,9 +239,11 @@ description does not recover the situation signal that C01's spectral meow arm a
   decision and octave choice, so "pitch" is not fully free of the room.
 - Situation labels are what the dataset authors recorded, not needs, feelings or meanings.
 
-**What this means for the translator.** A translator cannot rely on F0 summaries such as median, range
-or rise to tell these three situations apart in a home it has never heard. The length of a call may
-matter, but here it cannot be separated from how the clips were cut.
+**What this means for the translator.** In this dataset (11 CatMeows homes, three recorded
+situations, a linear model on three F0 summaries), median, range and rise of pitch did not tell the
+situations apart in a home the model had never heard. That is an inconclusive result, not proof that
+pitch carries nothing elsewhere. The length of a call may matter, but here it cannot be separated from
+how the clips were cut.
 
 **One next discriminating test.** Replace the cut length by the call's own voiced span (first to
 last voiced frame of the tracker, frozen before scoring) in the duration-only arm, with the same folds
@@ -281,12 +288,24 @@ everything else. No gap in permission for this use.
   [C01 #1](https://github.com/lazarevtill/pets2human/pull/1); plan commit `f0a01e4`, harness `1e55899`;
   [PR #38](https://github.com/lazarevtill/pets2human/pull/38).
 - Track owner / data steward / analyst / checker: @lazarevtill owner; Claude Code (Opus 5.5) for
-  @lazarevtill as data steward and analyst (one agent in both roles); checker pending.
+  @lazarevtill as data steward and analyst (one agent in both roles); checker: a second Claude agent
+  (Opus 5.5) checked head `2a4cd44` on 2026-12-22, not blind (it read the PR), and passed it with
+  minor issues. It replayed the scoring run with `python -I` on CatMeows 1.0.2 and got output
+  byte-identical to the committed JSON (same SHA-256), with the built-in check of C01's published
+  values passing; reran the self-check (0.3518 / 0.3127 / 0.414); checked that the refactored
+  `pitch()` matches main on 200 random signals; ran all test modules and the link checker; and
+  compared every number in the records with the JSON. Fixed in a cleanup commit after that check:
+  pitch accuracy 0.406 corrected to 0.405 (178 of 439); "the only arm whose interval lies above the
+  prior" narrowed to the pitch-side arms, noting that the per-cat-mean background also clears it; the
+  no-duration score now states that its interval contains the prior; the F0-columns comparison is
+  marked as point estimates; and the translator paragraph is limited to this dataset.
 - Output from each role and unresolved responsibility: steward: source terms, input digest and
   eligibility counts; analyst: harness, synthetic tests, one scoring run, aggregate JSON, self-check.
-  Unresolved: an independent checker's replay; no human has checked the audio or the code.
-- Independent replay or self-check; separate fresh-data replication if any: self-check only (above);
-  no fresh-data replication.
+  Unresolved: no blind replay and no human check of the audio or the code. That pitch was not
+  computed on real clips before the freeze, and that scoring happened once, are self-reported; the
+  commit order (plan, then harness, then results) cannot show either.
+- Independent replay or self-check; separate fresh-data replication if any: the self-check above and
+  the second agent's non-blind byte-identical replay; no fresh-data replication.
 - Links to contribution log, source-use row and proposed discovery impact: [log](../../LOG.md),
   [sources](../../SOURCES.md), [discovery review](../../DISCOVERY_REVIEWS.md). Proposed discovery
   impact: none.
