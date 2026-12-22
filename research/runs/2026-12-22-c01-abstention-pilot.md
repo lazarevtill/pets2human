@@ -5,12 +5,13 @@
   isolation in an unfamiliar place). **A pilot on spent clips**: C01 and its follow-ups have scored these
   439 clips many times, so nothing here can confirm anything about cats or new homes
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5)
-  is track owner, data steward and analyst; checker pending
+  is track owner, data steward and analyst; result checked by a second Claude agent, not blind (see handoffs)
 - Date: 2026-12-22. Runtime: Python 3.13, [pinned packages](../../experiments/c01_requirements.txt)
 - Command (written in `c4405ec`, before scoring): `python -m experiments.c01_abstention WAV_DIR`; [aggregate output](2026-12-22-c01-abstention-pilot.json)
 - Parent: [C01](2026-12-21-c01-household-handle-control.md); protocol [H3](../../docs/protocol.md)
 - Related H3 work on dogs, opened after this plan: [#56](https://github.com/lazarevtill/pets2human/pull/56)
-  (threshold set on random clips, blocked) and [#59](https://github.com/lazarevtill/pets2human/pull/59)
+  (threshold set on random clips; blocked when this result was written, scored later the same day and
+  reported a promise gap of +0.089 against whole-dog validation) and [#59](https://github.com/lazarevtill/pets2human/pull/59)
   (confidence for a breed left out, inconclusive). This is the first H3 pilot on cats, not on the project
 
 ## Plan, frozen before any confidence or probability was computed on real audio
@@ -166,10 +167,16 @@ confidence or probability exists. Only the plan, the data check and the counts i
 The 10,000-draw home bootstrap holds predictions and thresholds fixed. It does not refit the models or
 re-pick the thresholds, so its intervals are probably too narrow. C01 noted that its intervals hold fitted
 models fixed. On dogs, [#47](https://github.com/lazarevtill/pets2human/pull/47) found that refitting widened
-fixed-prediction dog-bootstrap intervals 1.34 to 1.42 times for held-out macro-F1 and 1.60 to 1.66 times for
-a gap, which #47 reads as an upper bound. With 11 homes, two of them with 5 clips, an interval just above 0 under this rule is weaker evidence
+fixed-prediction dog-bootstrap intervals 1.34 to 1.42 times for held-out macro-F1 and 1.60 to 2.08 times for
+a gap, depending on which fixed fold draw the refit width is divided by (mean ratio about 1.81). #47 says the
+factor is not a bound in either direction. With 11 homes, two of them with 5 clips, an interval just above 0 under this rule is weaker evidence
 than it looks. The decision rule stays as frozen. If the plan is scored, this limit is reported beside the
 verdict.
+
+*Corrected after the result check (2026-12-22):* this note first gave the gap factor as 1.60 to 1.66 and
+said #47 read it as an upper bound. That matched #47 when the note was written (`896ed89`), but #47 withdrew
+the "upper bound" reading about 8 minutes later, before this pilot was scored. The text above now follows #47's
+current numbers.
 
 ### Scoring delay and resumption (2026-12-22)
 
@@ -197,8 +204,8 @@ with predictions and thresholds held fixed, so they are probably too narrow (see
 
 | Arm | Mean gain, selective − forced accuracy | Coverage: mean over homes (pooled) | Pooled accuracy, forced → kept | Balanced accuracy, forced → kept | Thresholds over 11 folds |
 | --- | --- | --- | --- | --- | --- |
-| Meow (primary) | **0.193** (0.085 to 0.311) | **0.388** (0.412) | 0.385 → 0.486 (88 of 181) | 0.390 → 0.483 | 0.703 to 0.790 |
-| Handles (control) | 0.018 (−0.076 to 0.113) | 0.446 (0.433) | 0.415 → 0.458 (87 of 190) | 0.407 → 0.426 | 0.596 to 0.657 |
+| Meow (primary) | **0.193** (0.085 to 0.311) | **0.388** (0.412) | 0.385 → 0.486 (88 of 181) | 0.390 → 0.482 | 0.703 to 0.790 |
+| Handles (control) | 0.018 (−0.076 to 0.113) | 0.446 (0.433) | 0.415 → 0.458 (87 of 190) | 0.407 → 0.425 | 0.596 to 0.657 |
 | Centred meow (secondary) | 0.131 (0.050 to 0.217) | 0.429 (0.403) | 0.469 → 0.571 (101 of 177) | 0.471 → 0.583 | 0.605 to 0.683 |
 
 Paired over the same draws: **meow − handles 0.175 (0.019 to 0.340)**; centred meow − handles 0.113 (−0.007
@@ -206,14 +213,15 @@ to 0.230). No home lost all its clips in any arm, and no situation lost all its 
 
 *Target 70% (secondary).* Meow gain 0.066 (−0.003 to 0.137), mean coverage 0.635; handles 0.031 (−0.026 to
 0.090), 0.652; centred meow 0.080 (0.026 to 0.135), 0.615. Meow − handles 0.035 (−0.066 to 0.136); centred
-meow − handles 0.049 (−0.037 to 0.133). At this target the meow and the background did not differ.
+meow − handles 0.049 (−0.037 to 0.133). At this target no difference between the meow and the background was
+detected; the meow − handles interval includes 0 but is wide, so this is not evidence that they are equal.
 
 **Rival explanations, as planned**
 
 | Explanation | What the run showed |
 | --- | --- |
-| Confidence marks correct meow answers in new homes | Partly, at 50%: meow gain 0.193, background gain 0.018, paired difference above 0 under the fixed-model bootstrap. Not at 70% |
-| Confidence reflects room or recorder, not the meow | Not supported at 50%: the background's own abstention gained almost nothing. At 70% the two arms are tied |
+| Confidence marks correct meow answers in new homes | Partly, at 50%: meow gain 0.193, background gain 0.018, paired difference above 0 under the fixed-model bootstrap, but not if #47's dog refit factors carry over (see exploratory notes). Not shown at 70% |
+| Confidence reflects room or recorder, not the meow | Not supported at 50%: the background's own abstention gained almost nothing. At 70% no difference was detected (meow − handles −0.066 to 0.136) |
 | Confidence does not transfer to new homes | Partly: every arm under-covered at 50% (meow 0.388 of a 0.50 target). Coverage per home ranged from 6 of 54 clips (H02) to 11 of 14 (H09) for the meow, so a training-home threshold does not give a predictable answer rate in a new home |
 | Abstention just keeps the easiest situation | Not supported: the meow kept 42% of brushing, 48% of food and 38% of isolation clips, and balanced accuracy rose with accuracy |
 | Tiny or one-situation homes drive the mean | Partly: 9 of 11 homes gained for the meow, but the largest home (H01, 43% of clips) gained −0.002. The two 5-clip homes gave 0.6 (1 kept clip) and 0.1 (2 kept). The one-situation home H08 gained 0.136 (meow), 0.217 (handles), 0.105 (centred) |
@@ -224,19 +232,30 @@ Per-home counts for every arm and target (clips, kept, forced correct, kept corr
 **Exploratory, decided after seeing results; none of this changes the verdict**
 
 - Without the two 5-clip homes, mean gains at 50% are 0.158 (meow) and 0.033 (handles).
-- Even after abstention, the meow's selective accuracy (0.486) stays below the 0.501 that always answering
-  "isolation" scores on all clips. On the clips the meow kept, isolation was 84 of 181 (0.464), so a constant
-  "isolation" answer on those same clips would score 0.464.
-- If each interval's lower half were widened by #47's dog factors (1.34 to 1.66), the meow − handles lower
-  end would fall to −0.034 to −0.083, below 0. The meow gain's lower end would stay above 0 (0.049 to 0.015).
-  These factors were measured on dogs, not here.
+- Constant "isolation" answer. On the same kept clips, isolation was 84 of 181, so a constant "isolation"
+  answer would score 0.464 there; the meow's selective accuracy (0.486) is 0.022 above it. On all clips that
+  constant answer scores 0.501 (220 of 439). The two numbers cover different clips: the meow beats the constant
+  answer on the clips it keeps, but answering only those clips is still less accurate than the constant
+  answer on every clip.
+- Widening by #47's dog refit factors (corrected after the result check). #47 gives no bound: refitting
+  widened its gap intervals 1.60 to 2.08 times (mean ratio about 1.81) and its held-out macro-F1 intervals
+  1.34 to 1.42 times. Each per-home gain is itself a difference, so the gap factors are the closer analogue.
+  Widening each interval's lower half by 1.60 to 2.08 puts the meow − handles lower end at −0.074 to −0.149
+  and the meow gain's lower end at 0.021 to −0.031 (−0.002 at 1.81). Even at the held-out factors (1.34 to
+  1.42) the meow − handles lower end is −0.034 to −0.046. So under #47's numbers neither interval stays
+  clearly above 0. These factors were measured on dogs with another model, not here. An earlier version of this
+  bullet used 1.34 to 1.66 as if it were a cap and said the meow gain's lower end stayed above 0; that
+  does not hold at #47's current gap factors.
 
-**Conclusion, no stronger than the evidence.** On these spent CatMeows clips, the meow model's confidence
-partly marked its correct answers in held-out homes, and did so more than the background's confidence did.
-But a threshold set on training homes kept too few clips in new homes, with very uneven coverage between homes.
-The meow − handles interval sits just above 0 under a bootstrap that holds models fixed. Abstention did not
-lift the meow model above a constant "isolation" answer. Labels are recorded situations, not intent and not a
-translation.
+**Conclusion, no stronger than the evidence.** On these spent CatMeows clips, under a bootstrap that holds
+models and thresholds fixed, keeping the meow model's most confident answers raised its accuracy in held-out
+homes (gain 0.193, 0.085 to 0.311), and more than the same rule on the background (difference 0.175, 0.019 to
+0.340). Both intervals are probably too narrow: if #47's dog refit factors for a gap carried over, neither would
+stay clearly above 0. So this is a weak hint that confidence marks correct meow answers, not a robust one. A
+threshold set on training homes also kept too few clips in new homes, with very uneven coverage between homes.
+Exploratory: on the clips it kept, the meow model beat a constant "isolation" answer on those same clips (0.486
+against 0.464), but not that constant answer's accuracy on all clips (0.501). Labels are recorded situations,
+not intent and not a translation.
 
 **Limits.** Spent clips: C01 and its follow-ups scored them many times. Eleven homes, one with 43% of clips
 and two with 5 clips, weighted equally. The bootstrap holds predictions and thresholds fixed. All three
@@ -281,8 +300,27 @@ per-clip predictions or confidences, and models. Gap: none known for this use.
   scoring by the second runner (439 admitted, 1 dropped, 21 cats, 11 homes, digest passed, 127 / 92 / 220).
   Analyst output (second runner): the harness, five synthetic tests, one scoring run and the
   [aggregate JSON](2026-12-22-c01-abstention-pilot.json). The integrity check reproduced C01's and #24's
-  forced results before any confidence statistic. Self-check only: no independent replay of the scoring yet.
-- Checker of the result: pending.
+  forced results before any confidence statistic. At `aa473bf` this was a self-check; the replay by the result
+  checker below came later.
+- Checker of the result: a second Claude Code agent checked head `aa473bf` on 2026-12-22. It was not blind:
+  it read the record, the PR body and the cross-referenced PRs. It confirmed the commit order (plan alone first,
+  harness and tests before scoring, `experiments/` unchanged after `c4405ec`), that the frozen plan body is
+  byte-identical, and that the diff and PR body hold none of the 261 local cat, owner and session tokens and no
+  file names, paths, features, predictions or models. It checked the design against the plan (thresholds from
+  inner folds only, real handles control, C01's classifier, paired bootstrap with the frozen seed, integrity
+  check first, all eight "also reported" items). It replayed the scoring with the guard's accepted gate file on
+  the local CatMeows copy: the output was byte-identical to the committed JSON and the integrity check passed.
+  All 21 test modules passed and the link checker found 0 broken links. The verdict follows the frozen rule.
+  It found one major issue: the record cited #47's widening factors as an upper bound after #47 had withdrawn
+  that reading, and an exploratory bullet used that cap to say the meow gain's lower end stayed above 0, which
+  fails at #47's current gap factors (1.60 to 2.08). Minor: two balanced accuracies rounded twice (0.483 and
+  0.426, now 0.482 and 0.425), a constant-"isolation" comparison across different clip sets shown without its
+  exploratory label in LOG and the discovery review, "did not differ" and "tied" at 70% where only no
+  difference was detected, and #56 described as blocked after it had scored.
+- Fix after the result check (2026-12-22, a further agent): corrected the #47 note and the widening bullet, and
+  toned down the conclusion, rival table, log and discovery rows to match; fixed the two roundings; labelled the
+  "isolation" comparison exploratory and gave both clip sets; reworded the 70% statements; updated the #56
+  description. No plan text, code, output or verdict changed, and nothing was refitted or rescored.
 - Plan checker: a second Claude Code agent checked head `b8ebcda` on 2026-12-22. It was not blind: it read the
   plan and the PR body. It confirmed that the plan commit is the first commit and is unchanged, that the diff
   and the body publish no private data, and that the design follows H3 and C01's harness. It reran C01's
@@ -293,5 +331,5 @@ per-clip predictions or confidences, and models. Gap: none known for this use.
   without linking #56 and #59. A follow-up commit by a further agent fixed the records, the status and the
   notes above. It did not change the plan, fit anything or score anything.
 - Records: [log](../../LOG.md), [sources](../../SOURCES.md) and [discovery review](../../DISCOVERY_REVIEWS.md)
-  rows for this PR, first added as "blocked before scoring", now updated in place with the inconclusive
-  result. No discovery changed; the README is unchanged.
+  rows for this PR, first added as "blocked before scoring", then updated in place with the inconclusive
+  result and again after the result check. No discovery changed; the README is unchanged.
