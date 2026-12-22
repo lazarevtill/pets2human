@@ -1,0 +1,137 @@
+{
+ "dogs": 126,
+ "clips": 2520,
+ "breed_order": [
+  "chihuahua",
+  "german shepherd",
+  "husky",
+  "pitbull",
+  "shiba inu"
+ ],
+ "verdict": "inconclusive",
+ "models": 25,
+ "fits": 50,
+ "dog_resamples": 10000,
+ "primary_novelty_auroc": {
+  "auroc": 0.5608,
+  "ci95": [
+   0.5193,
+   0.6018
+  ]
+ },
+ "pseudo_novel_control": {
+  "auroc": 0.5171,
+  "ci95": [
+   0.4559,
+   0.5773
+  ],
+  "contains_0_5": true
+ },
+ "entropy_auroc": {
+  "auroc": 0.5677,
+  "ci95": [
+   0.5312,
+   0.6053
+  ]
+ },
+ "rejection_at_50pct_validation_coverage": {
+  "novel_clips_rejected": {
+   "share": 0.5263,
+   "ci95": [
+    0.5056,
+    0.5471
+   ]
+  },
+  "known_clips_rejected": {
+   "share": 0.4898,
+   "ci95": [
+    0.4682,
+    0.512
+   ]
+  },
+  "validation_coverage_mean": 0.5,
+  "threshold_mean_min_max": [
+   0.5404,
+   0.5028,
+   0.5912
+  ]
+ },
+ "per_round": {
+  "chihuahua": {
+   "novel_dogs": 20,
+   "known_dogs": 106,
+   "mean_novelty_novel": 0.4643,
+   "mean_novelty_known": 0.4454,
+   "known_accuracy_4class": 0.4986,
+   "auroc": 0.5552,
+   "ci95": [
+    0.4392,
+    0.6679
+   ]
+  },
+  "german shepherd": {
+   "novel_dogs": 26,
+   "known_dogs": 100,
+   "mean_novelty_novel": 0.4557,
+   "mean_novelty_known": 0.4293,
+   "known_accuracy_4class": 0.496,
+   "auroc": 0.6215,
+   "ci95": [
+    0.5165,
+    0.72
+   ]
+  },
+  "husky": {
+   "novel_dogs": 24,
+   "known_dogs": 102,
+   "mean_novelty_novel": 0.466,
+   "mean_novelty_known": 0.4585,
+   "known_accuracy_4class": 0.4564,
+   "auroc": 0.5645,
+   "ci95": [
+    0.4395,
+    0.6859
+   ]
+  },
+  "pitbull": {
+   "novel_dogs": 25,
+   "known_dogs": 101,
+   "mean_novelty_novel": 0.4553,
+   "mean_novelty_known": 0.4247,
+   "known_accuracy_4class": 0.4955,
+   "auroc": 0.6206,
+   "ci95": [
+    0.501,
+    0.737
+   ]
+  },
+  "shiba inu": {
+   "novel_dogs": 31,
+   "known_dogs": 95,
+   "mean_novelty_novel": 0.43,
+   "mean_novelty_known": 0.434,
+   "known_accuracy_4class": 0.4921,
+   "auroc": 0.457,
+   "ci95": [
+    0.346,
+    0.5667
+   ]
+  }
+ },
+ "breed_difficulty_novel_minus_trained": {
+  "mean": 0.0141,
+  "ci95": [
+   0.0043,
+   0.0241
+  ],
+  "per_breed": {
+   "chihuahua": 0.0125,
+   "german shepherd": 0.0247,
+   "husky": 0.0674,
+   "pitbull": -0.0114,
+   "shiba inu": -0.0146
+  }
+ },
+ "self_check_pooled_auroc_matches_sklearn": true,
+ "seconds": 69
+}

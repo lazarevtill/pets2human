@@ -1,6 +1,7 @@
 # Run: DogSpeak · does classifier confidence flag dogs of a breed left out of training?
 
-- Status: **proposed** (plan frozen in this commit; nothing scored)
+- Status: **inconclusive**, scored once ([results](#results-2026-12-22)). Plan frozen at `1dac339`
+  before any model was fitted
 - Species and scope: dogs; DogSpeak only, the 2,520 clips and 126 dogs of
   [T-6](2026-12-21-dogspeak-split-inflation.md). Breed is dataset metadata, used here as a
   stand-in for a category the model never saw. It is not a situation, a meaning or an intent
@@ -153,13 +154,159 @@ overall and separation may be compressed.
 before any score is printed may be fixed and rerun, and the fix recorded. Nothing is changed
 after scores are seen; anything decided later is labelled exploratory.
 
+## Results, 2026-12-22
+
+**Inconclusive under the frozen rule. With one breed left out of training, the classifier's
+confidence separated the left-out breed's dogs from unheard dogs of trained breeds with pooled
+AUROC 0.561 (95% interval 0.519 to 0.602).** The lower end is below 0.6, so the claim is not
+supported. The upper end is 0.002 above 0.6, so the falsifier was narrowly missed. The control
+behaved as planned, so the run is valid.
+
+Scored once at commit `479f469`, in 69 s of computing (87 s wall clock) with one process.
+Python 3.13.13, numpy 2.3.5, scikit-learn 1.7.2. 126 dogs, 2,520 clips, 25 main models and 25
+threshold models. [Aggregate output](2026-12-22-h3-dogspeak-unseen-breed.json), SHA-256
+`4eaa3967b980ac77580ab966909799a2c25debad2ea7339bdc4d67fced5756e2`. Only its `seconds` field
+should change on a rerun.
+
+| Measure (pooled over 25 models; 95% interval, dogs resampled within breed) | Value |
+| --- | --- |
+| **Primary:** novelty AUROC, left-out breed against unheard dogs of trained breeds | **0.561 (0.519–0.602)** |
+| Pseudo-novel control, half of each held-out fold against the other half | 0.517 (0.456–0.577), contains 0.5 |
+| Entropy instead of 1 − largest probability | 0.568 (0.531–0.605) |
+| Left-out-breed clips rejected at the threshold that answers 50% of validation clips | 52.6% (50.6–54.7) |
+| Clips of unheard dogs of trained breeds rejected at the same threshold | 49.0% (46.8–51.2) |
+| Breed difficulty: a dog's novelty score with its breed left out, minus with it trained | +0.014 (+0.004 to +0.024) |
+
+Each threshold answered exactly 50% of its validation clips; thresholds on the largest class
+probability ranged from 0.503 to 0.591 (mean 0.540).
+
+**Per round** (left-out breed; dogs novel / known; mean novelty score novel / known; four-class
+accuracy of the main models on known clips; AUROC with interval):
+
+| Left out | Dogs | Mean novelty | Accuracy, known clips | AUROC (95% interval) |
+| --- | --- | --- | --- | --- |
+| Chihuahua | 20 / 106 | 0.464 / 0.445 | 0.499 | 0.555 (0.439–0.668) |
+| German shepherd | 26 / 100 | 0.456 / 0.429 | 0.496 | 0.622 (0.517–0.720) |
+| Husky | 24 / 102 | 0.466 / 0.459 | 0.456 | 0.565 (0.440–0.686) |
+| Pitbull | 25 / 101 | 0.455 / 0.425 | 0.496 | 0.621 (0.501–0.737) |
+| Shiba inu | 31 / 95 | 0.430 / 0.434 | 0.492 | 0.457 (0.346–0.567) |
+
+Breed difficulty by breed (point values; the plan set no per-breed intervals): husky +0.067,
+German shepherd +0.025, chihuahua +0.013, pitbull −0.011, shiba inu −0.015.
+
+**What the numbers say.** Every answer a four-class model gives for a left-out-breed clip is
+wrong, because that breed is not among its classes. At a threshold that answers half of the
+validation clips, the models still answered 47% of left-out-breed clips, against 51% of clips
+from unheard dogs of trained breeds. Confidence was only slightly lower on the unseen breed.
+
+**Rival explanations, read from the planned outputs (descriptive; none changes the verdict).**
+
+- *Breed difficulty.* Leaving a breed out raised its own dogs' novelty score by only 0.014 on
+  average. For pitbull the change was negative (−0.011), yet its round reached AUROC 0.62.
+  Pitbull dogs seem to get low confidence even when their breed is trained, so much of that
+  round's separation may reflect a hard breed, not an unseen one. Husky shows the reverse: its
+  dogs are confidently classified when trained (+0.067 when left out), but only reach the
+  level of other breeds' unheard dogs (AUROC 0.565).
+- *Confusable breeds.* The shiba inu round was the only one below 0.5 (0.457), and leaving
+  shiba out made its dogs slightly *more* confident (−0.015). This fits T-6's
+  chihuahua–shiba confusion, known before scoring: the model can confidently call an unseen
+  breed by a similar trained one. The plan did not test this directly.
+- *Channel style and body size* remain untested; no per-channel or size data were used.
+
+**Self-checks.** Inside the run, the pooled AUROC with unit weights equalled the pair-weighted
+mean of scikit-learn's AUROC over the 25 models. After the run, the pair-weighted mean of the five
+published per-round AUROCs (12,638 pairs) gave 0.5608, the published primary. A second-route
+script that refits the models from the plan text was written, but the training guard
+blocked saving it ([below](#problems-and-deviations)). It was not run. Both checks are by the same agent on the same
+clips; there is no independent replay and no replication.
+
+**Synthetic validation (separate from the animal evidence).**
+[`tests/test_h3_unseen_breed.py`](../../tests/test_h3_unseen_breed.py) checks the weighted
+pair counting by hand, every branch of the decision rule, a planted breed placed between four
+others (round AUROC above 0.9, control containing 0.5) and five identical breeds (primary near 0.5).
+
+## Problems and deviations
+
+- **Training guard.** The run's `ml_pipeline/PIPELINE.md` (git-ignored) holds the override
+  lines that record the owner's 2026-12-22 instruction to run fully automatically. The guard
+  treats a line containing "waiting" as negated, and the instruction reads "without waiting", so it
+  counts no gate as approved. The harness was written before that file existed and the guard did
+  not flag it, and the scoring command contains no fit call, so the guard did not stop the scoring
+  run. The guard then denied writing the second-route recount script. As instructed, that denial
+  was not worked around: the script was not saved or run, and the guard was not switched off. The
+  owner's message authorizes model fitting on these clips for this run; the guard's parsing is a
+  tooling issue for the maintainer.
+- `runtests.sh` expects a virtual environment one folder above the repository, which does not
+  exist next to this worktree. Its loop was run with the same Python by absolute path.
+- No other deviation: one scoring run, no crash, nothing changed after scores were seen.
+
+## Limits
+
+- The intervals hold the 50 fitted models fixed; variation from training on other dogs is left out.
+- One dataset, five breeds, dogs with at least 20 clips. Each "unseen category" is a whole breed,
+  and there are only five. Four-class models; a translator with more classes may behave differently.
+- One dog is one channel (T-6). An unseen breed is also a set of unseen channels, so recording
+  style and voice cannot be separated.
+- Only the classifier's own probabilities were tested. Distance or density in feature space, or other
+  novelty scores, were not.
+- Scores are dog averages over 20 clips; single clips, which a translator would face, were not
+  scored for separation.
+- Some labels are wrong (T-6 release audit). Breed is metadata: nothing here concerns situation,
+  meaning or feeling.
+
+**What it means for the translator goal.** On these features and this model, low confidence did
+not reliably flag sound from a category the model never learned. It passed about as many unseen
+breed clips as clips of known breeds. A translator's "not sure" built on such confidence should
+not be read as "outside what I know".
+
+**Next discriminating test.** On the same rounds, folds and dogs, compare this confidence score
+with a feature-space distance score (Mahalanobis distance from each clip to the nearest
+trained-breed mean, with the training covariance). If distance reaches a lower bound of at least
+0.6 while confidence does not, the features carry novelty information that the classifier's
+confidence discards. If both stay below 0.6, these features carry little breed novelty.
+
+## Reproduce
+
+```sh
+python -m experiments.dogspeak_split_audit fetch DIR    # T-6's 3,344 clips, if not already present
+python -I experiments/h3_unseen_breed.py DIR > research/runs/2026-12-22-h3-dogspeak-unseen-breed.json
+python -m unittest tests.test_h3_unseen_breed           # synthetic checks only
+```
+
+DIR stays outside Git. The scorer checks T-6's pinned metadata and candidate digests before
+reading audio. It needs [these packages](../../experiments/dogspeak_requirements.txt). It takes about
+a minute and a half on one process.
+
+## Sources and permission
+
+S01, the DogSpeak release by Lekhak, Wang, Dang and Zhu
+([dataset](https://huggingface.co/datasets/ArlingtonCL2/DogSpeak_Dataset), revision
+`34c9047`), described in their ACM Multimedia 2025 [paper](https://doi.org/10.1145/3746027.3758298)
+(S12), licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Subset:
+the 2,520 clips of 126 dogs that T-6's admission rule keeps from the 3,344 clips it downloaded.
+Actions: local reading, reduction to T-6's 41 summary numbers per clip and local,
+non-commercial fitting of 50 logistic regressions. The basis is the
+[S01 reuse decision](../../SOURCES.md#s01-dogspeak-reuse), whose conditions this run meets. Published:
+original code, synthetic tests, and aggregate counts, scores and intervals, with breed names.
+Not published: audio, features, probabilities, predictions, models, file names or dog IDs.
+Changed: clips reduced to summary features; nothing from the release is redistributed. **Gap:** the
+clips were cut from other people's YouTube and TikTok videos, and the published sources do not
+document permission from the video owners. This gap stays open. No other external material
+was used.
+
 ## Handoffs and track record
 
-- Track ID, parent contribution, exact plan commit, and verified PR: NEW, parent
-  [T-6](https://github.com/lazarevtill/pets2human/pull/6) and protocol H3; plan in this commit;
-  PR to follow
+- Track ID, parent contribution, exact plan commit, and verified PR: T-59 (new), parent
+  [T-6](https://github.com/lazarevtill/pets2human/pull/6) and protocol H3; plan commit `1dac339`,
+  harness `479f469`; [PR #59](https://github.com/lazarevtill/pets2human/pull/59)
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill as
   owner, data steward and analyst; checker pending
-- Output from each role and unresolved responsibility: plan only
-- Independent replay or self-check: pending
-- Links to contribution log, source-use row and proposed discovery impact: added with results
+- Output from each role and unresolved responsibility: steward recounted eligibility and checked
+  the S01 basis; analyst wrote the harness, tests and this record and scored once. Open: an
+  independent checker should replay the fits from the plan, and the maintainer should decide how
+  the training guard should read the owner's automatic-run instruction
+- Independent replay or self-check: self-checks only (in-run equality and the per-round recount);
+  the second-route refit was blocked by the training guard and not run
+- Links to contribution log, source-use row and proposed discovery impact:
+  [log](../../LOG.md), [sources](../../SOURCES.md) S01 and S12,
+  [discovery review](../../DISCOVERY_REVIEWS.md) (methods result; no new finding about dogs)
