@@ -1,0 +1,214 @@
+{
+ "plan": "research/runs/2026-12-22-ext-inat-background-recorder.md",
+ "seed": 20261222,
+ "admitted": {
+  "files": 419,
+  "exact_duplicates_dropped": 4,
+  "undecodable": 2,
+  "near_copies_dropped": 16,
+  "scored_observer_recordings": 208,
+  "metric_recordings": 189
+ },
+ "background_seconds_per_scored_recording_p10_p50_p90": [
+  0.277,
+  2.38,
+  7.885
+ ],
+ "metric_recordings": {
+  "background": 75,
+  "vocal": 84
+ },
+ "background_arm": {
+  "recordings": 110,
+  "blocks": 86,
+  "observers": 20
+ },
+ "primary_background": {
+  "estimable": true,
+  "observers": 20,
+  "observer_pairs": 190,
+  "matches": 30954,
+  "estimate": 0.7696,
+  "p": 0.0001,
+  "ci95": [
+   0.6521,
+   0.8816
+  ]
+ },
+ "verdict": "supported within scope",
+ "checks": {
+  "discordant_dates": {
+   "estimable": true,
+   "observers": 20,
+   "observer_pairs": 87,
+   "matches": 8316,
+   "estimate": 0.7939,
+   "p": 0.0001,
+   "ci95": [
+    0.6651,
+    0.9019
+   ]
+  },
+  "same_format": {
+   "estimable": true,
+   "observers": 16,
+   "observer_pairs": 22,
+   "matches": 972,
+   "estimate": 0.8842,
+   "p": 0.0001,
+   "ci95": [
+    0.7094,
+    0.9899
+   ]
+  },
+  "vocal_vs_background_same_blocks": {
+   "background": {
+    "estimable": true,
+    "observers": 11,
+    "observer_pairs": 55,
+    "matches": 4290,
+    "estimate": 0.715,
+    "p": 0.0116,
+    "ci95": [
+     0.5626,
+     0.8607
+    ]
+   },
+   "vocal": {
+    "estimable": true,
+    "observers": 11,
+    "observer_pairs": 55,
+    "matches": 4290,
+    "estimate": 0.6828,
+    "p": 0.0263,
+    "ci95": [
+     0.4345,
+     0.8633
+    ]
+   },
+   "vocal_minus_background": {
+    "estimate": -0.0322,
+    "ci95": [
+     -0.336,
+     0.2057
+    ]
+   }
+  },
+  "cosine_auc": {
+   "observers": 20,
+   "estimate": 0.7188,
+   "ci95_approximate": [
+    0.6216,
+    0.8079
+   ]
+  }
+ },
+ "date_gap_days_of_date_pairs_p10_p50_p90": [
+  27.0,
+  342.5,
+  827.6
+ ],
+ "formats_of_scored_recordings": [
+  [
+   "aac 44100",
+   34
+  ],
+  [
+   "mp3float 44100",
+   16
+  ],
+  [
+   "mp3float 48000",
+   16
+  ],
+  [
+   "aac 48000",
+   14
+  ],
+  [
+   "pcm_s16le 44100",
+   12
+  ],
+  [
+   "pcm_s16le 48000",
+   6
+  ],
+  [
+   "pcm_f32le 44100",
+   5
+  ],
+  [
+   "aac 32000",
+   3
+  ],
+  [
+   "pcm_s24le 44100",
+   2
+  ],
+  [
+   "pcm_s16le 192000",
+   2
+  ]
+ ],
+ "observers_with_mixed_formats": 7,
+ "harness_commit": "9f9aa08",
+ "exploratory": {
+  "E1_no_near_copy_drop": {
+   "background_arm": {
+    "recordings": 113,
+    "blocks": 87,
+    "observers": 20
+   },
+   "primary_background": {
+    "estimable": true,
+    "observers": 20,
+    "observer_pairs": 190,
+    "matches": 33699,
+    "estimate": 0.7919,
+    "p": 0.0001,
+    "ci95": [
+     0.6752,
+     0.9028
+    ]
+   }
+  },
+  "E2_both_gaps_at_least_30_days": {
+   "estimable": true,
+   "observers": 18,
+   "observer_pairs": 153,
+   "matches": 24331,
+   "estimate": 0.7911,
+   "p": 0.0001,
+   "ci95": [
+    0.6733,
+    0.9069
+   ]
+  },
+  "E2_both_gaps_at_least_180_days": {
+   "estimable": true,
+   "observers": 14,
+   "observer_pairs": 91,
+   "matches": 12526,
+   "estimate": 0.8118,
+   "p": 0.0001,
+   "ci95": [
+    0.6557,
+    0.9299
+   ]
+  },
+  "E3_nearest_block_same_observer": {
+   "observers": 20,
+   "estimate": 0.2041,
+   "chance": 0.0388,
+   "ci95": [
+    0.0817,
+    0.3451
+   ]
+  },
+  "self_check_primary_by_loops": {
+   "observers": 20,
+   "observer_pairs": 190,
+   "estimate": 0.7696
+  }
+ }
+}

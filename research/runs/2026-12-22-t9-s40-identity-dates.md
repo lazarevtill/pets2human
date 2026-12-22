@@ -268,6 +268,22 @@ viewed.
 - **Next step once settled:** implement `experiments/cat_identity_s40.py` and its synthetic test exactly as
   frozen, commit the code, then run the parsing check and the scored tests once with the frozen command.
 
+## Publisher agreements checked on 2026-12-22
+
+A separate reviewer followed the [publisher's licensing guide](https://www.springernature.com/gp/open-science/policies/journal-policies/licensing-and-copyright)
+to the CC BY template. Both the [July 2024 form](https://media.springernature.com/full/springer-cms/rest/v1/content/27347476/data/v1#page=1)
+and the [March 2026 form](https://cms-resources.apps.public.k8s.springernature.io/springer-cms/rest/v1/content/27848838/data/v1)
+state on page 1 that an accepted article will be published under CC BY 4.0. In section 1(a)
+each defines the article to include supplementary information. These forms predate and postdate the
+[2025 study](https://www.nature.com/articles/s41598-025-31536-7). The guide allows for individual
+variations. Neither sample identifies this study or confirms the terms its authors signed.
+
+This evidence bears on the scoped source decision in option (d) above. The reviewer inspected only
+published terms and the run record, without downloading the workbook, fitting or scoring. The
+original decision to pause remains recorded above. [PR #51](https://github.com/lazarevtill/pets2human/pull/51)
+used the authors’ tabulated durations for a local aggregate analysis. Its scope does not settle the
+separate request to fit a classifier in this study.
+
 ## Handoffs and track record
 
 - Track ID: T-9 (independent sample). Parent: [PR #9](https://github.com/lazarevtill/pets2human/pull/9). Plan

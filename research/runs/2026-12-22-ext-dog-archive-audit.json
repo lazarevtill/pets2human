@@ -1,0 +1,903 @@
+{
+ "plan_commit": "6e565d6",
+ "inputs": {
+  "replies": 58,
+  "archive_csv_sha256": "a411cd43c48ec318c43890fe2dba595fc3ce47432ca7989d6489b120ab7aa3c3",
+  "all_replies_sha256": "708a90530ddf634226e0f00268cd566d6b8a6f0bcba1c8929f8c992ea682fadc"
+ },
+ "first_look": {
+  "archive export rows": 677,
+  "Berlin GBIF records": 688,
+  "Berlin GBIF records with sound": 93,
+  "Berlin with sound matched to the archive export": 79,
+  "GBIF sound records": 259,
+  "iNaturalist observations": 573,
+  "Commons files found by the queries": 1747,
+  "iNaturalist dingo observations with sound": 42,
+  "GBIF sound: copy of a kept iNaturalist observation": 70,
+  "GBIF sound: copy of an iNaturalist dingo observation": 27,
+  "GBIF sound: Berlin, already counted": 93,
+  "Commons: not a domestic dog sound (owner's first look)": 1678,
+  "records whose recorder name was merged with another name of the same person": 28,
+  "dropped: Berlin without a sound file": 595
+ },
+ "subsets": {
+  "Berlin": {
+   "records": 93,
+   "recorders": 8,
+   "records with text": 0,
+   "records per recorder": {
+    "1": 1,
+    "2": 2,
+    "4": 1,
+    "9": 1,
+    "16": 1,
+    "22": 1,
+    "37": 1
+   },
+   "licences": {
+    "cc-by-nc-sa": 91,
+    "cc-by-sa": 2
+   },
+   "S1": {
+    "unknown": 65,
+    "met": 28
+   },
+   "S1 licence basis same as strict": true,
+   "S3 met": 82,
+   "distress flagged": 0,
+   "reply mentioned": 0,
+   "situation records, all kept (rules)": {
+    "none": 93
+   },
+   "eligible records": 27,
+   "eligible if S1 unknown were met": 82,
+   "eligible recorders": 4,
+   "eligible recorders with text": 0,
+   "recorders per situation (rules)": {},
+   "recorders per breed (rules)": {},
+   "exploratory: recorders per situation, any licence (rules)": {},
+   "play recorders (rules)": 0,
+   "reply records (rules)": 0,
+   "verdicts (rules)": {
+    "G1": "cannot",
+    "G3": "cannot",
+    "G4": "cannot",
+    "H1 floor": "cannot",
+    "G2 and size-matched breeds": "cannot"
+   },
+   "recorders per situation (owner's reading where read)": {},
+   "recorders per breed (owner's reading where read)": {},
+   "verdicts (owner's reading where read)": {
+    "G1": "cannot",
+    "G3": "cannot",
+    "G4": "cannot",
+    "H1 floor": "cannot",
+    "G2 and size-matched breeds": "cannot"
+   },
+   "robustness: ambiguous counted for each match": {
+    "G1": "cannot",
+    "G3": "cannot",
+    "G4": "cannot",
+    "H1 floor": "cannot",
+    "G2 and size-matched breeds": "cannot"
+   },
+   "robustness: recorders per situation, ambiguous counted for each match (rules)": {},
+   "robustness: distress-flagged included": {
+    "G1": "cannot",
+    "G3": "cannot",
+    "G4": "cannot",
+    "H1 floor": "cannot",
+    "G2 and size-matched breeds": "cannot"
+   }
+  },
+  "GBIF other": {
+   "records": 69,
+   "recorders": 11,
+   "records with text": 68,
+   "records per recorder": {
+    "1": 7,
+    "2": 1,
+    "3": 1,
+    "20": 1,
+    "37": 1
+   },
+   "licences": {
+    "copyright borror lab of bioacoustics, ohio state university 2018": 66,
+    "none": 3
+   },
+   "S1": {
+    "not met": 69
+   },
+   "S1 licence basis same as strict": true,
+   "S3 met": 68,
+   "distress flagged": 0,
+   "reply mentioned": 1,
+   "situation records, all kept (rules)": {
+    "none": 64,
+    "other dog": 2,
+    "play": 2,
+    "alone": 1
+   },
+   "eligible records": 0,
+   "eligible if S1 unknown were met": 0,
+   "eligible recorders": 0,
+   "eligible recorders with text": 0,
+   "recorders per situation (rules)": {},
+   "recorders per breed (rules)": {},
+   "exploratory: recorders per situation, any licence (rules)": {
+    "alone": 1,
+    "other dog": 2,
+    "play": 1
+   },
+   "play recorders (rules)": 0,
+   "reply records (rules)": 0,
+   "verdicts (rules)": {
+    "G1": "cannot",
+    "G3": "cannot",
+    "G4": "cannot",
+    "H1 floor": "cannot",
+    "G2 and size-matched breeds": "cannot"
+   },
+   "recorders per situation (owner's reading where read)": {},
+   "recorders per breed (owner's reading where read)": {},
+   "verdicts (owner's reading where read)": {
+    "G1": "cannot",
+    "G3": "cannot",
+    "G4": "cannot",
+    "H1 floor": "cannot",
+    "G2 and size-matched breeds": "cannot"
+   },
+   "robustness: ambiguous counted for each match": {
+    "G1": "cannot",
+    "G3": "cannot",
+    "G4": "cannot",
+    "H1 floor": "cannot",
+    "G2 and size-matched breeds": "cannot"
+   },
+   "robustness: recorders per situation, ambiguous counted for each match (rules)": {},
+   "robustness: distress-flagged included": {
+    "G1": "cannot",
+    "G3": "cannot",
+    "G4": "cannot",
+    "H1 floor": "cannot",
+    "G2 and size-matched breeds": "cannot"
+   }
+  },
+  "iNaturalist": {
+   "records": 573,
+   "recorders": 401,
+   "records with text": 189,
+   "records per recorder": {
+    "1": 345,
+    "2": 33,
+    "3": 7,
+    "4": 2,
+    "5": 3,
+    "6": 4,
+    "7": 1,
+    "8": 3,
+    "17": 1,
+    "20": 1,
+    "26": 1
+   },
+   "licences": {
+    "cc-by-nc": 352,
+    "none": 166,
+    "cc-by": 33,
+    "cc0": 13,
+    "cc-by-sa": 6,
+    "cc-by-nc-nd": 2,
+    "cc-by-nc-sa": 1
+   },
+   "S1": {
+    "met": 407,
+    "not met": 166
+   },
+   "S1 licence basis same as strict": true,
+   "S3 met": 564,
+   "distress flagged": 5,
+   "reply mentioned": 0,
+   "situation records, all kept (rules)": {
+    "none": 543,
+    "other animal": 17,
+    "stranger or passer-by": 5,
+    "kennel or shelter": 2,
+    "ambiguous": 2,
+    "food": 1,
+    "other dog": 1,
+    "alone": 1,
+    "play": 1
+   },
+   "eligible records": 398,
+   "eligible if S1 unknown were met": 398,
+   "eligible recorders": 245,
+   "eligible recorders with text": 88,
+   "recorders per situation (rules)": {
+    "alone": 1,
+    "food": 1,
+    "kennel or shelter": 2,
+    "other animal": 8,
+    "other dog": 1,
+    "play": 1,
+    "stranger or passer-by": 3
+   },
+   "recorders per breed (rules)": {
+    "basset": 1,
+    "beagle": 2,
+    "bloodhound": 1,
+    "cattle dog": 1,
+    "goldendoodle": 1,
+    "husky": 1,
+    "lhasa": 1,
+    "poodle": 1,
+    "pug": 1,
+    "shiba": 1
+   },
+   "exploratory: recorders per situation, any licence (rules)": {
+    "alone": 1,
+    "food": 1,
+    "kennel or shelter": 2,
+    "other animal": 14,
+    "other dog": 1,
+    "play": 1,
+    "stranger or passer-by": 4
+   },
+   "play recorders (rules)": 1,
+   "reply records (rules)": 0,
+   "verdicts (rules)": {
+    "G1": "cannot",
+    "G3": "cannot",
+    "G4": "cannot",
+    "H1 floor": "cannot",
+    "G2 and size-matched breeds": "cannot"
+   },
+   "recorders per situation (owner's reading where read)": {
+    "food": 1,
+    "kennel or shelter": 3,
+    "other animal": 3,
+    "other dog": 2,
+    "play": 1,
+    "stranger or passer-by": 4,
+    "working": 1
+   },
+   "recorders per breed (owner's reading where read)": {
+    "Australian shepherd": 1,
+    "German shepherd": 1,
+    "basset": 1,
+    "beagle": 2,
+    "bloodhound": 1,
+    "goldendoodle": 1,
+    "lhasa": 1,
+    "poodle": 1,
+    "pug": 1,
+    "shiba": 1
+   },
+   "verdicts (owner's reading where read)": {
+    "G1": "cannot",
+    "G3": "cannot",
+    "G4": "cannot",
+    "H1 floor": "cannot",
+    "G2 and size-matched breeds": "cannot"
+   },
+   "robustness: ambiguous counted for each match": {
+    "G1": "cannot",
+    "G3": "cannot",
+    "G4": "cannot",
+    "H1 floor": "cannot",
+    "G2 and size-matched breeds": "cannot"
+   },
+   "robustness: recorders per situation, ambiguous counted for each match (rules)": {
+    "alone": 1,
+    "food": 1,
+    "kennel or shelter": 2,
+    "other animal": 8,
+    "other dog": 1,
+    "play": 1,
+    "stranger or passer-by": 3
+   },
+   "robustness: distress-flagged included": {
+    "G1": "cannot",
+    "G3": "cannot",
+    "G4": "cannot",
+    "H1 floor": "cannot",
+    "G2 and size-matched breeds": "cannot"
+   }
+  },
+  "Commons": {
+   "records": 69,
+   "recorders": 33,
+   "records with text": 69,
+   "records per recorder": {
+    "1": 26,
+    "2": 4,
+    "3": 1,
+    "4": 1,
+    "28": 1
+   },
+   "licences": {
+    "cc-by-sa": 53,
+    "public domain": 6,
+    "cc-by": 6,
+    "cc0": 4
+   },
+   "S1": {
+    "met": 69
+   },
+   "S1 licence basis same as strict": true,
+   "S3 met": 69,
+   "distress flagged": 1,
+   "reply mentioned": 2,
+   "situation records, all kept (rules)": {
+    "none": 56,
+    "play": 5,
+    "other animal": 4,
+    "ambiguous": 2,
+    "sound trigger": 1,
+    "other dog": 1
+   },
+   "eligible records": 68,
+   "eligible if S1 unknown were met": 68,
+   "eligible recorders": 32,
+   "eligible recorders with text": 32,
+   "recorders per situation (rules)": {
+    "other animal": 4,
+    "other dog": 1,
+    "play": 3,
+    "sound trigger": 1
+   },
+   "recorders per breed (rules)": {
+    "basset": 1,
+    "chihuahua": 1,
+    "labrador": 3,
+    "malamute": 1,
+    "mastiff": 1,
+    "rottweiler": 1,
+    "schnauzer": 1
+   },
+   "exploratory: recorders per situation, any licence (rules)": {
+    "other animal": 4,
+    "other dog": 1,
+    "play": 3,
+    "sound trigger": 1
+   },
+   "play recorders (rules)": 3,
+   "reply records (rules)": 2,
+   "verdicts (rules)": {
+    "G1": "cannot",
+    "G3": "cannot",
+    "G4": "cannot",
+    "H1 floor": "cannot",
+    "G2 and size-matched breeds": "cannot"
+   },
+   "recorders per situation (owner's reading where read)": {
+    "food": 1,
+    "other dog": 1,
+    "play": 3,
+    "sound trigger": 1,
+    "working": 1
+   },
+   "recorders per breed (owner's reading where read)": {
+    "basset": 1,
+    "chihuahua": 1,
+    "labrador": 2,
+    "malamute": 1,
+    "mastiff": 1,
+    "rottweiler": 1
+   },
+   "verdicts (owner's reading where read)": {
+    "G1": "cannot",
+    "G3": "cannot",
+    "G4": "cannot",
+    "H1 floor": "cannot",
+    "G2 and size-matched breeds": "cannot"
+   },
+   "robustness: ambiguous counted for each match": {
+    "G1": "cannot",
+    "G3": "cannot",
+    "G4": "cannot",
+    "H1 floor": "cannot",
+    "G2 and size-matched breeds": "cannot"
+   },
+   "robustness: recorders per situation, ambiguous counted for each match (rules)": {
+    "other animal": 6,
+    "other dog": 1,
+    "play": 3,
+    "sound trigger": 1,
+    "stranger or passer-by": 1
+   },
+   "robustness: distress-flagged included": {
+    "G1": "cannot",
+    "G3": "cannot",
+    "G4": "cannot",
+    "H1 floor": "cannot",
+    "G2 and size-matched breeds": "cannot"
+   }
+  },
+  "union": {
+   "records": 804,
+   "recorders": 453,
+   "records with text": 326,
+   "records per recorder": {
+    "1": 379,
+    "2": 40,
+    "3": 9,
+    "4": 4,
+    "5": 3,
+    "6": 4,
+    "7": 1,
+    "8": 3,
+    "9": 1,
+    "16": 1,
+    "17": 1,
+    "20": 2,
+    "22": 1,
+    "26": 1,
+    "28": 1,
+    "37": 2
+   },
+   "licences": {
+    "cc-by-nc": 352,
+    "none": 169,
+    "cc-by-nc-sa": 92,
+    "copyright borror lab of bioacoustics, ohio state university 2018": 66,
+    "cc-by-sa": 61,
+    "cc-by": 39,
+    "cc0": 17,
+    "public domain": 6,
+    "cc-by-nc-nd": 2
+   },
+   "S1": {
+    "unknown": 65,
+    "met": 504,
+    "not met": 235
+   },
+   "S1 licence basis same as strict": true,
+   "S3 met": 783,
+   "distress flagged": 6,
+   "reply mentioned": 3,
+   "situation records, all kept (rules)": {
+    "none": 756,
+    "other animal": 21,
+    "play": 8,
+    "stranger or passer-by": 5,
+    "other dog": 4,
+    "ambiguous": 4,
+    "alone": 2,
+    "kennel or shelter": 2,
+    "food": 1,
+    "sound trigger": 1
+   },
+   "eligible records": 493,
+   "eligible if S1 unknown were met": 548,
+   "eligible recorders": 281,
+   "eligible recorders with text": 120,
+   "recorders per situation (rules)": {
+    "alone": 1,
+    "food": 1,
+    "kennel or shelter": 2,
+    "other animal": 12,
+    "other dog": 2,
+    "play": 4,
+    "sound trigger": 1,
+    "stranger or passer-by": 3
+   },
+   "recorders per breed (rules)": {
+    "basset": 2,
+    "beagle": 2,
+    "bloodhound": 1,
+    "cattle dog": 1,
+    "chihuahua": 1,
+    "goldendoodle": 1,
+    "husky": 1,
+    "labrador": 3,
+    "lhasa": 1,
+    "malamute": 1,
+    "mastiff": 1,
+    "poodle": 1,
+    "pug": 1,
+    "rottweiler": 1,
+    "schnauzer": 1,
+    "shiba": 1
+   },
+   "exploratory: recorders per situation, any licence (rules)": {
+    "alone": 2,
+    "food": 1,
+    "kennel or shelter": 2,
+    "other animal": 18,
+    "other dog": 4,
+    "play": 5,
+    "sound trigger": 1,
+    "stranger or passer-by": 4
+   },
+   "play recorders (rules)": 4,
+   "reply records (rules)": 2,
+   "verdicts (rules)": {
+    "G1": "cannot",
+    "G3": "cannot",
+    "G4": "cannot",
+    "H1 floor": "cannot",
+    "G2 and size-matched breeds": "cannot"
+   },
+   "recorders per situation (owner's reading where read)": {
+    "food": 2,
+    "kennel or shelter": 3,
+    "other animal": 3,
+    "other dog": 3,
+    "play": 4,
+    "sound trigger": 1,
+    "stranger or passer-by": 4,
+    "working": 2
+   },
+   "recorders per breed (owner's reading where read)": {
+    "Australian shepherd": 1,
+    "German shepherd": 1,
+    "basset": 2,
+    "beagle": 2,
+    "bloodhound": 1,
+    "chihuahua": 1,
+    "goldendoodle": 1,
+    "labrador": 2,
+    "lhasa": 1,
+    "malamute": 1,
+    "mastiff": 1,
+    "poodle": 1,
+    "pug": 1,
+    "rottweiler": 1,
+    "shiba": 1
+   },
+   "verdicts (owner's reading where read)": {
+    "G1": "cannot",
+    "G3": "cannot",
+    "G4": "cannot",
+    "H1 floor": "cannot",
+    "G2 and size-matched breeds": "cannot"
+   },
+   "robustness: ambiguous counted for each match": {
+    "G1": "cannot",
+    "G3": "cannot",
+    "G4": "cannot",
+    "H1 floor": "cannot",
+    "G2 and size-matched breeds": "cannot"
+   },
+   "robustness: recorders per situation, ambiguous counted for each match (rules)": {
+    "alone": 1,
+    "food": 1,
+    "kennel or shelter": 2,
+    "other animal": 14,
+    "other dog": 2,
+    "play": 4,
+    "sound trigger": 1,
+    "stranger or passer-by": 4
+   },
+   "robustness: distress-flagged included": {
+    "G1": "cannot",
+    "G3": "cannot",
+    "G4": "cannot",
+    "H1 floor": "cannot",
+    "G2 and size-matched breeds": "cannot"
+   }
+  }
+ },
+ "blind check": {
+  "text-bearing records": 326,
+  "drawn": 66,
+  "seed": 20261222,
+  "agreement": {
+   "records": 66,
+   "situation": {
+    "agree": 55,
+    "of": 66,
+    "rule coded, reading none": 4,
+    "rule none, reading coded": 7,
+    "both coded, different": 0,
+    "rule recall of reading's codes": 0.222,
+    "kappa": 0.219
+   },
+   "breed": {
+    "agree": 62,
+    "of": 66,
+    "rule coded, reading none": 3,
+    "rule none, reading coded": 1,
+    "both coded, different": 0,
+    "rule recall of reading's codes": 0.857
+   },
+   "distress": {
+    "agree": 64,
+    "of": 66,
+    "rule coded, reading none": 2,
+    "rule none, reading coded": 0,
+    "both coded, different": 0,
+    "rule recall of reading's codes": 1.0
+   },
+   "reply": {
+    "agree": 66,
+    "of": 66,
+    "rule coded, reading none": 0,
+    "rule none, reading coded": 0,
+    "both coded, different": 0,
+    "rule recall of reading's codes": null
+   }
+  },
+  "records read in full outside the draw": 162,
+  "coverage, iNaturalist": {
+   "records with text, open licence, recorder and date": 140,
+   "of these read": 140,
+   "of these with a distress flag (rules)": 5,
+   "of these flagged and read": 5,
+   "read records without open licence, recorder or date": 7
+  },
+  "coverage, Commons": {
+   "records with text, open licence, recorder and date": 69,
+   "of these read": 69,
+   "of these with a distress flag (rules)": 1,
+   "of these flagged and read": 1,
+   "read records without open licence, recorder or date": 0
+  },
+  "coverage, GBIF other": {
+   "records with text, open licence, recorder and date": 0,
+   "of these read": 0,
+   "of these with a distress flag (rules)": 0,
+   "of these flagged and read": 0,
+   "read records without open licence, recorder or date": 12
+  }
+ },
+ "exploratory: Berlin text from the archive's own export": {
+  "Berlin": {
+   "records": 93,
+   "recorders": 8,
+   "records with text": 79,
+   "records per recorder": {
+    "1": 1,
+    "2": 2,
+    "4": 1,
+    "9": 1,
+    "16": 1,
+    "22": 1,
+    "37": 1
+   },
+   "licences": {
+    "cc-by-nc-sa": 91,
+    "cc-by-sa": 2
+   },
+   "S1": {
+    "unknown": 65,
+    "met": 28
+   },
+   "S1 licence basis same as strict": true,
+   "S3 met": 82,
+   "distress flagged": 0,
+   "reply mentioned": 1,
+   "situation records, all kept (rules)": {
+    "none": 87,
+    "food": 1,
+    "sound trigger": 1,
+    "other dog": 1,
+    "alone": 1,
+    "ambiguous": 1,
+    "other animal": 1
+   },
+   "eligible records": 27,
+   "eligible if S1 unknown were met": 82,
+   "eligible recorders": 4,
+   "eligible recorders with text": 4,
+   "recorders per situation (rules)": {
+    "alone": 1
+   },
+   "recorders per breed (rules)": {
+    "shiba": 1
+   },
+   "exploratory: recorders per situation, any licence (rules)": {
+    "alone": 1,
+    "food": 1,
+    "other animal": 1,
+    "other dog": 1,
+    "sound trigger": 1
+   },
+   "play recorders (rules)": 0,
+   "reply records (rules)": 1,
+   "verdicts (rules)": {
+    "G1": "cannot",
+    "G3": "cannot",
+    "G4": "cannot",
+    "H1 floor": "cannot",
+    "G2 and size-matched breeds": "cannot"
+   },
+   "recorders per situation (owner's reading where read)": {
+    "alone": 1
+   },
+   "recorders per breed (owner's reading where read)": {
+    "shiba": 1
+   },
+   "verdicts (owner's reading where read)": {
+    "G1": "cannot",
+    "G3": "cannot",
+    "G4": "cannot",
+    "H1 floor": "cannot",
+    "G2 and size-matched breeds": "cannot"
+   },
+   "robustness: ambiguous counted for each match": {
+    "G1": "cannot",
+    "G3": "cannot",
+    "G4": "cannot",
+    "H1 floor": "cannot",
+    "G2 and size-matched breeds": "cannot"
+   },
+   "robustness: recorders per situation, ambiguous counted for each match (rules)": {
+    "alone": 1
+   },
+   "robustness: distress-flagged included": {
+    "G1": "cannot",
+    "G3": "cannot",
+    "G4": "cannot",
+    "H1 floor": "cannot",
+    "G2 and size-matched breeds": "cannot"
+   }
+  },
+  "union": {
+   "records": 804,
+   "recorders": 453,
+   "records with text": 405,
+   "records per recorder": {
+    "1": 379,
+    "2": 40,
+    "3": 9,
+    "4": 4,
+    "5": 3,
+    "6": 4,
+    "7": 1,
+    "8": 3,
+    "9": 1,
+    "16": 1,
+    "17": 1,
+    "20": 2,
+    "22": 1,
+    "26": 1,
+    "28": 1,
+    "37": 2
+   },
+   "licences": {
+    "cc-by-nc": 352,
+    "none": 169,
+    "cc-by-nc-sa": 92,
+    "copyright borror lab of bioacoustics, ohio state university 2018": 66,
+    "cc-by-sa": 61,
+    "cc-by": 39,
+    "cc0": 17,
+    "public domain": 6,
+    "cc-by-nc-nd": 2
+   },
+   "S1": {
+    "unknown": 65,
+    "met": 504,
+    "not met": 235
+   },
+   "S1 licence basis same as strict": true,
+   "S3 met": 783,
+   "distress flagged": 6,
+   "reply mentioned": 4,
+   "situation records, all kept (rules)": {
+    "none": 750,
+    "other animal": 22,
+    "play": 8,
+    "other dog": 5,
+    "ambiguous": 5,
+    "stranger or passer-by": 5,
+    "alone": 3,
+    "food": 2,
+    "sound trigger": 2,
+    "kennel or shelter": 2
+   },
+   "eligible records": 493,
+   "eligible if S1 unknown were met": 548,
+   "eligible recorders": 281,
+   "eligible recorders with text": 124,
+   "recorders per situation (rules)": {
+    "alone": 2,
+    "food": 1,
+    "kennel or shelter": 2,
+    "other animal": 12,
+    "other dog": 2,
+    "play": 4,
+    "sound trigger": 1,
+    "stranger or passer-by": 3
+   },
+   "recorders per breed (rules)": {
+    "basset": 2,
+    "beagle": 2,
+    "bloodhound": 1,
+    "cattle dog": 1,
+    "chihuahua": 1,
+    "goldendoodle": 1,
+    "husky": 1,
+    "labrador": 3,
+    "lhasa": 1,
+    "malamute": 1,
+    "mastiff": 1,
+    "poodle": 1,
+    "pug": 1,
+    "rottweiler": 1,
+    "schnauzer": 1,
+    "shiba": 2
+   },
+   "exploratory: recorders per situation, any licence (rules)": {
+    "alone": 3,
+    "food": 2,
+    "kennel or shelter": 2,
+    "other animal": 19,
+    "other dog": 5,
+    "play": 5,
+    "sound trigger": 2,
+    "stranger or passer-by": 4
+   },
+   "play recorders (rules)": 4,
+   "reply records (rules)": 3,
+   "verdicts (rules)": {
+    "G1": "cannot",
+    "G3": "cannot",
+    "G4": "cannot",
+    "H1 floor": "cannot",
+    "G2 and size-matched breeds": "cannot"
+   },
+   "recorders per situation (owner's reading where read)": {
+    "alone": 1,
+    "food": 2,
+    "kennel or shelter": 3,
+    "other animal": 3,
+    "other dog": 3,
+    "play": 4,
+    "sound trigger": 1,
+    "stranger or passer-by": 4,
+    "working": 2
+   },
+   "recorders per breed (owner's reading where read)": {
+    "Australian shepherd": 1,
+    "German shepherd": 1,
+    "basset": 2,
+    "beagle": 2,
+    "bloodhound": 1,
+    "chihuahua": 1,
+    "goldendoodle": 1,
+    "labrador": 2,
+    "lhasa": 1,
+    "malamute": 1,
+    "mastiff": 1,
+    "poodle": 1,
+    "pug": 1,
+    "rottweiler": 1,
+    "shiba": 2
+   },
+   "verdicts (owner's reading where read)": {
+    "G1": "cannot",
+    "G3": "cannot",
+    "G4": "cannot",
+    "H1 floor": "cannot",
+    "G2 and size-matched breeds": "cannot"
+   },
+   "robustness: ambiguous counted for each match": {
+    "G1": "cannot",
+    "G3": "cannot",
+    "G4": "cannot",
+    "H1 floor": "cannot",
+    "G2 and size-matched breeds": "cannot"
+   },
+   "robustness: recorders per situation, ambiguous counted for each match (rules)": {
+    "alone": 2,
+    "food": 1,
+    "kennel or shelter": 2,
+    "other animal": 14,
+    "other dog": 2,
+    "play": 4,
+    "sound trigger": 1,
+    "stranger or passer-by": 4
+   },
+   "robustness: distress-flagged included": {
+    "G1": "cannot",
+    "G3": "cannot",
+    "G4": "cannot",
+    "H1 floor": "cannot",
+    "G2 and size-matched breeds": "cannot"
+   }
+  }
+ }
+}
