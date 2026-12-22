@@ -58,6 +58,16 @@ class ThresholdPromiseTest(unittest.TestCase):
         self.assertNotEqual(null["verdict"], "supported within scope")
         self.assertLess(planted["arms"]["random_clips"]["coverage_error"]["mean"], 0.1)
 
+    def test_logistic_scorer_reports_top_probability_and_whether_its_class_is_right(self):
+        y = np.repeat(np.arange(3), 40)
+        x = np.random.default_rng(1).normal(size=(120, 2)) + np.c_[y * 4, -y * 4]
+        fit = np.arange(120) % 4 != 0
+        val_conf, val_right, test_conf, test_right = h.logistic(x, y, fit, ~fit, ~fit)
+        self.assertTrue(((val_conf >= 1 / 3) & (val_conf <= 1)).all())
+        self.assertTrue(val_right.all() and (val_conf == test_conf).all())
+        x[~fit] = x[~fit][::-1]  # reversed held-out clips now sit with other classes
+        self.assertLess(h.logistic(x, y, fit, ~fit, ~fit)[3].mean(), 0.5)
+
     def test_fold_that_answers_nothing_is_counted_not_scored(self):
         with warnings.catch_warnings():  # every selective accuracy is empty here, by design
             warnings.simplefilter("ignore", RuntimeWarning)

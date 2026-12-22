@@ -1,11 +1,10 @@
 """Does an abstention threshold picked on a random clip split overpromise on unheard dogs?
 Plan: research/runs/2026-12-22-h3-dogspeak-threshold-promise.md
 
-    python -I experiments/h3_threshold_promise.py DIR   # split design counts only; no model
+    python -I experiments/h3_threshold_promise.py audit DIR   # split design counts only; no model
+    python -I experiments/h3_threshold_promise.py score DIR   # the frozen comparison, T-6's classifier
 
-DIR as for dogspeak_split_audit. The scoring step is not written: the training guard refused
-it (see the run record). `run` takes the arm scorer as an argument, so T-6's classifier plugs
-in unchanged once a gate record the guard accepts exists. Output is aggregate only.
+DIR as for dogspeak_split_audit. Output is aggregate only.
 """
 
 import json
@@ -70,6 +69,18 @@ def fold_metrics(weights, counts, folds):
         return sums[..., 0] / clips, sums[..., 1] / sums[..., 0], sums[..., 2] / clips
 
 
+def logistic(x, y, fit, val, test):
+    """T-6's classifier fitted on the arm's fitting clips. Confidence = largest class
+    probability; a clip is right when the class with that probability is its breed."""
+    model = t6.make_pipeline(t6.StandardScaler(), t6.LogisticRegression(class_weight="balanced", max_iter=5000))
+    model.fit(x[fit], y[fit])
+    out = []
+    for part in (val, test):
+        prob = model.predict_proba(x[part])
+        out += [prob.max(1), model.classes_[prob.argmax(1)] == y[part]]
+    return out
+
+
 def verdict(delta, interval):
     if delta >= 0.05 and interval[0] > 0:
         return "supported within scope"
@@ -115,10 +126,11 @@ def run(x, breed, sex, score_arm, draws=DRAWS, boot=BOOT):
     cov, sel, forced = unit
     promise = fixed[..., 1]
     gap, gap_b = promise - sel, promise - sel_b
-    delta, delta_b = gap[..., 0] - gap[..., 1], gap_b[..., 0] - gap_b[..., 1]
-    point = round(float(np.nanmean(delta)), 4)
-    interval = rounded(np.percentile(np.nanmean(delta_b, (1, 2)), [2.5, 97.5]))
-    per_draw = np.nanmean(delta, 1)
+    # frozen definition: mean gap(R) - mean gap(D), each arm leaving out its own empty folds
+    point = round(float(np.nanmean(gap[..., 0]) - np.nanmean(gap[..., 1])), 4)
+    interval = rounded(np.percentile(np.nanmean(gap_b[..., 0], (1, 2)) - np.nanmean(gap_b[..., 1], (1, 2)),
+                                     [2.5, 97.5]))
+    per_draw = np.nanmean(gap[..., 0], 1) - np.nanmean(gap[..., 1], 1)
 
     def arm(a):
         return {"threshold": summary(fixed[..., a, 0]), "promise": summary(promise[..., a]),
@@ -168,9 +180,17 @@ def audit(folder):
             "checks": "no validation clip from a test dog; arm R never holds out a whole dog"}
 
 
+def score(folder):
+    """The frozen comparison with T-6's features and classifier. Prints aggregates only."""
+    rows, _ = t6.admit(folder)
+    order, breed, sex = labels(rows)
+    x = np.array([t6.features(np.frombuffer(r[4], "<i2").astype(float)) for r in rows])
+    return {"dogs": len(breed), "clips": len(rows), "breed_order": order, **run(x, breed, sex, logistic)}
+
+
 if __name__ == "__main__":
     if np is None:
         sys.exit("error: install experiments/dogspeak_requirements.txt first")
-    if len(sys.argv) != 2:
-        sys.exit(f"usage: python -I {sys.argv[0]} DIR")
-    print(json.dumps(audit(Path(sys.argv[1])), indent=1))
+    if len(sys.argv) != 3 or sys.argv[1] not in ("audit", "score"):
+        sys.exit(f"usage: python -I {sys.argv[0]} audit|score DIR")
+    print(json.dumps({"audit": audit, "score": score}[sys.argv[1]](Path(sys.argv[2])), indent=1))
