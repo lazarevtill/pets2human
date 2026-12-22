@@ -120,10 +120,12 @@ class PantTrend(unittest.TestCase):
         self.assertFalse(any(s["cut"] for s in draft))
 
     def test_reserved_dates_are_the_last_seven_shuffled(self):
-        sessions = [session(f"2025-0{i % 9 + 1}-01", f"g{i}", [0.1] * 3) for i in range(11)]
+        sessions = [session(f"2025-{i % 11 + 1:02d}-01", f"g{i}", [0.1] * 3) for i in range(22)]
         days = sorted({s["day"] for s in sessions})
         random.Random(t.SEED).shuffle(days)
-        self.assertEqual({s["day"] for s in t.reserved(sessions)}, set(days[4:]))
+        kept = {s["day"] for s in t.reserved(sessions)}
+        self.assertEqual((len(days), len(kept)), (11, 7))  # the real release has 11 dates
+        self.assertEqual(kept, set(days[4:]))
 
 
 if __name__ == "__main__":

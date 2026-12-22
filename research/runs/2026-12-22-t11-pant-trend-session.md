@@ -4,7 +4,8 @@
   session (plan frozen in `15afc9e`, code in `8dc0776`, scored once)
 - Species and scope: dogs; S02 only; 17 young dogs playing with their caregiver in one laboratory
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
-  (Opus 5.5) is track owner's agent, data steward and analyst; checker pending
+  (Opus 5.5) is track owner's agent, data steward and analyst; a second Claude agent (Opus 5.5) checked
+  the head on 2026-12-22, not blind (see [Handoffs](#handoffs-and-track-record))
 - Repository commit, runtime version, date, command: plan written on `49cad9a` (origin/main),
   2026-12-22; Python 3.13 with numpy; command fixed in [Reproduce](#reproduce) after the code commit.
   Scored with code commit `8dc0776`, Python 3.13, numpy 2.3.5 (scipy 1.16.3 for one test only)
@@ -172,7 +173,8 @@ python -m unittest tests.test_t11_pant_trend   # synthetic checks; one compares 
 ```
 
 The scored run used the same entry point through `python -I -c` with the repository root on the path:
-about 11 s wall time, one process, no audio. Output:
+about 11 s wall time as reported by the author (not timed by a committed command; the checker's and a
+2026-12-22 cleanup replay took about 2.5 s and 5 s), one process, no audio. Output:
 [2026-12-22-t11-pant-trend-session.json](2026-12-22-t11-pant-trend-session.json), SHA-256
 `23fdec13e0e72a0be5a8cf776ddc45eea5c31629452c314bfa0d75fb126d4a1c`. It holds counts, dog means,
 intervals, p values and how many dogs lie above or below 0; no file names, dog codes, dates or
@@ -244,8 +246,9 @@ no block pair in the harness differed only by floating-point noise.
 
 - Sessions are short: after the first minute, 3 to 18 blocks (mean 7.3). Exertion that builds over
   longer play, or carries over from earlier play before a segment starts, is not tested.
-- Occupancy is labelled bout time. Most pants were annotated as bouts, not breaths
-  ([PR #11](https://github.com/lazarevtill/pets2human/pull/11)), so faster or deeper breathing inside bouts
+- Occupancy is labelled bout time. The [data paper](https://www.nature.com/articles/s41597-026-09095-x)
+  says almost all pants were annotated as bouts, not breaths (also noted in
+  [PR #11](https://github.com/lazarevtill/pets2human/pull/11)), so faster or deeper breathing inside bouts
   is invisible here.
 - With 11 dates, the percentile date-resample interval looks narrower than the sign-flip test: for voiced
   sounds at 20 s it excludes 0 while p = 0.14. A wider interval would still include 0 for pants, so the
@@ -287,12 +290,25 @@ found.
   [PR #46](https://github.com/lazarevtill/pets2human/pull/46)
 - Track owner / data steward / analyst / checker: @lazarevtill owns the track; Claude Code (Opus 5.5)
   for @lazarevtill was owner's agent, data steward and analyst (one agent in all three roles);
-  checker pending
+  checker: a second Claude agent (Opus 5.5) checked head `fb65859` on 2026-12-22, not blind (it read
+  the PR). Pass with minor issues
 - Output from each role and unresolved responsibility: steward checked files, terms, label vocabularies
   and eligible counts before the plan; analyst wrote the harness and tests, scored once and wrote this
-  record. Unresolved: an independent replay from the plan by another person or agent
-- Independent replay or self-check; separate fresh-data replication if any: self-check only (replay and
-  a second implementation by the same agent, above). No fresh-data replication
+  record. Checker: confirmed the commit order and that the plan text was unchanged after scoring, scanned
+  the diff for private data, compared the code with the plan, reran the scoring and the tests, and wrote its
+  own scorer. Unresolved: a blind replay from the plan alone by another person or agent
+- Independent replay or self-check; separate fresh-data replication if any: the author's self-check
+  (replay and a second implementation, above). The checker's replay through the documented command was
+  byte-identical to the committed JSON (SHA-256 above). Its own scorer (own reader, 1 ms grid,
+  `scipy.stats.kendalltau`) reproduced 25 sessions, 182 blocks, 17 dogs, 11 dates, the one cut table and
+  the dog means for pant (−0.0376), voiced (−0.1771), human (0.0324) and the difference (+0.1394). It found
+  every reported number consistent with the JSON and the verdict consistent with the frozen rule. All 21
+  test modules and the link check passed. Not checked by it: the PR #11 bout statement and the author's
+  wall time. Its two minor issues were fixed in a cleanup on 2026-12-22, without rescoring: the LOG row
+  said voiced sounds "fell" and now says they tended to fall, an unplanned observation; and the
+  reserved-date test used 9 dates and now uses 11. The cleanup also replayed the scoring
+  (byte-identical), sourced the bout statement to the data paper and labelled the wall time as the
+  author's. No fresh-data replication
 - Links to contribution log, source-use row and proposed discovery impact: [LOG.md](../../LOG.md),
   [SOURCES.md use log](../../SOURCES.md#use-log), [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md):
   no discovery changed; the exertion reading of pant time is set aside at this scale
