@@ -256,6 +256,9 @@ viewed.
     clear statement, so the run did not score. The project's [S30 decision](../../SOURCES.md#s30-listener-reactions)
     accepted the same template for another Scientific Reports supplement. That decision is scoped to S30 and is
     not applied here.
+  - **Ledger label:** the S40 row of the [source ledger](../../SOURCES.md#source-ledger) says CC BY 4.0 because
+    T-18 counted cats and dates in this file. That label covers T-18's counting only; it is not a decision that
+    the licence allows model fitting, so it does not settle this blocker.
 - **Exact missing input.** Any one of these settles it: (a) a publisher or journal statement that the
   Supplementary Information files of CC BY articles are published under the article's licence; (b) a licence
   notice on Supplementary Material 2 or its download page; (c) written permission from the authors for local,
@@ -284,7 +287,20 @@ viewed.
 - Resumption, 2026-12-22: Claude Code (Opus 5.5), acting for @lazarevtill as track owner's agent, data steward
   and analyst in one, added the [resumption note](#resumption-note-before-any-score). It confirmed that the
   branch held no code, result file or score, checked the new gate lines with the guard's `gate_state()`, re-read
-  the article page and workbook for licence text, and stopped before writing code or fitting. Checker for this
-  revision: pending.
+  the article page and workbook for licence text, and stopped before writing code or fitting.
+- Checker for the resumption: a second Claude agent (Opus 5.5) checked head
+  `eb7bd24f4efc694b5e024451a913efb4e1ed9a19ff0e83cb685657b6eec8aeb4` on 2026-12-22. It was not blind: it had this
+  record and the PR. It confirmed that `e2910dc` holds only the plan, on `49cad9a`, and that amendment 1 and the
+  resumption note change no frozen rule; no code, result or score exists. It scanned the diff, PR text and commit
+  messages for the workbook's cat names, file names, date tokens and recording numbers and found none. It matched
+  the workbook hash and size and recounted from file names, without measurement values: 276 rows, 14 cats, 4
+  "probably" rows, 272 eligible calls; 13 cats, 49 blocks, strata 13/13/12/6/4/1, 78 pairs and 279 matches; for S1
+  10 cats, 27 blocks, 45 pairs and 68 matches; the band-pass counts in amendment 1; 0 identical measurement rows.
+  It checked every quote from the article and policy pages word for word, read the new gate lines with the
+  guard's `gate_state()` (A, B and C approved), and ran the tests (20 modules OK), the link checker (0 broken)
+  and `git diff --check` (clean). It found no blocker or major issue and three minor ones: the S40 ledger label
+  from T-18 could be read as a settled basis for fitting; the PR ticked the synthetic-validation box although
+  there is none; and this line said pending. All three were fixed in the next commit without changing the plan.
+  It did not check whether the publisher holds an unpublished statement on supplement licensing.
 - Ledgers: [LOG](../../LOG.md), [source use](../../SOURCES.md#use-log) and
   [discovery review](../../DISCOVERY_REVIEWS.md), each with a PR #33 row marked blocked.
