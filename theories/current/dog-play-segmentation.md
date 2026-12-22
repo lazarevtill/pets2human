@@ -16,3 +16,10 @@ detector as a reference, not a ceiling, and settle first whether the unit is a s
 The reviewer edited the first pass. On three of 12 dogs even a constant positive rule
 scored higher than the first pass. Repeat with independent annotations on different dogs
 before adopting this target. Report boundary detection separately.
+
+**Boundary reproducibility.** A [second implementation](../../research/runs/2026-12-22-d01-blind-replay.md)
+recovered 17 and 12 matches out of 857 on the same dogs. The analyst knew those counts and
+worked from the plan without the original code. The [learned frame detector](../../research/runs/2026-12-22-d01-learned-frame-detector.md)
+improved overlap with labelled pant time by 0.116 over broadband energy after the shift control
+(interval 0.076 to 0.183). The interval spans the proposed 0.15 gain. A time-overlap gain
+leaves the accuracy of individual breath boundaries open.
