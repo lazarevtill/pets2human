@@ -137,6 +137,12 @@ five-second pattern. Reversing the underlying list gives zero. The test now
 computes that expectation from the list. No change to the scoring code.
 
 
+A separate review of the public counts at `e3a700e` found a reporting mismatch.
+For a negative outcome the checker would print a shorter verdict string than
+the verifier expects. The wording now agrees. A synthetic case with disjoint
+labels tests both programs and the verifier together. The published positive
+output is unchanged.
+
 ## Results
 
 **The primary comparison cleared both predeclared thresholds.** For 12 dogs in

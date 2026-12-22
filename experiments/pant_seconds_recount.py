@@ -184,7 +184,7 @@ def compare(days, order):
             if all(wins):
                 report["M_verdict"] = "supported within scope"
             elif any(losses):
-                report["M_verdict"] = "contradicted"
+                report["M_verdict"] = "contradicted within scope"
     return report
 
 

@@ -105,3 +105,19 @@ class Seconds(unittest.TestCase):
         match(1/3, 0.33333333, "rounded")
         with self.assertRaisesRegex(ValueError, "count"):
             match(1492, 1493, "count")
+
+    def test_disjoint_invented_labels_give_matching_negative_verdicts(self):
+        from experiments import pant_seconds_recount as recount
+        from experiments.pant_seconds_verify import verify
+        days = list(range(7))
+        session = (4, [(ps.US, 2 * ps.US)], [(2 * ps.US, 3 * ps.US)], 0)
+        dogs = [(i % 7, [session]) for i in range(12)]
+        assigned = [{} for _ in days]
+        for i, (day, _) in enumerate(dogs):
+            assigned[day][i] = {t: recount.hits({1}, {2}, 4) for t in ps.TASKS}
+        audit = ps.audit(days, dogs)
+        control = recount.compare(assigned, list(range(12)))
+        decision = ps.verdict(audit["targets"]["M"])
+        self.assertEqual(decision, "contradicted within scope")
+        verify(dict(primary=audit, explored=audit, primary_verdict=decision),
+               dict(primary=control, descriptive=control))
