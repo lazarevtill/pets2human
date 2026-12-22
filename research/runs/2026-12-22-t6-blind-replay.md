@@ -265,7 +265,7 @@ channels. Breed is a label for the dog, not for what a sound means.
 
 **Exploratory, noted after scoring.** (1) The replay's gap and interval sit 0.004 to 0.006 below T-6's, and the
 interval's lower end (0.052) is close to the 0.05 bar. The size claim therefore holds here with less margin than in
-T-6. (2) If the first checker's private comparison is right (2,049 of 2,520 clips in common; not verified here), the
+T-6. (2) The private comparison (2,049 of 2,520 clips in common) was confirmed after the check; see Handoffs. The
 replay scored a partly different sample of clips, about 19% of them new to the comparison. No diff against T-6's code
 was run, because the agreement rule calls for one only when the numbers disagree.
 
@@ -334,11 +334,14 @@ the video owners. This run does not close that gap.
   code, guard block, scoring code, results), that the frozen plan text is unchanged, that the code matches the plan,
   that every published number matches the JSON, and that the diff holds no file names, dog IDs or channel links. It
   found two minor wording issues, fixed in place: the LOG row called the dogs T-6's own, although only counts per
-  breed-by-sex cell were compared here, and the delay note left out the new *Labels and meaning* header line. Not
-  checked: whether the 126 dogs and the 2,049 shared clips match T-6's harness
+  breed-by-sex cell were compared here, and the delay note left out the new *Labels and meaning* header line.
+  Sample match, checked afterwards on 2026-12-22 by the orchestrating Claude agent (not blind): it ran T-6's
+  `admit` from `experiments/dogspeak_split_audit.py` and this replay's `admit` on the same local folder and compared
+  the clips by PCM SHA-256, privately. Both select the same 126 dogs; 2,049 of the 2,520 drawn clips are shared, and
+  every shared clip belongs to the same dog in both. Only these counts are published
 - Output from each role and unresolved responsibility: the steward verified checksums and terms; the analyst wrote
-  and tested the code and scored the plan once. Unresolved: whether the selected dogs and clips match T-6's harness, and
-  the video owners' permission
+  and tested the code and scored the plan once. Unresolved: the video owners' permission. The sample
+  match with T-6's harness is now checked (same 126 dogs, 2,049 of 2,520 clips shared)
 - Independent replay or self-check: an independent replay of T-6 from its written plan on the same recordings,
   blind to T-6's code and results section with the disclosed exceptions. Reproduced. No replication on new dogs
 - Links: [LOG.md](../../LOG.md#contributions), [SOURCES.md use log](../../SOURCES.md#use-log),
