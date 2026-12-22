@@ -1,6 +1,7 @@
 # Run: does a random event split overstate play-sound classification on dogs from held-out dates?
 
-- Status: **proposed** (plan frozen in this commit; nothing scored, no audio read by this run)
+- Status: **blocked before scoring** (plan frozen in `c51211a`; no harness code committed,
+  no audio read and no model fitted by this run; see [Blocker](#blocker-2026-12-22))
 - Species and scope: dogs; S02 Dog play pant only; reviewed sound-type labels during
   dog–human social play in one laboratory
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
@@ -153,12 +154,40 @@ spent on D01; nothing here is tuned, so no reserved set is needed.
 any score is printed may be fixed and rerun, and the fix recorded. Nothing is changed after scores
 are seen; anything decided later is labelled exploratory.
 
+## Blocker, 2026-12-22
+
+Added after the plan commit; the plan above is unchanged.
+
+The data check passed before the plan was frozen: the three local S02 files match the SHA-256
+digests above, the archive holds 30 session WAVs matching the 30 metadata rows and 30 reviewed
+tables, and the support counts are as quoted. CC BY 4.0 allows this local analysis with credit.
+
+Writing `experiments/s02_split_inflation.py` was then refused by the local ml-pipeline training
+guard (a pre-write hook): "evaluating on the test split is locked until Gate C". The git-ignored
+`ml_pipeline/PIPELINE.md` in this worktree holds the three gate lines the run's instructions
+supplied, word for word. They contain "without waiting", and the guard's negation filter treats
+any gate line containing "waiting" as not approved, so Gates A, B and C all read as unapproved.
+[#33](https://github.com/lazarevtill/pets2human/pull/33),
+[#34](https://github.com/lazarevtill/pets2human/pull/34) and
+[#37](https://github.com/lazarevtill/pets2human/pull/37) stopped on the same cause. As the
+instructions require, the guard was neither switched off nor worked around: no harness was
+written by another route, no audio was read and no model was fitted.
+
+**Exact missing input.** A gate entry for this worktree that the guard accepts (Gates A, B and
+C, or the matching overrides), recorded by the user. Alternatively, the user runs the scoring
+step. Once that exists, the next owner writes the harness and its synthetic tests exactly as
+frozen above, commits them before scoring and scores once.
+
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: T-6, parent
-  [PR #6](https://github.com/lazarevtill/pets2human/pull/6); plan in this commit; PR to follow
+  [PR #6](https://github.com/lazarevtill/pets2human/pull/6); plan commit `c51211a`;
+  draft [PR #43](https://github.com/lazarevtill/pets2human/pull/43)
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill
   as owner, data steward and analyst; checker pending
-- Output from each role and unresolved responsibility: plan only
-- Independent replay or self-check: pending
-- Links to contribution log, source-use row and proposed discovery impact: added with results
+- Output from each role and unresolved responsibility: data steward checked digests, archive
+  members, label counts and terms; analyst stopped at the training guard before writing the
+  harness. Unresolved: the gate entry above, then harness, tests and one scoring run
+- Independent replay or self-check: none; nothing was scored
+- Links to contribution log, source-use row and proposed discovery impact: added with results;
+  no discovery impact while blocked
