@@ -1,0 +1,445 @@
+{
+ "md5_verified": true,
+ "admission": {
+  "sessions": 30,
+  "dogs": 17,
+  "dates": 11,
+  "sample_rates_hz": [
+   48000
+  ],
+  "duplicate_rows": 0,
+  "invalid_times": 0,
+  "exact_audio_repeats": 0,
+  "reuse_screen": {
+   "windows": 7361,
+   "flagged_window_pairs": 0,
+   "flagged_session_pairs": 0
+  }
+ },
+ "splits": {
+  "development": {
+   "dogs": 2,
+   "sessions": 3,
+   "dates": 2,
+   "pants": 141,
+   "microphones": {
+    "Sennheiser ME64 cardioid microphone": 2,
+    "Sennheiser ME66 shotgun microphone": 1
+   },
+   "recount_agrees": true,
+   "pooled": {
+    "band/primary": {
+     "tp": 0,
+     "fp": 1078,
+     "fn": 141,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "band/shifted": {
+     "tp": 2,
+     "fp": 1077,
+     "fn": 139,
+     "precision": 0.0018535681186283596,
+     "recall": 0.014184397163120567,
+     "f1": 0.003278688524590164
+    },
+    "band/human": {
+     "tp": 0,
+     "fp": 883,
+     "fn": 96,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "broadband/primary": {
+     "tp": 0,
+     "fp": 1098,
+     "fn": 141,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    },
+    "broadband/shifted": {
+     "tp": 2,
+     "fp": 1095,
+     "fn": 139,
+     "precision": 0.0018231540565177757,
+     "recall": 0.014184397163120567,
+     "f1": 0.003231017770597738
+    },
+    "broadband/human": {
+     "tp": 0,
+     "fp": 905,
+     "fn": 96,
+     "precision": 0.0,
+     "recall": 0.0,
+     "f1": 0.0
+    }
+   },
+   "dog_mean_f1": {
+    "band/primary": 0.0,
+    "band/shifted": 0.003418803418803419,
+    "band/human": 0.0,
+    "broadband/primary": 0.0,
+    "broadband/shifted": 0.0032310262031527296,
+    "broadband/human": 0.0
+   },
+   "per_dog": [
+    {
+     "dog": 1,
+     "sessions": 2,
+     "pants": 85,
+     "band_tp": 0,
+     "broadband_tp": 0,
+     "band_f1": 0.0,
+     "broadband_f1": 0.0
+    },
+    {
+     "dog": 2,
+     "sessions": 1,
+     "pants": 56,
+     "band_tp": 0,
+     "broadband_tp": 0,
+     "band_f1": 0.0,
+     "broadband_f1": 0.0
+    }
+   ]
+  },
+  "validation": {
+   "dogs": 3,
+   "sessions": 5,
+   "dates": 2,
+   "pants": 296,
+   "microphones": {
+    "Sennheiser ME64 cardioid microphone": 1,
+    "Sennheiser ME66 shotgun microphone": 4
+   },
+   "recount_agrees": true,
+   "pooled": {
+    "band/primary": {
+     "tp": 2,
+     "fp": 1632,
+     "fn": 294,
+     "precision": 0.0012239902080783353,
+     "recall": 0.006756756756756757,
+     "f1": 0.002072538860103627
+    },
+    "band/shifted": {
+     "tp": 4,
+     "fp": 1631,
+     "fn": 292,
+     "precision": 0.0024464831804281344,
+     "recall": 0.013513513513513514,
+     "f1": 0.004142931123770067
+    },
+    "band/human": {
+     "tp": 2,
+     "fp": 1314,
+     "fn": 235,
+     "precision": 0.001519756838905775,
+     "recall": 0.008438818565400843,
+     "f1": 0.0025756600128783
+    },
+    "broadband/primary": {
+     "tp": 7,
+     "fp": 1433,
+     "fn": 289,
+     "precision": 0.004861111111111111,
+     "recall": 0.02364864864864865,
+     "f1": 0.008064516129032258
+    },
+    "broadband/shifted": {
+     "tp": 3,
+     "fp": 1436,
+     "fn": 293,
+     "precision": 0.0020847810979847115,
+     "recall": 0.010135135135135136,
+     "f1": 0.00345821325648415
+    },
+    "broadband/human": {
+     "tp": 7,
+     "fp": 1097,
+     "fn": 230,
+     "precision": 0.006340579710144928,
+     "recall": 0.029535864978902954,
+     "f1": 0.010439970171513796
+    }
+   },
+   "dog_mean_f1": {
+    "band/primary": 0.0018300565175565174,
+    "band/shifted": 0.0045767817054426915,
+    "band/human": 0.002324881296926089,
+    "broadband/primary": 0.007558238258635217,
+    "broadband/shifted": 0.0036417500632248273,
+    "broadband/human": 0.010375581796950297
+   },
+   "per_dog": [
+    {
+     "dog": 1,
+     "sessions": 3,
+     "pants": 121,
+     "band_tp": 1,
+     "broadband_tp": 1,
+     "band_f1": 0.0026041666666666665,
+     "broadband_f1": 0.0032102728731942215
+    },
+    {
+     "dog": 2,
+     "sessions": 1,
+     "pants": 90,
+     "band_tp": 0,
+     "broadband_tp": 1,
+     "band_f1": 0.0,
+     "broadband_f1": 0.0044943820224719105
+    },
+    {
+     "dog": 3,
+     "sessions": 1,
+     "pants": 85,
+     "band_tp": 1,
+     "broadband_tp": 5,
+     "band_f1": 0.0028860028860028856,
+     "broadband_f1": 0.014970059880239521
+    }
+   ]
+  },
+  "test": {
+   "dogs": 12,
+   "sessions": 22,
+   "dates": 7,
+   "pants": 857,
+   "microphones": {
+    "Sennheiser ME66 shotgun microphone": 22
+   },
+   "recount_agrees": true,
+   "pooled": {
+    "band/primary": {
+     "tp": 17,
+     "fp": 5331,
+     "fn": 840,
+     "precision": 0.0031787584143605084,
+     "recall": 0.019836639439906652,
+     "f1": 0.005479452054794521
+    },
+    "band/shifted": {
+     "tp": 6,
+     "fp": 5343,
+     "fn": 851,
+     "precision": 0.0011217049915872126,
+     "recall": 0.007001166861143524,
+     "f1": 0.0019336126329358686
+    },
+    "band/human": {
+     "tp": 16,
+     "fp": 4679,
+     "fn": 736,
+     "precision": 0.0034078807241746537,
+     "recall": 0.02127659574468085,
+     "f1": 0.005874793464292271
+    },
+    "broadband/primary": {
+     "tp": 12,
+     "fp": 4465,
+     "fn": 845,
+     "precision": 0.002680366316729953,
+     "recall": 0.014002333722287048,
+     "f1": 0.0044994375703037125
+    },
+    "broadband/shifted": {
+     "tp": 11,
+     "fp": 4466,
+     "fn": 846,
+     "precision": 0.002457002457002457,
+     "recall": 0.012835472578763127,
+     "f1": 0.004124484439445069
+    },
+    "broadband/human": {
+     "tp": 11,
+     "fp": 3867,
+     "fn": 741,
+     "precision": 0.0028365136668385767,
+     "recall": 0.014627659574468085,
+     "f1": 0.004751619870410367
+    }
+   },
+   "dog_mean_f1": {
+    "band/primary": 0.003984576027064824,
+    "band/shifted": 0.0014760839466029622,
+    "band/human": 0.004520980188102781,
+    "broadband/primary": 0.003757367850430515,
+    "broadband/shifted": 0.0038726405642321824,
+    "broadband/human": 0.004309530247142197
+   },
+   "per_dog": [
+    {
+     "dog": 1,
+     "sessions": 1,
+     "pants": 122,
+     "band_tp": 0,
+     "broadband_tp": 0,
+     "band_f1": 0.0,
+     "broadband_f1": 0.0
+    },
+    {
+     "dog": 2,
+     "sessions": 3,
+     "pants": 122,
+     "band_tp": 9,
+     "broadband_tp": 5,
+     "band_f1": 0.018163471241170535,
+     "broadband_f1": 0.011947431302270013
+    },
+    {
+     "dog": 3,
+     "sessions": 2,
+     "pants": 110,
+     "band_tp": 0,
+     "broadband_tp": 1,
+     "band_f1": 0.0,
+     "broadband_f1": 0.00449438202247191
+    },
+    {
+     "dog": 4,
+     "sessions": 2,
+     "pants": 97,
+     "band_tp": 3,
+     "broadband_tp": 1,
+     "band_f1": 0.01171875,
+     "broadband_f1": 0.004651162790697674
+    },
+    {
+     "dog": 5,
+     "sessions": 2,
+     "pants": 92,
+     "band_tp": 2,
+     "broadband_tp": 2,
+     "band_f1": 0.00558659217877095,
+     "broadband_f1": 0.006289308176100628
+    },
+    {
+     "dog": 6,
+     "sessions": 2,
+     "pants": 69,
+     "band_tp": 1,
+     "broadband_tp": 1,
+     "band_f1": 0.004149377593360996,
+     "broadband_f1": 0.004301075268817205
+    },
+    {
+     "dog": 7,
+     "sessions": 3,
+     "pants": 66,
+     "band_tp": 2,
+     "broadband_tp": 1,
+     "band_f1": 0.00819672131147541,
+     "broadband_f1": 0.005208333333333334
+    },
+    {
+     "dog": 8,
+     "sessions": 1,
+     "pants": 57,
+     "band_tp": 0,
+     "broadband_tp": 0,
+     "band_f1": 0.0,
+     "broadband_f1": 0.0
+    },
+    {
+     "dog": 9,
+     "sessions": 1,
+     "pants": 50,
+     "band_tp": 0,
+     "broadband_tp": 0,
+     "band_f1": 0.0,
+     "broadband_f1": 0.0
+    },
+    {
+     "dog": 10,
+     "sessions": 2,
+     "pants": 31,
+     "band_tp": 0,
+     "broadband_tp": 1,
+     "band_f1": 0.0,
+     "broadband_f1": 0.00819672131147541
+    },
+    {
+     "dog": 11,
+     "sessions": 2,
+     "pants": 30,
+     "band_tp": 0,
+     "broadband_tp": 0,
+     "band_f1": 0.0,
+     "broadband_f1": 0.0
+    },
+    {
+     "dog": 12,
+     "sessions": 1,
+     "pants": 11,
+     "band_tp": 0,
+     "broadband_tp": 0,
+     "band_f1": 0.0,
+     "broadband_f1": 0.0
+    }
+   ]
+  }
+ },
+ "primary": {
+  "mean_paired_f1_gain": 0.00022720817663430976,
+  "interval_95": [
+   -0.0017517249132118513,
+   0.00321259810589941
+  ],
+  "resamples": 10000,
+  "test_dates": 7,
+  "human_excluded_gain": 0.00021144994096058446,
+  "drop": {
+   "largest_dog": -0.00034895418192888055,
+   "largest_date": 0.0007923596139413306,
+   "dogs_dropped": 2,
+   "dates_dropped": 1
+  },
+  "band_dog_mean_f1": 0.003984576027064824,
+  "band_shifted_dog_mean_f1": 0.0014760839466029622,
+  "verdict": "inconclusive"
+ },
+ "replay": {
+  "allocation": {
+   "development": [
+    2,
+    141
+   ],
+   "validation": [
+    3,
+    296
+   ],
+   "test": [
+    12,
+    857
+   ]
+  },
+  "expected_allocation": {
+   "development": [
+    2,
+    141
+   ],
+   "validation": [
+    3,
+    296
+   ],
+   "test": [
+    12,
+    857
+   ]
+  },
+  "test_tp": {
+   "band": 17,
+   "broadband": 12
+  },
+  "published_test_tp": {
+   "band": 17,
+   "broadband": 12
+  },
+  "agreement": "reproduced"
+ },
+ "cpu_seconds": 18.3
+}

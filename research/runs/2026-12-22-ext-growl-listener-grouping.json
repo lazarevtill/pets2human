@@ -1,0 +1,349 @@
+{
+ "exploratory_after_scoring": {
+  "B_dogs_only": [
+   0.5293497839141779,
+   0.7148225308641974
+  ],
+  "B_listeners_only": [
+   0.5209135786088911,
+   0.7190737474331224
+  ],
+  "confusion_situation_by_answer": {
+   "FG": {
+    "FG": 47,
+    "PL": 10,
+    "TS": 23
+   },
+   "PL": {
+    "FG": 8,
+    "PL": 65,
+    "TS": 7
+   },
+   "TS": {
+    "FG": 31,
+    "PL": 9,
+    "TS": 40
+   }
+  },
+  "draws": 5000,
+  "seed": 20261222
+ },
+ "listener_evidence": {
+  "counts": {
+   "agonistic_dogs": 12,
+   "answers": 240,
+   "answers_per_growl": [
+    9,
+    10,
+    11
+   ],
+   "dogs": 18,
+   "growls": 24,
+   "listeners": 40
+  },
+  "draws": 5000,
+  "leave_one_dog_out": {
+   "A": {
+    "at_or_below_chance": 0,
+    "max": 0.6532347282347283,
+    "min": 0.6183742183742184
+   },
+   "B": {
+    "at_or_below_chance": 0,
+    "max": 0.6490401463615749,
+    "min": 0.5971552257266544
+   }
+  },
+  "per_growl": {
+   "a1": {
+    "answers": 10,
+    "correct": 6,
+    "dog": 1,
+    "situation": "FG"
+   },
+   "a2": {
+    "answers": 9,
+    "correct": 5,
+    "dog": 2,
+    "situation": "FG"
+   },
+   "a3": {
+    "answers": 11,
+    "correct": 6,
+    "dog": 3,
+    "situation": "FG"
+   },
+   "a4": {
+    "answers": 11,
+    "correct": 7,
+    "dog": 4,
+    "situation": "FG"
+   },
+   "a5": {
+    "answers": 9,
+    "correct": 6,
+    "dog": 5,
+    "situation": "FG"
+   },
+   "a6": {
+    "answers": 10,
+    "correct": 7,
+    "dog": 6,
+    "situation": "FG"
+   },
+   "a7": {
+    "answers": 10,
+    "correct": 3,
+    "dog": 7,
+    "situation": "FG"
+   },
+   "a8": {
+    "answers": 10,
+    "correct": 7,
+    "dog": 8,
+    "situation": "FG"
+   },
+   "b1": {
+    "answers": 10,
+    "correct": 1,
+    "dog": 1,
+    "situation": "TS"
+   },
+   "b2": {
+    "answers": 10,
+    "correct": 7,
+    "dog": 9,
+    "situation": "TS"
+   },
+   "b3": {
+    "answers": 11,
+    "correct": 6,
+    "dog": 10,
+    "situation": "TS"
+   },
+   "b4": {
+    "answers": 10,
+    "correct": 9,
+    "dog": 3,
+    "situation": "TS"
+   },
+   "b5": {
+    "answers": 9,
+    "correct": 5,
+    "dog": 11,
+    "situation": "TS"
+   },
+   "b6": {
+    "answers": 10,
+    "correct": 3,
+    "dog": 5,
+    "situation": "TS"
+   },
+   "b7": {
+    "answers": 9,
+    "correct": 5,
+    "dog": 6,
+    "situation": "TS"
+   },
+   "b8": {
+    "answers": 11,
+    "correct": 4,
+    "dog": 12,
+    "situation": "TS"
+   },
+   "c1": {
+    "answers": 10,
+    "correct": 5,
+    "dog": 13,
+    "situation": "PL"
+   },
+   "c2": {
+    "answers": 11,
+    "correct": 9,
+    "dog": 2,
+    "situation": "PL"
+   },
+   "c3": {
+    "answers": 10,
+    "correct": 10,
+    "dog": 14,
+    "situation": "PL"
+   },
+   "c4": {
+    "answers": 10,
+    "correct": 9,
+    "dog": 15,
+    "situation": "PL"
+   },
+   "c5": {
+    "answers": 10,
+    "correct": 9,
+    "dog": 16,
+    "situation": "PL"
+   },
+   "c6": {
+    "answers": 10,
+    "correct": 8,
+    "dog": 3,
+    "situation": "PL"
+   },
+   "c7": {
+    "answers": 10,
+    "correct": 7,
+    "dog": 17,
+    "situation": "PL"
+   },
+   "c8": {
+    "answers": 9,
+    "correct": 8,
+    "dog": 18,
+    "situation": "PL"
+   }
+  },
+  "point": {
+   "A": 0.6346380471380471,
+   "A_c": [
+    0.5880050505050505,
+    0.5025252525252524,
+    0.8133838383838383
+   ],
+   "B": 0.6204274891774892,
+   "D_c": [
+    0.3448232323232323,
+    0.31691919191919177,
+    0.6941287878787878
+   ],
+   "per_dog": 0.6293217260322523
+  },
+  "repeat": {
+   "agreement": 0.6,
+   "expected_from_answer_shares": 0.3359722222222222,
+   "listeners": 40
+  },
+  "reproduction": {
+   "answer_shares": {
+    "FG": 0.35833333333333334,
+    "PL": 0.35,
+    "TS": 0.2916666666666667
+   },
+   "pooled_accuracy": 0.6333333333333333,
+   "pooled_by_situation": {
+    "FG": 0.5875,
+    "PL": 0.8125,
+    "TS": 0.5
+   },
+   "pooled_correct": 152,
+   "printed": {
+    "FG": 0.6,
+    "PL": 0.81,
+    "TS": 0.5,
+    "overall": 0.63
+   }
+  },
+  "same_dog_fg_minus_ts": {
+   "1": 0.05714285714285705,
+   "3": 0.5666666666666667,
+   "5": 0.0,
+   "6": 0.25555555555555554
+  },
+  "seed": 20261222,
+  "two_stage": {
+   "A": {
+    "discarded_draws": 1,
+    "hi": 0.7475113705371642,
+    "lo": 0.5172222967361856
+   },
+   "A_c": {
+    "discarded_draws": 1,
+    "hi": [
+     0.772350305944056,
+     0.7300246212121213,
+     0.9566208964646465
+    ],
+    "lo": [
+     0.3942162004662005,
+     0.2753755411255412,
+     0.638888888888889
+    ]
+   },
+   "B": {
+    "discarded_draws": 0,
+    "hi": 0.7667162739407057,
+    "lo": 0.46557595953429287
+   },
+   "D_c": {
+    "discarded_draws": 1,
+    "hi": [
+     0.5724894704061373,
+     0.571128513461847,
+     0.8772611994486994
+    ],
+    "lo": [
+     0.10781490958236077,
+     0.05759223190229676,
+     0.4810603739018917
+    ]
+   },
+   "per_dog": {
+    "discarded_draws": 0,
+    "hi": 0.7814981725754753,
+    "lo": 0.46937664948355745
+   }
+  },
+  "width_sources": {
+   "answers_binomial_p_vs_one_third": 3.6518271263176675e-21,
+   "answers_wilson": [
+    0.5707115541361134,
+    0.6917540672128042
+   ],
+   "dogs_only_A": {
+    "discarded_draws": 1,
+    "hi": 0.6985571789321788,
+    "lo": 0.5648009058842391
+   },
+   "listeners_only_A": {
+    "discarded_draws": 0,
+    "hi": 0.7093109986078736,
+    "lo": 0.5614356390137641
+   }
+  }
+ },
+ "synthetic_calibration": {
+  "A1": {
+   "grouped_lower_bound_above_chance": 0.995,
+   "mean_pooled_accuracy": 0.6000833333333333,
+   "pooled_binomial_p_below_0.05_above_chance": 1.0
+  },
+  "N1": {
+   "grouped_lower_bound_above_chance": 0.0025,
+   "mean_pooled_accuracy": 0.33007291666666666,
+   "pooled_binomial_p_below_0.05_above_chance": 0.0175
+  },
+  "N2": {
+   "grouped_lower_bound_above_chance": 0.0075,
+   "mean_pooled_accuracy": 0.33158333333333334,
+   "pooled_binomial_p_below_0.05_above_chance": 0.1375
+  },
+  "N3": {
+   "grouped_lower_bound_above_chance": 0.0075,
+   "mean_pooled_accuracy": 0.3331145833333333,
+   "pooled_binomial_p_below_0.05_above_chance": 0.095
+  },
+  "guard_passed": true,
+  "settings": {
+   "datasets": 400,
+   "draws": 1000,
+   "seed": 20261222
+  }
+ },
+ "verdicts": {
+  "calibration_guard_passed": true,
+  "per_situation": {
+   "FG": "above chance",
+   "PL": "above chance",
+   "TS": "not above chance"
+  },
+  "primary": "supported",
+  "secondary": "falsifier met"
+ }
+}
