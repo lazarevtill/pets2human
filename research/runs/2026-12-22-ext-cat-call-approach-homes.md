@@ -2,7 +2,9 @@
 
 - Status: **blocked** for the assigned held-out question (part A unscored: the local training guard
   needs the user's approval). Part B, scored once: **no evidence** that call type changes approach
-  in these cats (p = 0.72); valence contrast **inconclusive** (+15 points, −1 to +31; Holm p = 0.18)
+  in these cats (p = 0.72); valence contrast **inconclusive** (positive 15 of 48 approached,
+  negative 10 of 47; the frozen home-weighted contrast is +15 points, −1 to +31; Holm p = 0.18).
+  Wording corrected after the independent check; see "Changes after independent check"
 - Species and scope: cats; one published playback study; 24 cats in 13 homes, 4 calls each
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code
   (Opus 5.5) acts as track owner's agent, data steward, analyst and first checker. An
@@ -231,7 +233,7 @@ Overall 25 of 95 trials (26%). By order position: 9, 4, 6 and 6 of about 24. By 
 | Test | Units | Result | p | Holm p |
 | --- | --- | --- | --- | --- |
 | **B1 call type, within cat, after order and day** | 95 trials, 24 cats | statistic 0.233 | 0.72 | 0.72 |
-| **B2 valence, positive minus negative** | 13 homes | +15.4 points (−0.6 to +30.6) | 0.090 | 0.18 |
+| **B2 valence, positive minus negative** | 13 homes | +15.4 points, home-weighted, after order and day (−0.6 to +30.6) | 0.090 | 0.18 |
 | Check: B1 unadjusted | 95 trials | statistic 0.258 | 0.72 | — |
 | Check: B1, cat out of sight under 60 s | 72 trials, 23 cats, 12 homes | statistic 0.235 | 0.75 | — |
 
@@ -239,10 +241,15 @@ Overall 25 of 95 trials (26%). By order position: 9, 4, 6 and 6 of about 24. By 
 
 - B1: no evidence that call type changes approach in these cats, beyond order and day. The
   forecast null holds. The check without adjustment and the check on visible cats agree.
-- B2: inconclusive. Positive calls were approached more often, the direction of the authors'
-  preregistered hypothesis H2. But the interval reaches just below zero and p is 0.09.
-- With this power (table above), neither result rules out effects of the simulated sizes. A hiss
-  that cuts the odds of approach to a quarter would be missed about half the time.
+- B2: inconclusive. Positive calls were approached more often: 15 of 48 (31%) against 10 of 47
+  (21%), about 10 points. That is the direction of the authors' preregistered hypothesis H2. The
+  frozen statistic, +15.4 points, is a mean over homes, so each one-cat home counts as much as a
+  four-cat home. Its interval reaches just below zero and p is 0.09.
+- With this power (table above), neither result rules out effects of the simulated sizes. The
+  observed approach rate is 26%. At the closest simulated rate (24%), a hiss that cuts the odds of
+  approach to a quarter is found 30% of the time, or 21% after Holm. It would be missed about 70
+  to 80% of the time. *(Corrected after the independent check; this line first said "about half
+  the time", which is the figure for a 48% approach rate.)*
 
 ### Challenges (exploratory, after scoring)
 
@@ -255,8 +262,8 @@ Overall 25 of 95 trials (26%). By order position: 9, 4, 6 and 6 of about 24. By 
 ## Conclusion
 
 In this playback study, the type of cat call played did not detectably change whether a cat came
-within 50 cm of the speaker, beyond order and test day. A valence difference of up to about 30
-points is still possible. This is an in-sample result about 24 cats and 12 recordings. It says
+within 50 cm of the speaker, beyond order and test day. A home-weighted valence difference of up
+to about 30 points is still possible. This is an in-sample result about 24 cats and 12 recordings. It says
 nothing about prediction in new homes, which part A was to test, and nothing about what a call
 means to a cat.
 
@@ -264,21 +271,67 @@ means to a cat.
 a readout of the call type it heard.
 
 **Evidence strength:** weak. One study, 24 cats, one trial per call per cat, low power, a
-coarse outcome and no held-out prediction. A same-data self-check only.
+coarse outcome and no held-out prediction. An independent checker reproduced every number with
+its own code on the same data; there is still no replication on new cats.
 
 **One next discriminating test.** Score part A once, as frozen, after the user approves model
 fitting. If it also finds nothing, a better test needs more cats from an existing study, not
 another analysis of these 24.
+
+## Changes after independent check (2026-12-22)
+
+An independent checker reviewed head `3bd76f2`
+([comment](https://github.com/lazarevtill/pets2human/pull/74#issuecomment-7938154909)). It
+reproduced the digests, the tests, the scoring output byte for byte and the power table. Its own
+pandas and numpy code agreed within Monte Carlo error. It found no sign of tuning on outcomes. It
+asked for four wording fixes. None changes a test, a number or a verdict. The frozen plan above
+"Results" is unchanged, including the two phrases discussed in 1 and 3.
+
+1. **Power was overstated.** The verdict said a hiss that cuts the odds to a quarter "would be
+   missed about half the time". At the observed approach rate (26%), the closest simulated row
+   (24%) finds it 30% of the time, or 21% after Holm. The verdict, the LOG row and the PR body
+   now say so. The plan's "found about half the time at best" stays as frozen. It is right only
+   as a best case, at a 48% approach rate.
+2. **"+15.4 points" now names its weighting.** B2's statistic is a mean over homes of each
+   cat's positive-minus-negative difference after order and day. Six one-cat homes count as much
+   as the two four-cat homes. The plain rates are 15 of 48 (31%) against 10 of 47 (21%), 10.0
+   points. *Exploratory, after the check:* with cats as units, after order and day, the mean is
+   also 10.0 points (24 cats); the checker got the same. The status line, results table, verdict,
+   conclusion, LOG and DISCOVERY_REVIEWS rows and the PR body now name the weighting or give the
+   plain rates. The frozen statistic, its interval, p and Holm p are unchanged.
+3. **The simulation is like the real design, not the same.** It has 11 two-cat homes and 2
+   one-cat homes, one test day and fully random order. The real study has homes of 4, 4, five of
+   2 and six of 1, three test days and unbalanced order (hiss came second only 3 times). The PR
+   body now says "a design like the real one". The plan's "with the real design" stays as frozen
+   and should be read that way. The power figures are therefore approximate. The simulation was
+   not rerun with the real home sizes.
+4. **One S79 ledger row.** Sister [PR #72](https://github.com/lazarevtill/pets2human/pull/72)
+   adds the same source ID with different text. This PR's S79 row now matches #72's row (head
+   `b9b8802`) word for word, except #72's closing note about this PR. That adds the article
+   licence (CC BY 4.0) and the credit to the second video coder, Jenna Yeisley, checked in the
+   article's acknowledgements ([PMC13218337](https://pmc.ncbi.nlm.nih.gov/articles/PMC13218337)).
+   Whichever PR merges second keeps one S79 row. Both use-log rows stay.
+
+**Rerun on 2026-12-22.** Archive SHA-1 and CSV SHA-256 values match. All 155 unit tests pass. The part B
+scoring output is byte-identical to the committed [JSON](2026-12-22-ext-cat-call-approach-homes.json)
+(SHA-256 `8736f9dc…74d7`). The harness, tests and JSON are unchanged. The exploratory cat-unit
+figure came from a private script that imports the harness and prints aggregates only.
+
+**Status after the check:** still draft. Part A, the assigned primary, is unscored. Exact missing
+input: the user's ml-pipeline gate approval for this frozen plan, recorded in
+`ml_pipeline/PIPELINE.md`, or the user runs part A once as frozen.
 
 ## Handoffs and track record
 
 - Track: B01, recipient response. Parent: [recipient response](../../theories/current/recipient-response.md).
   Plan commit: `e0d8df4`. PR: [#74](https://github.com/lazarevtill/pets2human/pull/74), draft.
 - Track owner: @lazarevtill. Data steward, analyst and first checker: Claude Code (Opus 5.5),
-  one agent in all three roles. Checker: a separate agent, after the PR is opened.
+  one agent in all three roles. Independent checker: a separate agent, which reviewed head
+  `3bd76f2` on 2026-12-22 ([comment](https://github.com/lazarevtill/pets2human/pull/74#issuecomment-7938154909)).
 - Steward output: digests, terms, eligibility, the raw table comparison and the cause of its 71
   differences. Analyst output: the part B harness, simulation, tests and one scoring run.
   First check: the unit tests and the exploratory challenges above, by the same agent.
-- Unresolved: part A needs the user's model-fitting approval. No independent replay yet, and no
-  replication on new cats.
+  Independent check: digests, tests and scoring reproduced; its own code agrees within Monte
+  Carlo error; four wording fixes, made in the section above.
+- Unresolved: part A needs the user's model-fitting approval. No replication on new cats.
 - Records: [log](../../LOG.md), [sources](../../SOURCES.md), [discovery review](../../DISCOVERY_REVIEWS.md).
