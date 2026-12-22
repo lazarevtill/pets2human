@@ -203,7 +203,7 @@ handoffs section below has been filled in. The plan's role line still reads "che
 frozen; the check made after scoring is recorded under the handoffs.
 
 **Verdict under the frozen rule: the handles represent the recording background.** Across homes,
-a clip's handles picked its own recording's call-free audio over another home's in almost every
+a clip's handles picked quiet gaps from their own recording over another home's in almost every
 swap.
 
 | Measure | Units | Accuracy | 95% interval (home jackknife) | p (20,000 shuffles) |
@@ -215,6 +215,10 @@ swap.
 
 - p = 0.00005 is 1/20,001, the smallest value 20,000 shuffles can give. The shuffled accuracy
   averaged 0.499.
+- All p-values here shuffle the gap vectors across all eligible recordings, including across
+  homes. They test a global null. Treat the same-home accuracy as descriptive. A test that
+  kept homes fixed at the 0.5 s margin would have only 36 assignments (3! × 3!), so 0.0013
+  cannot be read as the p-value for discrimination conditional on home.
 - Leaving out one home moves the primary accuracy between 0.977 and 1.000. Every home scored
   0.97 or higher against the other homes. Within a home, the two homes scored 0.725 and 1.000.
 - **Eligibility matched the frozen count exactly:** 149 clips located in the 30 recordings;
@@ -262,7 +266,7 @@ swap.
 ## Conclusion
 
 In 5 CatMeows homes, the 0.4 s handles carry the background of their own uncut recording: they
-match that recording's call-free audio over another home's 98.5% of the time (95% interval 93.8%
+match that recording's quiet gaps over another home's 98.5% of the time (95% interval 93.8%
 to 100%). This holds without the level coefficient. For the earlier work:
 
 - **C01 (#1) and #26:** their background arm does carry recording and home background, so it is a
@@ -271,8 +275,8 @@ to 100%). This holds without the level coefficient. For the earlier work:
   the handles carry *situation*; [PR #32](https://github.com/lazarevtill/pets2human/pull/32) asks that.
 - **T-9 (#9):** its handle arm matched cats across sessions at chance (0.505). Here, handles picked
   their own recording over another recording of the same home 86% of the time (2 homes, no
-  interval). That near-chance score is therefore not explained by handles that cannot see
-  background. It fits background that changes from recording to recording. This is limited support:
+  interval). T-9's near-chance score is compatible with background that changes between recordings.
+  We cannot rule out a weak control in T-9 because
   T-9's home and sessions were not tested directly.
 
 **For the translator:** the handle arm can stay as the background control between homes.
@@ -284,7 +288,8 @@ recording, and recordings must stay grouped in every split. Nothing here says wh
 - 5 homes, 9 recordings and 40 clips, mostly isolation. Only 2 homes give a within-home estimate.
 - The margin and piece length were changed from the editor's rule before any feature was computed,
   because that rule left one home. The 0.25 s margin gives the same answer.
-- The gap pieces are quiet stretches between calls. They do not represent people or movement.
+- The gap rule excludes located clips and loud frames. It does not verify that quiet calls,
+  movement or other sounds are absent.
 - 43% of in-recording handles are not exact copies, for an unknown reason: median r 0.988, but
   the lowest tenth falls below about 0.79 (exploratory).
 - A new question on spent recordings (T-8 used them), not fresh data. No human has checked the code
