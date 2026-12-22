@@ -1,8 +1,9 @@
 # Run: are the dog play sounds the reviewer relabelled acoustically intermediate?
 
-- Status: **blocked before scoring** by the local training guard (frozen plan `036d967`; nothing scored,
-  no feature computed, no model fitted). See [Blocker](#blocker--2026-12-22). Two dated pre-scoring
-  amendments change the WAV reader and the sample scale; see
+- Status: **inconclusive** under the frozen rule; see [Result](#result--2026-12-22). Matched AUC 0.592
+  (0.479 to 0.642), positive control passed. Frozen plan `036d967`, scored once at harness commit
+  `fba2720`. Scoring was first blocked by the local training guard ([Blocker](#blocker--2026-12-22)).
+  Two dated pre-scoring amendments change the WAV reader and the sample scale; see
   [Amendment 2](#amendment-2--2026-12-22-after-the-independent-check-before-scoring)
 - Species and scope: dogs; S02 only; young dogs playing with a familiar person in one laboratory
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5)
@@ -223,14 +224,124 @@ diff pairs.json research/runs/2026-12-22-d01-relabel-intermediate-pairs.json
 A refit interval or a coverage floor would change the frozen decision, so neither was added. A reader
 should weigh both.
 
+## Delay note · 2026-12-22
+
+Scoring was delayed because the local ml-pipeline training guard refused the orchestrator's first override
+wording (its negation filter read "waiting" in "without waiting" as "not approved"). That was an error in the
+wording supplied to the first runner, not in this plan. The plan text above is unchanged. A second runner
+agent resumed the PR on 2026-12-22 with override lines the guard accepts, as the user decided for this
+fully automatic run. It wrote the harness, committed it (`fba2720`) and only then scored, once.
+
+## Result · 2026-12-22
+
+**Verdict: inconclusive** under the frozen rule. The matched AUC interval includes 0.5, and its upper bound
+is above 0.6. So the test neither supports the claim that relabelled sounds are acoustically intermediate
+nor favours annotator inconsistency. The positive control passed, so this is not an insensitive model.
+
+Harness `experiments/d01_relabel_entropy.py` at commit `fba2720`, one run, 2 processes, 66 s wall time.
+Aggregate output: [2026-12-22-d01-relabel-intermediate.json](2026-12-22-d01-relabel-intermediate.json)
+(SHA-256 `b12ea8e0…dc2ac2b7`). Its pairing counts equal the frozen ones (1,554 pairs, 234 relabelled,
+13 qualifying dogs on 9 dates, 225 of their relabels); the harness refuses to score otherwise.
+
+| Quantity (relabelled vs agreed entropy) | Point | 95% date-bootstrap interval |
+| --- | ---: | --- |
+| **Matched AUC (decision)**: dog × duration quintile × level quintile | **0.592** | **0.479 to 0.642** |
+| Within-dog AUC, unmatched, mean of 13 dogs | 0.537 | 0.485 to 0.600 |
+| Class-stratified AUC: dog × reviewed class | 0.542 | 0.458 to 0.599 |
+| Matched AUC without events touching a human voice | 0.601 | 0.490 to 0.658 |
+| Matched AUC, each of the 9 dates left out | 0.555 to 0.616 (range) | |
+
+- **Positive control (frozen):** held-out balanced accuracy on agreed events 0.545 (0.481 to 0.595) over
+  11 dates; chance 0.25. Recall: Pant 0.72, Growl 0.70, Grunt 0.39, Other 0.37. Confusion on held-out
+  agreed events (rows true, columns predicted; Pant, Growl, Grunt, Other): Pant 622, 10, 23, 208;
+  Growl 2, 98, 31, 9; Grunt 6, 24, 28, 14; Other 100, 29, 25, 91.
+- **Dogs:** the 13 unmatched dog AUCs, sorted, without codes: 0.398, 0.400, 0.402, 0.440, 0.462, 0.535,
+  0.544, 0.557, 0.605, 0.634, 0.654, 0.664, 0.682. Five of 13 are below 0.5.
+- **Coverage of the decision quantity:** 103 strata hold both kinds of event. They cover 211 of the 225
+  relabelled events of qualifying dogs and 618 agreed events, 1,728 (relabelled, agreed) pairs. No bootstrap
+  draw was undefined.
+- **Other counts:** 8 events padded to 0.1 s; none runs past the end of its recording. Of the qualifying
+  dogs' events, 13 relabelled and 141 agreed touch a reviewed human voice.
+- **Reading note:** SciPy warned that two of the 30 WAVs hold a non-data chunk it skipped. The sample data
+  were read; the 30 headers had been checked before scoring (amendment 1).
+
+**Rivals.** Duration and level are handled by the decision quantity itself. Removing events under a human
+voice moves the estimate from 0.592 to 0.601, so a human voice does not explain it. Leaving out any one date
+keeps the estimate between 0.555 and 0.616.
+
+**Exploratory, decided after seeing the results (no test, no rule).** Stratifying by reviewed class instead of
+duration and level gives a lower estimate (0.542) than the matched AUC (0.592). Grunt is both poorly
+recalled (0.39) and the most often relabelled class: 28 of 100 Grunts, against 163 of 1,026 Pants, 33 of
+278 Others and 10 of 150 Growls. Part of any entropy difference may therefore come from which classes the
+reviewer relabels, not from relabelled events within a class. The two intervals overlap widely, and no
+frozen measure matched on class, duration and level together.
+
+**Limits.**
+
+- The interval keeps held-out predictions fixed and refits nothing; it is probably too narrow (PR #47).
+  A wider interval would leave the verdict inconclusive.
+- 13 dogs on 9 dates. The point estimate is just under the 0.6 bar and the interval is wide.
+- The layers are not independent: the reviewer corrected the first pass. A relabel is one person correcting
+  another, not two independent judgements.
+- *Other* pools seven sounds; C01's features stop at 3.8 kHz; the reviewer's edges are used for relabelled
+  events. One laboratory, young dogs, play only.
+- Entropy from a linear model is one operational meaning of "intermediate". These are vocal event labels:
+  nothing here says what any sound means or what a dog intends.
+
+**Conclusion.** On these 13 dogs, a classifier trained on agreed events is not clearly less certain about
+the events the reviewer relabelled than about agreed events matched on dog, length and loudness. Nor is it
+clearly no less certain. The question stays open; neither soft labels nor label cleaning is indicated by this
+test.
+
+**One next discriminating test.** Run this harness unchanged, except that reviewed class is added to the
+matching strata (dog × class × duration × level), on labels made independently of each other. Those could
+be the second expert's independent annotations named in PR #16's next step, if the authors share them,
+or new dogs. Freeze it before any audio is read. A matched AUC that stays near 0.59 with class held fixed
+would favour the intermediate account. One that falls to 0.5 would point to class mix and inconsistency.
+
+**Reproduce.** With `05` the metadata file, `tables` the unzipped file 04 and `03` the session-audio zip
+(SHA-256 pinned in the harness), all outside Git:
+
+```sh
+python -I experiments/d01_relabel_entropy.py 05 tables 03 > result.json
+diff result.json research/runs/2026-12-22-d01-relabel-intermediate.json
+python -I experiments/d01_relabel_pairs.py 05 tables > pairs.json
+diff pairs.json research/runs/2026-12-22-d01-relabel-intermediate-pairs.json
+python -m unittest tests.test_d01_relabel_entropy tests.test_d01_relabel_pairs
+```
+
+Needs NumPy, SciPy and scikit-learn (versions in the JSON). Synthetic tests check the entropy, the tie
+rule, the 0.1 s padding, the sample scale for 16-bit, 32-bit and stereo WAVs, the zero probability for a
+class missing from training, balanced accuracy and every branch of the frozen verdict. They check software,
+not dogs.
+
+**Sources and permission.** S02: Laura V. Cuaya, Paula Pérez-Fraga, Raúl Hernández-Pérez, Louisa Pillwax,
+Ines Waldecker, Csenge Reisinger, Tamás Faragó, Sasha Winkler, Ludwig Huber and Claus Lamm, *Dog play pant:
+An annotated dataset of dog vocalizations during dog-human social play*, Zenodo, 2026-10-30,
+[10.5281/zenodo.23806945](https://doi.org/10.5281/zenodo.23806945), collected at the BARKS Lab, Eötvös
+Loránd University, under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). That license permits
+analysis and adaptation with credit and a notice of changes; the record reports caregiver consent for
+sharing and reuse. Subset: files 03 (session audio), 04 (both annotation layers) and 05 (metadata), all
+30 sessions, checksums above. Actions, all local: the annotations were paired; the audio was read, channels
+averaged, scaled to 16-bit counts and resampled to 8 kHz. The 1,554 paired events were cut and summarized
+with C01's cepstra, and logistic models were fitted in memory. Changes are described in this record.
+Published: code, aggregate counts, scores, intervals, the confusion matrix and the sorted per-dog AUCs
+without codes. Not published: audio, features, predictions, models, file names, dog codes or names, and
+recording dates. No new recordings, animal interventions or playback. No gap remains for this use.
+
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: D01; parent
-  [PR #16](https://github.com/lazarevtill/pets2human/pull/16); plan `036d967`; draft
+  [PR #16](https://github.com/lazarevtill/pets2human/pull/16); plan `036d967`; harness `fba2720`;
   [PR #42](https://github.com/lazarevtill/pets2human/pull/42)
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill as owner, data
-  steward and analyst. Checker: a second Claude Code (Opus 5.5) agent checked head `fdd0797`. The check was
-  not blind: it read the plan, this record and the PR body
+  steward and analyst. Checker of the plan: a second Claude Code (Opus 5.5) agent checked head `fdd0797`.
+  The check was not blind: it read the plan, this record and the PR body. **Checker of the result: pending.**
+- Resumed scoring, 2026-12-22: a second runner agent, Claude Code (Opus 5.5) for @lazarevtill as owner,
+  data steward and analyst, verified that nothing had been scored, rechecked the MD5 values and the
+  label-only counts, wrote and committed the harness and its tests (`fba2720`), scored once, and added the
+  result, the delay note and the log rows. The same agent filled all three roles; there is no independent
+  replay of the score yet
 - Output from each role and unresolved responsibility: plan, data check and label counts; scoring blocked by
   the training guard (above). The checker found one major issue: the [−1, 1] sample scale would change
   C01's features. Amendment 2 fixes it. It also found five minor issues. The pairing code was not
@@ -238,10 +349,13 @@ should weigh both.
   amendment: pointers added. The PR body called the decision quantity a bootstrap mean and gave the wrong
   reason for `scipy.io.wavfile`: body corrected. The fixed-prediction interval and the missing coverage
   floor: stated as limits in amendment 2. LOG.md, SOURCES.md and DISCOVERY_REVIEWS.md have no rows yet:
-  acceptable for a blocked draft, but this PR must not be marked ready without them
+  acceptable for a blocked draft, but this PR must not be marked ready without them (added with the
+  result on 2026-12-22)
 - Independent replay or self-check: the checker rebuilt the label-only pairing with its own code from the
   plan text. Every count matched: 1,554 pairs, agreed and relabelled per class, the per-dog relabel counts,
   13 dogs on 9 dates, and 8 short events. It also confirmed the MD5 values of files 03 to 05, the WAV
-  headers (read from the stored zip), privacy of the diff, all test modules and the links. No scoring
-  replay exists, because nothing was scored
-- Links to contribution log, source-use row and proposed discovery impact: added with the result
+  headers (read from the stored zip), privacy of the diff, all test modules and the links. The score has
+  not been replayed: a checker can run the reproduce commands above and compare the JSON
+- Links to contribution log, source-use row and proposed discovery impact: [LOG.md](../../LOG.md),
+  [SOURCES.md use log](../../SOURCES.md#use-log) and [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md),
+  one row each for PR #42; proposed impact: no discovery changed
