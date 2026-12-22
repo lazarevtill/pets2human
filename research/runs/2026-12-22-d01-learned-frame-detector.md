@@ -6,8 +6,8 @@
 - Species and scope: dogs; S02 only; young dogs playing with their caregiver in one laboratory, room microphone
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5)
   is track owner, data steward and analyst; another Claude agent checked plan head `250038b`, not blind;
-  a second runner agent (Claude Code, Opus 5.5) implemented and scored it; result checker pending
-  (see [Handoffs](#handoffs-and-track-record))
+  a second runner agent (Claude Code, Opus 5.5) implemented and scored it; a second Claude agent (Opus 5.5)
+  checked result head `76913e3` on 2026-12-22, not blind (see [Handoffs](#handoffs-and-track-record))
 - Repository base `49cad9a7882c3c2ee8ba4e6ee66ad416f85c23daa8c9d1be866125520f946be7`, date 2026-12-22.
   Code ([`experiments/d01_learned_frames.py`](../../experiments/d01_learned_frames.py), tests in
   [`tests/test_d01_learned_frames.py`](../../tests/test_d01_learned_frames.py)) committed in `15cb075`
@@ -274,8 +274,10 @@ The reviewed layer holds 857 pants and 2,176 s of pant time in these 22 sessions
 - *Busy stretches share time by chance:* handled by the shifted-copy correction. It matters here: the broadband
   rule's raw shared-time F1 (0.220) is *below* its shifted copies (0.274). Loud frames in these sessions are, on
   average, less often inside reviewed pants than frames at random offsets.
-- *Recording-day signature:* leave one date out; the primary mean moved only between 0.093 and 0.126 when one date
-  was dropped, so no single date drives it.
+- *Recording-day signature:* every scored date was left out of its own fit, so each dog was scored by a model that
+  never saw its recording date; the gain held on these unseen dates (0.116, 0.076 to 0.183; 11 of 12 dogs higher).
+  A different rival, one date driving the mean, is answered by the leave-one-date-out range of the mean (0.093 to
+  0.126).
 - *The 20% budget caps both rules:* pants cover 45% to 50% of training frames, far more than the 20% budget. The
   p ≥ 0.5 rule proposed about as much time as was reviewed (2,190 s against 2,176 s) and its paired gain was similar
   (0.154). Its score above the shift was still only 0.077, so the budget alone does not explain the low scores.
@@ -302,7 +304,8 @@ not the method") but does not establish it, because a stronger model was not tri
 - Session length comes from decoded samples, not the metadata field used for the 0.56 reference.
 - The human-voice rival is not controlled. The detector is linear and small by design; the result says nothing about
   larger models.
-- No independent check of the result yet (checker pending).
+- The result check was by a second Claude agent of the same model, not blind and not an independent person;
+  maintainer review is still open.
 
 ### Next discriminating test
 
@@ -352,12 +355,14 @@ no terms gap is open. The source keeps its own license.
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill as owner, data steward and
   analyst. The plan was written by a first runner agent and the result produced by a second runner agent, both
   Claude Code (Opus 5.5). Plan checker: another Claude Code (Opus 5.5) agent, called "the second agent" in the plan notes;
-  same model, not an independent person and not blind (it read the plan, the blocker and the PR body). **Result checker: pending**
+  same model, not an independent person and not blind (it read the plan, the blocker and the PR body). Result checker:
+  a second Claude agent (Opus 5.5), same model and not blind, checked head
+  `76913e33c63d7d87f1e24c4c450be1f9a78bdccc665b351d9a4df398453399fa` on 2026-12-22 (below)
 - Output from each role and unresolved responsibility: steward: source and terms check, digests, admission and
   split recount (first runner), recheck of digests, environment and metadata counts (second runner). Analyst
   (second runner, 2026-12-22): harness and synthetic tests (`15cb075`), the single scoring pass and the
-  [Result](#result-2026-12-22). Plan checker: the check below. Unresolved: an independent check of the result
-  (maintainer review)
+  [Result](#result-2026-12-22). Plan and result checkers: the checks below. Unresolved: review by an independent
+  person (maintainer review)
 - Independent replay or self-check; separate fresh-data replication if any: the second agent checked head
   `250038b` on 2026-12-22. It confirmed:
   - The plan commit came before the blocker commit. The blocker changed only the status line, the Blocker
@@ -382,7 +387,28 @@ no terms gap is open. The source keeps its own license.
   Self-check of the result by the second runner (not independent): six synthetic tests pass, including one
   that matches the harness's broadband frame budget to D01's `masks()` and one that checks the frozen decision rule
   on boundary cases. The broadband 100 ms boundary F1 (0.0038) agrees with D01's published 0.004. No replay of the
-  reserved scoring was run, to keep the single scoring pass single
+  reserved scoring was run, to keep the single scoring pass single.
+
+  Result check: a second Claude agent (Opus 5.5) checked head
+  `76913e33c63d7d87f1e24c4c450be1f9a78bdccc665b351d9a4df398453399fa` on 2026-12-22, not blind (it read
+  this record, the PR body and the ledgers). It confirmed:
+  - Commit order: plan only in `9eb03c0`, then blocker, ledger rows, harness and tests (`15cb075`), then result.
+    The `## Plan` section is byte-identical to `9eb03c0`.
+  - The code follows every frozen step (frames, window, budget, features, midpoint labels, scaler and model
+    settings fitted on the other 10 dates only, D01's unchanged masks and scores, bootstrap seed, decision rule).
+    Nothing was tuned on the reserved data.
+  - Every number in this record, the PR, LOG.md and DISCOVERY_REVIEWS.md matches the JSON, and the verdict follows
+    the frozen rule.
+  - The diff holds no audio, file names, dog codes, dates, features, predictions or models.
+  - All 21 test modules exit OK under the shared runner (the new module skips there because SoundFile is
+    missing); the 6 new tests pass in the private environment; the link checker finds 0 broken links.
+  - Replay: it reran the harness once with `-I` and 2 threads on the private inputs (exit 0, 353 s, admission
+    passed, 7 folds). Its output matched the committed JSON except `runtime_s`.
+
+  It raised three minor wording issues, fixed in the follow-up commit without rescoring: the PR body said the
+  shared venv lacked scikit-learn (only SoundFile is missing); the DISCOVERY_REVIEWS.md row could be read as
+  ruling out the 0.15 gain; and the recording-day bullet under Controls cited the leave-one-date-out range
+  instead of the held-out-date design. It did not check #41's −0.108, which lives in another open PR
 - Links to contribution log, source-use row and proposed discovery impact: [LOG.md](../../LOG.md#contributions),
   [SOURCES.md](../../SOURCES.md#use-log) and [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md) rows for PR #44,
   updated in place with the result. No discovery changed: the verdict is inconclusive
