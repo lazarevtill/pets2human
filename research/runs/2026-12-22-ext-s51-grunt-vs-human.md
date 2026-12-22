@@ -1,6 +1,7 @@
 # Run: B01 · within the same dogs, do dog grunts draw more reactions than human calls?
 
-- Status: **proposed** (plan frozen in this commit; nothing scored)
+- Status: **inconclusive, falsifier met** (reanalysis, direction foreseeable; plan frozen in
+  `74e047b`, harness `6101b91`, scored once)
 - Species and scope: dogs as listeners. Reanalysis of one published playback table (S51).
   This project plays no sounds to animals.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. One Claude Code
@@ -207,19 +208,139 @@ python -m experiments.s51_grunt_vs_human SUPPLEMENT_DIR
 
 ## Results
 
-Pending. Scored once after the plan commit.
+Scored once from a clean export of `6101b91`, the harness committed after the plan.
+[Aggregate output](2026-12-22-ext-s51-grunt-vs-human.json). Everything above this heading is the
+frozen plan; only the status line has changed.
+
+**Verdict under the frozen rule: inconclusive, falsifier met.** Grunts drew a reaction after an
+unanswered noise somewhat more often than human calls did, but the interval contains 0. A
+within-dog advantage of grunts over human calls is not shown. PR #10's period-or-team rival stays open.
+
+Eligible trials, agreed codes. The primary outcome is the "no, then yes" column.
+
+| Test sound | Trials | Noise no, test no | **No, then yes** | Yes, then no | Yes, then yes |
+| --- | --- | --- | --- | --- | --- |
+| Dog grunt | 108 | 25 | **57** | 3 | 23 |
+| Human | 108 | 35 | **48** | 5 | 20 |
+| Chimpanzee | 108 | 37 | **42** | 9 | 20 |
+| Violin | 107 | 30 | **55** | 4 | 18 |
+
+| Quantity, per dog | Dogs | Difference | 95% interval | p |
+| --- | --- | --- | --- | --- |
+| **Grunt minus human (primary)** | 36 | **+0.083** | **−0.037 to +0.204** | **0.25** |
+| Chimpanzee minus human (control) | 36 | −0.056 | −0.194 to +0.074 | 0.51 |
+| Noise reaction before grunts minus before human calls (baseline) | 36 | +0.009 | −0.093 to +0.111 | 1.0 |
+
+Per-dog differences: −2/3 in 1 dog, −1/3 in 10, 0 in 10, +1/3 in 9, +2/3 in 6. Leaving out one
+dog at a time gives +0.067 to +0.105. The control interval contains 0, and the noise just before
+was reacted to equally often before both types.
+
+**Secondary checks** (Holm across seven; none can change the verdict):
+
+| Check | Dogs | Difference | 95% interval | p | Holm p |
+| --- | --- | --- | --- | --- | --- |
+| 1. Grunt minus mean of human and chimpanzee | 36 | +0.111 | +0.028 to +0.194 | 0.021 | 0.12 |
+| 2. Grunt minus violin | 36 | +0.009 | −0.120 to +0.130 | 1.0 | 1.0 |
+| 3. Block 1 only | 35 | +0.114 | −0.086 to +0.314 | 0.39 | 1.0 |
+| 4. Coder 1 alone | 36 | +0.056 | −0.046 to +0.157 | 0.41 | 1.0 |
+| 5. Coder 2 alone | 36 | +0.056 | −0.074 to +0.185 | 0.50 | 1.0 |
+| 6. Coder 3 alone | 36 | +0.037 | −0.111 to +0.185 | 0.71 | 1.0 |
+| 7. Only trials with no reaction to the noise | 34 | +0.176 | +0.049 to +0.304 | 0.017 | 0.12 |
+
+Every grunt-against-human version points the same way, by 4 to 18 points. None survives Holm
+correction. Each coder
+alone gives a smaller difference than the agreed code. Grunts and violin drew about equal reactions.
+
+**S30, descriptive only** ([PR #10's published counts](2026-12-21-dog-call-reactions.json);
+different dogs, one source per dog, outcome is the first move):
+
+| Source | S30: moved toward the speaker, of dogs that moved | S30: moved at all | S51: any agreed reaction to the test sound |
+| --- | --- | --- | --- |
+| Dog | 41 of 57 (72%) | 57 of 59 | 80 of 108 (74%) |
+| Human | 45 of 60 (75%), non-verbal calls | 60 of 61 | 68 of 108 (63%) |
+| Chimpanzee | 39 of 55 (71%) | 55 of 58 | 62 of 108 (57%) |
+
+The outcomes differ, so the columns are not comparable as numbers and are not pooled.
+
+### Self-check, same agent
+
+Not independent. The [self-check script](../../experiments/s51_grunt_vs_human_check/selfcheck.py)
+([output](2026-12-22-ext-s51-grunt-vs-human-selfcheck.json)) was written after scoring.
+
+- A second pairing route (the latest earlier `h2` of the same dog and type, not the row above)
+  finds the same 431 trials and the same counts.
+- Exact sign-flip p-values: primary 0.246, control 0.509, check 1 0.020, check 7 0.017. The
+  10,000-draw values above agree.
+
+### Exploratory checks, decided after scoring
+
+- **Reaction to the test sound alone**, ignoring the noise: grunt minus human +0.111
+  (0.000 to +0.222), p = 0.086. Grunt minus chimpanzee +0.167 (+0.083 to +0.250), p = 0.001.
+- **The authors' contrast on the probability scale**, (test minus noise) for one type minus the
+  same for another, per dog:
+
+| Contrast | Difference | 95% interval | 89% interval | p |
+| --- | --- | --- | --- | --- |
+| Grunt minus human | +0.102 | −0.028 to +0.231 | 0.000 to +0.204 | 0.17 |
+| Grunt minus chimpanzee | +0.194 | +0.093 to +0.296 | +0.111 to +0.278 | 0.002 |
+| Human minus chimpanzee | +0.093 | −0.065 to +0.250 | −0.037 to +0.222 | 0.32 |
+| Grunt minus violin | +0.019 | −0.120 to +0.148 | −0.093 to +0.130 | 0.90 |
+
+- **Comparison with the paper**, whose abstract was read only after scoring. The authors report
+  stronger dishabituation to dog vocalizations than to human or chimpanzee ones, no difference
+  between human and chimpanzee, and no advantage of vocal over non-vocal sounds. They used a
+  Bayesian model with a random intercept per dog and 89% intervals. This plain per-dog analysis
+  agrees on direction and on human against chimpanzee. Here grunts and violin drew about equal
+  reactions, in line with the paper's finding of no general vocal advantage. Grunts against
+  chimpanzee calls is clear here too, but only as an exploratory check. **Grunts against human
+  calls is not shown at 95%**; at 89% its lower limit is 0. The published grunt-over-human claim
+  depends on the narrower interval or the model. This qualifies it; it does not contradict it.
+
+### Conclusion and limits
+
+- **Evidence strength: weak.** For these recordings, the interval rules out a grunt advantage
+  above about 20 points and a human advantage above about 4 points. It does not decide between
+  no difference and a small grunt advantage.
+- One laboratory, one session per dog, 36 dogs with codes. Same group as S30.
+- The recording of each trial is unknown. Any difference belongs to these recordings.
+- Loudness, duration and familiarity of the sounds are not in the table.
+- Whether coders were blind to the sound type was not checked.
+- The checks with nominal p below 0.05 (1, 7 and the exploratory grunt-against-chimpanzee
+  contrast) are not confirmatory.
+- Percentile intervals from 36 dogs can be slightly narrow. The exact sign-flip p agrees with the
+  interval's verdict here.
+- A reaction is a yes or no mark. It says nothing about what a grunt means to the listener.
+
+**Planning figure, rough.** The per-dog differences have a spread of 0.38. With that spread, a
+gap of 8 points needs about 160 dogs for 80% power at p ≤ 0.05; a gap of 11 points needs about 90
+(normal approximation).
+
+### Next discriminating test
+
+Run this harness's rule, unchanged, on a second within-dog playback table where each dog hears dog
+and human vocalizations after a run of noise. Use about 160 dogs, and record which recording each
+trial used. No such table was found by [T-19](2026-12-21-dog-source-audit.md).
+
+### Deviations
+
+- The self-check and the exploratory checks were added after scoring.
+- The plan expected an interval about ±0.1 wide; it was ±0.12.
 
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: B01. Parents:
   [PR #10](https://github.com/lazarevtill/pets2human/pull/10) (S30 rival) and
-  [PR #19](https://github.com/lazarevtill/pets2human/pull/19) (S51 audit). Plan commit: this
-  commit. PR: to be opened as a draft.
+  [PR #19](https://github.com/lazarevtill/pets2human/pull/19) (S51 audit). Plan commit
+  `74e047b`. Harness commit `6101b91`. PR: [#62](https://github.com/lazarevtill/pets2human/pull/62).
 - Track owner / data steward / analyst / checker: @lazarevtill is accountable. One Claude Code
-  (Opus 5.5) agent performs the first four roles in sequence. An independent checker agent
-  replays the PR afterwards. Same model family, so blind spots may be shared.
-- Output from each role and unresolved responsibility: pending.
-- Independent replay or self-check: pending. A replay of one published table, not a replication
-  on new dogs.
+  (Opus 5.5) agent did the track owner, data steward, analyst and first-check roles in sequence.
+  An independent checker agent replays the PR afterwards. Same model family, so blind spots may
+  be shared.
+- Output from each role: steward, the source table, digests, licence and pairing rule above;
+  analyst, the harness, its tests and the scored output; first check, the self-check script and
+  output. Unresolved: the independent replay.
+- Independent replay or self-check: self-check only so far (second pairing route, exact p).
+  A replay of one published table, not a replication on new dogs.
 - Links: [log](../../LOG.md), [sources](../../SOURCES.md),
-  [discovery review](../../DISCOVERY_REVIEWS.md). Proposed discovery impact: pending.
+  [discovery review](../../DISCOVERY_REVIEWS.md). Proposed discovery impact: no discovery
+  changed; qualifies a published claim for these recordings.

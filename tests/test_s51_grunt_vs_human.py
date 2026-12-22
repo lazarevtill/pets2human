@@ -77,6 +77,26 @@ class Statistics(unittest.TestCase):
         self.assertIn("not specific", s.control_reading("supported within scope", {"ci95": [0.05, 0.2]}))
 
 
+class SelfCheck(unittest.TestCase):
+    def test_exact_sign_flip_matches_enumeration(self):
+        from itertools import product
+        from experiments.s51_grunt_vs_human_check import selfcheck as c
+        diffs = [1 / 3, 2 / 3, -1 / 3, 0.5, 0.0, 1 / 6]
+        total = abs(sum(diffs))
+        brute = sum(abs(sum(sg * d for sg, d in zip(signs, diffs))) >= total - 1e-9
+                    for signs in product((1, -1), repeat=len(diffs))) / 2 ** len(diffs)
+        self.assertAlmostEqual(c.exact_sign_flip(diffs), brute)
+        self.assertAlmostEqual(c.exact_sign_flip([1 / 3, 1 / 3]), 0.5)
+
+    def test_second_route_finds_the_same_trials(self):
+        from experiments.s51_grunt_vs_human_check import selfcheck as c
+        rows = [row("1", 1, "1", "h2", "dog", "0"), row("1", 2, "1", "TestSound", "dog", "1"),
+                row("1", 3, "1", "h2", "hum", "1"), row("1", 4, "2", "TestSound", "hum", "0"),
+                row("1", 5, "2", "h1", "chimp"), row("1", 6, "2", "TestSound", "chimp")]
+        key = lambda t: (t["dog"], t["type"], t["block"], t["aggr"])
+        self.assertEqual(sorted(map(key, c.second_route(rows))), sorted(map(key, s.trials(rows))))
+
+
 class Reader(unittest.TestCase):
     def test_reads_shared_and_inline_strings_and_drops_the_name_column(self):
         main = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"'
