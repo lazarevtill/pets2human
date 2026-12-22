@@ -3,7 +3,8 @@
 - Status: **scored once on 2026-12-22, supported within scope**;
   [plan](#plan-frozen-before-any-model-was-fitted) frozen at `8b81ce6`; scoring first blocked
   ([blocker](#blocker-2026-12-22-the-training-guard-refused-the-scoring-code)), then resumed and
-  scored at `7ef2b31` ([result](#result-2026-12-22-scored-once-after-the-resume)); checker pending
+  scored at `7ef2b31` ([result](#result-2026-12-22-scored-once-after-the-resume)); replayed
+  byte-identically by a second Claude agent, not blind ([check](#independent-check-2026-12-22))
 - Species and scope: dogs; DogSpeak only, the 2,520 clips and 126 dogs of
   [T-6](2026-12-21-dogspeak-split-inflation.md). Breed is dataset metadata used as a stand-in
   label for a translator's output. It is not a situation, a meaning or an intent
@@ -12,6 +13,9 @@
 - Repository commit, runtime version, date, command: this plan commit; Python 3.13, numpy
   2.3.5, scikit-learn 1.7.2; 2026-12-22;
   `python -I experiments/h3_threshold_promise.py DIR` (to be written after this commit)
+- Note added 2026-12-22, after scoring: since `7ef2b31` the command takes a step. The scored
+  command is `python -I experiments/h3_threshold_promise.py score DIR`; see
+  [Reproduce](#result-2026-12-22-scored-once-after-the-resume)
 - Dataset source, pinned version and permitted use: S01
   [DogSpeak](https://huggingface.co/datasets/ArlingtonCL2/DogSpeak_Dataset), revision
   `34c9047dcff6744700ce772d6acb313884ba8b14`, `metadata.csv` SHA-256
@@ -163,7 +167,8 @@ others. There the primary gap is 0.17 and the verdict is supported. With no shif
 
 The split design was counted once on the real clips
 ([output at `3dc30c6`](https://github.com/lazarevtill/pets2human/blob/3dc30c6cfcd3fcb1f1229297c5c60aad60837a1c6b536510807ede61445b6fac/research/runs/2026-12-22-h3-dogspeak-threshold-promise.json);
-the scoring output has since replaced that file; SHA-256
+the scoring output later replaced that file, so the same bytes are kept as
+[a separate file](2026-12-22-h3-dogspeak-threshold-promise-audit.json); SHA-256
 `27de0b0fa5fa029b02d1278d2334026dbd1ebc776c5912f377289de6e17cd9ad`). It is the same for any
 model, because the random draws do not depend on the fit:
 
@@ -232,9 +237,9 @@ the plan asks for one; parentheses give the range of the 20 per-draw means.
 | Threshold, median validation confidence | 0.487 (0.477–0.494) | 0.483 (0.472–0.494) |
 | Validation accuracy, all clips | 0.493 (0.478–0.509) | 0.420 (0.390–0.452) |
 | **Promise**: accuracy on answered validation clips | **0.608** (0.585–0.639) | **0.507** (0.478–0.546) |
-| **Delivered**: accuracy on answered test-dog clips | **0.519** [0.470, 0.565] | **0.506** [0.460, 0.549] |
-| Promise gap | 0.089 [0.044, 0.138] | 0.000 [−0.043, 0.046] |
-| Test-dog accuracy, no abstention | 0.428 [0.395, 0.462] | 0.419 [0.387, 0.452] |
+| **Delivered**: accuracy on answered test-dog clips | **0.519** [0.470, 0.565] (0.496–0.536) | **0.506** [0.460, 0.549] (0.482–0.524) |
+| Promise gap | 0.089 [0.044, 0.138] (0.066–0.132) | 0.000 [−0.043, 0.046] (−0.032 to 0.042) |
+| Test-dog accuracy, no abstention | 0.428 [0.395, 0.462] (0.414–0.441) | 0.419 [0.387, 0.452] (0.406–0.434) |
 | Answered minus all clips (H3 proper) | 0.091 [0.072, 0.108] | 0.087 [0.070, 0.102] |
 | Share of test clips answered (target 0.5) | 0.477 [0.454, 0.500] | 0.496 [0.473, 0.518] |
 | Coverage error, mean \|answered share − 0.5\| | 0.040 [0.038, 0.058] | 0.036 [0.038, 0.052] |
@@ -284,7 +289,8 @@ from the fit and the validation draw (b, note 1). Dog and recording channel are 
 in DogSpeak, so heard-dog overconfidence may be channel recognition, not voice (c). Some labels
 are wrong (d). Breed is fixed for each dog, so a model that recognizes a heard dog also knows its
 label. Labels that change within an animal may show a smaller or larger gap. Accuracy, not
-macro-F1, is the selective metric. No independent replay yet.
+macro-F1, is the selective metric. The [check](#independent-check-2026-12-22) replayed the
+computation on the same data; there is no fresh-data replication.
 
 **One next discriminating test.** Run the same frozen design on S03 CatMeows, with the recording
 situation (brushing, isolation, food) as the label and cats held out whole. This tests whether a
@@ -316,20 +322,58 @@ original code and synthetic tests. Not published: audio, features, file names, d
 predictions or models. **Gap:** the published sources do not document permission from the owners
 of the YouTube and TikTok videos the clips were cut from.
 
+## Independent check, 2026-12-22
+
+A second Claude agent (Claude Code, Opus 5.5), separate from both runners, checked head
+`17d867b2c4d25789d105f5d2eee2d140790fe4f6e44113a45ddb0882fd145058` on 2026-12-22 in a scratch worktree, since removed, and deleted its temporary
+outputs. It was **not blind**: it saw the committed results before replaying them.
+
+- *Order.* The plan commit `8b81ce6` adds only this record. Then come the no-model code
+  (`d91d36b`), the audit counts and blocker (`3dc30c6`), the scorer and per-arm Δ (`7ef2b31`,
+  committed 05:01:01 UTC, before the stated run) and the results (`17d867b`). Between the plan
+  commit and that head, the only change inside the plan is the Status line. Code and tests at
+  `7ef2b31` and at `17d867b` are identical.
+- *Privacy.* The 7 changed files hold code, synthetic tests, this record, aggregate JSON and
+  three ledger rows: no file names, dog IDs, audio, features, predictions or models.
+- *Design.* The code follows the frozen plan: fold seeds, R drawn before D in each fold, 4 of
+  20 clips per training dog for R, `round(0.2n)` dogs per breed for D, the median threshold
+  answered at or above, T-6's classifier and 10,000 within-breed dog resamples with the same
+  weights in every draw, fold and arm. The verdict function follows the frozen rule.
+- *Replay.* Python 3.13.13, numpy 2.3.5, scikit-learn 1.7.2, `metadata.csv` at the pinned
+  SHA-256, 3,344 clips. `audit` (8 s) gave output byte-identical to `3dc30c6` (SHA-256
+  `27de0b0f…cd9ad`); `score` (41 s) gave output byte-identical to the committed JSON (SHA-256
+  `89160ba9…c4ac`). The 7 synthetic tests again gave 0.17 (supported) and −0.01
+  (contradicted). Every number in this record, the PR body, LOG and DISCOVERY_REVIEWS matched
+  the JSON, and the verdict follows from the rule (0.0888 ≥ 0.05; lower end 0.0829 > 0).
+- *Found.* No blocker. Four minor issues, fixed on 2026-12-22 without rescoring or changing
+  code: per-draw ranges added to the result table for delivered accuracy, gap and forced
+  accuracy (plan item 3); a dated note under the header's stale command; the audit output kept
+  as a separate file; and this check recorded.
+- *Not checked.* Whether only one scoring run took place on the second runner's machine. This
+  rests on the record and the commit times.
+
+The checker is the same model as the analysts and was not blind. This is a replay of the
+computation and a review of the record, not a replication on new dogs.
+
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: T-56, parent
   [T-6](https://github.com/lazarevtill/pets2human/pull/6) and protocol H3; plan `8b81ce6`;
   [PR #56](https://github.com/lazarevtill/pets2human/pull/56)
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill as
-  owner, data steward and analyst; checker pending
+  owner, data steward and analyst; checker: a second Claude agent (Opus 5.5), separate from both
+  runners, which checked head `17d867b2c4d25789d105f5d2eee2d140790fe4f6e44113a45ddb0882fd145058` on 2026-12-22, not blind
 - Output from each role and unresolved responsibility: steward checked data presence, counts
   and terms; analyst froze the plan and wrote and tested the code that fits nothing. Scoring was
   blocked by the gate record. On 2026-12-22 a second runner agent, Claude Code (Opus 5.5) for
   @lazarevtill, acted as owner, data steward and analyst. It rechecked the data, added the scorer
-  (`7ef2b31`) and scored once. Open: an independent checker replay of `score` at `7ef2b31`
-- Independent replay or self-check: the in-run self-check and split assertions passed. No
-  independent replay yet
+  (`7ef2b31`) and scored once. The checker replayed `audit` and `score` and reviewed the record
+  ([check](#independent-check-2026-12-22)); its four minor record issues were fixed without
+  rescoring. Open: maintainer review and a fresh-data replication
+- Independent replay or self-check: the in-run self-check and split assertions passed. A second
+  Claude agent (Opus 5.5) checked head `17d867b2c4d25789d105f5d2eee2d140790fe4f6e44113a45ddb0882fd145058` on 2026-12-22, not blind. It replayed `audit` and
+  `score` with byte-identical output, reran the 7 synthetic tests, matched every reported number
+  to the JSON and found no blocker. No fresh-data replication
 - Links to contribution log, source-use row and proposed discovery impact:
   [log](../../LOG.md), [sources](../../SOURCES.md), [discovery review](../../DISCOVERY_REVIEWS.md)
   (no discovery about dogs; a methods result for protocol H3)
