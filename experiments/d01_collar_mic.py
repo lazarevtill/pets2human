@@ -4,6 +4,7 @@ Run from the repository root with D01's inputs (files 03, 04, 05, 07) in INPUTS:
 
   python -m experiments.d01_collar_mic fetch INPUTS M1DIR   # a new private folder; rerun resumes
   python -m experiments.d01_collar_mic score INPUTS M1DIR > result.json
+  python -m experiments.d01_collar_mic alignment INPUTS M1DIR   # exploratory, after scoring
 
 The plan is research/runs/2026-12-22-d01-collar-mic-pants.md. Output holds aggregates only.
 """
@@ -431,6 +432,43 @@ def score(inputs, m1dir):
     return {"admission": report, **summarize(dogs, days, alignment)}
 
 
+def onset(envelope):
+    """Rises of the log envelope: a common feature for synchronizing two microphones."""
+    level = np.log10(envelope + 1e-6)
+    return np.maximum(np.diff(level, prepend=level[0]), 0)
+
+
+ENVELOPES = {"linear (frozen)": lambda e: e, "log": lambda e: np.log10(e + 1e-6), "onset": onset}
+
+
+def alignment_check(inputs, m1dir):
+    """Exploratory, added after scoring: alignment only, no labels or detector output."""
+    splits, _ = audit(inputs)
+    by_dog = defaultdict(list)
+    for s in (s for group in splits.values() for s in group):
+        by_dog[s.dog].append(s)
+    found = defaultdict(list)
+    with zipfile.ZipFile(inputs / "03") as audio:
+        for dog in dog_order(read_rows(inputs))[:MAX_DOGS]:
+            collar, _ = sf.read(m1dir / f"P-{dog:02d}-M1.wav", dtype="float32", always_2d=True)
+            collar = rms(np.ascontiguousarray(collar[:, 0]), FRAME)
+            for s in by_dog[dog]:
+                room = rms(decode(audio, s.wav), FRAME)
+                for name, feature in ENVELOPES.items():
+                    lag, ratio, ok = align(feature(collar), feature(room))
+                    cover = (min(len(room), len(collar) - lag) - max(0, -lag)) / len(room)
+                    found[name].append((dog, lag, min(ratio, 1e9), ok and cover >= MIN_COVER))
+    out = {}
+    for name, rows in found.items():
+        same = [abs(r[1] - o[1]) <= 1 for r, o in zip(rows, found["onset"])]
+        out[name] = dict(sessions_accepted=sum(r[3] for r in rows),
+                         dogs_with_all_sessions_accepted=len({r[0] for r in rows}) - len({r[0] for r in rows if not r[3]}),
+                         median_peak_ratio=float(np.median([r[2] for r in rows])),
+                         lag_within_one_frame_of_onset=sum(same),
+                         accepted_and_within_one_frame_of_onset=sum(a and r[3] for a, r in zip(same, rows)))
+    return dict(sessions=len(found["onset"]), **out)
+
+
 def rounded(value):
     if isinstance(value, dict):
         return {k: rounded(v) for k, v in value.items()}
@@ -441,12 +479,14 @@ def rounded(value):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("fetch", "score"))
+    parser.add_argument("command", choices=("fetch", "score", "alignment"))
     parser.add_argument("inputs", type=Path, help="directory with D01 files 03, 04, 05, 07")
     parser.add_argument("m1dir", type=Path, help="private folder for the collar WAVs")
     args = parser.parse_args()
     if args.command == "fetch":
         fetch(args.inputs, args.m1dir)
+    elif args.command == "alignment":
+        print(json.dumps(rounded(alignment_check(args.inputs, args.m1dir)), indent=1))
     else:
         print(json.dumps(rounded(score(args.inputs, args.m1dir)), indent=1, allow_nan=False))
 

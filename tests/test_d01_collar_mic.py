@@ -63,6 +63,9 @@ class CollarMic(unittest.TestCase):
         lag, ratio, ok = cm.align(rng.exponential(size=3000), rng.exponential(size=1200))
         self.assertFalse(ok)
 
+    def test_onset_envelope_keeps_only_rises(self):
+        np.testing.assert_allclose(cm.onset(np.array([1.0, 10.0, 1.0, 100.0])), [0, 1, 0, 2], atol=1e-5)
+
     def test_chance_corrected_score(self):
         self.assertEqual(cm.chance_score(np.array([[5, 0, 0], [1, 4, 4]])), 1.0)
         self.assertEqual(cm.chance_score(np.array([[1, 4, 4], [1, 4, 4]])), 0.0)
