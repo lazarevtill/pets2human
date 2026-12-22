@@ -5,7 +5,7 @@
 - Species and scope: cats; CatMeows 1.0.2 only; isolation in an unfamiliar place against the two
   situations recorded at home (brushing, waiting for food)
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
-  (Opus 5.5) acts as data steward and analyst; checker pending
+  (Opus 5.5) acts as data steward and analyst; checker: a second Claude agent, see the handoffs
 - Repository commit, runtime version, date, command: plan `a9d568a`, scored at `d7e3f58`; Python 3.13 with
   [pinned packages](../../experiments/c01_requirements.txt); 2026-12-22;
   `python -m experiments.c01_handles_room_control WAV_DIR` (written after the plan commit)
@@ -186,7 +186,8 @@ inconclusive result is the most likely outcome.
 
 Scored once from `d7e3f58`, in 9 seconds. [Aggregate output](2026-12-22-c01-handles-room-positive-control.json).
 Everything above this heading is the frozen plan; since freezing, only the status line, the commit
-and command notes and the power table (added before scoring, as the plan said) have changed.
+and command notes and the power table (added before scoring, as the plan said) have changed. In a
+cleanup after the check (2026-12-22), the checker note in the role line was changed from "checker pending".
 
 **Verdict under the frozen rule: handles insensitive to place.** Within a cat, across sessions, the
 0.4 s handles did not match isolation blocks to isolation blocks. The estimate was below chance,
@@ -197,7 +198,7 @@ the p-value far above 0.05 and the upper bound below 0.75.
 | **Handles (primary)** | **0.309** | **0.072 to 0.545** | **0.95** | 0.257 to 0.353 |
 | Meow core (secondary) | 0.518 | 0.217 to 0.819 | 0.48 | 0.449 to 0.592 |
 
-The null averaged 0.502 for both arms over 20,000 labelings. According to the power table,
+Over 20,000 labelings the null averaged 0.502 for the handles and 0.500 for the meow. According to the power table,
 a true accuracy of 0.68 or more leads to this verdict in at most 2.4% of synthetic studies.
 
 | Also reported (frozen; uncorrected) | Homes / cats / triplets | Handles | Meow |
@@ -236,7 +237,8 @@ The same agent recounted the primary handles estimate with a separate loop-based
 15 cats, 78 triplets, 0.30859 and 0.07243 to 0.54476, which match the run exactly. A unit test
 confirms that the fast shuffle (flipping outcomes) gives the same score as relabelling the clips
 and scoring again. Rerunning the scoring command after adding the exploratory code gave
-byte-identical output. No independent agent or human has checked this yet.
+byte-identical output. A second Claude agent later replayed the run, not blind (see the handoffs);
+no human has checked it.
 
 ### Exploratory, after scoring
 
@@ -249,7 +251,8 @@ Chosen after the result was known (`--exploratory`). These checks cannot change 
 | Handle peak level only (1 value) | 0.427 | 0.500 | 0.462 | 27% |
 
 - Weighting cats or triplets equally puts the handles at chance (0.46, 0.50), so the below-chance
-  frozen estimate reflects the small homes, not a reversed room signal. Below chance is not significant: 5.7% of
+  frozen estimate reflects the one-cat homes that scored below 0.5 (H3, H4 and H6 to H8), not a
+  consistent reversed room signal. Below chance is not significant: 5.7% of
   labelings score as low.
 - Level alone does not match place across sessions either, although isolation is quieter in 7 of 8
   homes. A likely reason, not measured here, is that level changes about as much between sessions
@@ -329,9 +332,17 @@ models. No external input other than S03 was used. No gap known.
   [PR #26](https://github.com/lazarevtill/pets2human/pull/26). Plan commit `a9d568a`; code and power
   table `d7e3f58`; [PR #32](https://github.com/lazarevtill/pets2human/pull/32).
 - Track owner: @lazarevtill. Data steward and analyst: Claude Code (Opus 5.5), one agent in both
-  roles. Checker: pending.
+  roles. Checker: a second Claude agent (Opus 5.5) checked head `7b61a50` on 2026-12-22, not blind (it read the PR): pass with minor issues. It reran the frozen score at the
+  head and from a git archive of `d7e3f58` (both equal to the committed JSON), `--exploratory` and
+  `--simulate 2000` (equal to the committed rows), all test modules and the link checker, and checked
+  commit order, privacy and the numbers in every record. Fixed in a cleanup the same day: the README's
+  C01 sentence (the control tested the same handle features with a within-cat distance, not C01's
+  classifier), the null means (0.502 and 0.500, not 0.502 for both), the PR body's account of which
+  homes pull the estimate below 0.5, and this checker note. Not checked by anyone: that the real data
+  were scored only once (this rests on the commit history).
 - Steward output: terms, pinned input, file-name recount. Analyst output: plan, harness, synthetic
   tests, power table, one score, exploratory checks, aggregate JSON.
-- Self-check by the same agent (above); no independent replay yet. No fresh-data replication.
+- Self-check by the same agent (above) and the non-blind replay by a second Claude agent; no blind or
+  human check. No fresh-data replication.
 - Records: [log](../../LOG.md), [sources](../../SOURCES.md), [discovery review](../../DISCOVERY_REVIEWS.md).
   Proposed discovery impact: qualifies the T-9 finding's background comparison; README and theory text qualified.
