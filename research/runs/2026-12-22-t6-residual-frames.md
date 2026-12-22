@@ -274,7 +274,7 @@ for this arm is printed by the shared code only; the plan applies no rule to it.
   the confusion pattern alone cannot separate size from shared channel habits.
 
 **What this does and does not show.** On DogSpeak, much of the breed information a cepstral model uses
-on unheard dogs is also present in the parts of the clip quieter than 30 dB below the bark. A breed
+on unheard dogs is also present in frames at least 30 dB below the clip's peak frame level. A breed
 model's score on this dataset is therefore not, by itself, evidence that it reads breed from the bark. It does not
 show what the quiet frames contain: channel and leaked bark both remain. Breed is dataset metadata.
 Nothing here concerns situation, meaning or feeling, and nothing here is a translation.
@@ -318,8 +318,9 @@ revision and runtime added at the top.
   Handoffs). Both replays reuse this code on the same clips; neither is an independent implementation.
 
 **Next discriminating test.** Split each clip's quiet frames into those before the first near-peak
-frame (lead-in) and those after the last (tail). Reverberation and decaying bark energy can leak only
-into the tail, while a channel signature should be in both. If lead-in frames predict breed about as
+frame (lead-in) and those after the last (tail). The tail may capture more decay from the loud
+call. A lead-in could still include earlier calls, quiet onsets or processing artifacts. A channel
+signature could occur in both. If lead-in frames predict breed about as
 well as tail frames, the channel explanation gains. If lead-in frames stay at chance while tail frames
 carry the signal, leakage gains. The eligibility of lead-in frames must be counted and frozen first.
 
