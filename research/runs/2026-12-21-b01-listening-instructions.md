@@ -27,7 +27,7 @@ piece,start,end,sure
 3,0.0,1.7,yes
 ```
 
-`piece` is the file number. A file with no voice gets one line with only its number, like piece 2 above, so that no file is skipped by mistake.
+`piece` is the file number. Keep all four columns. If there is no voice, write one line with the number and three commas, like `2,,,` above. Never combine that line with marks for the same file.
 
 ## How to listen
 

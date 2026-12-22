@@ -44,6 +44,17 @@ class ListeningPower(unittest.TestCase):
         for value, expected in zip(got, (.3, .3 - 2.447 * .21602 / 7 ** .5, .3 + 2.447 * .21602 / 7 ** .5)):
             self.assertAlmostEqual(value, expected, 4)
 
+    def test_pooled_gap_can_come_entirely_from_session_mix(self):
+        # Every date has both sessions. Within each, containment is the same during and outside.
+        a, b = (10, 40, 1, 4), (4, 4, 40, 40)
+        for session in (a, b):
+            self.assertEqual(power.main_number([session] * 7)[0], 0)
+        pooled = power.main_number([[x + y for x, y in zip(a, b)]] * 7)
+        for value in pooled:
+            self.assertAlmostEqual(value, 1 - 14 / 41)
+        # This tests the numerical rule alone, assuming perfect calibration.
+        self.assertEqual(power.verdict(*pooled, 1, 1 / 3), "supported")
+
     def test_verdict_rule(self):
         self.assertEqual(power.verdict(.10, .01, .30, 1, 1 / 3), "contradicted")  # above zero, but too small
         self.assertEqual(power.verdict(.10, .01, .30, .9, 1 / 3), "inconclusive")  # listeners lose too much themselves

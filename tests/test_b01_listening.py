@@ -257,9 +257,8 @@ class Rules(unittest.TestCase):
                             number = numbers[name][piece - 1]
                             key.writerow([name, number, "main", f"s{i}", first, core, core + 200, "", "", "", "",
                                           22 * RATE, RATE, piece, ""])
-                            rows.append(f"{number},,,")
                             rows += [f"{number},{s - first / 10},{e - first / 10},{'no' if (name, s) in unsure else 'yes'}"
-                                     for s, e, c in marks if c == core]
+                                     for s, e, c in marks if c == core] or [f"{number},,,"]
                     for piece, p in enumerate(placements, 15):
                         number, start = numbers[name][piece - 1], p["at"]
                         key.writerow([name, number, "added", "s0", 0, 0, 200, start, start + 4, p["place"], 0,
@@ -278,6 +277,22 @@ class Rules(unittest.TestCase):
 
     def steps(self, *marks):
         return [(round(s * 10), round(e * 10)) for s, e, _ in marks]
+
+    def test_malformed_csv_cannot_silently_become_an_empty_piece(self):
+        key = {1: {"first": 0, "frames": 500, "rate": 500}}
+        header = "piece,start,end,sure"
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "marks.csv"
+            for columns, row in (("piece,start,end,start", "1,,,"),
+                                 (header, "1"), (header, "1,,,,0.1,0.5,yes"),
+                                 (header, "1,0.1,0.5,yes,extra"),
+                                 (header, "1,,,\n1,,,"), (header, "1,,,\n1,0.1,0.5,yes"),
+                                 (header, "1,0.1,0.5,yes\n1,,,")):
+                with self.subTest(columns=columns, row=row), self.assertRaises(ValueError):
+                    path.write_text(f"{columns}\n{row}\n")
+                    check.read_marks(path, key)
+            path.write_text(f"{header}\n1,0.1,0.5,yes\n1,0.7,1.0,no\n", encoding="utf-8-sig")
+            self.assertEqual(check.read_marks(path, key)[1], [(0.1, 0.5, True), (0.7, 1.0, False)])
 
     def test_repeated_coordinates_do_not_reuse_listener_b_marks(self):
         marks = [self.PANT, self.OUT]
@@ -329,6 +344,18 @@ class Rules(unittest.TestCase):
 
 
 class Parts(unittest.TestCase):
+    def test_session_mix_diagnostic_excludes_unpaired_sessions(self):
+        sessions, voices = [], {}
+        for day in range(7):
+            for i, (a, b, c, d) in enumerate([(10, 40, 1, 4), (4, 4, 40, 40), (0, 0, 0, 0)]):
+                stem = (day, i)
+                voices[stem] = [(t, t + .2) for t in [*range(b), *range(50, 50 + d)]]
+                human = sum(1 << (10 * t) for t in [*range(a), *range(50, 50 + c)])
+                sessions.append({"day": day, "stem": stem, "human": human, "n": 1000})
+        result, _ = check.tally(sessions, voices, lambda s: (1 << 500) - 1, lambda s: -1 << 500)
+        self.assertEqual(result["main_number"][0], .6585)
+        self.assertEqual(result["session_diagnostic"], {"paired": 14, "omitted": 7, "outside_minus_during": 0})
+
     def test_runs_and_fits(self):
         self.assertEqual(list(check.runs(0b1110110)), [(1, 3), (4, 7)])
         self.assertEqual(check.fits((1 << 204) - (1 << 196), 3), [196, 197, 200, 201])  # never across a piece border

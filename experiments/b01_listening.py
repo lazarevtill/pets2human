@@ -213,12 +213,21 @@ def read_marks(path, key):
     """{piece number: [(start, end, sure)]} in session seconds. Every piece needs a row."""
     marks = {number: None for number in key}
     with open(path, encoding="utf-8-sig", newline="") as f:
-        for row in csv.DictReader(f):
+        rows = csv.DictReader(f, strict=True)
+        if rows.fieldnames != ["piece", "start", "end", "sure"]:
+            raise ValueError(f"{path.name}: expected piece,start,end,sure")
+        for row in rows:
+            if None in row or None in row.values():
+                raise ValueError(f"{path.name}: expected four fields at line {rows.line_num}")
             number = int(row["piece"])
             if number not in marks:
                 raise ValueError(f"{path.name}: unknown piece {number}")
-            marks[number] = marks[number] or []
-            if not (row["start"] or row["end"] or row["sure"]):
+            empty = not (row["start"] or row["end"] or row["sure"])
+            if marks[number] is not None and (empty or not marks[number]):
+                raise ValueError(f"{path.name}: empty row must stand alone for piece {number}")
+            if marks[number] is None:
+                marks[number] = []
+            if empty:
                 continue
             start, end = float(row["start"]), float(row["end"])
             # Use the exact rendered length, including the available margins on short end pieces.
@@ -252,7 +261,9 @@ def both(a, b):
 def tally(sessions, voices, during, outside):
     """main_number of the voices, split by where they start; None if it cannot be calculated."""
     dates = {s["day"]: [0, 0, 0, 0] for s in sessions}
+    paired = []
     for s in sessions:
+        counts = [0, 0, 0, 0]
         for start, end in voices[s["stem"]]:
             step = int(round(start * 10, 6))
             if step >= s["n"]:
@@ -260,8 +271,12 @@ def tally(sessions, voices, during, outside):
             place = 0 if during(s) >> step & 1 else 2 if outside(s) >> step & 1 else None
             if place is not None:
                 near = b01.audible([(max(0, start - .2), end + .2)], s["n"])
-                dates[s["day"]][place] += bool(near & s["human"])
-                dates[s["day"]][place + 1] += 1
+                counts[place] += bool(near & s["human"])
+                counts[place + 1] += 1
+        for i, value in enumerate(counts):
+            dates[s["day"]][i] += value
+        if counts[1] and counts[3]:
+            paired.append(counts[2] / counts[3] - counts[0] / counts[1])
     rows = list(dates.values())
     totals = [sum(column) for column in zip(*rows)]
     try:
@@ -269,7 +284,9 @@ def tally(sessions, voices, during, outside):
     except ZeroDivisionError:  # no voice in one of the places once a date is left out
         number = None
     return {"contained_during": totals[0], "voices_during": totals[1], "contained_outside": totals[2],
-            "voices_outside": totals[3], "main_number": number and [round(x, 4) for x in number]}, number
+            "voices_outside": totals[3], "main_number": number and [round(x, 4) for x in number],
+            "session_diagnostic": {"paired": len(paired), "omitted": len(sessions) - len(paired),
+                                   "outside_minus_during": round(sum(paired) / len(paired), 4) if paired else None}}, number
 
 
 def overlap(pairs):

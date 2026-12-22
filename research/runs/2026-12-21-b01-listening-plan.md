@@ -1,6 +1,6 @@
 # Plan: did the annotators miss human voices during dog sounds?
 
-- Status: **approved, waiting for listeners.** The maintainer approved the plan on 2026-12-22, at `f4a48fa`. The two amendments made since then, [below](#changes-since-the-plan-was-frozen),
+- Status: **approved, waiting for listeners.** The maintainer approved the plan on 2026-12-22, at `f4a48fa`. The amendments made since then, [below](#changes-since-the-plan-was-frozen),
   tighten scoring and fix clipping. It still needs two named listeners and the maintainer's approval to share pieces with them. No listening has started.
 - Species and scope: dogs and people in S02 play sessions; the 22 sessions of the 12 reserved dogs (80 labeled minutes, 7 recording dates)
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5) wrote the plan
@@ -118,7 +118,7 @@ human sounds that neither listener heard.
 Only if agreement passes, B01's calculation is repeated unchanged on these 22 sessions, once with the published human sounds and once with those both listeners marked.
 Both results are reported side by side as a reanalysis of dogs already used. **Neither can turn B01 into "supported".**
 
-- *Supported here:* B01's "no response found" rests on labels that miss voices, and needs new recordings with separate microphones.
+- *Supported here:* the published labels lack a larger share of listener marks during dog sounds in the pooled sample. Session mix could explain the difference. Check it before attributing the gap to masking.
 - *Contradicted here:* missed voices are not the main reason, though some may be missed. People waiting for the dog remains possible.
 - *Inconclusive here:* B01 keeps its open question.
 
@@ -238,6 +238,9 @@ The other two commands, `pieces` and `score`, are for the steward and the analys
 It gives the listeners numbered files in different orders and keeps the key apart. The private key records each
 piece's IDs, frame count and sample rate. The whole key must match the planned labels and order. A mark must start at or after zero
 and end within the piece. The scorer rejects invalid times and missing pieces before calculating any result.
+Use the four columns `piece,start,end,sure` in order. A no-voice row such as `2,,,` must stand alone for that piece.
+An independent synthetic check on 2026-12-22 found that short or overlong rows could silently count as silence.
+The reader now rejects them.
 It reports totals and the hashes of both mark files.
 
 ## Limits
@@ -245,10 +248,25 @@ It reports totals and the hashes of both mark files.
 - Voices too faint for both listeners stay invisible. Added voices show how often that happens only for voices the annotators could hear.
 - Both listeners could mistake the same dog sound for a voice. The pants rule reduces this but does not remove it.
 - Sessions are not equally loud. Their loudest 0.01% of samples ends between 0.03 and 0.45 of full scale, depending on each session's single loudest moment. Listeners hear less in
-  quiet sessions, in dog sounds and in quiet alike; the main number compares the two within the same sessions.
+  quiet sessions. The primary estimate pools voices across sessions, so the two conditions can weight sessions differently.
 - Closing 2-second gaps does not remove the labeling effect for longer voices.
 - One laboratory, 12 dogs. The 0.7 agreement limit and "half of the shortfall" are choices, fixed here before any mark exists.
 - The 50 and 33 points come from one count of 326 voices and are used as if exact. H is also used without its uncertainty; the 48 planned pairs give it an error of several points, and exclusions reduce the effective sample.
+
+### Session mix counterexample · 2026-12-22
+
+An independent Codex check used two invented sessions per date on seven dates. In session A, the labels
+contain 10 of 40 listener marks during dog sounds and 1 of 4 outside. In session B, they contain 4 of 4
+during and 40 of 40 outside. Within each session, the two shares are equal. Pooled by date, they are
+14/44 and 41/44. The main number is 1 − 14/41, or 65.9 points. Leaving out any date gives the same result.
+With H = 1 the numerical rule passes the support threshold. This [test](../../tests/test_b01_listening_power.py)
+uses invented counts only and does not test listener agreement or the pants rule.
+
+**Session diagnostic.** The scorer keeps the frozen primary and compares the two containment shares within
+each session with marks in both conditions. It reports the mean difference (outside minus during)
+with equal session weights and the number of sessions omitted. This absolute difference is distinct
+from the pooled relative shortfall. It cannot change the verdict. The example above gives zero
+within sessions. A synthetic replay also checks that sessions missing either condition are omitted.
 
 ## Next step
 
@@ -257,6 +275,6 @@ The maintainer finds two listeners and approves sharing pieces with them by name
 ## Handoffs and track record
 
 - Track: B01, [PR #25](https://github.com/lazarevtill/pets2human/pull/25). Parent: [B01 play sessions](2026-12-21-b01-play-human-response.md), [PR #7](https://github.com/lazarevtill/pets2human/pull/7)
-- Track owner, plan, simulation, technical run, clipping fix and listener instructions: Claude Code (Opus 5.5). Calibration amendment: Codex. Plan approval: @lazarevtill as maintainer.
+- Track owner, plan, simulation, technical run, clipping fix and listener instructions: Claude Code (Opus 5.5). Calibration amendment, independent synthetic review and CSV checks by Codex. Plan approval: @lazarevtill as maintainer.
   Data steward, listeners, analyst and checker: not assigned.
 - Shared records: [log](../../LOG.md), [sources](../../SOURCES.md), [discovery review](../../DISCOVERY_REVIEWS.md). Proposed discovery impact: none.
