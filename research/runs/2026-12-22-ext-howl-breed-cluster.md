@@ -191,6 +191,40 @@ distances. Only breed names and root distances were looked at.
   control 1 use closed-form least squares and the likelihood that step 1 already planned as own
   code. The guard does not flag them, and they do not train or evaluate a predictive model.
 
+## Amendment 2, after the gate failed (2026-12-22, exploratory only)
+
+**What happened.** The second run passed eligibility (204 rows, 68 dogs, 28 breeds, 13 with one
+dog). The reference gate failed for both candidates. The rebuilt Reply component has the published
+items (Howl 0.69, Bark-howl 0.81, Moan 0.65, Yelp 0.63 against 0.686, 0.799, 0.665, 0.668), but
+2 of 204 rows score at or below −1 (minimum −1.33 for A, −1.08 for B). So `(reply + 1)^-0.25` is
+undefined, and the published model cannot be refitted. Under the frozen rule the confirmatory test
+stops and the verdict is *inconclusive*.
+
+**A bug, and numbers we saw.** The script did not stop on the undefined values. pandas averaged
+each affected dog over its remaining parts, and the script went on to print a breed-cluster and a
+dog bootstrap, leave-one-breed-out values and the permutation p. Those numbers are void: they rest
+on a corrupted outcome. They are kept in the attempt log below because we saw them. Everything after
+this point is exploratory and not blind.
+
+**Diagnosis, exploratory.** Same 18 variables as Table 1. Oblimin from 200 random starts reaches one
+optimum, so the rotation is not the cause. Kaiser row normalization moves further from Table 1. The
+largest loading difference from Table 1 is 0.49, and the variance share of six components is 0.644,
+against 0.638 in Table 1. The public table therefore does not hold the exact data behind the
+published components.
+
+**Exploratory analyses, fixed before running them.** Same dog-level least squares, predictors,
+seed, draws, breed and dog bootstraps, leave-one-breed-out, 30-cluster sensitivity and breed
+permutation as the primary. Only the outcome changes, and it is reported for both outcomes whatever
+the result:
+
+- E1: the rebuilt Reply score (candidate A) without the transform, averaged over parts. The
+  notebook fits this form too (`rep_fin`). The paper's direction is **negative** on this scale.
+- E2: the summed time percentage of Howl, Bark-howl, Moan and Yelp, averaged over parts. It needs
+  no PCA. Paper's direction: negative.
+
+The script now stops if any outcome is missing. The verdict stays *inconclusive* whatever E1 and
+E2 show: they are not the published outcome and were chosen after the gate failed.
+
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: new track; ID and PR added
