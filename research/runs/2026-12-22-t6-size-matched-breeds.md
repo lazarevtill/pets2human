@@ -242,9 +242,9 @@ pitbull 25, dog AUC 0.851 (0.739 to 0.941), clip AUC 0.715; chihuahua 20 vs Germ
 **Verdict by the frozen rule: size-only contradicted.** The matched interval's lower end, 0.714, is above
 0.55 and p = 0.002 < 0.05. The positive control also separated (lower end 0.802 > 0.6), so the test could
 separate a pair whose standard sizes differ about tenfold; as Amendment 1 notes, that does not show size
-is the cause there, because channel style is confounded too. Within DogSpeak, the held-out breed signal T-6 found is not explained by
-breed-standard body size alone: two breeds whose standard weights overlap almost entirely are told apart
-on unheard dogs. The size-mismatched pair scored higher by 0.076, and the gap's interval (−0.077 to
+is the cause there, because channel style is confounded too. The two labels with overlapping standard weights
+separate on unheard dogs, contradicting the frozen chance prediction. Overlapping standards do not
+guarantee equal weight distributions, so actual body size remains a possible explanation. The size-mismatched pair scored higher by 0.076, and the gap's interval (−0.077 to
 0.230) includes zero, so this run cannot tell how the two pairs compare.
 
 **What this does not show.** It does not show that the voices differ. One dog is one channel, so channel
@@ -254,16 +254,20 @@ standards are not these dogs' weights. Breed is dataset metadata, not a situatio
 nothing here is a translation.
 
 **Uncertainty caveat** (stated in the pre-scoring notes). [#47](https://github.com/lazarevtill/pets2human/pull/47)
-reports that fixed-prediction dog-bootstrap intervals understate held-out uncertainty by about 1.4×.
+found that refitting widened a single-draw interval for five-breed macro-F1 by about 1.4×.
+Its width ratio has not been validated for this two-breed, 20-draw AUC.
 *Exploratory, computed after seeing the result:* widening the matched interval's lower half by 1.4× moves
 its lower end from 0.714 to about 0.663, still above 0.55. The shuffle p-value, which refits every model,
-does not depend on that interval. Only 1 of 1,000 shuffles reached 0.842.
+does not depend on that interval. Only 1 of 1,000 shuffles reached 0.842. Each shuffle used one fold
+draw, whereas the observed AUC averaged 20. The resulting p-value is approximate. The frozen plan
+assumed that this would be conservative, but the direction of the error is unknown.
 
 **Next discriminating test.** Score the same frozen husky-vs-pitbull split on recording background alone:
 frames of each clip with no dog sound (or recording descriptors such as noise floor, band limits and
 codec traces, as in [#49](https://github.com/lazarevtill/pets2human/pull/49)), with the same model, folds,
-dog resamples and shuffles. If background alone reaches a dog AUC near 0.84, channel style explains this
-separation; if it stays near 0.5, a sound-of-the-dog explanation (voice or call type) gains ground. Size
+dog resamples and shuffles, using equal numbers of draws for the observed and shuffled scores.
+If actual background reaches a dog AUC near 0.84, channel style could account for the separation.
+A result near 0.5 would leave open channel effects that depend on the call itself. Size
 matching on dogs with known weights from another source, T-6's open question, still needs new data.
 
 ## Reproduce

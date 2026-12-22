@@ -1,0 +1,142 @@
+{
+ "rows_in_table": 140,
+ "rows_eligible": 139,
+ "puppies": 35,
+ "litter_sizes": [
+  7,
+  7,
+  7,
+  6,
+  6,
+  1,
+  1
+ ],
+ "features": {
+  "acoustic": [
+   "average_dur_wh",
+   "mean_pitch_vr",
+   "std_deviation_vr",
+   "jitter_local",
+   "shimmer_local",
+   "mean_harmonics_to_noise",
+   "entropy_mean",
+   "prop_wh_nlp"
+  ],
+  "behaviour": [
+   "nbr_wh",
+   "dur_wh",
+   "lat_first_wh"
+  ],
+  "R1_added": [
+   "mean_intensity_dB"
+  ]
+ },
+ "seed": 20261222,
+ "null_draws": 1000,
+ "bootstrap_draws": 2000,
+ "arms": {
+  "primary_acoustic": {
+   "pairwise_accuracy": 0.9676,
+   "comparisons": 2346,
+   "ci95": [
+    0.9417,
+    0.9871
+   ],
+   "p": 0.001,
+   "null_mean": 0.5007,
+   "top1": 0.4604,
+   "top1_trials": 139,
+   "top1_chance": 0.0288,
+   "top1_p": 0.001
+  },
+  "C1_behaviour": {
+   "pairwise_accuracy": 0.7737,
+   "comparisons": 2346,
+   "ci95": [
+    0.6916,
+    0.8456
+   ],
+   "p": 0.001,
+   "null_mean": 0.5005,
+   "top1": 0.1655,
+   "top1_trials": 139,
+   "top1_chance": 0.0288,
+   "top1_p": 0.001
+  },
+  "C2_acoustic_after_behaviour": {
+   "pairwise_accuracy": 0.9348,
+   "comparisons": 2346,
+   "ci95": [
+    0.8971,
+    0.9671
+   ],
+   "p": 0.001,
+   "null_mean": 0.5004,
+   "top1": 0.3309,
+   "top1_trials": 139,
+   "top1_chance": 0.0288,
+   "top1_p": 0.001
+  },
+  "R1_with_intensity": {
+   "pairwise_accuracy": 0.9727,
+   "comparisons": 2346,
+   "ci95": [
+    0.9474,
+    0.9898
+   ],
+   "p": 0.001,
+   "null_mean": 0.5007,
+   "top1": 0.5036,
+   "top1_trials": 139,
+   "top1_chance": 0.0288,
+   "top1_p": 0.001
+  },
+  "R2_additive_removal": {
+   "pairwise_accuracy": 0.9842,
+   "comparisons": 2346,
+   "ci95": [
+    0.9697,
+    0.9956
+   ],
+   "p": 0.001,
+   "null_mean": 0.5007,
+   "top1": 0.5468,
+   "top1_trials": 139,
+   "top1_chance": 0.0288,
+   "top1_p": 0.001
+  }
+ },
+ "S2_within_litter": {
+  "pairwise_accuracy": 0.9373,
+  "pairs": 93,
+  "comparisons": 367,
+  "ci95": [
+   0.861,
+   0.9845
+  ],
+  "p_litter_day_shuffle": 0.001,
+  "null_mean": 0.5012
+ },
+ "S3_between_litter": {
+  "pairwise_accuracy": 0.9732,
+  "comparisons": 1979,
+  "ci95": [
+   0.9493,
+   0.9914
+  ]
+ },
+ "C1_acoustic_minus_behaviour": {
+  "difference": 0.1939,
+  "ci95": [
+   0.1213,
+   0.2709
+  ]
+ },
+ "per_fold_primary": {
+  "day_1": 0.9376,
+  "day_2": 0.9798,
+  "day_3": 0.9815,
+  "day_4": 0.9697
+ },
+ "verdict": "supported within scope"
+}
