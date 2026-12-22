@@ -1,6 +1,9 @@
 # Run: do people recognize growl context above chance when growls and dogs, not answers, are the unit?
 
-- Status: **proposed** (plan frozen in this commit; nothing scored)
+- Status: **supported within scope** for the overall claim; food guarding and play above chance,
+  threat not; the two agonistic situations are **not shown apart** once dogs and listeners are
+  resampled (falsifier met, borderline). Plan frozen in `cb422d4`, calibration committed in
+  `7f69179`, real answers scored once. Reanalysis of one study, not a new sample.
 - Species and scope: dog growls, judged by human listeners. One published listening study, reanalyzed.
   No sounds are played or fetched. This is a check of how a published claim was counted, and a human
   baseline for any growl "translator". It is not evidence about what dogs mean.
@@ -8,10 +11,9 @@
   acts as track owner, data steward, analyst and first checker in sequence. An independent checker
   agent reviews the PR afterwards.
 - Repository commit, runtime version, date, command: branch from `49cad9a`; Python 3.13, numpy 2.4.6,
-  scipy 1.17.1; 2026-12-22. Command, once the harness exists:
-  `python -m experiments.growl_listener_grouping XLSX DOCX --out research/runs/2026-12-22-ext-growl-listener-grouping.json`
+  scipy 1.17.1; 2026-12-22. Commands are under [Reproduction](#reproduction).
 - Dataset source, pinned version and permitted use: see [Source](#source). CC BY 4.0, analysis with credit.
-- Creator, collection and annotation credits: Tamás Faragó, Nikolett Takács, Ádám Miklósi and Péter
+- Creator, collection and annotation credits: Tamás Faragó, N. Takács, Ádám Miklósi and Péter
   Pongrácz, [Dog growls express various contextual and affective content for human listeners](https://doi.org/10.1098/rsos.170134),
   Royal Society Open Science 4:170134, 2017. Growls recorded and listener answers collected by the
   authors. Changes: answers reduced to aggregate accuracies.
@@ -188,19 +190,153 @@ Seed 20261222 for everything. Budget: under 10 minutes of CPU. The real data are
 the synthetic calibration is recorded. Any later change is labeled exploratory. If a design check fails,
 stop and report the failure without scoring.
 
-## Results
+## Synthetic calibration (2026-12-22, committed in `7f69179` before scoring)
 
-Not yet scored.
+Synthetic answers on the real design. Not evidence about listeners or dogs.
+
+| World | Grouped lower bound > 1/3 | Pooled binomial p < 0.05, above 1/3 | Mean pooled accuracy |
+| --- | --- | --- | --- |
+| N1, all answers random | 0.25% | 1.75% | 0.330 |
+| N2, each growl has its own pull, unrelated to situation | 0.75% | **13.75%** | 0.332 |
+| N3, each dog has its own pull, listeners have preferences | 0.75% | **9.5%** | 0.333 |
+| A1, true mean accuracy about 0.60 | 99.5% (power) | 100% | 0.600 |
+
+The guard passed. The grouped interval is conservative here (nominal 2.5% per side). The paper's
+pooled binomial test calls chance-level growls "recognized" 9.5% to 13.75% of the time when growls or
+dogs differ in how they sound.
+
+## Results (2026-12-22, scored once)
+
+**Design checks.** All passed: digests, 280 rows, 40 listeners x 7 positions, repeat = first growl,
+every sequence in Table S3, codes against Table S2, `correct` column. 240 eligible answers, 24 growls,
+18 dogs (12 with an agonistic growl), 9 to 11 answers per growl.
+
+**Reproduction of the paper.** Pooled accuracy 152 of 240 = 63.3% (printed 63%). Per situation: food
+guarding 58.75% (printed 60%; 47 of 80, so one answer apart — a 1.25-point mismatch, reported and not
+corrected), threatening 50.0% (printed 50%), play 81.25% (printed 81%). Exact binomial against 1/3,
+as in the paper: p = 3.7 x 10⁻²¹; Wilson 95% interval 0.571 to 0.692.
+
+**Primary.** A = **0.635**, two-stage 95% interval **0.517 to 0.748** (5,000 draws; 1 draw discarded
+because it held no growl of one situation). Lower bound above 1/3: **supported**. People named the
+recording situation of these growls above chance with growls, dogs and listeners as units.
+
+**Per situation** (uncorrected 95% intervals; check 1 = answer-preference control):
+
+| Situation | Growls (dogs) | A_c | 95% interval | D_c, check 1 | 95% interval | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| Food guarding | 8 (8) | 0.588 | 0.394 to 0.772 | 0.345 | 0.108 to 0.572 | above chance |
+| Threatening | 8 (8) | 0.503 | **0.275** to 0.730 | 0.317 | 0.058 to 0.571 | **not above chance** |
+| Play | 8 (8) | 0.813 | 0.639 to 0.957 | 0.694 | 0.481 to 0.877 | above chance |
+
+Threat growls drew the threat answer more often than other growls did (D above 0), but listeners gave
+that answer least often (29% of answers, against 36% food guarding and 35% play), so threat accuracy
+itself is not shown above 1/3.
+
+**Secondary.** B = **0.620**, two-stage 95% interval **0.466 to 0.767** (food guarding 0.70, threat
+0.54). Lower bound at or below 0.5: **falsifier met**. With dogs and listeners resampled, the data do
+not show food-guarding and threat growls told apart beyond the dog. They do not show the opposite
+either: the interval reaches 0.77. See the exploratory check below: this verdict is borderline.
+
+**Checks**
+
+| Check | Result |
+| --- | --- |
+| 2. Where the width comes from (A) | two-stage 0.517–0.748 (width 0.230); dogs only 0.565–0.699 (0.134); listeners only 0.561–0.709 (0.148); answers as independent, Wilson 0.571–0.692 (0.121). The grouped interval is 1.9 times the pooled one |
+| 3. Leave one dog out | A 0.618 to 0.653 over 18 drops; B 0.597 to 0.649 over 12 drops; no drop crosses chance. No single dog carries either point estimate |
+| 4. Same dog, two situations | share answered "food guarding", its food-guarding growl minus its threat growl: dog 1 +0.06, dog 3 +0.57, dog 5 0.00, dog 6 +0.26. Three of four positive, one zero. Four dogs; no test |
+| 5. Outline's per-dog mean | 0.629, 0.469 to 0.781 (two-stage); description only |
+| 6. Repeat consistency | 24 of 40 listeners (0.60) gave the same answer to the repeated growl; 0.34 expected from answer shares |
+| 7. Reproduction | see above; food guarding differs from the print by one answer |
+
+**Correction to the plan text (no rule changed).** The plan says any growl-blind rule scores exactly
+1/3 on A. That is exact only when every listener uses the same rule, such as the planned baseline of
+always giving the most common answer. When the rule differs between listeners, 1/3 holds on average;
+the synthetic world N3 covers that case. Found by the unit test before scoring.
+
+### Exploratory, decided after seeing the results
+
+- *B with one factor resampled.* The outline proposed a dog-only bootstrap for B; the frozen plan
+  resampled dogs and listeners. Dogs only: **0.529 to 0.715**. Listeners only: 0.521 to 0.719. Each
+  alone keeps the lower bound above 0.5; only both together reach 0.466. So the agonistic result
+  holds for these 40 listeners across these dogs, but not clearly for listeners in general. The
+  frozen verdict stands. The calibration shows the grouped interval is conservative, so this is a
+  borderline miss, not evidence of no separation. B itself was not calibrated.
+- *Pooled confusion* (rows: recording situation; columns: answer). Most errors are agonistic
+  swaps: 54 of 88 wrong answers.
+
+| Situation \ answer | Food guarding | Threatening | Play |
+| --- | --- | --- | --- |
+| Food guarding | 47 | 23 | 10 |
+| Threatening | 31 | 40 | 9 |
+| Play | 8 | 7 | 65 |
+
+## Conclusion
+
+The paper's overall claim survives proper counting: 40 people named the recording situation of 24
+growls from 18 dogs above chance (0.635, 0.517 to 0.748). Play growls carry most of it. Food guarding
+also clears chance; threat does not. Telling the two agonistic situations apart is borderline: it
+holds with dogs or listeners resampled alone, not with both. The forecast in the plan matched on every
+point. This is human naming of recording situations, not dog intent or meaning.
+
+**Evidence strength.** Moderate for the overall claim: the grouped interval is calibrated on this
+design and conservative, and no single dog carries it, but it is one study's 24 recordings
+reanalyzed. Weak for the agonistic pair: the verdict sits at the boundary and depends on resampling
+listeners.
+
+**Limits**
+
+- Same data as the paper; not a replication. One lab, 18 dogs, 40 young adult listeners
+  (age 26 ± 7), one listening session each.
+- Play growls differ in bout rhythm (Table S2: more, shorter growls). Listeners may name rhythm, not
+  situation. No acoustic model was fitted.
+- Each situation was recorded in one setting (food from a conspecific; a threatening stranger;
+  tug-of-war with the owner). Background sounds of those settings could cue listeners. Audio was not
+  checked.
+- Listeners could ask to hear a growl again, and each rated six other growls first.
+- Per-situation statements are uncorrected; B was not calibrated; the dog numbers in Table S2 are
+  taken as stable identities.
+- The listener table (Table S1) was not used; gender and dog ownership effects reported by the paper
+  were not rechecked.
+
+**One next discriminating test.** On recordings where every dog gives both a food-guarding and a
+threat growl, does the two-way accuracy B stay above 0.5 within dogs, with dogs and new listeners
+resampled? Here only four dogs gave both (three positive, one zero). That design separates situation
+from caller; it needs new recordings or a dataset with that structure.
+
+## Reproduction
+
+From the repository root, with the two supplement files in a folder `DATA` (digests above; the
+harness checks them):
+
+```sh
+python -m unittest tests.test_growl_listener_grouping
+python -m experiments.growl_listener_grouping DATA/rsos170134_si_003.xlsx DATA/rsos170134_si_002.docx --out OUT.json --simulate
+python -m experiments.growl_listener_grouping DATA/rsos170134_si_003.xlsx DATA/rsos170134_si_002.docx --out OUT.json
+python -m experiments.growl_listener_grouping DATA/rsos170134_si_003.xlsx DATA/rsos170134_si_002.docx --out OUT.json --exploratory
+```
+
+Runtime about 40 s for the calibration and a few seconds for the rest (numpy 2.4.6, scipy 1.17.1;
+[requirements](../../experiments/growl_listener_grouping_requirements.txt)). Output:
+[aggregates JSON](2026-12-22-ext-growl-listener-grouping.json). It holds counts per sample code
+(a1–c8) and the authors' dog numbers, no listener rows, IDs, ages or genders.
+
+**Self-check (same agent).** A separate plain-Python recount of the 240 answers, outside the harness
+and not committed, gave the same 152 correct, A = 0.6346, per-situation accuracies and B = 0.6204.
+The bootstrap intervals were not recomputed independently.
 
 ## Handoffs and track record
 
-- Track ID, parent contribution, exact plan commit, and verified PR: [NEW], no parent; this commit
-  freezes the plan. Related: T-19 ([PR #19](https://github.com/lazarevtill/pets2human/pull/19)) listed the
+- Track ID, parent contribution, exact plan commit, and verified PR: T-66 (opened as [NEW]), no
+  parent; plan `cb422d4`, calibration `7f69179`; [PR #66](https://github.com/lazarevtill/pets2human/pull/66). Related: T-19 ([PR #19](https://github.com/lazarevtill/pets2human/pull/19)) listed the
   record; B01 ([PR #10](https://github.com/lazarevtill/pets2human/pull/10)) applied the Kroodsma point to
   dogs as listeners. No open PR tests human judgments of dog calls; [#52](https://github.com/lazarevtill/pets2human/pull/52)
   and [#55](https://github.com/lazarevtill/pets2human/pull/55) use growl acoustics from another study.
 - Track owner / data steward / analyst / checker: @lazarevtill accountable; Claude Code (Opus 5.5) as
   owner, steward and analyst, and first self-check. An independent checker agent reviews afterwards.
-- Output from each role and unresolved responsibility: steward — digests, terms, design map (above).
-- Independent replay or self-check: pending.
-- Links to contribution log, source-use row and proposed discovery impact: added with the results.
+- Output from each role and unresolved responsibility: steward — digests, terms, design map (above);
+  analyst — harness, test, calibration, one scoring run, labeled exploratory checks; self-check — the
+  recount above. Open: an independent replay of the bootstrap intervals by the checker.
+- Independent replay or self-check: self-check only so far (same agent). No fresh-data replication.
+- Links to contribution log, source-use row and proposed discovery impact: [LOG.md](../../LOG.md),
+  [SOURCES.md](../../SOURCES.md) (S77), [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md): qualifies a
+  published finding; no new discovery.

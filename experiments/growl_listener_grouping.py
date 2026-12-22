@@ -236,6 +236,19 @@ def verdicts(r):
             "secondary": "separated beyond the dog" if two["B"]["lo"] > 0.5 else "falsifier met"}
 
 
+def exploratory(d, draws=5000, seed=SEED):
+    """Added after scoring, labeled exploratory: B with one factor resampled, and pooled confusion."""
+    Y, ctx, dog = d["Y"], d["ctx"], d["dog"]
+    L, D = Y.shape[0], len(d["dogs"])
+    rng = np.random.default_rng(seed)
+    dw, lw = weights(rng, draws, D, agonistic_dogs(d)), weights(rng, draws, L)
+    lo_d, hi_d, _ = interval(metrics(Y, ctx, dog, np.ones((draws, L)), dw)["B"])
+    lo_l, hi_l, _ = interval(metrics(Y, ctx, dog, lw, np.ones((draws, D)))["B"])
+    confusion = {CODES[c]: dict(zip(CODES, Y[:, ctx == c].sum((0, 1)).astype(int).tolist())) for c in range(3)}
+    return {"B_dogs_only": [lo_d, hi_d], "B_listeners_only": [lo_l, hi_l],
+            "confusion_situation_by_answer": confusion, "draws": draws, "seed": seed}
+
+
 def simulate_answers(world, rng, d, mu=0.48):
     """Synthetic answers on the real design (who heard which growl); real answers are never used."""
     L, G = d["Y"].shape[:2]
@@ -284,12 +297,15 @@ if __name__ == "__main__":
     parser.add_argument("docx")
     parser.add_argument("--out", required=True)
     parser.add_argument("--simulate", action="store_true", help="synthetic calibration only; no answers scored")
+    parser.add_argument("--exploratory", action="store_true", help="checks added after scoring")
     args = parser.parse_args()
     data = load(args.xlsx, args.docx)
     path = Path(args.out)
     result = json.loads(path.read_text()) if path.exists() else {}
     if args.simulate:
         result["synthetic_calibration"] = calibrate(data)
+    elif args.exploratory:
+        result["exploratory_after_scoring"] = exploratory(data)
     else:
         result["listener_evidence"] = score(data)
         result["verdicts"] = verdicts(result["listener_evidence"])
