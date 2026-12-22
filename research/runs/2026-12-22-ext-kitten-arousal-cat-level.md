@@ -41,7 +41,7 @@
   publication of derived numbers; credit is given anyway. The
   [T-18 audit](2026-12-21-cat-source-audit.md) listed this file as a table of measurements with
   7 callers under CC BY 4.0, and the paper itself with license "none found". The article's Rights
-  statement corrects the second entry. New source ID **S84** (provisional; renumber if another PR takes it first). The kitten
+  statement corrects the second entry. New source ID **S181**, first proposed as S84, which PR #69 had already taken for another source. The kitten
   recordings are not part of the file and are not used.
 - Labels and meaning: see [Labels](#labels).
 
@@ -359,5 +359,5 @@ under 1 s. Tested at the commit that adds this section.
   replay, and the per-trial stimulus identity for the crossed test.
 - Independent replay or self-check: self-check only, by a second parsing and computing route.
 - Links to contribution log, source-use row and proposed discovery impact: [LOG.md](../../LOG.md),
-  [SOURCES.md](../../SOURCES.md) (S84, provisional), [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md):
+  [SOURCES.md](../../SOURCES.md) (S181), [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md):
   qualifies a published finding; no new discovery; README unchanged.
