@@ -1,6 +1,8 @@
 """Self-check of the B01 human-pitch primary result, by the same agent with separately written code.
 
-    python -m experiments.b01_human_pitch_check DIR
+    python -m experiments.b01_human_pitch_check DIR        # from the repository root
+    python -I -c "import sys; sys.path.insert(0, '.'); from pathlib import Path; \
+        from experiments.b01_human_pitch_check import main; main(Path(sys.argv[1]))" DIR   # isolated
 
 Shares only the audio reader and 60 Hz filter with b01_human_pitch. Units (bisect on sorted dog
 sound ends), the tracker (time-domain correlation, one lag at a time) and the date resampling

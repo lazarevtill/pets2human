@@ -6,30 +6,36 @@
 - Species and scope: dogs; one lab; dog–human play recorded by S02. The recipient is the human
   who speaks. Speaker identity (caregiver or researcher) is not annotated
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
-  (Opus 5.5) acts as data steward and analyst; checker pending
+  (Opus 5.5) acts as data steward and analyst; a second Claude agent checked the head, not blind
+  ([handoffs](#handoffs-and-track-record))
 - Repository commit, runtime version, date, command: plan written on `49cad9a` (main), scored at
-  `5622ae4`, 2026-12-22, Python 3.13.13, numpy 2.3.5, scipy 1.16.3. Command:
-  `python -m experiments.b01_human_pitch DIR` from the repository root, where DIR holds release
-  files 03, 04 and 05 ([reproduce](#reproduce)). The plan's `python -I -m` form does not find the
-  package, because `-I` drops the current directory from the import path; the scoring run used
-  `python -I` with the repository root added explicitly
+  `5622ae4`, 2026-12-22, Python 3.13.13, numpy 2.3.5, scipy 1.16.3. Command: the isolated
+  `python -I` form under [reproduce](#reproduce), run from the repository root, where DIR holds
+  release files 03, 04 and 05. The plan's `python -I -m` form does not find the package, because
+  `-I` drops the current directory from the import path; the scoring run used `python -I` with the
+  repository root added explicitly, which is the published form
 - Dataset source, pinned version and permitted use: S02, Cuaya and coauthors,
   [10.5281/zenodo.23806945](https://doi.org/10.5281/zenodo.23806945), release of 2026-10-30,
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) on the record and in the readme
 - Creator, collection and annotation credits, source and terms links, changes and applicable notices:
   see [S02 in the source ledger](../../SOURCES.md#s02-dog-play-pant). Changes: session audio is
-  averaged over channels, cut at annotated human intervals and reduced to one pitch and one level
-  number per interval, then to per-dog and pooled aggregates
+  averaged over channels, high-pass filtered at 60 Hz ([amendment](#amendment-before-scoring-2026-12-22-synthetic-signals-only)),
+  cut at annotated human intervals and reduced to one pitch and one level number per interval, then
+  to per-dog and pooled aggregates
 - Exact input subset, intended actions, commercial status, consent and limits on public outputs:
   files 03 (session audio), 04 (annotations, reviewed `SecondLayer` only) and 05 (metadata),
   SHA-256 below. Local, non-commercial analysis; no model is fitted. The readme reports that
   caregivers gave explicit consent for public sharing and reuse of identifiable audio and video;
-  this covers the human voices in the recordings. Even so, nothing voice-derived is published:
+  that covers caregivers' voices only. Some utterances may be the researchers' (the paper says a
+  researcher was in the room and sometimes gave guidance); they are among the dataset's authors,
+  who released the recordings under CC BY 4.0, but no separate consent for their voices is
+  documented. Either way, nothing voice-derived is published:
   no audio, no pitch tracks, no per-utterance values, no dog codes, names or dates. Published:
   code, counts, per-dog differences sorted by size without identifiers, pooled scores and intervals
 - Documented basis for each step and any unresolved gap: CC BY 4.0 permits analysis and adaptation
-  with credit and a notice of changes; the same files were used this way in PRs #3, #7, #13, #16,
-  #21, #22 and #25. No gap
+  with credit and a notice of changes; S02 files were analyzed under the same terms in PRs #3, #7,
+  #13, #16, #21, #22 and #25 (see their [use-log rows](../../SOURCES.md#use-log)). No gap in the
+  license basis; the consent note above covers caregivers' voices only
 - Labels and meaning: reviewed annotation intervals. The `calls` tier holds every dog sound (Pant,
   Growl, Grunt, Bark/yelp, Moan, Whine, Cough/woof, Other, Sneeze, Shake); the `noise` tier holds
   "Human" (human vocalizations). These are observed sound events, not situations or intent
@@ -209,8 +215,9 @@ and the mean exactly, and gave +0.78 to +4.28 with a different resampler ([hando
 **Reading the controls (they cannot change the verdict).** The duration-matched subset keeps only
 5 dogs and shrinks the mean to +0.6 semitones. That fits the rival in which short exclamations,
 which follow dog sounds and are higher, carry the difference, but five dogs cannot separate it from
-the loss of dogs. Within 30 s blocks the difference stays positive and wide, so slow changes in
-activity over a session do not obviously produce it. Level does not differ clearly, which gives no
+the loss of dogs. Within 30 s blocks the mean stays positive (+4.18, 8 dogs), but its interval
+(−0.86 to +9.93) includes 0, so this control neither shows nor excludes that slow changes in
+activity over a session produce the difference. Level does not differ clearly, which gives no
 support to the louder-speech rival but does not exclude it.
 
 **Exploratory, decided after seeing the results.** The primary interval lies above 0, so a smaller
@@ -245,15 +252,19 @@ turns or short exclamations.
 
 ## Reproduce
 
+From the repository root. The two commands that read the downloaded data run isolated (`-I`) with
+the repository root added to the import path explicitly; the unit tests use synthetic signals only.
+
 ```sh
 python -m unittest tests.test_b01_human_pitch            # synthetic checks, about 15 s
-python -m experiments.b01_human_pitch DIR > out.json      # about 80 s, 2 processes
-python -m experiments.b01_human_pitch_check DIR           # self-check, about 20 minutes on a busy machine
+python -I -c "import sys; sys.path.insert(0, '.'); from pathlib import Path; from experiments.b01_human_pitch import main; main(Path(sys.argv[1]))" DIR > out.json   # about 80 s, 2 processes
+python -I -c "import sys; sys.path.insert(0, '.'); from pathlib import Path; from experiments.b01_human_pitch_check import main; main(Path(sys.argv[1]))" DIR        # self-check, about 20 minutes on a busy machine
 ```
 
 DIR holds release files 03, 04 and 05 under those names; the harness refuses other digests and any
-eligibility count that differs from the plan. scipy warns that some WAV chunks that are not audio are
-skipped; the audio itself is read in full.
+eligibility count that differs from the plan. In the 2026-12-22 cleanup, the isolated harness
+command above was rerun and its output was byte-identical to the committed JSON. scipy warns that
+some WAV chunks that are not audio are skipped; the audio itself is read in full.
 
 ## Sources and permission
 
@@ -265,14 +276,17 @@ reviewed by Paula Pérez-Fraga ([Zenodo 10.5281/zenodo.23806945](https://doi.org
 release of 2026-10-30; [paper](https://doi.org/10.1038/s41597-026-09095-x)). Terms:
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), which permits analysis and adaptation
 with credit and a notice of changes. The readme reports caregivers' explicit consent to public
-sharing and reuse of identifiable audio and video, which covers the human voices. Subset: files 03,
-04 and 05 for the 19 sessions of 10 eligible dogs (all 30 sessions' annotations were counted).
+sharing and reuse of identifiable audio and video, which covers caregivers' voices. Researchers'
+voices, which some utterances may be, are those of the dataset's authors, who released the
+recordings under CC BY 4.0; no separate consent for them is documented, and only aggregates are
+published. Subset: files 03, 04 and 05 for the 19 sessions of 10 eligible dogs (all 30 sessions'
+annotations were counted).
 Actions: audio read locally by script, averaged over channels, high-pass filtered, cut at annotated
 human intervals and reduced to one pitch and one level number per interval, then to per-dog
 differences and pooled aggregates. Nobody listened to the audio. Published: code, counts, per-dog
 differences without identifiers, means and intervals. Not published: audio, pitch tracks,
 per-utterance values, file names, dog codes, names or dates. The local copies stay outside Git. No
-gap in the basis for this use.
+gap in the license basis for this use.
 
 ## Handoffs and track record
 
@@ -280,17 +294,31 @@ gap in the basis for this use.
   [PR #7](https://github.com/lazarevtill/pets2human/pull/7); plan `2e48719`, harness `5622ae4`;
   [PR #45](https://github.com/lazarevtill/pets2human/pull/45)
 - Track owner / data steward / analyst / checker: @lazarevtill, accountable owner; Claude Code
-  (Opus 5.5) for @lazarevtill as data steward and analyst (role overlap); independent checker pending
+  (Opus 5.5) for @lazarevtill as data steward and analyst (role overlap); checker: a second Claude
+  agent (Opus 5.5), not blind (it read the PR)
 - Output from each role and unresolved responsibility: steward verified the three file digests, the
   terms and consent, and counted eligibility from annotations before reading audio; analyst froze
   the plan, wrote the harness and tests, amended two tracker details before scoring, scored once and
-  wrote this record. Unresolved: an independent replay, and speaker attribution
-- Independent replay or self-check; separate fresh-data replication if any: self-check only, by the same agent with
-  separately written code ([`b01_human_pitch_check.py`](../../experiments/b01_human_pitch_check.py)):
+  wrote this record. The checker checked head `f3ff9a3` on 2026-12-22 and passed it with minor
+  issues: it confirmed the commit order (plan, then harness and amendment before any audio was
+  read, then results) and that the frozen plan text is unchanged, grepped the diff for file names,
+  dog names and dates (none), read the harness against the plan, matched every published number to
+  the JSON, reran the tests and link checker, reran the harness with `python -I` on the pinned files
+  (output byte-identical to the committed JSON) and reran the self-check (same mean, +0.78 to
+  +4.28). Its four minor issues were fixed in a cleanup on 2026-12-22 without rescoring: the
+  notice of changes now names the 60 Hz filter; the consent note no longer claims to cover
+  researchers' voices; the reproduce commands that read data are the isolated `-I` form (the
+  harness form rerun, byte-identical); and the 30 s block reading now states that its interval
+  includes 0. Unresolved: a replay from independently written code by someone other than the
+  analyst, a blind check, and speaker attribution
+- Independent replay or self-check; separate fresh-data replication if any: the checker's rerun of
+  the committed harness above, plus a self-check by the same agent with separately written code
+  ([`b01_human_pitch_check.py`](../../experiments/b01_human_pitch_check.py)):
   units found by bisection, a time-domain tracker computed one lag at a time, and numpy date
   resampling; it shares only the audio reader and filter. It reproduced 10 dogs, 63 and 113 kept
   units and the mean of +2.6491 exactly, and gave +0.78 to +4.28 with its own resampler, the same
-  verdict. Not an independent replay, and not a replication on new dogs or people
+  verdict. Neither is an independently written replay, and neither is a replication on new dogs or
+  people
 - Links to contribution log, source-use row and proposed discovery impact: [LOG](../../LOG.md),
   [SOURCES use log](../../SOURCES.md#use-log), [DISCOVERY_REVIEWS](../../DISCOVERY_REVIEWS.md): no
   discovery changed
