@@ -3,7 +3,13 @@ import unittest
 import zipfile
 from pathlib import Path
 
-import numpy as np
+try:
+    import numpy as np
+    import scipy  # noqa: F401
+except ModuleNotFoundError as exc:
+    if exc.name not in {"numpy", "scipy"}:
+        raise
+    raise unittest.SkipTest("needs numpy and scipy") from exc
 
 from experiments import growl_listener_grouping as g
 

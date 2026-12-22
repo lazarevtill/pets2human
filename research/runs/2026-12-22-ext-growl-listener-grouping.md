@@ -244,7 +244,7 @@ either: the interval reaches 0.77. See the exploratory check below: this verdict
 
 | Check | Result |
 | --- | --- |
-| 2. Where the width comes from (A) | two-stage 0.517–0.748 (width 0.230); dogs only 0.565–0.699 (0.134); listeners only 0.561–0.709 (0.148); answers as independent, Wilson 0.571–0.692 (0.121), computed here (the paper printed only a binomial p). The grouped interval is 1.9 times the pooled one. The grouped interval is conservative (calibration above), so 1.9 is an upper bound on how much too narrow the pooled interval is |
+| 2. Where the width comes from (A) | two-stage 0.517–0.748 (width 0.230); dogs only 0.565–0.699 (0.134); listeners only 0.561–0.709 (0.148); answers as independent, Wilson 0.571–0.692 (0.121), computed here (the paper printed only a binomial p). The grouped interval is 1.9 times the pooled one. The calibration gave conservative rejection rates under the simulated nulls. The width ratio describes these two intervals only |
 | 3. Leave one dog out | A 0.618 to 0.653 over 18 drops; B 0.597 to 0.649 over 12 drops; no drop crosses chance. No single dog carries either point estimate |
 | 4. Same dog, two situations | share answered "food guarding", its food-guarding growl minus its threat growl: dog 1 +0.06, dog 3 +0.57, dog 5 0.00, dog 6 +0.26. Three of four positive, one zero. Four dogs; no test |
 | 5. Outline's per-dog mean | 0.629, 0.469 to 0.781 (two-stage); description only |
@@ -323,9 +323,9 @@ source ID label.
    PR so that parallel PRs are unlikely to pick them. Neither was used on `main` or on any open
    branch. The maintainer assigns the final numbers at merge.
 2. **Width ratio wording.** The discovery row said the paper's pooled test is "1.9 times too narrow".
-   The grouped interval is conservative (0.25% to 0.75% false positives against a nominal 2.5%), so
-   1.9 is only an upper bound. The row, the log row and check 2 now say "the grouped interval is 1.9
-   times the pooled one", with that bound. The Wilson interval was computed here; the paper printed
+   The grouped procedure gave 0.25% to 0.75% false positives against a nominal 2.5% in the
+   simulated nulls. That does not establish a bound on the true uncertainty. The discovery row,
+   log and check 2 now compare the observed widths only. We computed the Wilson interval. The paper printed
    only a binomial p. The PR text no longer calls it the paper's interval.
 3. **Which factor the agonistic miss depends on.** The exploratory note said the result holds "for
    these 40 listeners across these dogs, but not clearly for listeners in general", and the evidence
