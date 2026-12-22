@@ -1,0 +1,168 @@
+{
+ "pairs_first_vs_second_breed": {
+  "matched": [
+   "husky",
+   "pitbull"
+  ],
+  "mismatched": [
+   "chihuahua",
+   "german shepherd"
+  ]
+ },
+ "sex_order": [
+  "female",
+  "male"
+ ],
+ "eligible_dogs": 95,
+ "eligible_clips": 1900,
+ "clips_per_dog": 20,
+ "verdict": "size-only contradicted",
+ "matched_subsample": {
+  "dogs": [
+   20,
+   20
+  ],
+  "dogs_by_sex": [
+   [
+    12,
+    8
+   ],
+   [
+    10,
+    10
+   ]
+  ],
+  "dog_auc": 0.8419,
+  "ci95": [
+   0.7138,
+   0.9451
+  ],
+  "dog_auc_fold_draw_min_max": [
+   0.8,
+   0.9
+  ],
+  "clip_auc": 0.6999,
+  "clip_auc_fold_draw_min_max": [
+   0.6723,
+   0.7376
+  ],
+  "p": 0.002,
+  "shuffled_mean": 0.4925,
+  "shuffled_range95": [
+   0.26,
+   0.72
+  ]
+ },
+ "mismatched_subsample": {
+  "dogs": [
+   20,
+   20
+  ],
+  "dogs_by_sex": [
+   [
+    9,
+    11
+   ],
+   [
+    9,
+    11
+   ]
+  ],
+  "dog_auc": 0.9178,
+  "ci95": [
+   0.8022,
+   0.9972
+  ],
+  "dog_auc_fold_draw_min_max": [
+   0.9025,
+   0.945
+  ],
+  "clip_auc": 0.7593,
+  "clip_auc_fold_draw_min_max": [
+   0.7297,
+   0.7884
+  ],
+  "p": 0.001,
+  "shuffled_mean": 0.4987,
+  "shuffled_range95": [
+   0.2699,
+   0.7225
+  ]
+ },
+ "matched_all_eligible_no_null": {
+  "dogs": [
+   24,
+   25
+  ],
+  "dogs_by_sex": [
+   [
+    16,
+    8
+   ],
+   [
+    13,
+    12
+   ]
+  ],
+  "dog_auc": 0.8514,
+  "ci95": [
+   0.7394,
+   0.9414
+  ],
+  "dog_auc_fold_draw_min_max": [
+   0.8117,
+   0.8883
+  ],
+  "clip_auc": 0.7148,
+  "clip_auc_fold_draw_min_max": [
+   0.6852,
+   0.733
+  ]
+ },
+ "mismatched_all_eligible_no_null": {
+  "dogs": [
+   20,
+   26
+  ],
+  "dogs_by_sex": [
+   [
+    9,
+    11
+   ],
+   [
+    9,
+    17
+   ]
+  ],
+  "dog_auc": 0.9467,
+  "ci95": [
+   0.8763,
+   0.9962
+  ],
+  "dog_auc_fold_draw_min_max": [
+   0.9192,
+   0.9769
+  ],
+  "clip_auc": 0.7813,
+  "clip_auc_fold_draw_min_max": [
+   0.7599,
+   0.8001
+  ]
+ },
+ "mismatched_minus_matched_dog_auc": 0.0759,
+ "mismatched_minus_matched_ci95": [
+  -0.0768,
+  0.2304
+ ],
+ "settings": {
+  "seed": 20261221,
+  "fold_draws": 20,
+  "folds": 5,
+  "dog_resamples": 10000,
+  "shuffles": 1000,
+  "processes": 2,
+  "python": "3.13.13",
+  "numpy": "2.3.5",
+  "scikit_learn": "1.7.2"
+ }
+}
