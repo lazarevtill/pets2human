@@ -68,6 +68,12 @@ class Floors(unittest.TestCase):
         reading = {"a0": {"situation": "none", "breed": "none", "reply": "False", "distress": "False"}}
         self.assertEqual(a.verdicts(rs, "S1 strict", reading)["H1 floor"], "cannot")
 
+    def test_two_names_of_one_person_count_once(self):
+        rs = [record("name one", "play"), record("name two", "play"), record("someone else", "play")]
+        lines = [f"{a.hkey('name one')} {a.hkey('name two')}", ""]
+        self.assertEqual(a.merge_recorders(rs, lines), 2)
+        self.assertEqual(a.floors(rs, "S1 strict", {})[0], {"play": 2})
+
     def test_kappa(self):
         self.assertEqual(a.kappa([("x", "x"), ("y", "y")]), 1.0)
         self.assertEqual(a.kappa([("x", "y"), ("y", "x")]), -1.0)

@@ -5,8 +5,9 @@
     python -I experiments/archive_dog_audit.py summary SCRATCH > research/runs/2026-12-22-ext-dog-archive-audit.json
 
 Only metadata is read; no sound file is fetched. SCRATCH holds the raw replies (raw/), the owner's Commons first look
-(commons_keep.txt, one hashed key per kept file) and the owner's marks (reading.csv: h, pass, situation, breed, distress,
-reply). It is private: it holds record IDs, recorder names and descriptions. The summary prints counts only.
+(commons_keep.txt, one hashed key per kept file), the owner's marks (reading.csv: h, pass, situation, breed, distress,
+reply) and, since the independent check, recorder_aliases.txt (one line of hashed recorder names per person). It is
+private: it holds record IDs, recorder names and descriptions. The summary prints counts only.
 The codebook is the one frozen in research/runs/2026-12-22-ext-dog-archive-audit.md (plan commit 6e565d6).
 """
 import collections
@@ -173,11 +174,12 @@ def fetch_gbif(params, save):
             return rows, page["count"]
 
 
-def fetch_inat(save):
+def fetch_inat(save, taxa=None):
     rows, above = [], 0
+    taxa = taxa or {"taxon_id": DOG_INAT, "without_taxon_id": DINGO_INAT}
     while True:
         body = get(INAT + "?" + urllib.parse.urlencode(
-            {"taxon_id": DOG_INAT, "sounds": "true", "without_taxon_id": DINGO_INAT, "created_d2": "2026-12-22",
+            {**taxa, "sounds": "true", "created_d2": "2026-12-22",
              "per_page": 200, "order_by": "id", "order": "asc", "id_above": above}))
         save(body)
         page = json.loads(body)
@@ -261,7 +263,9 @@ def fetch(scratch):
     steps = {"archive": lambda save: save(get(ARCHIVE_CSV)),
              "berlin": lambda save: fetch_gbif({"datasetKey": BERLIN, "taxonKey": DOG_GBIF}, save),
              "gbifsound": lambda save: fetch_gbif({"taxonKey": DOG_GBIF, "mediaType": "Sound"}, save),
-             "inat": fetch_inat, "commons": fetch_commons}
+             "inat": fetch_inat, "commons": fetch_commons,
+             # added after the independent check: publishes the one extra request behind the 27 dropped GBIF copies
+             "dingo": lambda save: fetch_inat(save, {"taxon_id": DINGO_INAT})}
     for tag, step in steps.items():  # a finished source is never fetched again, so a retry keeps one snapshot
         if (raw / f"{tag}.done").exists():
             continue
@@ -299,6 +303,16 @@ def s1_marks(r, archive):
     return m, m  # the plan reads licence basis "as strict": a record licence never stands in for the file's
 
 
+def merge_recorders(records, lines):
+    """Owner's private list: each line holds the hashed names one person uses; all count as the first."""
+    first = {h: line.split()[0] for line in lines if line.strip() for h in line.split()}
+    merged = 0
+    for r in records:
+        if hkey(r["recorder"]) in first:
+            r["recorder"], merged = first[hkey(r["recorder"])], merged + 1
+    return merged
+
+
 def load(scratch, archive_text=False):
     scratch = pathlib.Path(scratch)
     raw = scratch / "raw"
@@ -318,13 +332,18 @@ def load(scratch, archive_text=False):
                 "GBIF sound records": len(gsound), "iNaturalist observations": len(inat),
                 "Commons files found by the queries": len(commons)})
     inat_ids = {r["catalog"] for r in inat}
+    dingo_ids = {str(o["id"]) for p in pages("dingo") for o in p["results"]}
+    if dingo_ids:
+        log["iNaturalist dingo observations with sound"] = len(dingo_ids)
     other = []
     for r in gsound:
         if r.get("datasetKey") == BERLIN:
             log["GBIF sound: Berlin, already counted"] += 1
         elif r.get("datasetKey") == INAT_GBIF:  # on 2026-12-22 every unmatched copy was an iNaturalist dingo
-            log["GBIF sound: copy of a kept iNaturalist observation" if str(r.get("catalogNumber")) in inat_ids
-                else "GBIF sound: copy of an iNaturalist observation outside the query"] += 1
+            c = str(r.get("catalogNumber"))
+            log["GBIF sound: copy of a kept iNaturalist observation" if c in inat_ids else
+                "GBIF sound: copy of an iNaturalist dingo observation" if c in dingo_ids else
+                "GBIF sound: copy of an iNaturalist observation outside the query"] += 1
         else:
             other.append(gbif_record(r, "GBIF other"))
     for r in berlin if archive_text else []:  # exploratory: the plan reads the archive's own export for terms only
@@ -343,6 +362,10 @@ def load(scratch, archive_text=False):
             log["Commons: copy of a Berlin archive file"] += 1
         else:
             kept_commons.append(r)
+    alias_file = scratch / "recorder_aliases.txt"
+    if alias_file.exists():
+        log["records whose recorder name was merged with another name of the same person"] = merge_recorders(
+            berlin + other + inat + kept_commons, alias_file.read_text().splitlines())
     records = []
     for r in berlin + other + inat + kept_commons:
         if re.search(r"dingo|hallstromi", r["name"], re.I):
@@ -464,7 +487,10 @@ def describe(rs, reading):
         d["recorders per situation (owner's reading where read)"] = floors(rs, "S1 strict", reading)[0]
         d["recorders per breed (owner's reading where read)"] = floors(rs, "S1 strict", reading)[1]
         d["verdicts (owner's reading where read)"] = verdicts(rs, "S1 strict", reading)
+    # the reading gave one situation per record, so (a) can only move records that were not read
     d["robustness: ambiguous counted for each match"] = verdicts(rs, "S1 strict", reading, count_ambiguous=True)
+    d["robustness: recorders per situation, ambiguous counted for each match (rules)"] = floors(
+        rs, "S1 strict", {}, count_ambiguous=True)[0]
     d["robustness: distress-flagged included"] = verdicts(rs, "S1 strict", reading, use_distress=True)
     return d
 
@@ -485,6 +511,16 @@ def summary(scratch):
     out["blind check"] = {"text-bearing records": pool, "drawn": len(drawn), "seed": SEED,
                           "agreement": agreement(records, reading_rows) if reading_rows else None,
                           "records read in full outside the draw": sum(x["pass"] == "full" for x in reading_rows)}
+    read = {x["h"] for x in reading_rows}
+    for p in ("iNaturalist", "Commons", "GBIF other"):
+        rs = [r for r in records if r["platform"] == p and r["text"].strip()]
+        ok = [r for r in rs if r["S1 strict"] == "met" and r["S3"]]
+        out["blind check"][f"coverage, {p}"] = {
+            "records with text, open licence, recorder and date": len(ok), "of these read": sum(r["h"] in read for r in ok),
+            "of these with a distress flag (rules)": sum(r["distress"] for r in ok),
+            "of these flagged and read": sum(r["distress"] and r["h"] in read for r in ok),
+            "read records without open licence, recorder or date": sum(r["h"] in read for r in rs) - sum(
+                r["h"] in read for r in ok)}
     extra, _, _ = load(scratch, archive_text=True)
     out["exploratory: Berlin text from the archive's own export"] = {
         "Berlin": describe([r for r in extra if r["platform"] == "Berlin"], reading), "union": describe(extra, reading)}

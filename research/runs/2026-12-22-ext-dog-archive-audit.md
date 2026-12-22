@@ -1,6 +1,6 @@
 # Run: can sound archives and citizen-science platforms carry a waiting dog test?
 
-- Status: **supported within scope** (the forecast "none qualifies" holds). No subset of 804 dog sound records meets every need of any test. Plan frozen at `6e565d6` before any record content was read.
+- Status: **supported within scope** (the forecast "none qualifies" holds). No subset of 804 dog sound records meets every need of any test. Plan frozen at `6e565d6` before any record content was read. Counts corrected on 2026-12-22 after the independent check; the verdict is unchanged (see [Changes after independent check](#changes-after-independent-check--2026-12-22)).
 - Species and scope: domestic dogs; public record metadata only. No recording is fetched, played, decoded or scored.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5) as track owner, data steward, analyst and first checker
 - Repository commit, runtime version, date, command: branch `ext-dog-archive-audit` from `49cad9a`; Python 3.13.13, standard library only; 2026-12-22. Commands under [Reproduction](#reproduction).
@@ -163,14 +163,16 @@ reading and with the keyword rules. All counts are in the [result file](2026-12-
 | Berlin archive | 93 | 8 | 27 (4) | cannot | cannot | cannot | cannot | cannot |
 | Other GBIF datasets | 69 | 11 | 0 (0) | cannot | cannot | cannot | cannot | cannot |
 | iNaturalist | 573 | 401 | 398 (245) | cannot | cannot | cannot | cannot | cannot |
-| Wikimedia Commons | 69 | 34 | 68 (33) | cannot | cannot | cannot | cannot | cannot |
-| All four, duplicates merged | 804 | 454 | 493 (282) | cannot | cannot | cannot | cannot | cannot |
+| Wikimedia Commons | 69 | 33 | 68 (32) | cannot | cannot | cannot | cannot | cannot |
+| All four, duplicates merged | 804 | 453 | 493 (281) | cannot | cannot | cannot | cannot | cannot |
 
-"Eligible" means an open licence on the sound file, a recorder and a date, and no sign of distress.
+"Eligible" means an open licence on the sound file, a recorder and a date, and no sign of distress. 504 records have an
+open file licence; 493 of them are eligible. One Commons uploader used two artist names; they count as one recorder.
 
-**H1 floor (two situations with 10 or more recorders each).** Only 121 of the 282 eligible recorders wrote any text at all.
-After every one of their records was read, the largest situations were play (5 recorders), someone passing by or arriving
-(4), and kennel or shelter, another animal, and another dog (3 each). No situation reaches 10, so no subset has two.
+**H1 floor (two situations with 10 or more recorders each).** Only 120 of the 281 eligible recorders wrote any text at all.
+After every one of their records was read, the largest situations were play and someone passing by or arriving
+(4 recorders each), and kennel or shelter, another animal, and another dog (3 each). No situation reaches 10, so no subset
+has two.
 
 **Breeds (G2 and T-6's size-matched rule).** No breed reaches 10 dogs. The most were 2 recorders each for beagle, basset
 and labrador. 15 breeds were named once or twice. No breed standard was looked up, because none reached the floor.
@@ -208,16 +210,23 @@ can be reached whatever the terms. The two licence readings give the same marks,
   | Reply | 66 of 66 | 0 | 0 | none to find |
 
 - **Decision rule applied as frozen.** Situation and breed recall were below 0.9. The rules counted 12 recorders for
-  "another animal" across all four platforms and 8 on iNaturalist, both at least half a floor. So every text-bearing eligible record
-  on iNaturalist and Commons was read in full: 162 more records, 228 in all. That reading decides those subsets.
+  "another animal" across all four platforms and 8 on iNaturalist, both at least half a floor. So every record with text,
+  an open licence, a recorder and a date on iNaturalist and Commons was read in full: 209 records, all of them (140 and
+  69). 6 of these have a distress flag from the rules and are not used, so 203 eligible records with text were read. The
+  other 19 read rows are sample records that are not eligible: 12 from other GBIF datasets and 7 iNaturalist records with
+  no licence. That makes 228 rows: 66 in the sample and 162 more. That reading decides those subsets.
   It confirmed 3 recorders for "another animal". Most rule hits were birders who named the birds they were recording.
-- **The rules alone give the same verdicts.** Their largest counts are 12 recorders for "another animal" and 5 for play, so
+- **The rules alone give the same verdicts.** Their largest counts are 12 recorders for "another animal" and 4 for play, so
   only one situation reaches 10.
-- **Robustness, as planned.** Counting ambiguous records for every situation they match, or including
-  distress-flagged records, changes no verdict.
+- **Robustness, as planned.** (a) The reading gave each record one situation and never marked "ambiguous", and the code
+  splits ambiguous records only for rule marks. Every eligible record with text was read, so for every subset check (a)
+  equals the main count by construction: it could not fail. On rule marks alone, it gives 14 recorders for "another
+  animal" and at most 4 for any other situation, still one situation. The independent checker's own reading of all 209
+  texts, counting every situation a record mentions, gives at most about 7 recorders (passing by), still below 10.
+  (b) Including distress-flagged records changes no verdict.
 - **Exploratory, decided after the data were seen.** (a) Adding the archive's own descriptions to the 93 Berlin files
   gives text for 79 of them, but still only 8 recorders: no verdict changes. (b) Counting all kept records whatever
-  their licence, the rules give 18 recorders for "another animal" and 6 for play. That is still one situation, and the
+  their licence, the rules give 18 recorders for "another animal" and 5 for play. That is still one situation, and the
   reading showed the rules overcount "another animal".
 
 ## Deviations and limits
@@ -225,11 +234,15 @@ can be reached whatever the terms. The two licence readings give the same marks,
 - **Totals.** iNaturalist's 615 dog observations with sound include 42 dingo observations, so 573 were kept, as planned.
   Of GBIF's 259 dog records with sound, 93 are the Berlin files, 70 copy kept iNaturalist observations and 27 copy
   iNaturalist dingo observations from Australia. GBIF files these 27 under *Canis familiaris*, so the plan's name rule missed
-  them. All 27 matched iNaturalist's 42 dingo observations in one extra request, and they were dropped.
+  them. All 27 matched iNaturalist's 42 dingo observations in one extra request, and they were dropped. Since the
+  independent check, this request is part of the published `fetch` (step `dingo`), and the result file counts the match.
+  One record from another GBIF dataset is filed under *Canis familiaris* but its text describes wild dingoes. The frozen
+  taxon rule keeps it among the 69 records and 11 recorders. It has no licence, so it is not eligible and changes nothing.
 - **Fetching.** The Commons search often answered "too busy", and once with HTTP 429. Retries with 15 s waits were added,
   and the fetch was made resumable. Field names, ID formats and licence counts of the first Berlin replies were looked
-  at to write the matching code. No text field was read before the plan said so. All replies used here come from one
-  run on 2026-12-22: 56 replies, combined SHA-256 `7a464f5f…`. The archive export has SHA-256 `a411cd43…`.
+  at to write the matching code. No text field was read before the plan said so. All replies used for the first result
+  come from one run on 2026-12-22: 56 replies, combined SHA-256 `7a464f5f…`. The archive export has SHA-256 `a411cd43…`.
+  The corrected result file uses a second fetch from the same day (see the changes section).
 - **Archive export.** The export address was found in the site's own scripts. *Canis lupus f. familiaris* worked; three other
   names returned nothing. The plan reads the archive for terms only, and GBIF has no text for the
   Berlin files, so Berlin has no situation text in the main result. The archive's descriptions were used only in
@@ -246,7 +259,7 @@ can be reached whatever the terms. The two licence readings give the same marks,
   sample agreement had been seen, but no per-record rule marks were shown. Distress was read more widely than the
   keyword list: a crying puppy, a squealing dog, separation distress, barking at fireworks, fear of the microphone and
   puppies that needed comforting were flagged and not used.
-- **Proxies.** A recorder stands in for household and dog. One Commons uploader has 23 files of several named dogs.
+- **Proxies.** A recorder stands in for household and dog. One Commons uploader has 28 files under two artist names.
   iNaturalist observations are mostly single files: 345 of 401 recorders have one.
 - **Not covered.** Freesound, Macaulay Library, xeno-canto (dogs only as background), British Library and BBC sound effects.
   Freesound probably holds the most dog sounds with per-file licences and uploader descriptions. No audio was fetched,
@@ -256,9 +269,11 @@ can be reached whatever the terms. The two licence readings give the same marks,
 
 ## Evidence strength
 
-Moderate, for these four platforms on this date. The decisive counts are far below the floors: at most 5 recorders per
-situation and 2 per breed, against 10. Every eligible record with text was read. Against this: one reader, who also wrote the rules,
-and rules that agreed poorly with the reading. An independent re-mark has not yet been done.
+Moderate, for these four platforms on this date. The decisive counts are far below the floors: at most 4 recorders per
+situation and 2 per breed, against 10. Every eligible record with text was read twice: by the owner, who also wrote the
+rules, and by an independent checker agent. The checker read all 209 texts before opening the owner's marks and found
+the same maxima. Against this: the checker had already seen the owner's totals, the rules agreed poorly with the
+reading, and the second reading is of the same texts, not new data.
 
 ## Next discriminating test
 
@@ -271,6 +286,7 @@ situations there reach 10 recorders each, a dog H1 test becomes possible without
 ```
 python -I experiments/archive_dog_audit.py fetch SCRATCH     # about 60 requests; Commons retries can take 30 minutes
 # owner's first look: one 16-hex key per kept Commons file in SCRATCH/commons_keep.txt
+# owner's recorder merges: one line of 16-hex recorder-name keys per person in SCRATCH/recorder_aliases.txt
 python -I experiments/archive_dog_audit.py sample SCRATCH    # 66 of 326 text-bearing records with this snapshot
 # owner's marks: SCRATCH/reading.csv with columns h, pass (sample or full), situation, breed, distress, reply
 python -I experiments/archive_dog_audit.py summary SCRATCH > research/runs/2026-12-22-ext-dog-archive-audit.json
@@ -281,12 +297,48 @@ Before the replies were deleted, rerunning `summary` on them reproduced the resu
 the reading sheets held record IDs, recorder names and descriptions, so they were deleted after the run. The owner's
 keep list (SHA-256 `8262e3de…`) and marks (`483b0e95…`) remain in private scratch for the checker. They hold
 truncated hashes of record keys, not names or text. A checker fetches again and runs `summary` with them. The platforms
-change, so expect small differences from the snapshot digest above.
+change, so expect small differences from the snapshot digest above. The current result file comes from the new fetch
+made for the [corrections](#changes-after-independent-check--2026-12-22), with the recorder list (`26995ebd…`) added.
+
+## Changes after independent check · 2026-12-22
+
+The [independent check](https://github.com/lazarevtill/pets2human/pull/70#issuecomment-7938691851) of head `a2d3217`
+reproduced every count and agreed with the verdict. It found five problems. The plan above is unchanged, and so is the
+verdict. Each fix is listed with the earlier value. The numbers in the sections above are corrected in place.
+
+1. **One person was counted as two recorders.** On Commons, one uploader account used two artist names, for 23 and 5
+   files. Both carry the same "Audio files by …" category, and the owner marked play under both. A private list in
+   scratch (`recorder_aliases.txt`, one line of hashed names per person, SHA-256 `26995ebd…`) now merges them. The new
+   function `merge_recorders` has a unit test. The owner then grouped every kept Commons file by uploader account and by
+   author category. The only other accounts with several artist names are bots and bulk uploaders that import files
+   by different people, so nothing else was merged. Berlin and other GBIF recorder names show no split.
+   Changes: play 5 to 4 recorders, now tied with passing by at 4. Commons recorders 34 to 33, eligible 33 to 32. Union
+   recorders 454 to 453, eligible 282 to 281, eligible with text 121 to 120. This uploader's files 23 to 28. Under the
+   rules, play 5 to 4, and with any licence 6 to 5.
+2. **Robustness check (a) could not fail.** The record said it "changes no verdict". In fact it equals the main count by
+   construction, because the reading never marked "ambiguous". The text now says so and gives the rules-only figure and
+   the checker's figure (about 7). The result file adds the rules-only counts.
+3. **"228 in all" mixed eligible and ineligible rows.** 209 records with text, an open licence, a recorder and a date
+   were read, all of them; 203 of them have no distress flag. 19 more read rows are ineligible sample records. The
+   result file now has a coverage count per platform.
+4. **LOG row.** "493 from 282 recorders are openly licensed" now reads: 504 records have an open file licence, and 493
+   from 281 recorders are eligible.
+5. **Steps not in the published code.** The dingo check is now the `dingo` step of `fetch`. It finds 42 iNaturalist
+   dingo observations with sound, and all 27 unmatched GBIF copies are among them, as the checker also found. The record
+   now notes the GBIF record whose text describes wild dingoes. The Commons pre-screen script was a throwaway and was not
+   kept. The checker scanned all 1,678 files set aside and found none that states a situation.
+
+**Rerun.** The metadata were fetched again on 2026-12-22: 58 replies with the dingo step, combined SHA-256 `708a9053…`,
+and the archive export again `a411cd43…`. Without the recorder list, `summary` matched every count in the earlier result
+file; only the digest and the new keys differed. With the list, only the counts in item 1 changed. This run replaced the
+result file. The earlier file, with digest `7a464f5f…`, stays in the Git history at `a2d3217`. Tests:
+`python -m unittest tests.test_archive_dog_audit` and the full suite pass. The new private replies were deleted after
+the run.
 
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: T-19 follow-up; parent [PR #19](https://github.com/lazarevtill/pets2human/pull/19); plan commit `6e565d6`; [PR #70](https://github.com/lazarevtill/pets2human/pull/70)
-- Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) did the owner, steward and analyst work and the first self-check. It froze the plan, wrote the code, fetched the metadata, made the Commons first look and did all of the reading. An independent checker agent reviews afterwards. @lazarevtill is accountable.
-- Output from each role and unresolved responsibility: the result file and this record. Still open: an independent re-mark of the seeded draw and the counted records
-- Independent replay or self-check: a self-check only, comparing keyword rules with reading. Not a replication
+- Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) did the owner, steward and analyst work and the first self-check. It froze the plan, wrote the code, fetched the metadata, made the Commons first look and did all of the reading. A separate checker agent then replayed the fetch and summary, read all 209 texts and reported on the PR ([check](https://github.com/lazarevtill/pets2human/pull/70#issuecomment-7938691851)). The owner made the corrections above. @lazarevtill is accountable.
+- Output from each role and unresolved responsibility: the result file and this record. Nothing is open for this audit. The maintainer decides on the Freesound key
+- Independent replay or self-check: a self-check comparing keyword rules with reading, then an independent replay of the same platforms on the same day and a second reading of the same texts. Not a replication on new data
 - Links to contribution log, source-use row and proposed discovery impact: [log](../../LOG.md), [sources](../../SOURCES.md) (S62, S94 to S96), [discovery review](../../DISCOVERY_REVIEWS.md). Proposed discovery impact: none
