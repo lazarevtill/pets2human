@@ -1,6 +1,7 @@
 # Run: DogSpeak · can husky and pitbull, two breeds of similar size, be told apart on unheard dogs?
 
-- Status: **proposed**. Plan frozen in this commit; nothing scored, no model fitted for this question.
+- Status: **blocked** before scoring by the local training guard ([blocker](#blocker-2026-12-22)). Plan frozen in
+  `4a52029`; nothing scored, no model fitted for this question.
 - Species and scope: dogs; DogSpeak only; breed and sex are dataset metadata, not situation, meaning or intent
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5) acts
   as track owner, data steward and analyst
@@ -114,8 +115,39 @@ exploratory.
 **Privacy.** Only aggregate counts, scores and intervals are published. No audio, file name, dog ID,
 feature, prediction or model.
 
+## Blocker, 2026-12-22
+
+Added after the plan commit; the plan above is unchanged.
+
+The data check passed before the plan was frozen: `metadata.csv` matches the pinned SHA-256, all
+3,344 sampled clips are present and match T-6's candidate digest, and T-6's `audit` step returns
+126 dogs and 2,520 clips with the breed and sex counts quoted above. The [S01 reuse decision](../../SOURCES.md#s01-dogspeak-reuse)
+covers this local, non-commercial training. The breed-standard weights were read and recorded.
+
+Writing `experiments/t6_size_matched.py` was then refused by the local ml-pipeline training guard
+(a pre-write hook): "nothing is fit before Gate A". The git-ignored `ml_pipeline/PIPELINE.md` in this
+worktree holds the three gate lines the run's instructions supplied, word for word. They contain
+"without waiting", and the guard's negation filter treats any gate line containing "waiting" as not
+approved, so Gates A, B and C all read as unapproved. [#33](https://github.com/lazarevtill/pets2human/pull/33),
+[#37](https://github.com/lazarevtill/pets2human/pull/37), [#43](https://github.com/lazarevtill/pets2human/pull/43)
+and [#48](https://github.com/lazarevtill/pets2human/pull/48) stopped on the same cause. As the instructions
+require, the guard was neither switched off nor worked around: no harness was written by another route,
+no feature was computed and no model was fitted. No code or test is committed.
+
+**Exact missing input.** A gate entry for this worktree that the guard accepts (Gates A, B and C, or
+the matching overrides, on lines without the guard's negation words), recorded by the user.
+Alternatively, the user runs the scoring step. Then the next owner writes the harness and its synthetic
+tests exactly as frozen above, commits them before scoring and scores once.
+
+**Planned command** once the harness exists: `python -I experiments/t6_size_matched.py DOGSPEAK_DIR
+research/runs/2026-12-22-t6-size-matched-breeds.json`, at most 2 processes and about 15 minutes.
+
 ## Handoffs and track record
 
-- Track T-6, parent [PR #6](https://github.com/lazarevtill/pets2human/pull/6); plan commit: this commit
+- Track T-6, parent [PR #6](https://github.com/lazarevtill/pets2human/pull/6); plan commit `4a52029`;
+  draft [PR #57](https://github.com/lazarevtill/pets2human/pull/57)
 - Owner @lazarevtill. Track owner, data steward and analyst: Claude Code (Opus 5.5) for @lazarevtill.
   Checker pending
+- Output so far: frozen plan, data and terms check, breed-standard weights, blocker note. Unresolved: the
+  gate entry above; then harness, tests, one scoring run, records (LOG.md, SOURCES.md, DISCOVERY_REVIEWS.md)
+- Independent check: none; nothing was scored
