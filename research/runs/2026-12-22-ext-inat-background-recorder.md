@@ -1,7 +1,8 @@
 # Run: does the background of open cat recordings identify the recorder on another date?
 
 - Status: **supported within scope** (plan frozen in `32f8975`; scored once with harness `5b22a77`, then run once more
-  after a bug fix in `9f9aa08`; same verdict)
+  after a bug fix in `9f9aa08`; same verdict. An independent check of `e90419d` reproduced every number; wording and
+  limits revised after it, see [Changes after independent check](#changes-after-independent-check-2026-12-22))
 - Species and scope: cats; iNaturalist sound recordings of domestic cats from observers who uploaded sounds on 2 or more dates
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.5) acts as track
   owner's agent, data steward, analyst and first checker; an independent checker agent reviews the PR afterwards
@@ -289,7 +290,7 @@ apart (10% to 90%: 27 to 828). The 110 recordings came in 10 codec and rate comb
 
 Neither a drift in phones or the platform over the years nor the file format explains the match: both checks stay
 near the primary. Where both could be measured, the louder cat frames matched the observer no better than the quiet
-background.
+background, with a wide interval (11 observers).
 
 ### Exploratory, chosen after seeing the result
 
@@ -310,23 +311,30 @@ discordant-dates check below 0.5. This is a second implementation by the same ag
 
 ## Conclusion
 
-In open iNaturalist recordings of cats, the quiet part that YAMNet did not mark as cat or voice matched the person
-who recorded it across dates: pairwise accuracy 0.77 (0.65 to 0.88; chance 0.50), 20 observers, median gap
-343 days. It held where time drift works against it, within one file format, across gaps of 180 days or more, and
-whether near copies were dropped or not. Naming one observer among 20 from the nearest block on another date worked
-20% of the time against 4% by chance.
+In open iNaturalist recordings of cats, in pairwise tests, the quiet part that YAMNet did not mark as cat or voice
+matched the same iNaturalist observer across dates: pairwise accuracy 0.77 (0.65 to 0.88; chance 0.50), 20
+observers, median gap 343 days. An observer account stands in for a recorder; it is not a person. The match held
+where time drift works against it, within one file format, across gaps of 180 days or more, and whether near copies
+were dropped or not. Naming one observer among 20 from the nearest block on another date worked 20% of the time
+against 4% by chance.
 
-T-9's background control scored 0.505 in one home with one headset model. That does not carry over to web
-recordings: there, the background carries who recorded, and it matches about as well as the louder cat frames.
-This is a finding about recordings and recorders, not about cats. It says nothing about meaning, feelings or intent.
+T-9's background control scored 0.505 in one home with one headset model. It cannot be assumed to carry over to web
+recordings: there, quiet background matched the observer, and the louder cat frames matched no better, with a wide
+interval (difference −0.03, −0.34 to +0.21, 11 observers). This is a finding about recordings and recorders, not
+about cats. It says nothing about meaning, feelings or intent.
 
-**Strongest surviving confounds.** (1) Quiet cat sounds that YAMNet misses, from the same cat recorded by the same
-person on both dates. (2) Phone and place cannot be separated: one observer usually records with the same phone in
-the same home.
+**Strongest surviving confounds.** (1) Quiet cat sound, or room echo of the calls, that YAMNet misses or flags only
+weakly, from the same cat recorded by the same person on both dates. The independent checker's stricter gate
+(exploratory, chosen after seeing the result) supports this concern: on 10 observers it gave 0.602 (0.381 to 0.852,
+p 0.14), against 0.718 for the harness gate thinned to the same frame count. See
+[Changes after independent check](#changes-after-independent-check-2026-12-22). So "background alone" is not shown.
+(2) Phone and place cannot be separated: one observer usually records with the same phone in the same home.
 
-**Evidence strength: moderate.** One frozen primary test, with the interval well above 0.5, a p-value at the floor
-and two named rival checks that hold. Against it: 20 observers; a bug that forced a second run (the verdict did not
-change); YAMNet's cat gate was not checked by ear; only a self-check so far.
+**Evidence strength: moderate for the frozen primary, weak for "the background alone".** One frozen primary test,
+with the interval well above 0.5, a p-value at the floor and two named rival checks that hold. An independent check
+reproduced every number. Against it: 20 observers; a bug that forced a second run (the verdict did not change);
+YAMNet's cat gate was not checked by ear; and a stricter gate, on half the observers, falls to an interval that
+includes chance. How much of the match comes from quiet frames near the calls is open.
 
 **For the translator.** On web recordings, recorder and animal are confounded. A cat identity or context test on
 such data needs a background arm scored with the same statistic and recorder-held-out splits; per-animal
@@ -339,6 +347,58 @@ Separate phone from place. Within the same observers, compare the background mat
 at nearby places and at distant ones (iNaturalist coordinates, used privately, for example more than 1 km apart).
 If the match holds across distant places, the phone carries it; if it falls to 0.5, the room does.
 
+## Changes after independent check (2026-12-22)
+
+A separate checker agent replayed `e90419d` in a fresh worktree with its own venv
+([comment](https://github.com/lazarevtill/pets2human/pull/77#issuecomment-7940271726)). The harness, the exploratory
+script and its own recount without the study's scoring code all gave the committed numbers: primary 0.7696
+(0.6521 to 0.8816), p = 0.0001. Its decision was "fix needed" for wording and one missing limit. The verdict under
+the frozen rule stands. The frozen plan above is unchanged; the earlier wording is in Git history.
+
+1. **The claim was worded too strongly.** The README said quiet background "alone" matched "the person recording"
+   77% of the time, and that T-9's control "does not carry over". "Alone" is not shown (item 3). 77% is a pairwise
+   accuracy; naming the observer among 20 worked 20% of the time (E3). An observer account is not a person. The
+   README, Conclusion, LOG row and PR body now say: in pairwise tests, quiet background that YAMNet did not mark as
+   cat or voice matched the same iNaturalist observer across dates; quiet cat sound near the calls is not ruled out;
+   T-9's control cannot be assumed to carry over. The frozen plan's "T-9's 0.505 does not transfer" stays as written
+   and should be read the same way.
+2. **Cat frames against background.** "About as well as the louder cat frames" is now "no better, with a wide
+   interval": the difference is −0.03 (−0.34 to +0.21) on 11 observers.
+3. **Stricter gate, added to the confounds and evidence strength.** This is the checker's exploratory check, chosen
+   after seeing the result. Its code is not in this repository. A frame had to score cat and voice at most 0.05 in
+   its own YAMNet window and at most 0.1 in the windows 0.2 s before and after. Only 10 observers (39 blocks) kept
+   2 s of background. On those same blocks:
+
+   | Background frames (checker, exploratory) | Estimate | 95% interval | Shuffle p |
+   | --- | --- | --- | --- |
+   | Harness gate | 0.772 | 0.607 to 0.919 | 0.002 |
+   | Harness gate, randomly thinned to the strict frame count | 0.718 | 0.547 to 0.909 | 0.002 |
+   | Stricter gate | 0.602 | 0.381 to 0.852 | 0.14 |
+   | Stricter minus thinned | −0.12 | −0.33 to +0.02 | |
+
+   Fewer frames explain about 0.05 of the drop. Most of the rest comes from quiet frames near cat or voice windows,
+   or weakly flagged by YAMNet. With 10 observers, one thinning draw and one variant, this is not decisive. It bears
+   on the named confound of leftover cat sound or room echo of the calls. The checker's other exploratory checks
+   held: leaving one observer out gave 0.748 to 0.808; dropping digitally silent frames gave 0.784; shuffling
+   background only among blocks of the same format still gave p = 0.003 (300 shuffles, the floor), although
+   format alone matched observers at 0.90.
+4. **SOURCES use row.** It said 224 recordings were measured and 189 others set the scaling. The harness decodes and
+   measures all 413 distinct decodable files (419, less 4 exact copies and 2 undecodable). 224 of them belong to the
+   36 observers with two or more dates. Of the 189 others, 75 set the background scaling and 84 the vocal scaling.
+5. **Nits; no number changes.**
+   - Seed order. The plan says the seed feeds the bootstrap, then the shuffles. The code draws the shuffles first
+     (`shuffles` before `swap_test` in `score`). The code was not changed after scoring; all numbers come from the
+     code's order.
+   - Command. The plan's `python -I experiments/inat_background_recorder.py` fails: isolated mode leaves the
+     repository off the path, and the harness imports T-9's functions from `experiments`. Use
+     `python -m experiments.inat_background_recorder` from the repository root, as in the reproduction line.
+   - The LOG row now puts the background on the same blocks (0.715) beside the cat frames (0.683).
+
+**Rerun for this revision.** No code changed. From `e90419d`, with a fresh private output folder and the pinned
+packages, the harness took 9 minutes with 2 processes. All 58 aggregate values equal the committed corrected JSON,
+and the exploratory output equals its `exploratory` block. Tests: `python -m unittest tests.test_inat_background_recorder`
+9 OK; `python3 -m unittest discover -s tests` without numpy, 158 run, 54 skipped, OK.
+
 ## Handoffs and track record
 
 - Track ID: T-9 (cat identity), parent C01. Plan commit `32f8975`; harness `5b22a77` (scored once); bug fix
@@ -346,9 +406,12 @@ If the match holds across distant places, the phone carries it; if it falls to 0
 - Track owner's agent, data steward, analyst and first checker: Claude Code (Opus 5.5), one agent in all roles, for
   @lazarevtill. It froze the plan, checked terms and digests, wrote the harness and tests, scored, found and fixed
   the bug, ran the exploratory checks and wrote the records.
-- Independent checker: a separate agent, after the PR is marked ready. Suggested replay:
-  `python -m experiments.inat_background_recorder CACHE_DIR YAMNET_DIR OUT_DIR`, then the exploratory script.
-- Unresolved: no human listened to the frames; no independent replay yet.
+- Independent checker: a separate agent replayed `e90419d` in its own worktree and venv and recounted the primary
+  with its own code ([comment](https://github.com/lazarevtill/pets2human/pull/77#issuecomment-7940271726)). Decision:
+  fix needed, for wording and one limit; the verdict stands. This revision addresses every finding; see
+  [Changes after independent check](#changes-after-independent-check-2026-12-22).
+- Unresolved: no human listened to the frames; the stricter-gate sensitivity rests on one variant by the checker,
+  not in this repository.
 - Reproduction: `python -m experiments.inat_background_recorder CACHE_DIR YAMNET_DIR OUT_DIR` (about 8 minutes with 2
   processes; packages in [the requirements file](../../experiments/inat_background_recorder_requirements.txt)), then
   `python -m experiments.inat_background_recorder_explore CACHE_DIR OUT_DIR` and
