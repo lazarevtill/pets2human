@@ -251,11 +251,21 @@ def reference_audit(items, starts=50):
         L, _, _ = oblimin(A @ np.linalg.qr(rng.normal(size=(6, 6)))[0])
         criteria.add(round(float(np.sum(L ** 2 * ((L ** 2) @ (1 - np.eye(6)))) / 4), 6))
     worst = np.unravel_index(np.abs(Pm - T).argmax(), T.shape)
+    # Rotation-free check (after the independent check): any rotation of the rebuilt components stays in
+    # span(A), so Table 1 columns outside that span need different data. Rounding to 3 decimals sets the floor.
+    Q = np.linalg.qr(A)[0]
+    outside = lambda M: float(np.abs(M - Q @ (Q.T @ M)).max())  # noqa: E731
+    M = np.linalg.lstsq(A, T, rcond=None)[0]
     return {"max_abs_loading_diff_vs_table1": float(np.abs(Pm - T).max()),
             "worst_cell": [cols[worst[0]], ["Attention", "Reply", "Standing", "Exit", "Owner", "Agonistic"][worst[1]]],
             "reply_loading_diff_max": float(np.abs(Pm[:, 1] - T[:, 1]).max()),
-            "six_component_variance_share": float(vals[:6].sum() / len(cols)),
+            "eigenvalue_share_six_components_not_comparable_to_table1": float(vals[:6].sum() / len(cols)),
+            "pattern_sum_sq_share_rebuilt": float(np.sum(P ** 2) / len(cols)),
+            "pattern_sum_sq_share_from_table1_loadings": float(np.sum(T ** 2) / len(cols)),
             "table1_cumulative_variance": TABLE1_CUMULATIVE_VARIANCE,
+            "table1_max_residual_outside_rebuilt_span": outside(T),
+            "rounding_floor_rebuilt_loadings_to_3_decimals": outside(np.round(P, 3)),
+            "best_linear_map_column_norms": [float(v) for v in np.linalg.norm(np.linalg.inv(M).T, axis=0)],
             "random_starts": starts, "distinct_oblimin_optima": len(criteria)}
 
 

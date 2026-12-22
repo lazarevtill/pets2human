@@ -76,8 +76,20 @@
    "Exit"
   ],
   "reply_loading_diff_max": 0.09809144823629842,
-  "six_component_variance_share": 0.6434733864836645,
+  "eigenvalue_share_six_components_not_comparable_to_table1": 0.6434733864836645,
+  "pattern_sum_sq_share_rebuilt": 0.6406291968104586,
+  "pattern_sum_sq_share_from_table1_loadings": 0.6383771111111111,
   "table1_cumulative_variance": 0.638,
+  "table1_max_residual_outside_rebuilt_span": 0.060810989622023234,
+  "rounding_floor_rebuilt_loadings_to_3_decimals": 0.0006154676384781954,
+  "best_linear_map_column_norms": [
+   1.0132683764627077,
+   1.0044922781288703,
+   0.9667568909576146,
+   1.0236653987698932,
+   1.022111732611992,
+   1.0035612058991226
+  ],
   "random_starts": 50,
   "distinct_oblimin_optima": 1
  },

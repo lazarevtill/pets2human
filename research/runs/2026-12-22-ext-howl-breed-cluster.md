@@ -2,12 +2,14 @@
 
 - Status: **inconclusive**. The reference gate failed, so the frozen breed test did not run; the
   breed analyses below are exploratory. Plan frozen in `326a051`; amendments `b5ef0fb` (before
-  scoring) and `2ada366` (after the gate failed).
+  scoring) and `2ada366` (after the gate failed). Text fixes after an independent check are in
+  [changes after the independent check](#changes-after-independent-check-2026-12-22).
 - Species and scope: dogs as listeners to recorded wolf howls; one published lab playback study,
   reanalyzed from its public tables. This project plays no sounds to animals.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
   (Opus 5.5) acts as track owner, data steward, analyst and first checker. An independent
-  checker agent reviews the PR afterwards.
+  checker agent replayed it at `227a0ac`; its text fixes are listed in
+  [changes after the independent check](#changes-after-independent-check-2026-12-22).
 - Repository commit, runtime version, date, command: branch from `49cad9a`; Python 3.13.13,
   numpy 2.4.6, scipy 1.17.1, pandas 3.1.2 ([requirements](../../experiments/howl_breed_cluster_requirements.txt));
   2026-12-22; `python -I experiments/howl_breed_cluster.py MOESM3_CSV --out research/runs/2026-12-22-ext-howl-breed-cluster.json`
@@ -233,7 +235,8 @@ E2 show: they are not the published outcome and were chosen after the gate faile
 frozen breed test of the published model could not run. On the two outcomes that can be rebuilt,
 the root distance × age interaction leans the published way, but no interval excludes zero, whether
 breeds or dogs are resampled. Output: [aggregates](2026-12-22-ext-howl-breed-cluster.json)
-(SHA-256 `9cf477fa96e52582c80e6e26509a590b9331dab7bcd02fa3a2543b54c8dc1224`).
+(SHA-256 `4cd1030f6eecb890f59716ec627debade38a46608d6d12f2aa03fdb2593e6bdc`; only the gate
+audit block changed after the independent check, see [changes](#changes-after-independent-check-2026-12-22)).
 
 **Eligibility.** 204 rows, 68 dogs, 3 parts each, no duplicate rows, 28 breeds one-to-one with
 root distance (after amendment 1), 13 breeds with one dog.
@@ -248,12 +251,19 @@ root distance (after amendment 1), 13 breeds with one dog.
 | Refit of the interaction | not possible | not possible | 0.042, t = 3.050 |
 
 **Why it fails (exploratory audit).** Table 1 lists the same 18 variables. Oblimin reaches one
-optimum from 50 random starts in the script and from 200 in a scratch check. Its loadings still
+optimum from 50 random starts in the script and from 200 in a scratch check. Its loadings
 differ from Table 1 by up to 0.49 (Move on "Avoiding the exit"), and by up to 0.10 on the Reply
-component. Six components explain 0.644 of the variance here and 0.638 in Table 1, a number the
-rotation cannot change. The notebook also reads a `training` column that Supplementary Data 1 does
-not have. Both point to the same conclusion: the public table is not the exact file behind the
-published components.
+component. Most of that gap is a different rotation, not different data: a linear map of the
+rebuilt components, close to an oblique rotation (column norms 0.97 to 1.02), comes within 0.061 of
+every Table 1 loading. The check that does not depend on rotation is the span: any rotation of the
+six rebuilt components stays in their span, and Table 1's columns lie outside it by up to 0.061.
+Rounding to three decimals moves the rebuilt loadings out of their span by at most 0.0006. Table 1's
+variance row (cumulative 0.638) is the sum of squared rotated loadings over 18 variables, which does
+depend on the rotation. Computed the same way, the rebuilt figure is 0.641. (The eigenvalue share,
+0.643, is a different quantity; an earlier version of this record compared it with 0.638.) The
+notebook also reads a `training` column that Supplementary Data 1 does not have. Both the span gap
+and the missing column point to the same conclusion: the public table is not the exact file behind
+the published components.
 
 ### Exploratory breed analyses (amendment 2)
 
@@ -274,11 +284,14 @@ scales. 5,000 draws, seed 20261222; no draw was discarded.
 - Leaving out the 8 Siberian huskies moves both outcomes most: E1 shrinks from −0.160 to −0.059,
   and E2 changes sign (+0.41). Leaving out the 2 bull terriers moves them the other way (−0.188 and
   −1.37).
-- 73.5% of dogs never replied. The three most vocal dogs hold 49.8% of all reply time.
+- 73.5% of dogs had no reply time (time percentages, averaged over parts). The three most vocal
+  dogs hold 49.8% of all reply time.
 - **Breed grouping did not widen the intervals here; it narrowed them.** Sandwich standard errors
-  agree: with breeds as clusters they are 0.58 (E1) and 0.68 (E2) times the dog-level ones. Few
-  clusters can make both too narrow. The fragility comes from a skewed outcome and a few dogs,
-  not from treating dogs of one breed as independent.
+  agree: with breeds as clusters they are 0.58 (E1) and 0.68 (E2) times the dog-level ones. On
+  these two untransformed outcomes, breed resampling did not widen the interval, and with 28
+  clusters it may be too narrow. No analysis here tested what causes the fragility. Whether breed
+  grouping matters on the published scale is untested: on the void transformed outcome, breed
+  resampling widened the interval 1.26 times (see below).
 - **Forecast.** Not testable on the planned outcome. On E1 and E2 the breed interval included 0,
   as forecast, but it was narrower than the dog interval, not 1.2 times wider.
 
@@ -303,7 +316,8 @@ equations, computes sandwich errors and runs its own breed bootstrap with anothe
 matches the main run: E1 −0.1602, breed interval −0.266 to +0.101; E2 −0.9877, −2.13 to +2.54. It
 shares the loading and score code, so it does not check the PCA rebuild. Unit tests check the
 rotation against statsmodels, the likelihood against scipy and the grouped resampling on synthetic
-data. An independent checker agent has not yet replayed this.
+data. An independent checker then replayed it at `227a0ac` ([comment](https://github.com/lazarevtill/pets2human/pull/53#issuecomment-7937828345)); see
+[changes after the independent check](#changes-after-independent-check-2026-12-22).
 
 ### Evidence, limits and next test
 
@@ -337,19 +351,58 @@ venv/bin/python -m unittest tests.test_howl_breed_cluster
 1. Run 1: stopped at eligibility (30 breed strings). No score computed. Led to amendment 1.
 2. Run 2: gate failed; the bug produced the void numbers above. Led to amendment 2.
 3. Run 3: amended script, scored once; the numbers above. The self-check ran afterwards.
+4. Run 4, after the independent check: same script with a corrected gate audit. All scored numbers
+   are identical to run 3; only the `reference_audit_exploratory` block of the JSON changed.
+
+## Changes after independent check (2026-12-22)
+
+An independent checker replayed the PR at `227a0ac`
+([comment](https://github.com/lazarevtill/pets2human/pull/53#issuecomment-7937828345)). The output
+JSON was byte-identical, the self-check and void numbers matched, and the verdict, numbers and
+reproduction stood. It found three text problems. The frozen plan, both amendments and the attempt
+log above are unchanged. Nothing here was tuned, and no new outcome was scored.
+
+1. **Wrong reason in the gate audit.** The record and PR compared 0.644, the six-component
+   eigenvalue share, with Table 1's 0.638 and called it "a number the rotation cannot change".
+   Table 1's variance row is the sum of squared rotated loadings over 18 variables; its six values
+   (0.134, 0.126, 0.119, 0.092, 0.083, 0.083) follow from the printed loadings, and the number does
+   depend on the rotation. Computed the same way, the rebuilt figure is 0.641. The JSON had put the
+   two quantities side by side. Fix: the script now reports both, under names that say which is
+   which, and adds a check that does not depend on rotation. Table 1's columns lie outside the span
+   of the six rebuilt components by up to 0.061, while rounding allows 0.0006. A linear map of the
+   rebuilt components, close to oblique, comes within 0.061 of Table 1, so the 0.49 loading gap is
+   mostly a different rotation. The conclusion stands for a correct reason. The same wrong sentence
+   remains in amendment 2 above, as history. A unit test now checks that a rotation never leaves
+   the span.
+2. **Untested cause stated as fact.** The record and PR said the fragility "comes from a skewed
+   outcome and a few dogs, not from treating dogs of one breed as independent". Nothing tested that
+   cause, and on the void transformed outcome breed resampling widened the interval 1.26 times.
+   Fix: the claim is limited to the two untransformed outcomes, and the published scale is marked
+   untested.
+3. **Wording.** "73.5% of dogs never replied" counted time percentages. Now "had no reply time".
+   The checker reports that MOESM4 event counts give 76.5% with no reply event; this record does
+   not use MOESM4.
+
+Run 4 used the same seed and data. All interaction estimates, intervals, leave-one-out values and
+p-values are identical to run 3. Only the `reference_audit_exploratory` block of the JSON changed
+(new SHA-256 `4cd1030f…`). The verdict stays *inconclusive* and the evidence stays weak and
+exploratory.
 
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: T-53, new track, no parent;
   plan `326a051`; [PR #53](https://github.com/lazarevtill/pets2human/pull/53).
 - Track owner / data steward / analyst / checker: @lazarevtill accountable; Claude Code (Opus 5.5)
-  in all four roles for this pass, the check being a self-check. An independent checker agent
-  reviews the PR afterwards.
+  in all four roles for this pass, the first check being a self-check. An independent checker
+  agent then replayed the PR at `227a0ac` and asked for three text fixes, now made.
 - Output from each role and unresolved responsibility: steward, source terms, digests, the
   eligibility stop and the dog-name scan (0 names in any committed file); analyst, the gate, audit,
-  exploratory analyses and JSON; first checker, the second-route script. Open: an independent
-  replay, and a maintainer decision on the two guard-blocked secondaries and on asking for the data.
-- Independent replay or self-check: self-check only (above); independent checker pending.
+  exploratory analyses and JSON; first checker, the second-route script; independent checker,
+  a replay from a fresh worktree. Open: a maintainer decision on the two guard-blocked
+  secondaries and on asking for the data.
+- Independent replay or self-check: self-check (above) and an independent replay at `227a0ac`
+  ([comment](https://github.com/lazarevtill/pets2human/pull/53#issuecomment-7937828345)): numbers
+  reproduced, three text fixes made.
 - Links to contribution log, source-use row and proposed discovery impact: [LOG.md](../../LOG.md),
   [SOURCES.md S75](../../SOURCES.md#s75-howl-playback), [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md):
   no discovery changed.

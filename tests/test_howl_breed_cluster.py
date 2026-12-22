@@ -31,6 +31,9 @@ class HowlBreedClusterTest(unittest.TestCase):
         self.assertTrue(converged)
         np.testing.assert_allclose(L @ Phi @ L.T, A @ A.T, atol=1e-8)
         np.testing.assert_allclose(np.diag(Phi), 1, atol=1e-10)
+        # The audit's rotation-free check rests on this: a rotation never leaves the span of A.
+        Q = np.linalg.qr(A)[0]
+        np.testing.assert_allclose(L, Q @ (Q.T @ L), atol=1e-8)
 
     @unittest.skipIf(rotate_factors is None, "statsmodels not installed")
     def test_oblimin_matches_statsmodels(self):
