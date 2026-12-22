@@ -1,0 +1,301 @@
+{
+ "plan": "research/runs/2026-12-22-s02-event-split-inflation.md",
+ "eligible": 1919,
+ "windows_past_end_dropped": 0,
+ "events": 1919,
+ "class_support": {
+  "Pant": 1294,
+  "Growl": 198,
+  "Grunt": 163,
+  "Other": 264
+ },
+ "sessions": 30,
+ "dates": 11,
+ "primary": {
+  "R_minus_G": 0.0509,
+  "ci95": [
+   0.0199,
+   0.0602
+  ],
+  "verdict": "H2 supported here"
+ },
+ "arms": {
+  "R": {
+   "macro_f1": 0.5373,
+   "ci95": [
+    0.4716,
+    0.5649
+   ],
+   "seed_min": 0.5307,
+   "seed_max": 0.547,
+   "per_class_f1": {
+    "Pant": 0.694,
+    "Growl": 0.6521,
+    "Grunt": 0.4219,
+    "Other": 0.3813
+   },
+   "confusion_actual_rows_predicted_columns": [
+    [
+     7450,
+     523,
+     1332,
+     3635
+    ],
+    [
+     102,
+     1448,
+     413,
+     17
+    ],
+    [
+     192,
+     345,
+     954,
+     139
+    ],
+    [
+     786,
+     145,
+     194,
+     1515
+    ]
+   ],
+   "mean_training_share": 0.8
+  },
+  "S": {
+   "macro_f1": 0.4978,
+   "ci95": [
+    0.4279,
+    0.5348
+   ],
+   "seed_min": 0.4978,
+   "seed_max": 0.4978,
+   "per_class_f1": {
+    "Pant": 0.6676,
+    "Growl": 0.6081,
+    "Grunt": 0.3707,
+    "Other": 0.3448
+   },
+   "confusion_actual_rows_predicted_columns": [
+    [
+     707,
+     57,
+     139,
+     391
+    ],
+    [
+     10,
+     135,
+     52,
+     1
+    ],
+    [
+     21,
+     40,
+     86,
+     16
+    ],
+    [
+     86,
+     14,
+     24,
+     140
+    ]
+   ],
+   "mean_training_share": 0.8
+  },
+  "G": {
+   "macro_f1": 0.4864,
+   "ci95": [
+    0.4397,
+    0.5156
+   ],
+   "seed_min": 0.4864,
+   "seed_max": 0.4864,
+   "per_class_f1": {
+    "Pant": 0.6767,
+    "Growl": 0.566,
+    "Grunt": 0.3515,
+    "Other": 0.3516
+   },
+   "confusion_actual_rows_predicted_columns": [
+    [
+     722,
+     57,
+     138,
+     377
+    ],
+    [
+     11,
+     120,
+     66,
+     1
+    ],
+    [
+     22,
+     38,
+     84,
+     19
+    ],
+    [
+     85,
+     11,
+     27,
+     141
+    ]
+   ],
+   "mean_training_share": 0.9091
+  },
+  "G5_exploratory": {
+   "macro_f1": 0.4845,
+   "ci95": [
+    0.4352,
+    0.5134
+   ],
+   "seed_min": 0.4845,
+   "seed_max": 0.4845,
+   "per_class_f1": {
+    "Pant": 0.6704,
+    "Growl": 0.564,
+    "Grunt": 0.3507,
+    "Other": 0.3529
+   },
+   "confusion_actual_rows_predicted_columns": [
+    [
+     711,
+     56,
+     140,
+     387
+    ],
+    [
+     12,
+     119,
+     66,
+     1
+    ],
+    [
+     21,
+     38,
+     84,
+     20
+    ],
+    [
+     83,
+     11,
+     26,
+     144
+    ]
+   ],
+   "mean_training_share": 0.8
+  }
+ },
+ "R_minus_S": {
+  "difference": 0.0395,
+  "ci95": [
+   0.0198,
+   0.0628
+  ]
+ },
+ "S_minus_G": {
+  "difference": 0.0114,
+  "ci95": [
+   -0.0202,
+   0.029
+  ]
+ },
+ "R_minus_G5_exploratory": {
+  "difference": 0.0528,
+  "ci95": [
+   0.0275,
+   0.0616
+  ]
+ },
+ "G5_minus_G_exploratory": {
+  "difference": -0.0019,
+  "ci95": [
+   -0.0091,
+   0.0018
+  ]
+ },
+ "R_leakage_within_5s": {
+  "any_class": {
+   "mean": 0.8816,
+   "min": 0.8765,
+   "max": 0.8859
+  },
+  "same_class": {
+   "mean": 0.6922,
+   "min": 0.6795,
+   "max": 0.7113
+  }
+ },
+ "G_label_prior_macro_f1": 0.2404,
+ "per_date": [
+  {
+   "date": 1,
+   "support": 420,
+   "G_correct": 210,
+   "R_mean_correct": 241.9
+  },
+  {
+   "date": 2,
+   "support": 290,
+   "G_correct": 155,
+   "R_mean_correct": 165.8
+  },
+  {
+   "date": 3,
+   "support": 236,
+   "G_correct": 94,
+   "R_mean_correct": 111.5
+  },
+  {
+   "date": 4,
+   "support": 212,
+   "G_correct": 123,
+   "R_mean_correct": 132.9
+  },
+  {
+   "date": 5,
+   "support": 172,
+   "G_correct": 92,
+   "R_mean_correct": 92.3
+  },
+  {
+   "date": 6,
+   "support": 148,
+   "G_correct": 96,
+   "R_mean_correct": 91.1
+  },
+  {
+   "date": 7,
+   "support": 139,
+   "G_correct": 90,
+   "R_mean_correct": 93.7
+  },
+  {
+   "date": 8,
+   "support": 114,
+   "G_correct": 64,
+   "R_mean_correct": 65.2
+  },
+  {
+   "date": 9,
+   "support": 92,
+   "G_correct": 71,
+   "R_mean_correct": 71.4
+  },
+  {
+   "date": 10,
+   "support": 84,
+   "G_correct": 63,
+   "R_mean_correct": 61.7
+  },
+  {
+   "date": 11,
+   "support": 12,
+   "G_correct": 9,
+   "R_mean_correct": 9.2
+  }
+ ]
+}

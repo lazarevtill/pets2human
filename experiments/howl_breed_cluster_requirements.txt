@@ -1,0 +1,5 @@
+# T-53 howl breed-cluster reanalysis (Python 3.13). statsmodels is used only by one unit test.
+numpy==2.4.6
+scipy==1.17.1
+pandas==3.1.2
+statsmodels==0.15.0
