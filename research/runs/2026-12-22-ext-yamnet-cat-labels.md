@@ -122,7 +122,7 @@ The script ran once on the plan's rules, at commit `2ad2ae5`, in 24 s. Aggregate
 | Names two types or an unmapped one | 1 |
 | **Eligible and scored** | **30, from 23 observers** |
 
-All 419 files decoded. Hiss was named by no eligible observation.
+Every sound of the 30 items decoded (all 419 did in the decode-only pass). Hiss was named by no eligible observation.
 
 ### Primary result
 
