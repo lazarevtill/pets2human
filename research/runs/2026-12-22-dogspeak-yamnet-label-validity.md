@@ -2,12 +2,12 @@
 
 - Status: **supported within scope, as a candidate only**. Scored once. YAMNet hears 24% of the clips as non-dog
   sound, and the share differs by breed (p = 0.004). The breed-linked part comes from other-animal and other classes,
-  which also fits the tagger mishearing some breeds' calls. Speech, the most common non-dog sound, does not differ by breed.
+  which also fits the tagger mishearing some breeds' calls. Speech, the most frequent winning non-dog class, does not differ by breed.
 - Species and scope: dogs; the 2,520 DogSpeak clips of 126 dogs that [T-6](2026-12-21-dogspeak-split-inflation.md)
   scored. Breed and sex are dataset metadata. The tagger's output is a second opinion about what a clip sounds
   like, not ground truth, and says nothing about situation, meaning or feeling.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5) acts as
-  track owner, data steward and analyst. Checker: pending.
+  track owner, data steward and analyst. Checker: a second Claude agent (Opus 5.5), not blind; see the handoffs.
 - Date: 2026-12-22. Runtime: Python 3.13 with the [pinned LiteRT packages](../../experiments/s02_speech_detectors_requirements.txt).
 - Command (added with the code, before scoring): `python -m experiments.dogspeak_yamnet DOGSPEAK_DIR MODEL_DIR`
 
@@ -166,8 +166,9 @@ whole dogs of the same sex (smallest possible 0.0005).
 A clip counts in a group column when that group's score beats the dog group's, so a clip can count in more than one
 column. The group tests are five uncorrected tests on the same dogs.
 
-**Where the breed difference comes from.** Speech-like scores are the largest single source: Speech is the highest
-non-dog class in 233 of the 612 non-dog clips, and about one clip in seven has a speech score above its dog score.
+**Where the breed difference comes from.** Speech is the most frequent single winning class: it is the highest
+non-dog class in 233 of the 612 non-dog clips, and about one clip in seven has a speech-like score above its dog score.
+As a group, "other" beats the dog score more often (15.2% against 13.5%).
 It does not differ by breed (p = 0.61). The breed-linked part is in the other-animal and other classes: chihuahua and
 shiba inu clips score above the dog group on other animals more than twice as often as German shepherd and husky
 clips. As frozen in the plan, that pattern fits YAMNet mishearing some breeds' own calls as well as it fits channel
@@ -195,7 +196,9 @@ cats (25), Music (20), Fowl (13), Crying (13), Wild animals (13), Turkey (12) an
 **Self-check by a second route.** A separate script by the same agent, sharing only T-6's clip selection, redid the
 windowing, the class ranges (typed from the plan table), the clip rule and a hand-written tie-corrected H, with other
 seeds: 612 non-dog clips, share 0.2429 (0.217 to 0.270 from 2,000 draws), H = 14.469, p = 0.007. This repeats the
-calculation on the same audio with the same tagger; it is not independent evidence.
+calculation on the same audio with the same tagger; it is not independent evidence. The recount script is not
+published, so this paragraph cannot be rerun from the repository. The checker's own recount (also unpublished; see
+the handoffs) gave the same 612 clips, H = 14.469 and per-breed shares.
 
 ## Conclusion
 
@@ -204,7 +207,7 @@ output, not about what is in the clips. Under the frozen rule, the non-dog share
 stays a **candidate** confound for T-6's held-out breed signal. It is not shown to be one. The breed-linked part comes
 from other-animal and other classes, and no breed difference is shown when only confident non-dog scores count
 (p = 0.12). Mishearing of some breeds' calls fits that as well as contamination does. The clearest kind of
-contamination, speech as the tagger hears it, wins in about one clip in seven but does not differ by breed. T-6's result is not withdrawn: this run fits no breed model.
+contamination, speech as the tagger hears it, beats the dog score in about one clip in seven but does not differ by breed. T-6's result is not withdrawn: this run fits no breed model.
 
 **What it means for the translator goal.** A web bark corpus that has been denoised and cut by a bark detector
 still holds sound that a general tagger calls speech in about one clip in seven. Models trained on such clips may
@@ -270,9 +273,20 @@ made-up data only.
 
 - Track T-6, parent [PR #6](https://github.com/lazarevtill/pets2human/pull/6). Frozen plan commit `480d093`; code commit
   `e1e1c91`, before any clip was tagged; [PR #68](https://github.com/lazarevtill/pets2human/pull/68).
-- Owner @lazarevtill. Track owner, data steward and analyst: Claude Code (Opus 5.5), working for @lazarevtill. Checker: pending.
+- Owner @lazarevtill. Track owner, data steward and analyst: Claude Code (Opus 5.5), working for @lazarevtill.
+- Checker: a second Claude agent (Opus 5.5) checked head `6e29e1c` on 2026-12-22, not blind (it read the PR). Result:
+  pass with minor issues. It confirmed that the plan commit holds only the plan and that the frozen text is unchanged,
+  found no private data in the diff, and matched every number in the record, PR, log and review row to the JSON. It
+  reran the 8 new tests and the full suite (all pass) and the link checker (0 broken). In a fresh venv from the pinned
+  requirements it reran `main()`; the output was byte-identical to the committed JSON (SHA-256 `6c04a514…`). Its own
+  recount, sharing only `admit()` with this PR, gave 612 clips, share 0.2429, H = 14.469 and the same per-breed
+  shares. It did not check the permutation p by a second route or whether a listener would agree with the tagger.
+- Cleanup after the check, 2026-12-22, wording only, no rescoring: "Speech, the most common non-dog sound (13.5%)" became
+  "the most frequent winning non-dog class", because 13.5% is the speech-like group share and the "other" group is
+  larger; the PR no longer says check 6 shows that clip length does not explain the result, only that the extra windows
+  of longer clips are not the cause; the self-check script is now marked unpublished. The frozen plan is unchanged.
 - Outputs: the steward checked the S01 conditions, S65 terms and S70 license, and pinned all three; the analyst wrote
-  the harness and tests, scored once and wrote this record. Unresolved: an independent replay, and the video-owner gap.
-- Self-check only: the second-route recount above, by the same agent on the same audio. No fresh-data replication.
+  the harness and tests, scored once and wrote this record. Unresolved: a blind replay by a person, and the video-owner gap.
+- Self-check: the second-route recount above, by the same agent on the same audio. Checker replay as above. No fresh-data replication.
 - Records: [log](../../LOG.md), [sources](../../SOURCES.md) S01, S12, S65 and S70,
   [discovery review](../../DISCOVERY_REVIEWS.md). Proposed discovery impact: none; it qualifies how T-6 is read.
