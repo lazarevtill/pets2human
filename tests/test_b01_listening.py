@@ -169,6 +169,8 @@ class Listening(unittest.TestCase):
         self.assertEqual((sound.shape, altered.shape), ((10 * RATE, 2), (10 * RATE, 2)))
         self.assertTrue((sound != altered).any(0).all())
         self.assertAlmostEqual(np.abs(sound[:, 0].astype(float)).mean() / np.abs(sound[:, 1].astype(float)).mean(), 10, delta=.2)
+        self.assertAlmostEqual(np.abs(sound).max() / 32767, .45, delta=.001)
+        self.assertLess(np.abs(altered).max() / 32767, .9)
 
     def test_practice_uses_other_dogs_and_gives_agreement_only(self):
         with invent(self.root, 20, lambda k, v: True):

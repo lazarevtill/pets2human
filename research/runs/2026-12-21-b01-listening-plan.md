@@ -1,11 +1,12 @@
 # Plan: did the annotators miss human voices during dog sounds?
 
-- Status: **proposed and blocked.** The plan and its scripts are ready, but it needs two listeners and the maintainer's go-ahead. No listening has started.
+- Status: **approved, waiting for listeners.** The maintainer approved the plan on 2026-12-22, at `f4a48fa`. The two amendments made since then, [below](#changes-since-the-plan-was-frozen),
+  tighten scoring and fix clipping. It still needs two named listeners and the maintainer's approval to share pieces with them. No listening has started.
 - Species and scope: dogs and people in S02 play sessions; the 22 sessions of the 12 reserved dogs (80 labeled minutes, 7 recording dates)
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5) wrote the plan
 - Date: 2026-12-21. Task: [issue #23](https://github.com/lazarevtill/pets2human/issues/23)
-- Plan frozen in `5c5818b`. Amended three times before any listening, see [Changes](#changes-since-the-plan-was-frozen).
-- This is planning only. It does not allow anyone to recruit people, share recordings or start listening.
+- Plan frozen in `5c5818b`. Amended before any listening, see [Changes](#changes-since-the-plan-was-frozen).
+- Approving the plan does not allow anyone to share recordings or start listening. Recruiting the listeners is up to the maintainer.
 
 ## Question
 
@@ -56,10 +57,11 @@ Each session counts only up to the end of its last label in the reviewed layer. 
   Each voice is added twice within its own recording, once in a dog sound and once in quiet, where neither annotation layer marks a person within 0.5 s. Every second voice is made 6 dB quieter.
 - **24 unaltered repeats**, to see how often a listener agrees with their own earlier marks.
 
-With 250 main pieces, that is about 2.4 hours of sound for each listener. Each session keeps its channels and is scaled by one factor to near full volume.
+With 250 main pieces, that is about 2.4 hours of sound for each listener. Each session keeps its channels and is scaled by one factor, so that its loudest sample is at 0.45 of full scale.
+An added voice from the same session can then never clip, so clipping cannot give away an altered piece. A session with one very loud moment is played quieter (see [Limits](#limits)).
 The listeners get numbered files with identical dates, so nothing shows which pieces belong together. Marking takes longer; measure how much longer in practice.
 
-**What listeners mark.** The start and end of every human vocal sound: speech, laughter or anything else made with the voice. Each mark is "sure" or "unsure". A piece without a voice is
+**What listeners mark.** They get [these instructions](2026-12-21-b01-listening-instructions.md), which do not mention the question. The start and end of every human vocal sound: speech, laughter or anything else made with the voice. Each mark is "sure" or "unsure". A piece without a voice is
 noted as empty, so that a skipped piece shows. They may see the
 sound's spectrogram. Both use wired headphones and the same software, and keep one volume after practice. They write down no words.
 
@@ -145,9 +147,9 @@ sounds. The simulation leaves out the agreement check, calibration sample rule a
 
 ## Before anyone listens
 
-1. The maintainer approves this plan and the sharing of pieces with two named people.
+1. The maintainer approves this plan. **Done on 2026-12-22.** Still needed: approval to share pieces with two named people.
 2. The listeners agree in writing to the task and to how their marks are used. If they work through an institution, it confirms whether ethics approval is needed.
-3. The practice round shows that the script can read the real recordings. So far it has run only on invented ones.
+3. The script can read the real recordings. **Done:** a [technical run](#technical-run) made every piece and deleted it unheard.
 
 ## Changes since the plan was frozen
 
@@ -184,10 +186,27 @@ verdict. The scorer now regenerates the assignment from labels, including the li
 all donor pairs before exclusions, and the repeats. Synthetic attempts to omit the same session,
 donor pair or repeats for both listeners all stopped before scoring. No new listener or animal evidence.
 
+### Clipping fix · 2026-12-22
+
+The [technical run](#technical-run) found that scaling each session by its 99.99th percentile clipped loud moments in 424 of 740 pieces, cutting the loudest by up to 23 dB.
+An added voice could also clip only in its altered copy, which would mark that copy. Each session is now scaled by its loudest sample, to 0.45 of full scale. The rerun found no clipped piece.
+A deliberately broken copy of the old scaling fails the tests.
+
 ## Already seen
 
 The plan's author has read the published labels of the practice dogs, and the results of B01, D01 and T-11 on the reserved dogs. For the changes, scripts read the reserved dogs'
-published labels again: to repeat B01's calculation without the unlabeled stretch, to count the shortfall, and to count places for added voices. No recording was opened, and no listener marks exist.
+published labels again: to repeat B01's calculation without the unlabeled stretch, to count the shortfall, and to count places for added voices. The technical run opened the
+recordings to cut every piece and measure its format; nobody listened, and the pieces were deleted. No listener marks exist.
+
+## Technical run
+
+On 2026-12-22, [a script](../../experiments/b01_listening_dry_run.py) made the pieces for both practice rounds and the main round from the pinned files, read them back, scored mark
+files that hold only an empty row for every piece, and deleted everything. Nobody listened. [Totals](2026-12-21-b01-listening-dry-run.json):
+
+- Main round: 370 pieces for each listener (250 main, 96 altered, 24 repeats), every private ID once for each listener, all at 48 kHz and in mono, 4.5 to 24 s long, 1.6 GB for both.
+  Practice rounds: 20 pieces each, partly stereo.
+- No file time survives. After the clipping fix, no piece clips; the median piece peaks at 0.15 of full scale, so listeners set their volume in practice.
+- Scoring the empty marks passes the check against the planned assignment and gives "inconclusive" with H undefined, as it should.
 
 ## Reproduce
 
@@ -211,6 +230,8 @@ They check that missed voices are found, that people who wait for the dog are no
 pip install -r experiments/b01_listening_requirements.txt
 python3 -m unittest discover -s tests -p 'test_b01_listening.py'
 python3 -m experiments.b01_listening places "$work"   # counts from the labels only: 250 main, 96 altered, 24 repeats
+curl -fsSL "$base/03%20Play%20session%20recordings.zip/content" -o "$work/03"   # 377 MB
+python3 -m experiments.b01_listening_dry_run "$work" "$(mktemp -d)" | diff research/runs/2026-12-21-b01-listening-dry-run.json -
 ```
 
 The other two commands, `pieces` and `score`, are for the steward and the analyst, and only after the conditions [above](#before-anyone-listens). `pieces` refuses to write inside this repository.
@@ -223,16 +244,19 @@ It reports totals and the hashes of both mark files.
 
 - Voices too faint for both listeners stay invisible. Added voices show how often that happens only for voices the annotators could hear.
 - Both listeners could mistake the same dog sound for a voice. The pants rule reduces this but does not remove it.
+- Sessions are not equally loud. Their loudest 0.01% of samples ends between 0.03 and 0.45 of full scale, depending on each session's single loudest moment. Listeners hear less in
+  quiet sessions, in dog sounds and in quiet alike; the main number compares the two within the same sessions.
 - Closing 2-second gaps does not remove the labeling effect for longer voices.
 - One laboratory, 12 dogs. The 0.7 agreement limit and "half of the shortfall" are choices, fixed here before any mark exists.
 - The 50 and 33 points come from one count of 326 voices and are used as if exact. H is also used without its uncertainty; the 48 planned pairs give it an error of several points, and exclusions reduce the effective sample.
 
 ## Next step
 
-The maintainer decides on the plan and looks for two listeners. Then the practice round can start.
+The maintainer finds two listeners and approves sharing pieces with them by name. They agree in writing, and the practice round starts.
 
 ## Handoffs and track record
 
 - Track: B01, [PR #25](https://github.com/lazarevtill/pets2human/pull/25). Parent: [B01 play sessions](2026-12-21-b01-play-human-response.md), [PR #7](https://github.com/lazarevtill/pets2human/pull/7)
-- Track owner, plan and simulation: Claude Code (Opus 5.5). Data steward, listeners, analyst and checker: not assigned.
+- Track owner, plan, simulation, technical run, clipping fix and listener instructions: Claude Code (Opus 5.5). Calibration amendment: Codex. Plan approval: @lazarevtill as maintainer.
+  Data steward, listeners, analyst and checker: not assigned.
 - Shared records: [log](../../LOG.md), [sources](../../SOURCES.md), [discovery review](../../DISCOVERY_REVIEWS.md). Proposed discovery impact: none.

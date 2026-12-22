@@ -1,5 +1,6 @@
-"""Prepare and score the blinded B01 listening check. Nobody may listen, and no recording may be processed, before the
-conditions in research/runs/2026-12-21-b01-listening-plan.md are met. That record defines every rule used here.
+"""Prepare and score the blinded B01 listening check. Nobody may listen before the conditions in
+research/runs/2026-12-21-b01-listening-plan.md are met, and pieces made for a technical check are deleted unheard.
+That record defines every rule used here.
 
     python -m experiments.b01_listening places DIR                    count test voices and pieces; reads labels only
     python -m experiments.b01_listening pieces DIR OUT [practice1|practice2]     data steward: write the sound pieces
@@ -139,14 +140,15 @@ def matches_plan(keys, sessions, practice):
 
 
 def recording(archive, stem):
-    """Samples by channel as floats near full scale, by one factor for the whole session."""
+    """Samples by channel as floats, by one factor for the whole session: its loudest sample is at 0.45 of full scale.
+    A voice from the same session added on top then stays below 0.9, so no piece clips and clipping marks no altered piece."""
     import numpy as np
     from scipy.io import wavfile
     name, = [n for n in archive.namelist() if n.endswith(f"/{stem}.wav") and "__MACOSX" not in n]
     rate, x = wavfile.read(io.BytesIO(archive.read(name)))
     x = x.astype(np.float32).reshape(len(x), -1)
     x -= x.mean(0)
-    return rate, x * .9 / np.quantile(np.abs(x), .9999)
+    return rate, x * .45 / np.abs(x).max()
 
 
 def render(rate, x, piece):
