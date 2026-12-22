@@ -1,14 +1,17 @@
 # Run: does a random event split overstate play-sound classification on dogs from held-out dates?
 
 - Status: **blocked before scoring** (plan frozen in `c51211a`; no harness code committed,
-  no audio read and no model fitted by this run; see [Blocker](#blocker-2026-12-22))
+  no audio read and no model fitted by this run; see [Blocker](#blocker-2026-12-22)). A
+  payload-free recount script was added after the check; see
+  [Notes after the check](#notes-after-the-independent-check-2026-12-22)
 - Species and scope: dogs; S02 Dog play pant only; reviewed sound-type labels during
   dog–human social play in one laboratory
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
   (Opus 5.5) acts as track owner, data steward and analyst; checker pending
-- Repository commit, runtime version, date, command: this plan commit; Python 3.13, numpy
+- Repository commit, runtime version, date, command: plan commit `c51211a`; Python 3.13, numpy
   2.3.5, scipy 1.16.3, scikit-learn 1.7.2; 2026-12-22;
-  `python -I experiments/s02_split_inflation.py DATA_DIR` (written after this commit)
+  `python -I experiments/s02_split_inflation.py DATA_DIR` (not yet written; see
+  [Blocker](#blocker-2026-12-22)). Support recount: `python -I experiments/s02_event_counts.py DATA_DIR`
 - Dataset source, pinned version and permitted use: S02, Zenodo
   [10.5281/zenodo.23806945](https://doi.org/10.5281/zenodo.23806945), release of 2026-10-30,
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), which allows analysis and
@@ -178,16 +181,56 @@ C, or the matching overrides), recorded by the user. Alternatively, the user run
 step. Once that exists, the next owner writes the harness and its synthetic tests exactly as
 frozen above, commits them before scoring and scores once.
 
+## Notes after the independent check, 2026-12-22
+
+Added after the check of `f75a670` and before any score. The plan above is unchanged; nothing
+here changes the arms, the metric or the decision rule.
+
+**Rival explanation to state with any verdict: unequal training size.** R and S train on about
+80% of the events in each fold (5 folds); G leaves one of 11 dates out, so it trains on about
+91% of the events on average. More training data favours G, which pushes R − G and S − G toward
+0 and makes the counterexample branch slightly easier to reach. A counterexample or inconclusive
+verdict must name this. A date split with 5 folds would separate it; if run, it is exploratory.
+
+**Reproduction artifacts (public, payload-free).** `python -I experiments/s02_event_counts.py
+DATA_DIR` checks the SHA-256 and MD5 digests of files 03, 04 and 05, matches the 30 archive
+WAVs, 30 metadata rows and 30 reviewed tables by name, and prints only aggregate counts. It reads
+archive member names, the reviewed tables and the metadata, the same inputs listed under "Data
+already inspected", and no audio sample. Run on the local files on 2026-12-22, it reproduced every
+count quoted in the plan: calls-tier labels (the one `Cough/woof` label with a trailing
+non-breaking space counts as `Cough/woof`), per-class support, dates, sessions and dogs, events
+shorter than 0.3 s, 3 cardioid sessions and 0 windows past the end of a recording.
+`tests/test_s02_event_counts.py` checks it on a synthetic fixture. No scoring artifact exists yet.
+
+**One next discriminating test.** Once a gate entry the guard accepts exists, score the frozen
+plan once. The pattern of R, S and G separates bout or session adjacency (R > S ≈ G), dog, day
+or microphone shortcuts (R and S > G), and transfer (R ≈ G).
+
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: T-6, parent
   [PR #6](https://github.com/lazarevtill/pets2human/pull/6); plan commit `c51211a`;
   draft [PR #43](https://github.com/lazarevtill/pets2human/pull/43)
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill
-  as owner, data steward and analyst; checker pending
+  as owner, data steward and analyst; a second Claude agent as checker
 - Output from each role and unresolved responsibility: data steward checked digests, archive
   members, label counts and terms; analyst stopped at the training guard before writing the
   harness. Unresolved: the gate entry above, then harness, tests and one scoring run
-- Independent replay or self-check: none; nothing was scored
-- Links to contribution log, source-use row and proposed discovery impact: added with results;
-  no discovery impact while blocked
+- Checker: a second Claude agent checked head `f75a670` on 2026-12-22. It was not blind: it had
+  this record and the PR. It confirmed that `c51211a` holds only the plan and that the plan lines
+  are byte-identical in `f75a670`, with no code or result commits. It found no private identifier
+  in the diff or PR body. It confirmed that each dog has a single date, that the classifier and
+  seeds are fixed, and that C01's summary runs at 12.5 ms frames every 5 ms over 200–7600 Hz at
+  16 kHz. From the local files it recomputed every digest and count quoted here, and it confirmed
+  the guard's negation filter as the blocker. All 20 test modules passed and no link was broken.
+  It reported one major issue: no LOG, SOURCES or DISCOVERY_REVIEWS row. Three were minor: unequal
+  training size between arms as an unstated rival explanation, a stale "this plan commit" header,
+  and no committed command for the support counts or the reproduction and next-test fields. The
+  next commit added the three rows, the recount script and its test, the
+  [notes above](#notes-after-the-independent-check-2026-12-22) and the header fix. No audio was
+  read and nothing was fitted or scored
+- Independent replay or self-check: the checker's recount above; nothing was scored
+- Links to contribution log, source-use row and proposed discovery impact:
+  [LOG](../../LOG.md#contributions), [source use](../../SOURCES.md#use-log) and
+  [discovery review](../../DISCOVERY_REVIEWS.md) rows for PR #43; no discovery changed while
+  blocked
