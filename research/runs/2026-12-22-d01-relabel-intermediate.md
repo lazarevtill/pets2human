@@ -1,11 +1,14 @@
 # Run: are the dog play sounds the reviewer relabelled acoustically intermediate?
 
 - Status: **blocked before scoring** by the local training guard (frozen plan `036d967`; nothing scored,
-  no feature computed, no model fitted). See [Blocker](#blocker--2026-12-22)
+  no feature computed, no model fitted). See [Blocker](#blocker--2026-12-22). Two dated pre-scoring
+  amendments change the WAV reader and the sample scale; see
+  [Amendment 2](#amendment-2--2026-12-22-after-the-independent-check-before-scoring)
 - Species and scope: dogs; S02 only; young dogs playing with a familiar person in one laboratory
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5)
   is track owner, data steward and analyst
-- Date: 2026-12-22. Runtime: Python 3.13, NumPy 2.3.5, SciPy 1.16.3, scikit-learn 1.7.2, soundfile
+- Date: 2026-12-22. Runtime: Python 3.13, NumPy 2.3.5, SciPy 1.16.3, scikit-learn 1.7.2; soundfile
+  as planned, replaced by `scipy.io.wavfile` before scoring (amendment 1)
 - Parent: D01 [annotation agreement, PR #16](https://github.com/lazarevtill/pets2human/pull/16)
 
 ## Plan
@@ -69,7 +72,8 @@ relabelled events and qualify. 8 paired events are shorter than 0.1 s.
 0.1 s gets a 0.1 s window centred on it, moved to stay inside the recording. Features: C01's cepstral summary
 unchanged (`experiments.c01_handle_control.summary`: mean and SD of 13 cepstra from 20 mel bands over
 100–3800 Hz, 26 numbers). *Duration* is the reviewed `tmax − tmin`. *Level* is the RMS in dB of the same
-8 kHz segment after removing its mean.
+8 kHz segment after removing its mean. *(Pointer added after freezing, text above unchanged: the reader
+and the sample scale were amended before scoring; see amendments 1 and 2 below.)*
 
 **Model and split.** Leave one recording date out (every dog is recorded on one date only). For each held-out
 date: training set = the *agreed* events of all other dates; z-scored with the training mean and SD;
@@ -173,8 +177,51 @@ matching overrides), recorded by the user, or the user running the scoring step.
 files were checked from their headers only: integer PCM at 48 kHz (26 mono 16-bit, 3 stereo 16-bit, 1 mono
 32-bit). Samples are divided by the full-scale integer value. Nothing else changes.
 
-No harness code, test, aggregate output, LOG.md, SOURCES.md or DISCOVERY_REVIEWS.md row is committed. Those
+No scoring harness, scoring test, aggregate result, LOG.md, SOURCES.md or DISCOVERY_REVIEWS.md row is committed. Those
 come with the result.
+
+## Amendment 2 · 2026-12-22, after the independent check, before scoring
+
+Recorded before any audio is read, any feature is computed or any model is fitted. It follows the
+independent check of head `fdd0797` (see the handoffs).
+
+**Sample scale.** The plan says the features are C01's cepstral summary unchanged. C01's `cepstra` takes
+log(band power + 1) and was built for raw 16-bit sample counts: C01's `read` turns the int16 samples into
+floats without scaling. With samples in [−1, 1], which is what `soundfile` returns and what amendment 1
+gives after dividing by full scale, the +1 swamps quiet sounds. The cepstra then follow almost linear band
+power, so level drives them. On synthetic white noise (no data read), C01's first cepstrum rises about 10.3
+per 10 dB at the 16-bit count scale, as a log should. At the [−1, 1] scale it rises about tenfold per 10 dB
+below −30 dBFS. To keep the features C01's, samples are multiplied by 32,768 after amendment 1's division.
+So the 16-bit files keep their integer counts, and the 32-bit file is divided by 2¹⁶. Drafts
+[#39](https://github.com/lazarevtill/pets2human/pull/39) and
+[#40](https://github.com/lazarevtill/pets2human/pull/40) do the same with C01's summary. Channel averaging,
+resampling and mean removal are linear, so the order does not matter. *Level* moves by the same +90.3 dB
+for every event, so its quintiles do not change. Nothing else changes.
+
+**Pairing code and counts.** The label-only counts in the plan now come from committed code.
+`experiments/d01_relabel_pairs.py` reads the metadata and both annotation layers, never audio. It refuses
+anything but the pinned release and prints aggregate counts only. Its
+[output](2026-12-22-d01-relabel-intermediate-pairs.json) (SHA-256 `fea5df61…89121281`) reproduces every
+frozen count above. `tests/test_d01_relabel_pairs.py` checks the one-to-one matching and the 50 ms floor on
+synthetic events. With `05` the metadata file and `tables` the unzipped file 04:
+
+```sh
+python -I experiments/d01_relabel_pairs.py 05 tables > pairs.json
+diff pairs.json research/runs/2026-12-22-d01-relabel-intermediate-pairs.json
+```
+
+**Two limits stated, no rule changed.**
+
+- The interval keeps held-out predictions fixed and refits nothing. Open
+  [PR #47](https://github.com/lazarevtill/pets2human/pull/47) found on T-6's data that refitting at every
+  resample widened such intervals 1.3 to 1.7 times, as an upper bound. This interval may be too narrow, so a
+  *supported* verdict whose lower bound only just clears 0.5 is weaker than it looks.
+- The plan sets no minimum for how much the matched AUC must cover: 225 relabelled events of the 13
+  qualifying dogs, spread over up to 13 × 25 strata. Coverage is reported beside the verdict, but no rule
+  acts on it.
+
+A refit interval or a coverage floor would change the frozen decision, so neither was added. A reader
+should weigh both.
 
 ## Handoffs and track record
 
@@ -182,8 +229,19 @@ come with the result.
   [PR #16](https://github.com/lazarevtill/pets2human/pull/16); plan `036d967`; draft
   [PR #42](https://github.com/lazarevtill/pets2human/pull/42)
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill as owner, data
-  steward and analyst; checker pending
+  steward and analyst. Checker: a second Claude Code (Opus 5.5) agent checked head `fdd0797`. The check was
+  not blind: it read the plan, this record and the PR body
 - Output from each role and unresolved responsibility: plan, data check and label counts; scoring blocked by
-  the training guard (above)
-- Independent replay or self-check: pending
+  the training guard (above). The checker found one major issue: the [−1, 1] sample scale would change
+  C01's features. Amendment 2 fixes it. It also found five minor issues. The pairing code was not
+  committed: now committed with its output. The Runtime line and the Features text did not point to the
+  amendment: pointers added. The PR body called the decision quantity a bootstrap mean and gave the wrong
+  reason for `scipy.io.wavfile`: body corrected. The fixed-prediction interval and the missing coverage
+  floor: stated as limits in amendment 2. LOG.md, SOURCES.md and DISCOVERY_REVIEWS.md have no rows yet:
+  acceptable for a blocked draft, but this PR must not be marked ready without them
+- Independent replay or self-check: the checker rebuilt the label-only pairing with its own code from the
+  plan text. Every count matched: 1,554 pairs, agreed and relabelled per class, the per-dog relabel counts,
+  13 dogs on 9 dates, and 8 short events. It also confirmed the MD5 values of files 03 to 05, the WAV
+  headers (read from the stored zip), privacy of the diff, all test modules and the links. No scoring
+  replay exists, because nothing was scored
 - Links to contribution log, source-use row and proposed discovery impact: added with the result
