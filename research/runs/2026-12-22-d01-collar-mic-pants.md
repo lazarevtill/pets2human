@@ -1,11 +1,19 @@
 # Run: does the dog's collar microphone recover pant time and single breaths better than the room microphone?
 
-- Status: **proposed** (plan frozen before any M1 audio is downloaded or scored)
+**Short answer: not answered.** The frozen rule for locating each session in the collar recording accepted only
+8 of 24 sessions, so 3 of 13 dogs could be scored and the plan's minimum of 6 was not met. On those 3 dogs the
+collar was no better than the room microphone (+0.013 on the chance-corrected pant-time score) and neither
+microphone beat its own shifted copy. A different alignment feature, checked afterwards without labels, places
+all 24 sessions. The 10 dropped dogs were never scored, so they can carry a new frozen test.
+
+- Status: **inconclusive (too few aligned dogs)**: the frozen alignment rule admitted 3 of 13 dogs, below the
+  planned minimum of 6 (plan frozen in `ac4a697`, code in `25471c3` and `93fbe12` before scoring, scored once)
 - Species and scope: dogs; S02 only; young dogs playing with their caregiver in one laboratory
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5)
   is track owner, data steward and analyst; checker pending
 - Repository base `49cad9a7882c3c2ee8ba4e6ee66ad416f85c23daa8c9d1be866125520f946be7`, date 2026-12-22.
-  Code (`experiments/d01_collar_mic.py`) follows in a separate commit before scoring
+  Scored at `93fbe12fb0a503229abb7e25a23c58517b2e50e93948addb920c76af2e784dc7` with Python 3.13.13, NumPy 2.2.6,
+  SciPy 1.15.3, SoundFile 0.13.1. [Aggregate output](2026-12-22-d01-collar-mic-pants.json)
 - Dataset source, pinned version and permitted use: S02, Cuaya et al., [Zenodo 23806945](https://doi.org/10.5281/zenodo.23806945),
   release of 2026-10-30, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the readme reports caregiver
   consent for public sharing and reuse. Local analysis with credit; only aggregates published
@@ -166,12 +174,141 @@ deleted after scoring. No tuning, no second pass with changed settings. If the a
 fewer than 6 dogs or 4 dates remain, report the primary as **inconclusive (too few aligned dogs)**. Exploratory
 analyses after scoring, if any, are labelled as such.
 
+## Results · 2026-12-22
+
+### Alignment, the blocking step
+
+| Envelope (20 ms RMS) | Sessions accepted (of 24) | Dogs with every session accepted (of 13) | Median peak ratio | Lag within 1 frame of the onset lag |
+| --- | ---: | ---: | ---: | ---: |
+| **Linear, mean removed (frozen)** | **8** | **3** | **1.55** | 11 |
+| Log, exploratory | 21 | 10 | 2.95 | 24 |
+| Onset (rises of the log envelope), exploratory | 24 | 13 | 16.6 | 24 |
+
+The frozen rule needs the best cross-correlation peak to be at least twice the best peak more than 1 s away.
+With linear envelopes the peak ratio was 1.04 to 7.8 (median 1.55), so 16 sessions failed and 10 dogs were
+dropped. The 3 remaining dogs are two reserved dogs and the explored dog, from 3 dates, with 4 sessions and 218
+reviewed pants. One rejected session's best lag would have covered only 34% of the session.
+
+*Exploratory, after scoring, alignment only (no pant labels, no detector output):* the rule did its job as a
+guard but used a weak feature. In all 8 sessions it accepted, its lag matched the onset lag within one frame.
+In 13 of the 16 it rejected, its best lag was elsewhere, so the 2× rule refused wrong lags rather than right ones.
+Log and onset envelopes found the same lag in all 24 sessions. Linear energy is dominated by long loud stretches
+such as speech and handling, which make the correlation peak broad. This explains the failure. It does not
+show what the collar would score on the dropped dogs.
+
+### Primary: pant-time score on the 3 aligned dogs (descriptive)
+
+| Microphone | Mean dog F1 | Mean dog F1, shifted half a session | Mean score (F1 − shift) / (1 − shift) | Frames TP / FP / FN |
+| --- | ---: | ---: | ---: | --- |
+| Room | 0.241 | 0.316 | −0.108 | 8,509 / 5,584 / 42,331 |
+| Collar | 0.248 | 0.315 | −0.095 | 8,677 / 5,443 / 42,163 |
+
+- **Collar minus room: +0.013**, 95% date interval −0.001 to +0.032 (3 dates), leave-one-date-out +0.003 to
+  +0.020; the collar was higher for 2 of 3 dogs. Per dog: −0.001, +0.008, +0.032.
+- **Verdict under the frozen rule: inconclusive (too few aligned dogs).** With 3 dogs and 3 dates the interval
+  has almost no meaning. The supported bar (mean ≥ 0.10 with lower bound > 0) was not met, and the upper bound is
+  below 0.10, so if these three dogs had been enough the rule would have said *contradicted*. I do not report
+  that as the verdict.
+- Both scores are **below zero**. For these dogs, the loudest 20% of frames fall in reviewed pant time less often
+  than the same frames shifted by half a session. Whatever makes frames loud here (voices, toys, impacts,
+  handling) tends to happen outside pant time, on either microphone.
+
+### Secondary analyses
+
+- **(a) D01 boundary F1 at 100 ms:** 0 of the 214 pants lying wholly inside the scored stretches matched on either microphone (room 1,353 false
+  positives, collar 1,422). Mean dog F1 0 for both. D01's recount by bipartite matching agreed on every count.
+- **(b) Single breaths: no usable answer.** Only 1 of the 3 dogs had the 20 fully unannotated 1.5 s windows
+  needed for a threshold, because annotations cover most of these sessions. In that dog, 9.1% of pant windows
+  passed on the collar (21 windows) against 3.4% on the room microphone (8 windows), with a median rate of
+  3.7 Hz among passing windows on both microphones. Applied mechanically, the frozen rule says *not recoverable*,
+  because the collar share's one-date "interval" is 0.09 to 0.09, below 0.25. One dog and one date give no
+  spread, so I do not count that as evidence. *This reading was decided after seeing the result.*
+- **(c) Without frames and windows within 1 s of Human intervals:** collar minus room +0.010 (−0.002 to
+  +0.033), collar higher for 1 of 3 dogs; room −0.158, collar −0.148. The breath shares for the same single dog
+  were 2.8% (room) and 9.5% (collar). Excluding human sounds did not lift either microphone above its shifted copy.
+
+### Checks
+
+- D01's unchanged admission passed (30 sessions, 7,361 envelope windows, maximum cross-session r 0.981755).
+  All 13 M1 members matched their central-directory CRC-32 and size. The first fetch stopped after two members
+  when DNS failed. The resumed fetch checked those two again from disk and downloaded the other 11.
+- **Self-check on the same data by a second route.** Direct NumPy correlation recomputed alignment
+  acceptance, and searchsorted frame labels recomputed the primary scores. Both gave 8 accepted sessions, 3 dogs,
+  3 dates, mean difference 0.012658 and the same three per-dog values. The script is not in the repository. It
+  shares D01's detector and decoder, so it checks the arithmetic, not the method. No independent checker.
+- Runtime on CPU, one process: fetch about 9 min over the two attempts (716 MB compressed, 1.6 GB written), scoring 2 min 21 s, alignment check 2 min 8 s.
+  Raw M1 copies and the session audio copy were deleted after the checks.
+
+### What this means for D01
+
+The question is still open. The scored dogs do not suggest a large collar advantage, and on them both microphones
+fall below the shift control. Three dogs cannot rule out an effect, though. The loss of 10 dogs came from the
+alignment feature, not from the data. For the next D01 detector, this run shows that whole-session energy
+ranking fails on both microphones in these dogs. It also shows that 1.5 s windows with no annotation are too
+rare to set a per-dog threshold.
+
+**Next discriminating test.** Freeze the onset-envelope alignment (same 2× and ±1 s rule) before scoring. Then
+score the 10 dogs dropped here once, with this plan's primary metric and decision rule. Their collar outcomes
+have never been computed. The 4 dogs not downloaded may be added if the size cap allows. For (b), set the
+threshold from windows that overlap no *dog* sound, or use 0.5 s windows, fixed before scoring. The onset
+feature was chosen after seeing alignment results (no outcomes) on these sessions, and the new plan must say so.
+
+### Reproduce
+
+From the repository root at this PR's head (the scoring code is unchanged since `93fbe12`). Check the release
+terms before fetching. Keep everything outside Git.
+
+```sh
+set -eu
+work=$(mktemp -d)
+base=https://zenodo.org/api/records/23806945/files
+for name in 07%20Readme.txt 05%20Metadata.csv 04%20Annotations.zip 03%20Play%20session%20recordings.zip
+do
+  curl -fsSL "$base/$name/content" -o "$work/${name%%\%*}"
+done
+python3.13 -m venv "$work/env"
+"$work/env/bin/python" -m pip install -r experiments/d01/requirements.txt
+"$work/env/bin/python" -m unittest tests.test_d01_collar_mic -v
+"$work/env/bin/python" -m experiments.d01_collar_mic fetch "$work" "$work/m1_collar"   # ~716 MB by range reads
+"$work/env/bin/python" -m experiments.d01_collar_mic score "$work" "$work/m1_collar" > "$work/result.json"
+"$work/env/bin/python" -m experiments.d01_collar_mic alignment "$work" "$work/m1_collar" > "$work/alignment.json"
+shasum -a 256 "$work/result.json" "$work/alignment.json"
+rm -r "$work/m1_collar" "$work/03"
+```
+
+Expected SHA-256: `result.json`
+`b62fc39dc19d21345e6ccad2baf928b4a4a0d8790951617e60c316747531920d`, `alignment.json`
+`cf050f1690e918693145030c7ebfc9613977ac60499296b813cc061507f9012c`. The public
+[JSON](2026-12-22-d01-collar-mic-pants.json) holds both outputs unchanged under `scored_once` and
+`exploratory_alignment_after_scoring`.
+
+### Sources and permission
+
+S02: Laura V. Cuaya, Paula Pérez-Fraga, Raúl Hernández-Pérez, Louisa Pillwax, Ines Waldecker, Csenge Reisinger,
+Tamás Faragó, Sasha Winkler, Ludwig Huber and Claus Lamm, *Dog play pant*, [Zenodo 23806945](https://doi.org/10.5281/zenodo.23806945)
+(2026-10-30), with the [data paper](https://doi.org/10.1038/s41597-026-09095-x). Collected at the BARKS Lab,
+Eötvös Loránd University. The record states [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and the
+readme reports caregiver consent to public sharing and reuse. That covers this analysis and the adapted
+summaries, with credit and a notice of changes. **Used:** files 03, 04, 05 and 07 (MD5 above) and, from file 02,
+only the 13 `M1` collar WAVs of the frozen dogs, fetched by range requests and checked by CRC-32.
+**Changes:** collar channel 0 aligned to the session audio, scored with D01's energy rule, band-pass envelopes
+and autocorrelation reduced to the counts and means above. **Published:** code and aggregate numbers only. No
+audio, features, detector outputs, file names, dog codes, names or dates. The ordered dog list is published only
+as a SHA-256. **Deleted:** all raw M1 copies and the session-audio copy, after scoring and the checks. No video
+was fetched. **Gap:** the archive-level MD5 of file 02 could not be checked without the full 43 GB download.
+Member CRC-32s were checked instead.
+
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: D01, parents [#3](https://github.com/lazarevtill/pets2human/pull/3)
-  and [#16](https://github.com/lazarevtill/pets2human/pull/16); plan commit and PR recorded after push
+  and [#16](https://github.com/lazarevtill/pets2human/pull/16); plan `ac4a697e87e0ffebcf65d88e73022830cf587fb98781cfc8726b314dc061f438`
+  (committed alone and pushed before any M1 download); [PR #41](https://github.com/lazarevtill/pets2human/pull/41)
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill as owner, data steward and
-  analyst; checker pending
-- Output from each role and unresolved responsibility: plan only
-- Independent replay or self-check; separate fresh-data replication if any: none yet
-- Links to contribution log, source-use row and proposed discovery impact: added with the result
+  analyst (one agent in sequence); checker pending
+- Output from each role and unresolved responsibility: the steward verified terms, checksums, member CRC-32s and
+  deleted the raw copies. The analyst scored once at `93fbe12` and added the exploratory alignment command afterwards,
+  without changing the scoring code. Still open: an independent checker, and a new frozen plan for the 10 unscored dogs.
+- Independent replay or self-check; separate fresh-data replication if any: self-check by a second route on the same
+  data (agreed exactly); no independent replay; no new dogs
+- Links: [contribution log](../../LOG.md#contributions), [source use](../../SOURCES.md#use-log), proposed discovery
+  impact [no change](../../DISCOVERY_REVIEWS.md)
