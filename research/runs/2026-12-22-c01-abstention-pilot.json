@@ -1,0 +1,751 @@
+{
+ "admitted": 439,
+ "dropped_miscoded_duplicates": 1,
+ "cats": 21,
+ "homes": 11,
+ "class_support": {
+  "B": 127,
+  "F": 92,
+  "I": 220
+ },
+ "seed": 20261221,
+ "bootstrap_draws": 10000,
+ "primary_target": 0.5,
+ "integrity": {
+  "c01_per_home_correct_counts_reproduced": true,
+  "centred_meow_macro_f1": 0.4554
+ },
+ "verdict": "inconclusive",
+ "by_target_coverage": {
+  "0.5": {
+   "meow": {
+    "mean_gain": 0.1927,
+    "gain_ci95": [
+     0.0854,
+     0.3114
+    ],
+    "mean_coverage": 0.3876,
+    "pooled_coverage": 0.4123,
+    "homes_without_kept_clips": [],
+    "pooled_forced_accuracy": 0.385,
+    "pooled_selective_accuracy": 0.4862,
+    "coverage_by_situation": {
+     "B": 0.4173,
+     "F": 0.4783,
+     "I": 0.3818
+    },
+    "forced_balanced_accuracy": 0.3902,
+    "selective_balanced_accuracy": 0.4825,
+    "situations_without_kept_clip": [],
+    "threshold_range": [
+     0.7033,
+     0.79
+    ],
+    "households": [
+     {
+      "id": "H01",
+      "clips": 187,
+      "kept": 96,
+      "forced_correct": 86,
+      "kept_correct": 44,
+      "gain": -0.0016
+     },
+     {
+      "id": "H02",
+      "clips": 54,
+      "kept": 6,
+      "forced_correct": 8,
+      "kept_correct": 3,
+      "gain": 0.3519
+     },
+     {
+      "id": "H03",
+      "clips": 48,
+      "kept": 17,
+      "forced_correct": 20,
+      "kept_correct": 6,
+      "gain": -0.0637
+     },
+     {
+      "id": "H04",
+      "clips": 31,
+      "kept": 9,
+      "forced_correct": 13,
+      "kept_correct": 7,
+      "gain": 0.3584
+     },
+     {
+      "id": "H05",
+      "clips": 27,
+      "kept": 11,
+      "forced_correct": 9,
+      "kept_correct": 5,
+      "gain": 0.1212
+     },
+     {
+      "id": "H06",
+      "clips": 27,
+      "kept": 14,
+      "forced_correct": 15,
+      "kept_correct": 10,
+      "gain": 0.1587
+     },
+     {
+      "id": "H07",
+      "clips": 21,
+      "kept": 7,
+      "forced_correct": 5,
+      "kept_correct": 4,
+      "gain": 0.3333
+     },
+     {
+      "id": "H08",
+      "clips": 20,
+      "kept": 7,
+      "forced_correct": 3,
+      "kept_correct": 2,
+      "gain": 0.1357
+     },
+     {
+      "id": "H09",
+      "clips": 14,
+      "kept": 11,
+      "forced_correct": 6,
+      "kept_correct": 5,
+      "gain": 0.026
+     },
+     {
+      "id": "H10",
+      "clips": 5,
+      "kept": 2,
+      "forced_correct": 2,
+      "kept_correct": 1,
+      "gain": 0.1
+     },
+     {
+      "id": "H11",
+      "clips": 5,
+      "kept": 1,
+      "forced_correct": 2,
+      "kept_correct": 1,
+      "gain": 0.6
+     }
+    ]
+   },
+   "handles": {
+    "mean_gain": 0.018,
+    "gain_ci95": [
+     -0.0762,
+     0.1132
+    ],
+    "mean_coverage": 0.4464,
+    "pooled_coverage": 0.4328,
+    "homes_without_kept_clips": [],
+    "pooled_forced_accuracy": 0.4146,
+    "pooled_selective_accuracy": 0.4579,
+    "coverage_by_situation": {
+     "B": 0.5512,
+     "F": 0.4457,
+     "I": 0.3591
+    },
+    "forced_balanced_accuracy": 0.4071,
+    "selective_balanced_accuracy": 0.4255,
+    "situations_without_kept_clip": [],
+    "threshold_range": [
+     0.5964,
+     0.6567
+    ],
+    "households": [
+     {
+      "id": "H01",
+      "clips": 187,
+      "kept": 107,
+      "forced_correct": 58,
+      "kept_correct": 41,
+      "gain": 0.073
+     },
+     {
+      "id": "H02",
+      "clips": 54,
+      "kept": 5,
+      "forced_correct": 20,
+      "kept_correct": 3,
+      "gain": 0.2296
+     },
+     {
+      "id": "H03",
+      "clips": 48,
+      "kept": 13,
+      "forced_correct": 35,
+      "kept_correct": 12,
+      "gain": 0.1939
+     },
+     {
+      "id": "H04",
+      "clips": 31,
+      "kept": 15,
+      "forced_correct": 16,
+      "kept_correct": 4,
+      "gain": -0.2495
+     },
+     {
+      "id": "H05",
+      "clips": 27,
+      "kept": 14,
+      "forced_correct": 11,
+      "kept_correct": 7,
+      "gain": 0.0926
+     },
+     {
+      "id": "H06",
+      "clips": 27,
+      "kept": 8,
+      "forced_correct": 6,
+      "kept_correct": 0,
+      "gain": -0.2222
+     },
+     {
+      "id": "H07",
+      "clips": 21,
+      "kept": 4,
+      "forced_correct": 9,
+      "kept_correct": 2,
+      "gain": 0.0714
+     },
+     {
+      "id": "H08",
+      "clips": 20,
+      "kept": 12,
+      "forced_correct": 14,
+      "kept_correct": 11,
+      "gain": 0.2167
+     },
+     {
+      "id": "H09",
+      "clips": 14,
+      "kept": 4,
+      "forced_correct": 5,
+      "kept_correct": 1,
+      "gain": -0.1071
+     },
+     {
+      "id": "H10",
+      "clips": 5,
+      "kept": 4,
+      "forced_correct": 4,
+      "kept_correct": 3,
+      "gain": -0.05
+     },
+     {
+      "id": "H11",
+      "clips": 5,
+      "kept": 4,
+      "forced_correct": 4,
+      "kept_correct": 3,
+      "gain": -0.05
+     }
+    ]
+   },
+   "centred_meow": {
+    "mean_gain": 0.1306,
+    "gain_ci95": [
+     0.0498,
+     0.2171
+    ],
+    "mean_coverage": 0.4292,
+    "pooled_coverage": 0.4032,
+    "homes_without_kept_clips": [],
+    "pooled_forced_accuracy": 0.4692,
+    "pooled_selective_accuracy": 0.5706,
+    "coverage_by_situation": {
+     "B": 0.4094,
+     "F": 0.4348,
+     "I": 0.3864
+    },
+    "forced_balanced_accuracy": 0.4711,
+    "selective_balanced_accuracy": 0.583,
+    "situations_without_kept_clip": [],
+    "threshold_range": [
+     0.6049,
+     0.6833
+    ],
+    "households": [
+     {
+      "id": "H01",
+      "clips": 187,
+      "kept": 79,
+      "forced_correct": 85,
+      "kept_correct": 44,
+      "gain": 0.1024
+     },
+     {
+      "id": "H02",
+      "clips": 54,
+      "kept": 10,
+      "forced_correct": 29,
+      "kept_correct": 10,
+      "gain": 0.463
+     },
+     {
+      "id": "H03",
+      "clips": 48,
+      "kept": 16,
+      "forced_correct": 14,
+      "kept_correct": 4,
+      "gain": -0.0417
+     },
+     {
+      "id": "H04",
+      "clips": 31,
+      "kept": 13,
+      "forced_correct": 16,
+      "kept_correct": 10,
+      "gain": 0.2531
+     },
+     {
+      "id": "H05",
+      "clips": 27,
+      "kept": 10,
+      "forced_correct": 17,
+      "kept_correct": 8,
+      "gain": 0.1704
+     },
+     {
+      "id": "H06",
+      "clips": 27,
+      "kept": 16,
+      "forced_correct": 17,
+      "kept_correct": 9,
+      "gain": -0.0671
+     },
+     {
+      "id": "H07",
+      "clips": 21,
+      "kept": 10,
+      "forced_correct": 11,
+      "kept_correct": 5,
+      "gain": -0.0238
+     },
+     {
+      "id": "H08",
+      "clips": 20,
+      "kept": 11,
+      "forced_correct": 7,
+      "kept_correct": 5,
+      "gain": 0.1045
+     },
+     {
+      "id": "H09",
+      "clips": 14,
+      "kept": 8,
+      "forced_correct": 5,
+      "kept_correct": 4,
+      "gain": 0.1429
+     },
+     {
+      "id": "H10",
+      "clips": 5,
+      "kept": 3,
+      "forced_correct": 1,
+      "kept_correct": 1,
+      "gain": 0.1333
+     },
+     {
+      "id": "H11",
+      "clips": 5,
+      "kept": 1,
+      "forced_correct": 4,
+      "kept_correct": 1,
+      "gain": 0.2
+     }
+    ]
+   },
+   "meow_minus_handles": {
+    "mean": 0.1747,
+    "ci95": [
+     0.0192,
+     0.3397
+    ]
+   },
+   "centred_meow_minus_handles": {
+    "mean": 0.1126,
+    "ci95": [
+     -0.0074,
+     0.2299
+    ]
+   }
+  },
+  "0.7": {
+   "meow": {
+    "mean_gain": 0.0659,
+    "gain_ci95": [
+     -0.0028,
+     0.1371
+    ],
+    "mean_coverage": 0.6353,
+    "pooled_coverage": 0.6401,
+    "homes_without_kept_clips": [],
+    "pooled_forced_accuracy": 0.385,
+    "pooled_selective_accuracy": 0.4306,
+    "coverage_by_situation": {
+     "B": 0.6299,
+     "F": 0.7174,
+     "I": 0.6136
+    },
+    "forced_balanced_accuracy": 0.3902,
+    "selective_balanced_accuracy": 0.434,
+    "situations_without_kept_clip": [],
+    "threshold_range": [
+     0.5873,
+     0.6427
+    ],
+    "households": [
+     {
+      "id": "H01",
+      "clips": 187,
+      "kept": 138,
+      "forced_correct": 86,
+      "kept_correct": 63,
+      "gain": -0.0034
+     },
+     {
+      "id": "H02",
+      "clips": 54,
+      "kept": 13,
+      "forced_correct": 8,
+      "kept_correct": 5,
+      "gain": 0.2365
+     },
+     {
+      "id": "H03",
+      "clips": 48,
+      "kept": 27,
+      "forced_correct": 20,
+      "kept_correct": 8,
+      "gain": -0.1204
+     },
+     {
+      "id": "H04",
+      "clips": 31,
+      "kept": 16,
+      "forced_correct": 13,
+      "kept_correct": 10,
+      "gain": 0.2056
+     },
+     {
+      "id": "H05",
+      "clips": 27,
+      "kept": 18,
+      "forced_correct": 9,
+      "kept_correct": 6,
+      "gain": 0.0
+     },
+     {
+      "id": "H06",
+      "clips": 27,
+      "kept": 22,
+      "forced_correct": 15,
+      "kept_correct": 13,
+      "gain": 0.0354
+     },
+     {
+      "id": "H07",
+      "clips": 21,
+      "kept": 15,
+      "forced_correct": 5,
+      "kept_correct": 5,
+      "gain": 0.0952
+     },
+     {
+      "id": "H08",
+      "clips": 20,
+      "kept": 15,
+      "forced_correct": 3,
+      "kept_correct": 3,
+      "gain": 0.05
+     },
+     {
+      "id": "H09",
+      "clips": 14,
+      "kept": 11,
+      "forced_correct": 6,
+      "kept_correct": 5,
+      "gain": 0.026
+     },
+     {
+      "id": "H10",
+      "clips": 5,
+      "kept": 3,
+      "forced_correct": 2,
+      "kept_correct": 2,
+      "gain": 0.2667
+     },
+     {
+      "id": "H11",
+      "clips": 5,
+      "kept": 3,
+      "forced_correct": 2,
+      "kept_correct": 1,
+      "gain": -0.0667
+     }
+    ]
+   },
+   "handles": {
+    "mean_gain": 0.0306,
+    "gain_ci95": [
+     -0.0264,
+     0.0895
+    ],
+    "mean_coverage": 0.6518,
+    "pooled_coverage": 0.6948,
+    "homes_without_kept_clips": [],
+    "pooled_forced_accuracy": 0.4146,
+    "pooled_selective_accuracy": 0.4426,
+    "coverage_by_situation": {
+     "B": 0.7559,
+     "F": 0.663,
+     "I": 0.6727
+    },
+    "forced_balanced_accuracy": 0.4071,
+    "selective_balanced_accuracy": 0.4222,
+    "situations_without_kept_clip": [],
+    "threshold_range": [
+     0.5077,
+     0.5538
+    ],
+    "households": [
+     {
+      "id": "H01",
+      "clips": 187,
+      "kept": 155,
+      "forced_correct": 58,
+      "kept_correct": 52,
+      "gain": 0.0253
+     },
+     {
+      "id": "H02",
+      "clips": 54,
+      "kept": 24,
+      "forced_correct": 20,
+      "kept_correct": 10,
+      "gain": 0.0463
+     },
+     {
+      "id": "H03",
+      "clips": 48,
+      "kept": 32,
+      "forced_correct": 35,
+      "kept_correct": 27,
+      "gain": 0.1146
+     },
+     {
+      "id": "H04",
+      "clips": 31,
+      "kept": 22,
+      "forced_correct": 16,
+      "kept_correct": 10,
+      "gain": -0.0616
+     },
+     {
+      "id": "H05",
+      "clips": 27,
+      "kept": 20,
+      "forced_correct": 11,
+      "kept_correct": 10,
+      "gain": 0.0926
+     },
+     {
+      "id": "H06",
+      "clips": 27,
+      "kept": 15,
+      "forced_correct": 6,
+      "kept_correct": 1,
+      "gain": -0.1556
+     },
+     {
+      "id": "H07",
+      "clips": 21,
+      "kept": 8,
+      "forced_correct": 9,
+      "kept_correct": 4,
+      "gain": 0.0714
+     },
+     {
+      "id": "H08",
+      "clips": 20,
+      "kept": 12,
+      "forced_correct": 14,
+      "kept_correct": 11,
+      "gain": 0.2167
+     },
+     {
+      "id": "H09",
+      "clips": 14,
+      "kept": 9,
+      "forced_correct": 5,
+      "kept_correct": 4,
+      "gain": 0.0873
+     },
+     {
+      "id": "H10",
+      "clips": 5,
+      "kept": 4,
+      "forced_correct": 4,
+      "kept_correct": 3,
+      "gain": -0.05
+     },
+     {
+      "id": "H11",
+      "clips": 5,
+      "kept": 4,
+      "forced_correct": 4,
+      "kept_correct": 3,
+      "gain": -0.05
+     }
+    ]
+   },
+   "centred_meow": {
+    "mean_gain": 0.0798,
+    "gain_ci95": [
+     0.026,
+     0.1349
+    ],
+    "mean_coverage": 0.6145,
+    "pooled_coverage": 0.6036,
+    "homes_without_kept_clips": [],
+    "pooled_forced_accuracy": 0.4692,
+    "pooled_selective_accuracy": 0.5132,
+    "coverage_by_situation": {
+     "B": 0.6142,
+     "F": 0.6196,
+     "I": 0.5909
+    },
+    "forced_balanced_accuracy": 0.4711,
+    "selective_balanced_accuracy": 0.5236,
+    "situations_without_kept_clip": [],
+    "threshold_range": [
+     0.5168,
+     0.5807
+    ],
+    "households": [
+     {
+      "id": "H01",
+      "clips": 187,
+      "kept": 114,
+      "forced_correct": 85,
+      "kept_correct": 57,
+      "gain": 0.0455
+     },
+     {
+      "id": "H02",
+      "clips": 54,
+      "kept": 18,
+      "forced_correct": 29,
+      "kept_correct": 13,
+      "gain": 0.1852
+     },
+     {
+      "id": "H03",
+      "clips": 48,
+      "kept": 35,
+      "forced_correct": 14,
+      "kept_correct": 9,
+      "gain": -0.0345
+     },
+     {
+      "id": "H04",
+      "clips": 31,
+      "kept": 18,
+      "forced_correct": 16,
+      "kept_correct": 13,
+      "gain": 0.2061
+     },
+     {
+      "id": "H05",
+      "clips": 27,
+      "kept": 16,
+      "forced_correct": 17,
+      "kept_correct": 13,
+      "gain": 0.1829
+     },
+     {
+      "id": "H06",
+      "clips": 27,
+      "kept": 18,
+      "forced_correct": 17,
+      "kept_correct": 11,
+      "gain": -0.0185
+     },
+     {
+      "id": "H07",
+      "clips": 21,
+      "kept": 16,
+      "forced_correct": 11,
+      "kept_correct": 8,
+      "gain": -0.0238
+     },
+     {
+      "id": "H08",
+      "clips": 20,
+      "kept": 14,
+      "forced_correct": 7,
+      "kept_correct": 6,
+      "gain": 0.0786
+     },
+     {
+      "id": "H09",
+      "clips": 14,
+      "kept": 11,
+      "forced_correct": 5,
+      "kept_correct": 4,
+      "gain": 0.0065
+     },
+     {
+      "id": "H10",
+      "clips": 5,
+      "kept": 4,
+      "forced_correct": 1,
+      "kept_correct": 1,
+      "gain": 0.05
+     },
+     {
+      "id": "H11",
+      "clips": 5,
+      "kept": 1,
+      "forced_correct": 4,
+      "kept_correct": 1,
+      "gain": 0.2
+     }
+    ]
+   },
+   "meow_minus_handles": {
+    "mean": 0.0353,
+    "ci95": [
+     -0.0662,
+     0.136
+    ]
+   },
+   "centred_meow_minus_handles": {
+    "mean": 0.0492,
+    "ci95": [
+     -0.0366,
+     0.1328
+    ]
+   }
+  }
+ },
+ "one_situation_homes": {
+  "H08": {
+   "0.5": {
+    "meow": 0.1357,
+    "handles": 0.2167,
+    "centred_meow": 0.1045
+   },
+   "0.7": {
+    "meow": 0.05,
+    "handles": 0.2167,
+    "centred_meow": 0.0786
+   }
+  }
+ }
+}
