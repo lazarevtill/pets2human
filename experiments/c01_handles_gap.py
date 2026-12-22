@@ -179,7 +179,7 @@ def copy_check(recs):
             "copies_r_above_0.999": copies}
 
 
-def score(kept, permutations=PERMUTATIONS):
+def score(kept, permutations=PERMUTATIONS, columns=slice(None)):
     """Features, scaling on the handles, swap test, level description."""
     homes = sorted({r["home"] for r in kept},
                    key=lambda o: (-sum(len(r["clips"]) for r in kept if r["home"] == o), o))
@@ -187,6 +187,7 @@ def score(kept, permutations=PERMUTATIONS):
     rec = np.concatenate([[k] * len(r["clips"]) for k, r in enumerate(kept)])
     h = np.array([summary(c["x"][:EDGE], c["x"][-EDGE:]) for r in kept for c in r["clips"]])
     g = np.array([np.mean([summary(r["x"][a:b]) for a, b in r["pieces"]], 0) for r in kept])
+    h, g = h[:, columns], g[:, columns]
     mean, sd = h.mean(0), h.std(0)
     sd[sd == 0] = 1
     result = swap_test((h - mean) / sd, rec, (g - mean) / sd, home, permutations)
@@ -241,13 +242,35 @@ def evaluate(folder, sequences, audit=False, permutations=PERMUTATIONS):
     return report
 
 
+def exploratory(folder, sequences, permutations=PERMUTATIONS):
+    """Decided after scoring: the swap without the mean of coefficient 0 (T-9's 25 handle
+    features), and how close in-recording handles that are not exact copies come."""
+    require_catmeows(folder)
+    require_sequences(sequences)
+    recs = recordings(folder, sequences)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        r = np.array([np.corrcoef(c["x"][o:o + EDGE], rec["x"][c["start"] + o:c["start"] + o + EDGE])[0, 1]
+                      for rec in recs for c in rec["clips"] for o in (0, len(c["x"]) - EDGE)
+                      if 0 <= c["start"] + o and c["start"] + o + EDGE <= len(rec["x"])])
+    near = r[~(r > LOCATED)]
+    level_free = score(eligible(recs, *RULES["frozen_0.5s_0.4s"]), permutations, slice(1, None))
+    return {"handles_not_exact_copies": {"count": len(near),
+                                         "r_percentiles_10_50_90": np.percentile(near, [10, 50, 90]).tolist()},
+            "without_level_different_homes": level_free["different_homes"],
+            "without_level_same_home": level_free["same_home"]}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("folder", type=Path)
     parser.add_argument("sequences", type=Path)
     parser.add_argument("--audit", action="store_true", help="eligibility counts only")
+    parser.add_argument("--exploratory", action="store_true", help="checks decided after scoring")
     args = parser.parse_args()
     if np is None:
         parser.exit(2, "error: install experiments/c01_requirements.txt first\n")
-    result = run(args.folder, args.sequences, args.audit)
+    if args.exploratory:
+        result = exploratory(args.folder, args.sequences)
+    else:
+        result = run(args.folder, args.sequences, args.audit)
     print(json.dumps(json.loads(json.dumps(result), parse_float=lambda v: round(float(v), 5)), indent=1))

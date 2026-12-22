@@ -1,6 +1,7 @@
 # Run: C01 background check · do the 0.4 s handles sound like the background of their own uncut recording?
 
-- Status: **proposed** (this commit freezes the plan; nothing has been scored)
+- Status: **supported within scope**: the handles carry the background of their own recording
+  (plan frozen in `4821f57`, scored once from `8f43be8`)
 - Species and scope: cats; CatMeows 1.0.2 only; the clips that can be found in the 30 uncut
   recordings the authors published beside the dataset
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
@@ -194,14 +195,156 @@ this run. None of these outcomes says anything about what a meow means.
 - The located clips are the ones T-8 found; the other 290 clips have no uncut recording.
 - A new test on spent recordings, not fresh data.
 
+## Results
+
+Scored once on 2026-12-22 from `8f43be8`. [Aggregate output](2026-12-22-c01-handles-vs-gap-background.json).
+Everything above this heading is the frozen plan. Only the status line has changed, and the
+handoffs section below has been filled in.
+
+**Verdict under the frozen rule: the handles represent the recording background.** Across homes,
+a clip's handles picked its own recording's call-free audio over another home's in almost every
+swap.
+
+| Measure | Units | Accuracy | 95% interval (home jackknife) | p (20,000 shuffles) |
+| --- | --- | --- | --- | --- |
+| **Different homes (primary)** | 5 homes, 9 recordings, 40 clips | **0.985** | 0.938 to 1.000 | 0.00005 |
+| Same home, other recording | 2 homes, 3 recordings each | 0.863 | none (2 homes) | 0.0013 |
+| Margin 0.25 s, different homes | 5 homes, 11 recordings, 52 clips | 0.984 | 0.926 to 1.000 | 0.00005 |
+| Margin 0.25 s, same home | 3 homes | 0.861 | 0.445 to 1.000 | 0.00065 |
+
+- p = 0.00005 is 1/20,001, the smallest value 20,000 shuffles can give. The shuffled accuracy
+  averaged 0.499.
+- Leaving out one home moves the primary accuracy between 0.977 and 1.000. Every home scored
+  0.97 or higher against the other homes. Within a home, the two homes scored 0.725 and 1.000.
+- **Eligibility matched the frozen count exactly:** 149 clips located in the 30 recordings;
+  9 recordings, 40 clips, 7 cats, 5 homes (1, 1, 1, 3 and 3 recordings), 57 gap pieces, 6 isolation,
+  2 food and 1 brushing recording. The editor's rule would have kept 2 recordings in 1 home.
+  Median share of loud frames: 0.34.
+
+**Checks reported whatever they show**
+
+- *Handle copy check:* of 298 handles of located clips, 287 lie inside their recording and 163 of
+  these are exact copies (r > 0.999) of the recording at the located position. Among the 40 scored
+  clips: 79 of 80 inside, 46 copies. So 43% of the handles differ slightly from the uncut audio
+  (see the exploratory checks below).
+- *Level, description only:* handles were 0.45 dB louder than the gap pieces (−0.02 to 0.92;
+  0.60, 0.29 to 0.91, with the 0.25 s margin). The handles are closer to the call, so a small
+  excess, if real, fits sound near the call. Either way, they do not sit at a floor far below the room.
+
+### Exploratory, decided after scoring
+
+`--exploratory` was added to the harness after scoring. Its numbers do not affect the verdict.
+
+- **Without level (T-9's 25 handle features, the mean of coefficient 0 dropped):** different homes
+  0.962 (0.860 to 1.000), p = 0.00005. Same home 0.863, p = 0.0014. Level alone does not carry the
+  result.
+- **Handles that are not exact copies** (124 of 287 inside a recording) still correlate with the
+  recording at the located position: r at the 10th, 50th and 90th percentiles 0.786, 0.988 and 0.993.
+  They are the same audio with small sample-level differences, not padding. The cause, for example
+  re-encoding when the clips were saved, is unknown.
+- A replay of the frozen command after these additions gave byte-identical output.
+
+### Controls and remaining confounds
+
+- **Codec or noise floor (rival 2): rejected for these homes.** A shared floor gives about 0.5;
+  the interval's lower end is 0.938.
+- **Padding (rival 4): not supported.** 57% of in-recording handles are exact copies, and 90% of
+  the rest still correlate at r ≥ 0.79 with the audio at their position.
+- **The cat's own sounds near calls (rival 3): not excluded.** Across homes, recording, cat, session,
+  room and device setting all change together. The result shows that the handles carry something
+  specific to the recording or home, not which of these it is. The within-home stratum (0.86, two
+  homes) shows that something specific to the recording is present inside a home as well, but two
+  homes give no interval.
+
+## Conclusion
+
+In 5 CatMeows homes, the 0.4 s handles carry the background of their own uncut recording: they
+match that recording's call-free audio over another home's 98.5% of the time (95% interval 93.8%
+to 100%). This holds without the level coefficient. For the earlier work:
+
+- **C01 (#1) and #26:** their background arm does carry recording and home background, so it is a
+  meaningful control between homes. C01's handles predicting situation as well as the meows (0.394
+  against 0.376) fits a classifier that can use recording background. This run does not show that
+  the handles carry *situation*; [PR #32](https://github.com/lazarevtill/pets2human/pull/32) asks that.
+- **T-9 (#9):** its handle arm matched cats across sessions at chance (0.505). Here, handles picked
+  their own recording over another recording of the same home 86% of the time (2 homes, no
+  interval). That near-chance score is therefore not explained by handles that cannot see
+  background. It fits background that changes from recording to recording. This is limited support:
+  T-9's home and sessions were not tested directly.
+
+**For the translator:** the handle arm can stay as the background control between homes.
+Because it is this specific to each recording, any classifier fitted on whole clips can learn the
+recording, and recordings must stay grouped in every split. Nothing here says what a meow means.
+
+## Limits
+
+- 5 homes, 9 recordings and 40 clips, mostly isolation. Only 2 homes give a within-home estimate.
+- The margin and piece length were changed from the editor's rule before any feature was computed,
+  because that rule left one home. The 0.25 s margin gives the same answer.
+- The gap pieces are quiet stretches between calls. They do not represent people or movement.
+- 43% of handles are near-copies (r about 0.99), not exact copies, for an unknown reason.
+- A new question on spent recordings (T-8 used them), not fresh data. No human has checked the code
+  or listened to the audio.
+
+**One next discriminating test.** On the same uncut recordings, ask whether a clip's handles pick
+their own recording over another recording **of the same cat in the same situation**. If they do,
+the handle background is specific to the recording rather than to the room or cat. A background
+control must then come from the same recording, not merely the same home.
+
+## Reproduce
+
+Download `dataset.zip` and `extras.zip` from [Zenodo record 4008297](https://doi.org/10.5281/zenodo.4008297)
+under its terms, check the MD5 values above and extract them outside the repository. From the
+repository root:
+
+```sh
+pip install -r experiments/c01_requirements.txt   # C01's features need scikit-learn installed
+python -m unittest tests.test_c01_handles_gap
+python -m experiments.c01_handles_gap WAV_DIR SEQUENCE_DIR --audit
+python -m experiments.c01_handles_gap WAV_DIR SEQUENCE_DIR > research/runs/2026-12-22-c01-handles-vs-gap-background.json
+python -m experiments.c01_handles_gap WAV_DIR SEQUENCE_DIR --exploratory
+```
+
+`WAV_DIR` is the extracted `dataset` folder, `SEQUENCE_DIR` the `sequences` folder of `extras.zip`.
+The run used Python 3.13.
+Commands ran in isolated mode (`python -I -c 'import runpy, sys; sys.path.insert(0, "."); ...
+runpy.run_module("experiments.c01_handles_gap", run_name="__main__")' WAV_DIR SEQUENCE_DIR`), so
+nothing was imported from the data folders. Scoring took about 20 s in one process.
+The first launch, from `969aa6e`, failed at the first feature because that environment lacked
+scikit-learn, which C01's module needs before it loads NumPy. It printed nothing. `8f43be8` makes the
+harness report the missing package. The plan's runtime line names the T-8 requirements, but the
+C01 requirements are needed.
+
+## Sources and permission
+
+CatMeows 1.0.2 by Luca Andrea Ludovico, Giorgio Presti, Simona Cannas, Monica Battini and Silvana
+Mattiello ([S03](../../SOURCES.md#s03-catmeows); [Zenodo](https://doi.org/10.5281/zenodo.4008297);
+[paper](https://doi.org/10.1007/978-3-030-67835-7_20)). The Zenodo record's
+[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) is followed over the paper's CC BY
+4.0. Used: the 439 admitted clips of `dataset.zip` and the 30 uncut recordings of `extras.zip`,
+both with checked MD5 values. `extras.zip` was fetched again into a new folder outside the
+repository. Actions: local reading, waveform matching, cepstral summaries and aggregate statistics,
+for non-commercial research. Published: original code, counts, accuracies, levels, intervals and
+p-values for numbered homes. Not published: audio, file names, cat or owner codes, features,
+per-clip values or positions. No gap in the basis is known. The `other_vocalizations` folder of
+`extras.zip` was not used.
+
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: C01; parent
   [PR #1](https://github.com/lazarevtill/pets2human/pull/1); location from
-  [PR #8](https://github.com/lazarevtill/pets2human/pull/8); plan commit and PR added after push.
-- Track owner / data steward / analyst / checker: @lazarevtill owner; Claude Code (Opus 5.5) as data
-  steward and analyst, one agent in both roles; checker pending.
-- Output from each role and unresolved responsibility: steward, checksums, terms and eligibility
-  counts; analyst, harness and tests after this commit; checker unassigned.
-- Independent replay or self-check; separate fresh-data replication if any: none yet.
-- Links to contribution log, source-use row and proposed discovery impact: added with the results.
+  [PR #8](https://github.com/lazarevtill/pets2human/pull/8). Plan `4821f57`, harness `969aa6e`,
+  dependency fix and scoring `8f43be8`; [PR #35](https://github.com/lazarevtill/pets2human/pull/35).
+- Track owner / data steward / analyst / checker: @lazarevtill, owner. Claude Code (Opus 5.5) was
+  data steward and analyst, one agent in both roles. Checker pending.
+- Output from each role and unresolved responsibility: steward: checksums, terms and eligibility
+  counts, including the count that changed the editor's margin. Analyst: harness, synthetic tests,
+  one scoring run and the exploratory checks. An independent check of the decisive number is still
+  unassigned.
+- Independent replay or self-check; separate fresh-data replication if any: self-check only. The
+  scoring command was replayed with byte-identical output. Synthetic tests cover the margins, the
+  swap statistic (planted and unrelated backgrounds) and a full run on synthetic recordings. No
+  independent replay and no fresh-data replication.
+- Links to contribution log, source-use row and proposed discovery impact: [log](../../LOG.md),
+  [sources](../../SOURCES.md), [discovery review](../../DISCOVERY_REVIEWS.md). Proposed impact:
+  qualifies how the C01 and T-9 background arms are read; no new finding about cats.
