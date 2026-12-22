@@ -1,12 +1,14 @@
 # Run: do the CatMeows cats outside the ten-cat home keep a recognizable meow across sessions?
 
-- Status: **proposed** (frozen plan, nothing scored)
+- Status: **supported within scope**: 8 cats in 8 homes of the same dataset (plan frozen in `7a4a5d7`,
+  code in `fe8cfc5`, scored once)
 - Species and scope: cats; the CatMeows cats that live outside [T-9](2026-12-21-cat-identity-one-household.md)'s
   ten-cat home and were recorded under at least two session numbers
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5)
   acts as track owner, data steward and analyst; checker pending
 - Date: 2026-12-22. Runtime: Python 3.13, [T-9's pinned packages](../../experiments/cat_identity_one_household_requirements.txt)
-- Command (after the code commit): `python -m experiments.cat_identity_other_homes WAV_DIR`
+- Command: `python -m experiments.cat_identity_other_homes WAV_DIR`. [Output](2026-12-22-t9-identity-other-homes.json),
+  SHA-256 `382da74f9b81fd1da45bb2aec74e04dafa06d822749c2d56641a424ac4c78d51`
 
 ## Question
 
@@ -189,9 +191,122 @@ strongly than the handles do (T-9's rival that got through).
 
 This test says nothing about meaning, feelings or intent.
 
+## Results
+
+Scored once at `fe8cfc5`, in about 20 s on one process. [Aggregate output](2026-12-22-t9-identity-other-homes.json).
+Everything above this heading is the frozen plan; the status and command lines, the plan commit
+reference and the power section (marked) were added later.
+
+**Pre-score audit.** No audio shared between sessions: 0 matches above r = 0.90 in 30,206 directed
+comparisons. Counts matched the plan: 213 test clips, 8 cats, 8 homes, 47 blocks, 128 matches from
+24 pairs; 187 clips from 10 cats set the scaling; 3 single-session cats (39 clips) unused.
+
+**Verdict under the frozen rule: supported within scope.** p = 0.00025 ≤ 0.01 and the Δ interval
+lies above 0. Neither wording limit applies: the pitch arm alone has p = 0.00005.
+
+| Matching accuracy, chance 0.50 | Estimate | 95% interval (8 cats, jackknife) | p | Leaving out one cat |
+| --- | --- | --- | --- | --- |
+| **Meow** | 0.788 | 0.492 to 1.000 | 0.00005 | 0.708 to 0.864 |
+| Handles (background) | 0.443 | 0.121 to 0.766 | 0.78 | 0.342 to 0.534 |
+| **Meow minus handles** | 0.344 | **0.012** to 0.677 | 0.00025 | 0.261 to 0.413 |
+
+| Also reported (uncorrected) | Meow | 95% interval | Handles | Meow minus handles |
+| --- | --- | --- | --- | --- |
+| Other session **and** other situation: 74 matches, 22 pairs, 8 cats | 0.846 | 0.629 to 1.000 | 0.360 | 0.486 (0.087 to 0.885), p = 0.0001 |
+| Pitch and duration instead of the spectrum: 128 matches, 24 pairs | 0.838 | 0.502 to 1.000 | 0.443 | 0.395 (−0.045 to 0.835), p = 0.00035 |
+
+*Exploratory, read after scoring:* per numbered cat (in the JSON), the meow scored 0.50 to 1.00 and the handles 0.10 to 0.95. One cat
+was matched almost perfectly by its handles (0.95) as well as by its meow (1.00): its home's
+background alone identifies it. Read that cat as cat plus home. The handles did not identify the
+cohort as a whole (p = 0.78), so the handles rule above does not apply.
+
+**Next to T-9 (exploratory reading).** T-9's ten cats in one home: meow 0.871, handles 0.505, Δ 0.366. Here, with eight
+cats in eight homes: 0.788, 0.443 and 0.344. The direction and the size of Δ are similar. The meow is
+lower although these pairs also differ in home, which argues against a simple home effect. It does not
+rule one out.
+
+**Self-check (same agent, not independent).** A separate loop-based script recounted the cohort from
+file names and recomputed the pairwise accuracies from T-9's features and scaling. It gave the same
+values (0.78785, 0.44345 and 0.8384 for pitch; 24 pairs, 128 matches). It checks the pairing and
+averaging, not the features, the shuffles or the intervals. It was a throwaway script, not committed.
+
+**Controls and remaining confounds.** The shuffle null holds situation and session fixed, and the
+handles control a background that is the same in both arms. Not removed:
+
+- **Home, room or recorder placement that colors the meow more than the handles.** Every pair here is
+  two homes. The handles are 0.4 s near the codec floor, so they measure a home's room poorly. T-9's
+  simulation found that this rival gets through when the meow picks up the background 1.5 times more
+  strongly. The pitch arm resists colouring, which argues against it, but pitch cannot separate a
+  cat from its home either.
+- **Size and sex.** 7 of 8 cats are female; sex can explain only the few pairs with the one male. Age
+  and body size are not in the file names.
+- **A margin of 0.012.** The Δ interval only just clears zero, and it does so with 8 cats and 7
+  degrees of freedom. The pitch-minus-handles interval does not clear zero. The p-values are far
+  stronger than the intervals.
+
+## Limits
+
+- Same release, project, recorder type and protocol as T-9: a second cohort, **not an independent
+  replication**. Nothing here is new data.
+- 8 European Shorthair cats, 7 female; two cats have 5 clips each. The meow interval reaches below
+  chance (0.49), so the size of the effect is poorly bounded.
+- Session numbers were treated as separate occasions; their dates and spacing for these cats were not
+  verified.
+- Recognizable to this method does not mean recognized by cats or by people, and says nothing about
+  meaning, feelings or intent.
+
+## Conclusion
+
+In eight CatMeows cats from eight homes, meows matched the right cat across session numbers better
+than chance (0.79, chance 0.50) and better than the background at the edges of the same clips (0.44).
+The cue is not confined to T-9's one Maine Coon household. Because each cat here is also its own home,
+and the background control is weak, the claim is "cat-specific, or cat-and-home-specific, meow cues";
+the evidence does not isolate the voice.
+
+**For the translator:** pooled models can mix up who is calling with what is happening in more than one
+home. Evaluations should keep each cat's sessions apart. Per-cat calibration remains a hypothesis
+to test on new homes.
+
+## Next test
+
+Replace the 0.4 s handles with a stronger background arm: non-vocal stretches of at least 1 s
+from the uncut session recordings in CatMeows `extras.zip` (already used by [T-8](2026-12-21-cat-call-order.md)),
+on the same eight cats and the same matches. A meow that still beats a background that measures
+each home's room would separate cat from home. A background that matches the meow would make this
+result "cat plus home".
+
+## Reproduce
+
+```sh
+python -m experiments.cat_identity_other_homes WAV_DIR > out.json   # needs the 440 pinned clips; about 20 s
+python -m unittest tests.test_cat_identity_other_homes              # layout and synthetic checks
+python -m tests.test_cat_identity_other_homes --simulate 1000       # power table; about 2 min on 2 processes
+```
+
+Python 3.13 with numpy 2.3.5 and scipy 1.16.3 ([requirements](../../experiments/cat_identity_one_household_requirements.txt)).
+The scoring run used `python -I` with the repository on `sys.path` because it reads downloaded files.
+
+## Sources and permission
+
+CatMeows 1.0.2 ([S03](../../SOURCES.md#s03-catmeows)) by Luca Andrea Ludovico, Stavros Ntalampiras,
+Giorgio Presti, Simona Cannas, Monica Battini and Silvana Mattiello,
+[10.5281/zenodo.4008297](https://doi.org/10.5281/zenodo.4008297), `dataset.zip` (MD5
+`b5fa911bcd6514e39dfef6876f747df4`). The Zenodo record's [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)
+allows this non-commercial research use with credit; the [dataset paper](https://doi.org/10.1007/978-3-030-67835-7_20)
+mentions CC BY 4.0 and the stricter term was followed. Subset: all 439 admitted clips were read
+locally, 213 scored and 187 used only for scaling. Actions: cut, reduced to features and aggregate
+scores, all on the local machine. Published: counts, scores and intervals for numbered cats, and
+code. Not published: audio, file names, cat or owner codes, features, predictions or models. No new
+recordings, interventions or playback. No other external inputs; T-9's prior-work citations (S40–S44)
+were not reused here. Gap: none found for this use.
+
 ## Handoffs and track record
 
 - Track ID: T-9 (second cohort). Parent: [T-9, PR #9](https://github.com/lazarevtill/pets2human/pull/9).
-  Plan commit: `7a4a5d7`.
-- Track owner: @lazarevtill. Data steward and analyst: Claude Code (Opus 5.5), one agent in all three
-  roles. Checker: pending.
+  Plan commit `7a4a5d7`, code commit `fe8cfc5`, [PR #29](https://github.com/lazarevtill/pets2human/pull/29).
+- Track owner: @lazarevtill. Owner, data steward and analyst: Claude Code (Opus 5.5) for @lazarevtill,
+  one agent in all three roles. Checker: pending.
+- Output: plan, harness, tests, synthetic power table, one scored run, aggregate JSON, self-check.
+- Unresolved: no independent replay, no human check of audio or code, no new cats.
+- Records: [log](../../LOG.md), [sources](../../SOURCES.md), [discovery review](../../DISCOVERY_REVIEWS.md),
+  [proposed finding](../../discoveries/README.md).
