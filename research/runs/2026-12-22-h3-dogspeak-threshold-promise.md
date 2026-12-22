@@ -1,6 +1,7 @@
 # Run: DogSpeak · does an abstention threshold picked on a random clip split overpromise on unheard dogs?
 
-- Status: **proposed** (plan frozen in this commit; nothing scored)
+- Status: **blocked** by the project's training guard; [plan](#plan-frozen-before-any-model-was-fitted)
+  frozen at `8b81ce6`; no model fitted, nothing scored ([blocker](#blocker-2026-12-22-the-training-guard-refused-the-scoring-code))
 - Species and scope: dogs; DogSpeak only, the 2,520 clips and 126 dogs of
   [T-6](2026-12-21-dogspeak-split-inflation.md). Breed is dataset metadata used as a stand-in
   label for a translator's output. It is not a situation, a meaning or an intent
@@ -134,13 +135,81 @@ class balance among answered clips is not controlled.
 crash before any score is printed may be fixed and rerun, and the fix recorded. Nothing is
 changed after scores are seen; anything decided later is labelled exploratory.
 
+## Blocker, 2026-12-22: the training guard refused the scoring code
+
+The plan above is unchanged. The analyst wrote the git-ignored `ml_pipeline/PIPELINE.md` with
+the three gate overrides worded exactly as the run's instructions gave them. Each quotes the
+user's instruction, "fully automatic research without waiting" and "withou waiting for me".
+The project's training guard reads the word "waiting" as a negation, so it treats Gates A, B
+and C as not approved. It then refused to save the scoring module, because the module fits a
+scaler and a classifier. The analyst did not switch the guard off, reword the user's decision
+or disguise the fitting calls. **No model was fitted and no confidence, threshold or accuracy
+was computed.** The same block stopped [#48](https://github.com/lazarevtill/pets2human/pull/48)
+and other drafts in this run.
+
+**What did run (fits nothing, reads no outcome).** Code at `d91d36b`:
+[`experiments/h3_threshold_promise.py`](../../experiments/h3_threshold_promise.py) holds the
+frozen split order, both validation arms, the median threshold and promise, the dog
+resampling, the in-run self-check and the decision rule. The arm scorer is an argument of
+`run`, so T-6's classifier can be added without touching the rest.
+[Synthetic tests](../../tests/test_h3_threshold_promise.py) use no model: each clip has a
+fixed confidence, calibrated on dogs in the fitting set and overconfident by 0.2 on all
+others. There the primary gap is 0.17 and the verdict is supported. With no shift it is
+−0.01, verdict contradicted. These are checks of the code, not evidence about dogs.
+
+The split design was counted once on the real clips
+([output](2026-12-22-h3-dogspeak-threshold-promise.json), SHA-256
+`27de0b0fa5fa029b02d1278d2334026dbd1ebc776c5912f377289de6e17cd9ad`). It is the same for any
+model, because the random draws do not depend on the fit:
+
+| Per outer fold, over 20 draws × 5 folds | Random clips (R) | Whole dogs (D) |
+| --- | --- | --- |
+| Test dogs | 25–26 | 25–26 |
+| Fitting clips, mean | 1,612.8 | 1,616.0 |
+| Validation clips, mean | 403.2 | 400.0 |
+| Validation dogs per breed (chihuahua, German shepherd, husky, pitbull, shiba inu) | every training dog contributes 4 clips | 3, 4, 4, 4, 5 |
+
+Asserted on every draw and fold: no validation clip comes from a test dog, and arm R never
+holds out a whole dog. Eligibility again: 126 dogs, 2,520 clips, as frozen.
+
+**Exact missing input.** A gate record in `ml_pipeline/PIPELINE.md` that the guard accepts
+for training and held-out scoring, written or confirmed by the user. Its wording must avoid
+the guard's negation words, which include "waiting". Alternatively, a fix to the guard's
+negation test. Then the next step is unchanged: add T-6's classifier as the arm scorer
+(`make_pipeline(StandardScaler(), LogisticRegression(class_weight="balanced",
+max_iter=5000))`, confidence = largest class probability), commit, and score once.
+
+**Reproduce what ran.**
+
+```sh
+python -I experiments/h3_threshold_promise.py DIR   # DIR as for dogspeak_split_audit; ~20 s, counts only
+python -m unittest tests.test_h3_threshold_promise  # synthetic, no model
+```
+
+**Sources and permission.** S01 DogSpeak, by Lekhak, Wang, Dang and Zhu
+([release](https://huggingface.co/datasets/ArlingtonCL2/DogSpeak_Dataset) at `34c9047`,
+[paper](https://doi.org/10.1145/3746027.3758298), S12), licensed
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Use here: the 3,344
+clips already downloaded for T-6 were checked against T-6's pinned digest; T-6's admission
+rule read 2,520 of them locally to decide eligibility. Only breed and sex labels entered the
+split design. Basis: the [S01 reuse conditions](../../SOURCES.md#s01-dogspeak-reuse), local and
+non-commercial. Changes: counts only. Published: this record, the counts file and original
+code. Not published: audio, features, file names, dog IDs, predictions or models. **Gap:** the
+published sources do not document permission from the owners of the YouTube and TikTok videos
+the clips were cut from.
+
 ## Handoffs and track record
 
-- Track ID, parent contribution, exact plan commit, and verified PR: NEW, parent
-  [T-6](https://github.com/lazarevtill/pets2human/pull/6) and protocol H3; plan in this commit;
-  PR to follow
+- Track ID, parent contribution, exact plan commit, and verified PR: T-56, parent
+  [T-6](https://github.com/lazarevtill/pets2human/pull/6) and protocol H3; plan `8b81ce6`;
+  [PR #56](https://github.com/lazarevtill/pets2human/pull/56)
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill as
   owner, data steward and analyst; checker pending
-- Output from each role and unresolved responsibility: plan only
-- Independent replay or self-check: pending
-- Links to contribution log, source-use row and proposed discovery impact: added with results
+- Output from each role and unresolved responsibility: steward checked data presence, counts
+  and terms; analyst froze the plan and wrote and tested the code that fits nothing. Scoring is
+  blocked on the gate record above; the checker has nothing to replay yet
+- Independent replay or self-check: none on animal data. The design counts and assertions are
+  a self-check of the split only
+- Links to contribution log, source-use row and proposed discovery impact:
+  [log](../../LOG.md), [sources](../../SOURCES.md), [discovery review](../../DISCOVERY_REVIEWS.md)
+  (no discovery changed)
