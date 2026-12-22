@@ -94,6 +94,26 @@ paths outside the collection and duplicate samples all stopped the run. Tied hom
 and the planted signal was recovered. No new collection was opened or scored. The model, outcomes,
 minimum sample and decision rule are unchanged.
 
+## What a positive comparison can establish · 2026-12-22
+
+The verdict compares two fixed classifiers on the observed mix of situations. **It cannot establish
+[H1](../../docs/protocol.md) alone.** H1 also requires beating training-label priors. The frozen
+comparison omits that test. Before interpreting a result as context information, check a separately
+specified training-prior baseline, the class confusion matrices and sensitivity to clip boundaries.
+
+An independent Codex reviewer ran [three synthetic challenges](../../tests/test_c01_frozen_model_stress.py)
+against `4f00670`. The decision rule is unchanged. No cat recordings entered these checks.
+
+- With 16 homes alternating B/F/I counts of 8/1/1 and 7/2/1, always guessing B beat always guessing F
+  by 60 points (95% interval 54.5 to 65.5). Neither guess used audio. Equal B and F counts erased the gap.
+- If independent homes gain 10 points with probability 0.9 and lose 90 points otherwise, the population
+  mean is zero. Exact enumeration gives a positive verdict in 18.53% of 16-home samples. All 16 can show
+  the same gain, leaving a zero-width interval. This artificial case illustrates sensitivity to skew.
+- With identical 150 ms tones, only the padding inside the core varied systematically by label.
+  Using the same cutting rule in 16 training and 16 test homes gave 192/192 correct from cores versus
+  62/192 from handles (seed 20261222). Centering also gave a positive verdict. Check that real clip
+  boundaries were chosen blind to situation and compare duration alone on the same homes.
+
 **Limits**
 
 - **Three CatMeows cats have one situation only** (32 clips). Removing their mean also removes their situation, so the secondary
@@ -117,7 +137,7 @@ learned here, and whether to ask anyone for recordings is the maintainer's decis
 
 ```sh
 python3.13 -m venv env && env/bin/pip install -r experiments/c01_requirements.txt
-env/bin/python -m unittest discover -s tests -p test_c01_frozen_model.py
+env/bin/python -m unittest discover -s tests -p 'test_c01_frozen_model*.py'
 # Only after the data and permissions above are verified
 env/bin/python -m experiments.c01_frozen_model CATMEOWS_WAVS NEW_WAVS MANIFEST.csv
 ```

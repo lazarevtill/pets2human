@@ -1,0 +1,162 @@
+{
+ "published_labels": {
+  "voices": 326,
+  "during_dog_sounds": 129,
+  "expected_during": 184.9,
+  "rate_during_relative_to_outside": 0.5
+ },
+ "explains_all": 0.5,
+ "limit_explains_half": 0.333,
+ "assumed": {
+  "confirmed": 0.8,
+  "heard_ratio": 0.9,
+  "lacking_outside": 0.05,
+  "runs": 1000
+ },
+ "chance_of_each_verdict": [
+  {
+   "voices": "dates alike",
+   "sd_between_dates": 0.05,
+   "explained": "none",
+   "true_main_number": 0,
+   "supported": 0.0,
+   "contradicted": 1.0,
+   "inconclusive": 0.0
+  },
+  {
+   "voices": "dates alike",
+   "sd_between_dates": 0.05,
+   "explained": "half of the limit",
+   "true_main_number": 0.167,
+   "supported": 0.0,
+   "contradicted": 0.41,
+   "inconclusive": 0.59
+  },
+  {
+   "voices": "dates alike",
+   "sd_between_dates": 0.05,
+   "explained": "half",
+   "true_main_number": 0.333,
+   "supported": 0.48,
+   "contradicted": 0.0,
+   "inconclusive": 0.52
+  },
+  {
+   "voices": "dates alike",
+   "sd_between_dates": 0.05,
+   "explained": "all",
+   "true_main_number": 0.5,
+   "supported": 1.0,
+   "contradicted": 0.0,
+   "inconclusive": 0.0
+  },
+  {
+   "voices": "dates alike",
+   "sd_between_dates": 0.15,
+   "explained": "none",
+   "true_main_number": 0,
+   "supported": 0.0,
+   "contradicted": 0.86,
+   "inconclusive": 0.14
+  },
+  {
+   "voices": "dates alike",
+   "sd_between_dates": 0.15,
+   "explained": "half of the limit",
+   "true_main_number": 0.167,
+   "supported": 0.01,
+   "contradicted": 0.26,
+   "inconclusive": 0.73
+  },
+  {
+   "voices": "dates alike",
+   "sd_between_dates": 0.15,
+   "explained": "half",
+   "true_main_number": 0.333,
+   "supported": 0.36,
+   "contradicted": 0.01,
+   "inconclusive": 0.64
+  },
+  {
+   "voices": "dates alike",
+   "sd_between_dates": 0.15,
+   "explained": "all",
+   "true_main_number": 0.5,
+   "supported": 0.96,
+   "contradicted": 0.0,
+   "inconclusive": 0.04
+  },
+  {
+   "voices": "one date has 40%",
+   "sd_between_dates": 0.05,
+   "explained": "none",
+   "true_main_number": 0,
+   "supported": 0.0,
+   "contradicted": 0.98,
+   "inconclusive": 0.02
+  },
+  {
+   "voices": "one date has 40%",
+   "sd_between_dates": 0.05,
+   "explained": "half of the limit",
+   "true_main_number": 0.167,
+   "supported": 0.0,
+   "contradicted": 0.41,
+   "inconclusive": 0.59
+  },
+  {
+   "voices": "one date has 40%",
+   "sd_between_dates": 0.05,
+   "explained": "half",
+   "true_main_number": 0.333,
+   "supported": 0.48,
+   "contradicted": 0.0,
+   "inconclusive": 0.52
+  },
+  {
+   "voices": "one date has 40%",
+   "sd_between_dates": 0.05,
+   "explained": "all",
+   "true_main_number": 0.5,
+   "supported": 1.0,
+   "contradicted": 0.0,
+   "inconclusive": 0.0
+  },
+  {
+   "voices": "one date has 40%",
+   "sd_between_dates": 0.15,
+   "explained": "none",
+   "true_main_number": 0,
+   "supported": 0.0,
+   "contradicted": 0.77,
+   "inconclusive": 0.23
+  },
+  {
+   "voices": "one date has 40%",
+   "sd_between_dates": 0.15,
+   "explained": "half of the limit",
+   "true_main_number": 0.167,
+   "supported": 0.01,
+   "contradicted": 0.24,
+   "inconclusive": 0.75
+  },
+  {
+   "voices": "one date has 40%",
+   "sd_between_dates": 0.15,
+   "explained": "half",
+   "true_main_number": 0.333,
+   "supported": 0.37,
+   "contradicted": 0.01,
+   "inconclusive": 0.62
+  },
+  {
+   "voices": "one date has 40%",
+   "sd_between_dates": 0.15,
+   "explained": "all",
+   "true_main_number": 0.5,
+   "supported": 0.92,
+   "contradicted": 0.0,
+   "inconclusive": 0.08
+  }
+ ]
+}
