@@ -1,12 +1,16 @@
 # Run: do CatMeows editing batches line up with situation?
 
-- Status: **proposed** (plan frozen in this commit; nothing scored)
+- Status: **inconclusive** under the frozen rule (plan `c2bc9f0`, code `e6e72f1`, scored once): batch carries
+  no more situation information within homes than the block structure gives by chance (p = 0.55), but the effect
+  size is V = 0.41, above the 0.3 cutoff. See [Results](#results--2026-12-22)
 - Species and scope: cats; a technical audit of how the CatMeows 1.0.2 clips were packaged, for the
   [C01](2026-12-21-c01-household-handle-control.md) track and the T-9 identity runs. It asks about files, not about cats
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5) is track
   owner, data steward and analyst. Checker pending
-- Repository commit, runtime version, date, command: base `49cad9a`; Python 3.13 with numpy and scipy
-  (`experiments/c01_requirements.txt`); 2026-12-22; command fixed with the code commit
+- Repository commit, runtime version, date, command: base `49cad9a`, code `e6e72f1`; Python 3.13.
+  numpy 2.3.5, scipy 1.16.3 (`experiments/c01_requirements.txt`); 2026-12-22;
+  `python -I experiments/c01_batch_audit.py DATASET_ZIP WAV_DIR`. [Output](2026-12-22-c01-archive-batch-confound.json),
+  SHA-256 `29f95ce03412b500247aaa732cd06cd1a691f8821938b8204f28b175d6e3187a`
 - Dataset source, pinned version and permitted use: S03 CatMeows 1.0.2, `dataset.zip`
   (MD5 `b5fa911bcd6514e39dfef6876f747df4`), CC BY-NC 4.0, non-commercial research with credit
 - Creator, collection and annotation credits, source and terms links, changes and applicable notices: Luca Andrea
@@ -110,12 +114,115 @@ have not looked at which dates hold which clips.
 decision rule after seeing results; anything added later is labelled exploratory. No model fitting, no new
 recordings, no contact with anyone.
 
+## Results · 2026-12-22
+
+**Inconclusive under the frozen rule.** Within homes, the editing batches carry 0.225 bits of information about
+situation. Randomly reassigning situations to whole cat × situation × session blocks gives 0.232 on average
+(95th percentile 0.307), so p = 0.55: no excess association. The effect size is a home-weighted Cramér's V of 0.41
+(home bootstrap 0.22 to 0.59), above the 0.3 cutoff for "not a confound" and below the 0.5 cutoff for "confound".
+Only the effect size kept the verdict from "not a confound".
+
+| Measure | Observed | Block null | p |
+| --- | --- | --- | --- |
+| Primary: I(batch; situation \| home), bits | 0.2248 | mean 0.2323, 95th 0.3072 | 0.551 |
+| Home-weighted Cramér's V, 10 homes with ≥ 2 situations | 0.406 (0.22 to 0.59) | mean 0.413 | – |
+| (a) I(batch; situation \| home, session), bits | 0.1579 | mean 0.1129 | **0.009** |
+| (b) Handle peak level: Kruskal–Wallis H summed over situations | 150.6 | mean 143.4 | 0.34 |
+| (b) Onset offset from 0.5 s: same statistic | 195.5 | mean 140.7 | **0.002** |
+| (c) Spearman, zip time vs session digit within cats, 18 cats | mean 0.09 (−0.16 to 0.34) | – | 9 positive, 8 negative |
+
+Situation entropy given home is 1.229 bits, so the batches carry about 18% of it, as random block assignment
+would. 10,000 draws for each null, seed 20261221.
+
+**Batches.** 439 clips, 21 cats, 11 homes and 101 blocks. The 15 calendar dates merged into 10 date clusters.
+Each cluster has a single chunk layout, so the 10 batches are the 10 date clusters. The four earliest clusters
+use `fmt `,`data` (49 clips). One cluster uses `fmt `,`smpl`,`inst`,`PAD `,`data` (20 clips), and the other five
+`fmt `,`PAD `,`data` (370). Two batches hold only one situation: 7 food clips and those 20 isolation clips. The
+largest batch has 61 brushing, 24 food and 92 isolation clips. Pooled counts per batch and the V and CMI share of
+each numbered home are in the [output](2026-12-22-c01-archive-batch-confound.json). H01 holds 187 of 439 clips and
+0.108 of the 0.225 bits.
+
+**What the planned checks add.**
+
+- *(a) Within the same home and session number, situations were batched apart more often than chance (p = 0.009).*
+  The primary null lets situation labels move between sessions, and that null is already high. Read (a) as a
+  hint that some sessions were edited one situation at a time. It is one of four secondary tests. It would pass
+  a Bonferroni threshold of 0.0125, but that correction was not planned.
+- *(b) Batches do not differ in handle peak level within a situation (p = 0.34), but they do differ in where the
+  meow starts relative to the documented 0.5 s (p = 0.002).* The batches are more than labels: the cut was
+  placed differently in different batches. This test uses each block's majority batch; 29 clips (7%) are in
+  another batch than their block.
+- *(c) Archive times do not follow session order within cats.* The dates are not a proxy for recording sessions
+  in order.
+
+**Exploratory, decided after seeing the results.** The block null's mean V (0.41) is already above the 0.3
+cutoff. With these home sizes and blocks, the frozen rule could return "not a confound" only if batches were
+nearly constant within homes. The cutoff was not checked against the null before freezing. Read the observed V
+as being at its chance level, not as a moderate association. The primary test and the effect size do not show
+that batch lines up with situation across the whole home. Checks (a) and (b) suggest that editing differs
+between batches and may follow situation inside sessions.
+
+**Controls and self-check.** The null keeps clip counts per block, the situations in each home and any batch
+structure tied to cats or sessions. A [second route](../../experiments/c01_batch_check/second_route.py), written by
+the same agent after scoring, rebuilt the batches with its own date merge and chunk reader. It recomputed CMI with
+scikit-learn and V with SciPy, and ran both block permutations with its own code and seed 7 (2,000 draws). It
+matched the batch sizes, CMI 0.2248, V 0.4064 and (a) CMI 0.1579, with p = 0.544 and 0.0095. The synthetic tests
+in `tests/test_c01_batch_audit.py` give V = 1, CMI = log2 3 and p < 0.01 when batch equals situation. They give
+p = 1 and a detected level difference when batch follows session. They are software checks, not animal evidence.
+
+**Limits.**
+
+- The DOS dates in the zip are local times written by whoever built the archive. They may record export or
+  copying rather than editing. The extra timestamp fields were not read.
+- With 10 eligible homes and 101 blocks the null is coarse, and one home holds half of the CMI.
+- The onset difference may come from cats rather than editing. Within a home and situation, the null swaps
+  batches between blocks of different cats, so a batch that holds one cat's clips also differs in that cat's
+  meow onset.
+- An onset earlier than 0.4 s would put the meow inside C01's handles. This audit did not test whether that
+  happens more in some situations.
+- Situation is the recording situation, not a meaning or intent. Nothing here concerns what cats communicate.
+
+**Next discriminating test.** Score C01's handle arm separately on situation pairs that share a batch within a
+home and session, and on pairs from different batches, with homes held out. If the handles separate situations only
+across batches, editing explains C01's background result. If they also separate them within a batch, the room
+explanation remains.
+
+## Reproduce
+
+DATASET_ZIP is CatMeows 1.0.2 `dataset.zip` (MD5 `b5fa911bcd6514e39dfef6876f747df4`); WAV_DIR is its
+extracted `dataset` folder. Both stay outside Git.
+
+```
+pip install -r experiments/c01_requirements.txt
+python -I experiments/c01_batch_audit.py DATASET_ZIP WAV_DIR > out.json      # one process, about 1 minute
+python -I experiments/c01_batch_check/second_route.py DATASET_ZIP WAV_DIR     # self-check, about 1 minute
+python -m unittest tests.test_c01_batch_audit
+```
+
+The output is deterministic: `out.json` should match the published JSON byte for byte.
+
+## Sources and permission
+
+CatMeows 1.0.2 ([S03](../../SOURCES.md#s03-catmeows)) by Luca Andrea Ludovico, Giorgio Presti, Simona Cannas,
+Monica Battini and Silvana Mattiello, [Zenodo 10.5281/zenodo.4008297](https://doi.org/10.5281/zenodo.4008297), under
+[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Dataset paper:
+[Ludovico et al., 2021](https://doi.org/10.1007/978-3-030-67835-7_20). Used: `dataset.zip` (MD5 above), its entry
+dates and CRCs, and the 439 clips C01 admits (one mis-coded duplicate dropped). Actions: local, non-commercial
+reading of zip metadata, WAV chunk headers and two level measures per clip, reduced to aggregate counts and
+statistics. Published: counts, statistics, numbered homes and original code. Not published: audio, file names, cat
+or owner codes, dates, per-file rows or features. No new recordings, no animal contact. No gap.
+
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: C01; parent
-  [PR #1](https://github.com/lazarevtill/pets2human/pull/1); plan commit and PR recorded after push
+  [PR #1](https://github.com/lazarevtill/pets2human/pull/1); plan `c2bc9f0`, code `e6e72f1`;
+  [PR #36](https://github.com/lazarevtill/pets2human/pull/36)
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill as owner, data steward and
   analyst; checker pending
-- Output from each role and unresolved responsibility: plan only
-- Independent replay or self-check: pending
-- Links to contribution log, source-use row and proposed discovery impact: added with the result
+- Output from each role and unresolved responsibility: the steward verified the zip MD5, the CRCs and the admitted
+  set. The analyst scored once and wrote the second route. An independent checker has not replayed it
+- Independent replay or self-check: self-check by the same agent (second route above); no independent replay; no
+  new data
+- Links to contribution log, source-use row and proposed discovery impact: [LOG.md](../../LOG.md),
+  [SOURCES.md use log](../../SOURCES.md#use-log), [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md): no discovery
+  changed
