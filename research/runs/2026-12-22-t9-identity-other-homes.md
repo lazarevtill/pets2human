@@ -5,7 +5,8 @@
 - Species and scope: cats; the CatMeows cats that live outside [T-9](2026-12-21-cat-identity-one-household.md)'s
   ten-cat home and were recorded under at least two session numbers
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5)
-  acts as track owner, data steward and analyst; checker pending
+  acts as track owner, data steward and analyst; a second Claude agent (Opus 5.5) checked the head,
+  not blind (see handoffs)
 - Date: 2026-12-22. Runtime: Python 3.13, [T-9's pinned packages](../../experiments/cat_identity_one_household_requirements.txt)
 - Command: `python -m experiments.cat_identity_other_homes WAV_DIR`. [Output](2026-12-22-t9-identity-other-homes.json),
   SHA-256 `382da74f9b81fd1da45bb2aec74e04dafa06d822749c2d56641a424ac4c78d51`
@@ -155,7 +156,7 @@ not answered.
   F0 552 Hz). C01 and its follow-ups scored all 439 clips for **situation**, not identity. To our
   knowledge no identity score has been computed on these cats; none has been computed in this run.
 
-## Error rate and power (added after the plan commit, before scoring)
+## Error rate and power (added 2026-12-22 after the plan commit, before scoring)
 
 Synthetic features only, no audio: T-9's simulation with the cohorts swapped, on this cohort's real
 clip counts per cell, 1,000 studies per row, 1,000 shuffles each. It informs how to read the result
@@ -195,7 +196,8 @@ This test says nothing about meaning, feelings or intent.
 
 Scored once at `fe8cfc5`, in about 20 s on one process. [Aggregate output](2026-12-22-t9-identity-other-homes.json).
 Everything above this heading is the frozen plan; the status and command lines, the plan commit
-reference and the power section (marked) were added later.
+reference and the power section (marked) were added later, and the checker note in the role line and
+the date in the power heading in the 2026-12-22 cleanup.
 
 **Pre-score audit.** No audio shared between sessions: 0 matches above r = 0.90 in 30,206 directed
 comparisons. Counts matched the plan: 213 test clips, 8 cats, 8 homes, 47 blocks, 128 matches from
@@ -228,7 +230,10 @@ rule one out.
 **Self-check (same agent, not independent).** A separate loop-based script recounted the cohort from
 file names and recomputed the pairwise accuracies from T-9's features and scaling. It gave the same
 values (0.78785, 0.44345 and 0.8384 for pitch; 24 pairs, 128 matches). It checks the pairing and
-averaging, not the features, the shuffles or the intervals. It was a throwaway script, not committed.
+averaging, not the features, the shuffles or the intervals. It was a throwaway script, not committed,
+so this self-check is not reproducible. The second agent's byte-identical rerun of the committed
+harness (see handoffs) stands in for it; that rerun repeats the same code and is not an independent
+reimplementation.
 
 **Controls and remaining confounds.** The shuffle null holds situation and session fixed, and the
 handles control a background that is the same in both arms. Not removed:
@@ -305,8 +310,22 @@ were not reused here. Gap: none found for this use.
 - Track ID: T-9 (second cohort). Parent: [T-9, PR #9](https://github.com/lazarevtill/pets2human/pull/9).
   Plan commit `7a4a5d7`, code commit `fe8cfc5`, [PR #29](https://github.com/lazarevtill/pets2human/pull/29).
 - Track owner: @lazarevtill. Owner, data steward and analyst: Claude Code (Opus 5.5) for @lazarevtill,
-  one agent in all three roles. Checker: pending.
+  one agent in all three roles.
+- Checker: a second Claude agent (Opus 5.5) checked head `32a0f71` on 2026-12-22, not blind (it read
+  the PR). Verdict: pass with minor issues. It reran the scoring command on the local CatMeows 1.0.2
+  clips (output byte-identical to the committed JSON, same SHA-256), reran the power simulation (all
+  11 rows match after rounding), ran all test modules and the link checker (pass, 0 broken links),
+  confirmed that the frozen plan text is unchanged since `7a4a5d7` apart from the status, command and
+  plan-commit lines, that the verdict follows the frozen rule, that every number in the records
+  matches the JSON, and that no file name or cat or owner code is in the diff. Not checked: that
+  scoring ran only once, or per-cat clip counts against the real cat codes beyond the totals.
+- Cleanup on 2026-12-22 (no rescoring; no change to the frozen question, design or rule): the
+  discoveries index now says "cat- or home-specific" cues as the conclusion does; the power section
+  heading carries its date; the SOURCES row names the creators and links the S03 ledger entry and
+  Zenodo record; the self-check paragraph says it is not reproducible and points to the checker's
+  rerun; the checker status is updated here, in the log, the discovery review and the PR.
 - Output: plan, harness, tests, synthetic power table, one scored run, aggregate JSON, self-check.
-- Unresolved: no independent replay, no human check of audio or code, no new cats.
+- Unresolved: no independent reimplementation (the check reran the same code), no human check of
+  audio or code, no new cats.
 - Records: [log](../../LOG.md), [sources](../../SOURCES.md), [discovery review](../../DISCOVERY_REVIEWS.md),
   [proposed finding](../../discoveries/README.md).
