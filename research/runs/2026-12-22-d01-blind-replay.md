@@ -159,13 +159,157 @@ At most two processes, under 5 minutes of CPU. Stop after the single test pass, 
 and the post-scoring diff, or at the first admission failure with the exact blocker. Failed
 attempts are preserved here. No tuning on any split.
 
+## Result · 2026-12-22
+
+- Status: **supported within scope: reproduced.** The blind rebuild reproduced PR #3 on the
+  same recordings. D01's own comparison stays **inconclusive**.
+- Commands ran once at code commit `d35678a2b49df40389cbb5ff36bafea6604e9eef46cb9dd50a5a7d3418734e19`.
+  The scored output was committed as `944d378d229a4d9e572f0aab02fa2aa3c29de9ed73155988f53114289800fb5c`
+  before I opened the parent's result. Python 3.13.13, NumPy 2.2.6, SciPy 1.15.3, SoundFile 0.13.1,
+  one process, 120 s wall clock and 18 s CPU.
+
+**Replay verdict under the frozen rule: reproduced.** Every criterion held:
+
+| Criterion | Published (PR #3) | This replay |
+| --- | --- | --- |
+| Allocation, dogs (development / validation / test) | 2 / 3 / 12 | 2 / 3 / 12 |
+| Allocation, Pant references | 141 / 296 / 857 | 141 / 296 / 857 |
+| Test matches, 2–8 kHz band | 17 of 857 | 17 of 857 |
+| Test matches, broadband | 12 of 857 | 12 of 857 |
+| Mean paired F1 gain (band − broadband), 12 dogs | +0.000227 | +0.000227 |
+| Descriptive 95 % interval, 10,000 date resamples | −0.001752 to +0.003213 | −0.001752 to +0.003213 |
+| Parent verdict | inconclusive | inconclusive |
+
+Test results, pooled over 22 sessions of 12 dogs on 7 dates. Mean dog F1 weights dogs equally.
+
+| Condition | Rule | TP | FP | FN | Precision | Recall | F1 | Mean dog F1 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Primary | Broadband | 12 | 4,465 | 845 | 0.002680 | 0.014002 | 0.004499 | 0.003757 |
+| Primary | 2–8 kHz | 17 | 5,331 | 840 | 0.003179 | 0.019837 | 0.005479 | 0.003985 |
+| Half-session shift | Broadband | 11 | 4,466 | 846 | 0.002457 | 0.012835 | 0.004124 | 0.003873 |
+| Half-session shift | 2–8 kHz | 6 | 5,343 | 851 | 0.001122 | 0.007001 | 0.001934 | 0.001476 |
+| Human overlap removed | Broadband | 11 | 3,867 | 741 | 0.002837 | 0.014628 | 0.004752 | 0.004310 |
+| Human overlap removed | 2–8 kHz | 16 | 4,679 | 736 | 0.003408 | 0.021277 | 0.005875 | 0.004521 |
+
+- **Decision rule (parent):** the interval spans 0. The gain after human exclusion was +0.000211.
+  Dropping the largest date gave +0.000792. Dropping the two dogs tied for most references (122
+  each) together gave −0.000349, so the gain criteria fail. Band mean F1 (0.003985) was above its
+  shifted control (0.001476). Verdict: inconclusive.
+- **Per dog:** the band rule had higher F1 for 3 dogs, equal for 5 (all with zero matches under both
+  rules) and lower for 4. One dog accounted for 9 of the 17 band matches. All 12 anonymous dog rows
+  are in the [JSON](2026-12-22-d01-blind-replay.json).
+- **Admission:** 30 sessions, 17 dogs, 11 dates, all 48 kHz. There were no duplicate rows, no
+  out-of-bounds times and no repeated decoded audio. The reuse screen flagged 0 of the pairs among
+  7,361 envelope windows. All 22 test sessions used one microphone type. The development and
+  validation sessions used both types.
+- **Recount:** the SciPy Hopcroft–Karp and the plain augmenting-path counts agreed on all 180
+  session × rule × condition counts.
+- **Development and validation (integrity only, nothing chosen):** band 0 of 141 and 2 of 296,
+  broadband 0 of 141 and 7 of 296.
+
+### Post-scoring diff against the parent (exploratory)
+
+I read `experiments/d01/result.json` and the parent's result section only after the commit above.
+Every published test number matches to six decimals: pooled counts and ratios in all six
+conditions, mean dog F1, the interval, the human-exclusion gain (+0.000211, 105 references
+and 599 / 653 proposals removed, which agree with my counts) and the largest-date omission.
+The sorted per-dog TP and F1 also match, as do the 7,361 screen windows. The only difference is
+how **ties** in the largest-dog omission are handled. The parent's code drops each tied dog
+separately ("Include each tied maximum as a separate omission", `experiments/d01/score.py`),
+giving −0.000317 and +0.000248. My reading of "(all ties)" drops both together, giving −0.000349.
+My per-dog values reproduce the parent's two figures when dropped one at a time. Under either
+reading, at least one omission is negative, so the decision does not change. The parent's
+text does not settle this point. Its other choices (rounding, tie order, band edges, bridging
+order, padding, draw layout) produced identical numbers, so my readings of them agreed.
+
+### Controls and remaining confounds
+
+The half-session shift lowered band F1 (0.0040 to 0.0015) but not broadband (0.0038 to 0.0039).
+That is one timing check, not a chance distribution. Human overlap removal barely moved the
+gain. Handling, movement and equipment noise remain uncontrolled, as in the parent. With
+recall below 2.2 % for both rules, neither rule detects pant boundaries usefully.
+
+### Limits
+
+- This is the same computation on the same recordings and annotations. It shows that PR #3's
+  numbers follow from its written plan. It does not test whether energy rules find pants on
+  other dogs, rooms or microphones, and it does not validate the annotations.
+- The replay was blind to the parent's code and result files. It was not blind to the headline
+  numbers: the editor's spec stated the published match counts and the PR title stated the
+  verdict before I wrote the code. The code was committed before the single scoring pass. There
+  was no second pass.
+- Both implementations may share a misreading of the same text. Where the text was ambiguous
+  (ties in the omission), the implementations differed.
+- Same accountable contributor, different agent (Codex then Claude Code). This is not an
+  independent person.
+
+### Next discriminating test
+
+The computation is now settled, so another replay on these recordings adds nothing. The next
+test that could change D01's conclusion is the parent's: on fresh, authorized play sessions,
+compare the two rules at the same 100 ms tolerance with **equal numbers of proposed events per
+session**, fixed before scoring. That tests whether the band rule's few extra matches persist
+without its larger proposal count (5,348 versus 4,477 here).
+
+### Reproduce
+
+Check the release terms first and keep the downloads outside Git.
+
+```sh
+set -eu
+work=$(mktemp -d)
+base=https://zenodo.org/api/records/23806945/files
+for name in 07%20Readme.txt 05%20Metadata.csv 04%20Annotations.zip 03%20Play%20session%20recordings.zip
+do
+  curl -fsSL "$base/$name/content" -o "$work/${name%%\%*}"
+done
+python3.13 -m venv "$work/env"
+"$work/env/bin/python" -m pip install -r experiments/d01_blind_replay_requirements.txt
+"$work/env/bin/python" -m unittest tests.test_d01_blind_replay -v
+"$work/env/bin/python" -I experiments/d01_blind_replay.py "$work/03" "$work/04" "$work/05" "$work/07" --out "$work/replay.json"
+```
+
+The script checks all four MD5 values and stops on a mismatch or failed admission. The output
+should equal [the committed JSON](2026-12-22-d01-blind-replay.json) except `cpu_seconds`. The
+11 synthetic tests check the software only. The end-to-end test needs SoundFile. The blinding
+extract is reproduced by the `awk` command in the plan, at the base commit.
+
+### Sources and permission
+
+S02: Laura V. Cuaya, Paula Pérez-Fraga, Raúl Hernández-Pérez, Louisa Pillwax, Ines Waldecker,
+Csenge Reisinger, Tamás Faragó, Sasha Winkler, Ludwig Huber and Claus Lamm, *Dog play pant: An
+annotated dataset of dog vocalizations during dog-human social play*, Zenodo,
+[10.5281/zenodo.23806945](https://doi.org/10.5281/zenodo.23806945), release of 2026-10-30
+([dataset paper](https://www.nature.com/articles/s41597-026-09095-x)). Collection was at the
+BARKS Lab, Eötvös Loránd University. Louisa Pillwax, Csenge Reisinger and Liene Kruskopa
+annotated, and Paula Pérez-Fraga reviewed. The terms are
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), and the readme reports caregiver
+consent for sharing and reuse. That permits this analysis and adaptation with credit and a notice
+of changes. **Subset:** files 03, 04 (SecondLayer tables only), 05 and 07, all 30 sessions.
+**Actions:** read locally from the archives, channels averaged, audio reduced to frame energies
+and RMS envelopes in memory, proposals matched to the reviewed intervals. Nothing was fitted,
+stored or redistributed. **Published:** only aggregate counts, scores, intervals and anonymous
+per-dog rows numbered by reference count, plus original code. **Not published:** audio, file
+names, dog codes or names, dates, features, proposals or per-event matches. No video was used.
+No other external input was used. The parent record and code (PR #3) are project material.
+No gap.
+
 ## Handoffs and track record
 
-- Track ID, parent contribution, exact plan commit, and verified PR: D01; parent PR #3; plan
-  commit and PR added after publication.
+- Track ID, parent contribution, exact plan commit, and verified PR: D01; parent
+  [PR #3](https://github.com/lazarevtill/pets2human/pull/3); plan commit
+  `8b8e493c0f0f73db0f6f88fac79eb8ce8f843f27905604e576010d13f46e81c8`; this
+  [PR #61](https://github.com/lazarevtill/pets2human/pull/61).
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill as
-  owner, data steward and analyst; checker pending.
-- Output from each role and unresolved responsibility: plan only.
-- Independent replay or self-check: this is itself a blind replay of PR #3 on the same
-  recordings by a different agent; no fresh-data replication.
-- Links to contribution log, source-use row and proposed discovery impact: added with the result.
+  owner, data steward and analyst; checker pending. One agent filled the first three roles in sequence.
+- Output from each role and unresolved responsibility: the steward verified the four MD5 values,
+  rights and admission (in the script). The analyst wrote the code from the extracted plan,
+  committed it, scored once and then diffed against the parent. Unresolved: a checker outside
+  this agent, and the parent's next test on fresh sessions.
+- Independent replay or self-check: this is a blind re-implementation of PR #3 on the same
+  recordings by a different agent, with the same accountable contributor. It reproduced every
+  published number. The two-matcher recount inside it is a self-check. There is no fresh-data
+  replication.
+- Links to contribution log, source-use row and proposed discovery impact: [LOG.md](../../LOG.md#contributions),
+  [SOURCES.md use log](../../SOURCES.md#use-log), [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md):
+  no discovery changed. PR #3's computation is confirmed, and its inconclusive verdict stands.
