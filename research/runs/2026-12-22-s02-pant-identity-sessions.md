@@ -1,12 +1,14 @@
 # Run: do dogs keep a recognizable play pant across same-day sessions, beyond background?
 
-- Status: **proposed** (frozen plan; nothing scored)
+- Status: **supported within scope (same day)**, with a weak check against recording day (plan frozen in `876be69`,
+  harness `979d616`, scored once)
 - Species and scope: dogs; S02 only; young dogs in play with a person in one laboratory, each dog
   recorded on a single day
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
   (Opus 5.5) is data steward and analyst; checker pending
 - Date: 2026-12-22. Runtime: Python 3.13 with numpy, scipy and soundfile
-- Command (once the harness exists): `python -I -m experiments.s02_pant_identity DATA_DIR`
+- Command: `python -I experiments/s02_pant_identity.py DATA_DIR` (Python 3.13.13, numpy 2.2.6, scipy 1.15.3,
+  soundfile 0.13.1, as pinned in [experiments/d01/requirements.txt](../../experiments/d01/requirements.txt))
 
 ## Question
 
@@ -169,8 +171,125 @@ score. Results go to a payload-free JSON next to this record.
 - Size, age and sex differ between dogs and are part of what "recognizable" would mean here.
 - Recognizable to this method does not mean recognizable to dogs or people.
 
+
+## Results
+
+Scored once on 2026-12-22 from the committed harness `979d616`, in about 75 s with one process.
+[Aggregate output](2026-12-22-s02-pant-identity-sessions.json). Everything above this heading is the
+frozen plan; only the status and command lines changed. No post hoc analysis was run.
+
+**Counts.** 10 dogs with two or more sessions; all 10 eligible; 45 pairs. Their sessions hold 823
+reviewed pants; 23 shorter than 0.2 s were dropped, leaving 800 events: 287 in session 1 and 513 in
+later sessions. Every event found a clean 0.5 s background window; no session needed the 0.3 s
+fallback. The 800 events use 403 distinct background windows. Session-1 events per dog range
+from 5 to 63, later events from 12 to 108.
+
+**Verdict under the frozen rule: supported within scope (same day).** The Δ interval lies above 0,
+p(Δ) = 0.024, and the 4 same-date pairs scored 0.534 on the vocal arm, above 0.5.
+
+| Pairwise accuracy, chance 0.50 | Estimate | 95% interval (dogs resampled) | One-sided p (profiles permuted) |
+| --- | --- | --- | --- |
+| **Vocal (pant)** | 0.693 | 0.619 to 0.776 | 0.0001 (the smallest possible) |
+| Background | 0.582 | 0.471 to 0.687 | 0.052 |
+| **Vocal minus background (Δ)** | **0.110** | **0.026 to 0.199** | **0.024** |
+
+| Also reported (cannot change the verdict) | Pairs | Vocal | Background | Δ |
+| --- | --- | --- | --- | --- |
+| 1. Same-date pairs: day cannot tell these dogs apart | 4 | 0.534 | 0.442 | 0.092 |
+| 2. Different-date pairs | 41 | 0.708 | 0.596 | 0.112 |
+| 4. Without the dog on the other microphone | 36 | 0.659 | 0.536 | 0.122 |
+
+3. **No human overlap:** 474 of 513 test events have no reviewed human sound in their pant window.
+   On those, vocal pairwise accuracy is 0.706 (all 10 dogs, 45 pairs), so annotated human voice does
+   not carry the result.
+5. **Naming one dog of ten**, balanced accuracy, chance 0.10: vocal 0.307, background 0.170.
+
+### How to read it
+
+- The background alone almost identifies the dogs (0.58, p = 0.052). Each dog was recorded on its
+  own day in a play room, so day, room setup and session acoustics are expected to differ by dog.
+  The pant beats that background by 0.11, which is the planned evidence for a dog-specific pant.
+- **The guard against recording day is weak.** Most of the signal comes from the 41 pairs of dogs
+  recorded on different dates (vocal 0.71, background 0.60). The 4 pairs that share a date come from
+  only 2 dates. Their vocal 0.534 passes the planned bar of 0.5 by a small margin, with no interval,
+  and each pair carries a quarter of it. On this check alone, identity and day cannot be told apart.
+- Pairwise matching is the easier task. Naming one dog of ten from a later session works 31% of the
+  time, against 10% by chance and 17% from the background.
+- The dog recorded on a different microphone is not the source: without it, Δ is 0.122.
+
+### Rivals after scoring (post hoc reading of the planned checks)
+
+| Rival | What it predicts | What happened |
+| --- | --- | --- |
+| Recording day or room setup | Δ near 0; same-date vocal near 0.5 | Δ 0.11 overall; same-date vocal 0.53 on 4 pairs. Weakened, not excluded |
+| Another microphone for one dog | Effect gone without that dog | Held: Δ 0.12 on 36 pairs |
+| Annotated human voice inside the pant window | Effect gone without overlapping events | Held: vocal 0.71 on 474 events |
+| Something dog-specific that only colors loud sound (distance to the microphone, a collar, movement noise) | Same as identity | Not tested; the background window does not contain loud dog sound |
+| Size, age or sex | Same as identity | Not separated; these are part of what makes a dog recognizable here |
+
+## Conclusion
+
+In S02, ten young dogs' play pants matched their own first-session profile in later sessions of the
+same day better than chance (pairwise accuracy 0.69) and better than background audio from the same
+sessions (difference 0.11, 0.03 to 0.20, p = 0.024). The guard against recording-day effects rests
+on 4 pairs from 2 dates and passed only narrowly (0.53).
+
+This does not show that pants stay recognizable across days, that the cue is the voice rather than a
+dog's distance to the microphone or other loud dog-specific sound, or that dogs or people use it.
+It says nothing about what a pant means.
+
+**For the translator:** together with [T-9](2026-12-21-cat-identity-one-household.md) for cats, a
+model that reads dog play sounds must expect the dog itself to shape the sound. Evaluations must hold
+out dogs, as [T-6](2026-12-21-dogspeak-split-inflation.md) already showed for DogSpeak, and per-dog
+calibration becomes a hypothesis to test across days.
+
+## Next test
+
+The same frozen harness on play recordings where each dog is recorded on at least two days and at
+least four dogs share each day, so that dog and day are crossed. Identity predicts a same-date vocal
+accuracy above the same-date background, with a dog-resampling interval above 0, and matches across
+days. No such permitted recordings are known ([dog source audit](2026-12-21-dog-source-audit.md)).
+
+## Reproduce
+
+```sh
+# DATA_DIR holds 03, 04 and 05 of Zenodo 10.5281/zenodo.23806945 under those short names (MD5 above)
+python -I experiments/s02_pant_identity.py DATA_DIR > result.json
+python -m unittest tests.test_s02_pant_identity   # synthetic checks; skip without numpy
+```
+
+The harness checks the three MD5 values before reading and uses fixed seeds, so the same inputs and
+packages should print the [published JSON](2026-12-22-s02-pant-identity-sessions.json). It was run once;
+no rerun has confirmed this.
+
+## Sources and permission
+
+S02, "Dog play pant: An annotated dataset of dog vocalizations during dog-human social play" by Laura
+V. Cuaya, Paula Pérez-Fraga, Raúl Hernández-Pérez, Louisa Pillwax, Ines Waldecker, Csenge Reisinger,
+Tamás Faragó, Sasha Winkler, Ludwig Huber and Claus Lamm, Zenodo
+[10.5281/zenodo.23806945](https://doi.org/10.5281/zenodo.23806945), release of 2026-10-30, collected at
+BARKS Lab, Eötvös Loránd University; annotation by Louisa Pillwax, Csenge Reisinger and Liene
+Kruskopa, review by Paula Pérez-Fraga; [data paper](https://www.nature.com/articles/s41597-026-09095-x).
+License [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), which permits analysis and adaptation
+with credit and a notice of changes; the record reports caregiver consent for sharing and reuse.
+Subset: files 03, 04 and 05 (MD5 above); the audio, reviewed and first-pass annotations and metadata of
+the 10 dogs with two or more sessions (23 sessions). Actions: local decoding, channel averaging,
+resampling, cutting pant and background windows, cepstral summaries, scaling, profile distances and
+aggregate statistics. Published: code, counts, accuracies, intervals and p-values only. Not published:
+audio, file names, dog codes or names, dates, features, distances or per-event outputs; the local copies
+stay outside Git. No other external material was used. No gap remains for this use.
+
 ## Handoffs and track record
 
-- Track ID: [NEW], renamed to the PR number once assigned. Parent: T-9 (cat identity), method only.
-- Track owner: @lazarevtill. Data steward and analyst: Claude Code (Opus 5.5), one agent in both
-  roles. Checker: pending.
+- Track ID: T-40 (opened as [NEW]). Parent: [T-9](2026-12-21-cat-identity-one-household.md), method
+  only. Plan commit `876be69`, harness `979d616`.
+  [PR #40](https://github.com/lazarevtill/pets2human/pull/40).
+- Track owner: @lazarevtill. Data steward and analyst: Claude Code (Opus 5.5) for @lazarevtill, one
+  agent in both roles. Checker: pending.
+- Output: frozen plan, harness with synthetic checks, one score, this record. Unresolved: no
+  independent replay yet; no human has checked the audio or the code; no replication on new dogs.
+- Self-check: the synthetic tests plant a voice, a shared dog signature in both arms and nothing; the
+  rule finds the first, rejects the second and stays near chance on the third. This is not a replay of
+  the result.
+- Records: [log](../../LOG.md), [sources](../../SOURCES.md), [discovery review](../../DISCOVERY_REVIEWS.md),
+  [proposed finding](../../discoveries/README.md).
