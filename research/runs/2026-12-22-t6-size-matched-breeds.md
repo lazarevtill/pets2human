@@ -1,0 +1,121 @@
+# Run: DogSpeak · can husky and pitbull, two breeds of similar size, be told apart on unheard dogs?
+
+- Status: **proposed**. Plan frozen in this commit; nothing scored, no model fitted for this question.
+- Species and scope: dogs; DogSpeak only; breed and sex are dataset metadata, not situation, meaning or intent
+- Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5) acts
+  as track owner, data steward and analyst
+- Repository commit, runtime version, date, command: base `49cad9a`, Python 3.13 (numpy 2.3.5,
+  scikit-learn 1.7.2), 2026-12-22. Command fixed with the code, before scoring
+- Dataset source, pinned version and permitted use: S01 [DogSpeak](https://huggingface.co/datasets/ArlingtonCL2/DogSpeak_Dataset),
+  revision `34c9047dcff6744700ce772d6acb313884ba8b14`, `metadata.csv` SHA-256
+  `558bcba08d3fd4f21a89a1e7e8be2937637a5826cf59b37886c914453bb6ef05`,
+  [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); local, non-commercial analysis and
+  training under the [S01 reuse decision](../../SOURCES.md#s01-dogspeak-reuse)
+- Creator, collection and annotation credits: Lekhak, Wang, Dang and Zhu (S01; paper S12,
+  [doi:10.1145/3746027.3758298](https://doi.org/10.1145/3746027.3758298)). The clips were cut from YouTube and
+  TikTok channels; **the published sources do not document permission from the video owners**
+- Labels and meaning: breed and sex per dog, as the release states them. One dog is one channel
+
+## Plan, frozen before any model was fitted
+
+**Question.** [T-6](2026-12-21-dogspeak-split-inflation.md) found breed above chance on unheard
+DogSpeak dogs and named body size as the strongest surviving rival. If held-out "breed" is only
+size, two breeds of similar size should not separate on unheard dogs, while two breeds of very
+different size should. Can husky and pitbull be told apart on dogs the model has never heard?
+
+**Claim under test (size-only).** T-6's held-out breed signal is body size. Prediction: husky vs
+pitbull falls to chance; chihuahua vs German shepherd stays well above it.
+
+**Size facts, recorded before scoring.** Breed standards only; individual dogs' weights are unknown.
+
+| Breed (DogSpeak label) | Standard and weight range | Source |
+| --- | --- | --- |
+| Husky | Siberian Husky. AKC: dogs 45–60 lb, bitches 35–50 lb. FCI No. 270: dogs 20.5–28 kg, females 15.5–23 kg | [AKC standard](https://images.akc.org/pdf/breeds/standards/SiberianHusky.pdf), [FCI standard](https://www.fci.be/Nomenclature/Standards/270g05-en.pdf) |
+| Pitbull | Neither AKC nor FCI recognizes a "pit bull" or the American Pit Bull Terrier. UKC American Pit Bull Terrier: males 35–60 lb, females 30–50 lb. The AKC and FCI American Staffordshire Terrier standards give height only (about 18–19 in males, 17–18 in females), no weight | [UKC standard](https://www.ukcdogs.com/american-pit-bull-terrier), [AKC AmStaff](https://images.akc.org/pdf/breeds/standards/AmericanStaffordshireTerrier.pdf), [FCI No. 286](https://www.fci.be/Nomenclature/Standards/286g03-en.pdf) |
+| Chihuahua | AKC: not to exceed 6 lb. FCI No. 218: 1–3 kg | [AKC standard](https://images.akc.org/pdf/breeds/standards/Chihuahua.pdf), [FCI standard](https://www.fci.be/Nomenclature/Standards/218g09-en.pdf) |
+| German shepherd | FCI No. 166: males 30–40 kg, females 22–32 kg. The AKC standard gives height only (males 24–26 in, bitches 22–24 in) | [FCI standard](https://www.fci.be/Nomenclature/Standards/166g01-en.pdf), [AKC standard](https://images.akc.org/pdf/breeds/standards/GermanShepherdDog.pdf) |
+
+The husky (15.5–28 kg, FCI) and pitbull (13.6–27.2 kg, UKC) ranges overlap almost entirely;
+chihuahua (at most 3 kg) and German shepherd (22–40 kg) differ about tenfold. Read on 2026-12-22; weights are quoted as facts, nothing else is reused. The
+standard says what a breed should weigh, not what these dogs weigh; "pitbull" in DogSpeak is a lay label.
+
+**Eligibility.** T-6's 2,520-clip sample, unchanged: dogs with at least 20 usable clips, 20 clips per
+dog, selected by `experiments/dogspeak_split_audit.py` (`admit`), which checks the clips against the
+pinned digests. Of those, the four breeds above: chihuahua 9 female / 11 male, German shepherd 9 / 17,
+husky 16 / 8, pitbull 13 / 12.
+
+**Subsample.** Each of the four breeds is cut to 20 dogs, so both pairs have 40 dogs and 800 clips.
+One generator, seed 20261221, breeds in alphabetical order. Within a breed: 10 dogs per sex, or all dogs
+of a sex with fewer than 10 and the rest from the other. Planned: chihuahua 9 F / 11 M, German shepherd
+9 / 11, husky 12 / 8, pitbull 10 / 10.
+
+**Pairs.** Matched: husky vs pitbull. Mismatched (positive control for size): chihuahua vs German shepherd.
+
+**Features and model.** T-6's 41 features (mean and SD of 20 mel cepstra, log duration), its
+standardization and its logistic regression (L2, C = 1, balanced class weights), now binary.
+Nothing is tuned, so there is no validation set.
+
+**Split.** Dogs held out, 5 folds of 8 dogs, balanced over the four breed and sex cells (T-6's
+`dog_folds`). 20 fold draws, seeds 20261221 to 20261240. Each clip is scored once per draw.
+
+**Primary metric.** Dog-level AUC: each dog's score is the mean held-out probability of its 20 clips;
+AUC over the pair's 40 dogs; mean over the 20 draws.
+
+**Interval.** 95% percentile interval from 10,000 resamples of dogs within breed, predictions fixed;
+each resample recomputes the 20-draw mean with the same resampled dogs in every draw.
+
+**Null.** 1,000 whole-dog shuffles of the breed label within sex, for each pair. Each shuffle is
+scored on one fold draw of its own (not 20), to fit a 15-minute, two-process budget on a shared machine.
+A single-draw score varies more than the 20-draw mean, so this p-value is conservative.
+p = (1 + shuffles ≥ observed) / 1,001.
+
+**Decision rule** (all three numbers come from the matched pair unless stated)
+
+- *Size-only contradicted:* the matched interval's lower end is above 0.55 **and** p < 0.05.
+- *Size-only supported:* the matched interval contains 0.5 **and** its upper end is below 0.6,
+  **while** the mismatched interval's lower end is above 0.6.
+- *Inconclusive:* anything else, including a mismatched pair that fails the positive control.
+
+**Falsifier of the size-only claim:** the first branch. Channel style is still confounded, so a
+contradiction shows something other than size separates these breeds' recordings, not that it is the voice.
+
+**Also reported; cannot change the verdict**
+
+1. Clip-level AUC per pair (mean and range over the 20 draws).
+2. Mismatched minus matched dog AUC, with an interval from the same, independent dog resamples.
+3. Dog AUC range over the 20 fold draws, and the null's mean and 95% range.
+4. All eligible dogs of the four breeds, no subsample (husky 24 vs pitbull 25; chihuahua 20 vs
+   German shepherd 26): dog AUC over the same 20 draws with its dog interval, no null.
+
+**Rival explanations a contradiction would not exclude**
+
+- Channel style: rooms, microphones, platform or editing shared by channels of one breed.
+- Call-type mix: huskies are often filmed howling or "talking"; a different repertoire, not a different voice.
+- Age, coat or individual size within the label; "pitbull" may include mixes and related breeds.
+- Wrong labels: T-6's release audit found one sound filed under 8 dogs of all 5 breeds.
+
+**Data already inspected (honest list)**
+
+- T-6's published results, including its five-class held-out confusion matrix: husky clips predicted
+  pitbull 85.8 times per draw, pitbull clips predicted husky 84.8 times. Restricted to those two columns,
+  husky clips were called husky 74% of the time and pitbull clips pitbull 69%; chihuahua and German shepherd
+  clips scored 76% and 78% in the same reading. This already hints at clip-level separation in both pairs.
+  It is a five-class model on 126 dogs, not this binary test.
+- T-6's earlier descriptive checks (duration, level, file number by breed).
+- The eligibility counts by breed and sex above, recomputed on 2026-12-22 with T-6's `audit` step: 126
+  dogs, 2,520 clips, same counts as T-6.
+- Fit timing on synthetic data only. No model was fitted on DogSpeak for this question.
+
+**Stop rule and budget.** One scoring run, at most 2 processes and about 15 minutes. No retuning, no
+second subsample, no change of pairs after scoring. If the run fails for a technical reason, fix the
+code without looking at scores and rerun once; report that. Anything decided after scoring is labelled
+exploratory.
+
+**Privacy.** Only aggregate counts, scores and intervals are published. No audio, file name, dog ID,
+feature, prediction or model.
+
+## Handoffs and track record
+
+- Track T-6, parent [PR #6](https://github.com/lazarevtill/pets2human/pull/6); plan commit: this commit
+- Owner @lazarevtill. Track owner, data steward and analyst: Claude Code (Opus 5.5) for @lazarevtill.
+  Checker pending
