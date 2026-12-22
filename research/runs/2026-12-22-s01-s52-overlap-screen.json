@@ -188,7 +188,7 @@
   "cpu_seconds": 81.9
  },
  "exploratory_after_scoring": {
-  "note": "Not part of the frozen rule; computed after the verdict was known.",
+  "note": "Not part of the frozen rule; computed after the verdict was known. The two run_at_least_k blocks are arithmetic on frozen fields (cumulative run histograms; summed shuffles / 1,000), checked by tests/test_s01_s52_overlap.py.",
   "flaggable_run_same_breed_barkseq": {
    "pairs": 3279,
    "pairs_too_short_to_flag": 732,
@@ -268,6 +268,34 @@
     "shuffle_expected_tests": 3.8,
     "observed_tests": 26
    }
+  },
+  "per_test_null_check_added_2026_12_22_cleanup": {
+   "note": "The plan's per-test validity check, which the scored harness replaced with a sum over tests. Run after scoring by experiments/s01_s52_overlap_nullcheck.py on the same seeded shuffles; SE = sqrt(bound * (1 - bound) / 1000); not part of the verdict.",
+   "k": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "tests": 3279,
+   "tests_with_tail_above_bound_plus_3se": [
+    0,
+    0,
+    1,
+    6,
+    18,
+    18
+   ],
+   "expected_if_bound_exact": [
+    0.0,
+    0.5,
+    3.3,
+    11.2,
+    25.6,
+    30.6
+   ]
   }
  }
 }

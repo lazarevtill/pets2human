@@ -5,10 +5,12 @@
 - Species and scope: dogs; DogSpeak (S01) and the Canine Age Transition Vocalization Dataset (S52,
   "CATVD"); metadata and file sizes only, no audio. Breed is dataset metadata, not situation or intent
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5)
-  acts as track owner, data steward and analyst; independent checker not yet assigned
+  acts as track owner, data steward and analyst; independent checker not yet assigned (after scoring, a
+  second Claude agent checked the head, not blind; see [Handoffs](#handoffs-and-track-record))
 - Date: 2026-12-22. Runtime: Python 3.13, NumPy and the standard library
 - Command (fixed before scoring): `python -I -m experiments.s01_s52_overlap S01_DIR S52_DIR` from the repository root
-  (it cannot import the repository under `-I`; the run used `python -I experiments/s01_s52_overlap.py`, see [Deviations](#deviations))
+  (note added with the results, after scoring: it cannot import the repository under `-I`; the run used
+  `python -I experiments/s01_s52_overlap.py`, see [Deviations](#deviations))
 
 ## Question
 
@@ -181,30 +183,43 @@ flagged test. All numbers are in the [JSON record](2026-12-22-s01-s52-overlap-sc
 
 - *Monte Carlo null.* Five tests had the floor p of 1/1,001 because none of the 1,000 shuffles reached
   their run. As the deviation note predicted, Bonferroni over 3,279 tests cannot take such a p below 1.
-- *Null bound validity.* For k = 1 to 6, the shuffles that reached a run of k, summed over tests, never
-  exceeded the bound's expected count. Examples: k = 5, 53,404 against 78,812; k = 6, 3,765 against 5,669.
-- *Different-breed control.* These pairs should share no recordings if breed labels agree. They had runs
-  of 6 or more at the same rate as same-breed pairs, and their longest run (9) was longer.
+- *Null bound validity, summed.* The harness ran this version, not the plan's per-test count (see
+  [Deviation 4](#deviations)). For k = 1 to 6, the shuffles that reached a run of k, summed over tests,
+  never exceeded the summed bound. Examples: k = 5, 53,404 against 78,812; k = 6, 3,765 against 5,669.
+- *Null bound validity, per test, as the plan froze it (added after scoring, 2026-12-22 cleanup).* On the
+  same seeded shuffles, the tests whose Monte Carlo tail exceeds the bound by more than three standard
+  errors (sqrt(bound × (1 − bound) / 1,000)) number 0, 0, 1, 6, 18 and 18 of 3,279 for k = 1 to 6. Shuffle
+  noise alone would give about 0, 0.5, 3.3, 11.2, 25.6 and 30.6 if the bound were exact, so neither version
+  shows the bound below the shuffles. Neither enters the verdict.
+- *Different-breed control.* These pairs should share no recordings if breed labels agree. Their observed
+  rate of runs of 6 or more was similar to that of same-breed pairs (0.88% against 0.79%), and their
+  longest run (9) was longer.
 - *Order check.* Within a barkseq, bark-unit numbers follow start times in 97.0% of consecutive steps.
   Nothing in either release shows whether barkseq numbers or DogSpeak file numbers follow recording time.
 
 **Exploratory, after the verdict was known** (not part of the rule; numbers in the JSON record):
 
-- *More long runs than shuffles, equally in both families.* Same-breed tests with a run of 6 or more:
-  26 observed, 3.8 expected under the shuffles. With a run of 5 or more: 163 against 53.4. With 4 or
-  more: 629 against 427. The different-breed pairs show the same excess at the same rates. The likeliest
-  explanation is order structure that both releases have, such as neighbouring clips of similar length.
-  Shared same-breed recordings would not explain it. So the shuffle null understates chance runs. Nothing
-  was flagged, so the verdict does not change, but a positive result would have had to beat this control.
+- *More long runs than shuffles in same-breed pairs, and similar observed rates between breeds.*
+  Same-breed tests with a run of 6 or more: 26 observed, 3.8 expected under the shuffles. With a run of 5
+  or more: 163 against 53.4. With 4 or more: 629 against 427. Shuffle expectations were computed only for
+  same-breed pairs. Different-breed pairs show similar observed rates (6 or more: 0.88% against 0.79%;
+  5 or more: 4.4% against 5.0%), so the excess is not breed-specific, but its size in that family is not
+  known. A likely explanation is order structure that both releases have, such as neighbouring clips of
+  similar length; shared same-breed recordings would not explain similar rates between breeds. So the
+  shuffle null understates chance runs. Nothing was flagged, so the verdict does not change, but a
+  positive result would have had to beat this control. These two blocks of the JSON are arithmetic on
+  frozen fields (cumulative run histograms, and summed shuffles divided by 1,000); a unit test checks them.
 - *Reach.* [`s01_s52_overlap_reach.py`](../../experiments/s01_s52_overlap_reach.py) asks how long a shared
   ordered stretch must be to be flagged under the frozen bound. In 2,471 of 3,279 same-breed pairs, a
   stretch of 10 barkseqs would have been flagged; among the flaggable pairs, the longest needed was 15.
   732 pairs could not be flagged at any length, 730 of them because one dog has fewer than 10 clips or barkseqs.
 
 **What this shows.** No DogSpeak dog shares an ordered stretch of 8 or more barkseq durations with a
-CATVD dog of the same breed. Shorter shared runs (up to 7) occur at the same rate between breeds, which
-fits chance for these sequences. Both releases place nearly all clip lengths on a 256-sample grid (99.5%
-and 99.8%), consistent with a cutting step the two releases share. Bark units are not on that grid.
+CATVD dog of the same breed. Shorter shared runs (up to 7 within breeds, up to 9 between breeds) occur at
+similar observed rates within and between breeds, so they are not breed-specific. Same-breed runs are
+more common than the shuffle null predicts (see the exploratory note), so they do not fit that null. Both
+releases place nearly all clip lengths on a 256-sample grid (99.5% and 99.8%), consistent with a cutting
+step the two releases share. Bark units are not on that grid.
 
 **What it does not show.** It does not show that the releases share no dogs or recordings, and
 the evidence is asymmetric. Overlap would be missed in these cases:
@@ -226,6 +241,14 @@ audio-level check.
 2. *One CATVD sequence.* The frozen grid rule removed the bark-unit sequence. The rule says what happens
    then, so this is reported here, not changed.
 3. *After scoring.* The reach script and the comparisons with shuffles and between families are exploratory.
+4. *Null-validity check, found by the checker after scoring (2026-12-22).* The plan froze a per-test count:
+   tests (k = 1 to 6) where the Monte Carlo tail exceeds the bound by more than three standard errors. The
+   scored harness instead summed shuffle hits and bounds over tests, and the first records said only that
+   "the null bound held". The per-test count was added after scoring by
+   [`s01_s52_overlap_nullcheck.py`](../../experiments/s01_s52_overlap_nullcheck.py), which replays the same
+   seeded shuffles and asserts that their sums match the committed JSON. The plan names no standard error;
+   the script uses the one an exact bound implies. Both results are under Controls and checks. Neither
+   enters the verdict, which did not change.
 
 ### Reproduce
 
@@ -238,6 +261,7 @@ mkdir S52_DIR && curl -L -o S52_DIR/barkunit_metadata.tsv \
 shasum -a 256 S52_DIR/barkunit_metadata.tsv   # 5ca7ff2e0f88a7b4de5c6c6703526a5cdea46b4bdac115520517bfd85a98e4bb
 python -I experiments/s01_s52_overlap.py S01_DIR S52_DIR PRIVATE_DIR   # frozen screen
 python -I experiments/s01_s52_overlap_reach.py S01_DIR S52_DIR         # exploratory reach
+python -I experiments/s01_s52_overlap_nullcheck.py S01_DIR S52_DIR     # per-test null check, after scoring (needs SciPy)
 python -m unittest tests.test_s01_s52_overlap                          # synthetic checks
 ```
 
@@ -280,13 +304,25 @@ because of order or cutting. No match across the sampled dogs would bound the ov
   and the [T-19 audit](2026-12-21-dog-source-audit.md). Plan commit `a454259`; harness `2f51536`, scored once;
   [PR #67](https://github.com/lazarevtill/pets2human/pull/67)
 - Track owner / data steward / analyst / checker: @lazarevtill is accountable. Claude Code (Opus 5.5) filled
-  the owner, data steward and analyst roles in one session. Checker pending
+  the owner, data steward and analyst roles in one session. Checker: a second Claude agent (Opus 5.5)
+  checked head `e9aefd2` on 2026-12-22, not blind (it read the PR): pass with minor issues
 - Output from each role and unresolved responsibility: steward, source terms, digests, eligibility and
-  privacy; analyst, the harness, one scoring run and the exploratory reach. Unresolved: an independent
-  recount of the longest runs and family-wise p, and the audio-level test, which needs an owner decision
-- Independent replay or self-check: self-check only. Synthetic tests check hashed runs against a direct
-  search, the bound against shuffled frequencies, and the bitmask null against the direct search; a planted
-  30-duration overlap is flagged and random data is not. On the real data, the null bound held for k = 1 to 6.
-  No independent replay
+  privacy; analyst, the harness, one scoring run and the exploratory reach; checker, the replay and recount
+  below. Unresolved: a blind recount by someone who has not read the PR, and the audio-level test, which
+  needs an owner decision
+- Independent replay or self-check: synthetic tests check hashed runs against a direct search, the bound
+  against shuffled frequencies, and the bitmask null against the direct search; a planted 30-duration
+  overlap is flagged and random data is not. On the real data, the summed shuffles stayed under the summed
+  bound for k = 1 to 6. The checker reran the frozen screen at `e9aefd2` (every field matched the committed
+  result except CPU time, 84.0 against 81.9 s) and the reach script (exact match), and wrote its own recount
+  with separate loaders, exact window matching and a pure-Python bound. The recount reproduced the grid
+  shares, both run histograms, the longest runs (7 and 9), the smallest family-wise p (0.79 and 0.065), no
+  flagged test in either family, and the 8-gram counts. It also ran the plan's per-test null check, which
+  the harness had skipped, and found minor wording issues. Fixed in the 2026-12-22 cleanup: Deviation 4 and
+  the per-test check, now reproduced by a committed script; "the same excess at the same rates" and "fits
+  chance" corrected to similar observed rates that are not breed-specific; the T-6 open-track row now links
+  this PR; a unit test reproduces the JSON's two derived exploratory blocks; the plan's invocation note is
+  marked as added after scoring. Not checked: whether scoring happened only once (commit times only), and
+  whether the S52 card still states CC BY-NC-SA 4.0
 - Links: [LOG.md](../../LOG.md) row, [SOURCES.md](../../SOURCES.md#use-log) use row, and [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md)
   (no discovery changed)

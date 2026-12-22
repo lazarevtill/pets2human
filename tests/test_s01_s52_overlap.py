@@ -133,5 +133,26 @@ class OverlapScreenTest(unittest.TestCase):
         self.assertIsNone(reach(np.zeros(50, int), np.zeros(50, int), 1000))
 
 
+class CommittedRecordTest(unittest.TestCase):
+    def test_exploratory_counts_follow_from_the_frozen_result(self):
+        """The two exploratory blocks are arithmetic on frozen fields: cumulative run histograms, and the
+        summed shuffles divided by 1,000."""
+        import json
+        record = json.loads((Path(__file__).parents[1] / "research/runs/2026-12-22-s01-s52-overlap-screen.json").read_text())
+        frozen, explored = record["frozen_result"], record["exploratory_after_scoring"]
+
+        def at_least(family, k):
+            runs = frozen[family]["tests_by_run_10_means_10_plus"]
+            return [sum(v for r, v in runs.items() if int(r) >= k), frozen[family]["tests"]]
+
+        for k, row in explored["tests_with_run_at_least_k_same_vs_different_breed"].items():
+            self.assertEqual(row, {"same_breed": at_least("same_breed", int(k)),
+                                   "different_breed": at_least("different_breed_control", int(k))})
+        for k, row in explored["same_breed_tests_with_run_at_least_k_shuffle_expected_vs_observed"].items():
+            shuffled = frozen["null_check_shuffles_reaching_k_observed_vs_bound"][k][0]
+            self.assertEqual(row, {"shuffle_expected_tests": round(shuffled / 1000, 1),
+                                   "observed_tests": at_least("same_breed", int(k))[0]})
+
+
 if __name__ == "__main__":
     unittest.main()
