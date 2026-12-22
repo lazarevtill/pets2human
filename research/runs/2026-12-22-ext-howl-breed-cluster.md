@@ -1,0 +1,182 @@
+# Run: does the howl-reply link to wolf-likeness survive when breed, not dog, is the unit?
+
+- Status: **proposed** (plan frozen in this commit; nothing scored)
+- Species and scope: dogs as listeners to recorded wolf howls; one published lab playback study,
+  reanalyzed from its public tables. This project plays no sounds to animals.
+- Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
+  (Opus 5.5) acts as track owner, data steward, analyst and first checker. An independent
+  checker agent reviews the PR afterwards.
+- Repository commit, runtime version, date, command: branch from `49cad9a`; Python 3.13 in a
+  private virtual environment with pinned packages (file added with the code); 2026-12-22;
+  command recorded with the results.
+
+> **This is not a blind test of the dogs.** The paper prints the dog-level answer. Nobody has
+> printed the breed-level one, and no outcome values were summarized before this commit
+> (see *Data already inspected*).
+
+## Plan
+
+**Question.** [Lehoczki and coauthors (2023)](https://doi.org/10.1038/s42003-023-04450-9) played
+wolf howls to 68 family dogs of 28 breeds. Their Reply scale (mostly howling, bark-howling, moaning
+and yelping) depended on root distance times age: dogs of breeds genetically closer to the wolf
+replied more, mainly when older (Table S1: estimate 0.042, 95% CI 0.015 to 0.069, t = 3.050;
+LRT χ²(1) = 8.565, p = 0.003). Root distance is one number per breed. The model has a dog
+intercept but no breed term, so it treats 68 dogs as 68 independent root-distance draws.
+13 of the 28 breeds have one dog. When breeds, not dogs, are resampled, does the interaction keep
+its sign and exclude zero?
+
+**Why it matters for the goal.** A translator must know whether a vocal response follows a
+property of the listener's breed or only the particular dogs tested. A breed-level claim resting
+on a few breeds would mislead any model that uses breed as an input.
+
+**Labels and meaning.** The Reply scale is a principal-component score of time percentages of
+coded behaviours during playback: an observed vocal response of the listening dog (recipient
+behaviour). It is not an intent, a message or a translation. The caller is a wolf recording.
+Root distance is breed metadata from a published phylogeny (Parker and coauthors 2017), averaged
+per breed, not measured on the dog. Age, sex and neuter status are owner-reported metadata.
+
+**Competing explanations**
+
+| Explanation | Prediction | Handled by |
+| --- | --- | --- |
+| Closeness to the wolf raises replies in older dogs, across breeds | breed-cluster CI above 0; no single breed reverses it | Primary test |
+| The pattern rests on a few breeds whose dogs happen to be old and vocal | wide breed-cluster CI that includes 0, or a sign flip when one breed is left out | Primary test and leave-one-breed-out |
+| Any assignment of root distances to these breeds would give a similar interaction | breed-level permutation p well above 0.05 | Control 1 |
+| Breed identity, not root distance, carries the effect | interaction shrinks once breed has its own intercept | Secondary 2 |
+| The effect lives only in reply duration, not in whether a dog replies at all | no log-loss gain for root distance in held-out breeds | Secondary 3 |
+| Coding, setting or owner differences by breed | not testable | **Cannot be ruled out**: no tester, date or owner data |
+
+**Source.** Supplementary files of
+[10.1038/s42003-023-04450-9](https://doi.org/10.1038/s42003-023-04450-9), fetched to a local cache
+on 2026-12-22, kept outside Git:
+
+| File | Use | Bytes | SHA-256 |
+| --- | --- | --- | --- |
+| [Supplementary Data 1](https://static-content.springer.com/esm/art%3A10.1038%2Fs42003-023-04450-9/MediaObjects/42003_2023_4450_MOESM3_ESM.csv) (MOESM3, test-phase time percentages) | all analyses | 33,968 | `cb965a52ec3904a21fa98a0a899dc3db940b630872819ad9bc93817aef5ec99a` |
+| [Supplementary Data 2](https://static-content.springer.com/esm/art%3A10.1038%2Fs42003-023-04450-9/MediaObjects/42003_2023_4450_MOESM4_ESM.csv) (MOESM4, event counts) | not used | 10,937 | `c16db906a8ec739628322cd5b80c44787d28b78fd87cd81d71ff0d8785e26405` |
+| [Supplementary Data 3](https://static-content.springer.com/esm/art%3A10.1038%2Fs42003-023-04450-9/MediaObjects/42003_2023_4450_MOESM5_ESM.csv) (MOESM5, habituation stress counts) | not used | 3,069 | `6c5a210acd5b4cfaa556650229076cc963449261b9a102f7692db6dd7e3670ca` |
+| [R notebook](https://static-content.springer.com/esm/art%3A10.1038%2Fs42003-023-04450-9/MediaObjects/42003_2023_4450_MOESM8_ESM.txt) (MOESM8) | read as text, not run | 35,104 | `24c17f8052ac8304559fa411a0fa8ca6d6cbd080351cc2a5a4395be534088d4c` |
+| [Supplementary Information](https://static-content.springer.com/esm/art%3A10.1038%2Fs42003-023-04450-9/MediaObjects/42003_2023_4450_MOESM1_ESM.pdf) (MOESM1, Tables S1 and S4) | reference values | 263,684 | `38830c5416bf2255b3a78f16514a85dd18614c8a0a1518dd6621856ffff88f2d` |
+
+The wolf-howl sound and the videos are not fetched. **Terms:** the article's Rights statement gives
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (checked 2026-12-22), which allows
+analysis and adaptation with credit and a note of changes. The `dog` column holds dogs' names: it
+stays outside Git, and the code replaces it with row numbers in memory. Breed names and root
+distances are printed in the paper's Table S4 and may appear in aggregate output. Public output:
+original code, aggregate numbers and per-breed coefficients only.
+
+**Eligibility.** Rows of MOESM3 with a root distance, as in the notebook's
+`subset(howl, !is.na(root_dist))`. Table S4 implies 68 dogs × 3 playback parts = 204 rows and
+28 breeds. The breed is the `breed` column, lower-cased with spaces trimmed and any text in
+parentheses removed. Stop if breeds and root distances are not one-to-one, or if the counts
+differ from 68 dogs, 204 rows and 28 breeds; report the mismatch.
+
+### Step 1: reference gate
+
+Rebuild the Reply score as the notebook does, then refit the published final model.
+
+1. Take the columns from `Bark` to `Yelp`. Drop `Touch_speaker`, `Other`, `Urinate`, `Defecate`.
+   Sum `Prox_speaker + Prox_door`, `Orient_speaker + Orient_door`, `Growl + Gorwl-howl` and
+   `Whine + Whine-howl`, dropping the parts. Drop `Sit`, `Explore_speaker`, the whine sum, `Bark`
+   and the proximity-to-sound sum. This leaves 18 variables.
+2. Pearson correlations over all 204 rows; principal components; keep 6; oblimin rotation
+   (gamma 0, oblique, gradient projection from the identity); order components by summed squared
+   loadings; flip each so its loadings sum to a positive number. The Reply component is the one on
+   which `Howl` loads most strongly.
+3. Scores: z-scored variables (n − 1 standard deviation) times regression weights.
+   Candidate A: weights = R⁻¹P (pattern loadings P; psych's default `oblique.scores = TRUE`).
+   Candidate B: weights = R⁻¹PΦ (structure loadings). B is tried only if A fails the gate.
+4. `reply_tr = (reply + 1)^-0.25`. Note the negative power: a positive coefficient means
+   **less** replying. `rd_sc` and `age_sc` are z-scores over the 204 rows.
+5. Fit by maximum likelihood: `reply_tr ~ rd_sc + age_sc + sex*neuter + rd_sc:age_sc`, a random
+   intercept per dog and a separate residual variance per playback part (the notebook's
+   `lme(..., weights = varIdent(~1|part), method = "ML")`). Own code, because statsmodels has no
+   per-part residual variance. Wald t from the inverse information of the fixed effects.
+
+**Gate.** Passes if the interaction estimate rounds to 0.042 and its t is within ±0.02 of 3.050.
+Also reported, not gating: log-likelihood against 128.064 and the LRT against 8.565. If neither
+candidate passes, the confirmatory test stops: the run reports the mismatch, and any breed
+analysis on candidate A is labelled exploratory with verdict *inconclusive*.
+
+### Step 2: primary test
+
+- Unit and outcome: one value per dog, the mean of `reply_tr` over the three parts. With every
+  predictor fixed within dog, the published estimator is ordinary least squares on a weighted
+  mean of the parts, so this is close to it; the full-sample value is reported next to 0.042.
+- Model: OLS of that mean on `rd_sc`, `age_sc`, `rd_sc:age_sc`, `sex`, `neuter`, `sex:neuter`
+  (the published final terms). Scaling stays fixed at the full-sample values in every refit.
+- Statistic: the `rd_sc:age_sc` coefficient. Published direction: positive.
+- **Breed-cluster bootstrap** (primary): 5,000 draws. Each draw samples 28 breeds with replacement
+  and keeps all dogs of each drawn breed, repeats included. 95% percentile interval (numpy
+  default percentile). A draw whose design matrix has rank below 7 is discarded and redrawn; the
+  number discarded is reported.
+- **Baseline: dog bootstrap.** Same model, 5,000 draws of 68 dogs with replacement.
+- **Leave-one-breed-out.** 28 refits, each without one breed. Report every coefficient.
+- Seed: each resampling analysis starts its own `numpy.random.default_rng(20261222)`.
+
+**Falsifier and decision rule (fixed now).** The published interaction *stands under breed
+grouping* if the breed-cluster 95% interval lies entirely above 0 **and** all 28 leave-one-breed-out
+coefficients are above 0. Otherwise it is *not robust to breed grouping*, recorded as
+**contradicted within scope**. That verdict would mean the breed-level evidence does not exclude
+zero (or does not survive one breed's removal); it would not show the effect is absent. An
+interval entirely below 0 would be reported as a reversal.
+
+**Forecast.** The breed interval is at least 1.2 times as wide as the dog interval and more likely
+than not includes 0.
+
+### Planned secondary analyses (reported, not decisive)
+
+1. **Control 1, breed-level permutation.** Shuffle the 28 breed root distances among breeds; each
+   breed keeps its dogs, and dogs keep age, sex and neuter status. 5,000 permutations, own
+   generator with seed 20261222. One-sided p = (1 + count of permuted coefficients ≥ observed) /
+   5,001; two-sided with absolute values.
+2. **Breed intercept.** On the 204 rows, a linear mixed model with random intercepts for breed and
+   for dog within breed (statsmodels `MixedLM`, maximum likelihood, one residual variance), same
+   fixed terms with `reply_tr`. Report the interaction, its standard error and Wald 95% interval,
+   next to the same model without the breed intercept.
+3. **Any reply, held-out breeds.** Dog replied = 1 if `Howl`, `Bark-howl`, `Moan` or `Yelp` is
+   above 0 in any part. Leave-one-breed-out logistic regression (scikit-learn, L2, C = 1, lbfgs,
+   features standardized on the training breeds). Model A: age and sex. Model B: adds root
+   distance and root distance × age (product of the z-scores). Metric: mean out-of-fold log-loss,
+   B minus A (negative favours root distance). 95% interval from 5,000 breed-bootstrap draws of the
+   per-dog out-of-fold loss differences, seed 20261222. Also reported: the label-prior log-loss
+   (training-fold reply rate). If fewer than 5 dogs fall in either class, this is reported as not
+   estimable.
+
+Anything decided after seeing results will be labelled exploratory.
+
+**Split, groups and leakage.** No model is tuned. The "held-out" unit is the breed: the cluster
+bootstrap, the leave-one-breed-out refits and secondary 3 all keep a breed's dogs together. The
+PCA score is computed once on all rows, as published, and held fixed; its uncertainty is not
+propagated (a limit). Duplicate check: count repeated rows and dogs with fewer than 3 parts.
+
+**Budget and stop condition.** Under 10 minutes on 2 threads. Each analysis runs once on the
+eligible rows. No rerun after seeing a score, except to fix a crash, which will be logged.
+
+**Data already inspected before this commit**
+
+- T-19 ([PR #19](https://github.com/lazarevtill/pets2human/pull/19)) read the record and tables to
+  mark its G4 need (the caller is a wolf).
+- Proposal stage: header rows of MOESM3 to MOESM5 and the model formulas in MOESM8.
+- This run, before freezing: the full MOESM8 notebook as text; the first 600 bytes of each CSV during
+  a format check (MOESM3: one dog's row with its behaviour percentages; MOESM4: about eight dogs'
+  first-part vocal counts with age, root distance and pedigree; MOESM5: about twelve dogs' stress
+  counts); the article's Methods and Results on the reply model; Table S1, Table S4 (sex, neuter,
+  age, breed, pedigree and root distance of all 68 dogs, no outcomes) and the pedigree-only result
+  in MOESM1. No PCA was run, no model fitted and no outcome summarized.
+- Planner: Crossref licence and file sizes.
+
+**Independence.** No run or PR in this repository uses this source as data. T-6 asked whether
+breed is audible in DogSpeak; this asks whether a published breed-level behaviour claim survives
+breed clustering in a separate lab sample. No S01, S02, S03 or S30 data.
+
+## Handoffs and track record
+
+- Track ID, parent contribution, exact plan commit, and verified PR: new track; ID and PR added
+  after GitHub assigns the number. Plan commit: this commit.
+- Track owner / data steward / analyst / checker: @lazarevtill accountable; Claude Code (Opus 5.5)
+  in all four roles for this pass, the check being a self-check. An independent checker agent
+  reviews the PR afterwards.
+- Output from each role and unresolved responsibility: pending.
+- Independent replay or self-check: pending.
+- Links to contribution log, source-use row and proposed discovery impact: added with the results.
