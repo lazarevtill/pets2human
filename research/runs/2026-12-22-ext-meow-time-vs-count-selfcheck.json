@@ -1,0 +1,90 @@
+{
+ "counts": {
+  "S11 eligible rows": 93,
+  "dropped: byte duplicate": 3,
+  "dropped: does not decode": 2,
+  "dropped: fewer than 4 complete calls": 54,
+  "dropped: shorter than 10 s": 158,
+  "iNaturalist dropped: licence": 31,
+  "iNaturalist dropped: more than one cat": 27,
+  "iNaturalist observations": 343,
+  "iNaturalist observations excluded: licence": 22,
+  "iNaturalist sounds": 419
+ },
+ "recordings": 237,
+ "uploaders": 149,
+ "self_check_count_and_time_log_effects": [
+  0.06574,
+  -0.0563
+ ],
+ "second_route_count_and_time_log_effects": [
+  0.06574,
+  -0.0563
+ ],
+ "exploratory_bootstrap_correlation_of_the_two_effects": -0.91813,
+ "exploratory_net_percent_over_typical_recording": [
+  0.94877,
+  -4.12068,
+  2.45379
+ ],
+ "exploratory_without_largest_uploader": {
+  "uploaders": 148,
+  "count": 0.06608,
+  "count_ci95": [
+   0.008,
+   0.16207
+  ],
+  "time": -0.05667,
+  "time_ci95": [
+   -0.17963,
+   0.00012
+  ],
+  "failed_resamples": 0,
+  "percent": {
+   "count": [
+    6.83101,
+    0.80323,
+    17.59434
+   ],
+   "time": [
+    -5.50942,
+    -16.44231,
+    0.01206
+   ]
+  }
+ },
+ "exploratory_after_check_calibration_by_planted_size": {
+  "1x margin along count": {
+   "count": 0.025,
+   "inconclusive": 0.93,
+   "neither": 0.045
+  },
+  "1x margin along time": {
+   "inconclusive": 0.945,
+   "neither": 0.03,
+   "time": 0.025
+  },
+  "1.25x margin along count": {
+   "count": 0.58,
+   "inconclusive": 0.42
+  },
+  "1.25x margin along time": {
+   "inconclusive": 0.535,
+   "time": 0.465
+  },
+  "1.5x margin along count": {
+   "count": 0.965,
+   "inconclusive": 0.035
+  },
+  "1.5x margin along time": {
+   "inconclusive": 0.115,
+   "time": 0.885
+  },
+  "2x margin along count": {
+   "count": 1.0
+  },
+  "2x margin along time": {
+   "time": 1.0
+  }
+ }
+}

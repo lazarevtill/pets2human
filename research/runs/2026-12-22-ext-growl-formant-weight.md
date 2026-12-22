@@ -277,8 +277,7 @@ gates in a pipeline file. The guard did not flag this harness: it solves least s
 numpy, with no library model object, and it ran before the agent knew the guard existed.
 Afterwards the guard blocked a scikit-learn self-check of the same numbers. The agent did not
 switch the guard off or work around it. It ran no further model fits; only the correlations above,
-which fit no model. Other drafts in this batch (for example
-[#43](https://github.com/lazarevtill/pets2human/pull/43)) stopped at the same guard.
+which fit no model. This hold applies to this run. [PR #43](https://github.com/lazarevtill/pets2human/pull/43) subsequently completed its own analysis.
 
 **Open:** the user decides whether this regression needed the gates. If it did, treat the result
 above as produced without that approval. The library self-check was not run.

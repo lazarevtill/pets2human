@@ -1,0 +1,191 @@
+{
+ "dogs": 126,
+ "clips": 2520,
+ "workers": 2,
+ "fixed_resamples": 2000,
+ "refit_resamples": 500,
+ "verdict": "understates",
+ "width_ratios": {
+  "held_out": [
+   1.4244,
+   1.3384,
+   1.3736
+  ],
+  "gap": [
+   1.6642,
+   1.5999,
+   1.6542
+  ]
+ },
+ "fixed_seed_20261221": {
+  "held_out_macro_f1": 0.4275,
+  "random_macro_f1": 0.4965,
+  "gap": 0.069,
+  "held_out": {
+   "mean": 0.4276,
+   "median": 0.4274,
+   "ci95": [
+    0.3907,
+    0.4641
+   ],
+   "width": 0.0734,
+   "sd": 0.0188
+  },
+  "gap_resampled": {
+   "mean": 0.0689,
+   "median": 0.0685,
+   "ci95": [
+    0.0495,
+    0.0895
+   ],
+   "width": 0.04,
+   "sd": 0.0103
+  }
+ },
+ "fixed_other_fold_draws_check": {
+  "20261222": {
+   "held_out_macro_f1": 0.4337,
+   "random_macro_f1": 0.5039,
+   "gap": 0.0702,
+   "held_out": {
+    "mean": 0.4337,
+    "median": 0.4333,
+    "ci95": [
+     0.3962,
+     0.4711
+    ],
+    "width": 0.0749,
+    "sd": 0.0191
+   },
+   "gap_resampled": {
+    "mean": 0.0704,
+    "median": 0.0697,
+    "ci95": [
+     0.053,
+     0.0897
+    ],
+    "width": 0.0367,
+    "sd": 0.0093
+   }
+  },
+  "20261223": {
+   "held_out_macro_f1": 0.4389,
+   "random_macro_f1": 0.4935,
+   "gap": 0.0546,
+   "held_out": {
+    "mean": 0.4389,
+    "median": 0.4384,
+    "ci95": [
+     0.4033,
+     0.4754
+    ],
+    "width": 0.0721,
+    "sd": 0.0186
+   },
+   "gap_resampled": {
+    "mean": 0.0548,
+    "median": 0.0545,
+    "ci95": [
+     0.0389,
+     0.0708
+    ],
+    "width": 0.0318,
+    "sd": 0.0082
+   }
+  }
+ },
+ "refit": {
+  "20261221": {
+   "held_out": {
+    "mean": 0.3986,
+    "median": 0.3971,
+    "ci95": [
+     0.3448,
+     0.4494
+    ],
+    "width": 0.1045,
+    "sd": 0.0264,
+    "width_ratio": 1.4244,
+    "sd_ratio": 1.4025,
+    "width_ratio_vs_same_seed_fold_draw": 1.4244
+   },
+   "gap": {
+    "mean": 0.1034,
+    "median": 0.1027,
+    "ci95": [
+     0.0727,
+     0.1392
+    ],
+    "width": 0.0665,
+    "sd": 0.0175,
+    "width_ratio": 1.6642,
+    "sd_ratio": 1.7001,
+    "width_ratio_vs_same_seed_fold_draw": 1.6642
+   }
+  },
+  "20261222": {
+   "held_out": {
+    "mean": 0.3994,
+    "median": 0.3995,
+    "ci95": [
+     0.3489,
+     0.4471
+    ],
+    "width": 0.0982,
+    "sd": 0.0266,
+    "width_ratio": 1.3384,
+    "sd_ratio": 1.4134,
+    "width_ratio_vs_same_seed_fold_draw": 1.3124
+   },
+   "gap": {
+    "mean": 0.1025,
+    "median": 0.1019,
+    "ci95": [
+     0.0722,
+     0.1362
+    ],
+    "width": 0.0639,
+    "sd": 0.0165,
+    "width_ratio": 1.5999,
+    "sd_ratio": 1.6049,
+    "width_ratio_vs_same_seed_fold_draw": 1.7425
+   }
+  },
+  "20261223": {
+   "held_out": {
+    "mean": 0.3991,
+    "median": 0.3989,
+    "ci95": [
+     0.3486,
+     0.4494
+    ],
+    "width": 0.1008,
+    "sd": 0.0266,
+    "width_ratio": 1.3736,
+    "sd_ratio": 1.414,
+    "width_ratio_vs_same_seed_fold_draw": 1.3989
+   },
+   "gap": {
+    "mean": 0.104,
+    "median": 0.1039,
+    "ci95": [
+     0.0736,
+     0.1397
+    ],
+    "width": 0.0661,
+    "sd": 0.017,
+    "width_ratio": 1.6542,
+    "sd_ratio": 1.6501,
+    "width_ratio_vs_same_seed_fold_draw": 2.0777
+   }
+  }
+ },
+ "breed_order": [
+  "chihuahua",
+  "german shepherd",
+  "husky",
+  "pitbull",
+  "shiba inu"
+ ],
+ "seconds": 1415.2597
+}

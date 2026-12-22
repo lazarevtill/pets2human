@@ -1,0 +1,40 @@
+{
+ "dogs": 126,
+ "clips": 2520,
+ "breed_order": [
+  "chihuahua",
+  "german shepherd",
+  "husky",
+  "pitbull",
+  "shiba inu"
+ ],
+ "dogs_per_breed": [
+  20,
+  26,
+  24,
+  25,
+  31
+ ],
+ "draws": 20,
+ "folds": 5,
+ "test_dogs_per_fold_min_max": [
+  25,
+  26
+ ],
+ "fitting_clips_mean": {
+  "random_clips": 1612.8,
+  "whole_dogs": 1616.0
+ },
+ "validation_clips_mean": {
+  "random_clips": 403.2,
+  "whole_dogs": 400.0
+ },
+ "whole_dog_validation_dogs_per_breed_mean": [
+  3.0,
+  4.0,
+  4.0,
+  4.0,
+  5.0
+ ],
+ "checks": "no validation clip from a test dog; arm R never holds out a whole dog"
+}
