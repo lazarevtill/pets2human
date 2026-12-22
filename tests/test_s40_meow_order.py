@@ -39,15 +39,15 @@ def workbook(folder, rows):
     return path
 
 
-ROWS = [  # cat A: one recording in counter order 1, 3, 4 (a gap); cat B shares date 2905 with A
-    ("Anna_0012_Meow_4_2905_BP_0020.wav", "1", 0.9), ("Anna_0012_MeowLang_1_2905_BP_0,120.wav", "1", 1.5),
-    ("Anna_0012_Meow_3_2905_BP_0512.wav", "1", 0.7),
-    ("Bo007_Meow_1_2905_BP_0,020.wav", "2", 0.5), ("Bo007_Meow_2_2905_BP_0,020.wav", "2", 0.6),
-    ("Bo007_Meow_3_2905_BP_0,020.wav", "2", 0.7),
-    ("Bo_0099_Meow_1_food anticipation_0210_BP_0020.wav", "2", 0.4),  # too few calls
-    ("Cy_0050_Meow_1_1512_BP_0020.wav", "3", 0.5), ("Cy_0050_GurrMeow_1_1512_BP_0020.wav", "3", 0.5),
-    ("Cy_0050_Meow_2_1512_BP_0020.wav", "3", 0.5),  # counter repeats: order unknown
-    ("Cy wahrscheinlich_0051_Meow_1_1512_BP_0020.wav", "3", 0.5),  # caller uncertain
+ROWS = [  # cat A: one recording in counter order 1, 3, 4 (a gap); cat B shares date 0101 with A
+    ("Anna_0012_Meow_4_0101_BP_0020.wav", "1", 0.9), ("Anna_0012_MeowLang_1_0101_BP_0,120.wav", "1", 1.5),
+    ("Anna_0012_Meow_3_0101_BP_0512.wav", "1", 0.7),
+    ("Bo007_Meow_1_0101_BP_0,020.wav", "2", 0.5), ("Bo007_Meow_2_0101_BP_0,020.wav", "2", 0.6),
+    ("Bo007_Meow_3_0101_BP_0,020.wav", "2", 0.7),
+    ("Bo_0099_Meow_1_food anticipation_0303_BP_0020.wav", "2", 0.4),  # too few calls
+    ("Cy_0050_Meow_1_0404_BP_0020.wav", "3", 0.5), ("Cy_0050_GurrMeow_1_0404_BP_0020.wav", "3", 0.5),
+    ("Cy_0050_Meow_2_0404_BP_0020.wav", "3", 0.5),  # counter repeats: order unknown
+    ("Cy wahrscheinlich_0051_Meow_1_0404_BP_0020.wav", "3", 0.5),  # caller uncertain
 ]
 
 

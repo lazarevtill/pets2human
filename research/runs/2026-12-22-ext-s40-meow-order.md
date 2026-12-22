@@ -1,6 +1,7 @@
 # Run: do Berlin cats' meows get longer or shorter within one recording?
 
-- Status: **proposed** (frozen plan; nothing scored)
+- Status: **inconclusive** within scope: tau +0.122, and both 95% intervals cross +0.25 (plan frozen in
+  `8d23265`, scored once from `8fa942a`). Evidence strength: weak.
 - Species and scope: domestic cats; the meows measured by Russo, Schild and Knörnschild 2025 (S40) in
   Berlin homes and shelters. Published per-call duration only; no audio exists here.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.5) acts as
@@ -182,9 +183,104 @@ None of these says what a change in length would mean to a cat or to a listener.
 - 12 cats, an unknown number of homes. Call order is not clock time, and the counter is assumed to be order.
 - The authors chose which calls to cut and measure. Their selection is inherited.
 
+## Results
+
+Scored once, on 2026-12-22, from `8fa942a`. [Aggregate output](2026-12-22-ext-s40-meow-order.json).
+Everything above this heading is the frozen plan. Only the status line and the handoff section have
+changed since.
+
+**Verdict under the frozen rule: inconclusive.** Both intervals cross +0.25. The data neither confirm
+nor contradict T-8's null on this sample. The pre-declared side statements: the bootstrap interval
+includes 0; the permutation p is at most 0.05.
+
+| Measure | Units | Tau | Bootstrap 95% | Sign-flip 95% | p |
+| --- | --- | --- | --- | --- | --- |
+| **Meow length (primary)** | 12 cats | +0.122 | −0.024 to 0.299 | −0.001 to 0.286 | sign-flip 0.051; permutation 0.041 |
+| C1, cats merged by shared dates | 5 units | +0.088 | −0.100 to 0.266 | unbounded | sign-flip 0.31 |
+| C2, without length-labelled calls | 12 cats, 30 recordings, 211 calls | +0.167 | 0.010 to 0.342 | 0.034 to 0.322 | sign-flip 0.020 |
+| C3, planted 25% longer | 12 cats | +0.249 | 0.106 to 0.412 | 0.132 to 0.406 | sign-flip 0.001 |
+| C3, planted 20% shorter | 12 cats | −0.079 | −0.224 to 0.089 | −0.182 to 0.056 | sign-flip 0.17 |
+| T-8 reference (S03, quoted, not refitted) | 10 households | −0.042 | | −0.159 to 0.131 | sign-flip 0.51 |
+
+Change in duration, as description: +13.1% from first to last call (−5.7% to +37.2%), and +2.3% per
+call (−1.0% to +6.7%). T-8 found +5.7% (−4.5% to 26.7%).
+
+Nine of the 12 cats have a positive tau. The cat with the most data has −0.04.
+
+- **The direction is lengthening, but it is not established.** The permutation p (0.041) says call order
+  carries some duration information. The sign-flip p for a direction shared by cats is 0.051. Neither
+  is corrected for the checks, and the bootstrap interval includes 0.
+- **C1:** with cats merged by shared dates, the estimate falls to +0.088 and the interval widens. If cats
+  in one home share a trend, the 12-cat intervals are too narrow.
+- **C2:** without the 14 calls whose label names length, the estimate rises to +0.167 and both intervals
+  exclude 0. Those labels did not create the positive direction.
+- **C3:** a planted 25% lengthening moved tau by only +0.13 (0.122 to 0.249), and a planted 20% shortening by
+  −0.20. In T-8 a planted 25% gave tau 0.28 to 0.29 from −0.04, a shift of about 0.32. So durations vary
+  more within an S40 recording, and here the ±0.25 rank margin stands for a change well above 25%. A
+  T-8-sized change could not have been called contradicted on this sample. That limits what any verdict
+  here could say.
+- S40 points to lengthening (+0.12), T-8 to no change (−0.04). The intervals overlap. No test of the
+  difference was planned.
+
+### Self-check (same agent, second code path)
+
+[`selfcheck.py`](../../experiments/s40_meow_order_check/selfcheck.py) reads the workbook with pandas and
+openpyxl, parses names by splitting on underscores and computes tau-a with plain loops. It found the same
+32 recordings, 228 calls and 12 cats, and the same estimate, +0.12188. This is a self-check by the agent
+that wrote the harness, not an independent replay.
+
+Exploratory, decided after the score, no verdict change:
+
+- Durations tie inside 4 recordings. Tau-b (scipy) gives +0.123 instead of +0.122.
+- Leaving out one cat at a time gives estimates from +0.097 to +0.162.
+
+## Conclusion
+
+In these 12 Berlin cats, later meows in a recording tended to be longer: Kendall tau +0.12, interval −0.02 to
+0.30. That interval excludes neither no trend nor a trend at T-8's ±0.25 margin. T-8's null is neither
+confirmed nor contradicted by this independent sample. Any trend here is conditional on the counter being
+time order. Shared homes, cutting choices or band-pass settings could also produce it.
+
+**For the translator:** no change. A single clip stays the input unit for duration by default, but this run
+adds no support for that choice.
+
+## Limits
+
+- 12 cats in an unknown number of homes (5 date clusters as a proxy). With homes on top, the interval widens.
+- Call order is the authors' counter, assumed to follow time. It is not clock time.
+- The band-pass setting varies within recordings and may change measured duration. It was not analysed.
+- The authors chose which calls to cut and measure, and did not publish how duration was measured.
+- Here the ±0.25 rank margin corresponds to more than a 25% change, so the margin test is weak on this sample.
+- No correction across the primary test and its checks.
+
+**One next discriminating test.** On recordings with a time stamp per meow and known homes, test whether the
+lengthening holds with homes as units and with elapsed time instead of the call counter.
+
+## Reproduce
+
+Download Supplementary Material 2 from the
+[article page](https://doi.org/10.1038/s41598-025-31536-7) under CC BY 4.0, check its SHA-256 and keep it
+outside the repository. From the repository root:
+
+```sh
+pip install -r experiments/cat_call_order_requirements.txt
+python -m unittest discover -s tests
+python -m experiments.s40_meow_order XLSX --audit
+python -m experiments.s40_meow_order XLSX > research/runs/2026-12-22-ext-s40-meow-order.json
+pip install -r experiments/s40_meow_order_check/requirements.txt
+python -I experiments/s40_meow_order_check/selfcheck.py XLSX research/runs/2026-12-22-ext-s40-meow-order.json
+```
+
+The scoring run took about 40 s of CPU time with numpy 2.4.6 (about 4 minutes on a shared machine).
+`--audit` gives the counts without reading the duration column.
+
 ## Handoffs and track record
 
 - Track ID: T-8 (independent sample). Parent: [PR #8](https://github.com/lazarevtill/pets2human/pull/8).
-  Plan commit: this commit.
+  Plan commit `8d23265`; harness `8fa942a`, scored once; [PR #51](https://github.com/lazarevtill/pets2human/pull/51).
 - Track owner: @lazarevtill. Data steward, analyst and first checker: Claude Code (Opus 5.5), one agent in all
   three roles. Independent checker: a separate agent, after this PR is ready.
+- Steward output: digests, terms, eligibility and the correction of the order rule. Analyst output: harness,
+  tests and the score. First check: the second code path above. No human has checked the code or the table,
+  and there is no fresh-data replication.
+- Records: [log](../../LOG.md), [sources](../../SOURCES.md), [discovery review](../../DISCOVERY_REVIEWS.md).
