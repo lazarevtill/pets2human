@@ -7,7 +7,9 @@
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.5)
   acts as owner, data steward, analyst and first checker. An independent checker agent reviews later.
 - Date: 2026-12-22. Runtime: Python 3.13, standard library only for the audit.
-- Plan commit: this commit. Track T-6, parent [PR #6](https://github.com/lazarevtill/pets2human/pull/6).
+- Command: `python -I experiments/growl_sex_label_audit.py 265_2024_3452_MOESM1_ESM.xlsx > OUT.json`
+- Plan commit `901bd4a`. Track T-6, parent [PR #6](https://github.com/lazarevtill/pets2human/pull/6);
+  [PR #55](https://github.com/lazarevtill/pets2human/pull/55).
 
 ## Question
 
@@ -101,14 +103,86 @@ formant spacing, a separate question. Its plan already maps `g` to the test grou
 sex is not in `acoust`. This run asks about sex and split inflation, and adds the check that no
 sheet holds dog sex. No S01, S02 or S03 data.
 
-## Results
+## Results, 2026-12-22
 
-Pending: the audit script and its counts.
+**The question cannot be asked of this workbook: it holds no dog sex.** The `g` column the plan
+would have used is the test group. Nothing was scored and no model was fitted.
+
+The audit script and its [output](2026-12-22-ext-growl-split-sex.json) are committed together after `901bd4a`.
+Output SHA-256 `3376f3cd00a368562e995c3f372e844ecdd0698bd78d76f8948b871901d8aae1`.
+
+| Check | Sheet | Paper | Reads as dog sex? |
+| --- | --- | --- | --- |
+| Growls, dogs | 215, 56 (47 dogs with 4 growls, 9 with 3) | 215, 56 | |
+| Growls per test | 106, 109 | 106, 109 | |
+| First `g`: dogs per code `m`, `f`, `g` | 15, 18, 23; one code per dog | 15 with two men, 18 with two women, 23 with one of each | No: three codes |
+| Dog totals reachable by joining codes | 0, 15, 18, 23, 33, 38, 41, 56 | 30 males, 26 females | No: 30 and 26 are unreachable |
+| Second `g` (1 or 2) by group | 1 for all `m` growls, 2 for all `f`; changes within all 23 mixed dogs | the stranger's sex differs between the two tests in the mixed group | No: not constant within a dog |
+
+**Second route: the authors' own column names.** Added after the plan commit, so exploratory. It
+reads only sound names and two code columns, and scores nothing. The playback sheet `data` lists each played growl
+with columns named `group1`, `s_gender1`, `group2` and `s_gender2`. All 215 growls of `acoust` appear
+there. For all 215, the first `g` equals `group` and the second `g` equals `s_gender`. So the first
+`g` is the stranger pairing and the second is the stranger's sex.
+
+**No dog sex anywhere in the workbook.** Column names of all seven sheets were read. The last 58
+of the 98 `data` columns were first read after the plan commit. Rows include the header row.
+
+| Sheet | Rows | Sex or gender columns | Whose |
+| --- | --- | --- | --- |
+| `subjects`, `subject final` | 546, 273 | `sex` | listeners: the other columns are survey items (country, `doglove`, browser, age) |
+| `data` | 10,203 | `sex`, `ownergender`, `s_gender1`, `s_gender2` | `sex` sits among the same listener items; `s_gender` is the stranger's. Per-growl dog fields end in 1 or 2 (`name1`, `size1`, `group1`); none is sex |
+| `Sheet5` | 7,838 | none | a trial log |
+| `pairs` | 57 | not reported | its header row is dog names; only its size is published |
+| `Title page` | 9 | none | title and authors |
+
+**Controls.** The tests run the same audit on synthetic workbooks. A true two-code sex column with 30
+and 26 dogs passes the rule. Three stranger groups of 15, 18 and 23 fail it, and the dog names of a
+fake `pairs` sheet are not echoed. A changed header or digest stops the script.
+
+**Self-check.** The counts were first taken with separate scratch scripts before the plan commit.
+The committed script reproduced them. The same agent wrote both, and the committed reader grew out
+of the scratch reader, so this is a self-check. The playback-sheet match is a second data route.
+
+**Evidence strength.** Strong for the label reading: three separate lines agree (the paper's group
+counts, the code structure within dogs, and the authors' named columns for every growl). Nothing
+about dogs is claimed.
+
+## Limits
+
+- The paper does not define the sheet codes. The reading rests on its methods text and on the
+  authors' column names in another sheet.
+- The header scan reads names, not contents. A dog-sex field under an unrelated name would be missed.
+  All column names were read by eye as well; none looked like one.
+- The planned design was not run, so this says nothing about split inflation or about sex in growls.
+- Anyone reading `g` as sex would test the stranger pairing instead. Bálint and coauthors (2016)
+  report lower growl pitch and formants towards men in some households, so such a test could look
+  positive for the wrong reason.
+
+## Next discriminating test
+
+Obtain the sex of each of the 56 dogs, keyed to the `acoust` dog codes, and run the frozen design
+above unchanged. The maintainer decides whether to ask the authors. This run contacted no one.
+
+## Reproduce
+
+```
+python -I experiments/growl_sex_label_audit.py 265_2024_3452_MOESM1_ESM.xlsx > OUT.json
+python -m unittest tests.test_growl_sex_label_audit
+```
+
+The script checks the pinned SHA-256 before parsing and stops on a different file or header. It
+prints aggregate counts only. About 7 CPU seconds (49 s on a busy shared machine).
 
 ## Handoffs and track record
 
-- Track T-6; parent [PR #6](https://github.com/lazarevtill/pets2human/pull/6); plan commit: this commit.
-- Owner @lazarevtill. Data steward, analyst and first checker: Claude Code (Opus 5.5). An
-  independent checker agent reviews afterwards.
+- Track T-6; parent [PR #6](https://github.com/lazarevtill/pets2human/pull/6); plan commit `901bd4a`;
+  [PR #55](https://github.com/lazarevtill/pets2human/pull/55).
+- Owner @lazarevtill. Data steward, analyst and first checker: Claude Code (Opus 5.5), one agent in
+  all roles. An independent checker agent reviews afterwards.
+- Outputs: the run record, the [audit JSON](2026-12-22-ext-growl-split-sex.json), the
+  [script](../../experiments/growl_sex_label_audit.py) and its [test](../../tests/test_growl_sex_label_audit.py).
+  Unresolved: per-dog sex for the 56 dogs.
+- Check so far: self-check only. No fresh-data replication.
 - Records: [log](../../LOG.md), [sources](../../SOURCES.md) S68,
-  [discovery review](../../DISCOVERY_REVIEWS.md); added with the result.
+  [discovery review](../../DISCOVERY_REVIEWS.md): no discovery changed.
