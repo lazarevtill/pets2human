@@ -1,13 +1,14 @@
 # Run: C01 positive control · do the 0.4 s handles tell the isolation room from home within a cat?
 
-- Status: **proposed** (this commit freezes the plan; nothing has been scored)
+- Status: **contradicted within scope**: under the frozen rule the handles are *insensitive to place*
+  (plan frozen in `a9d568a`, code and power table in `d7e3f58`, scored once)
 - Species and scope: cats; CatMeows 1.0.2 only; isolation in an unfamiliar place against the two
   situations recorded at home (brushing, waiting for food)
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
   (Opus 5.5) acts as data steward and analyst; checker pending
-- Repository commit, runtime version, date, command: this plan commit; Python 3.13 with
+- Repository commit, runtime version, date, command: plan `a9d568a`, scored at `d7e3f58`; Python 3.13 with
   [pinned packages](../../experiments/c01_requirements.txt); 2026-12-22;
-  `python -m experiments.c01_handles_room_control WAV_DIR` (written after this commit)
+  `python -m experiments.c01_handles_room_control WAV_DIR` (written after the plan commit)
 - Dataset source, pinned version and permitted use: CatMeows 1.0.2,
   [10.5281/zenodo.4008297](https://doi.org/10.5281/zenodo.4008297), `dataset.zip`, MD5
   `b5fa911bcd6514e39dfef6876f747df4`. The Zenodo record states CC BY-NC 4.0 for non-commercial
@@ -183,12 +184,154 @@ inconclusive result is the most likely outcome.
 
 ## Results
 
-Not scored yet.
+Scored once from `d7e3f58`, in 9 seconds. [Aggregate output](2026-12-22-c01-handles-room-positive-control.json).
+Everything above this heading is the frozen plan; since freezing, only the status line, the commit
+and command notes and the power table (added before scoring, as the plan said) have changed.
+
+**Verdict under the frozen rule: handles insensitive to place.** Within a cat, across sessions, the
+0.4 s handles did not match isolation blocks to isolation blocks. The estimate was below chance,
+the p-value far above 0.05 and the upper bound below 0.75.
+
+| Triplet accuracy, chance 0.50; 8 homes, 15 cats, 78 triplets | Estimate | 95% interval (home jackknife) | p (one-sided) | Leaving one home out |
+| --- | --- | --- | --- | --- |
+| **Handles (primary)** | **0.309** | **0.072 to 0.545** | **0.95** | 0.257 to 0.353 |
+| Meow core (secondary) | 0.518 | 0.217 to 0.819 | 0.48 | 0.449 to 0.592 |
+
+The null averaged 0.502 for both arms over 20,000 labelings. According to the power table,
+a true accuracy of 0.68 or more leads to this verdict in at most 2.4% of synthetic studies.
+
+| Also reported (frozen; uncorrected) | Homes / cats / triplets | Handles | Meow |
+| --- | --- | --- | --- |
+| T-9's handle features, without mean level | 8 / 15 / 78 | 0.306 (0.073 to 0.539), p = 0.95 | – |
+| Plain distance, no clip-count term | 8 / 15 / 78 | 0.320 (0.069 to 0.571), p = 0.93 | – |
+| Home = food only | 5 / 9 / 38 | 0.540 (0.201 to 0.879), p = 0.42 | 0.787 (0.502 to 1.000), p = 0.025 |
+| Home = brushing only | 7 / 13 / 68 | 0.543 (0.265 to 0.820), p = 0.34 | 0.480 (0.140 to 0.820), p = 0.53 |
+
+| Home | Cats | Triplets | Handles | Meow | Handle peak level, isolation minus home |
+| --- | --- | --- | --- | --- | --- |
+| H1 | 8 | 41 | 0.635 | 0.646 | −4.1 dB |
+| H2 | 1 | 12 | 0.667 | 0.667 | −4.7 dB |
+| H3 | 1 | 3 | 0.333 | 1.000 | +2.4 dB |
+| H4 | 1 | 12 | 0.333 | 0.833 | −1.4 dB |
+| H5 | 1 | 6 | 0.500 | 0.500 | −6.0 dB |
+| H6 | 1 | 2 | 0.000 | 0.500 | −6.6 dB |
+| H7 | 1 | 1 | 0.000 | 0.000 | −3.6 dB |
+| H8 | 1 | 1 | 0.000 | 0.000 | −14.4 dB |
+
+Homes are numbered by scored clips. Isolation handles peaked lower than home handles in 7 of 8
+homes (median −4.4 dB). The handles therefore differ by place in a simple way, but this difference
+did not let blocks be matched across sessions.
+
+**Reading the result.** The two largest homes, holding 9 of the 15 cats and 53 of the 78
+triplets, scored 0.64 and 0.67. The other six homes scored 0 to 0.5 and pulled the home-weighted
+estimate below 0.5; five of them have 6 or fewer triplets, so their scores are close to coin flips. The
+frozen weighting counts every home equally, and that is what the verdict uses. The meow's 0.787 with
+food at home is one of seven uncorrected secondary results and is not evidence that the meow tracks
+place or situation.
+
+### Self-check
+
+The same agent recounted the primary handles estimate with a separate loop-based script
+(dictionaries of blocks, explicit whitening per home, no shared scoring code). It found 8 homes,
+15 cats, 78 triplets, 0.30859 and 0.07243 to 0.54476, which match the run exactly. A unit test
+confirms that the fast shuffle (flipping outcomes) gives the same score as relabelling the clips
+and scoring again. Rerunning the scoring command after adding the exploratory code gave
+byte-identical output. No independent agent or human has checked this yet.
+
+### Exploratory, after scoring
+
+Chosen after the result was known (`--exploratory`). These checks cannot change the verdict.
+
+| Handles variant | Homes equal (frozen weighting) | Cats equal | Triplets equal | Share of labelings at or below |
+| --- | --- | --- | --- | --- |
+| C01 handles, 26 values | 0.309 | 0.461 | 0.500 | 5.7% |
+| Mean level only (1 value) | 0.526 | 0.533 | 0.513 | 60% |
+| Handle peak level only (1 value) | 0.427 | 0.500 | 0.462 | 27% |
+
+- Weighting cats or triplets equally puts the handles at chance (0.46, 0.50), so the below-chance
+  frozen estimate reflects the small homes, not a reversed room signal. Below chance is not significant: 5.7% of
+  labelings score as low.
+- Level alone does not match place across sessions either, although isolation is quieter in 7 of 8
+  homes. A likely reason, not measured here, is that level changes about as much between sessions
+  of the same place as between places.
+
+## Control outcome and remaining confounds
+
+- **This was the control, and it failed.** The C01 handle features, compared as in T-9, did not detect
+  a change of place that is known to exist. As the frozen rule requires: **the background arms of
+  C01, T-9 and PR #26 are weak controls.** A near-chance handles score there cannot be read as
+  "background does not explain this". In C01, the handles still scored as high as the meow; a
+  weak control does not make that tie meaningful in either direction.
+- What the result does not separate: (a) the 0.8 s of handles carries too little room information
+  at 8 kHz near the codec floor; (b) session-to-session changes in the handles (headset fit,
+  gain, day) outweigh the room within a cat; (c) a session digit may not mark the same day for
+  isolation and home, so v pairs blocks from different days. All three make the handles a weak
+  control for differences across sessions, which is what T-9 and C01 needed.
+- A modest room effect is not excluded. The two largest homes scored 0.64 and 0.67, and under the
+  power table a true accuracy near 0.6 ends in this verdict 12% of the time. What the result rules
+  out, with the usual caveats, is a room signal strong enough to make these handles a dependable control.
+- The positive control is narrower than C01's classifier: a learner trained across homes could
+  weight level more than this distance does. A level difference exists (median 4.4 dB), but level
+  alone did not match place here either.
+
+## Conclusion
+
+On CatMeows, the 0.4 s handles around each meow did not tell an unfamiliar isolation room from
+home within the same cat across sessions (0.31, interval 0.07 to 0.54, 8 homes). As used in C01,
+T-9 and PR #26, they are therefore a weak control. The earlier near-chance background scores do not
+show that background is harmless. This qualifies the T-9 finding (the meow beat a weak background
+control) and adds nothing about meows or meaning.
+
+**For the translator:** the background check used so far is too weak, so a stronger one is needed
+before any "beats its background" claim is trusted: longer stretches of background, or recordings
+whose background is known to differ.
+
+## One next discriminating test
+
+Repeat the frozen triplet test with background taken from longer meow-free stretches of the uncut
+CatMeows recordings (`extras.zip`, already used by T-8), cut by a rule fixed in advance. An interval
+above 0.5 would place the weakness in the 0.8 s handles. A result that is again insensitive would
+mean that CatMeows background holds no usable room signature across sessions, so no background control
+built from it can be trusted.
+
+## Reproduce
+
+Download `dataset.zip` from [Zenodo](https://doi.org/10.5281/zenodo.4008297) under its terms, check
+the MD5 and extract the WAVs outside the repository. From the repository root, with Python 3.13:
+
+```sh
+pip install -r experiments/c01_requirements.txt
+python -m unittest tests.test_c01_handles_room_control
+python -m experiments.c01_handles_room_control WAV_DIR                  # frozen score, 9 s
+python -m experiments.c01_handles_room_control WAV_DIR --simulate 2000  # power table, 3.5 min, 2 processes
+python -m experiments.c01_handles_room_control WAV_DIR --exploratory    # post hoc checks
+```
+
+The runner stops unless all 440 clips match the pinned release. Output is aggregate only.
+
+## Sources and permission
+
+CatMeows 1.0.2 ([S03](../../SOURCES.md#s03-catmeows)) by Luca Andrea Ludovico, Giorgio Presti,
+Simona Cannas, Monica Battini and Silvana Mattiello, [10.5281/zenodo.4008297](https://doi.org/10.5281/zenodo.4008297);
+dataset paper [10.1007/978-3-030-67835-7_20](https://doi.org/10.1007/978-3-030-67835-7_20). The
+Zenodo record specifies [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) and
+non-commercial scientific research, and this run follows that stricter term. Subset: the 439 clips of `dataset.zip` admitted by
+the C01 rule, 357 of them scored and all 439 used for leave-home-out scaling; `extras.zip` not used.
+Actions: clips read locally, cut into handles and core, and reduced to cepstral summaries, block means and
+counts. Published: code, counts, accuracies, intervals, p-values and level differences per numbered
+home. Not published: audio, file names, cat, owner or session codes, features, per-clip outputs or
+models. No external input other than S03 was used. No gap known.
 
 ## Handoffs and track record
 
 - Track C01, parent [PR #1](https://github.com/lazarevtill/pets2human/pull/1); related
   [T-9](https://github.com/lazarevtill/pets2human/pull/9) and
-  [PR #26](https://github.com/lazarevtill/pets2human/pull/26). Plan commit: this commit. PR: pending.
+  [PR #26](https://github.com/lazarevtill/pets2human/pull/26). Plan commit `a9d568a`; code and power
+  table `d7e3f58`; [PR #32](https://github.com/lazarevtill/pets2human/pull/32).
 - Track owner: @lazarevtill. Data steward and analyst: Claude Code (Opus 5.5), one agent in both
   roles. Checker: pending.
+- Steward output: terms, pinned input, file-name recount. Analyst output: plan, harness, synthetic
+  tests, power table, one score, exploratory checks, aggregate JSON.
+- Self-check by the same agent (above); no independent replay yet. No fresh-data replication.
+- Records: [log](../../LOG.md), [sources](../../SOURCES.md), [discovery review](../../DISCOVERY_REVIEWS.md).
+  Proposed discovery impact: qualifies the T-9 finding's background comparison; README and theory text qualified.

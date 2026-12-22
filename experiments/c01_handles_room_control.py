@@ -108,7 +108,7 @@ def evaluate(x, cat, home, session, situation, *, check=HOME, correct=True, labe
             "per_home": dict(zip(scored.tolist(), per_home)),
             "triplets_per_home": dict(zip(scored.tolist(), np.bincount(trip_home)[scored].tolist())),
             "cats_per_home": {int(h): len(np.unique(trip_cat[trip_home == h])) for h in scored},
-            "used": member.any(1), "null": null}
+            "used": member.any(1), "null": null, "base": base, "trip_cat": trip_cat}
 
 
 def verdict(p, ci):
@@ -146,7 +146,7 @@ def run(folder):
             - arm["handle_peak_db"][used & (home == h) & ~is_i].mean() for h in order}
 
     def public(result):
-        return {k: v for k, v in result.items() if k not in ("per_home", "triplets_per_home", "cats_per_home", "used", "null")}
+        return {k: v for k, v in result.items() if k not in ("per_home", "triplets_per_home", "cats_per_home", "used", "null", "base", "trip_cat")}
 
     return tidy({
         "admitted": len(rows), "dropped_miscoded_duplicates": dropped,
@@ -164,6 +164,24 @@ def run(folder):
             "home_brushing_only": {"handles": public(score(arm["handles"], check=("B",))),
                                    "meow": public(score(arm["vocal"], check=("B",)))},
             "handle_peak_db_isolation_minus_home_median_over_homes": float(np.median(list(peak.values())))}})
+
+
+def exploratory(folder):
+    """Post hoc, written after the frozen score: other weightings, the lower tail of the null and
+    level-only handles. None of it can change the verdict."""
+    rows, _ = c01.admit(folder)
+    struct = layout(rows)
+    clips = [clip_features(Path(folder) / r[0]) for r in rows]
+    handles = np.array([c["handles"] for c in clips])
+    out = {}
+    for name, x in (("handles", handles), ("handles_mean_level_only", handles[:, :1]),
+                    ("handle_peak_db_only", np.array([[c["handle_peak_db"]] for c in clips]))):
+        r = evaluate(x, *struct)
+        out[name] = {"homes_equal": r["estimate"], "ci95": r["ci95"], "p": r["p"],
+                     "share_of_labelings_at_or_below": np.mean(r["null"] <= r["null"][0] + 1e-12),
+                     "cats_equal": np.mean([r["base"][r["trip_cat"] == c].mean() for c in np.unique(r["trip_cat"])]),
+                     "triplets_equal": r["base"].mean()}
+    return tidy(out)
 
 
 def simulated(seed, struct, strength, labelings=2000, dims=26, block_sd=.7):
@@ -200,6 +218,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("folder", type=Path)
     parser.add_argument("--simulate", type=int, metavar="STUDIES", help="synthetic power table; reads names only")
+    parser.add_argument("--exploratory", action="store_true", help="post hoc checks added after scoring")
     args = parser.parse_args()
     if np is None:
         parser.exit(2, "error: install experiments/c01_requirements.txt first\n")
@@ -208,4 +227,4 @@ if __name__ == "__main__":
         with Pool(2) as pool:
             print(json.dumps(simulate(structure, args.simulate, partial(pool.map, chunksize=16)), indent=1))
     else:
-        print(json.dumps(run(args.folder), indent=1))
+        print(json.dumps(exploratory(args.folder) if args.exploratory else run(args.folder), indent=1))
