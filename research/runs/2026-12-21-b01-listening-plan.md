@@ -179,7 +179,10 @@ placement, it counted 23 dog hits and 24 quiet hits. Excluding one dog placement
 example left two pairs and H = 1. With 23 pairs or no quiet detections the verdict was inconclusive.
 The scorer also rejected missing and duplicate key rows and marks beyond the rendered duration.
 The label-only replay reproduced the simulation and the planned 250 main, 96 altered and 24 repeated
-pieces. No new listener or animal evidence.
+pieces. A separate review found that a key and marks missing the same session could still produce a
+verdict. The scorer now regenerates the assignment from labels, including the listener permutations,
+all donor pairs before exclusions, and the repeats. Synthetic attempts to omit the same session,
+donor pair or repeats for both listeners all stopped before scoring. No new listener or animal evidence.
 
 ## Already seen
 
@@ -212,7 +215,7 @@ python3 -m experiments.b01_listening places "$work"   # counts from the labels o
 
 The other two commands, `pieces` and `score`, are for the steward and the analyst, and only after the conditions [above](#before-anyone-listens). `pieces` refuses to write inside this repository.
 It gives the listeners numbered files in different orders and keeps the key apart. The private key records each
-piece's frame count and sample rate. Use keys generated with these fields. A mark must start at or after zero
+piece's IDs, frame count and sample rate. The whole key must match the planned labels and order. A mark must start at or after zero
 and end within the piece. The scorer rejects invalid times and missing pieces before calculating any result.
 It reports totals and the hashes of both mark files.
 

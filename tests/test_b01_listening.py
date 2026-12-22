@@ -189,6 +189,22 @@ class Listening(unittest.TestCase):
         got = check.score(self.root, out, files)
         self.assertEqual((set(got), got["agreement_passed"]), ({"marks_sha256", "agreement", "agreement_passed"}, True))
 
+    def test_both_listeners_omitting_the_same_session_or_pair_cannot_pass(self):
+        with invent(self.root, 20, lambda k, v: True):
+            check.write_pieces(self.root, self.out)
+        path = self.out / "key.csv"
+        rows = list(csv.DictReader(io.StringIO(path.read_text())))
+        for field, value in (("session", rows[0]["session"]), ("pair_id", "1"), ("kind", "repeat")):
+            kept = [r for r in rows if r[field] != value]
+            self.assertLess(len(kept), len(rows))
+            with path.open("w", newline="") as f:
+                writer = csv.DictWriter(f, fieldnames=check.FIELDS)
+                writer.writeheader()
+                writer.writerows(kept)
+            files = {name: listen(self.out, name, real_voices(20), lambda row: True) for name in "AB"}
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "complete planned assignment"):
+                check.score(self.root, self.out, files)
+
     def test_mark_files_must_be_complete_and_valid(self):
         path = self.root / "marks.csv"
         key = {1: {"first": 180, "core_end": 399, "frames": 11000, "rate": 500},
@@ -221,6 +237,10 @@ class Rules(unittest.TestCase):
         session = {"n": 400, "dog": 0, "human": bits(*published), "pant": bits((10, 50), (60, 100)),
                    "dog_bits": bits((10, 50), (60, 100), (210, 250))}
         sessions = [{**session, "stem": f"s{i}", "day": i} for i in range(7)]
+        # Force insertion collisions while keeping the actual listener permutations.
+        placements = [{"session": 0, "pair_id": donor, "place": place, "at": at, "voice": (0, 4), "level_db": 0}
+                      for donor in range(1, donors + 1) for place, at in (("dog", 30), ("quiet", 130))]
+        numbers = check.piece_numbers(14 + len(placements), 0)
         with tempfile.TemporaryDirectory() as folder:
             out, files = Path(folder), {}
             with open(out / "key.csv", "w", newline="") as f:
@@ -228,29 +248,27 @@ class Rules(unittest.TestCase):
                 key.writerow(check.FIELDS)
                 for name, marks in (("A", a), ("B", b)):
                     files[name] = out / f"{name}.csv"
-                    rows, number = [], 0
+                    rows, piece = [], 0
                     for i in range(7):
                         for core, first in ((0, 0), (200, 180)):
-                            number += 1
+                            piece += 1
+                            number = numbers[name][piece - 1]
                             key.writerow([name, number, "main", f"s{i}", first, core, core + 200, "", "", "", "",
-                                          22 * RATE, RATE, number, ""])
+                                          22 * RATE, RATE, piece, ""])
                             rows.append(f"{number},,,")
                             rows += [f"{number},{s - first / 10},{e - first / 10},{'no' if (name, s) in unsure else 'yes'}"
                                      for s, e, c in marks if c == core]
-                    # Reuse the same insertion points. B receives the pairs in reverse order.
-                    order = range(1, donors + 1)
-                    for donor in (order if name == "A" else reversed(order)):
-                        for place, start in (("dog", 30), ("quiet", 130)):
-                            number += 1
-                            piece = 14 + 2 * donor - (place == "dog")
-                            key.writerow([name, number, "added", "s0", 0, 0, 200, start, start + 4, place, 0,
-                                          22 * RATE, RATE, piece, donor])
-                            if name == "B" and (donor, place) in misses:
-                                rows.append(f"{number},,,")
-                            else:
-                                rows.append(f"{number},{start / 10},{start / 10 + .4},yes")
+                    for piece, p in enumerate(placements, 15):
+                        number, start = numbers[name][piece - 1], p["at"]
+                        key.writerow([name, number, "added", "s0", 0, 0, 200, start, start + 4, p["place"], 0,
+                                      22 * RATE, RATE, piece, p["pair_id"]])
+                        if name == "B" and (p["pair_id"], p["place"]) in misses:
+                            rows.append(f"{number},,,")
+                        else:
+                            rows.append(f"{number},{start / 10},{start / 10 + .4},yes")
                     files[name].write_text("piece,start,end,sure\n" + "\n".join(rows) + "\n")
-            with mock.patch.multiple(check, load=lambda root, practice: sessions, b01_again=lambda s: None):
+            with mock.patch.multiple(check, load=lambda root, practice: sessions, b01_again=lambda s: None,
+                                     REPEATS=0, added_voices=lambda sessions, rng: placements):
                 return check.score(None, out, files)
 
     PANT, GAP, PANT2 = (2, 2.5, 0), (5.2, 5.6, 0), (7, 7.5, 0)

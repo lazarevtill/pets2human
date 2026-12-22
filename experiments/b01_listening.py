@@ -108,6 +108,36 @@ def layout(sessions, practice=0):
     return main + added + [{**p, "kind": "repeat"} for p in rng.sample(main, min(REPEATS, len(main)))]
 
 
+def piece_numbers(size, practice):
+    return {name: random.Random(f"{SEED}{name}{practice}").sample(range(1, size + 1), size) for name in "AB"}
+
+
+def planned_row(p, stem, piece_id):
+    """All private key fields known from labels alone, before rendering audio or reading marks."""
+    start, end = p["core"]
+    voice = p.get("at", "")
+    return {"kind": p["kind"], "session": stem, "first": max(0, start - MARGIN),
+            "core_start": start, "core_end": end, "voice_start": voice,
+            "voice_end": voice + p["voice"][1] - p["voice"][0] if p["kind"] == "added" else "",
+            "place": p.get("place", ""), "level_db": p.get("level_db", ""),
+            "piece_id": piece_id, "pair_id": p.get("pair_id", "")}
+
+
+def matches_plan(keys, sessions, practice):
+    """Check both complete assignments, including copies that could later be excluded."""
+    pieces = layout(sessions, practice)
+    if any(len(keys[name]) != len(pieces) for name in "AB"):
+        return False
+    numbers = piece_numbers(len(pieces), practice)
+    for i, piece in enumerate(pieces):
+        expected = planned_row(piece, sessions[piece["session"]]["stem"], i + 1)
+        for name in "AB":
+            row = keys[name].get(numbers[name][i])
+            if row is None or any(row[k] != v for k, v in expected.items()):
+                return False
+    return True
+
+
 def recording(archive, stem):
     """Samples by channel as floats near full scale, by one factor for the whole session."""
     import numpy as np
@@ -142,7 +172,7 @@ def write_pieces(root, out, practice=0):
         raise ValueError("file 03 is not the pinned release")
     sessions = load(root, bool(practice))
     pieces = layout(sessions, practice)
-    numbers = {name: random.Random(f"{SEED}{name}{practice}").sample(range(1, len(pieces) + 1), len(pieces)) for name in "AB"}
+    numbers = piece_numbers(len(pieces), practice)
     for name in "AB":
         (out / name).mkdir(parents=True)  # stops if pieces were already written here
     rows = []
@@ -152,19 +182,20 @@ def write_pieces(root, out, practice=0):
             rate, x = recording(archive, s["stem"]) if mine else (0, None)
             for k in mine:
                 p = pieces[k]
-                sound, first = render(rate, x, p)
-                voice = (p["at"], p["at"] + p["voice"][1] - p["voice"][0]) if p["kind"] == "added" else ("", "")
+                sound, _ = render(rate, x, p)
+                row = planned_row(p, s["stem"], k + 1)
                 for name in "AB":
                     wavfile.write(Path(draft) / f"{name}{numbers[name][k]:03}.wav", rate, sound)
-                    rows.append([name, numbers[name][k], p["kind"], s["stem"], first, *p["core"], *voice,
-                                 p.get("place", ""), p.get("level_db", ""), len(sound), rate, k + 1, p.get("pair_id", "")])
+                    rows.append({**row, "listener": name, "number": numbers[name][k], "frames": len(sound), "rate": rate})
         # Pieces were drafted session by session. Neither the order of saving nor a file time may show that.
         for path in sorted(Path(draft).iterdir()):
             final = out / path.name[0] / path.name[1:]
             shutil.copyfile(path, final)
             os.utime(final, (0, 0))
     with open(out / "key.csv", "w", newline="") as f:
-        csv.writer(f).writerows([FIELDS, *sorted(rows)])
+        writer = csv.DictWriter(f, fieldnames=FIELDS)
+        writer.writeheader()
+        writer.writerows(sorted(rows, key=lambda r: (r["listener"], r["number"])))
     return count(pieces)
 
 
@@ -330,10 +361,12 @@ def b01_again(sessions):
 
 def score(root, out, files):
     keys, added = read_key(out / "key.csv")
-    marks = {name: read_marks(path, keys[name]) for name, path in files.items()}
-    stems = {row["session"] for row in keys["A"].values()}
     practice = not added
-    sessions = [s for s in load(root, practice) if s["stem"] in stems]
+    sessions = load(root, practice)
+    rounds = (1, 2) if practice else (0,)
+    if not any(matches_plan(keys, sessions, round_) for round_ in rounds):
+        raise ValueError("key does not match the complete planned assignment")
+    marks = {name: read_marks(path, keys[name]) for name, path in files.items()}
 
     def timeline(name, keep):
         """Marks per session from the main pieces that start in the 20 s that count."""
