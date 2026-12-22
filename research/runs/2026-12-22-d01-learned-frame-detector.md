@@ -310,9 +310,9 @@ not the method") but does not establish it, because a stronger model was not tri
 ### Next discriminating test
 
 Keep this harness, split, budget, metric and decision rule, and replace only the 80 log-mel features with a frozen
-pretrained general-audio embedding per 20 ms frame (no fine-tuning, license checked first). If that detector also
-scores below the first pass's lower bound (0.47) above the shift, the room recording or the bout-level Pant label,
-not the features, limits frame detection on S02. If it reaches that bound, the method was the bottleneck.
+pretrained general-audio embedding per 20 ms frame (no fine-tuning, license checked first). Reaching the first
+pass's lower bound (0.47) above the shift would suggest that feature choice matters in this harness. A second miss
+would leave feature choice, room recording quality and the bout-level Pant label as rival explanations.
 
 ### Reproduce
 
