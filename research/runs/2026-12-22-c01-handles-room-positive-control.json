@@ -1,0 +1,353 @@
+{
+ "source": "CatMeows 1.0.2 dataset.zip (MD5 b5fa911bcd6514e39dfef6876f747df4), CC BY-NC 4.0; aggregates only",
+ "plan_commit": "a9d568a",
+ "scored_commit": "d7e3f58",
+ "command": "python -m experiments.c01_handles_room_control WAV_DIR",
+ "frozen_score": {
+  "admitted": 439,
+  "dropped_miscoded_duplicates": 1,
+  "verdict": "handles insensitive to place",
+  "primary_handles": {
+   "homes": 8,
+   "cats": 15,
+   "triplets": 78,
+   "blocks": 66,
+   "clips": 357,
+   "swappable_units": 27,
+   "estimate": 0.30859,
+   "ci95": [
+    0.07243,
+    0.54476
+   ],
+   "p": 0.9463,
+   "null_mean": 0.50189,
+   "range_dropping_one_home": [
+    0.25744,
+    0.35268
+   ]
+  },
+  "secondary_meow": {
+   "homes": 8,
+   "cats": 15,
+   "triplets": 78,
+   "blocks": 66,
+   "clips": 357,
+   "swappable_units": 27,
+   "estimate": 0.51823,
+   "ci95": [
+    0.21721,
+    0.81925
+   ],
+   "p": 0.4768,
+   "null_mean": 0.50026,
+   "range_dropping_one_home": [
+    0.4494,
+    0.59226
+   ]
+  },
+  "per_home": [
+   {
+    "id": "H1",
+    "cats": 8,
+    "triplets": 41,
+    "handles": 0.63542,
+    "meow": 0.64583,
+    "handle_peak_db_isolation_minus_home": -4.08429
+   },
+   {
+    "id": "H2",
+    "cats": 1,
+    "triplets": 12,
+    "handles": 0.66667,
+    "meow": 0.66667,
+    "handle_peak_db_isolation_minus_home": -4.66314
+   },
+   {
+    "id": "H3",
+    "cats": 1,
+    "triplets": 3,
+    "handles": 0.33333,
+    "meow": 1.0,
+    "handle_peak_db_isolation_minus_home": 2.41544
+   },
+   {
+    "id": "H4",
+    "cats": 1,
+    "triplets": 12,
+    "handles": 0.33333,
+    "meow": 0.83333,
+    "handle_peak_db_isolation_minus_home": -1.4363
+   },
+   {
+    "id": "H5",
+    "cats": 1,
+    "triplets": 6,
+    "handles": 0.5,
+    "meow": 0.5,
+    "handle_peak_db_isolation_minus_home": -5.95126
+   },
+   {
+    "id": "H6",
+    "cats": 1,
+    "triplets": 2,
+    "handles": 0.0,
+    "meow": 0.5,
+    "handle_peak_db_isolation_minus_home": -6.61046
+   },
+   {
+    "id": "H7",
+    "cats": 1,
+    "triplets": 1,
+    "handles": 0.0,
+    "meow": 0.0,
+    "handle_peak_db_isolation_minus_home": -3.59364
+   },
+   {
+    "id": "H8",
+    "cats": 1,
+    "triplets": 1,
+    "handles": 0.0,
+    "meow": 0.0,
+    "handle_peak_db_isolation_minus_home": -14.4303
+   }
+  ],
+  "also_reported": {
+   "handles_without_level_t9_features": {
+    "homes": 8,
+    "cats": 15,
+    "triplets": 78,
+    "blocks": 66,
+    "clips": 357,
+    "swappable_units": 27,
+    "estimate": 0.30599,
+    "ci95": [
+     0.07264,
+     0.53934
+    ],
+    "p": 0.9484,
+    "null_mean": 0.50186,
+    "range_dropping_one_home": [
+     0.25446,
+     0.3497
+    ]
+   },
+   "handles_plain_distance": {
+    "homes": 8,
+    "cats": 15,
+    "triplets": 78,
+    "blocks": 66,
+    "clips": 357,
+    "swappable_units": 27,
+    "estimate": 0.32031,
+    "ci95": [
+     0.0693,
+     0.57132
+    ],
+    "p": 0.9325,
+    "null_mean": 0.50192,
+    "range_dropping_one_home": [
+     0.25893,
+     0.36607
+    ]
+   },
+   "home_food_only": {
+    "handles": {
+     "homes": 5,
+     "cats": 9,
+     "triplets": 38,
+     "blocks": 39,
+     "clips": 223,
+     "swappable_units": 14,
+     "estimate": 0.54,
+     "ci95": [
+      0.20071,
+      0.87929
+     ],
+     "p": 0.4211,
+     "null_mean": 0.49925,
+     "range_dropping_one_home": [
+      0.425,
+      0.59167
+     ]
+    },
+    "meow": {
+     "homes": 5,
+     "cats": 9,
+     "triplets": 38,
+     "blocks": 39,
+     "clips": 223,
+     "swappable_units": 14,
+     "estimate": 0.78667,
+     "ci95": [
+      0.50202,
+      1.0
+     ],
+     "p": 0.0245,
+     "null_mean": 0.49876,
+     "range_dropping_one_home": [
+      0.73333,
+      0.85833
+     ]
+    }
+   },
+   "home_brushing_only": {
+    "handles": {
+     "homes": 7,
+     "cats": 13,
+     "triplets": 68,
+     "blocks": 57,
+     "clips": 237,
+     "swappable_units": 24,
+     "estimate": 0.54252,
+     "ci95": [
+      0.26501,
+      0.82002
+     ],
+     "p": 0.3381,
+     "null_mean": 0.50083,
+     "range_dropping_one_home": [
+      0.46627,
+      0.63294
+     ]
+    },
+    "meow": {
+     "homes": 7,
+     "cats": 13,
+     "triplets": 68,
+     "blocks": 57,
+     "clips": 237,
+     "swappable_units": 24,
+     "estimate": 0.47959,
+     "ci95": [
+      0.13954,
+      0.81964
+     ],
+     "p": 0.5311,
+     "null_mean": 0.5,
+     "range_dropping_one_home": [
+      0.39286,
+      0.55952
+     ]
+    }
+   },
+   "handle_peak_db_isolation_minus_home_median_over_homes": -4.37371
+  }
+ },
+ "power_simulation_before_scoring": {
+  "command": "python -m experiments.c01_handles_room_control WAV_DIR --simulate 2000",
+  "synthetic": true,
+  "rows": {
+   "room strength 0": {
+    "mean_accuracy": 0.49872,
+    "handles see place": 0.023,
+    "handles insensitive to place": 0.3825,
+    "inconclusive": 0.5945,
+    "p<=0.05": 0.038,
+    "plain_distance_mean_accuracy": 0.528,
+    "plain_distance_p<=0.05": 0.051
+   },
+   "room strength 0.3": {
+    "mean_accuracy": 0.55088,
+    "handles see place": 0.0735,
+    "handles insensitive to place": 0.247,
+    "inconclusive": 0.6795,
+    "p<=0.05": 0.114,
+    "plain_distance_mean_accuracy": 0.57404,
+    "plain_distance_p<=0.05": 0.121
+   },
+   "room strength 0.45": {
+    "mean_accuracy": 0.60728,
+    "handles see place": 0.1665,
+    "handles insensitive to place": 0.118,
+    "inconclusive": 0.7155,
+    "p<=0.05": 0.225,
+    "plain_distance_mean_accuracy": 0.6249,
+    "plain_distance_p<=0.05": 0.233
+   },
+   "room strength 0.6": {
+    "mean_accuracy": 0.67771,
+    "handles see place": 0.282,
+    "handles insensitive to place": 0.0235,
+    "inconclusive": 0.6945,
+    "p<=0.05": 0.41,
+    "plain_distance_mean_accuracy": 0.68848,
+    "plain_distance_p<=0.05": 0.436
+   },
+   "room strength 0.75": {
+    "mean_accuracy": 0.75211,
+    "handles see place": 0.4755,
+    "handles insensitive to place": 0.004,
+    "inconclusive": 0.5205,
+    "p<=0.05": 0.6765,
+    "plain_distance_mean_accuracy": 0.75306,
+    "plain_distance_p<=0.05": 0.69
+   },
+   "room strength 0.9": {
+    "mean_accuracy": 0.81592,
+    "handles see place": 0.649,
+    "handles insensitive to place": 0.0005,
+    "inconclusive": 0.3505,
+    "p<=0.05": 0.8535,
+    "plain_distance_mean_accuracy": 0.81378,
+    "plain_distance_p<=0.05": 0.8735
+   },
+   "room strength 1.2": {
+    "mean_accuracy": 0.91207,
+    "handles see place": 0.925,
+    "handles insensitive to place": 0.0,
+    "inconclusive": 0.075,
+    "p<=0.05": 0.975,
+    "plain_distance_mean_accuracy": 0.90405,
+    "plain_distance_p<=0.05": 0.9735
+   },
+   "room strength 1.8": {
+    "mean_accuracy": 0.98255,
+    "handles see place": 0.998,
+    "handles insensitive to place": 0.0,
+    "inconclusive": 0.002,
+    "p<=0.05": 0.9995,
+    "plain_distance_mean_accuracy": 0.97788,
+    "plain_distance_p<=0.05": 0.999
+   }
+  }
+ },
+ "exploratory_post_hoc": {
+  "command": "python -m experiments.c01_handles_room_control WAV_DIR --exploratory",
+  "note": "written after the frozen score; cannot change the verdict",
+  "rows": {
+   "handles": {
+    "homes_equal": 0.30859,
+    "ci95": [
+     0.07243,
+     0.54476
+    ],
+    "p": 0.9463,
+    "share_of_labelings_at_or_below": 0.05675,
+    "cats_equal": 0.46111,
+    "triplets_equal": 0.5
+   },
+   "handles_mean_level_only": {
+    "homes_equal": 0.52604,
+    "ci95": [
+     0.20627,
+     0.84581
+    ],
+    "p": 0.40525,
+    "share_of_labelings_at_or_below": 0.60435,
+    "cats_equal": 0.53333,
+    "triplets_equal": 0.51282
+   },
+   "handle_peak_db_only": {
+    "homes_equal": 0.42708,
+    "ci95": [
+     0.14486,
+     0.70931
+    ],
+    "p": 0.73275,
+    "share_of_labelings_at_or_below": 0.27425,
+    "cats_equal": 0.5,
+    "triplets_equal": 0.46154
+   }
+  }
+ }
+}

@@ -4,7 +4,12 @@ import unittest
 import zipfile
 from pathlib import Path
 
-import numpy as np
+try:
+    import numpy as np
+except ModuleNotFoundError as exc:
+    if exc.name not in {"numpy"}:
+        raise
+    raise unittest.SkipTest("needs numpy") from exc
 
 from experiments import whine_gaze_control as w
 
