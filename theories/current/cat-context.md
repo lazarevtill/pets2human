@@ -24,3 +24,15 @@ small lead over background is unconfirmed and sensitive to one home.
 
 The [follow-up plan](https://github.com/lazarevtill/pets2human/pull/26) would test a single fixed model.
 The [source audit](../../research/runs/2026-12-21-cat-source-audit.md) found no eligible new collection.
+
+**What background can identify.** The same handles [matched quiet gaps](../../research/runs/2026-12-22-c01-handles-vs-gap-background.md)
+from their own recording over another home's 98.5% of the time in five homes. This leaves
+home, cat, session and recording setup entangled. On [web recordings](../../research/runs/2026-12-22-ext-inat-background-recorder.md)
+quiet audio matched the observer account across dates 77% of the time in 20 accounts.
+A stricter filter gave 60% on ten accounts with a wide interval that included chance.
+An account can cover several animals or locations. Keep account groups together and measure
+background performance on the target archive itself.
+
+**Transfer still needs new homes.** A [split by session number](../../research/runs/2026-12-22-c01-time-forward-split.md)
+gave a 0.119 macro-F1 advantage over surrounding audio in eight known homes after calibration.
+The one home with confirmed chronological order showed little separation.
