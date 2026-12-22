@@ -1,6 +1,7 @@
 # Run: does a trained spectral frame classifier find pant time better than D01's energy rule?
 
-- Status: **proposed** (plan frozen before any feature is computed or any model is fitted)
+- Status: **blocked before scoring** (plan frozen in `9eb03c0`, before any feature was computed or any model fitted;
+  see [Blocker](#blocker-2026-12-22))
 - Species and scope: dogs; S02 only; young dogs playing with their caregiver in one laboratory, room microphone
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5)
   is track owner, data steward and analyst; checker pending
@@ -147,12 +148,40 @@ technical error before any score is printed, fix the bug, record the attempt and
 No change to features, model, labels, budget or metric after any score is seen. Exploratory analyses after scoring,
 if any, are labelled as such. Models, features and probabilities stay in memory and are not saved.
 
+## Blocker (2026-12-22)
+
+Nothing was scored. No harness was committed, no feature was computed and no model was fitted.
+Only the plan above, the admission check and the counts in it exist.
+
+- *What happened:* writing `experiments/d01_learned_frames.py`, the frozen pipeline with its
+  `StandardScaler` and `LogisticRegression` fits, was denied by the local ml-pipeline training guard.
+  The git-ignored pipeline file in this worktree holds the three gate lines the run's orchestrator
+  supplied, word for word. The guard's negation filter matches the word "waiting" in them
+  ("without waiting"), so it reads every gate as not approved. Same cause as
+  [#33](https://github.com/lazarevtill/pets2human/pull/33), [#34](https://github.com/lazarevtill/pets2human/pull/34)
+  and [#37](https://github.com/lazarevtill/pets2human/pull/37). Per the run's instructions the guard
+  was neither switched off nor worked around.
+- *Exact missing input:* a training-gate entry for this worktree that the guard accepts (Gates A,
+  B and C, or the matching overrides), recorded by the user. Alternatively, the user runs the
+  scoring step under this unchanged plan.
+- *Already satisfied:* files 03, 04, 05 and 07 match the frozen MD5 values; D01's unchanged
+  `audit` passed (30 sessions, maximum cross-session envelope correlation 0.981755) with the
+  planned split (reserved 7 dates, 12 dogs, 22 sessions, 857 pants); `04` holds both layers
+  (30 tables each). CC BY 4.0 allows this local analysis and model fitting with credit. A private
+  Python 3.13.13 environment with NumPy 2.2.6, SciPy 1.15.3, SoundFile 0.13.1 and scikit-learn 1.7.2
+  is ready outside Git.
+- *Next owner:* @lazarevtill (gate entry), then the analyst implements and scores once under this
+  unchanged plan.
+
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: D01, parents [#3](https://github.com/lazarevtill/pets2human/pull/3)
-  and [#16](https://github.com/lazarevtill/pets2human/pull/16); plan commit and PR recorded after push
+  and [#16](https://github.com/lazarevtill/pets2human/pull/16); plan commit `9eb03c0`;
+  [PR #44](https://github.com/lazarevtill/pets2human/pull/44) (draft)
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill as owner, data steward and
   analyst; checker pending
-- Output from each role and unresolved responsibility: plan only
+- Output from each role and unresolved responsibility: steward: source and terms check, digests,
+  admission and split recount. Analyst: none yet (blocked)
 - Independent replay or self-check; separate fresh-data replication if any: none yet
-- Links to contribution log, source-use row and proposed discovery impact: added with the result
+- Links to contribution log, source-use row and proposed discovery impact: LOG.md, SOURCES.md and
+  DISCOVERY_REVIEWS.md rows will be added with the result
