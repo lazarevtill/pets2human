@@ -1,6 +1,8 @@
 # Run: B01 · do dogs look longer toward the hidden speaker after whines than after a control sound, dog by dog?
 
-- Status: **proposed**. Plan frozen in this commit. Nothing scored.
+- Status: **inconclusive; falsifier met**. Under the frozen rule the whine-over-control gaze effect
+  is not reproduced dog by dog (Holm-adjusted p = 0.069), and the interval still allows the
+  published size. Plan frozen in `20c546b`, scored once on 2026-12-22.
 - Species and scope: dogs as listeners. One published playback study with 16 dogs, reanalyzed.
   This project plays no sounds to animals.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code
@@ -171,22 +173,126 @@ S01, S02 and S03; this run uses none of them.
 
 ## Reproduction
 
+Python 3.13 with [numpy 2.4.6](../../experiments/whine_gaze_control_requirements.txt). Download
+S1 Data from the link above and check its SHA-256; the script refuses any other file.
+
 ```
-python -m experiments.whine_gaze_control --simulate        # power table above
-python -m experiments.whine_gaze_control PATH/TO/journal.pone.0152920.s001.xlsx
+python -m experiments.whine_gaze_control --simulate        # power table above, about 3 minutes
+python -m experiments.whine_gaze_control PATH/TO/journal.pone.0152920.s001.xlsx \
+  > research/runs/2026-12-22-ext-whine-gaze-control.json  # scoring, under 2 seconds
+python -m unittest tests.test_whine_gaze_control           # synthetic tests, no data
 ```
 
 ## Results
 
-Not yet scored.
+Scored once on 2026-12-22. All 16 dogs entered; none excluded. Aggregates are in
+[the JSON](2026-12-22-ext-whine-gaze-control.json). d = mean of the two whines minus the control,
+in seconds of the published column.
+
+**Primary test** (exact sign-flip, 65,536 patterns; dog bootstrap 95% interval; Holm over three):
+
+| Outcome | Mean d | Interval | Median d | Dogs above zero | p | Holm p |
+| --- | --- | --- | --- | --- | --- | --- |
+| Gaze toward speaker (primary) | **+7.0 s** | **+1.4 to +12.9** | +5.7 | 11 of 16 | 0.035 | **0.069** |
+| Near the fence | +5.6 s | +0.8 to +10.1 | +7.0 | 10 of 16 (4 at zero) | 0.043 | 0.069 |
+| Stress behavior | +2.2 s | +0.8 to +3.8 | +0.35 | 10 of 16 (4 at zero) | 0.010 | 0.029 |
+
+Condition means for gaze: familiar 26.3 s, stranger 23.5 s, control 18.0 s. Session means:
+21.3, 18.7 and 27.8 s for sessions 1, 2 and 3.
+
+**Verdict for gaze.** The falsifier is met: Holm-adjusted p = 0.069 > 0.05, so the effect is not
+reproduced at the dog level under the frozen rule. The interval's upper limit, 12.9 s, is above
+the frozen detectable size of 9.4 s, so the result is **inconclusive**, not contradicted. The
+estimate, +7.0 s, is close to the published β of 7.8 s.
+
+**Forecast.** Wrong in two of three places. Gaze did not survive Holm. Stress behavior did
+(Holm p = 0.029). Fence proximity did not, as forecast.
+
+**Named checks** (gaze; reported whatever they show; none changes the verdict):
+
+| Check | Mean d | Interval | Dogs above zero | p |
+| --- | --- | --- | --- | --- |
+| 1. Session-centred | +7.7 s | +3.1 to +12.6 | 14 of 16 | 0.006 |
+| 2. Control slot, exact over 3^16 | +7.0 s | | | 0.020 |
+| 3a. Control in session 1 (6 dogs) | +10.6 s | +5.0 to +19.5 | 6 of 6 | 0.031 |
+| 3b. Control in session 2 or 3 (10 dogs) | +4.8 s | −2.7 to +12.4 | 5 of 10 | 0.28 |
+
+1. Removing the session means makes the effect clearer, not weaker. The control fell in
+   session 3, the session with the most gaze, for 6 dogs. The SD of the session-centred d is
+   9.9 s, the same as the SD derived from the paper's standard error. So the paper's model and
+   this test agree once session is removed; the frozen primary did not remove it.
+2. The design-based test gives p = 0.020 before correction, close to the sign-flip p. The
+   sign-flip symmetry assumption does not drive the result.
+3. The effect sits mostly in the 6 dogs that heard the control first. This split is tied to the
+   session effect itself: a control in session 1 is compared with whines that include
+   session 3. Session means alone predict about +2 s for the first group and −2 s for the
+   second, so most of the gap between them is the session effect. The plan did not test the
+   difference between the two parts, and 6 against 10 dogs is too few to separate novelty from
+   session.
+
+Fence proximity and stress, same checks: session-centred p = 0.062 and 0.006; control slot
+p = 0.058 and 0.078 (all before correction).
+
+**Exploratory** (decided in the plan, not tested for the verdict):
+
+- Familiar minus stranger gaze: +2.8 s (−3.2 to +8.7), 9 of 16 above zero, p = 0.38.
+- Familiar minus control: +8.4 s (+1.7 to +14.9), p = 0.033. Stranger minus control: +5.6 s
+  (−0.5 to +12.1), p = 0.11.
+- Leave one dog out: mean d from +5.3 to +8.4 s; the largest p is 0.069. No single dog carries
+  the result. Stranger callers could not be dropped: the data do not say who they were.
+- With the observed SD of d (12.1 s) instead of the paper's, the detectable size would be 11.5 s.
+  The upper limit, 12.9 s, is above that too, so the verdict would not change.
+
+**Self-check.** A second implementation in the same session (pure Python, its own XML reader,
+brute-force sign flips, kept outside Git) reproduced the three primary means, sign-flip p values,
+Holm p values and the session-centred p values exactly. This is a self-check by the same agent,
+not an independent replay.
+
+**Deviations from the plan.** None in the analysis. One correction to "Data already inspected":
+the structure check before freezing also printed, for `Sex` and the five unused behavior columns,
+the count of numeric cells and of distinct values. No values were shown.
+
+## Evidence strength, limits and next test
+
+**Evidence strength: weak.** One published study, 16 dogs, an answer partly foreseeable from
+the paper. The direction agrees with the paper on all three outcomes. Whether gaze passes
+depends on a choice made before scoring: raw values with Holm across three outcomes fail at
+0.069; session-centred values pass (exploratory: Holm p = 0.017 if all three outcomes are
+centred). The frozen rule keeps the verdict at inconclusive.
+
+**Limits.**
+
+- The control is an artificial tone sequence, not a dog sound. A gaze difference says dogs look
+  more toward a dog whine than toward this tone. It does not say they hear distress.
+- The stress column includes the subject's own whining, so part of the stress effect may be the
+  dogs calling back. The column cannot be split.
+- Stranger whines were shared between some dogs, and S1 Data does not say how. Shared stimuli
+  make those dogs less than independent for the stranger condition.
+- No behavior before the call was recorded. The control sound in the same dog is the only
+  baseline.
+- Units are taken as seconds from the paper's wording; the column is not labelled.
+- Counterbalancing makes the control-slot test approximate.
+- A reanalysis of the same table is not a replication on new dogs.
+
+**One next discriminating test.** Run this frozen dog-level test, with session-centred values as
+the primary, on a second published table in which other dogs heard a dog whine and a non-dog
+control in a recorded order. [Huber and coauthors (2017)](https://doi.org/10.1007/s10071-017-1092-8)
+is a candidate if its data are released under open terms. A session-centred p ≤ 0.05 there would
+turn this into a repeated result; an interval below the detectable size would count against it.
 
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: B01. Parent: the
-  [listener reactions reanalysis](2026-12-21-dog-call-reactions.md). Plan commit and PR added
-  after pushing.
+  [listener reactions reanalysis](2026-12-21-dog-call-reactions.md). Plan commit `20c546b`,
+  [PR #64](https://github.com/lazarevtill/pets2human/pull/64).
 - Track owner / data steward / analyst / checker: @lazarevtill accountable; Claude Code (Opus 5.5)
   in all four roles for this pass, with role overlap. An independent checker agent reviews next.
-- Output from each role and unresolved responsibility: pending.
-- Independent replay or self-check: pending.
-- Links to contribution log, source-use row and proposed discovery impact: pending.
+- Output from each role and unresolved responsibility: steward: source, terms, digest, labels and
+  the caller limit; analyst: [code](../../experiments/whine_gaze_control.py),
+  [test](../../tests/test_whine_gaze_control.py) and [aggregates](2026-12-22-ext-whine-gaze-control.json);
+  first checker: the self-check above. Unresolved: independent replay by the checker agent.
+- Independent replay or self-check: self-check only, same agent, same table. No fresh-data
+  replication.
+- Links to contribution log, source-use row and proposed discovery impact: [LOG.md](../../LOG.md),
+  [SOURCES.md](../../SOURCES.md) (S77), [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md):
+  qualifies a published finding; no project discovery changed.
