@@ -1,13 +1,14 @@
-# Run: among café cats, is surprise at a moved voice larger for the owner's voice than for a familiar cat's call?
+# Run: T-73 · among café cats, is surprise at a moved voice larger for the owner's voice than for a familiar cat's call?
 
-- Status: **proposed; plan frozen in this commit.** Structural checks made before this commit
-  already meet the stop rule below, so the expected output is an audit, not a test.
+- Status: **blocked** (plan frozen in `22179af`; stop rule met; [audit](#audit-results-2026-12-22)
+  published, question not scored). The supplements name no café for Experiment 1 cats.
 - Species and scope: cats as listeners; one published playback study, reanalysed from its
   supplementary tables. This project plays no sounds to animals.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
   (Opus 5.5) acts as track owner, data steward, analyst and first checker. An independent
   checker agent reviews the PR afterwards.
-- Date: 2026-12-22. Runtime: Python 3.13, pandas, numpy. Command: fixed in the results commit.
+- Date: 2026-12-22. Runtime: Python 3.13, standard library only (the plan's pandas and numpy
+  were not needed). Command: `python -m experiments.owner_voice_cafe SUPPLEMENT_DIR`
 
 ## Plan
 
@@ -131,8 +132,100 @@ Nothing else will be computed from these files in this run.
 
 ## Handoffs and track record
 
-- Track ID: NEW until GitHub assigns the PR number. Parent: B01 listener reactions
+- Track ID: T-73, [PR #73](https://github.com/lazarevtill/pets2human/pull/73), plan commit
+  `22179afcfe389ff87333dc75a44969290b2de46acb1002906b6f0ca73559f8c8`. Parent: B01 listener reactions
   ([PR #10](https://github.com/lazarevtill/pets2human/pull/10)) applied the same "test the
   difference" check to dogs; this run applies it to cats and to housing.
 - Track owner, data steward, analyst and first checker: Claude Code (Opus 5.5) for @lazarevtill.
   Independent checker: a separate agent, after the PR is opened.
+- Output: the [audit JSON](2026-12-22-ext-owner-voice-cafe.json),
+  [code](../../experiments/owner_voice_cafe.py) and [test](../../tests/test_owner_voice_cafe.py).
+  Unresolved: café identity and the ID key for Experiment 1 (see next test). Next owner: the
+  maintainer, for the decision on asking the authors.
+- Self-check: the same agent wrote and ran the audit. The control in A3 and the corroboration
+  below are checks within one implementation, not an independent replay.
+- Records: [LOG.md](../../LOG.md), [S97 use row](../../SOURCES.md#use-log),
+  [discovery review](../../DISCOVERY_REVIEWS.md). Proposed impact: no discovery changed.
+
+## Audit results (2026-12-22)
+
+Run once on the pinned files with digests checked. The script drops the rating and latency
+columns as it reads each row; no outcome value was printed or used. Counts are from the
+[audit JSON](2026-12-22-ext-owner-voice-cafe.json).
+
+| Check | Experiment 1 (owner's voice) | Experiment 2 (cat's meow) | Experiment 3 (electronic sounds) |
+| --- | --- | --- | --- |
+| A1 cats rated, paper | 49, paper 50 | 45, paper 45 | 47, paper 47 |
+| A1 clips, paper | 80 trials (81 labels), paper 82 | 82, paper 82 | 83, paper 83; its four cells add to 84 |
+| A1 raters | 8 | 8 | 8 |
+| A2 housing in subject table | 27 "Cat café", 23 "House", **no café named** | café A 5, B 5, C 22, D 13 | 24 "Cat café", 23 "House" |
+| A3 trial loss agrees under the same codes | 18 of 45 shared codes | 45 of 45 | 46 of 47 |
+| A3 best order-keeping renumbering | 1 mismatch, unique | not needed | not needed |
+| A4 cats listed in both Experiments 1 and 2 | 14 by this table | 16 by this table (paper text: 16) | |
+| A5 clips with other than 8 rater rows | 1 clip split 7 + 1 | none | none; 1 cat's two clips share one order label |
+| A6 eligible same-sound cats with both trials | 15; inferred 7 café, 8 house | 20: A 1, B 3, C 9, D 7 | 17 |
+| A7 latency file | 50 cats; 1 has no ratings | 45 cats, codes carry a suffix | 47 cats, codes carry a suffix |
+
+**Primary.** Not computed. Experiment 1 names no café for any cat, so the café-cluster interval
+cannot be built. This meets the stop rule. Ratings and latencies were not read.
+
+**What else blocks it.**
+
+1. In Experiment 1 the rating codes (n1 to n55, with gaps) are not the S1 Table codes (N1 to N50).
+   Under the same names, trial loss agrees for 18 of 45 cats. So the published files do not say
+   which rated cat lived in a café.
+2. No code links a cat across experiments. The two subject tables disagree on how many cats took
+   part in both (14 against 16). Overlaps with Experiment 3 also differ by one in each direction.
+3. Cafés A and C supplied cats to both experiments. So the union holds at most 7 cafés, not 9.
+4. Even with café names, the primary would compare about 7 Experiment 1 café cats with 20
+   Experiment 2 cats, in at most 7 cafés.
+
+**Control (planned within A3).** The same alignment method finds the codes consistent where the
+tables and ratings are known to share them: 45 of 45 in Experiment 2. In Experiment 3 the one
+miss is the cat whose two clips share one order label (exploratory check). So the method does not
+explain the Experiment 1 mismatch.
+
+**Corroboration (planned within A3).** The best renumbering keeps the rating codes in numeric
+order and drops one table row. Only one row gives the fewest mismatches. It is exactly where the
+one cat that has latencies but no ratings falls in numeric order. One cat still disagrees: it has
+one rated trial but no error note.
+
+**Exploratory, decided after the first run.** The first run reported every Experiment 2 and 3 latency
+code as missing from the ratings. The latency file writes these codes with a constant
+two-character suffix. The script now strips it when no code matches as written, and reports both.
+The A1 clip count by condition and the paper's stated total were added at the same time. No
+frozen check was changed.
+
+**Synthetic checks of the frozen primary** (tests, not data): the café-cluster interval excludes 0
+for a planted difference of 1.5 points (1.12 to 1.96); it covers 0 in 19 of 20 null samples; and
+with café-level effects it is 3.6 points wide, against 1.5 when the same cats are resampled one
+by one.
+
+## Conclusion
+
+The question is open. The published supplements cannot support a housing-matched contrast
+between the owner's voice and a familiar cat's call. This audit says nothing about whether cats
+track their owner's location.
+
+**Evidence strength.** Descriptive, complete for the pinned files. Self-checked only.
+
+**Limits.** The renumbering is an inference, not the authors' key; one cat stays unexplained. The
+cat ages in the subject tables were not used. The stimulus tables (S4, S5) were not read beyond
+their captions. Nothing here tests the paper's own analysis.
+
+**One next discriminating test.** The maintainer decides whether to ask the authors for three
+fields: the café of each Experiment 1 cat, the key from rating codes to S1 Table rows, and a
+cross-experiment cat key. With them, run the frozen primary once:
+`primary()` in the script, with the plan's seed and 10,000 resamples. It would be weak with about
+7 cats on one side. A stronger test needs new data in which the same café cats hear both sound
+types, collected by a lab with its own approval; this project plays no sounds to animals.
+
+## Reproduction
+
+```
+python -m experiments.owner_voice_cafe SUPPLEMENT_DIR > audit.json
+python -m unittest tests.test_owner_voice_cafe
+```
+
+SUPPLEMENT_DIR holds files s001 to s003 and s008 to s011 from the
+[article page](https://doi.org/10.1371/journal.pone.0257611), with the SHA-256 digests above.
