@@ -1,6 +1,6 @@
 # Run: C01 · does abstaining on low-confidence meows raise accuracy in unseen homes? (H3 pilot)
 
-- Status: **proposed** (plan only; nothing scored)
+- Status: **blocked before scoring** (plan frozen in `b8ebcda`; nothing fitted or scored; see [Blocker](#blocker-and-exact-missing-input-2026-12-22))
 - Species and scope: cats; CatMeows only; three recorded situations (brushing, waiting for food,
   isolation in an unfamiliar place). **A pilot on spent clips**: C01 and its follow-ups have scored these
   439 clips many times, so nothing here can confirm anything about cats or new homes
@@ -9,6 +9,9 @@
 - Date: 2026-12-22. Runtime: Python 3.13, [pinned packages](../../experiments/c01_requirements.txt)
 - Command (to be written before scoring): `python -m experiments.c01_abstention WAV_DIR`
 - Parent: [C01](2026-12-21-c01-household-handle-control.md); protocol [H3](../../docs/protocol.md)
+- Related H3 work on dogs, opened after this plan: [#56](https://github.com/lazarevtill/pets2human/pull/56)
+  (threshold set on random clips, blocked) and [#59](https://github.com/lazarevtill/pets2human/pull/59)
+  (confidence for a breed left out, inconclusive). This is the first H3 pilot on cats, not on the project
 
 ## Plan, frozen before any confidence or probability was computed on real audio
 
@@ -118,9 +121,69 @@ tiny homes the same say as large ones. All three situations appear in training, 
 abstention on an unrepresented situation, which H3 and T-18's K2 ask for. A confirmatory test (K2) still needs
 **at least 16 new homes** with three or more recorded situations, so one can be kept back.
 
+## Notes added after the plan commit, before any score
+
+The plan above is unchanged. These notes change no arm, metric, threshold or decision rule.
+
+### Blocker and exact missing input (2026-12-22)
+
+Nothing was scored. No harness is committed, no feature was computed, no model was fitted, and no
+confidence or probability exists. Only the plan, the data check and the counts in it exist.
+
+- *What happened:* writing `experiments/c01_abstention.py`, C01's logistic fits and held-out class
+  probabilities, was denied by the local ml-pipeline training guard. The git-ignored pipeline file in this
+  worktree holds the three gate lines the run's orchestrator supplied, word for word. The guard's negation
+  filter matches the word "waiting" in them ("without waiting"), so it reads every gate as not approved.
+  On 2026-12-22 the agent fixing the check re-created the file and passed it to the guard's own gate reader. It
+  returned no gate and no override approved, and the guard's decision function denies both fitting and
+  scoring. Same cause as [#33](https://github.com/lazarevtill/pets2human/pull/33),
+  [#37](https://github.com/lazarevtill/pets2human/pull/37) and
+  [#56](https://github.com/lazarevtill/pets2human/pull/56). The guard was not switched off, the user's
+  words were not reworded, and no fitting call was disguised.
+- *Exact missing input:* a training-gate entry for this worktree that the guard accepts (Gates A, B and C,
+  or the matching overrides), recorded by the user. Alternatively, the user runs the scoring step.
+- *Already satisfied:* CatMeows 1.0.2 passes C01's digest: 440 files, 439 admitted, 1 dropped, 21 cats,
+  11 homes, situations 127 / 92 / 220. The CC BY-NC 4.0 record allows this local, non-commercial use with
+  credit.
+- *Next owner:* @lazarevtill (gate entry). Then the analyst writes the harness and scores once under this
+  unchanged plan.
+
+### Corrections to the plan's descriptions (design unchanged)
+
+1. *Secondary centred arm.* #24 Amendment 1 removed each cat's mean in **both** arms, meow and handles.
+   This plan centres the meow only and compares it with the **uncentred** handles arm. So "centred meow −
+   handles" mixes the effect of centring with the meow-versus-background contrast and does not match its
+   precedent. The frozen comparison stays as written. A centred-handles comparison, if ever added, is
+   exploratory. The arm is secondary and cannot change the verdict.
+2. *Data already inspected.* In "#28 summary (centred meow 0.455, handles 0.407)", 0.407 is the pooled
+   macro-F1 of the **centred** handles arm ([#24's output](2026-12-21-c01-cat-mean-removed.json)). The
+   uncentred handles arm this plan uses scored 0.394 in C01. Both numbers were seen before the plan.
+
+### Known limit not listed in the plan
+
+The 10,000-draw home bootstrap holds predictions and thresholds fixed. It does not refit the models or
+re-pick the thresholds, so its intervals are probably too narrow. C01 noted that its intervals hold fitted
+models fixed. On dogs, [#47](https://github.com/lazarevtill/pets2human/pull/47) found that refitting widened
+fixed-prediction dog-bootstrap intervals 1.34 to 1.42 times for held-out macro-F1 and 1.60 to 1.66 times for
+a gap, which #47 reads as an upper bound. With 11 homes, two of them with 5 clips, an interval just above 0 under this rule is weaker evidence
+than it looks. The decision rule stays as frozen. If the plan is scored, this limit is reported beside the
+verdict.
+
 ## Handoffs and track record
 
-- Track C01; parent [PR #1](https://github.com/lazarevtill/pets2human/pull/1); plan commit: this commit; PR: to be opened as a draft.
+- Track C01; parent [PR #1](https://github.com/lazarevtill/pets2human/pull/1); plan commit `b8ebcda`;
+  [PR #34](https://github.com/lazarevtill/pets2human/pull/34) (draft).
 - Track owner, data steward and analyst: Claude Code (Opus 5.5) for @lazarevtill, one agent in all three roles.
-  Checker: pending.
-- Records: [log](../../LOG.md), [sources](../../SOURCES.md), [discovery review](../../DISCOVERY_REVIEWS.md) to be updated with the result.
+- Steward output: source and terms check, digest and counts. Analyst output: none yet, because scoring is
+  blocked.
+- Checker: a second Claude Code agent checked head `b8ebcda` on 2026-12-22. It was not blind: it read the
+  plan and the PR body. It confirmed that the plan commit is the first commit and is unchanged, that the diff
+  and the body publish no private data, and that the design follows H3 and C01's harness. It reran C01's
+  admission on the local copy (439 admitted, 1 dropped, 21 cats, 11 homes, digest passed, 127 / 92 / 220)
+  and checked the plan's per-home facts against committed records. All matched. It found no result to
+  check, missing log, source and discovery rows, a status line that did not name the blocker, the two
+  description errors and the bootstrap limit above, and a PR body that called this the first H3 pilot
+  without linking #56 and #59. A follow-up commit by a further agent fixed the records, the status and the
+  notes above. It did not change the plan, fit anything or score anything.
+- Records: [log](../../LOG.md), [sources](../../SOURCES.md) and [discovery review](../../DISCOVERY_REVIEWS.md)
+  rows added with outcome "blocked before scoring"; to be updated in place with the result.
