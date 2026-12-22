@@ -1,12 +1,13 @@
 # Run: DogSpeak · do recording descriptors alone recover breed on unheard dogs?
 
-- Status: **proposed** (plan frozen before any descriptor was computed or any model fitted)
+- Status: **contradicted within scope** (not shown under the frozen rule; plan frozen in `36df63e`,
+  harness committed in `ec634ca`, scored once)
 - Species and scope: dogs; DogSpeak only; breed is dataset metadata, not situation, meaning or intent
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
   (Opus 5.5) acts as data steward and analyst; checker pending
 - Repository commit, runtime version, date, command: plan written on `49cad9a` (main), 2026-12-22,
-  Python 3.13 with [T-6's pinned packages](../../experiments/dogspeak_requirements.txt). Command, once
-  the harness exists: `python -m experiments.t6_recording_descriptors DIR`
+  Python 3.13 with [T-6's pinned packages](../../experiments/dogspeak_requirements.txt). Scored on
+  `ec634ca`: `python -m experiments.t6_recording_descriptors DIR` (see [Reproduce](#reproduce))
 - Dataset source, pinned version and permitted use: S01 DogSpeak at revision
   `34c9047dcff6744700ce772d6acb313884ba8b14`, `metadata.csv` SHA-256
   `558bcba08d3fd4f21a89a1e7e8be2937637a5826cf59b37886c914453bb6ef05`, CC BY-NC-SA 4.0. Local,
@@ -134,9 +135,159 @@ level, clipping and DC offset describe the released waveform after that processi
 recording. Some labels are wrong (T-6's release audit). These clips were already used by T-6, so this is
 a reanalysis, not new evidence on new dogs.
 
+## Results
+
+Scored once on 2026-12-22 from a clean checkout of `ec634ca`: 2 worker processes, 12 min 47 s wall
+time (248 s of CPU) on a busy laptop. [Aggregate output](2026-12-22-t6-recording-descriptors.json),
+SHA-256 `e4617c8097dc247a35340cd30b5071ee7f48d287a51f8be44a23129da6d9471c`. T-6's input digest
+passed, and the replay gate passed: arm B gave 0.4311 held out and 0.4987 random, and its mean
+confusion equals T-6's published table cell for cell. No deviation from the plan.
+
+**Verdict under the frozen rule: not shown, and the falsifier is met.** The six recording descriptors
+reached 9% of the cepstral arm's held-out score above chance (95% interval 1% to 18%). The upper bound
+is below the planned 25%, so the claim that these descriptors recover a substantial share of T-6's
+breed signal is contradicted within scope. Their own score above shuffled labels was not significant
+either (p = 0.060).
+
+| Breed, dogs held out, 2,520 clips, 126 dogs | Macro-F1 | 95% interval | Range over 20 fold draws | p (200 shuffles) |
+| --- | --- | --- | --- | --- |
+| Shuffled breed, arm A refitted (chance) | 0.188 | 0.160 to 0.220 (95% of shuffles) | | |
+| **A: six recording descriptors (primary)** | **0.210** | **0.190 to 0.230** | 0.196 to 0.227 | **0.060** |
+| C: A plus log duration (secondary) | 0.215 | 0.194 to 0.236 | 0.199 to 0.239 | 0.055 |
+| B: T-6's 41 cepstral features (reference) | 0.431 | 0.395 to 0.466 | 0.421 to 0.440 | T-6: 0.005 |
+
+| Derived | Value | 95% interval |
+| --- | --- | --- |
+| **Share of B above chance reached by A** | **0.092** | **0.007 to 0.175** |
+| Share reached by C | 0.113 | 0.027 to 0.197 |
+| B minus A | 0.221 | 0.184 to 0.258 |
+
+Eleven of 200 shuffles scored at least as high as arm A, and ten as high as arm C. Chance for arm A
+(0.188) is below 0.2 because a level-only model with meaningless labels puts most clips into a few
+classes. T-6's published chance for arm B is 0.200.
+
+**Also reported (planned; none can change the verdict)**
+
+1. Arm C: above, 0.215, p = 0.055, share 0.11 (0.03 to 0.20). Duration adds almost nothing.
+2. Random clip split against dogs held out: A 0.226 (0.204 to 0.248) against 0.210, a rise of 0.016;
+   C 0.239 against 0.215, 0.024; B 0.499 against 0.431, 0.068 (T-6). The descriptors barely
+   recognize dogs or channels under a linear model either.
+3. Arm A held out, F1 by breed: chihuahua 0.31, German shepherd 0.25, husky 0.29, pitbull 0.11,
+   shiba inu 0.08. Mean confusion over draws, actual rows and predicted columns in the same order:
+
+   | | Chihuahua | German shepherd | Husky | Pitbull | Shiba inu |
+   | --- | --- | --- | --- | --- | --- |
+   | Chihuahua | 186.8 | 80.0 | 78.8 | 28.0 | 26.4 |
+   | German shepherd | 139.7 | 143.8 | 154.1 | 48.3 | 34.0 |
+   | Husky | 111.1 | 110.8 | 176.4 | 57.6 | 24.0 |
+   | Pitbull | 136.6 | 123.1 | 168.8 | 40.4 | 31.0 |
+   | Shiba inu | 222.0 | 154.3 | 156.0 | 55.4 | 32.3 |
+
+   Arm A sends 61% of clips to chihuahua or husky, and predicts shiba inu, the largest class
+   (620 clips), for only 148 clips in all.
+4. Arm B equals T-6: 0.4311 held out, 0.4987 random, same confusion.
+
+### Self-check (same agent, no model fitted)
+
+`experiments/t6_recording_descriptors_check.py` recomputes the six descriptors on the same 2,520 clips
+by a second route (integer samples, sliding windows, amplitudes): the largest difference from the
+harness is 1.4 × 10⁻¹⁴ dB, and both routes count the same clipped and DC values. Recounting macro-F1
+from the published mean confusions gives 0.2104, 0.4312 and 0.2153, within 0.0001 of the reported
+scores. This
+checks the descriptor code and the reported arithmetic, not the folds or the classifier, which the
+replay gate checked against T-6.
+
+### Exploratory, after seeing the scores
+
+- **Dogs do differ in level; breeds hardly do.** The same check script finds that between-dog
+  differences hold 33% of the variance in RMS level, 30% in peak, 17% in crest factor, 17% in clipped
+  share, 12% in DC offset and 20% in dynamic range. With 20 clips per dog, about 5% would be expected
+  from chance alone. 83 of 2,520 clips contain at least one clipped sample. The level differences
+  between channels exist but do not line up with breed.
+- **The share does not hinge on the chance choice.** With T-6's 0.200 as the chance for arm B, the
+  share is 0.097; with 0.200 for both arms, 0.045. Both are well below 0.25.
+- Small dogs pull together: arm A calls shiba inu clips chihuahua more often than anything else (222
+  of 620), and arm B's most common error for them is also chihuahua (162). Whether that is size,
+  loudness or chance is not tested.
+
+## Conclusion
+
+On these 126 DogSpeak dogs, six numbers describing level, peak, crest factor, clipping, DC offset and
+dynamic range of the released clips recover at most about 18% of T-6's held-out breed score above
+chance, and were not shown to beat shuffled labels at all. Simple gain, loudness or clipping habits of
+the channels therefore do not explain most of the breed signal T-6 found with cepstral features.
+
+**Remaining confounds and limits**
+
+- This rules out a level-and-gain shortcut, not a channel shortcut. A microphone's or platform's
+  spectral colouring lives in the cepstra, not in these numbers, and remains as T-6 left it.
+- The authors denoised every clip with AudioSep and cut it with a bark detector. Level, clipping and DC
+  offset describe that output, which may have removed level differences that the original videos had.
+- One linear model, as frozen. A nonlinear model could find more in the same six numbers; T-6 found
+  that a more flexible model gained more from a random split.
+- The observed score is a mean over 20 fold draws and each shuffle a mean over 5, so the null spread is
+  slightly wider than for a 20-draw mean and p is, if anything, conservative. The draws vary the score
+  by about 0.03, much less than the shuffles do (0.06).
+- Intervals resample dogs with predictions fixed and leave out the variation from training on other
+  dogs. Results cover dogs with at least 20 usable clips. Some labels are wrong (T-6's release audit).
+- Same clips as T-6, so a reanalysis, not new dogs. Breed is metadata; nothing here concerns
+  situation, meaning or feeling.
+
+**What it means for the translator goal.** A model that hears dogs it has never heard cannot get most
+of its breed cue from how loud or how clipped a recording is. That makes level normalization a minor
+concern for this kind of cue. It does not show that the cue is in the dog's voice.
+
+**One next discriminating test.** Repeat arm B on the same folds with each clip's mean cepstrum
+removed, keeping only the 20 cepstral SDs and log duration. A fixed microphone or platform colouring
+adds a constant to every frame's cepstrum, so it vanishes with the mean. If the held-out breed score
+falls to chance, stationary spectral colouring (channel or average voice) carries it. If it stays well
+above chance, the signal lies in how the call changes over time, which a fixed channel cannot supply.
+
+## Reproduce
+
+Fetch the clips under the [S01 reuse conditions](../../SOURCES.md#s01-dogspeak-reuse), outside the
+repository, with T-6's [reader](../../experiments/dogspeak_split_audit.py), which checks the pinned
+metadata and the sampled clips. From the repository root, with Python 3.13:
+
+```sh
+pip install -r experiments/dogspeak_requirements.txt
+python -m experiments.dogspeak_split_audit fetch DIR
+python -m unittest tests.test_t6_recording_descriptors tests.test_dogspeak_split_audit
+python -m experiments.t6_recording_descriptors DIR > out.json   # about 13 min with 2 workers
+diff out.json research/runs/2026-12-22-t6-recording-descriptors.json
+python -m experiments.t6_recording_descriptors_check DIR
+```
+
+The scoring run used `python -I` with the repository root added to `sys.path` and called the module's
+`main()`, which is equivalent. Output is deterministic: every random step uses seed 20261221.
+
+## Sources and permission
+
+S01, DogSpeak by Lekhak, Wang, Dang and Zhu ([release](https://huggingface.co/datasets/ArlingtonCL2/DogSpeak_Dataset)
+at revision `34c9047dcff6744700ce772d6acb313884ba8b14`; [paper, S12](https://doi.org/10.1145/3746027.3758298)),
+licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Subset: T-6's 2,520
+clips from 126 dogs, already downloaded for T-6 and checked against T-6's pinned digest. Actions: local
+reading, descriptor and cepstral computation, and fitting of logistic regression models, for
+non-commercial research, under the owner's [S01 decision](../../SOURCES.md#s01-dogspeak-reuse).
+Published: original code, counts, scores, intervals and mean confusion tables. Not published: audio,
+file names, dog IDs, per-clip descriptors or features, predictions or models. **Gap, restated:** the
+clips were cut from YouTube and TikTok videos, and the published sources do not document permission
+from the video owners. The authors were not asked. No other external material was used.
+
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: T-6 (protocol H2); parent
-  [PR #6](https://github.com/lazarevtill/pets2human/pull/6); plan commit and PR recorded after they exist.
+  [PR #6](https://github.com/lazarevtill/pets2human/pull/6); plan commit `36df63e`, harness `ec634ca`;
+  [PR #49](https://github.com/lazarevtill/pets2human/pull/49).
 - Track owner / data steward / analyst / checker: @lazarevtill owner; Claude Code (Opus 5.5) for
   @lazarevtill as data steward and analyst (one agent in both roles); checker pending.
+- Output from each role and unresolved responsibility: steward: source terms, input digest and
+  eligibility counts; analyst: harness, synthetic tests, one scoring run, aggregate JSON, self-check.
+  Unresolved: an independent checker's replay; no human has checked the audio or the code.
+- Independent replay or self-check; separate fresh-data replication if any: the replay gate reproduced
+  T-6's arm exactly, and the descriptor self-check above was written by the same agent. No
+  independent replay and no fresh-data replication.
+- Links to contribution log, source-use row and proposed discovery impact: [log](../../LOG.md),
+  [sources](../../SOURCES.md), [discovery review](../../DISCOVERY_REVIEWS.md). Proposed discovery
+  impact: none; it qualifies T-6's confound list (level and gain are unlikely to explain its breed
+  score).
