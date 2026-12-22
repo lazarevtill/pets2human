@@ -1,13 +1,18 @@
 # Run: B01 · is the cats' null gaze response to negative cat calls an informative null?
 
-- Status: **proposed** (plan frozen in this commit; nothing scored)
+- Status: **supported within scope** (reanalysis, answer partly foreseeable): the gaze null excludes a
+  visual-sized increase after negative calls, for these 12 recordings and this measure. A valence effect beyond
+  the recordings is **not shown**. Plan frozen in `59529ac`, code in `07f08dd`, scored once.
+  [Results](#results--2026-12-22)
 - Species and scope: cats as listeners. One published playback study in 13 homes, reanalysed from its
   public tables. This project plays no sounds to animals and opens no audio or video
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.5)
   acts as track owner, data steward, analyst and first checker. An independent checker agent reviews the PR afterwards
-- Date: 2026-12-22. Python 3.13 with numpy 2.4.6 (`experiments/cat_call_gaze_null_requirements.txt`)
-- Planned command: `python -m experiments.cat_call_gaze_null DATA_DIR`, where `DATA_DIR` holds the three CSV
-  files listed below. The script checks their SHA-256 first
+- Date: 2026-12-22. Python 3.13 with numpy 2.4.6 and scipy 1.17.1 (`experiments/cat_call_gaze_null_requirements.txt`)
+- Command: `python -m experiments.cat_call_gaze_null DATA_DIR > research/runs/2026-12-22-ext-cat-call-gaze-null.json`,
+  where `DATA_DIR` holds the three CSV files listed below. The script checks their SHA-256 first
+- [Output](2026-12-22-ext-cat-call-gaze-null.json), aggregates only, SHA-256
+  `5b3c2fdc76fda9e94c41326e4856504d97c496f0515e8525f3a935c86111eee1`
 
 > **This is not a blind test.** The article's results table (supplement 10, "Table S8") was read while
 > planning. It prints the valence effect on auditory gaze separately for each activity level, with intervals
@@ -173,6 +178,88 @@ Dataverse metadata, the article text, supplements 4 and 10, the preregistration 
 three CSV files were unpacked to compute their SHA-256. No data value, row or count beyond the line count was
 read.
 
+## Results · 2026-12-22
+
+Scored once with code `07f08dd` on the frozen plan. Ratios are negative over positive, gaze + 1 s. Below 1
+means cats gazed *less* after hiss and yowl than after trill and purr.
+
+**Table checks (C6).** 96 of 96 rows eligible: 24 cats, 13 homes, 12 recordings, one trial per call type for
+every cat. Each recording was played to 7 to 9 cats. Gaze in the processed table equals the raw table in all 96
+trials. 4 trials (4%) had no gaze at all. Mean gaze per call: hiss 4.93 s, yowl 6.13 s, trill 7.55 s, purr 7.98 s,
+out of 120 s.
+
+**Primary.** *R* = **0.73, 95% interval 0.54 to 1.00** (household bootstrap; upper end 1.004). The upper end is
+far below the visual 1.90. **Verdict: supported within scope.** An increase in gaze after negative calls as large
+as the visual one is excluded, for these recordings and this measure. The interval just includes 1. It does not
+reach the reverse visual size (lower end 0.54 against 0.526).
+
+| Check | Ratio | 95% interval | Reading |
+| --- | --- | --- | --- |
+| Primary, homes resampled | 0.73 | 0.54 to 1.00 | excludes 1.90 |
+| S1 active pair, yowl / trill | 0.89 | 0.55 to 1.45 | excludes 1.90; like-for-like with the visual pair |
+| S1 passive pair, hiss / purr | 0.62 | 0.43 to 0.91 | excludes 1 and 1.90: less gaze after hiss, for these recordings |
+| S3 homes and recordings resampled | 0.73 | 0.45 to 1.22 | still excludes 1.90; now also allows a reverse effect of visual size |
+| C1 visual control, back arch / approach | **1.90** | 1.36 to 2.64 | passes: the same measure sees the visual effect |
+| C1 visual, both negative / both positive | 1.63 | 1.24 to 2.12 | the pooled visual effect is also outside the primary interval |
+| C2 home means, *t* interval | 0.75 | 0.52 to 1.08 | same conclusion |
+| C4 preregistered exclusion | 0.73 | 0.54 to 1.00 | no cat excluded: every cat gazed at least once |
+| C5 cats resampled, homes ignored | 0.73 | 0.55 to 0.99 | ignoring homes would call the reverse effect significant |
+
+**S2: beyond the 12 recordings.** With recordings as the unit, valence gives 0.74, exact p = **0.063** over 924
+splits (smallest possible 0.002). **Not shown.** Within the passive pair, hiss against purr gives 0.62, p = 0.20
+(20 splits; smallest possible 0.10). Within the active pair, yowl against trill gives 0.89, p = 0.60. The reverse
+hiss–purr effect holds for these six recordings but this design cannot show it for hiss and purr in general.
+
+**C3: one recording per call type left out.** Over all 81 sets, *R* ranged from 0.51 to 1.05. One set of 81 had
+*R* above 1. The largest upper bound was 1.69, so no set reached 1.90. At least 16 cats stayed in every set.
+
+**Forecasts.** The proposal's forecast (uninformative null) was wrong. The owner's forecast after reading Table
+S8 (*R* below 1, upper end below 1.90, S2 not significant) was right. S3 was marked uncertain; its upper end is
+1.22.
+
+**Self-check, second route (same agent, not independent).** `experiments/cat_call_gaze_null_check/selfcheck.py`
+uses pandas and its own bootstrap loop with another seed. It gives 0.7343 (0.539 to 1.004), 0.8894, 0.6244 and
+visual 1.8969, matching the harness. The two activity-pair ratios equal the article's Table S8 estimates
+(0.889 and 0.624), and the visual control equals its 1.898 (article interval 1.355 to 2.653), because every cat saw or heard each
+stimulus type once.
+
+**Exploratory, decided after scoring.** In the same script: the first sound of a test day drew more gaze than
+the later one (cat-centred ln(gaze + 1) +0.21), so cats habituated. Negative calls were 23 of the 48 first sounds
+(48%), so order is balanced and cannot explain the primary result.
+
+**Conclusion.** For gaze toward the speaker, the published auditory null is informative. With homes as clusters,
+cats did not gaze 1.9 times longer after hiss and yowl than after trill and purr; the data allow a ratio of at most
+1.00 for these recordings, and at most 1.22 when the recordings are treated as a sample. If anything,
+cats looked less after negative calls, mostly after hiss compared with purr. That reverse effect was not mentioned
+in the article's text, and it is not shown beyond the six recordings involved. This says how long cats looked. It
+does not say what the calls mean to them or what the callers felt.
+
+**Evidence strength.** Moderate, within scope. One study, 24 cats in 13 homes, 12 recordings, a published table
+reanalysed. The positive control shows the measure is sensitive enough. Not blind. Self-checked; independent check
+pending.
+
+**Limits.**
+
+- A reanalysis of the same trials, not a replication. Answer partly foreseeable from Table S8.
+- 13 clusters are few; percentile bootstrap intervals can be too narrow. The *t* interval over homes agrees.
+- Gaze over 120 s after one short call is a coarse outcome. The authors saw cats scan the room or sniff the floor
+  after playback, which was not coded. Another outcome could respond to valence.
+- Valence is the authors' label, rated by six human experts, not a measured state of the caller or listener.
+- Call length is confounded with valence inside each pair (purr longer than hiss, yowl longer than trill). The
+  pooled ratio balances it; the hiss–purr reverse effect could be a length effect.
+- The 1.90 reference is a visual effect used as a yardstick. Nothing says a sound should move gaze as much as a
+  life-size picture.
+
+**One next discriminating test.** Measure the length of each of the 12 played recordings from the article's
+audio supplement 12 (CC BY 4.0), without playing them to any animal, and test across recordings whether gaze
+follows call length within each valence. If it does, the hiss–purr difference is about length, not valence.
+
+**Reproduce.** Unpack `data_auditory.csv` and `data_visual.csv` from `5. PROCESSED DATA.zip` and `RAW_auditory.csv`
+from `3. RAW DATA.zip` into one private folder, then run
+`python -m experiments.cat_call_gaze_null DATA_DIR` and
+`python experiments/cat_call_gaze_null_check/selfcheck.py DATA_DIR`. Tests:
+`python -m unittest tests.test_cat_call_gaze_null` (synthetic data only). Runtime about 5 s.
+
 ## Handoffs and track record
 
 - Track: B01 (recipient response). Parent: [PR #10](https://github.com/lazarevtill/pets2human/pull/10)
@@ -182,4 +269,13 @@ read.
   for approach, not gaze
 - Track owner / data steward / analyst / first checker: Claude Code (Opus 5.5) for @lazarevtill, roles overlap.
   Independent checker: a separate agent after the PR is opened
-- Plan commit: this commit. PR: opened as a draft right after it
+- Plan commit `59529ac`; code `07f08dd`; [PR #72](https://github.com/lazarevtill/pets2human/pull/72), opened as a
+  draft right after the plan commit
+- Outputs: data steward, digests and terms above; analyst, the JSON output; first checker, the self-check script.
+  Open: independent replay and the strongest rival (call length)
+- Records: [LOG.md](../../LOG.md), [SOURCES.md](../../SOURCES.md) (S79), [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md).
+  Proposed impact: qualifies a published finding; no new discovery
+- Credits: Kiki E. Spoelstra, Jennifer Vonk, Evy van Berlo, José Kok and Mariska E. Kret collected, coded and
+  released the data; Jenna Yeisley second-coded 20% of the videos. The caregivers gave informed consent, and the
+  study had Leiden University animal-welfare and ethics approval (article). Changes made here: the tables were
+  reduced to per-cat ratios and the summary numbers above. No table, row or per-cat value is shared
