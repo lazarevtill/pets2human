@@ -1,0 +1,161 @@
+# Run: are the dog play sounds the reviewer relabelled acoustically intermediate?
+
+- Status: **proposed** (frozen plan; nothing scored)
+- Species and scope: dogs; S02 only; young dogs playing with a familiar person in one laboratory
+- Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5)
+  is track owner, data steward and analyst
+- Date: 2026-12-22. Runtime: Python 3.13, NumPy 2.3.5, SciPy 1.16.3, scikit-learn 1.7.2, soundfile
+- Parent: D01 [annotation agreement, PR #16](https://github.com/lazarevtill/pets2human/pull/16)
+
+## Plan
+
+**Question.** In [PR #16](2026-12-21-d01-annotation-agreement.md), the expert reviewer gave 113 of 857 reserved
+pants a different dog-sound label from the first annotation pass. When the two passes disagree about what
+kind of sound an event is, does the sound itself lie between the classes, or is it a clear member of its
+reviewed class that one pass simply labelled differently?
+
+**Claim under test.** *Relabelled events are acoustically intermediate:* a classifier trained only on events
+the two passes agree on is less certain about relabelled events than about agreed events from the same dog,
+beyond what event length and loudness explain.
+
+**Rival (the account this can support instead).** *Annotator inconsistency:* relabelled events sound like any
+other member of their reviewed class, so the classifier is no less certain about them.
+
+**Why it matters.** A translator learns from labels. If relabels mark sounds that sit between categories, soft
+or graded labels are the right target. If they are inconsistency, the labels need cleaning, not softening.
+
+**Source.** Cuaya et al. 2026, [10.5281/zenodo.23806945](https://doi.org/10.5281/zenodo.23806945), release of
+2026-10-30, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), which allows analysis and adaptation
+with credit. Files, with the MD5 values Zenodo lists:
+
+| File | MD5 |
+| --- | --- |
+| `03 Play session recordings.zip` | `655f4ea80ebdc1c2cd5ac0c7eee4b5d3` |
+| `04 Annotations.zip` (both layers) | `d6905fd9a6db21afa96b91a3d58a311d` |
+| `05 Metadata.csv` | `21081dc58e2d158512462b768ec0b2e7` |
+
+The audio copy was fetched earlier by another run on this machine and matches the MD5 above; it is read in
+place, unchanged. No video. Nothing from the source enters Git.
+
+**Eligibility and labels.** All 30 sessions, 17 dogs, 11 recording dates. Dog sounds only: first-layer rows
+other than letter `L` (human), reviewed-layer rows other than `Human` (the only label in its `noise` tier).
+Four classes: *Pant* (`E` / `Pant`), *Growl* (`A` / `Growl`), *Grunt* (`H` / `Grunt`) and *Other*
+(every other dog label, including the one blank first-layer label, Shake and Sneeze). The reviewed label is
+treated as the truth. These are vocal event labels, not situations or meanings.
+
+**Pairing.** Within each session, overlap in seconds between every reviewed and every first-layer dog
+event. Overlaps under 50 ms are set to 0. SciPy's `linear_sum_assignment` maximizes total overlap; pairs
+of weight 0 are dropped. A pair is *relabelled* if the two classes differ and *agreed* if they match.
+Unpaired events take no part. This is a different matching from PR #16 (all dog sounds, overlap, one-to-one),
+so its counts differ.
+
+**Counts, frozen before any audio was read** (labels only)
+
+| Reviewed class | Agreed | Relabelled |
+| --- | ---: | ---: |
+| Pant | 863 | 163 |
+| Other | 245 | 33 |
+| Grunt | 72 | 28 |
+| Growl | 140 | 10 |
+| **All** | **1,320** | **234** |
+
+2,055 reviewed and 2,341 first-layer dog events; 1,554 pairs. Relabelled events per dog, sorted:
+47, 33, 24, 24, 17, 17, 16, 11, 8, 8, 8, 7, 5, 4, 2, 2, 1. So **13 dogs on 9 dates** have at least 5
+relabelled events and qualify. 8 paired events are shorter than 0.1 s.
+
+**Features.** Session audio read with `soundfile`, channels averaged, 48 kHz checked and resampled to 8 kHz with
+`scipy.signal.resample_poly(x, 1, 6)`. Segment: the reviewed event from `tmin` to `tmax`. An event shorter than
+0.1 s gets a 0.1 s window centred on it, moved to stay inside the recording. Features: C01's cepstral summary
+unchanged (`experiments.c01_handle_control.summary`: mean and SD of 13 cepstra from 20 mel bands over
+100–3800 Hz, 26 numbers). *Duration* is the reviewed `tmax − tmin`. *Level* is the RMS in dB of the same
+8 kHz segment after removing its mean.
+
+**Model and split.** Leave one recording date out (every dog is recorded on one date only). For each held-out
+date: training set = the *agreed* events of all other dates; z-scored with the training mean and SD;
+`LogisticRegression(C=1.0, class_weight="balanced", tol=1e-8, max_iter=20000)`, as in C01. It predicts every
+paired event of the held-out date, agreed and relabelled. Score: normalized posterior entropy
+*H = −Σ p log p / log 4*, from 0 (certain) to 1 (uniform). A class missing from a training set gets
+probability 0 (not expected: every class has agreed events on many dates). Nothing is tuned.
+
+**Measures.**
+
+- *Within-dog AUC (unmatched, reported):* for each qualifying dog, the chance that a relabelled event has
+  higher entropy than an agreed event (ties count 1/2); mean over the 13 dogs.
+- ***Matched AUC (decision quantity):*** duration and level quintiles cut over all 1,554 paired events. Strata =
+  qualifying dog × duration quintile × level quintile. In each stratum with both kinds of event,
+  the AUC, weighted by its number of (relabelled, agreed) pairs: *Σ wins / Σ pairs*.
+
+**Interval.** 10,000 bootstrap draws of the 9 dates that hold a qualifying dog, with replacement, NumPy
+`default_rng(20261221)`. Held-out scores stay fixed; models are not refitted. 2.5th and 97.5th percentiles.
+
+**Stop rule for power.** If fewer than 4 dogs qualify, stop and report underpowered. (Frozen count: 13.)
+
+**Decision on the matched AUC**
+
+| Outcome | Verdict |
+| --- | --- |
+| Interval above 0.5 **and** point estimate ≥ 0.6 | **Supported:** relabels are acoustically intermediate |
+| Interval includes 0.5 with upper bound < 0.6, **or** upper bound < 0.5 | **Contradicted:** annotator inconsistency is the better account |
+| Anything else | Inconclusive |
+
+**Sensitivity gate (positive control), frozen.** The entropy test is only able to contradict if the model
+can tell the classes apart. Balanced accuracy (mean recall over the four classes) on held-out *agreed* events,
+with the same date bootstrap over all 11 dates. If its lower bound is at or below 0.25 (chance), a
+*contradicted* verdict becomes *inconclusive: insensitive model*. A supported verdict is unaffected.
+
+**Falsifier of the claim.** A matched-AUC interval that includes 0.5 with an upper bound below 0.6, or lies
+below 0.5, while the positive control passes.
+
+**Also reported; none changes the verdict**
+
+1. Within-dog AUC with its interval, and the 13 dog AUCs sorted (no dog codes).
+2. *Class mix:* AUC within qualifying dog × reviewed class strata, pair-weighted, with interval. Rival:
+   relabels come from classes the model finds harder (Grunt and Other).
+3. *Human voice:* the matched AUC without events that overlap a reviewed `Human` interval. Rival: a voice under
+   the dog sound makes it both hard to label and hard to classify.
+4. The matched AUC with each of the 9 dates left out (range).
+5. Coverage: pairs that fall in strata with both kinds of event, events padded to 0.1 s, held-out confusion
+   matrix on agreed events.
+
+**Rival explanations, and what addresses them**
+
+| Rival | Control |
+| --- | --- |
+| Annotator inconsistency | The decision rule itself |
+| Short or quiet events are both harder to label and harder to classify | Duration × level matching (decision quantity) |
+| Relabels come from harder classes | Class-stratified AUC (also reported) |
+| Human voice overlapping the dog sound | Matched AUC without those events |
+| Dogs or dates differ in recording quality and in relabel rate | AUC within dog; bootstrap over dates |
+| The reviewer also moved the edges of relabelled events | Not controlled: features use the reviewed edges. Stated as a limit |
+
+**Seed, budget, stop.** Seed 20261221 for the bootstrap; the fits are deterministic. One process, a few
+minutes. Score once. A bug found after scoring is fixed in a separate, disclosed commit; the first output is
+kept in the record.
+
+**Already inspected before freezing**
+
+- PR #16's counts: 113 of 857 reserved pants were relabelled under its scheme. Its matched/unmatched counts
+  and dog F1s, and every other D01, T-11 and B01 record.
+- File names, columns, label counts per layer over all 30 sessions, the metadata columns (sample rate,
+  channels, bit depth), the readme and the Zenodo checksums.
+- The pairing counts above, per class and per dog, computed from labels only.
+- Not inspected: any audio, any feature, any model output, or any other agent's output on file 03
+  (draft PRs #39, #40 and #41 use the same recordings for other questions; I have not read their results).
+
+**Known limits before scoring.** The reviewer started from the first layer, so the layers are not independent;
+a relabel is one person correcting another, not two independent judgements. *Other* pools seven kinds of dog
+sound, so a Bark relabelled as a Whine counts as agreed. C01's features stop at 3.8 kHz, below much pant energy.
+Entropy from a linear model on summary cepstra is one operational meaning of "intermediate"; a richer model
+could find structure this one misses, and a supported result would not show the sound is a blend of two
+categories, only that it is atypical for its reviewed class. One laboratory, young dogs, play only. The dogs
+and dates have been used by earlier runs for other questions. Nothing here is about what any sound means.
+
+## Handoffs and track record
+
+- Track ID, parent contribution, exact plan commit, and verified PR: D01; parent PR #16; plan commit and PR
+  recorded after the draft opens
+- Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill as owner, data
+  steward and analyst; checker pending
+- Output from each role and unresolved responsibility: plan only
+- Independent replay or self-check: pending
+- Links to contribution log, source-use row and proposed discovery impact: added with the result
