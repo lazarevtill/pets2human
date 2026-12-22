@@ -1,6 +1,6 @@
 # Run: C01 · does a model trained on earlier sessions predict later sessions better than background?
 
-- Status: **proposed** (plan frozen in this commit, before any model was fitted on this split)
+- Status: **blocked before scoring** (plan frozen in `1a88800`, before any model was fitted on this split; see [Blocker](#blocker-2026-12-22))
 - Species and scope: cats; CatMeows only; three recorded situations (brushing, waiting for
   food, isolation in an unfamiliar place)
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
@@ -126,3 +126,33 @@ background arm that recognizes the room in a later session is expected, not a su
 vocal core also contains background. Session digits order sessions within a situation; whether
 session 3 of brushing came after session 2 of food is not documented. A time-forward win would
 show calibration within the same homes, not transfer to new homes.
+
+## Blocker (2026-12-22)
+
+Nothing was scored. No harness was committed, no feature was computed and no model was fitted
+on this split. Only the plan above, the data check and the counts in it exist.
+
+- *What happened:* writing `experiments/c01_time_forward.py`, the frozen pipeline with C01's
+  logistic fit, was denied by the local ml-pipeline training guard. The git-ignored pipeline file
+  in this worktree holds the three gate lines the run's orchestrator supplied, word for word.
+  The guard's negation filter matches the word "waiting" in them ("without waiting"), so it reads
+  every gate as not approved. Same cause as [#33](https://github.com/lazarevtill/pets2human/pull/33)
+  and [#34](https://github.com/lazarevtill/pets2human/pull/34). Per the run's instructions the
+  guard was neither switched off nor worked around.
+- *Exact missing input:* a training-gate entry for this worktree that the guard accepts (Gates A,
+  B and C, or the matching overrides), recorded by the user. Alternatively, the user runs the scoring step.
+- *Already satisfied:* CatMeows 1.0.2 passes C01's digest (440 files, 439 admitted, 21 cats,
+  11 homes). The split recount matches the plan (300 / 139 clips, 16 test cats, 8 test homes,
+  no test cat without session 1–2 clips). The CC BY-NC 4.0 record allows this local,
+  non-commercial use with credit.
+- *Next owner:* @lazarevtill (gate entry), then the analyst implements and scores once under this
+  unchanged plan.
+
+## Handoffs and track record
+
+- Track C01; parent [PR #1](https://github.com/lazarevtill/pets2human/pull/1); plan commit
+  `1a88800`; [PR #37](https://github.com/lazarevtill/pets2human/pull/37) (draft).
+- Track owner: @lazarevtill. Data steward and analyst: Claude Code (Opus 5.5), one agent in both
+  roles. Checker: pending.
+- Steward output: source and terms check, digest, split recount. Analyst output: none yet.
+- LOG.md, SOURCES.md and DISCOVERY_REVIEWS.md rows will be added with the result.
