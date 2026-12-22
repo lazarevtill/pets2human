@@ -1,10 +1,12 @@
 # Run: do S40's cats keep a recognizable meow from one recording to another, and does a clip split overstate it?
 
-- Status: **proposed** (frozen plan; nothing scored)
+- Status: **blocked before scoring** ([amendment 1](#amendment-1-before-any-score)). The plan was frozen as
+  proposed at `e2910dc`; nothing is fitted or scored.
 - Species and scope: domestic cats; the 14 cats whose meows are measured in the published supplement of
   Russo, Schild and Knörnschild 2025 (S40). Published per-call measurements only; no audio exists here.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5) acts as
-  track owner's agent, data steward and analyst. Checker: pending.
+  track owner's agent, data steward and analyst. Checker: a second Claude agent, not blind (see
+  [handoffs](#handoffs-and-track-record)).
 - Repository commit, runtime version, date, command: plan written on 2026-12-22 from `49cad9a`; Python 3.13,
   numpy 2.3.5, scipy 1.16.3, scikit-learn 1.7.2. Command, fixed before scoring:
   `python -I experiments/cat_identity_s40.py XLSX > research/runs/2026-12-22-t9-s40-identity-dates.json`
@@ -49,6 +51,9 @@ by the authors.
   supplement explicitly. It matters only for redistribution, and this run redistributes nothing. Under the
   narrower journal rule that published materials are "freely available to any researcher wishing to use them
   for non-commercial purposes", this non-commercial analysis is covered as well. This is a project reading, not legal advice.
+- **Licence text (amendment 1):** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
+  [legal code](https://creativecommons.org/licenses/by/4.0/legalcode.en). Because no publisher sentence names the
+  supplement, the maintainer must accept this basis explicitly before any model is fitted.
 - **Use:** local, non-commercial analysis of the 12 numeric measurements; model fitting (linear discriminant
   analysis) on them. **Published:** code and aggregate numbers only. No cat name, cat ID, file name, date or
   per-call row is published. Consent: the paper reports written consent from the owners and shelters; no animal is
@@ -65,6 +70,8 @@ confirm that they are dates, the frozen rule applies:
 - **Primary session = recording number.** Each cat has its own recordings. This is the weaker split: several recordings
   of one cat can fall on the same day and setup. One cat has six recording numbers, but the paper reports at most five
   days, so recording numbers are not days. Three cats have all their recordings under a single token.
+- **Amendment 1:** the last field, called a segment number above, is probably a band-pass filter setting. See
+  [amendment 1](#amendment-1-before-any-score). It does not change the sessions.
 - **The token as a day** is used only in check S1, which cannot change the verdict.
 
 ## Eligibility and grouping
@@ -145,9 +152,10 @@ selection in SPSS, so an exact match is not expected.
 | Home, room and recording setup that differ by cat | above 0.5 | above 0.5 | small or moderate |
 | A day's state or setup shared by same-day recordings | above 0.5 | near 0.5 | large |
 | No cat-specific pattern beyond a recording | near 0.5 | near 0.5 | large if clip-out names cats |
+| Cat-specific filter settings chosen by the authors (amendment 1) | above 0.5 | above 0.5 | small or moderate |
 
-The first two rows cannot be told apart here. Sex, age, size, breed and context (food anticipation or other
-attention) are not controlled either; 12 of the 14 cats are male.
+The first two rows cannot be told apart here, nor can the fifth (added in amendment 1). Sex, age, size, breed
+and context (food anticipation or other attention) are not controlled either; 12 of the 14 cats are male.
 
 ## Data already inspected
 
@@ -158,6 +166,8 @@ attention) are not controlled either; 12 of the 14 cats are male.
   calls marked "probably", recording numbers and tokens shared between cats, duplicates and cell types.
 - **Not inspected:** any measurement value, summary or model fit. No score of any kind has been computed on
   these data by this project. T-18 counted cats and dates in the same file without measurements.
+- **Amendment 1, wording:** the duplicate and cell-type checks above read every measurement cell by program.
+  No measurement value was viewed, summarized or scored. The band-pass field was counted from file names.
 - Known from earlier work: T-9's result on CatMeows (0.871 across sessions; ten-way naming 0.62 with the same
   session allowed, 0.39 without).
 
@@ -174,10 +184,61 @@ Nothing is tuned. Any analysis decided after seeing a score is labelled explorat
 - Recording numbers are a weaker session than days. The day reading of the token is plausible but unconfirmed.
 - The authors chose which calls to cut and measure; their selection is inherited.
 - Recognizable to this method does not mean recognized by cats or people, and says nothing about meaning.
+- Amendment 1: cat-specific filter settings could count as identity, and the S2 interval may be too narrow.
+
+## Amendment 1 before any score
+
+Added on 2026-12-22 after an independent check of `e2910dc`. Nothing has been fitted or scored. The
+question, eligibility, sessions, statistic, null, interval, decision rules, falsifier, seed and command above are
+unchanged. This amendment records the blocker and corrects two descriptions. It also adds one competing
+explanation and two limits.
+
+- **Status: blocked before scoring.** The parsing check (14-way LDA) is the first fit, and the local ml-pipeline
+  training guard denied it. The guard treats a gate line as not approved when it contains the word "waiting".
+  All three override lines supplied for this run contain "without waiting". The agent that applied this
+  amendment confirmed that pattern in the guard's code. It attempted no fit and did not disable or bypass the guard.
+- **Missing inputs, both needed before the first fit:**
+  1. A training-gate entry that the guard accepts, written by the user or the orchestrator.
+  2. The maintainer's explicit acceptance that the article's CC BY 4.0 licence covers the supplement for this
+     local model fitting (see the gap under [Source and terms](#source-and-terms)). The
+     [source-use policy](../../SOURCES.md#source-use-and-attribution) says not to train on material while its
+     basis is unclear. Without that acceptance the run stays blocked. The plan is not changed to avoid it.
+- **Measurement cells were read by a program, never viewed.** The "Not inspected" line overstated this. The
+  checks for identical measurement rows and for cell types read every measurement cell. No measurement value was
+  viewed, summarized or scored. The checker repeated both checks: 0 identical measurement rows, and all 3,312
+  cells are numeric.
+- **The field after `_BP` is probably a band-pass filter setting, not a segment number.** Open
+  [PR #51](https://github.com/lazarevtill/pets2human/pull/51) reads it as filter limits in kHz. The article does not
+  describe it. Counted from file names only, first by the checker and then again for this amendment: the 272 eligible
+  calls form 50 cat-recordings, and 35 of them carry more than one value. The 272 calls hold 34 distinct values,
+  and 16 of them occur for one cat only.
+- **Added competing explanation.** The authors may have filtered calls with settings that differ by cat before
+  measuring. Those settings could leave cat-specific traces in the spectral centroid, the MFCCs and perhaps the
+  duration. Such traces would recur across a cat's recordings, and the primary statistic would count them as
+  identity. The published table cannot separate them from the voice. A positive result is therefore worded as
+  *cat plus home, recording setup and the authors' per-call filtering*. No check by filter setting was planned,
+  so any such check would be exploratory.
+- **Limit on S2.** The S2 gap interval resamples cats over fixed predictions and does not refit. Open
+  [PR #47](https://github.com/lazarevtill/pets2human/pull/47) reports that such intervals understated
+  uncertainty on DogSpeak by about 1.4 to 1.6 times. A "supported" S2 verdict could therefore be too strong. It
+  will be reported with this limit.
+- **Licence link:** added under [Source and terms](#source-and-terms).
 
 ## Handoffs and track record
 
 - Track ID: T-9 (independent sample). Parent: [PR #9](https://github.com/lazarevtill/pets2human/pull/9). Plan
-  commit: this commit.
+  commit: `e2910dc`. Amendment 1: the next commit. Draft [PR #33](https://github.com/lazarevtill/pets2human/pull/33).
 - Track owner: @lazarevtill. Data steward and analyst: Claude Code (Opus 5.5), one agent in both roles.
-  Checker: pending.
+- Checker: a second Claude agent checked head `e2910dc` on 2026-12-22. It was not blind: it had this record and
+  the PR. It confirmed that the plan is the only commit, on top of `49cad9a`. It found no private identifier in
+  the diff or PR body. The workbook hash and size match. It recounted from file names, without measurements:
+  272 calls, 13 eligible cats, 49 blocks, strata 13/13/12/6/4/1, 78 pairs and 279 matches. For S1 it counted
+  10 cats, 27 blocks, 45 pairs and 68 matches. It also confirmed the cited T-9 figures. It reported six issues,
+  one major: no LOG, SOURCES or DISCOVERY_REVIEWS row. The five minor ones were a status line that did not name
+  the blocker; overstated "not inspected" wording; a filter setting misread as a segment number; the S2
+  fixed-prediction interval as an unstated limit; and a missing licence link with no explicit maintainer
+  acceptance. It did not check whether the training-guard blocker happened.
+- Amendment 1 was applied by a third Claude agent. It recounted the band-pass field and read the guard's
+  code. Nothing was fitted or scored.
+- Ledgers: [LOG](../../LOG.md), [source use](../../SOURCES.md#use-log) and
+  [discovery review](../../DISCOVERY_REVIEWS.md), each with a PR #33 row marked blocked.
