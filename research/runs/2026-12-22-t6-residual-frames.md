@@ -7,7 +7,8 @@
 - Species and scope: dogs; DogSpeak only; breed and sex are dataset metadata, not situation, meaning
   or intent
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
-  (Opus 5.5) acts as data steward and analyst; checker pending
+  (Opus 5.5) acts as data steward and analyst; a second Claude agent (Opus 5.5) checked the results
+  head, not blind ([handoffs](#handoffs-and-track-record))
 - Repository commit, runtime version, date, command: plan written on `49cad9a` (main), 2026-12-22.
   Scored once on 2026-12-22 at `a07cc38` with Python 3.13.13, numpy 2.3.5, scikit-learn 1.7.2
   ([T-6's pinned packages](../../experiments/dogspeak_requirements.txt)):
@@ -241,9 +242,12 @@ Per-class F1, mean over the 20 draws:
 | shiba inu | 0.316 | 0.466 |
 
 The mean confusion over draws is in the [JSON record](2026-12-22-t6-residual-frames.json). In both
-arms, the largest single error is chihuahua and shiba inu clips mistaken for each other. Under Q, 40.6
-of 158 chihuahua clips were called shiba inu and 63.4 of 242 shiba inu clips were called chihuahua.
-Under L, the figures were 34.0 and 44.0.
+arms, chihuahua and shiba inu clips mistaken for each other give the highest error rate relative to
+class size, both as the largest single rate and as a pair averaged over the two directions. Under Q, 40.6 of 158
+chihuahua clips were called shiba inu and 63.4 of 242 shiba inu clips were called chihuahua (0.26 of
+each class); these are also the largest counts. Under L, the figures were 34.0 and 44.0 (0.21 and
+0.18). By count, L confuses German shepherd and pitbull more often: 45.7 pitbull clips were called
+German shepherd and 44.0 German shepherd clips were called pitbull.
 
 **Pre-specified exploratory arm, −40 dB gate (no rule applied).** It fails the stop rule (37 dogs, 3
 of them chihuahuas), so these numbers carry no verdict. Q 0.291 (0.250 to 0.329), shuffled mean
@@ -265,8 +269,8 @@ for this arm is printed by the shared code only; the plan applies no rule to it.
   survives. The exploratory −40 dB arm still had Q above its shuffles, with frames about 9 dB further
   from the peak. Its share of 0.47 cannot be compared cleanly with 0.62 because it uses a different,
   smaller set of dogs.
-- *Size.* Chihuahua and shiba inu, the two smallest breeds here, are the pair most often confused in
-  both arms. That fits breed-linked body size reaching the quiet frames through leaked bark energy, but
+- *Size.* Chihuahua and shiba inu, the two smallest breeds here, are the pair with the highest error
+  rate relative to class size in both arms (by raw count, only in Q). That fits breed-linked body size reaching the quiet frames through leaked bark energy, but
   the confusion pattern alone cannot separate size from shared channel habits.
 
 **What this does and does not show.** On DogSpeak, much of the breed information a cepstral model uses
@@ -309,7 +313,8 @@ revision and runtime added at the top.
   frames only, no duration).
 - Synthetic tests check the frame rule, cap, stop rule, candidate filters, the cepstra's match with
   T-6 and the scoring path. They say nothing about dogs. The analyst is the same agent that froze the
-  plan, and no independent replay has run.
+  plan. The check below replayed the eligibility counts and a 2-shuffle partial scoring run,
+  but not the 200-shuffle null, so the shuffled means, p values and share interval are not replayed.
 
 **Next discriminating test.** Split each clip's quiet frames into those before the first near-peak
 frame (lead-in) and those after the last (tail). Reverberation and decaying bark energy can leak only
@@ -343,12 +348,22 @@ document permission from the video owners. No other external material was used.
   scoring code `a07cc38`, [PR #58](https://github.com/lazarevtill/pets2human/pull/58)
 - Owner and accountable contributor @lazarevtill. Data steward and analyst: Claude Code (Opus 5.5) for
   @lazarevtill. The first runner froze the plan and wrote the eligibility harness. A second runner
-  (also Claude Code, Opus 5.5) resumed on 2026-12-22, wrote the scoring step and ran it once. Checker
-  pending; owner, steward and analyst roles overlap
+  (also Claude Code, Opus 5.5) resumed on 2026-12-22, wrote the scoring step and ran it once. Checker:
+  a second Claude agent (Opus 5.5). Owner, steward and analyst roles overlap
 - Outputs: the frozen plan, the eligibility harness, the scoring step with synthetic tests, and the
-  aggregate JSON. Unresolved: an independent check of the scoring code and the JSON, then the
-  lead-in versus tail test
-- Check: self-check only. The resumed run reproduced the eligibility counts, and the synthetic tests
-  pass. No independent replay and no fresh-data replication
+  aggregate JSON. Unresolved: a replay of the 200-shuffle null, then the lead-in versus tail test
+- Check: a second Claude agent (Opus 5.5) checked head
+  `f3a83dcd0ad41439ad79679c99c6dc4c8faf3bb22463dbfde49f951e0a10cc81` on 2026-12-22, not blind. It
+  reran the 21 test modules (all pass), the link checker (0 broken), the eligibility command (equal to
+  the JSON, including 1,418 / 392 clips before the cap) and a partial scoring replay with 2 shuffles,
+  which reproduced dogs, clips, macro-F1, intervals, fold-draw ranges, per-class F1 and mean confusion
+  exactly for both gates. It did not rerun the 200-shuffle null, so the shuffled means, p values and
+  share interval are not replayed; the share point estimate recomputes from the JSON. It found the
+  commit order (plan text unchanged since `99c5a28`, one score output), privacy, design and every
+  reported number consistent with the plan and the JSON. It found two minor wording errors, both fixed
+  after that head: the chihuahua and shiba inu pair is the top confusion by rate, not by count, under
+  L; and the LOG, discovery review and PR status repeated the rule's label "the bark itself", which
+  reads more accurately as "the loud bark frames alone", since leaked bark tails remain. No fresh-data
+  replication
 - Records: [log](../../LOG.md), [sources](../../SOURCES.md) S01 and S12,
   [discovery review](../../DISCOVERY_REVIEWS.md) (qualifies T-6; no new discovery)
