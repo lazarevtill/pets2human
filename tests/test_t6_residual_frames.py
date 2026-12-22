@@ -1,4 +1,5 @@
 import hashlib
+import itertools
 import tempfile
 import unittest
 import wave
@@ -86,6 +87,55 @@ class EligibilityTest(unittest.TestCase):
                 self.assertEqual([(b, s, d, len(x)) for b, s, d, x in found], [("husky", "male", "dog_1", 16000)])
                 with self.assertRaisesRegex(ValueError, "pinned release"):
                     r.candidates(root)
+
+
+class SerialPool:
+    """The two Pool methods the scoring step uses, run in this process."""
+    def starmap(self, func, tasks, chunksize=1):
+        return list(itertools.starmap(func, tasks))
+
+    def map(self, func, tasks, chunksize=1):
+        return list(map(func, tasks))
+
+
+@unittest.skipIf(np is None, "needs experiments/dogspeak_requirements.txt")
+class ScoringTest(unittest.TestCase):
+    def test_cepstra_are_t6_features_before_the_summary(self):
+        x = np.random.default_rng(2).normal(size=8000) * 1000
+        c = r.cepstra(x)
+        self.assertEqual(c.shape, (len(r.frame_levels(x)), 20))
+        self.assertTrue(np.allclose(np.r_[c.mean(0), c.std(0)], t6.features(x)[:40]))
+        quiet, loud = np.zeros(len(c), bool), np.zeros(len(c), bool)
+        quiet[:3], loud[5] = True, True
+        found = r.arm_features([(None,) * 6 + (x, quiet, loud)])
+        self.assertEqual(found.shape, (1, 2, 40))
+        self.assertTrue(np.allclose(found[0, 0, :20], c[:3].mean(0)))
+        self.assertTrue(np.allclose(found[0, 1], np.r_[c[5], np.zeros(20)]))
+
+    def test_frozen_rule_and_its_guard(self):
+        self.assertEqual(r.verdict(0.3, 0.005, 0.1, (-0.1, 0.24)), "contradicted")
+        self.assertEqual(r.verdict(0.3, 0.005, 0.1, (-0.1, 0.25)), "inconclusive")
+        self.assertEqual(r.verdict(0.01, 0.005, 0.5, (0.26, 0.8)), "supported within scope")
+        self.assertEqual(r.verdict(0.01, 0.005, 0.49, (0.26, 0.8)), "inconclusive")
+        self.assertEqual(r.verdict(0.01, 0.005, 0.6, (0.25, 0.8)), "inconclusive")
+        self.assertEqual(r.verdict(0.3, 0.05, 0.1, (-0.1, 0.2)), "inconclusive")
+
+    def test_scoring_separates_a_quiet_signal_from_none(self):
+        breeds = ["a", "b", "c", "d", "e"]
+        kept = [(b, ("female", "male")[i % 2], f"{b}{i}") for b in breeds for i in range(4) for _ in range(8)]
+        label = np.array([breeds.index(k[0]) for k in kept])
+        rng = np.random.default_rng(3)
+        loud = rng.normal(size=(len(kept), 40)) + 3 * np.eye(5)[label].repeat(8, 1)
+        for quiet, expected in ((loud + rng.normal(size=loud.shape), "supported within scope"),
+                                (rng.normal(size=loud.shape), "contradicted")):
+            with mock.patch.object(r, "arm_features", return_value=np.stack([quiet, loud], 1)), \
+                    mock.patch.object(t6, "DRAWS", 2):
+                found = r.compare(SerialPool(), kept, breeds, permutations=20)
+            self.assertEqual((found["dogs"], found["clips"]), (20, 160))
+            self.assertGreater(found["loud_L"]["macro_f1"], 0.9)
+            self.assertEqual(found["loud_L"]["p"], round(1 / 21, 4))
+            self.assertEqual(found["rule_if_applied"], expected)
+            self.assertEqual(sum(map(sum, found["quiet_Q"]["mean_confusion_actual_rows_predicted_columns"])), 160)
 
 
 if __name__ == "__main__":
