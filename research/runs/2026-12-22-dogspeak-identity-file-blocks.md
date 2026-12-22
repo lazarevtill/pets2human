@@ -7,7 +7,8 @@
   [T-6](2026-12-21-dogspeak-split-inflation.md). "Dog" is the release's dog ID, which is one
   channel. Nothing here concerns situation, meaning or feeling
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
-  (Opus 5.5) acts as owner's agent, data steward and analyst. Checker: pending
+  (Opus 5.5) acts as owner's agent, data steward and analyst. Checker: a second Claude agent
+  (Opus 5.5), not blind, replayed the score byte for byte ([handoffs](#handoffs-and-track-record))
 - Date: 2026-12-22. Runtime: Python 3.13, [pinned packages](../../experiments/dogspeak_requirements.txt)
 - Command (after the code commit): `python -m experiments.dogspeak_identity_blocks DIR`, where DIR
   holds T-6's `metadata.csv` and `clips/` outside Git
@@ -212,13 +213,15 @@ Also reported. None of these can change the verdict:
 
 **Reading, no stronger than the evidence.** With this pipeline (41 cepstral summary features and one
 linear model), clips from the opposite end of a dog's file order keep most of the identity score
-above chance, but not all of it. The ratio's interval excludes both 0.5 and 1. Some of the
-random-clip score therefore depends on nearness in file order, and most of it does not. The
-following comparison is *exploratory* and was not planned as a test. The subset, whose blocks are
-hundreds of files apart, gives a similar ratio (0.870), so adjacent clips at the block boundary do
-not visibly carry the high ratio. The subset's interval is wide. What carries over may be the dog's
-voice or the channel's microphone, room and editing; one dog is one channel, so these are not
-separated. None of this concerns situation, meaning or intent.
+above chance. *Post-hoc, not part of the frozen rule, which has no bar at 1:* the dog-resampled
+interval (0.762 to 0.903) lies below 1, and both block directions (0.201 and 0.229) score below R's
+lowest of 20 draws (0.243). This points to some of the random-clip score depending on nearness in
+file order. It rests on only 2 block fits and an interval that holds the 22 fits fixed, so it is a
+direction, not a tested claim. The following comparison is *exploratory* and was not planned as a
+test. The subset, whose blocks are hundreds of files apart, gives a similar ratio (0.870), so
+adjacent clips at the block boundary do not visibly carry the high ratio. The subset's interval is
+wide. What carries over may be the dog's voice or the channel's microphone, room and editing; one
+dog is one channel, so these are not separated. None of this concerns situation, meaning or intent.
 
 **Controls and remaining confounds.** The controls are chance (1/126 top-1 and 5/126 top-5), the
 reversed block direction, and the order check showing that file order carries some locality. The
@@ -234,7 +237,9 @@ recordings than R. The interval leaves out the variation that comes from refitti
   is recognized.
 - The 20 clips per dog and the features are T-6's. A richer model may rely on locality more or less.
 - Only 2 block fits exist, against 20 random draws. The intervals resample dogs, not fits.
-- This is a single analysis by one agent, so no checker has replayed it yet.
+- One scoring run. A second Claude agent replayed it with byte-identical output (see handoffs), on
+  the same data with the same agent kind and pipeline, so that shows reproducibility, not
+  independence.
 
 ### One next discriminating test
 
@@ -283,7 +288,17 @@ do not document permission from the YouTube and TikTok video owners.
   runner resumed on 2026-12-22. It re-checked data and terms, wrote and committed the harness and
   tests, scored once and wrote these results. The roles overlap, because one agent kind held all of
   them
-- Checker: pending. No independent replay yet. The self-check is the synthetic test module and the
-  convergence count above
+- Checker: a second Claude agent (Opus 5.5) checked head `d4c6e5066e392d58e6c25c3a32257e8aeffe87585f1c975d6dbe972c2e9c8578` on 2026-12-22, not
+  blind (it saw the result). It reran the test runner (all modules, including the 5 new synthetic
+  tests) and the link checker (0 broken), compared commit order and the frozen plan text with the
+  harness, checked every reported number against the JSON and checked the diff for private data. It
+  replayed the scoring once with `python -I` on the local DogSpeak sample (pinned `metadata.csv`
+  digest; numpy 2.3.5, scipy 1.16.3, scikit-learn 1.7.2): 44.6 s, output byte-identical to the
+  committed JSON, then deleted. The replay was not a new scoring decision. It found no blocker and
+  two minor issues, both fixed in place: the reading leaned on excluding 1, which the frozen rule
+  does not contain (now labelled post-hoc), and the records still said the checker was pending. It
+  could not check that the score was produced only once before `d4c6e50`; commit times and the
+  identical replay are consistent with that. An earlier check of the plan at `23a01cf` found the
+  file-number distance wording corrected above
 - Records: [LOG.md](../../LOG.md), [SOURCES.md](../../SOURCES.md#use-log) (S01, S12) and
   [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md) each have one row for PR #65; README unchanged
