@@ -1,0 +1,221 @@
+{
+ "gate": {
+  "located_clips": 149,
+  "detected_calls": 164,
+  "matched": 127,
+  "onset_recall": 0.85235,
+  "duration_tau_b": 0.61743,
+  "detected_near_a_clip_share": 0.77439,
+  "median_detected_over_clip_duration": 0.96158,
+  "pass": true
+ },
+ "counts": {
+  "S11 eligible rows": 93,
+  "dropped: byte duplicate": 4,
+  "dropped: does not decode": 2,
+  "dropped: fewer than 4 complete calls": 58,
+  "dropped: shorter than 10 s": 158,
+  "iNaturalist dropped: more than one cat": 27,
+  "iNaturalist sounds": 419
+ },
+ "recordings": 263,
+ "uploaders": 150,
+ "recordings_by_source": {
+  "S11": 50,
+  "iNaturalist": 213
+ },
+ "uploaders_by_source": {
+  "S11": 41,
+  "iNaturalist": 109
+ },
+ "complete_calls": 4512,
+ "largest_uploader_share_of_calls": 0.13254,
+ "K_calls": 10.0,
+ "T_seconds": 20.84,
+ "collinearity": {
+  "median_within_r": 0.98822,
+  "pooled_within_r": 0.96892,
+  "share_unexplained_by_the_other": 0.0612
+ },
+ "calibration": {
+  "none": {
+   "neither": 1.0
+  },
+  "count": {
+   "count": 0.03,
+   "inconclusive": 0.92,
+   "neither": 0.05
+  },
+  "time": {
+   "inconclusive": 0.91,
+   "neither": 0.04,
+   "time": 0.05
+  }
+ },
+ "primary": {
+  "uploaders": 150,
+  "count": 0.07532,
+  "count_ci95": [
+   0.01698,
+   0.1728
+  ],
+  "time": -0.06259,
+  "time_ci95": [
+   -0.18778,
+   -0.00522
+  ],
+  "failed_resamples": 0,
+  "percent": {
+   "count": [
+    7.82296,
+    1.71231,
+    18.86264
+   ],
+   "time": [
+    -6.06703,
+    -17.12071,
+    -0.52055
+   ]
+  }
+ },
+ "verdict": "contradicted: neither count nor time carries a 25% trend",
+ "check1_marginal_tau": {
+  "uploaders": 150,
+  "tau": 0.01652,
+  "ci95": [
+   -0.01753,
+   0.04965
+  ]
+ },
+ "check2_within_15db_of_peak": {
+  "uploaders": 150,
+  "count": 0.08448,
+  "count_ci95": [
+   0.02141,
+   0.17936
+  ],
+  "time": -0.07634,
+  "time_ci95": [
+   -0.18471,
+   -0.01485
+  ],
+  "failed_resamples": 0,
+  "percent": {
+   "count": [
+    8.81516,
+    2.16439,
+    19.64506
+   ],
+   "time": [
+    -7.35011,
+    -16.86555,
+    -1.47442
+   ]
+  },
+  "outcome": "neither"
+ },
+ "check3_background_db": {
+  "uploaders": 150,
+  "count": 0.01491,
+  "count_ci95": [
+   -0.28587,
+   0.33944
+  ],
+  "time": -0.00237,
+  "time_ci95": [
+   -0.42682,
+   0.32976
+  ],
+  "failed_resamples": 0
+ },
+ "check4_cat_scored_calls": {
+  "recordings": 142,
+  "uploaders": 99,
+  "recordings_by_source": {
+   "S11": 40,
+   "iNaturalist": 102
+  },
+  "uploaders_by_source": {
+   "S11": 34,
+   "iNaturalist": 65
+  },
+  "complete_calls": 1943,
+  "largest_uploader_share_of_calls": 0.13227,
+  "count": -0.00294,
+  "count_ci95": [
+   -0.05892,
+   0.15505
+  ],
+  "time": 0.01181,
+  "time_ci95": [
+   -0.07173,
+   0.06019
+  ],
+  "failed_resamples": 0,
+  "percent": {
+   "count": [
+    -0.29337,
+    -5.72209,
+    16.77116
+   ],
+   "time": [
+    1.18832,
+    -6.92149,
+    6.20361
+   ]
+  },
+  "outcome": "neither"
+ },
+ "check5_S11": {
+  "uploaders": 41,
+  "count": 0.04021,
+  "count_ci95": [
+   -0.03495,
+   0.23779
+  ],
+  "time": -0.02791,
+  "time_ci95": [
+   -0.29587,
+   0.0382
+  ],
+  "failed_resamples": 0,
+  "percent": {
+   "count": [
+    4.10342,
+    -3.43434,
+    26.84381
+   ],
+   "time": [
+    -2.75229,
+    -25.61164,
+    3.89423
+   ]
+  }
+ },
+ "check5_iNaturalist": {
+  "uploaders": 109,
+  "count": 0.09133,
+  "count_ci95": [
+   0.00916,
+   0.23996
+  ],
+  "time": -0.07851,
+  "time_ci95": [
+   -0.25207,
+   0.01237
+  ],
+  "failed_resamples": 0,
+  "percent": {
+   "count": [
+    9.56346,
+    0.92004,
+    27.12028
+   ],
+   "time": [
+    -7.55094,
+    -22.28135,
+    1.24448
+   ]
+  }
+ }
+}

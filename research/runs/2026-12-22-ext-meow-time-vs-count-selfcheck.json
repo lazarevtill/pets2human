@@ -1,0 +1,44 @@
+{
+ "recordings": 263,
+ "uploaders": 150,
+ "self_check_count_and_time_log_effects": [
+  0.07532,
+  -0.06259
+ ],
+ "second_route_count_and_time_log_effects": [
+  0.07532,
+  -0.06259
+ ],
+ "exploratory_bootstrap_correlation_of_the_two_effects": -0.91527,
+ "exploratory_net_percent_over_typical_recording": [
+  1.28131,
+  -4.10362,
+  2.9435
+ ],
+ "exploratory_without_largest_uploader": {
+  "uploaders": 149,
+  "count": 0.07305,
+  "count_ci95": [
+   0.00969,
+   0.17693
+  ],
+  "time": -0.06085,
+  "time_ci95": [
+   -0.19077,
+   0.00152
+  ],
+  "failed_resamples": 0,
+  "percent": {
+   "count": [
+    7.57808,
+    0.97341,
+    19.35514
+   ],
+   "time": [
+    -5.90398,
+    -17.36789,
+    0.15195
+   ]
+  }
+ }
+}

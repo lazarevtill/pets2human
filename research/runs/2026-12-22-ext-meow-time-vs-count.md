@@ -1,6 +1,7 @@
 # Run: on uncut home recordings, does meow length follow elapsed time or the number of calls?
 
-- Status: **proposed**. This commit freezes the plan. Nothing has been scored.
+- Status: **contradicted** within scope. Neither count nor elapsed time carries a 25% change in call length.
+  Plan frozen in `995f8c9`; harness `f133679`; scored once.
 - Species and scope: domestic cats. Recordings uploaded to Freesound and Wikimedia Commons (the S11 "wild"
   list) and to iNaturalist (S88, provisional ID). Each upload is taken as one uncut recording. CatMeows (S03)
   is used only to validate the call detector.
@@ -188,7 +189,7 @@ world, 1,000 bootstrap resamples each, seed 20261222. The share of each outcome 
 - Freesound previews are lossy MP3. Situations are not controlled, and many recordings will be short.
 - The detector is validated on one collar-microphone set, not on these recordings.
 
-## Reproduce (planned)
+## Reproduce
 
 From the repository root, with the S03 archives extracted outside Git:
 
@@ -202,14 +203,136 @@ python -m experiments.meow_time_vs_count score WILD_CSV WILD_DIR INAT_DIR WAV_DI
 ```
 
 `audit` prints counts only. `score` reruns the gate and stops if it fails. One scoring run.
+WILD_CSV is the pinned wild list. INAT_DIR holds the frozen query's `sounds_manifest.tsv`, its
+`observations/page_*.json` and `sounds/`; the harness checks each sound's SHA-256 against the manifest.
+YAMNET_DIR holds S65's `yamnet.tflite`. The score run took about 10 minutes on two cores.
+The [self-check](../../experiments/meow_time_vs_count_check/self_check.py) takes the first three paths.
+
+## Results
+
+Scored once, from `f133679`. [Aggregate output](2026-12-22-ext-meow-time-vs-count.json).
+Everything above this heading is the frozen plan; only the status line and the reproduction notes changed.
+
+**Verdict under the frozen rule: contradicted.** Over a typical recording (11 complete calls in 21 s), the
+count effect and the time effect both lie inside ±25%. Neither carries a change of 25% or more. The planner
+forecast this outcome.
+
+**Gate 1, detector on S03.** 127 of the 149 located clips had a detected onset within 100 ms: recall 0.85
+(pass at 0.70). Detected and clip durations agreed with Kendall tau-b 0.62 (pass at 0.50). The median detected
+duration was 0.96 of the clip's. Of 164 detected calls, 77% lay within 100 ms of a located clip.
+
+**Eligible recordings.** S11: 179 rows; 55 dropped by label (12 imitations, 30 purrs, 13 hisses), 1 by
+licence (GFDL) and 30 as more than one cat; 93 fetched (74 Freesound, 19 Commons). iNaturalist: 419 sounds;
+27 dropped as more than one cat. Of the 485 files, 4 were byte duplicates, 2 did not decode, 158 were under
+10 s and 58 had fewer than 4 complete calls. **Kept: 263 recordings from 150 uploaders** (S11 50 recordings,
+41 uploaders; iNaturalist 213, 109), 4,512 complete calls. The largest uploader holds 13% of the calls.
+
+**Primary test.** K = 10 calls, T = 20.8 s.
+
+| Measure | Uploaders | Count effect, first to last | Time effect, first to last | Outcome |
+| --- | --- | --- | --- | --- |
+| **Call length (primary)** | 150 | **+7.8% (+1.7% to +18.9%)** | **−6.1% (−17.1% to −0.5%)** | **both inside** |
+| Check 2: time within 15 dB of peak | 150 | +8.8% (+2.2% to +19.6%) | −7.4% (−16.9% to −1.5%) | both inside |
+| Check 4: YAMNet cat-scored calls | 99 | −0.3% (−5.7% to +16.8%) | +1.2% (−6.9% to +6.2%) | both inside |
+| Check 5: S11 only (description) | 41 | +4.1% (−3.4% to +26.8%) | −2.8% (−25.6% to +3.9%) | not inside |
+| Check 5: iNaturalist only (description) | 109 | +9.6% (+0.9% to +27.1%) | −7.6% (−22.3% to +1.2%) | not inside |
+
+The margin is −20% to +25%, that is ±log 1.25.
+
+**Other checks.**
+
+- Check 1, T-8's statistic on these recordings: Kendall tau 0.017 (−0.018 to 0.050), 150 uploaders. Inside
+  ±0.25 and much narrower than T-8's −0.159 to 0.131. Later calls are not longer or shorter overall.
+- Check 3, background level near each call: count effect +0.015 dB (−0.29 to +0.34), time effect −0.002 dB
+  (−0.43 to +0.33). The background did not get louder or quieter as calls went on.
+- Check 4 kept 1,943 of the 4,512 calls (43%), in 142 recordings from 99 uploaders. The other calls scored
+  higher for speech than for cat, or their recording fell under 4 cat-scored calls.
+- Check 6, collinearity: within a recording, index and time correlate with median r 0.99; pooled within
+  recordings r 0.97. Each explains all but 6% of the other's within-recording variance.
+
+**Calibration** (durations shuffled within recordings, 200 data sets per world):
+
+| Planted | Neither | Count | Time | Inconclusive |
+| --- | --- | --- | --- | --- |
+| Nothing | 100% | 0% | 0% | 0% |
+| 25% along count | 5% | 3% | 0% | 92% |
+| 25% along time | 4% | 0% | 5% | 91% |
+
+The test can bound both effects, but it almost never names the variable behind a trend at the margin. With
+6% unique variance, a 25% trend along either variable leaves both intervals wide. A false "neither" at
+exactly 25% happened 4% to 5% of the time.
+
+## Deviations
+
+- T is the median span between the first and last complete call. The plan says "first to last onset". The two
+  differ only where an edge call was cut.
+- Four Commons files answered HTTP 429 on the first pass. The fetch was rerun a minute later for the missing
+  files only; all four arrived. This happened before any wild audio was decoded.
+- The harness was committed (`f133679`) while the scoring run was already reading it. The file was not
+  edited between the start of the run and the commit.
+- Checks 4 and 5 reuse the primary K and T, so all effects share one scale. The plan did not say.
+
+## Self-check and exploratory checks (decided after scoring)
+
+[Self-check output](2026-12-22-ext-meow-time-vs-count-selfcheck.json), from
+[`self_check.py`](../../experiments/meow_time_vs_count_check/self_check.py). Same agent, so a self-check, not
+an independent replay.
+
+- A second route, weighted least squares on all calls stacked, gives the same effects: 0.0753 and −0.0626 on
+  the log scale.
+- *Exploratory.* The two effects are tied: their bootstrap correlation is −0.92. Their sum, the net change over
+  a typical recording, is +1.3% (−4.1% to +2.9%). This agrees with check 1.
+- *Exploratory.* Without the largest uploader: count +7.6% (+1.0% to +19.4%), time −5.9% (−17.4% to +0.2%).
+  Both stay inside the margin; the time interval now includes zero.
+
+**The small opposite effects are not a finding.** The primary intervals exclude zero in opposite directions:
+a call is a little longer when more calls fit into the same time. But the effects are tied by collinearity,
+vanish when only cat-scored calls are kept, and lose the time side without one uploader. Non-cat sounds,
+or how the detector splits dense call runs, could produce them. The plan did not test this.
+
+## Conclusion
+
+In 263 uploaded recordings from 150 uploaders, neither the number of calls nor the time since the first call
+carries a 25% change in call length over a typical recording of 11 calls and 21 seconds. The intervals stay
+within about −17% to +19%. T-8's null extends to these independent recordings, with a narrower interval.
+
+This does not show that no cat changes, that smaller changes are absent, or which variable would carry a
+trend near the margin: the data cannot separate the two at that size. It says nothing about pitch, situations
+or what a call means.
+
+**For the translator:** a single call stays the input unit for duration. A model need not track how many calls
+came before, or for how long, to read call length.
+
+**Evidence strength:** moderate for the bound (150 uploaders, a detector validated on S03, four checks
+agree); weak for attribution between count and time (calibration 3% to 5%).
+
+## Known limits after scoring
+
+- Uploaders stand in for cats. Uploads may be trimmed, so the count starts at the upload.
+- The detector was validated on 8 kHz collar recordings, not on these uploads. Check 4 kept only 43% of the
+  calls. The verdict is the same with and without that filter.
+- Freesound previews are lossy. Situations differ between recordings and are not modelled.
+- Many uploads were short: 158 of 479 decodable files ran under 10 s.
+
+## One next discriminating test
+
+Use silent pauses to break the collinearity. In recordings where a cat stops calling for 10 s or more and then
+resumes, compare the calls just before and after the pause. If length follows elapsed time, it shifts by the
+time effect of the pause. If it follows count, it does not shift. Count such recordings first; this set may
+hold too few.
 
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: T-8, parent
-  [PR #8](https://github.com/lazarevtill/pets2human/pull/8). Plan commit and PR are added after pushing.
+  [PR #8](https://github.com/lazarevtill/pets2human/pull/8). Plan commit `995f8c9`; harness `f133679`;
+  [PR #78](https://github.com/lazarevtill/pets2human/pull/78).
 - Track owner / data steward / analyst / checker: @lazarevtill is accountable. One Claude Code agent
   (Opus 5.5) holds the steward, analyst and first-check roles. An independent checker agent reviews later.
-- Independent replay or self-check: pending.
-- Links to contribution log, source-use row and proposed discovery impact: added with the result.
+- Output from each role: steward, eligibility counts, terms, fetch and private credit manifest (outside
+  Git); analyst, harness, tests, score and calibration; first check, the self-check above.
+- Independent replay or self-check: self-check only so far. An independent checker agent reviews next. No
+  human has listened to the audio or checked the code. There is no fresh-data replication.
+- Links: [log](../../LOG.md), [sources](../../SOURCES.md), [discovery review](../../DISCOVERY_REVIEWS.md).
+  Proposed discovery impact: none; this extends a negative result.
 - Related work: [PR #51](https://github.com/lazarevtill/pets2human/pull/51) tests call order on S40's Berlin
   cats, without clock times. This test is the only one that separates time from count, on independent uploads.
