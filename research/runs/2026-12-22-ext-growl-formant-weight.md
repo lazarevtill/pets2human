@@ -87,7 +87,7 @@ Péter Pongrácz, Petra Dobos, Borbála Zsilák, Tamás Faragó and Bence Ferdin
 and dangerous' – human listeners can be deceived by dynamic manipulation of the indexical content of
 agonistic dog growls](https://doi.org/10.1007/s00265-024-03452-9), Behavioral Ecology and
 Sociobiology 78:37, 2024. Growls recorded by Bálint, Faragó, Miklósi and Pongrácz (2016) at ELTE,
-Budapest. Proposed source ID **S68** (provisional; renumber if another PR takes S68 first).
+Budapest. Source ID **S180**, first proposed as S68, which PR #50 had already taken for another source.
 
 | File | Bytes | SHA-256 |
 | --- | --- | --- |
@@ -340,5 +340,5 @@ The output should match the [result JSON](2026-12-22-ext-growl-formant-weight.js
   one is not. The workbook matched every printed summary. The decisive number was not replayed:
   the guard blocked the library self-check.
 - Open: an independent replay of the primary arm, and the user's decision on the training guard.
-- Records: [log](../../LOG.md), [sources](../../SOURCES.md) S68,
+- Records: [log](../../LOG.md), [sources](../../SOURCES.md) S180,
   [discovery review](../../DISCOVERY_REVIEWS.md).
