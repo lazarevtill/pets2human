@@ -1,7 +1,8 @@
 # Run: DogSpeak · is dog identity mostly recording locality? Random clips versus distant file blocks
 
-- Status: **blocked before scoring** by the local training guard ([blocker](#blocker-2026-12-22-before-any-model-was-fitted)).
-  Plan frozen in `62fdd456` before any model was fitted for this question
+- Status: **inconclusive** under the frozen rule ([results](#results-2026-12-22)). Plan frozen in
+  `62fdd456` before any model was fitted for this question; harness committed in `208d778` before
+  scoring; scored once. Scoring was first [blocked by the local training guard](#blocker-2026-12-22-before-any-model-was-fitted)
 - Species and scope: dogs; DogSpeak (S01) only; the same 126 dogs and 2,520 clips as
   [T-6](2026-12-21-dogspeak-split-inflation.md). "Dog" is the release's dog ID, which is one
   channel. Nothing here concerns situation, meaning or feeling
@@ -149,9 +150,140 @@ guard was neither switched off nor worked around.
   before scoring, score once and complete the records. LOG.md, SOURCES.md and DISCOVERY_REVIEWS.md
   are deferred to that result, as in #57.
 
+## Resumed, 2026-12-22: scoring delayed, plan unchanged
+
+Scoring was delayed because the training guard refused the orchestrator's first override wording,
+not because of anything in the plan. The plan text above is unchanged. A second runner agent,
+Claude Code (Opus 5.5), resumed the track on 2026-12-22. The git-ignored gate file now holds the
+orchestrator's corrected wording, which records the user's request of that day for fully automatic
+research, and the guard accepts it. Before any model was fitted the agent confirmed that no score existed (only `62fdd456` and
+`23a01cf9` on the branch, no result file), re-checked the data (the `metadata.csv` digest; 156
+release dogs; admission again 126 dogs and 2,520 clips with 164 too short, 12 PCM copies and 4 dogs
+left short; 31 admitted dogs with at least 500 release clips) and the S01 terms. It then wrote the
+harness and synthetic tests as frozen, committed them in `208d778` and scored once.
+
+Implementation choices fixed in that commit, before any score was seen:
+
+- R draws one `rng.permutation(20)` per dog in admission order and trains on the clips whose
+  permuted value is below 10.
+- The 10,000-dog resampling matrix (seed 20261221) is shared by R, B, the ratio, top-5 and the order
+  check. The 31-dog subset uses its own resample with the same seed.
+- Block distances are counted in each dog's release files, not in file numbers. The pre-plan
+  numbers "min 1, median 4, max 549" were differences in file number. Counted as files strictly
+  between the blocks, they are 0, 3 and 548, as the checker noted. Item 5 reports the latter.
+- The run used `python -I` with the repository put on `sys.path` (command below), because Python
+  that reads downloaded data runs isolated here. The module is the same.
+
+## Results, 2026-12-22
+
+Scored once: 22 fits, 2 processes, 47 s wall clock. Every fit converged, with at most 63 solver
+iterations against the cap of 5,000. Aggregate output:
+[`2026-12-22-dogspeak-identity-file-blocks.json`](2026-12-22-dogspeak-identity-file-blocks.json).
+Intervals are 95% percentile intervals from 10,000 resamples of dogs, with predictions held fixed.
+
+**Verdict under the frozen rule: inconclusive.** The top-1 ratio is 0.833 (0.762 to 0.903). Its upper
+end is above 0.5, so the locality reading is not met. Its lower end is below 0.8, so the transfer
+reading is not met either. R lies well above chance, so that clause does not apply.
+
+| 126 dogs, top-1, chance 0.008 | Score | 95% interval |
+| --- | --- | --- |
+| R, random clips (mean of 20 draws; range 0.243 to 0.267) | 0.256 | 0.228 to 0.286 |
+| B, distant file blocks (mean of both directions) | 0.215 | 0.185 to 0.245 |
+| B, lowest 10 train / highest 10 train | 0.201 / 0.229 | not computed |
+| **Ratio (B − chance) / (R − chance)** | **0.833** | **0.762 to 0.903** |
+
+Also reported. None of these can change the verdict:
+
+1. **Order check:** mean within-dog Spearman correlation between file-number distance and feature
+   distance 0.067 (0.044 to 0.090). It is above 0 in 86 of 126 dogs. Clips that sound alike sit
+   slightly closer in file order, so file order carries some locality, though weakly. Had the
+   transfer bar been met, the reading condition would have named "distant parts of a channel".
+2. **31 dogs with at least 500 release clips:** R 0.260 (0.193 to 0.336), B 0.227 (0.173 to 0.289),
+   ratio 0.870 (0.767 to 0.996). Chance is still 1/126, because the model chooses among all dogs.
+3. **Top-5,** chance 0.040: R 0.466 (0.434 to 0.498), B 0.420 (0.383 to 0.456), ratio 0.893
+   (0.838 to 0.945).
+4. **Directions and draws:** B 0.201 when the lowest block trains and 0.229 when the highest trains.
+   R ranges from 0.243 to 0.267 over 20 draws.
+5. **Distance between blocks, in release files of each dog.** For all dogs: the 20 clips cover a
+   median 0.937 of the dog's file range (min 0.675). The median number of files strictly between the
+   blocks at the boundary is 3 (0 to 548). Block medians are a median 53.5 files apart (10 to 4,538).
+   For the 31-dog subset: coverage 0.931 (min 0.675), 44 files at the boundary (1 to 548), and block
+   medians 574.5 files apart (248 to 4,538).
+
+**Reading, no stronger than the evidence.** With this pipeline (41 cepstral summary features and one
+linear model), clips from the opposite end of a dog's file order keep most of the identity score
+above chance, but not all of it. The ratio's interval excludes both 0.5 and 1. Some of the
+random-clip score therefore depends on nearness in file order, and most of it does not. The
+following comparison is *exploratory* and was not planned as a test. The subset, whose blocks are
+hundreds of files apart, gives a similar ratio (0.870), so adjacent clips at the block boundary do
+not visibly carry the high ratio. The subset's interval is wide. What carries over may be the dog's
+voice or the channel's microphone, room and editing; one dog is one channel, so these are not
+separated. None of this concerns situation, meaning or intent.
+
+**Controls and remaining confounds.** The controls are chance (1/126 top-1 and 5/126 top-5), the
+reversed block direction, and the order check showing that file order carries some locality. The
+remaining confounds were listed before scoring. File order is only a proxy for source video. Channel
+style and voice are confounded. Near-copies within a dog are not removed. B trains on fewer
+recordings than R. The interval leaves out the variation that comes from refitting.
+
+### Limits
+
+- The video and upload time of each clip are unknown, so "distant" means distant in file order only.
+  For the median dog, 3 release files separate the blocks at the boundary.
+- One dog is one channel. The score cannot say whether a dog's voice or its owner's recording setup
+  is recognized.
+- The 20 clips per dog and the features are T-6's. A richer model may rely on locality more or less.
+- Only 2 block fits exist, against 20 random draws. The intervals resample dogs, not fits.
+- This is a single analysis by one agent, so no checker has replayed it yet.
+
+### One next discriminating test
+
+On the 31 dogs with at least 500 release clips, fetch new clips from three file-order bands: the
+first 10% of the dog's range, a band next to it, and the last 10%. Train on the first band and test
+on the other two. If identity is recording locality, the ratio falls as file distance grows. If it
+is a stable channel or voice signature, the ratio stays flat. The distance bands and the slope bar
+must be frozen before fetching. Adjacent bands are the positive control for locality.
+
+### Reproduce
+
+```sh
+python -m pip install -r experiments/dogspeak_requirements.txt
+python -m experiments.dogspeak_split_audit fetch DIR   # T-6's pinned sample, outside Git
+python -I -c "import sys; sys.path.insert(0, '.'); from experiments.dogspeak_identity_blocks import main; main()" DIR \
+  > research/runs/2026-12-22-dogspeak-identity-file-blocks.json   # from the repository root
+python -m unittest tests.test_dogspeak_identity_blocks   # synthetic; skips without numpy
+```
+
+`python -m experiments.dogspeak_identity_blocks DIR` is equivalent when DIR holds nothing executable.
+The synthetic tests check four things. The two block masks are complements. Random halves give every
+dog 10 training clips. The ratio and verdict follow the frozen bars. A planted drift along file order
+lowers B, not R, and is caught by the order check. They also check that block distances are counted
+in release files rather than file numbers.
+
+### Sources and permission
+
+[DogSpeak](https://huggingface.co/datasets/ArlingtonCL2/DogSpeak_Dataset) (S01) by Lekhak, Wang, Dang
+and Zhu, revision `34c9047`, described in their [paper](https://doi.org/10.1145/3746027.3758298) (S12;
+cited for the dataset description only; its identity tables were not read), under
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Basis: the owner's
+[S01 reuse decision](../../SOURCES.md#s01-dogspeak-reuse) for local, non-commercial analysis and
+training. Subset: `metadata.csv` (pinned SHA-256) and T-6's 2,520 admitted clips of 126 dogs. These
+were already on this machine from T-6 and were not downloaded again. Actions: the clips were read
+locally and reduced to 41 features each. Twenty-two logistic regressions were fitted locally in one
+scoring run, and the predictions were reduced to aggregate scores. Published here are counts, scores,
+intervals and original code. Not published: audio, file names, file numbers, dog IDs, features,
+predictions and models. Nothing adapted from the dataset is shared. **Open gap:** the published sources
+do not document permission from the YouTube and TikTok video owners.
+
 ## Handoffs and track record
 
-- Track: T-65 ([PR #65](https://github.com/lazarevtill/pets2human/pull/65)); parent: T-6 ([PR #6](https://github.com/lazarevtill/pets2human/pull/6)); plan commit: `62fdd456`
-- Owner @lazarevtill. Data steward and analyst: Claude Code (Opus 5.5), which froze the plan, checked
-  data, counts and terms, and stopped at the guard. Checker: pending; nothing scored to check
-- Records: LOG.md, SOURCES.md (S01, S12) and DISCOVERY_REVIEWS.md deferred to the result
+- Track: T-65 ([PR #65](https://github.com/lazarevtill/pets2human/pull/65)); parent: T-6 ([PR #6](https://github.com/lazarevtill/pets2human/pull/6)); plan commit: `62fdd456`; harness commit: `208d778`
+- Owner, data steward and analyst: Claude Code (Opus 5.5) for @lazarevtill, who is accountable. The
+  first runner froze the plan, checked data, counts and terms, and stopped at the guard. The second
+  runner resumed on 2026-12-22. It re-checked data and terms, wrote and committed the harness and
+  tests, scored once and wrote these results. The roles overlap, because one agent kind held all of
+  them
+- Checker: pending. No independent replay yet. The self-check is the synthetic test module and the
+  convergence count above
+- Records: [LOG.md](../../LOG.md), [SOURCES.md](../../SOURCES.md#use-log) (S01, S12) and
+  [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md) each have one row for PR #65; README unchanged
