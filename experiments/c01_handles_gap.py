@@ -13,8 +13,9 @@ import json
 from collections import Counter
 from pathlib import Path
 
-from experiments.c01_handle_control import EDGE, SEED, admit as require_catmeows, summary
-from experiments.cat_call_order import (HANDLE, RATE, SEQUENCE, admit, locate, np, power,
+# np comes from C01's module: its features need scikit-learn installed too, or np is None there
+from experiments.c01_handle_control import EDGE, SEED, admit as require_catmeows, np, summary
+from experiments.cat_call_order import (HANDLE, RATE, SEQUENCE, admit, locate, power,
                                         require_sequences, samples)
 
 LOCATED, LOUD_DB, LOW_PERCENTILE, MIN_PIECES = 0.999, 10, 20, 3
@@ -247,6 +248,6 @@ if __name__ == "__main__":
     parser.add_argument("--audit", action="store_true", help="eligibility counts only")
     args = parser.parse_args()
     if np is None:
-        parser.exit(2, "error: install experiments/cat_call_order_requirements.txt first\n")
+        parser.exit(2, "error: install experiments/c01_requirements.txt first\n")
     result = run(args.folder, args.sequences, args.audit)
     print(json.dumps(json.loads(json.dumps(result), parse_float=lambda v: round(float(v), 5)), indent=1))

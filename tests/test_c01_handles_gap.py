@@ -21,7 +21,7 @@ class OfflineTest(unittest.TestCase):
         self.assertEqual(call(0.04, 0.2, 0.7), "inconclusive")
 
 
-@unittest.skipIf(np is None, "needs experiments/cat_call_order_requirements.txt")
+@unittest.skipIf(np is None, "needs experiments/c01_requirements.txt")
 class SyntheticTest(unittest.TestCase):
     def test_gap_pieces_keep_their_margin(self):
         loud = np.zeros(1000, bool)
