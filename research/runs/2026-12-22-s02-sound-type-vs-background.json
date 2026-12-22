@@ -1,0 +1,525 @@
+{
+ "sessions": 30,
+ "dogs": 17,
+ "calls_tier_labels": {
+  "Bark/yelp": 48,
+  "Cough/woof": 10,
+  "Growl": 198,
+  "Grunt": 163,
+  "Moan": 33,
+  "Other": 264,
+  "Pant": 1294,
+  "Shake": 7,
+  "Sneeze": 25,
+  "Whine": 13
+ },
+ "eligible_with_clean_background": 1608,
+ "dropped_vocal_window_past_recording_end": 0,
+ "cardioid_sessions": 3,
+ "verdict": "supported within scope",
+ "background_above_prior": false,
+ "primary": {
+  "events": 1608,
+  "dates": 11,
+  "support": {
+   "Pant": 1144,
+   "Growl": 135,
+   "Grunt": 118,
+   "Other": 211
+  },
+  "label_prior_macro_f1": 0.2427,
+  "vocal": {
+   "macro_f1": 0.4627,
+   "ci95": [
+    0.4248,
+    0.4935
+   ],
+   "accuracy": 0.5529,
+   "per_class_f1": {
+    "Pant": 0.684,
+    "Growl": 0.5067,
+    "Grunt": 0.3405,
+    "Other": 0.3198
+   },
+   "confusion_actual_rows_predicted_columns": [
+    [
+     644,
+     49,
+     119,
+     332
+    ],
+    [
+     9,
+     76,
+     49,
+     1
+    ],
+    [
+     12,
+     30,
+     63,
+     13
+    ],
+    [
+     74,
+     10,
+     21,
+     106
+    ]
+   ]
+  },
+  "vocal_minus_background": {
+   "delta": 0.2486,
+   "ci95": [
+    0.1988,
+    0.2994
+   ]
+  },
+  "background": {
+   "macro_f1": 0.2142,
+   "ci95": [
+    0.1718,
+    0.2437
+   ],
+   "accuracy": 0.2624,
+   "per_class_f1": {
+    "Pant": 0.3478,
+    "Growl": 0.1091,
+    "Grunt": 0.1269,
+    "Other": 0.273
+   },
+   "confusion_actual_rows_predicted_columns": [
+    [
+     265,
+     266,
+     244,
+     369
+    ],
+    [
+     48,
+     27,
+     30,
+     30
+    ],
+    [
+     31,
+     29,
+     29,
+     29
+    ],
+    [
+     36,
+     38,
+     36,
+     101
+    ]
+   ]
+  }
+ },
+ "duration_only": {
+  "events": 1608,
+  "dates": 11,
+  "support": {
+   "Pant": 1144,
+   "Growl": 135,
+   "Grunt": 118,
+   "Other": 211
+  },
+  "label_prior_macro_f1": 0.2427,
+  "vocal": {
+   "macro_f1": 0.4627,
+   "ci95": [
+    0.4248,
+    0.4935
+   ],
+   "accuracy": 0.5529,
+   "per_class_f1": {
+    "Pant": 0.684,
+    "Growl": 0.5067,
+    "Grunt": 0.3405,
+    "Other": 0.3198
+   },
+   "confusion_actual_rows_predicted_columns": [
+    [
+     644,
+     49,
+     119,
+     332
+    ],
+    [
+     9,
+     76,
+     49,
+     1
+    ],
+    [
+     12,
+     30,
+     63,
+     13
+    ],
+    [
+     74,
+     10,
+     21,
+     106
+    ]
+   ]
+  },
+  "vocal_minus_duration": {
+   "delta": 0.1051,
+   "ci95": [
+    0.0388,
+    0.189
+   ]
+  },
+  "duration": {
+   "macro_f1": 0.3577,
+   "ci95": [
+    0.2928,
+    0.4073
+   ],
+   "accuracy": 0.5336,
+   "per_class_f1": {
+    "Pant": 0.731,
+    "Growl": 0.1901,
+    "Grunt": 0.3182,
+    "Other": 0.1915
+   },
+   "confusion_actual_rows_predicted_columns": [
+    [
+     708,
+     218,
+     125,
+     93
+    ],
+    [
+     35,
+     44,
+     32,
+     24
+    ],
+    [
+     10,
+     26,
+     70,
+     12
+    ],
+    [
+     40,
+     40,
+     95,
+     36
+    ]
+   ]
+  }
+ },
+ "without_human_overlap": {
+  "events": 1446,
+  "dates": 11,
+  "support": {
+   "Pant": 1004,
+   "Growl": 130,
+   "Grunt": 115,
+   "Other": 197
+  },
+  "label_prior_macro_f1": 0.2422,
+  "vocal": {
+   "macro_f1": 0.4764,
+   "ci95": [
+    0.4419,
+    0.5017
+   ],
+   "accuracy": 0.5553,
+   "per_class_f1": {
+    "Pant": 0.6828,
+    "Growl": 0.5448,
+    "Grunt": 0.3464,
+    "Other": 0.3317
+   },
+   "confusion_actual_rows_predicted_columns": [
+    [
+     566,
+     39,
+     112,
+     287
+    ],
+    [
+     6,
+     76,
+     46,
+     2
+    ],
+    [
+     12,
+     29,
+     62,
+     12
+    ],
+    [
+     70,
+     5,
+     23,
+     99
+    ]
+   ]
+  },
+  "vocal_minus_background": {
+   "delta": 0.2558,
+   "ci95": [
+    0.2094,
+    0.2982
+   ]
+  },
+  "background": {
+   "macro_f1": 0.2206,
+   "ci95": [
+    0.1772,
+    0.25
+   ],
+   "accuracy": 0.2683,
+   "per_class_f1": {
+    "Pant": 0.3586,
+    "Growl": 0.1022,
+    "Grunt": 0.1527,
+    "Other": 0.2689
+   },
+   "confusion_actual_rows_predicted_columns": [
+    [
+     244,
+     232,
+     207,
+     321
+    ],
+    [
+     47,
+     23,
+     30,
+     30
+    ],
+    [
+     29,
+     29,
+     32,
+     25
+    ],
+    [
+     37,
+     36,
+     35,
+     89
+    ]
+   ]
+  }
+ },
+ "shotgun_only": {
+  "events": 1414,
+  "dates": 10,
+  "support": {
+   "Pant": 1004,
+   "Growl": 129,
+   "Grunt": 99,
+   "Other": 182
+  },
+  "label_prior_macro_f1": 0.2415,
+  "vocal": {
+   "macro_f1": 0.4587,
+   "ci95": [
+    0.4163,
+    0.5084
+   ],
+   "accuracy": 0.5382,
+   "per_class_f1": {
+    "Pant": 0.6663,
+    "Growl": 0.5357,
+    "Grunt": 0.3439,
+    "Other": 0.2891
+   },
+   "confusion_actual_rows_predicted_columns": [
+    [
+     546,
+     43,
+     98,
+     317
+    ],
+    [
+     9,
+     75,
+     43,
+     2
+    ],
+    [
+     10,
+     27,
+     54,
+     8
+    ],
+    [
+     70,
+     6,
+     20,
+     86
+    ]
+   ]
+  },
+  "vocal_minus_background": {
+   "delta": 0.2309,
+   "ci95": [
+    0.1662,
+    0.3132
+   ]
+  },
+  "background": {
+   "macro_f1": 0.2278,
+   "ci95": [
+    0.1845,
+    0.2589
+   ],
+   "accuracy": 0.2907,
+   "per_class_f1": {
+    "Pant": 0.3963,
+    "Growl": 0.1021,
+    "Grunt": 0.1413,
+    "Other": 0.2716
+   },
+   "confusion_actual_rows_predicted_columns": [
+    [
+     278,
+     228,
+     190,
+     308
+    ],
+    [
+     55,
+     22,
+     25,
+     27
+    ],
+    [
+     26,
+     23,
+     26,
+     24
+    ],
+    [
+     40,
+     29,
+     28,
+     85
+    ]
+   ]
+  }
+ },
+ "per_dog": [
+  {
+   "dog": "D01",
+   "events": 177,
+   "vocal_correct": 67,
+   "background_correct": 41
+  },
+  {
+   "dog": "D02",
+   "events": 160,
+   "vocal_correct": 72,
+   "background_correct": 48
+  },
+  {
+   "dog": "D03",
+   "events": 145,
+   "vocal_correct": 82,
+   "background_correct": 40
+  },
+  {
+   "dog": "D04",
+   "events": 144,
+   "vocal_correct": 98,
+   "background_correct": 59
+  },
+  {
+   "dog": "D05",
+   "events": 135,
+   "vocal_correct": 80,
+   "background_correct": 20
+  },
+  {
+   "dog": "D06",
+   "events": 128,
+   "vocal_correct": 60,
+   "background_correct": 31
+  },
+  {
+   "dog": "D07",
+   "events": 110,
+   "vocal_correct": 57,
+   "background_correct": 38
+  },
+  {
+   "dog": "D08",
+   "events": 90,
+   "vocal_correct": 45,
+   "background_correct": 17
+  },
+  {
+   "dog": "D09",
+   "events": 89,
+   "vocal_correct": 67,
+   "background_correct": 25
+  },
+  {
+   "dog": "D10",
+   "events": 84,
+   "vocal_correct": 41,
+   "background_correct": 17
+  },
+  {
+   "dog": "D11",
+   "events": 74,
+   "vocal_correct": 56,
+   "background_correct": 11
+  },
+  {
+   "dog": "D12",
+   "events": 69,
+   "vocal_correct": 33,
+   "background_correct": 23
+  },
+  {
+   "dog": "D13",
+   "events": 68,
+   "vocal_correct": 47,
+   "background_correct": 16
+  },
+  {
+   "dog": "D14",
+   "events": 49,
+   "vocal_correct": 29,
+   "background_correct": 10
+  },
+  {
+   "dog": "D15",
+   "events": 45,
+   "vocal_correct": 28,
+   "background_correct": 19
+  },
+  {
+   "dog": "D16",
+   "events": 32,
+   "vocal_correct": 19,
+   "background_correct": 7
+  },
+  {
+   "dog": "D17",
+   "events": 9,
+   "vocal_correct": 8,
+   "background_correct": 0
+  }
+ ],
+ "dogs_vocal_more_correct": 17,
+ "dogs_background_more_correct": 0,
+ "shorter_than_window": {
+  "Pant": 97,
+  "Growl": 21,
+  "Grunt": 60,
+  "Other": 86
+ }
+}

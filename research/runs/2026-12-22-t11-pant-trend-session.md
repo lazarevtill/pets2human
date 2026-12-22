@@ -1,7 +1,8 @@
 # Run: do pants rise over a play session while voiced sounds do not?
 
-- Status: **contradicted at this scale** under the frozen rule: pant time did not rise over the
-  session (plan frozen in `15afc9e`, code in `8dc0776`, scored once)
+- Status: **inconclusive about a rise**. The test missed its prespecified support criterion.
+  The frozen rule called this “contradicted at this scale” (plan frozen in `15afc9e`, code in
+  `8dc0776`, scored once).
 - Species and scope: dogs; S02 only; 17 young dogs playing with their caregiver in one laboratory
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
   (Opus 5.5) is track owner's agent, data steward and analyst; a second Claude agent (Opus 5.5) checked
@@ -199,13 +200,15 @@ expected. In 9 of the 25 sessions the voiced rate was the same in every block, s
 | **Pant minus voiced (primary)** | **+0.139** | **−0.113 to +0.409** | **0.27** | 9 / 6 |
 | Human vocal share (covariate) | +0.032 | −0.173 to +0.207 | 0.74 | 9 / 8 |
 
-**Verdict under the frozen rule: contradicted at this scale.** The pant interval includes 0, which meets
-the falsifier; the difference interval also includes 0. The human trend has the opposite sign to the
-pant trend, so the rule does not flag it as a live rival. Both are close to 0.
+**Frozen rule.** The test missed its prespecified support criterion because the pant interval
+includes 0. The rule labels this outcome “contradicted at this scale”. The difference interval also
+includes 0. The human trend has the opposite sign to the pant trend, so the rule does not flag it
+as a live rival. Both point estimates are close to 0.
 
-**What this rules out.** Within these sessions, a dog's labelled pant time did not climb steadily.
-The date-resample interval excludes a mean pant tau above about +0.17. On a typical seven-block
-session that is about 12 rising pairs of blocks against 9 falling, a weak trend.
+**Scientific interpretation after [review](https://github.com/lazarevtill/pets2human/pull/46#issuecomment-7940318544).**
+The evidence is inconclusive about a rise. A positive trend remains compatible with both intervals,
+up to +0.167 for pant tau and +0.409 for pant minus voiced. Both intervals also allow a decline.
+No equivalence margin was specified. The frozen rule, scores and thresholds are unchanged.
 
 **Sensitivities**, each with the same rule (none changes the verdict):
 
@@ -216,14 +219,14 @@ session that is about 12 rising pairs of blocks against 9 falling, a weak trend.
 | Reserved dates only, 30 s | 18 / 12 / 7 | −0.024 (−0.268 to +0.255), p 0.85 | −0.185 (−0.312 to −0.100), p 0.035 | +0.161 (−0.141 to +0.566), p 0.34 | −0.002 (−0.235 to +0.207), p 0.99 |
 
 In every analysis the pant interval includes 0. In the first layer the difference interval lies above 0
-(p = 0.018), but this comes from voiced sounds falling, not from pants rising. The frozen rule needed
-the pant interval above 0 for this reason.
+(p = 0.018), with a larger contribution from the negative voiced estimate than from the positive
+pant estimate. The frozen rule also needed the pant interval above 0.
 
 **Also-reported observation, not a test of the claim: voiced sounds became rarer.** The voiced tau was
 negative in all four analyses, with intervals below 0 and sign-flip p from 0.004 to 0.14 (uncorrected).
 Only 2 of 17 dogs had a rising voiced rate in the main analysis. This was not the planned question,
-so it is a candidate for a new frozen test, not a finding. Human vocal share stayed flat, so more talk
-from the caregiver does not explain it here.
+so it is a candidate for a new frozen test, not a finding. The interval for the human vocal share includes
+both rises and falls, leaving changes in caregiver talk unresolved.
 
 **Self-check (same agent, not independent).** Scoring again gave byte-identical output. A separate
 script, which reads the tables itself, measures occupancy on a 10 ms grid and uses
@@ -234,11 +237,10 @@ no block pair in the harness differed only by floating-point noise.
 
 **Controls and remaining rivals**
 
-- *Arousal rising for all sounds*: not seen; voiced sounds fell while pants stayed flat.
-- *Caregiver talk and toys (protocol)*: human share was flat, so it cannot carry a pant trend here.
-  Toys were not annotated, so their timing is untested.
-- *Annotators labelling less late in a file*: the one early-stopping table was cut. Pants did not fall,
-  so a general labelling drop is unlikely, but one limited to short voiced sounds is not excluded.
+- *Arousal rising for all sounds*: the voiced rate tended to fall. The pant trend is uncertain.
+- *Caregiver talk and toys (protocol)*: the human trend is uncertain. Toy timing is unannotated.
+- *Annotators labelling less late in a file*: the one early-stopping table was cut. A decline in
+  labelling across the board or for short voiced sounds remains possible.
 - *Segment selection*: the authors cut sessions to continuous play. If they started segments at bursts
   of voiced play, voiced sounds would fall within segments for that reason alone. Untested.
 
@@ -258,9 +260,9 @@ no block pair in the harness differed only by floating-point noise.
   Room temperature and the dogs' condition are unknown.
 - Pant and voiced are annotated sound events. Nothing here shows what a dog means or feels.
 
-**Conclusion.** In S02's short play segments, labelled pant time did not rise with elapsed time, so the
-exertion reading of pants is not supported at this scale. Voiced sounds tended to become rarer instead.
-That was not the planned test, and its cause is open.
+**Conclusion.** In S02's short play segments, whether pant time rises with elapsed time or rises
+more than voiced sounds remains unresolved. Exertion was unmeasured. Voiced sounds tended to become
+rarer in a descriptive comparison whose cause is open.
 
 **One next discriminating test.** Freeze a test of the voiced decline across sessions: in the dogs with
 two or three same-day sessions, does a later session start with a lower voiced rate than the end of the
