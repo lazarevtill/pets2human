@@ -202,6 +202,11 @@ Test results, pooled over 22 sessions of 12 dogs on 7 dates. Mean dog F1 weights
   out-of-bounds times and no repeated decoded audio. The reuse screen flagged 0 of the pairs among
   7,361 envelope windows. All 22 test sessions used one microphone type. The development and
   validation sessions used both types.
+- **Time bound (disclosed after the check):** the scored code accepts `tmax` up to the decoded
+  duration + 1e-6 s (a margin for six-decimal tables). The frozen plan says `tmax <=` decoded
+  duration, and this record did not mention the margin until the cleanup after the check. The
+  margin admitted nothing: rerunning with the plan's strict bound gives the committed JSON
+  unchanged except `cpu_seconds` (command under Reproduce).
 - **Recount:** the SciPy Hopcroft–Karp and the plain augmenting-path counts agreed on all 180
   session × rule × condition counts.
 - **Development and validation (integrity only, nothing chosen):** band 0 of 141 and 2 of 296,
@@ -267,9 +272,13 @@ python3.13 -m venv "$work/env"
 "$work/env/bin/python" -m pip install -r experiments/d01_blind_replay_requirements.txt
 "$work/env/bin/python" -m unittest tests.test_d01_blind_replay -v
 "$work/env/bin/python" -I experiments/d01_blind_replay.py "$work/03" "$work/04" "$work/05" "$work/07" --out "$work/replay.json"
+# Optional: the same run with the plan's strict time bound (no 1e-6 s margin)
+strict=$(mktemp -d)/strict.py
+sed 's/b <= dur + 1e-6)/b <= dur)/' experiments/d01_blind_replay.py > "$strict"
+"$work/env/bin/python" -I "$strict" "$work/03" "$work/04" "$work/05" "$work/07" --out "$work/strict.json"
 ```
 
-The script checks all four MD5 values and stops on a mismatch or failed admission. The output
+The script checks all four MD5 values and stops on a mismatch or failed admission. Both outputs
 should equal [the committed JSON](2026-12-22-d01-blind-replay.json) except `cpu_seconds`. The
 11 synthetic tests check the software only. The end-to-end test needs SoundFile. The blinding
 extract is reproduced by the `awk` command in the plan, at the base commit.
@@ -301,14 +310,24 @@ No gap.
   `8b8e493c0f0f73db0f6f88fac79eb8ce8f843f27905604e576010d13f46e81c8`; this
   [PR #61](https://github.com/lazarevtill/pets2human/pull/61).
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill as
-  owner, data steward and analyst; checker pending. One agent filled the first three roles in sequence.
+  owner, data steward and analyst; one agent filled these three roles in sequence. Checker: a
+  second Claude agent (Opus 5.5) checked head `803415c` on 2026-12-22. It was not blind (it
+  read the PR). Result: pass with minor issues.
 - Output from each role and unresolved responsibility: the steward verified the four MD5 values,
   rights and admission (in the script). The analyst wrote the code from the extracted plan,
-  committed it, scored once and then diffed against the parent. Unresolved: a checker outside
-  this agent, and the parent's next test on fresh sessions.
+  committed it, scored once and then diffed against the parent. The checker reran the replay on
+  the local S02 archives with the pinned versions; the output was byte-identical to the committed
+  JSON except `cpu_seconds`. It compared every number in the record, PR, LOG and
+  DISCOVERY_REVIEWS with the JSON and with `experiments/d01/result.json`, confirmed the commit
+  order, the unchanged frozen plan and the blinding-extract SHA-256, and ran the tests and link
+  checker. Its two minor issues were fixed in the cleanup that followed: the handoff notes that
+  still said the checker was pending, and the undisclosed 1e-6 s margin in the admission time
+  bound (now stated under Result, with a strict-bound rerun that gives the same JSON).
+  Unresolved: the parent's next test on fresh sessions.
 - Independent replay or self-check: this is a blind re-implementation of PR #3 on the same
   recordings by a different agent, with the same accountable contributor. It reproduced every
-  published number. The two-matcher recount inside it is a self-check. There is no fresh-data
+  published number. The two-matcher recount inside it is a self-check. The check above is by
+  another agent for the same contributor, not an independent person. There is no fresh-data
   replication.
 - Links to contribution log, source-use row and proposed discovery impact: [LOG.md](../../LOG.md#contributions),
   [SOURCES.md use log](../../SOURCES.md#use-log), [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md):
