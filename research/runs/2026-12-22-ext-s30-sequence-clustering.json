@@ -1,0 +1,114 @@
+{
+ "dogs": 237,
+ "dogs_that_moved": 231,
+ "script_cycles": 44,
+ "design_gate": {
+  "dog distress": {
+   "dogs": 19,
+   "labels": 19,
+   "most_dogs_on_one_label": 1,
+   "prefixes": 1
+  },
+  "dog agonistic": {
+   "dogs": 20,
+   "labels": 20,
+   "most_dogs_on_one_label": 1,
+   "prefixes": 1
+  },
+  "dog play": {
+   "dogs": 20,
+   "labels": 20,
+   "most_dogs_on_one_label": 1,
+   "prefixes": 1
+  },
+  "chimpanzee distress": {
+   "dogs": 19,
+   "labels": 19,
+   "most_dogs_on_one_label": 1,
+   "prefixes": 1
+  },
+  "chimpanzee agonistic": {
+   "dogs": 19,
+   "labels": 19,
+   "most_dogs_on_one_label": 1,
+   "prefixes": 1
+  },
+  "chimpanzee play": {
+   "dogs": 20,
+   "labels": 20,
+   "most_dogs_on_one_label": 1,
+   "prefixes": 1
+  },
+  "human distress": {
+   "dogs": 21,
+   "labels": 21,
+   "most_dogs_on_one_label": 1,
+   "prefixes": 1
+  },
+  "human agonistic": {
+   "dogs": 20,
+   "labels": 20,
+   "most_dogs_on_one_label": 1,
+   "prefixes": 1
+  },
+  "human play": {
+   "dogs": 20,
+   "labels": 20,
+   "most_dogs_on_one_label": 1,
+   "prefixes": 1
+  },
+  "speech distress": {
+   "dogs": 18,
+   "labels": 18,
+   "most_dogs_on_one_label": 1,
+   "prefixes": 1
+  },
+  "speech agonistic": {
+   "dogs": 21,
+   "labels": 21,
+   "most_dogs_on_one_label": 1,
+   "prefixes": 1
+  },
+  "speech play": {
+   "dogs": 20,
+   "labels": 20,
+   "most_dogs_on_one_label": 1,
+   "prefixes": 1
+  }
+ },
+ "identifiable": false,
+ "primary_all_groups": {
+  "statistic": 231.0,
+  "p": 1.0,
+  "distinct_null_values": 1
+ },
+ "secondary_dog_calls_only": {
+  "statistic": 57.0,
+  "p": 1.0,
+  "distinct_null_values": 1
+ },
+ "control_3_null_has_one_value": true,
+ "verdict": "blocked by design: one dog per sequence, so sequence and dog cannot be told apart",
+ "first_move_latency_pooled": {
+  "n": 231,
+  "missing": 0,
+  "quartiles_s": [
+   2.0,
+   6.2,
+   14.3
+  ],
+  "share_within_5_s": 0.4502
+ },
+ "exploratory_added_after_scoring": {
+  "exploratory_number_across_all_12_groups": {
+   "statistic": 43.33,
+   "p": 0.5114,
+   "numbers": 44
+  },
+  "exploratory_number_across_dog_calls_only": {
+   "statistic": 44.15,
+   "p": 0.2687,
+   "numbers": 37
+  }
+ }
+}

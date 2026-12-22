@@ -1,0 +1,222 @@
+{
+ "run": "2026-12-22-c01-within-cat-bf-sessions",
+ "source": "S03 CatMeows 1.0.2 dataset.zip, CC BY-NC 4.0",
+ "plan_commit": "7c8f27fa42cf11fce6ac4d4e8be50933d3261b9988958cf9fbc642426f763d44",
+ "code_and_power_commit": "cfa335fbd6f9819668e4884c450efbe1735f3aec3f41329b0a9bc326cc7ca7ee",
+ "seed": 20261221,
+ "result": {
+  "dropped_miscoded_duplicates": 1,
+  "counts": {
+   "admitted_clips": 439,
+   "bf_blocks": 68,
+   "pairs": 22,
+   "triplet_cats": 11,
+   "triplet_homes": 7,
+   "triplets": 65,
+   "triplet_clips": 176,
+   "square_cats": 7,
+   "square_homes": 5,
+   "squares": 13
+  },
+  "null_patterns": 20001,
+  "verdict": "inconclusive",
+  "primary_p": 0.34648,
+  "primary_triplets": {
+   "homes": 7,
+   "cats": 11,
+   "items": 65,
+   "meow": {
+    "estimate": 0.65952,
+    "ci95": [
+     0.35592,
+     0.96313
+    ],
+    "p": 0.057,
+    "range_dropping_one_home": [
+     0.60278,
+     0.76944
+    ]
+   },
+   "handles": {
+    "estimate": 0.55714,
+    "ci95": [
+     0.33522,
+     0.77907
+    ],
+    "p": 0.30938,
+    "range_dropping_one_home": [
+     0.48333,
+     0.59444
+    ]
+   },
+   "difference": {
+    "estimate": 0.10238,
+    "ci95": [
+     -0.39331,
+     0.59807
+    ],
+    "p": 0.34648,
+    "range_dropping_one_home": [
+     0.03611,
+     0.28611
+    ]
+   }
+  },
+  "secondary_squares": {
+   "homes": 5,
+   "cats": 7,
+   "items": 13,
+   "meow": {
+    "estimate": 1.0,
+    "ci95": [
+     1.0,
+     1.0
+    ],
+    "p": 0.001,
+    "range_dropping_one_home": [
+     1.0,
+     1.0
+    ]
+   },
+   "handles": {
+    "estimate": 0.53333,
+    "ci95": [
+     0.06143,
+     1.0
+    ],
+    "p": 0.44713,
+    "range_dropping_one_home": [
+     0.41667,
+     0.66667
+    ]
+   },
+   "difference": {
+    "estimate": 0.46667,
+    "ci95": [
+     -0.00524,
+     0.93857
+    ],
+    "p": 0.01365,
+    "range_dropping_one_home": [
+     0.33333,
+     0.58333
+    ]
+   }
+  }
+ },
+ "power_before_scoring": {
+  "studies_per_row": 1000,
+  "null_patterns_per_study": 2000,
+  "rows": [
+   {
+    "row": "no cue",
+    "meow_cue_sd": 0,
+    "handles_cue_sd": 0,
+    "block_noise_sd": 0,
+    "meow_accuracy_mean": 0.5596,
+    "p_meow_le_0.05": 0.075,
+    "supported within scope": 0.022,
+    "contradicted": 0.151,
+    "inconclusive": 0.827
+   },
+   {
+    "row": "meow cue 0.5 SD",
+    "meow_cue_sd": 0.5,
+    "handles_cue_sd": 0,
+    "block_noise_sd": 0,
+    "meow_accuracy_mean": 0.57068,
+    "p_meow_le_0.05": 0.097,
+    "supported within scope": 0.027,
+    "contradicted": 0.116,
+    "inconclusive": 0.857
+   },
+   {
+    "row": "meow cue 1 SD",
+    "meow_cue_sd": 1,
+    "handles_cue_sd": 0,
+    "block_noise_sd": 0,
+    "meow_accuracy_mean": 0.61478,
+    "p_meow_le_0.05": 0.208,
+    "supported within scope": 0.08,
+    "contradicted": 0.044,
+    "inconclusive": 0.876
+   },
+   {
+    "row": "no cue, session noise",
+    "meow_cue_sd": 0,
+    "handles_cue_sd": 0,
+    "block_noise_sd": 0.5,
+    "meow_accuracy_mean": 0.53612,
+    "p_meow_le_0.05": 0.056,
+    "supported within scope": 0.018,
+    "contradicted": 0.252,
+    "inconclusive": 0.73
+   },
+   {
+    "row": "meow cue 0.5 SD, session noise",
+    "meow_cue_sd": 0.5,
+    "handles_cue_sd": 0,
+    "block_noise_sd": 0.5,
+    "meow_accuracy_mean": 0.54547,
+    "p_meow_le_0.05": 0.069,
+    "supported within scope": 0.019,
+    "contradicted": 0.228,
+    "inconclusive": 0.753
+   },
+   {
+    "row": "meow cue 1 SD, session noise",
+    "meow_cue_sd": 1,
+    "handles_cue_sd": 0,
+    "block_noise_sd": 0.5,
+    "meow_accuracy_mean": 0.57483,
+    "p_meow_le_0.05": 0.14,
+    "supported within scope": 0.047,
+    "contradicted": 0.157,
+    "inconclusive": 0.796
+   },
+   {
+    "row": "same 1 SD cue in both arms",
+    "meow_cue_sd": 1,
+    "handles_cue_sd": 1,
+    "block_noise_sd": 0,
+    "meow_accuracy_mean": 0.61462,
+    "p_meow_le_0.05": 0.214,
+    "supported within scope": 0.035,
+    "contradicted": 0.043,
+    "inconclusive": 0.922
+   },
+   {
+    "row": "meow cue 2 SD",
+    "meow_cue_sd": 2,
+    "handles_cue_sd": 0,
+    "block_noise_sd": 0,
+    "meow_accuracy_mean": 0.74412,
+    "p_meow_le_0.05": 0.641,
+    "supported within scope": 0.427,
+    "contradicted": 0.002,
+    "inconclusive": 0.571
+   },
+   {
+    "row": "meow cue 3 SD",
+    "meow_cue_sd": 3,
+    "handles_cue_sd": 0,
+    "block_noise_sd": 0,
+    "meow_accuracy_mean": 0.8684,
+    "p_meow_le_0.05": 0.97,
+    "supported within scope": 0.803,
+    "contradicted": 0.0,
+    "inconclusive": 0.197
+   }
+  ]
+ },
+ "self_check_loops_after_scoring": {
+  "vocal": {
+   "triplets": 0.65952,
+   "squares": 1.0
+  },
+  "handles": {
+   "triplets": 0.55714,
+   "squares": 0.53333
+  }
+ }
+}

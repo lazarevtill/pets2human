@@ -1,0 +1,158 @@
+{
+ "exp1": {
+  "A1_cats": 49,
+  "A1_cats_paper": 50,
+  "A1_trials_by_order": 80,
+  "A1_clips_by_sound_position": 81,
+  "A1_clips_paper_stated": 82,
+  "A1_clips_paper_sum_of_conditions": 82,
+  "A1_trials_by_sound_position": {
+   "diff/diff": 19,
+   "diff/same": 21,
+   "same/diff": 21,
+   "same/same": 19
+  },
+  "A1_trials_by_sound_position_paper": {
+   "same/same": 20,
+   "diff/same": 22,
+   "same/diff": 21,
+   "diff/diff": 19
+  },
+  "A1_rater_rows": 640,
+  "A1_raters": 8,
+  "A1_table_rows": 50,
+  "A2_table_home_values": {
+   "Cat café": 27,
+   "House": 23
+  },
+  "A2_cafe_letter_given": false,
+  "A3_one_trial_cats_in_ratings": 18,
+  "A3_table_cats_with_error_note": 18,
+  "A3_rating_ids_found_in_table": 45,
+  "A3_same_name_trial_loss_agreement": 18,
+  "A5_rater_rows_per_clip": {
+   "1": 1,
+   "7": 1,
+   "8": 79
+  },
+  "A5_cats_with_two_clips_under_one_order": 1,
+  "A6_eligible_cats": 15,
+  "A7_latency_rows": 81,
+  "A7_latency_cats": 50,
+  "A7_latency_codes_match_ratings_as_written": 49,
+  "A7_latency_code_suffix_stripped": false,
+  "A7_latency_cats_missing_from_ratings": 1,
+  "A7_rated_cats_missing_from_latency": 0,
+  "A3_renumbered_mismatches": 1,
+  "A3_renumbered_ties": 1,
+  "A3_dropped_row_is_latency_only_cat": true,
+  "A6_eligible_by_home_inferred": {
+   "Cat café": 7,
+   "House": 8
+  },
+  "A4_table_cats_listing_exp2": 14,
+  "A4_table_cats_listing_exp3": 12
+ },
+ "exp2": {
+  "A1_cats": 45,
+  "A1_cats_paper": 45,
+  "A1_trials_by_order": 82,
+  "A1_clips_by_sound_position": 82,
+  "A1_clips_paper_stated": 82,
+  "A1_clips_paper_sum_of_conditions": 82,
+  "A1_trials_by_sound_position": {
+   "diff/diff": 19,
+   "diff/same": 21,
+   "same/diff": 21,
+   "same/same": 21
+  },
+  "A1_trials_by_sound_position_paper": {
+   "same/same": 21,
+   "diff/same": 21,
+   "same/diff": 21,
+   "diff/diff": 19
+  },
+  "A1_rater_rows": 656,
+  "A1_raters": 8,
+  "A1_table_rows": 45,
+  "A2_table_home_values": {
+   "A": 5,
+   "B": 5,
+   "C": 22,
+   "D": 13
+  },
+  "A2_cafe_letter_given": true,
+  "A3_one_trial_cats_in_ratings": 8,
+  "A3_table_cats_with_error_note": 8,
+  "A3_rating_ids_found_in_table": 45,
+  "A3_same_name_trial_loss_agreement": 45,
+  "A5_rater_rows_per_clip": {
+   "8": 82
+  },
+  "A5_cats_with_two_clips_under_one_order": 0,
+  "A6_eligible_cats": 20,
+  "A7_latency_rows": 82,
+  "A7_latency_cats": 45,
+  "A7_latency_codes_match_ratings_as_written": 0,
+  "A7_latency_code_suffix_stripped": true,
+  "A7_latency_cats_missing_from_ratings": 0,
+  "A7_rated_cats_missing_from_latency": 0,
+  "A6_eligible_by_cafe": {
+   "A": 1,
+   "B": 3,
+   "C": 9,
+   "D": 7
+  },
+  "A4_table_cats_listing_exp1": 16,
+  "A4_table_cats_listing_exp3": 13
+ },
+ "exp3": {
+  "A1_cats": 47,
+  "A1_cats_paper": 47,
+  "A1_trials_by_order": 82,
+  "A1_clips_by_sound_position": 83,
+  "A1_clips_paper_stated": 83,
+  "A1_clips_paper_sum_of_conditions": 84,
+  "A1_trials_by_sound_position": {
+   "diff/diff": 21,
+   "diff/same": 20,
+   "same/diff": 20,
+   "same/same": 21
+  },
+  "A1_trials_by_sound_position_paper": {
+   "same/same": 22,
+   "diff/same": 21,
+   "same/diff": 20,
+   "diff/diff": 21
+  },
+  "A1_rater_rows": 664,
+  "A1_raters": 8,
+  "A1_table_rows": 47,
+  "A2_table_home_values": {
+   "Cat café": 24,
+   "House": 23
+  },
+  "A2_cafe_letter_given": false,
+  "A3_one_trial_cats_in_ratings": 12,
+  "A3_table_cats_with_error_note": 11,
+  "A3_rating_ids_found_in_table": 47,
+  "A3_same_name_trial_loss_agreement": 46,
+  "A5_rater_rows_per_clip": {
+   "8": 83
+  },
+  "A5_cats_with_two_clips_under_one_order": 1,
+  "A6_eligible_cats": 17,
+  "A7_latency_rows": 83,
+  "A7_latency_cats": 47,
+  "A7_latency_codes_match_ratings_as_written": 0,
+  "A7_latency_code_suffix_stripped": true,
+  "A7_latency_cats_missing_from_ratings": 0,
+  "A7_rated_cats_missing_from_latency": 0,
+  "A4_table_cats_listing_exp1": 11,
+  "A4_table_cats_listing_exp2": 14
+ },
+ "A4_cafes_in_exp2_with_cats_from_exp1": 2,
+ "A4_max_cafes_in_union": 7,
+ "A4_cross_experiment_id": false,
+ "primary": "blocked: Experiment 1 names no café per cat (stop rule); ratings and latencies not read"
+}
