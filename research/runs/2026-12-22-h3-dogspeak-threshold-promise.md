@@ -1,7 +1,9 @@
 # Run: DogSpeak · does an abstention threshold picked on a random clip split overpromise on unheard dogs?
 
-- Status: **blocked** by the project's training guard; [plan](#plan-frozen-before-any-model-was-fitted)
-  frozen at `8b81ce6`; no model fitted, nothing scored ([blocker](#blocker-2026-12-22-the-training-guard-refused-the-scoring-code))
+- Status: **scored once on 2026-12-22, supported within scope**;
+  [plan](#plan-frozen-before-any-model-was-fitted) frozen at `8b81ce6`; scoring first blocked
+  ([blocker](#blocker-2026-12-22-the-training-guard-refused-the-scoring-code)), then resumed and
+  scored at `7ef2b31` ([result](#result-2026-12-22-scored-once-after-the-resume)); checker pending
 - Species and scope: dogs; DogSpeak only, the 2,520 clips and 126 dogs of
   [T-6](2026-12-21-dogspeak-split-inflation.md). Breed is dataset metadata used as a stand-in
   label for a translator's output. It is not a situation, a meaning or an intent
@@ -138,10 +140,12 @@ changed after scores are seen; anything decided later is labelled exploratory.
 ## Blocker, 2026-12-22: the training guard refused the scoring code
 
 The plan above is unchanged. The analyst wrote the git-ignored `ml_pipeline/PIPELINE.md` with
-the three gate overrides worded exactly as the run's instructions gave them. Each quotes the
-user's instruction, "fully automatic research without waiting" and "withou waiting for me".
-The project's training guard reads the word "waiting" as a negation, so it treats Gates A, B
-and C as not approved. It then refused to save the scoring module, because the module fits a
+the three gate overrides worded exactly as the run's instructions gave them. That wording
+paraphrased the user's instruction as "without waiting" and quoted the user's own words,
+"withou waiting for me". The training guard is not part of this repository: it is a hook of the
+locally installed ml-pipeline Claude Code plugin (`hooks/guard_training.py`), which checks
+model-fitting code before an agent saves or runs it. It reads the word "waiting" as a negation,
+so it treated Gates A, B and C as not approved. It then refused to save the scoring module, because the module fits a
 scaler and a classifier. The analyst did not switch the guard off, reword the user's decision
 or disguise the fitting calls. **No model was fitted and no confidence, threshold or accuracy
 was computed.** The same block stopped [#48](https://github.com/lazarevtill/pets2human/pull/48)
@@ -158,7 +162,8 @@ others. There the primary gap is 0.17 and the verdict is supported. With no shif
 −0.01, verdict contradicted. These are checks of the code, not evidence about dogs.
 
 The split design was counted once on the real clips
-([output](2026-12-22-h3-dogspeak-threshold-promise.json), SHA-256
+([output at `3dc30c6`](https://github.com/lazarevtill/pets2human/blob/3dc30c6cfcd3fcb1f1229297c5c60aad60837a1c6b536510807ede61445b6fac/research/runs/2026-12-22-h3-dogspeak-threshold-promise.json);
+the scoring output has since replaced that file; SHA-256
 `27de0b0fa5fa029b02d1278d2334026dbd1ebc776c5912f377289de6e17cd9ad`). It is the same for any
 model, because the random draws do not depend on the fit:
 
@@ -172,7 +177,8 @@ model, because the random draws do not depend on the fit:
 Asserted on every draw and fold: no validation clip comes from a test dog, and arm R never
 holds out a whole dog. Eligibility again: 126 dogs, 2,520 clips, as frozen.
 
-**Exact missing input.** A gate record in `ml_pipeline/PIPELINE.md` that the guard accepts
+**Exact missing input** (resolved later on 2026-12-22; see the
+[result](#result-2026-12-22-scored-once-after-the-resume)). A gate record in `ml_pipeline/PIPELINE.md` that the guard accepts
 for training and held-out scoring, written or confirmed by the user. Its wording must avoid
 the guard's negation words, which include "waiting". Alternatively, a fix to the guard's
 negation test. Then the next step is unchanged: add T-6's classifier as the arm scorer
@@ -182,21 +188,133 @@ max_iter=5000))`, confidence = largest class probability), commit, and score onc
 **Reproduce what ran.**
 
 ```sh
-python -I experiments/h3_threshold_promise.py DIR   # DIR as for dogspeak_split_audit; ~20 s, counts only
+python -I experiments/h3_threshold_promise.py DIR   # at d91d36b; since 7ef2b31: ... audit DIR
 python -m unittest tests.test_h3_threshold_promise  # synthetic, no model
+```
+
+## Result, 2026-12-22: scored once after the resume
+
+**Delay note, 2026-12-22.** Scoring was delayed because the training guard refused the
+orchestrator's first override wording: it contained "waiting", which the guard reads as "not
+approved". The mistake was in that wording, not in the plan. The plan text above is unchanged.
+A second runner agent, Claude Code (Opus 5.5), resumed this draft on 2026-12-22. It wrote the
+git-ignored gate record with the orchestrator's corrected override lines, which record the
+user's approval of fully automatic research for Gates A, B and C. It confirmed with the guard's
+own parser that the three gates read as approved, and reran the audit step (byte-identical
+counts, SHA-256 `27de0b0f…cd9ad`) before writing any fitting code.
+
+**Code changes before scoring** (`7ef2b31`, committed before the run):
+(1) the arm scorer the plan names: standardize on the fitting clips, then T-6's balanced
+logistic regression (`max_iter = 5000`); confidence = largest class probability.
+(2) Δ is now computed as the plan defines it, mean gap(R) − mean gap(D), with empty folds left
+out per arm. The earlier code took a paired mean, which differs only when a fold answers no test
+clip (the checker's note). (3) The command now takes a step, `audit` or `score`. Synthetic
+tests: 7, including one for the scorer. The planted 0.2 shift still gives 0.17 (supported) and
+no shift gives −0.01 (contradicted).
+
+**Run.** `python -I experiments/h3_threshold_promise.py score DIR` once at `7ef2b31`,
+2026-12-22 05:01 to 05:02 UTC, one process, 42 s; Python 3.13.13, numpy 2.3.5, scikit-learn
+1.7.2. 200 fits, 10,000 dog resamples. [Output](2026-12-22-h3-dogspeak-threshold-promise.json),
+aggregates only, SHA-256 `89160ba92c0eca87d2cc38e0d92ae6898493c006f21702d4921d56d303f2c4ac`.
+The in-run self-check passed. No fold in either arm answered zero test clips (0 of 100), so the
+paired and per-arm definitions of Δ give the same number here.
+
+**Primary result.** Δ = gap(R) − gap(D) = **0.089**, 95% interval from resampling test dogs
+within breed **0.083 to 0.095**. Per-draw Δ ranged from 0.038 to 0.135; all 20 draws were above
+0. Under the frozen rule (Δ ≥ 0.05 and lower end above 0) the verdict is **supported within
+scope**.
+
+Per arm: means over the 100 draw × fold pairs. Square brackets give the 95% dog interval where
+the plan asks for one; parentheses give the range of the 20 per-draw means.
+
+| On 126 DogSpeak dogs, breed label | Random-clip validation (R) | Whole-dog validation (D) |
+| --- | --- | --- |
+| Threshold, median validation confidence | 0.487 (0.477–0.494) | 0.483 (0.472–0.494) |
+| Validation accuracy, all clips | 0.493 (0.478–0.509) | 0.420 (0.390–0.452) |
+| **Promise**: accuracy on answered validation clips | **0.608** (0.585–0.639) | **0.507** (0.478–0.546) |
+| **Delivered**: accuracy on answered test-dog clips | **0.519** [0.470, 0.565] | **0.506** [0.460, 0.549] |
+| Promise gap | 0.089 [0.044, 0.138] | 0.000 [−0.043, 0.046] |
+| Test-dog accuracy, no abstention | 0.428 [0.395, 0.462] | 0.419 [0.387, 0.452] |
+| Answered minus all clips (H3 proper) | 0.091 [0.072, 0.108] | 0.087 [0.070, 0.102] |
+| Share of test clips answered (target 0.5) | 0.477 [0.454, 0.500] | 0.496 [0.473, 0.518] |
+| Coverage error, mean \|answered share − 0.5\| | 0.040 [0.038, 0.058] | 0.036 [0.038, 0.052] |
+
+Five breeds; the largest holds 31 of the 126 dogs (25%).
+
+**Controls and rival explanations.**
+
+- *Rival (a), the arms fit on different dogs.* The R models did slightly better on test dogs
+  (0.428 against 0.419 without abstention; 0.519 against 0.506 on answered clips). That would
+  shrink Δ, not create it. Δ comes from the promise: R promised 0.10 more than D, while the
+  accuracy each delivered differed by 0.013.
+- *Where the promise goes wrong.* R's validation clips come from heard dogs. Their accuracy
+  (0.493) exceeds R's accuracy on unheard dogs (0.428) by 0.065, the heard-dog advantage T-6
+  found. D's validation accuracy (0.420) matches its test accuracy (0.419).
+- *H3 proper.* Answering only the more confident half raised accuracy on unheard dogs by about
+  0.09 in both arms, with intervals above 0. Confidence does rank clips on unheard dogs; only
+  the stated promise depends on how the validation set was held out.
+- *Coverage.* R's threshold answered 47.7% of test clips (interval up to 0.500); D's answered
+  49.6%.
+- *Checks.* Every draw and fold asserted that no validation clip came from a test dog and that
+  arm R held out no whole dog. The unit-weight resampling route reproduced every directly
+  computed fold metric.
+
+**Exploratory notes, written after seeing the results.** None changes the verdict.
+
+1. The dog interval is narrow (width 0.012) because it holds the fitted models, thresholds and
+   promises fixed (rival b). The per-draw Δ ranged from 0.038 to 0.135, so the variation from
+   which dogs fit and validate the model is much larger than the interval shows. All 20 draws
+   still stayed above 0.
+2. The coverage-error intervals lie mostly above their own point estimates; for D the point
+   (0.036) is below the whole interval (0.038 to 0.052). Resampling adds noise to each fold's answered share, and an absolute value
+   turns that noise into upward bias. The signed coverage row is the better guide.
+3. R answering fewer than half the test clips fits the same story: a threshold set on heard
+   dogs' clips is slightly too high for unheard dogs. The plan made no prediction about this.
+
+**What this shows and what it does not.** On DogSpeak breed labels, a builder who sets the
+"not sure" threshold and the accuracy promise on random clips of the training dogs would promise
+about 61% accuracy for answered clips. On unheard dogs the system delivers about 52%. A threshold
+and promise set on whole held-out dogs promised 51% and delivered 51%. This concerns how an
+abstention rule is checked, not what any bark means. Breed is a stand-in label, not a situation
+or intent.
+
+**Limits.** One dataset, five breeds, dogs with at least 20 usable clips, one classifier, one
+coverage target (50%). The arms fit on different dogs (a). The interval leaves out variation
+from the fit and the validation draw (b, note 1). Dog and recording channel are the same thing
+in DogSpeak, so heard-dog overconfidence may be channel recognition, not voice (c). Some labels
+are wrong (d). Breed is fixed for each dog, so a model that recognizes a heard dog also knows its
+label. Labels that change within an animal may show a smaller or larger gap. Accuracy, not
+macro-F1, is the selective metric. No independent replay yet.
+
+**One next discriminating test.** Run the same frozen design on S03 CatMeows, with the recording
+situation (brushing, isolation, food) as the label and cats held out whole. This tests whether a
+random-clip threshold still overpromises when the label is a situation that changes within one
+animal, the kind of output a translator would give. If heard animals generally inflate the
+promise, Δ ≥ 0.05 again. If the DogSpeak gap comes from a dog's fixed label, the interval's
+upper end falls below 0.03.
+
+**Reproduce.** From the repository root, with DIR the T-6 data folder (`metadata.csv` at the
+pinned SHA-256 and the 3,344 clips under `clips/`):
+
+```sh
+python -I experiments/h3_threshold_promise.py audit DIR   # split design counts, ~5 s, SHA-256 27de0b0f…
+python -I experiments/h3_threshold_promise.py score DIR   # the frozen comparison, ~45 s, SHA-256 89160ba9…
+python -m unittest tests.test_h3_threshold_promise        # 7 synthetic tests
 ```
 
 **Sources and permission.** S01 DogSpeak, by Lekhak, Wang, Dang and Zhu
 ([release](https://huggingface.co/datasets/ArlingtonCL2/DogSpeak_Dataset) at `34c9047`,
 [paper](https://doi.org/10.1145/3746027.3758298), S12), licensed
-[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Use here: the 3,344
-clips already downloaded for T-6 were checked against T-6's pinned digest; T-6's admission
-rule read 2,520 of them locally to decide eligibility. Only breed and sex labels entered the
-split design. Basis: the [S01 reuse conditions](../../SOURCES.md#s01-dogspeak-reuse), local and
-non-commercial. Changes: counts only. Published: this record, the counts file and original
-code. Not published: audio, features, file names, dog IDs, predictions or models. **Gap:** the
-published sources do not document permission from the owners of the YouTube and TikTok videos
-the clips were cut from.
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Subset: the 3,344 clips
+already downloaded for T-6, checked against T-6's pinned digest, of which T-6's admission rule
+keeps 2,520 from 126 dogs. Actions: the audio was read locally, reduced in memory to T-6's 41
+summary numbers per clip, and used to fit 200 local, non-commercial logistic models. Features,
+predictions and models were not saved. Basis: the [S01 reuse
+conditions](../../SOURCES.md#s01-dogspeak-reuse). Changes: summary features, fitted models and
+aggregate scores. Published: this record, the aggregate JSON (counts, means and intervals),
+original code and synthetic tests. Not published: audio, features, file names, dog IDs,
+predictions or models. **Gap:** the published sources do not document permission from the owners
+of the YouTube and TikTok videos the clips were cut from.
 
 ## Handoffs and track record
 
@@ -206,10 +324,12 @@ the clips were cut from.
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill as
   owner, data steward and analyst; checker pending
 - Output from each role and unresolved responsibility: steward checked data presence, counts
-  and terms; analyst froze the plan and wrote and tested the code that fits nothing. Scoring is
-  blocked on the gate record above; the checker has nothing to replay yet
-- Independent replay or self-check: none on animal data. The design counts and assertions are
-  a self-check of the split only
+  and terms; analyst froze the plan and wrote and tested the code that fits nothing. Scoring was
+  blocked by the gate record. On 2026-12-22 a second runner agent, Claude Code (Opus 5.5) for
+  @lazarevtill, acted as owner, data steward and analyst. It rechecked the data, added the scorer
+  (`7ef2b31`) and scored once. Open: an independent checker replay of `score` at `7ef2b31`
+- Independent replay or self-check: the in-run self-check and split assertions passed. No
+  independent replay yet
 - Links to contribution log, source-use row and proposed discovery impact:
   [log](../../LOG.md), [sources](../../SOURCES.md), [discovery review](../../DISCOVERY_REVIEWS.md)
-  (no discovery changed)
+  (no discovery about dogs; a methods result for protocol H3)

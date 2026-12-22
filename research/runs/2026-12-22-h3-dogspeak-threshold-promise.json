@@ -8,33 +8,208 @@
   "pitbull",
   "shiba inu"
  ],
- "dogs_per_breed": [
-  20,
-  26,
-  24,
-  25,
-  31
- ],
  "draws": 20,
  "folds": 5,
- "test_dogs_per_fold_min_max": [
-  25,
-  26
- ],
- "fitting_clips_mean": {
-  "random_clips": 1612.8,
-  "whole_dogs": 1616.0
+ "fits": 200,
+ "resamples": 10000,
+ "verdict": "supported within scope",
+ "primary_gap_random_minus_whole_dogs": {
+  "mean": 0.0888,
+  "ci95": [
+   0.0829,
+   0.0949
+  ],
+  "draw_min_max": [
+   0.0375,
+   0.1347
+  ],
+  "draws_above_0": 20
  },
- "validation_clips_mean": {
-  "random_clips": 403.2,
-  "whole_dogs": 400.0
+ "arms": {
+  "random_clips": {
+   "threshold": {
+    "mean": 0.487,
+    "draw_min_max": [
+     0.477,
+     0.4943
+    ]
+   },
+   "promise": {
+    "mean": 0.6081,
+    "draw_min_max": [
+     0.5852,
+     0.6388
+    ]
+   },
+   "validation_forced_accuracy": {
+    "mean": 0.4931,
+    "draw_min_max": [
+     0.4781,
+     0.5089
+    ]
+   },
+   "fitting_clips_mean": 1612.8,
+   "validation_clips_mean": 403.2,
+   "realized_selective_accuracy": {
+    "mean": 0.519,
+    "draw_min_max": [
+     0.4965,
+     0.5358
+    ],
+    "ci95": [
+     0.4701,
+     0.5645
+    ]
+   },
+   "promise_gap": {
+    "mean": 0.0891,
+    "draw_min_max": [
+     0.0659,
+     0.1324
+    ],
+    "ci95": [
+     0.0436,
+     0.138
+    ]
+   },
+   "realized_coverage": {
+    "mean": 0.4768,
+    "draw_min_max": [
+     0.4459,
+     0.5009
+    ],
+    "ci95": [
+     0.4535,
+     0.4998
+    ]
+   },
+   "coverage_error": {
+    "mean": 0.0395,
+    "draw_min_max": [
+     0.0183,
+     0.0655
+    ],
+    "ci95": [
+     0.038,
+     0.0582
+    ]
+   },
+   "forced_accuracy": {
+    "mean": 0.4278,
+    "draw_min_max": [
+     0.4137,
+     0.4408
+    ],
+    "ci95": [
+     0.3946,
+     0.4615
+    ]
+   },
+   "selective_minus_forced": {
+    "mean": 0.0912,
+    "draw_min_max": [
+     0.079,
+     0.1132
+    ],
+    "ci95": [
+     0.0717,
+     0.1076
+    ]
+   },
+   "folds_answering_no_test_clip": 0
+  },
+  "whole_dogs": {
+   "threshold": {
+    "mean": 0.4834,
+    "draw_min_max": [
+     0.4716,
+     0.4937
+    ]
+   },
+   "promise": {
+    "mean": 0.5065,
+    "draw_min_max": [
+     0.478,
+     0.546
+    ]
+   },
+   "validation_forced_accuracy": {
+    "mean": 0.4199,
+    "draw_min_max": [
+     0.39,
+     0.452
+    ]
+   },
+   "fitting_clips_mean": 1616.0,
+   "validation_clips_mean": 400.0,
+   "realized_selective_accuracy": {
+    "mean": 0.5062,
+    "draw_min_max": [
+     0.4825,
+     0.5238
+    ],
+    "ci95": [
+     0.4603,
+     0.5492
+    ]
+   },
+   "promise_gap": {
+    "mean": 0.0002,
+    "draw_min_max": [
+     -0.0318,
+     0.0423
+    ],
+    "ci95": [
+     -0.0427,
+     0.0461
+    ]
+   },
+   "realized_coverage": {
+    "mean": 0.4957,
+    "draw_min_max": [
+     0.468,
+     0.5266
+    ],
+    "ci95": [
+     0.4733,
+     0.5176
+    ]
+   },
+   "coverage_error": {
+    "mean": 0.0358,
+    "draw_min_max": [
+     0.0146,
+     0.0596
+    ],
+    "ci95": [
+     0.0383,
+     0.0515
+    ]
+   },
+   "forced_accuracy": {
+    "mean": 0.4189,
+    "draw_min_max": [
+     0.4057,
+     0.4343
+    ],
+    "ci95": [
+     0.3866,
+     0.4517
+    ]
+   },
+   "selective_minus_forced": {
+    "mean": 0.0873,
+    "draw_min_max": [
+     0.076,
+     0.0989
+    ],
+    "ci95": [
+     0.0701,
+     0.1015
+    ]
+   },
+   "folds_answering_no_test_clip": 0
+  }
  },
- "whole_dog_validation_dogs_per_breed_mean": [
-  3.0,
-  4.0,
-  4.0,
-  4.0,
-  5.0
- ],
- "checks": "no validation clip from a test dog; arm R never holds out a whole dog"
+ "self_check": "unit-weight resampling route reproduced every directly computed fold metric"
 }
