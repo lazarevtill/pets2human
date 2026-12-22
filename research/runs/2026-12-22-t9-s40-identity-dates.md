@@ -1,7 +1,8 @@
 # Run: do S40's cats keep a recognizable meow from one recording to another, and does a clip split overstate it?
 
-- Status: **blocked before scoring** ([amendment 1](#amendment-1-before-any-score)). The plan was frozen as
-  proposed at `e2910dc`; nothing is fitted or scored.
+- Status: **blocked before scoring** ([amendment 1](#amendment-1-before-any-score),
+  [resumption note](#resumption-note-before-any-score)). The plan was frozen as proposed at `e2910dc`; nothing
+  is fitted or scored. The training gate is now accepted; the supplement's licence basis is still open.
 - Species and scope: domestic cats; the 14 cats whose meows are measured in the published supplement of
   Russo, Schild and Knörnschild 2025 (S40). Published per-call measurements only; no audio exists here.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5) acts as
@@ -224,6 +225,46 @@ explanation and two limits.
   will be reported with this limit.
 - **Licence link:** added under [Source and terms](#source-and-terms).
 
+## Resumption note before any score
+
+Added on 2026-12-22. Scoring was delayed because the training guard refused the orchestrator's first override
+wording ("without waiting"), not because of the plan. A second runner agent resumed the run on 2026-12-22. The plan
+text, amendment 1 and every rule above are unchanged. Nothing was fitted or scored, and no measurement value was
+viewed.
+
+- **Missing input 1 is resolved.** The orchestrator supplied new gate lines without the word "waiting". The guard's
+  own `gate_state()` reads them as Gates A, B and C approved. They live in the git-ignored `ml_pipeline/PIPELINE.md`
+  of this worktree. No fit was run, so the guard was never asked to allow one.
+- **Missing input 2 is still open.** The runner was told to score only if the licence statement on the article, or
+  the supplementary file itself, clearly covers the supplement. It re-read both on 2026-12-22:
+  - The [article page](https://www.nature.com/articles/s41598-025-31536-7), read live, says: "Open Access This
+    article is licensed under a Creative Commons Attribution 4.0 International License, [...] The images or other
+    third party material in this article are included in the article's Creative Commons licence, unless indicated
+    otherwise in a credit line to the material. If material is not included in the article's Creative Commons
+    licence and your intended use is not permitted by statutory regulation or exceeds the permitted use, you will
+    need to obtain permission directly from the copyright holder." Directly above it, the "Supplementary Information"
+    section says only "Below is the link to the electronic supplementary material" and lists Supplementary
+    Material 1 (DOCX) and 2 (XLSX), with no licence or credit line. The data statement says "All data in this
+    manuscript is available in the electronic supplementary material."
+  - The workbook (hash unchanged, `96e9ce58…`) holds no licence, copyright or rights text in any of its parts.
+    Its document properties hold only author and date fields.
+  - Springer Nature's [licensing guide](https://www.springernature.com/gp/open-science/policies/journal-policies/licensing-and-copyright)
+    and the Scientific Reports [editorial policies](https://www.nature.com/srep/journal-policies/editorial-policies)
+    say nothing about the licence of supplementary files. Searches of publisher pages found no such sentence.
+  - **Finding:** the statement licenses "this article" and does not name its supplementary material. No sentence
+    on the page or in the file says the supplement is under CC BY 4.0. The coverage is a reasonable reading, not a
+    clear statement, so the run did not score. The project's [S30 decision](../../SOURCES.md#s30-listener-reactions)
+    accepted the same template for another Scientific Reports supplement. That decision is scoped to S30 and is
+    not applied here.
+- **Exact missing input.** Any one of these settles it: (a) a publisher or journal statement that the
+  Supplementary Information files of CC BY articles are published under the article's licence; (b) a licence
+  notice on Supplementary Material 2 or its download page; (c) written permission from the authors for local,
+  non-commercial model fitting; or (d) a maintainer source decision in [SOURCES.md](../../SOURCES.md), like the S01
+  and S30 entries, that accepts the article's CC BY 4.0 as the basis for local fitting on S40 Supplementary
+  Material 2 and publishing aggregate numbers only. Nobody was contacted for this run.
+- **Next step once settled:** implement `experiments/cat_identity_s40.py` and its synthetic test exactly as
+  frozen, commit the code, then run the parsing check and the scored tests once with the frozen command.
+
 ## Handoffs and track record
 
 - Track ID: T-9 (independent sample). Parent: [PR #9](https://github.com/lazarevtill/pets2human/pull/9). Plan
@@ -240,5 +281,10 @@ explanation and two limits.
   acceptance. It did not check whether the training-guard blocker happened.
 - Amendment 1 was applied by a third Claude agent. It recounted the band-pass field and read the guard's
   code. Nothing was fitted or scored.
+- Resumption, 2026-12-22: Claude Code (Opus 5.5), acting for @lazarevtill as track owner's agent, data steward
+  and analyst in one, added the [resumption note](#resumption-note-before-any-score). It confirmed that the
+  branch held no code, result file or score, checked the new gate lines with the guard's `gate_state()`, re-read
+  the article page and workbook for licence text, and stopped before writing code or fitting. Checker for this
+  revision: pending.
 - Ledgers: [LOG](../../LOG.md), [source use](../../SOURCES.md#use-log) and
   [discovery review](../../DISCOVERY_REVIEWS.md), each with a PR #33 row marked blocked.
