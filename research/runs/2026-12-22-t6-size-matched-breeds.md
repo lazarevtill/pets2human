@@ -6,7 +6,8 @@
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5) acts
   as track owner, data steward and analyst
 - Repository commit, runtime version, date, command: base `49cad9a`, Python 3.13 (numpy 2.3.5,
-  scikit-learn 1.7.2), 2026-12-22. Command fixed with the code, before scoring
+  scikit-learn 1.7.2), 2026-12-22. No harness code exists yet; the planned command is in the
+  [blocker section](#blocker-2026-12-22) and is to be fixed with the code, before scoring
 - Dataset source, pinned version and permitted use: S01 [DogSpeak](https://huggingface.co/datasets/ArlingtonCL2/DogSpeak_Dataset),
   revision `34c9047dcff6744700ce772d6acb313884ba8b14`, `metadata.csv` SHA-256
   `558bcba08d3fd4f21a89a1e7e8be2937637a5826cf59b37886c914453bb6ef05`,
@@ -15,6 +16,12 @@
 - Creator, collection and annotation credits: Lekhak, Wang, Dang and Zhu (S01; paper S12,
   [doi:10.1145/3746027.3758298](https://doi.org/10.1145/3746027.3758298)). The clips were cut from YouTube and
   TikTok channels; **the published sources do not document permission from the video owners**
+- Other external inputs: the AKC, FCI and UKC breed standards linked in the size table below, read on
+  2026-12-22 for weight and height figures only. Terms: AKC [terms of use](https://www.akc.org/terms-of-use/)
+  (personal, non-commercial viewing; no copying of AKC content); the FCI [legal notice](https://www.fci.be/en/Legal-notice-97.html)
+  states no reuse terms and the standards carry none; the UKC standard is marked "©Copyright 1978, United
+  Kennel Club" and no UKC website terms page was found. Basis: the figures are restated as facts with a
+  link to each standard; no text, table or image is copied
 - Labels and meaning: breed and sex per dog, as the release states them. One dog is one channel
 
 ## Plan, frozen before any model was fitted
@@ -142,12 +149,61 @@ tests exactly as frozen above, commits them before scoring and scores once.
 **Planned command** once the harness exists: `python -I experiments/t6_size_matched.py DOGSPEAK_DIR
 research/runs/2026-12-22-t6-size-matched-breeds.json`, at most 2 processes and about 15 minutes.
 
+## Pre-scoring notes, 2026-12-22
+
+Added after the plan commit and the blocker note, following a check of head `fae5843`. Nothing has been
+scored. The plan above is unchanged; Amendment 1 changes only the name of one verdict, not a threshold.
+
+**Amendment 1: the second branch is named "consistent with size-only", and it is rarely reachable.**
+If the second branch's conditions are met, the verdict will be reported as *consistent with size-only*,
+not *size-only supported*. A chihuahua vs German shepherd separation does not show that the cause is
+size, because channel style is confounded. Power statement: with 20 vs 20 dogs, the AUC's null standard
+deviation is √(41/4800) ≈ 0.092, so the dog-resampled 95% interval is about 0.36 wide. An upper end
+below 0.6 then needs a matched point estimate of about 0.42 or lower. In a simulation where size-only is
+exactly true (400 runs, dog scores drawn with no model and no cross-validation bias), the branch was
+reached 15.5% of the time in the checker's run and again in this revision's repeat (2,000 dog resamples
+per run, mean interval width 0.36). The test can contradict size-only,
+but it can rarely come out consistent with it; *inconclusive* is the expected outcome when size-only is true.
+
+**Scope.** T-6's own next test, and the open T-6 row in [LOG.md](../../LOG.md), ask for size-matched
+breeds "on dogs from another source" with known weights. This run uses the same DogSpeak dogs as T-6
+and breed-standard weights only, so it **does not answer that open question**. It asks a narrower one:
+whether two DogSpeak breeds with overlapping standard weights separate on unheard dogs.
+
+**Overlapping T-6 work.** [#49](https://github.com/lazarevtill/pets2human/pull/49) tests recording
+descriptors alone, which is the channel-style rival named above. [#52](https://github.com/lazarevtill/pets2human/pull/52)
+(draft) asks whether growl formant spacing predicts an unheard dog's body weight.
+[#47](https://github.com/lazarevtill/pets2human/pull/47) reports that fixed-prediction dog-bootstrap
+intervals, the kind used here, understate held-out uncertainty by about 1.4×. That bears on the matched
+interval in the *contradicted* branch; the p < 0.05 shuffle requirement covers it in part. The rule is
+unchanged, and the result will repeat this caveat.
+
+**How the synthetic timing fit ran.** Two inline `python -I -c` calls on 2026-12-22, before the
+worktree's own `ml_pipeline/PIPELINE.md` existed, fitted T-6's logistic regression on random numbers
+(640 × 41; no DogSpeak data) to time it: about 0.06 s per fit with scaling, 0.02 s without, on a heavily
+loaded machine. The guard checked both calls and allowed them. At that moment the nearest `PIPELINE.md`
+it found was the main clone's, which records Gates A and B approved on 2026-12-21 for an earlier run.
+Once the worktree's own file existed, with the "without waiting" lines, the guard refused the harness.
+That inherited approval was not used for anything that read DogSpeak.
+
 ## Handoffs and track record
 
 - Track T-6, parent [PR #6](https://github.com/lazarevtill/pets2human/pull/6); plan commit `4a52029`;
-  draft [PR #57](https://github.com/lazarevtill/pets2human/pull/57)
-- Owner @lazarevtill. Track owner, data steward and analyst: Claude Code (Opus 5.5) for @lazarevtill.
-  Checker pending
-- Output so far: frozen plan, data and terms check, breed-standard weights, blocker note. Unresolved: the
-  gate entry above; then harness, tests, one scoring run, records (LOG.md, SOURCES.md, DISCOVERY_REVIEWS.md)
-- Independent check: none; nothing was scored
+  draft [PR #57](https://github.com/lazarevtill/pets2human/pull/57). Overlapping: #47, #49, #52 (see above)
+- Owner @lazarevtill. Track owner, data steward and analyst: Claude Code (Opus 5.5) for @lazarevtill
+- Output so far: frozen plan, data and terms check, breed-standard weights, blocker note, pre-scoring
+  notes, and rows in [LOG.md](../../LOG.md), [SOURCES.md](../../SOURCES.md) and
+  [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md). Unresolved: the gate entry above; then harness,
+  tests, one scoring run, and the same three rows updated in place with the result
+- Independent check: none on a result; nothing was scored
+- Check of head `fae5843`, 2026-12-22, by a second Claude agent. It was not blind: it read the plan, the
+  blocker and the PR body. It reran T-6's read-only `audit` (126 dogs, 2,520 clips, the same breed and sex
+  counts; `metadata.csv` SHA-256 and the 3,344-clip count match), checked the confusion-matrix figures
+  against T-6, checked the breed-standard weights against the FCI standards and the UKC page, confirmed
+  the guard's negation filter as the cause of the block, and found no private data in the diff. All 20
+  test modules passed and no link was broken. It found: the LOG, SOURCES and DISCOVERY_REVIEWS rows were
+  missing (major); the second branch can rarely be reached and was misnamed; the departure from T-6's
+  next test and the overlapping PRs were not stated; the route of the timing fit was not stated; the
+  header claimed a command fixed with code that does not exist; and the PR body claimed terms links for
+  the breed standards. This revision fixes all of these (rows added, Amendment 1, the notes above, the
+  header, and the terms of each standard). The PR stays a draft: the plan is unresolved
