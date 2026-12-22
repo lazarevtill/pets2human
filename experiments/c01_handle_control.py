@@ -118,15 +118,19 @@ def read(path):
 
 
 def held_out(x, y, home):
-    """Leave one household out; scaling, class weights and fit see training homes only."""
+    """Leave one household out; scaling, class weights and fit see training homes only.
+
+    A missing (NaN) value takes its column's median over the training homes; no-op without NaN.
+    """
     out = np.empty(len(y), int)
     for h in np.unique(home):
         train = home != h
-        mean, sd = x[train].mean(0), x[train].std(0)
+        z = np.where(np.isnan(x), np.nanmedian(x[train], 0), x) if np.isnan(x).any() else x
+        mean, sd = z[train].mean(0), z[train].std(0)
         sd[sd == 0] = 1
         model = LogisticRegression(C=1.0, class_weight="balanced", tol=1e-8, max_iter=20000)
-        model.fit((x[train] - mean) / sd, y[train])
-        out[~train] = model.predict((x[~train] - mean) / sd)
+        model.fit((z[train] - mean) / sd, y[train])
+        out[~train] = model.predict((z[~train] - mean) / sd)
     return out
 
 

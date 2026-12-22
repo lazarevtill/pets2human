@@ -1,0 +1,156 @@
+{
+ "source": "S51, supplementary files 2 and 3 of 10.1007/s10071-026-02074-0, CC BY 4.0",
+ "eligible_trials": {
+  "dog": 108,
+  "hum": 108,
+  "music": 107,
+  "chimp": 108
+ },
+ "dogs_with_codes": 36,
+ "trials_by_noise_then_test_reaction": {
+  "dog": {
+   "no_no": 25,
+   "no_yes": 57,
+   "yes_no": 3,
+   "yes_yes": 23
+  },
+  "hum": {
+   "no_no": 35,
+   "no_yes": 48,
+   "yes_no": 5,
+   "yes_yes": 20
+  },
+  "chimp": {
+   "no_no": 37,
+   "no_yes": 42,
+   "yes_no": 9,
+   "yes_yes": 20
+  },
+  "music": {
+   "no_no": 30,
+   "no_yes": 55,
+   "yes_no": 4,
+   "yes_yes": 18
+  }
+ },
+ "mean_joint_share_per_type": {
+  "dog": 0.5278,
+  "hum": 0.4444,
+  "chimp": 0.3889,
+  "music": 0.5185
+ },
+ "primary_dog_minus_human": {
+  "dogs": 36,
+  "D": 0.0833,
+  "ci95": [
+   -0.037,
+   0.2037
+  ],
+  "p_two_sided": 0.2487
+ },
+ "verdict": "inconclusive, falsifier met",
+ "control_chimp_minus_human": {
+  "dogs": 36,
+  "D": -0.0556,
+  "ci95": [
+   -0.1944,
+   0.0741
+  ],
+  "p_two_sided": 0.5149
+ },
+ "control_reading": "control interval contains 0",
+ "secondary_holm_family": {
+  "1_dog_minus_mean_of_human_and_chimp": {
+   "dogs": 36,
+   "D": 0.1111,
+   "ci95": [
+    0.0278,
+    0.1944
+   ],
+   "p_two_sided": 0.0205,
+   "p_holm": 0.123
+  },
+  "2_dog_minus_violin": {
+   "dogs": 36,
+   "D": 0.0093,
+   "ci95": [
+    -0.1204,
+    0.1296
+   ],
+   "p_two_sided": 1.0,
+   "p_holm": 1.0
+  },
+  "3_block_1_only": {
+   "dogs": 35,
+   "D": 0.1143,
+   "ci95": [
+    -0.0857,
+    0.3143
+   ],
+   "p_two_sided": 0.3889,
+   "p_holm": 1.0
+  },
+  "4_coder_1_alone": {
+   "dogs": 36,
+   "D": 0.0556,
+   "ci95": [
+    -0.0463,
+    0.1574
+   ],
+   "p_two_sided": 0.4082,
+   "p_holm": 1.0
+  },
+  "5_coder_2_alone": {
+   "dogs": 36,
+   "D": 0.0556,
+   "ci95": [
+    -0.0741,
+    0.1852
+   ],
+   "p_two_sided": 0.5022,
+   "p_holm": 1.0
+  },
+  "6_coder_3_alone": {
+   "dogs": 36,
+   "D": 0.037,
+   "ci95": [
+    -0.1111,
+    0.1852
+   ],
+   "p_two_sided": 0.7113,
+   "p_holm": 1.0
+  },
+  "7_conditional_on_no_noise_reaction": {
+   "dogs": 34,
+   "D": 0.1765,
+   "ci95": [
+    0.049,
+    0.3039
+   ],
+   "p_two_sided": 0.0165,
+   "p_holm": 0.1155
+  }
+ },
+ "baseline_noise_reaction_dog_minus_human": {
+  "dogs": 36,
+  "D": 0.0093,
+  "ci95": [
+   -0.0926,
+   0.1111
+  ],
+  "p_two_sided": 1.0
+ },
+ "leave_one_dog_out_D_range": [
+  0.0667,
+  0.1048
+ ],
+ "per_dog_primary_differences": {
+  "-0.667": 1,
+  "-0.333": 10,
+  "+0.000": 10,
+  "+0.333": 9,
+  "+0.667": 6
+ },
+ "seed": 20261222,
+ "draws": 10000
+}

@@ -169,7 +169,7 @@ column. The group tests are five uncorrected tests on the same dogs.
 **Where the breed difference comes from.** Speech is the most frequent single winning class: it is the highest
 non-dog class in 233 of the 612 non-dog clips, and about one clip in seven has a speech-like score above its dog score.
 As a group, "other" beats the dog score more often (15.2% against 13.5%).
-It does not differ by breed (p = 0.61). The breed-linked part is in the other-animal and other classes: chihuahua and
+The speech-like group showed no clear breed difference (p = 0.61). The breed-linked part is in the other-animal and other classes: chihuahua and
 shiba inu clips score above the dog group on other animals more than twice as often as German shepherd and husky
 clips. As frozen in the plan, that pattern fits YAMNet mishearing some breeds' own calls as well as it fits channel
 contamination. The most frequent winning non-dog classes after Speech were Cat (36 clips), Livestock (28), Roaring
@@ -206,11 +206,11 @@ On T-6's clips, an open tagger hears a quarter as something other than a dog. Th
 output, not about what is in the clips. Under the frozen rule, the non-dog share differs by breed, so non-bark content
 stays a **candidate** confound for T-6's held-out breed signal. It is not shown to be one. The breed-linked part comes
 from other-animal and other classes, and no breed difference is shown when only confident non-dog scores count
-(p = 0.12). Mishearing of some breeds' calls fits that as well as contamination does. The clearest kind of
-contamination, speech as the tagger hears it, beats the dog score in about one clip in seven but does not differ by breed. T-6's result is not withdrawn: this run fits no breed model.
+(p = 0.12). Mishearing of some breeds' calls fits that as well as contamination does. The speech-like group
+beats the dog score in about one clip in seven, with no clear breed difference. T-6's result is not withdrawn: this run fits no breed model.
 
-**What it means for the translator goal.** A web bark corpus that has been denoised and cut by a bark detector
-still holds sound that a general tagger calls speech in about one clip in seven. Models trained on such clips may
+**What it means for the translator goal.** Even after denoising and bark detection, a general tagger
+rates speech-like sound above dog sound in about one clip in seven. Models trained on such clips may
 learn from it, so a sound-type filter or a listening check belongs before training.
 
 ## Limits
@@ -264,8 +264,8 @@ made-up data only.
   the JSON; the model is not redistributed.
 - **S70 AudioSet ontology** by Google ([ontology.json](https://github.com/audioset/ontology/blob/d417d32bf59c711abb5910fd2f76a0eb44697991/ontology.json),
   commit `d417d32`), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): its class hierarchy was read to
-  group YAMNet's classes. Only the resulting index lists and class names are published, with credit; no description
-  text or example links are copied.
+  group YAMNet's classes. Only the resulting index lists and class names are published, with credit.
+  The group lists retain CC BY-SA 4.0. No description text or example links are copied.
 - **Published:** original code, the plan, aggregate counts, shares and intervals, and class names. **Not published:**
   audio, file names, dog IDs, per-clip scores, features, predictions or models. Local outputs stay outside Git.
 
