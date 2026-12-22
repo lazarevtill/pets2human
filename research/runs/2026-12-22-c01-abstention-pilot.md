@@ -1,13 +1,13 @@
 # Run: C01 · does abstaining on low-confidence meows raise accuracy in unseen homes? (H3 pilot)
 
-- Status: **blocked before scoring** (plan frozen in `b8ebcda`; nothing fitted or scored; see [Blocker](#blocker-and-exact-missing-input-2026-12-22))
+- Status: **inconclusive** (pilot on spent clips). Plan frozen in `b8ebcda`, harness committed in `c4405ec` before scoring, scored once on 2026-12-22; see [Result](#result-scored-once-2026-12-22). Scoring was first [blocked](#blocker-and-exact-missing-input-2026-12-22), then [resumed](#scoring-delay-and-resumption-2026-12-22)
 - Species and scope: cats; CatMeows only; three recorded situations (brushing, waiting for food,
   isolation in an unfamiliar place). **A pilot on spent clips**: C01 and its follow-ups have scored these
   439 clips many times, so nothing here can confirm anything about cats or new homes
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5)
   is track owner, data steward and analyst; checker pending
 - Date: 2026-12-22. Runtime: Python 3.13, [pinned packages](../../experiments/c01_requirements.txt)
-- Command (to be written before scoring): `python -m experiments.c01_abstention WAV_DIR`
+- Command (written in `c4405ec`, before scoring): `python -m experiments.c01_abstention WAV_DIR`; [aggregate output](2026-12-22-c01-abstention-pilot.json)
 - Parent: [C01](2026-12-21-c01-household-handle-control.md); protocol [H3](../../docs/protocol.md)
 - Related H3 work on dogs, opened after this plan: [#56](https://github.com/lazarevtill/pets2human/pull/56)
   (threshold set on random clips, blocked) and [#59](https://github.com/lazarevtill/pets2human/pull/59)
@@ -127,6 +127,8 @@ The plan above is unchanged. These notes change no arm, metric, threshold or dec
 
 ### Blocker and exact missing input (2026-12-22)
 
+*Resolved later the same day; see [Scoring delay and resumption](#scoring-delay-and-resumption-2026-12-22). Kept as written.*
+
 Nothing was scored. No harness is committed, no feature was computed, no model was fitted, and no
 confidence or probability exists. Only the plan, the data check and the counts in it exist.
 
@@ -169,14 +171,119 @@ a gap, which #47 reads as an upper bound. With 11 homes, two of them with 5 clip
 than it looks. The decision rule stays as frozen. If the plan is scored, this limit is reported beside the
 verdict.
 
+### Scoring delay and resumption (2026-12-22)
+
+Scoring was delayed because the training guard refused the orchestrator's first override wording. The word
+"waiting" in those gate lines made the guard read every gate as not approved. The plan was not the cause. The
+user's decision to run this research automatically was then recorded in the git-ignored pipeline file in
+wording the guard accepts. The guard was not switched off or worked around. A second runner agent, Claude
+Code (Opus 5.5), resumed the work on 2026-12-22. It first confirmed that nothing had been scored: the branch
+held only the plan commit and the record commit, with no harness and no output. It then wrote the harness
+exactly as frozen, committed it with synthetic tests in `c4405ec`, and scored once. **The plan text above is
+unchanged.**
+
+## Result (scored once, 2026-12-22)
+
+**Verdict under the frozen rule: inconclusive.** At the 50% target, the meow gain interval and the meow −
+handles interval both lie above 0. But the meow arm kept on average **38.8%** of each held-out home's clips,
+below the rule's floor of 40%. So the result is not "supported". The falsifier did not fire either.
+
+*Integrity check (before any confidence statistic): passed.* The refitted outer models reproduced C01's
+published correct counts in all 11 homes for both the meow and the handles arm. The centred meow scored a
+pooled macro-F1 of 0.4554 (#24: 0.455).
+
+Target 50%, homes weighted equally. Intervals are 95% home-bootstrap intervals (10,000 draws, seed 20261221)
+with predictions and thresholds held fixed, so they are probably too narrow (see the limit above).
+
+| Arm | Mean gain, selective − forced accuracy | Coverage: mean over homes (pooled) | Pooled accuracy, forced → kept | Balanced accuracy, forced → kept | Thresholds over 11 folds |
+| --- | --- | --- | --- | --- | --- |
+| Meow (primary) | **0.193** (0.085 to 0.311) | **0.388** (0.412) | 0.385 → 0.486 (88 of 181) | 0.390 → 0.483 | 0.703 to 0.790 |
+| Handles (control) | 0.018 (−0.076 to 0.113) | 0.446 (0.433) | 0.415 → 0.458 (87 of 190) | 0.407 → 0.426 | 0.596 to 0.657 |
+| Centred meow (secondary) | 0.131 (0.050 to 0.217) | 0.429 (0.403) | 0.469 → 0.571 (101 of 177) | 0.471 → 0.583 | 0.605 to 0.683 |
+
+Paired over the same draws: **meow − handles 0.175 (0.019 to 0.340)**; centred meow − handles 0.113 (−0.007
+to 0.230). No home lost all its clips in any arm, and no situation lost all its kept clips.
+
+*Target 70% (secondary).* Meow gain 0.066 (−0.003 to 0.137), mean coverage 0.635; handles 0.031 (−0.026 to
+0.090), 0.652; centred meow 0.080 (0.026 to 0.135), 0.615. Meow − handles 0.035 (−0.066 to 0.136); centred
+meow − handles 0.049 (−0.037 to 0.133). At this target the meow and the background did not differ.
+
+**Rival explanations, as planned**
+
+| Explanation | What the run showed |
+| --- | --- |
+| Confidence marks correct meow answers in new homes | Partly, at 50%: meow gain 0.193, background gain 0.018, paired difference above 0 under the fixed-model bootstrap. Not at 70% |
+| Confidence reflects room or recorder, not the meow | Not supported at 50%: the background's own abstention gained almost nothing. At 70% the two arms are tied |
+| Confidence does not transfer to new homes | Partly: every arm under-covered at 50% (meow 0.388 of a 0.50 target). Coverage per home ranged from 6 of 54 clips (H02) to 11 of 14 (H09) for the meow, so a training-home threshold does not give a predictable answer rate in a new home |
+| Abstention just keeps the easiest situation | Not supported: the meow kept 42% of brushing, 48% of food and 38% of isolation clips, and balanced accuracy rose with accuracy |
+| Tiny or one-situation homes drive the mean | Partly: 9 of 11 homes gained for the meow, but the largest home (H01, 43% of clips) gained −0.002. The two 5-clip homes gave 0.6 (1 kept clip) and 0.1 (2 kept). The one-situation home H08 gained 0.136 (meow), 0.217 (handles), 0.105 (centred) |
+
+Per-home counts for every arm and target (clips, kept, forced correct, kept correct, gain) are in the
+[JSON](2026-12-22-c01-abstention-pilot.json).
+
+**Exploratory, decided after seeing results; none of this changes the verdict**
+
+- Without the two 5-clip homes, mean gains at 50% are 0.158 (meow) and 0.033 (handles).
+- Even after abstention, the meow's selective accuracy (0.486) stays below the 0.501 that always answering
+  "isolation" scores on all clips. On the clips the meow kept, isolation was 84 of 181 (0.464), so a constant
+  "isolation" answer on those same clips would score 0.464.
+- If each interval's lower half were widened by #47's dog factors (1.34 to 1.66), the meow − handles lower
+  end would fall to −0.034 to −0.083, below 0. The meow gain's lower end would stay above 0 (0.049 to 0.015).
+  These factors were measured on dogs, not here.
+
+**Conclusion, no stronger than the evidence.** On these spent CatMeows clips, the meow model's confidence
+partly marked its correct answers in held-out homes, and did so more than the background's confidence did.
+But a threshold set on training homes kept too few clips in new homes, with very uneven coverage between homes.
+The meow − handles interval sits just above 0 under a bootstrap that holds models fixed. Abstention did not
+lift the meow model above a constant "isolation" answer. Labels are recorded situations, not intent and not a
+translation.
+
+**Limits.** Spent clips: C01 and its follow-ups scored them many times. Eleven homes, one with 43% of clips
+and two with 5 clips, weighted equally. The bootstrap holds predictions and thresholds fixed. All three
+situations appear in training, so abstention on an unrepresented situation is not tested. The secondary
+centred comparison uses uncentred handles (see the correction above).
+
+**One next discriminating test.** T-18's K2 on new homes: fit the frozen meow and handles pipelines and this
+threshold rule on all 11 CatMeows homes, freeze the thresholds, and apply them once to at least 16 new homes
+that each have three recorded situations. Supported only if the meow arm's coverage lands within 10 points
+of target and the meow gain beats the handles gain over a bootstrap of the new homes. Under-coverage or a
+tie with the background would end this line.
+
+**Reproduce**
+
+```sh
+python -m pip install -r experiments/c01_requirements.txt
+python -m unittest tests.test_c01_abstention
+python -m experiments.c01_abstention WAV_DIR > research/runs/2026-12-22-c01-abstention-pilot.json
+```
+
+`WAV_DIR` is the unzipped CatMeows 1.0.2 `dataset.zip`; C01's admission refuses any other content. One
+process, 363 logistic fits (3 arms × 11 outer folds × 11 fits), 1 min 50 s on the run machine. The scoring
+command was run once, with `-I` and the repository on the path. The tests use synthetic features only.
+
+**Sources and permission.** CatMeows 1.0.2 ([S03](../../SOURCES.md#s03-catmeows)) by Luca Andrea Ludovico,
+Giorgio Presti, Simona Cannas, Monica Battini and Silvana Mattiello, [Zenodo record](https://doi.org/10.5281/zenodo.4008297),
+`dataset.zip` (MD5 `b5fa911bcd6514e39dfef6876f747df4`); [dataset paper](https://doi.org/10.1007/978-3-030-67835-7_20).
+The Zenodo record states [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/); the paper mentions
+CC BY 4.0, and this run follows the narrower NC terms. Subset: the 439 clips C01 admits; `extras.zip` was not
+used. Actions: local, non-commercial reading, cutting into C01's meow and handle segments, feature
+extraction and logistic fitting. Published: aggregate counts, scores, thresholds and intervals per numbered
+home, and original code. Not published: audio, file names, cat, owner or session codes, features,
+per-clip predictions or confidences, and models. Gap: none known for this use.
+
 ## Handoffs and track record
 
 - Track C01; parent [PR #1](https://github.com/lazarevtill/pets2human/pull/1); plan commit `b8ebcda`;
-  [PR #34](https://github.com/lazarevtill/pets2human/pull/34) (draft).
-- Track owner, data steward and analyst: Claude Code (Opus 5.5) for @lazarevtill, one agent in all three roles.
-- Steward output: source and terms check, digest and counts. Analyst output: none yet, because scoring is
-  blocked.
-- Checker: a second Claude Code agent checked head `b8ebcda` on 2026-12-22. It was not blind: it read the
+  harness commit `c4405ec`; [PR #34](https://github.com/lazarevtill/pets2human/pull/34).
+- Track owner, data steward and analyst: Claude Code (Opus 5.5) for @lazarevtill, one agent in all three roles
+  per runner. The first runner froze the plan; a second runner resumed on 2026-12-22 and scored it.
+- Steward output: source and terms check, digest and counts (first runner); the same admission rerun before
+  scoring by the second runner (439 admitted, 1 dropped, 21 cats, 11 homes, digest passed, 127 / 92 / 220).
+  Analyst output (second runner): the harness, five synthetic tests, one scoring run and the
+  [aggregate JSON](2026-12-22-c01-abstention-pilot.json). The integrity check reproduced C01's and #24's
+  forced results before any confidence statistic. Self-check only: no independent replay of the scoring yet.
+- Checker of the result: pending.
+- Plan checker: a second Claude Code agent checked head `b8ebcda` on 2026-12-22. It was not blind: it read the
   plan and the PR body. It confirmed that the plan commit is the first commit and is unchanged, that the diff
   and the body publish no private data, and that the design follows H3 and C01's harness. It reran C01's
   admission on the local copy (439 admitted, 1 dropped, 21 cats, 11 homes, digest passed, 127 / 92 / 220)
@@ -186,4 +293,5 @@ verdict.
   without linking #56 and #59. A follow-up commit by a further agent fixed the records, the status and the
   notes above. It did not change the plan, fit anything or score anything.
 - Records: [log](../../LOG.md), [sources](../../SOURCES.md) and [discovery review](../../DISCOVERY_REVIEWS.md)
-  rows added with outcome "blocked before scoring"; to be updated in place with the result.
+  rows for this PR, first added as "blocked before scoring", now updated in place with the inconclusive
+  result. No discovery changed; the README is unchanged.
