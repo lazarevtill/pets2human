@@ -1,11 +1,13 @@
 # Run: do pants rise over a play session while voiced sounds do not?
 
-- Status: **proposed** (frozen plan; nothing scored)
+- Status: **contradicted at this scale** under the frozen rule: pant time did not rise over the
+  session (plan frozen in `15afc9e`, code in `8dc0776`, scored once)
 - Species and scope: dogs; S02 only; 17 young dogs playing with their caregiver in one laboratory
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
   (Opus 5.5) is track owner's agent, data steward and analyst; checker pending
 - Repository commit, runtime version, date, command: plan written on `49cad9a` (origin/main),
-  2026-12-22; Python 3.13 with numpy; command fixed in [Reproduce](#reproduce) after the code commit
+  2026-12-22; Python 3.13 with numpy; command fixed in [Reproduce](#reproduce) after the code commit.
+  Scored with code commit `8dc0776`, Python 3.13, numpy 2.3.5 (scipy 1.16.3 for one test only)
 - Dataset source, pinned version and permitted use: S02, Cuaya et al. 2026,
   [10.5281/zenodo.23806945](https://doi.org/10.5281/zenodo.23806945), release of 2026-10-30,
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (analysis and adaptation with credit)
@@ -160,18 +162,137 @@ whole session, a rival those tests controlled for (S1 in PR #11) but never measu
 
 ## Reproduce
 
-To be filled after the code commit.
+`DIR` holds `04 Annotations.zip` saved as `04` and `05 Metadata.csv` saved as `05`, from the Zenodo
+record above (the script checks their MD5). From the repository root at `8dc0776` or later:
 
-## Results
+```sh
+python -m pip install -r experiments/t11_pant_trend_requirements.txt
+python -m experiments.t11_pant_trend DIR > research/runs/2026-12-22-t11-pant-trend-session.json
+python -m unittest tests.test_t11_pant_trend   # synthetic checks; one compares tau-b with scipy if installed
+```
 
-Not scored.
+The scored run used the same entry point through `python -I -c` with the repository root on the path:
+about 11 s wall time, one process, no audio. Output:
+[2026-12-22-t11-pant-trend-session.json](2026-12-22-t11-pant-trend-session.json), SHA-256
+`23fdec13e0e72a0be5a8cf776ddc45eea5c31629452c314bfa0d75fb126d4a1c`. It holds counts, dog means,
+intervals, p values and how many dogs lie above or below 0; no file names, dog codes, dates or
+per-session values.
+
+## Results (2026-12-22)
+
+*Synthetic validation* (separate from the animal result): nine tests pass. They cover the block edges
+and the half-block rule, the session-end rule, tau-b against `scipy.stats.kendalltau` on 200 tied
+series, exact and drawn sign-flip p values, the decision rule on planted trends (rising pants alone:
+supported; pants and voiced rising together: contradicted), the stop for too few dogs, the reserved
+dates and the loader on a made-up release.
+
+**Main analysis** (reviewed layer, 30 s blocks): 25 sessions and 182 blocks from all 17 dogs and
+11 dates. Five short sessions had fewer than three blocks. The session-end rule cut one table, as
+expected. In 9 of the 25 sessions the voiced rate was the same in every block, so its tau was 0.
+
+| Kendall tau-b against block, mean over dogs | Mean | 95% interval (dates resampled) | Sign-flip p | Dogs above / below 0 |
+| --- | --- | --- | --- | --- |
+| Pant occupancy | −0.038 | −0.240 to +0.167 | 0.70 | 8 / 8 |
+| Voiced onset rate | −0.177 | −0.262 to −0.108 | 0.004 | 2 / 11 |
+| **Pant minus voiced (primary)** | **+0.139** | **−0.113 to +0.409** | **0.27** | 9 / 6 |
+| Human vocal share (covariate) | +0.032 | −0.173 to +0.207 | 0.74 | 9 / 8 |
+
+**Verdict under the frozen rule: contradicted at this scale.** The pant interval includes 0, which meets
+the falsifier; the difference interval also includes 0. The human trend has the opposite sign to the
+pant trend, so the rule does not flag it as a live rival. Both are close to 0.
+
+**What this rules out.** Within these sessions, a dog's labelled pant time did not climb steadily.
+The date-resample interval excludes a mean pant tau above about +0.17. On a typical seven-block
+session that is about 12 rising pairs of blocks against 9 falling, a weak trend.
+
+**Sensitivities**, each with the same rule (none changes the verdict):
+
+| Analysis | Sessions / dogs / dates | Pant | Voiced | Pant minus voiced | Human |
+| --- | --- | --- | --- | --- | --- |
+| First layer, 30 s | 26 / 17 / 11 | +0.056 (−0.089 to +0.169), p 0.44 | −0.202 (−0.302 to −0.065), p 0.012 | +0.258 (+0.025 to +0.430), p 0.018 | −0.044 (−0.186 to +0.089), p 0.57 |
+| Reviewed, 20 s | 27 / 17 / 11 | −0.018 (−0.177 to +0.154), p 0.81 | −0.091 (−0.165 to −0.043), p 0.14 | +0.072 (−0.109 to +0.285), p 0.51 | +0.052 (−0.066 to +0.167), p 0.45 |
+| Reserved dates only, 30 s | 18 / 12 / 7 | −0.024 (−0.268 to +0.255), p 0.85 | −0.185 (−0.312 to −0.100), p 0.035 | +0.161 (−0.141 to +0.566), p 0.34 | −0.002 (−0.235 to +0.207), p 0.99 |
+
+In every analysis the pant interval includes 0. In the first layer the difference interval lies above 0
+(p = 0.018), but this comes from voiced sounds falling, not from pants rising. The frozen rule needed
+the pant interval above 0 for this reason.
+
+**Also-reported observation, not a test of the claim: voiced sounds became rarer.** The voiced tau was
+negative in all four analyses, with intervals below 0 and sign-flip p from 0.004 to 0.14 (uncorrected).
+Only 2 of 17 dogs had a rising voiced rate in the main analysis. This was not the planned question,
+so it is a candidate for a new frozen test, not a finding. Human vocal share stayed flat, so more talk
+from the caregiver does not explain it here.
+
+**Self-check (same agent, not independent).** Scoring again gave byte-identical output. A separate
+script, which reads the tables itself, measures occupancy on a 10 ms grid and uses
+`scipy.stats.kendalltau`, reproduced the dog means for pant (−0.0376), voiced (−0.1771) and the
+difference (+0.1394) to four decimals. Human share differed slightly: 0.0308 on a 10 ms grid and
+0.0321 on a 1 ms grid, compared with 0.0324. The grid rounds the edges of short human sounds;
+no block pair in the harness differed only by floating-point noise.
+
+**Controls and remaining rivals**
+
+- *Arousal rising for all sounds*: not seen; voiced sounds fell while pants stayed flat.
+- *Caregiver talk and toys (protocol)*: human share was flat, so it cannot carry a pant trend here.
+  Toys were not annotated, so their timing is untested.
+- *Annotators labelling less late in a file*: the one early-stopping table was cut. Pants did not fall,
+  so a general labelling drop is unlikely, but one limited to short voiced sounds is not excluded.
+- *Segment selection*: the authors cut sessions to continuous play. If they started segments at bursts
+  of voiced play, voiced sounds would fall within segments for that reason alone. Untested.
+
+**Limits**
+
+- Sessions are short: after the first minute, 3 to 18 blocks (mean 7.3). Exertion that builds over
+  longer play, or carries over from earlier play before a segment starts, is not tested.
+- Occupancy is labelled bout time. Most pants were annotated as bouts, not breaths
+  ([PR #11](https://github.com/lazarevtill/pets2human/pull/11)), so faster or deeper breathing inside bouts
+  is invisible here.
+- With 11 dates, the percentile date-resample interval looks narrower than the sign-flip test: for voiced
+  sounds at 20 s it excludes 0 while p = 0.14. A wider interval would still include 0 for pants, so the
+  verdict stands. The +0.17 bound would loosen.
+- Setting tau to 0 for constant series pulls the voiced mean toward 0.
+- One laboratory, 17 young dogs, one annotation team whose reviewed layer corrects the first.
+  Room temperature and the dogs' condition are unknown.
+- Pant and voiced are annotated sound events. Nothing here shows what a dog means or feels.
+
+**Conclusion.** In S02's short play segments, labelled pant time did not rise with elapsed time, so the
+exertion reading of pants is not supported at this scale. Voiced sounds tended to become rarer instead.
+That was not the planned test, and its cause is open.
+
+**One next discriminating test.** Freeze a test of the voiced decline across sessions: in the dogs with
+two or three same-day sessions, does a later session start with a lower voiced rate than the end of the
+earlier one (a state that carries over), or does it start high again (segment selection or a new
+game)? Session order should be confirmed from the authors' tables before scoring. This uses the same
+dogs, so it would sort out rivals rather than replicate the result.
+
+**Sources and permission.** S02: Laura V. Cuaya, Paula Pérez-Fraga, Raúl Hernández-Pérez, Louisa
+Pillwax, Ines Waldecker, Csenge Reisinger, Tamás Faragó, Sasha Winkler, Ludwig Huber and Claus Lamm,
+[Dog play pant](https://doi.org/10.5281/zenodo.23806945), Zenodo release of 2026-10-30, with the
+[data paper](https://www.nature.com/articles/s41597-026-09095-x). Recorded at BARKS Lab, Eötvös Loránd
+University, Budapest. The metadata credits Louisa Pillwax, Csenge Reisinger and Liene Kruskopa for
+annotation and Paula Pérez-Fraga for review. Terms: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
+which allows analysis, adaptation and sharing with credit and a notice of changes; the source reports
+caregiver consent for sharing and reuse. Subset: `04 Annotations.zip` (both layers) and `05 Metadata.csv`,
+checked by checksum, read locally. No audio, video or other file was fetched for this run. The paper
+was read only for its protocol. Changes: interval times were reduced to per-block shares and rates, rank
+correlations and aggregates. Published here: code, synthetic tests and aggregate numbers. Not
+published: the tables, file names, dog codes or names, dates, per-session or per-block values. The
+source keeps its own license; the project's MIT license covers only original code and text. No gap
+found.
 
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: T-11; parent
-  [PR #11](https://github.com/lazarevtill/pets2human/pull/11); plan commit and PR added after publication
+  [PR #11](https://github.com/lazarevtill/pets2human/pull/11); plan `15afc9e`, code `8dc0776`;
+  [PR #46](https://github.com/lazarevtill/pets2human/pull/46)
 - Track owner / data steward / analyst / checker: @lazarevtill owns the track; Claude Code (Opus 5.5)
-  for @lazarevtill is owner's agent, data steward and analyst; checker pending
-- Output from each role and unresolved responsibility: plan only; independent check unassigned
-- Independent replay or self-check; separate fresh-data replication if any: none yet
-- Links to contribution log, source-use row and proposed discovery impact: added with the result
+  for @lazarevtill was owner's agent, data steward and analyst (one agent in all three roles);
+  checker pending
+- Output from each role and unresolved responsibility: steward checked files, terms, label vocabularies
+  and eligible counts before the plan; analyst wrote the harness and tests, scored once and wrote this
+  record. Unresolved: an independent replay from the plan by another person or agent
+- Independent replay or self-check; separate fresh-data replication if any: self-check only (replay and
+  a second implementation by the same agent, above). No fresh-data replication
+- Links to contribution log, source-use row and proposed discovery impact: [LOG.md](../../LOG.md),
+  [SOURCES.md use log](../../SOURCES.md#use-log), [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md):
+  no discovery changed; the exertion reading of pant time is set aside at this scale
