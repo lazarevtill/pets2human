@@ -1,6 +1,6 @@
 # Run: on uncut home recordings, does meow length follow elapsed time or the number of calls?
 
-- Status: **contradicted** within scope. Neither count nor elapsed time carries a 25% change in call length.
+- Status: **on hold for an eligibility correction**. Original result withdrawn from consideration. Neither count nor elapsed time carries a 25% change in call length.
   Plan frozen in `995f8c9`; harness `f133679`; scored once. An independent check reproduced every number;
   its wording fixes are listed under "Changes after independent check (2026-12-22)".
 - Species and scope: domestic cats. Recordings uploaded to Freesound and Wikimedia Commons (the S11 "wild"
@@ -405,3 +405,28 @@ gave 47% and 44%, 100% and 85%, and 100% and 100%.
   Proposed discovery impact: none; this extends a negative result.
 - Related work: [PR #51](https://github.com/lazarevtill/pets2human/pull/51) tests call order on S40's Berlin
   cats, without clock times. This test is the only one that separates time from count, on independent uploads.
+
+
+## Maintainer correction frozen before rerun, 2026-12-22
+
+The original analysis checked the sound licence but also used observation notes to exclude
+multiple cats. Those are separate inputs. Of 343 observation records, 22 have no licence code,
+including 18 with a nonempty description field. The review checked field presence and licence
+counts against the two pinned page hashes. No text or identifiers are published. Withdraw the
+original estimates from consideration. The history above records what was attempted.
+
+Keep the question, rivals, validation gates, detector, deduplication, minimum counts, time
+and count regressions, controls, seed, uploader resampling, ±log(1.25) margin and decision
+rule above. Before the multiple-cat check, require both the observation and the sound to carry
+one of CC0, CC BY, CC BY-SA, CC BY-NC or CC BY-NC-SA. Exclude a whole observation without
+an eligible licence before using any note. Stop if a sound cannot be matched to the pinned
+observation set. Local noncommercial use only under the respective licences, with credit
+retained privately per item. See [iNaturalist terms](https://www.inaturalist.org/pages/terms)
+and the [source ledger](../../SOURCES.md). Reuse the original S03 and S65 validation inputs.
+Apply the unchanged S11 eligibility and retrieval rules to the pinned list, recording any
+missing files. Publish only code and non-identifying aggregates.
+
+The original score, original checks and the metadata counts above are known. Run the
+correction once and rerun the independent calculation and planted controls on the same
+eligible sample. Report attrition and any change in verdict. This is a retrospective
+correction on overlapping data. It cannot serve as an independent test on new animals.
