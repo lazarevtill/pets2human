@@ -157,6 +157,23 @@ dog sound under a human utterance, which is more likely right after a dog sound,
 pitch. The tracker has been checked only on synthetic signals; laughter and whispered speech are
 treated like speech. This is a reanalysis of public annotations, not fresh data.
 
+## Amendment before scoring (2026-12-22, synthetic signals only)
+
+Made while writing the harness, before any real audio was read; committed with the code.
+
+1. **High-pass filter.** Each session is filtered with a 4th-order Butterworth high-pass at 60 Hz,
+   forward and backward (`scipy.signal.sosfiltfilt`), after channel averaging and before cutting.
+   Reason: in the synthetic check, a 20 Hz rumble plus noise made 97 of 97 frames "voiced" at a
+   spurious period, because slow signals correlate strongly at every short lag. After the filter,
+   0 of 97. Level is measured on the same filtered signal.
+2. **Peak rule made exact.** Only interior local maxima of `r` over the lag range count as peaks (a
+   lag whose `r` is above the lag before and not below the lag after). Voiced: the highest such
+   peak is at least 0.45. Period: the shortest lag among peaks within 90% of the highest. This is
+   what "peak" and "moved forward to the local peak" were meant to say; a frame whose `r` only falls
+   across the range (pure rumble) now has no peak and is unvoiced.
+
+No threshold, frame, unit, metric or decision value changed.
+
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: B01, after
