@@ -1,0 +1,59 @@
+{
+ "note": "exploratory, chosen after the primary result; cannot change the verdict",
+ "E1_single_feature": {
+  "average_dur_wh": 0.8163,
+  "mean_pitch_vr": 0.7766,
+  "std_deviation_vr": 0.7813,
+  "jitter_local": 0.6969,
+  "shimmer_local": 0.7084,
+  "mean_harmonics_to_noise": 0.702,
+  "entropy_mean": 0.7916,
+  "prop_wh_nlp": 0.7361
+ },
+ "E2_pitch_settings": {
+  "puppies_with_one_setting_pair_on_all_days": 0,
+  "distinct_setting_pairs_in_table": 94,
+  "settings_alone": 0.7632,
+  "acoustic_after_settings": {
+   "pairwise_accuracy": 0.9501,
+   "p": 0.001
+  }
+ },
+ "E3_litter_cluster": {
+  "primary_ci95_litters_resampled": [
+   0.9259,
+   0.9807
+  ],
+  "within_litter_accuracy_per_litter": [
+   0.9643,
+   0.9762,
+   0.8452,
+   0.9667,
+   0.9455
+  ]
+ },
+ "E4_duplicates": {
+  "identical_acoustic_rows": 0,
+  "same_puppy_value_repeats_per_feature": {
+   "average_dur_wh": 0,
+   "mean_pitch_vr": 0,
+   "std_deviation_vr": 0,
+   "jitter_local": 0,
+   "shimmer_local": 0,
+   "mean_harmonics_to_noise": 0,
+   "entropy_mean": 0,
+   "prop_wh_nlp": 1
+  }
+ },
+ "E5_body_weight": {
+  "rows_with_weight": 132,
+  "acoustic_same_rows": {
+   "pairwise_accuracy": 0.9642,
+   "p": 0.001
+  },
+  "acoustic_after_weight": {
+   "pairwise_accuracy": 0.9666,
+   "p": 0.001
+  }
+ }
+}

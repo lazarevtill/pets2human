@@ -1,0 +1,22 @@
+{
+ "A_actual_one_sequence_per_dog sd_0.0 all_12_groups": 0.0,
+ "A_actual_one_sequence_per_dog sd_0.0 dog_calls_only": 0.0,
+ "A_actual_one_sequence_per_dog sd_0.5 all_12_groups": 0.0,
+ "A_actual_one_sequence_per_dog sd_0.5 dog_calls_only": 0.0,
+ "A_actual_one_sequence_per_dog sd_1.0 all_12_groups": 0.0,
+ "A_actual_one_sequence_per_dog sd_1.0 dog_calls_only": 0.0,
+ "B_premise_four_sequences_per_group sd_0.0 all_12_groups": 0.052,
+ "B_premise_four_sequences_per_group sd_0.0 dog_calls_only": 0.058,
+ "B_premise_four_sequences_per_group sd_0.5 all_12_groups": 0.235,
+ "B_premise_four_sequences_per_group sd_0.5 dog_calls_only": 0.116,
+ "B_premise_four_sequences_per_group sd_1.0 all_12_groups": 0.812,
+ "B_premise_four_sequences_per_group sd_1.0 dog_calls_only": 0.357,
+ "C_next_test_first_recording sd_0.0 all_12_groups": 0.0515,
+ "C_next_test_first_recording sd_0.0 dog_calls_only": 0.0565,
+ "C_next_test_first_recording sd_0.5 all_12_groups": 0.1195,
+ "C_next_test_first_recording sd_0.5 dog_calls_only": 0.087,
+ "C_next_test_first_recording sd_1.0 all_12_groups": 0.515,
+ "C_next_test_first_recording sd_1.0 dog_calls_only": 0.25,
+ "control_1_calibration_passes": true,
+ "control_2_positive_control_passes": true
+}
