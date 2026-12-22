@@ -5,7 +5,8 @@
 - Species and scope: dogs; S02 Dog play pant only; reviewed sound-type labels during
   dog–human social play in one laboratory
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
-  (Opus 5.5) acts as track owner, data steward and analyst; checker pending
+  (Opus 5.5) acts as track owner, data steward and analyst; a second Claude agent (Opus 5.5)
+  checked the head on 2026-12-22, not blind ([handoffs](#handoffs-and-track-record))
 - Repository commit, runtime version, date, command: plan `5ff46cf`, scored at `c1d8678`;
   Python 3.13, numpy 2.3.5, scipy 1.16.3, scikit-learn 1.7.2; 2026-12-22;
   `python -I experiments/s02_sound_type_background.py DATA_DIR` (the plan wrote `-m`; see
@@ -160,14 +161,19 @@ Other: vocal `[[644,49,119,332],[9,76,49,1],[12,30,63,13],[74,10,21,106]]`, back
 `[[265,266,244,369],[48,27,30,30],[31,29,29,29],[36,38,36,101]]`.
 
 - The background arm is **not informative**: its macro-F1 is below the label prior, and the
-  upper end of its interval (0.244) is level with the prior (0.243). In this setup, the room, microphone, date and the 0.3 s
-  before a sound do not carry its type to new dates.
+  upper end of its interval (0.244) is level with the prior (0.243). In this setup, the 0.3 s
+  before a sound did not predict its type above guessing on new dates. This is an absence of
+  evidence: it does not show that the room, microphone or date carry nothing, because the
+  vocal window shares them.
 - The vocal arm got more events right than the background arm in **all 17 dogs**. Its
   per-dog accuracy ranged from 0.38 to 0.89.
 - Annotated length alone carries much of the type: the duration arm beats the prior and
-  scores Pant best (0.731). The spectral summary adds 0.105 macro-F1 (0.039 to 0.189).
+  scores Pant best (0.731). The spectral arm beats the duration-only arm by 0.105 macro-F1
+  (0.039 to 0.189). These are two separate models; no model combining spectrum and duration
+  was fitted, so this is not the spectrum's gain on top of duration.
 - The main vocal error is Pant called Other (332 of 1,144 pants, 29%) or Grunt (119).
-  Growl is the clearest class: 76 of 135 correct and only 9 called Pant.
+  Growl is rarely called Pant (9 of 135). Its recall equals Pant's (76 of 135 and 644 of
+  1,144, both 0.563), and its F1 is lower (0.507 against 0.684).
 
 **Prespecified checks** (each refitted on its subset with the same date folds and bootstrap)
 
@@ -176,7 +182,9 @@ Other: vocal `[[644,49,119,332],[9,76,49,1],[12,30,63,13],[74,10,21,106]]`, back
 | Events touching a human voice dropped | 1,446 / 11 | 0.242 | 0.476 | 0.221 | 0.256 (0.209 to 0.298) |
 | Shotgun microphone only (3 cardioid sessions dropped) | 1,414 / 10 | 0.242 | 0.459 | 0.228 | 0.231 (0.166 to 0.313) |
 
-Both checks keep the difference interval above 0 and the background below the prior.
+Both checks keep the difference interval above 0 and the background point estimate below the
+prior. The background intervals reach just above the prior (upper ends 0.250 and 0.259), so
+there, too, the background arm is only not informative.
 264 eligible events (16%) are shorter than the 0.3 s window: Pant 97, Growl 21, Grunt 60,
 Other 86. For these, the vocal window also holds what follows the sound.
 
@@ -192,8 +200,9 @@ agent. It is not an independent check or a replication.
 
 1. The plan's command used `-m`. Under `-I` the working directory is off the import path, so
    the script is run by path and adds the repository root itself. The code is unchanged.
-2. Annotations were read from the pinned `04 Annotations.zip`, not the extracted
-   `SecondLayer` folder. The tables are the same.
+2. Not a deviation from the plan, which names `04 Annotations.zip`: annotations were read
+   from that pinned zip rather than the extracted `SecondLayer` folder the editor's note
+   mentioned. The tables are the same.
 3. As the plan states, audio was read with `scipy.io.wavfile`. The editor's note to read audio
    in the environment with `soundfile` was not followed, because that environment has no
    scikit-learn. scipy warned twice that it skipped a non-audio chunk; samples are read
@@ -201,21 +210,27 @@ agent. It is not an independent check or a replication.
 
 ### Conclusion
 
-For 17 young dogs from one laboratory, the expert's play-sound types are carried by the
-sound and transfer to dogs and dates the model never heard. A fixed, untuned 26-number
-summary recovers them at macro-F1 0.46 against 0.21 for the background just before. This is
-a positive control for dog sound typing, not a step toward meaning. The reviewer assigned the
-types by listening to these sounds, so some separability was expected. What the test adds:
-the separation is not a background or date shortcut, and it goes beyond sound length.
+For 17 young dogs from one laboratory, a 0.3 s window from the onset of a play sound
+separates the expert's play-sound types on dogs and dates the model never heard. A fixed,
+untuned 26-number summary recovers them at macro-F1 0.46 against 0.21 for the background
+just before. This is a positive control for dog sound typing, not a step toward meaning. The
+reviewer assigned the types by listening to these sounds, so some separability was expected.
+What the test adds: the background just before the sound did not predict the type above
+guessing, so no shortcut through that background was found, and the spectral arm scores
+above a duration-only model. As the plan's rival note says, this does not show that the
+sound alone carries the type: for the 16% of events shorter than the window, the vocal
+window also holds what follows the sound, and that was not tested separately.
 
 **Limits.** One reviewer's labels, and an earlier run found the first annotation pass
 [matched only a quarter of the reviewed pants](2026-12-21-d01-annotation-agreement.md). How
 another listener would draw the boundaries is untested. "Other" is a mixed class. The
 background comes only from before the sound and may be up to 5 s earlier. C01's features run
 at 16 kHz with an 8 kHz filterbank, so the bands are not true mel bands. Eleven dates, one
-room, two microphone types and only young dogs. Audio was not searched for copies
-shared between sessions; each dog sits in one fold, so a copy would have to cross dogs. The result does not show what a sound
-means, how dogs perceive it or whether the types matter to anyone.
+room, two microphone types and only young dogs. The [protocol](../../docs/protocol.md) asks
+for a check for exact and near duplicates; none was run, so audio was not searched for copies
+shared between sessions. Each dog sits in one fold, so a leaking copy would have to cross
+dogs. The result does not show what a sound means, how dogs perceive it or whether the types
+matter to anyone.
 
 **One next discriminating test.** Repeat the comparison on events at least 0.3 s long, so the
 vocal window holds only the sound, against duration and background. Freeze the plan before
@@ -255,12 +270,31 @@ names and dates. Changes are listed above. No gap was found for this use.
   `5ff46cf`, harness `c1d8678`;
   [PR #39](https://github.com/lazarevtill/pets2human/pull/39)
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill
-  as owner, data steward and analyst (roles overlap); independent checker pending
+  as owner, data steward and analyst (roles overlap). Checker: a second Claude agent
+  (Opus 5.5) checked head `a3b5096` on 2026-12-22. It was not blind (it read the PR and this
+  record) and passed the PR with minor issues
 - Output from each role and unresolved responsibility: steward checked terms, checksums,
   counts and the window rule before the plan; analyst wrote the harness, tests and one
-  scoring run. Open: an independent replay from the plan by someone else, and maintainer review
-- Independent replay or self-check: self-check only (same agent, separate code, same data):
-  difference 0.244 against 0.249. No replication on new dogs
+  scoring run. The checker confirmed that commits after `5ff46cf` change only the header
+  status and command lines and add results, so no frozen plan text changed and the harness
+  was not edited after scoring; matched the local files to the pinned checksums; reran
+  `python -I experiments/s02_sound_type_background.py DATA_DIR` (87 s) with output
+  byte-identical to the committed JSON; reran the self-check script and got the recorded
+  values; ran all 21 test modules and the link checker; matched every published number to
+  the JSON; and scanned the diff for private identifiers (none). It ran no new rival analysis.
+  Fixed in the cleanup after the check, wording only, with no rescoring: the discoveries index
+  lower bound (0.43 to 0.42); the background arm described as not informative rather than as
+  showing that room, microphone and date carry nothing, including in both subset checks; the
+  conclusion no longer says the type is carried by the sound alone, and short sounds typed by
+  what follows them are named as an open rival; the duration comparison described as two
+  separate models; the unsupported "Growl is the clearest class" removed; the missing
+  duplicate check stated against the protocol; deviation 2 marked as not a deviation. Open:
+  an independent replay from the plan by someone who has not read the results, and
+  maintainer review
+- Independent replay or self-check: self-check (same agent, separate code, same data):
+  difference 0.244 against 0.249; a second agent's non-blind deterministic rerun of the
+  committed script matched the JSON byte for byte. Neither is an independent replay. No
+  replication on new dogs
 - Links to contribution log, source-use row and proposed discovery impact:
   [LOG](../../LOG.md#contributions), [SOURCES use log](../../SOURCES.md#use-log),
   [DISCOVERY_REVIEWS](../../DISCOVERY_REVIEWS.md). Proposes a bounded positive-control finding
