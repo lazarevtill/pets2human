@@ -2,15 +2,16 @@
 
 **Short answer: not answered.** The frozen rule for locating each session in the collar recording accepted only
 8 of 24 sessions, so 3 of 13 dogs could be scored and the plan's minimum of 6 was not met. On those 3 dogs the
-collar was no better than the room microphone (+0.013 on the chance-corrected pant-time score) and neither
-microphone beat its own shifted copy. A different alignment feature, checked afterwards without labels, places
-all 24 sessions. The 10 dropped dogs were never scored, so they can carry a new frozen test.
+collar minus room difference on the chance-corrected pant-time score was small (+0.013, collar higher for 2 of 3
+dogs), far below the 0.10 bar, and neither microphone beat its own shifted copy. A different alignment feature,
+checked afterwards without labels, places all 24 sessions. No outcome of the 10 dropped dogs was output or
+inspected, so they can carry a new frozen test.
 
 - Status: **inconclusive (too few aligned dogs)**: the frozen alignment rule admitted 3 of 13 dogs, below the
   planned minimum of 6 (plan frozen in `ac4a697`, code in `25471c3` and `93fbe12` before scoring, scored once)
 - Species and scope: dogs; S02 only; young dogs playing with their caregiver in one laboratory
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5)
-  is track owner, data steward and analyst; checker pending
+  is track owner, data steward and analyst; checker: a second Claude agent (Opus 5.5), not blind, see the handoffs
 - Repository base `49cad9a7882c3c2ee8ba4e6ee66ad416f85c23daa8c9d1be866125520f946be7`, date 2026-12-22.
   Scored at `93fbe12fb0a503229abb7e25a23c58517b2e50e93948addb920c76af2e784dc7` with Python 3.13.13, NumPy 2.2.6,
   SciPy 1.15.3, SoundFile 0.13.1. [Aggregate output](2026-12-22-d01-collar-mic-pants.json)
@@ -185,16 +186,22 @@ analyses after scoring, if any, are labelled as such.
 | Onset (rises of the log envelope), exploratory | 24 | 13 | 16.6 | 24 |
 
 The frozen rule needs the best cross-correlation peak to be at least twice the best peak more than 1 s away.
-With linear envelopes the peak ratio was 1.04 to 7.8 (median 1.55), so 16 sessions failed and 10 dogs were
-dropped. The 3 remaining dogs are two reserved dogs and the explored dog, from 3 dates, with 4 sessions and 218
-reviewed pants. One rejected session's best lag would have covered only 34% of the session.
+With linear envelopes the peak ratio had a minimum of 1.04 and a median of 1.55, so 16 sessions failed and 10
+dogs were dropped. The 3 remaining dogs come from 3 dates, with 4 sessions and 218 reviewed pants. The lowest
+coverage, 34% of a session, belonged to a rejected session: the 8 sessions that passed the 2× rule (24 − 16 in
+`scored_once`) are the 8 that also passed the 90% coverage rule in the alignment check. *Not in the committed
+JSON and not produced by a committed command:* the peak-ratio maximum (7.84) and the split of the 3 kept dogs
+(two reserved dogs and the explored dog). Scratch checks by the author and by the checker, outside the
+repository, both gave these values.
 
-*Exploratory, after scoring, alignment only (no pant labels, no detector output):* the rule did its job as a
-guard but used a weak feature. In all 8 sessions it accepted, its lag matched the onset lag within one frame.
-In 13 of the 16 it rejected, its best lag was elsewhere, so the 2× rule refused wrong lags rather than right ones.
-Log and onset envelopes found the same lag in all 24 sessions. Linear energy is dominated by long loud stretches
-such as speech and handling, which make the correlation peak broad. This explains the failure. It does not
-show what the collar would score on the dropped dogs.
+*Exploratory, after scoring, alignment only (no pant labels, no detector output), with no ground-truth lag:* in
+all 8 sessions the frozen rule accepted, its lag was within one 20 ms frame of the onset lag. In 13 of the 16 it
+rejected, its best lag was elsewhere, so the 2× rule refused lags that disagree with the onset lag. Log and onset
+envelopes gave lags within one frame of each other in all 24 sessions. Both come from the same RMS envelope, so
+this agreement is not independent validation. A likely reason, not tested here, is that long loud stretches such
+as speech and handling dominate linear energy and broaden the correlation peak. This points to the alignment
+feature rather than the data as the limit, but it does not prove it, and it does not show what the collar would
+score on the dropped dogs.
 
 ### Primary: pant-time score on the 3 aligned dogs (descriptive)
 
@@ -219,10 +226,11 @@ show what the collar would score on the dropped dogs.
   positives, collar 1,422). Mean dog F1 0 for both. D01's recount by bipartite matching agreed on every count.
 - **(b) Single breaths: no usable answer.** Only 1 of the 3 dogs had the 20 fully unannotated 1.5 s windows
   needed for a threshold, because annotations cover most of these sessions. In that dog, 9.1% of pant windows
-  passed on the collar (21 windows) against 3.4% on the room microphone (8 windows), with a median rate of
-  3.7 Hz among passing windows on both microphones. Applied mechanically, the frozen rule says *not recoverable*,
-  because the collar share's one-date "interval" is 0.09 to 0.09, below 0.25. One dog and one date give no
-  spread, so I do not count that as evidence. *This reading was decided after seeing the result.*
+  passed on the collar (21 windows) against 3.4% on the room microphone (8 windows). The median rate among
+  passing windows was 3.7 Hz on the collar and 3.6 Hz on the room microphone. Applied mechanically, the frozen
+  rule says *not recoverable*, because the collar share's one-date "interval" is 0.09 to 0.09, below 0.25, and
+  the JSON keeps that verdict. One dog and one date give no spread, so I do not count that as evidence. *This
+  reading was decided after seeing the result.*
 - **(c) Without frames and windows within 1 s of Human intervals:** collar minus room +0.010 (−0.002 to
   +0.033), collar higher for 1 of 3 dogs; room −0.158, collar −0.148. The breath shares for the same single dog
   were 2.8% (room) and 9.5% (collar). Excluding human sounds did not lift either microphone above its shifted copy.
@@ -234,22 +242,28 @@ show what the collar would score on the dropped dogs.
   when DNS failed. The resumed fetch checked those two again from disk and downloaded the other 11.
 - **Self-check on the same data by a second route.** Direct NumPy correlation recomputed alignment
   acceptance, and searchsorted frame labels recomputed the primary scores. Both gave 8 accepted sessions, 3 dogs,
-  3 dates, mean difference 0.012658 and the same three per-dog values. The script is not in the repository. It
-  shares D01's detector and decoder, so it checks the arithmetic, not the method. No independent checker.
+  3 dates, mean difference 0.012658 and the same three per-dog values. The script is not in the repository, so
+  this self-check cannot be reproduced from the published files. It shares D01's detector and decoder, so it checks the
+  arithmetic, not the method.
+- **Second agent's replay (not blind).** A second Claude agent (Opus 5.5) read the PR and reran the committed
+  fetch, `score` and `alignment` commands at `c6336f7` on 2026-12-22 with the same package versions. Both
+  outputs had the SHA-256 values under Reproduce and equal the committed JSON blocks.
 - Runtime on CPU, one process: fetch about 9 min over the two attempts (716 MB compressed, 1.6 GB written), scoring 2 min 21 s, alignment check 2 min 8 s.
   Raw M1 copies and the session audio copy were deleted after the checks.
 
 ### What this means for D01
 
 The question is still open. The scored dogs do not suggest a large collar advantage, and on them both microphones
-fall below the shift control. Three dogs cannot rule out an effect, though. The loss of 10 dogs came from the
-alignment feature, not from the data. For the next D01 detector, this run shows that whole-session energy
-ranking fails on both microphones in these dogs. It also shows that 1.5 s windows with no annotation are too
-rare to set a per-dog threshold.
+fall below the shift control. Three dogs cannot rule out an effect, though. The exploratory alignment check
+suggests that the loss of 10 dogs came from the alignment feature rather than the data, without proving it.
+For the next D01 detector, this run shows that whole-session energy ranking fails on both microphones in these
+3 dogs. It also shows that 1.5 s windows with no annotation are too rare in 2 of the 3 dogs to set a per-dog
+threshold.
 
 **Next discriminating test.** Freeze the onset-envelope alignment (same 2× and ±1 s rule) before scoring. Then
-score the 10 dogs dropped here once, with this plan's primary metric and decision rule. Their collar outcomes
-have never been computed. The 4 dogs not downloaded may be added if the size cap allows. For (b), set the
+score the 10 dogs dropped here once, with this plan's primary metric and decision rule. Their outcomes were
+never output or inspected. (The scoring pass computed tallies in memory for the 4 accepted sessions of dropped
+dogs and discarded them.) The 4 dogs not downloaded may be added if the size cap allows. For (b), set the
 threshold from windows that overlap no *dog* sound, or use 0.5 s windows, fixed before scoring. The onset
 feature was chosen after seeing alignment results (no outcomes) on these sessions, and the new plan must say so.
 
@@ -304,11 +318,23 @@ Member CRC-32s were checked instead.
   and [#16](https://github.com/lazarevtill/pets2human/pull/16); plan `ac4a697e87e0ffebcf65d88e73022830cf587fb98781cfc8726b314dc061f438`
   (committed alone and pushed before any M1 download); [PR #41](https://github.com/lazarevtill/pets2human/pull/41)
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill as owner, data steward and
-  analyst (one agent in sequence); checker pending
+  analyst (one agent in sequence). Checker: a second Claude agent (Opus 5.5) checked head `c6336f7` on
+  2026-12-22, not blind (it read the PR), and passed it with minor issues
 - Output from each role and unresolved responsibility: the steward verified terms, checksums, member CRC-32s and
   deleted the raw copies. The analyst scored once at `93fbe12` and added the exploratory alignment command afterwards,
-  without changing the scoring code. Still open: an independent checker, and a new frozen plan for the 10 unscored dogs.
+  without changing the scoring code. The checker reran the full reproduce path (fetch of the 13 collar members with
+  CRC-32 checks, `score` and `alignment`) with the same package versions. Both outputs matched the SHA-256 values
+  under Reproduce and the committed JSON. It also confirmed that the plan commit was pushed alone before the fetch
+  code, that the plan text is unchanged since `ac4a697` and that the scoring code is unchanged since `93fbe12`, and it
+  found no private data in the diff. Its minor issues were fixed in a wording cleanup on 2026-12-22, with no
+  rescoring: the breath rates (3.6 Hz room, 3.7 Hz collar, not 3.7 Hz on both); the three alignment facts missing
+  from the JSON (the coverage one is now derived from the JSON, the other two are labelled as scratch checks); lag
+  agreement stated as within one 20 ms frame, with no claim that the feature alone caused the loss; "never computed"
+  corrected to "never output or inspected"; "the collar was no better" replaced by the size of the difference; and
+  the unpublished self-check labelled as not reproducible from the repository. Still open: a blind independent
+  checker, and a new frozen plan for the 10 unscored dogs.
 - Independent replay or self-check; separate fresh-data replication if any: self-check by a second route on the same
-  data (agreed exactly); no independent replay; no new dogs
+  data (agreed exactly); a replay of the committed commands by a second agent that was not blind (identical
+  outputs); no blind independent replay; no new dogs
 - Links: [contribution log](../../LOG.md#contributions), [source use](../../SOURCES.md#use-log), proposed discovery
   impact [no change](../../DISCOVERY_REVIEWS.md)
