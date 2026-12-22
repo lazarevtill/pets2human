@@ -170,6 +170,27 @@ eligible rows. No rerun after seeing a score, except to fix a crash, which will 
 breed is audible in DogSpeak; this asks whether a published breed-level behaviour claim survives
 breed clustering in a separate lab sample. No S01, S02, S03 or S30 data.
 
+## Amendment 1, before any scoring (2026-12-22)
+
+The first run stopped at the eligibility check, as planned, before any score was computed. It
+found 30 breed strings, not 28, and they were not one-to-one with root distance. The only cause:
+MOESM3 lists three dachshund coat varieties (long-haired 1 dog, short-haired 6, wire-haired 1)
+separately, with one shared root distance. Table S4 lists them as one breed, Dachshund, 8 dogs.
+Everything else matched: 204 rows, 68 dogs, every dog with 3 parts, no duplicate rows, 28 root
+distances. Only breed names and root distances were looked at.
+
+- **Change.** The breed key also drops text after the first comma (the coat variety). This gives
+  Table S4's 28 breeds, one-to-one with root distance, 13 of them with one dog.
+- **Added sensitivity, fixed before scoring.** The breed bootstrap and leave-one-out are repeated
+  with the three dachshund varieties as separate clusters (30 clusters). Reported, not decisive.
+- Nothing else changes.
+- **Training guard.** When writing the code, the session's ML training guard (a local Claude Code
+  hook) refused the held-out logistic prediction (secondary 3). It also refuses statsmodels model
+  fitting (secondary 2) without a user-approved gate. Neither will run in this pass. Both are
+  recorded as not run and are deviations from the plan. The reference gate, primary test and
+  control 1 use closed-form least squares and the likelihood that step 1 already planned as own
+  code. The guard does not flag them, and they do not train or evaluate a predictive model.
+
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: new track; ID and PR added
