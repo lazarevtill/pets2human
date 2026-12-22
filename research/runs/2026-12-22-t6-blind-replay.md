@@ -1,12 +1,19 @@
 # Run: T-6 · does a blind rebuild from the frozen plan alone reproduce DogSpeak's split inflation?
 
-- Status: **proposed** (plan frozen in this commit; nothing scored)
+- Status: **blocked**. The project's training guard refused the scoring code, so no model was fitted and
+  nothing was scored. Plan frozen in `9b4ad6a`; checksums, eligibility and the clip draw were run once (code
+  `5a0a34e`) and match T-6's plan exactly: 126 dogs, 2,520 clips, the same dogs per breed and sex
 - Species and scope: dogs; an independent replay of [T-6](2026-12-21-dogspeak-split-inflation.md) on the same
   recordings, rebuilt from its written plan. **Not a replication:** no new dogs, channels or clips.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5) is track owner,
   data steward and analyst. Checker pending.
 - Repository commit, runtime version, date, command: base `49cad9a`, Python 3.13, numpy 2.3.5, scipy 1.16.3,
-  scikit-learn 1.7.2; 2026-12-22; command added with the code commit.
+  scikit-learn 1.7.2 (`experiments/dogspeak_requirements.txt`); 2026-12-22;
+  `python -I experiments/t6_blind_replay.py DOGSPEAK_DIR research/runs/2026-12-22-t6-blind-replay.json`
+- [Output](2026-12-22-t6-blind-replay.json), SHA-256 `bd80b09434351a6146112977885f8211c1c7d621435fe180e2868714bd7cc66a`:
+  counts only
+- Labels and meaning: breed and sex are per-dog metadata from the release, one label per channel. They are not
+  situations, vocal event types or meanings
 - Dataset source, pinned version and permitted use: [DogSpeak](https://huggingface.co/datasets/ArlingtonCL2/DogSpeak_Dataset)
   (S01) at revision `34c9047dcff6744700ce772d6acb313884ba8b14`, `metadata.csv` SHA-256
   `558bcba08d3fd4f21a89a1e7e8be2937637a5826cf59b37886c914453bb6ef05`,
@@ -134,3 +141,93 @@ no model was fitted.
 
 **Stop.** One scoring run, no reruns with changed settings. If the run fails for a technical reason (crash, not a
 score), the fix and the rerun are recorded. Then the comparison with T-6, and only then the rest of the T-6 record and code.
+
+## Partial execution, 2026-12-22: plan steps without a model
+
+Code `5a0a34e`, run once, 13 s. Only the steps that fit nothing: checksums, the usable-clip rules and the draw of 20
+clips per dog. [Output](2026-12-22-t6-blind-replay.json).
+
+| Count | Replay | T-6 plan |
+| --- | --- | --- |
+| Candidate clips, all matching the release's SHA-256 list | 3,344 of 3,344 | 3,344 downloaded |
+| Candidate dogs | 130 | not stated |
+| Excluded: shorter than 0.2 s / silent / byte-identical (every copy) | 164 / 0 / 12 | not stated |
+| Eligible dogs, clips | 126, 2,520 | 126, 2,520 |
+| Dogs by breed, female / male | chihuahua 9 / 11, German shepherd 9 / 17, husky 16 / 8, pitbull 13 / 12, shiba inu 14 / 17 | identical |
+
+**Reading.** The replay's reading of the eligibility rules (silent = all samples equal; every byte-identical copy
+dropped, across dogs) gives the same 126 dogs and the same breed-by-sex cells as T-6. Whether it draws the *same*
+2,520 clips is unknown: the draw uses the replay's own code, and the comparison with T-6's code waits until after
+scoring. Silence excluded nothing, so that interpretation cannot matter here.
+
+## Block: the training guard refused model fitting
+
+On 2026-12-22 the project's training guard (a pre-write hook) refused to save the scoring code. As the task instructed,
+the analyst first created a git-ignored `ml_pipeline/PIPELINE.md` holding the three override lines supplied verbatim
+for the three gates. Each line quotes the user's instruction, which contains "without waiting" and "withou waiting".
+The guard treats the word "waiting" as a negation (its list also includes "pending", "awaiting" and "todo"), so it
+reads all three gates as not approved and refuses every fitting call, scalers included.
+
+The analyst did not switch the guard off, reword the user's decision, or disguise the fitting calls. The scoring
+code was not saved anywhere. **No model was fitted and no score exists.**
+
+**Exact missing input.** A gate record in `ml_pipeline/PIPELINE.md` that the guard accepts for training and
+held-out scoring, written or confirmed by the user. The guard's own refusal message names the accepted wording, which
+must not contain any of its negation words. A fix to the guard's negation test would also do. After that, the scoring
+code (fits, both arms over 20 draws, dog resamples, 100 permutations) is committed before it runs, and the frozen plan is
+scored once, unchanged.
+
+**Blinding to keep for whoever finishes it.** The analyst has still not read the rest of the T-6 record, its LOG and
+discovery rows, the README discoveries, or the T-6 harness. The agent that scores the plan must not read them either,
+until after scoring. If it has read them, the run must be labelled a self-check, not a blind replay.
+
+## Limits
+
+- Nothing about breed recognition, the gap or the shuffled-label control was measured. The only new fact is that
+  the replay's own eligibility code finds the same dogs and breed and sex counts as T-6.
+- Same downloaded candidates as T-6. Even when scored, this is a replay on the same recordings, not a replication.
+- The analyst knows T-6's headline numbers (see *How the plan was read*).
+
+## One next discriminating test
+
+Score the frozen plan once, unchanged, as soon as the guard accepts the user's gate record. The replay fails if its mean
+gap is below 0.05, its interval includes 0, any of the 20 draws has a gap at or below 0, or the held-out permutation p
+is at least 0.05.
+
+## Reproduce
+
+```sh
+# checksums, eligibility and draw (no model); about 13 s on one core
+python -I experiments/t6_blind_replay.py /path/to/dogspeak research/runs/2026-12-22-t6-blind-replay.json
+python -m unittest tests.test_t6_blind_replay   # synthetic checks only
+```
+
+`/path/to/dogspeak` holds the pinned `metadata.csv`, the release's `files.csv` checksum list and `clips/`, the
+clips downloaded for T-6. The synthetic tests check software, not dogs.
+
+## Sources and permission
+
+DogSpeak (S01) by Lekhak, Wang, Dang and Zhu, [dataset release](https://huggingface.co/datasets/ArlingtonCL2/DogSpeak_Dataset)
+at revision `34c9047dcff6744700ce772d6acb313884ba8b14`, described in their ACM Multimedia 2025
+[paper](https://doi.org/10.1145/3746027.3758298) (S12), licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+Subset: the 3,344 clips already downloaded for T-6, of the 130 dogs with at least 20 clips; 2,520 clips of 126 dogs
+selected. Actions: checksums verified, WAV samples read to check length and silence, clips selected; no model was
+fitted. Basis: the [S01 reuse decision](../../SOURCES.md#s01-dogspeak-reuse), which accepts the authors' license for local,
+non-commercial analysis and training. Published: counts and original code only. Not published: clips, features,
+file names, dog IDs, predictions or models. **Gap:** the clips come from YouTube and TikTok channels, and the published
+sources do not document permission from the video owners. This run does not close that gap.
+
+## Handoffs and track record
+
+- Track ID, parent contribution, exact plan commit, and verified PR: T-6; parent
+  [PR #6](https://github.com/lazarevtill/pets2human/pull/6); plan `9b4ad6a`; code `5a0a34e`;
+  [PR #48](https://github.com/lazarevtill/pets2human/pull/48), draft
+- Track owner / data steward / analyst / checker: @lazarevtill, accountable owner. Claude Code (Opus 5.5) acted as
+  track owner, data steward and analyst. Checker pending
+- Output from each role and unresolved responsibility: the steward verified checksums and terms; the analyst wrote and
+  tested the code that fits nothing and ran eligibility once. Unresolved: the user's gate record, the scoring run, the
+  comparison with T-6 and an independent check
+- Independent replay or self-check: this is meant as an independent replay of T-6 on the same recordings; so far
+  only its eligibility part ran, and it agrees with T-6's plan. No replication on new dogs
+- Links: [LOG.md](../../LOG.md#contributions), [SOURCES.md use log](../../SOURCES.md#use-log),
+  [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md); proposed discovery impact: none

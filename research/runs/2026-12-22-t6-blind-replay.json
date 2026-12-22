@@ -1,0 +1,62 @@
+{
+ "run": "T-6 blind replay, eligibility only; scoring blocked by the training guard, nothing fitted or scored",
+ "source": "S01 DogSpeak, revision 34c9047dcff6744700ce772d6acb313884ba8b14, CC BY-NC-SA 4.0",
+ "counts": {
+  "candidates": 3344,
+  "checksums_verified": 3344,
+  "candidate_dogs": 130,
+  "excluded_clips": {
+   "short": 164,
+   "silent": 0,
+   "byte_identical": 12
+  },
+  "dogs": 126,
+  "clips": 2520
+ },
+ "dogs_by_breed_female_male": {
+  "chihuahua": [
+   9,
+   11
+  ],
+  "german shepherd": [
+   9,
+   17
+  ],
+  "husky": [
+   16,
+   8
+  ],
+  "pitbull": [
+   13,
+   12
+  ],
+  "shiba inu": [
+   14,
+   17
+  ]
+ },
+ "plan_dogs_by_breed_female_male": {
+  "chihuahua": [
+   9,
+   11
+  ],
+  "german shepherd": [
+   9,
+   17
+  ],
+  "husky": [
+   16,
+   8
+  ],
+  "pitbull": [
+   13,
+   12
+  ],
+  "shiba inu": [
+   14,
+   17
+  ]
+ },
+ "matches_plan": true,
+ "features_per_clip": 41
+}
