@@ -1,0 +1,30 @@
+{
+ "synthetic_calibration": {
+  "A1": {
+   "grouped_lower_bound_above_chance": 0.995,
+   "mean_pooled_accuracy": 0.6000833333333333,
+   "pooled_binomial_p_below_0.05_above_chance": 1.0
+  },
+  "N1": {
+   "grouped_lower_bound_above_chance": 0.0025,
+   "mean_pooled_accuracy": 0.33007291666666666,
+   "pooled_binomial_p_below_0.05_above_chance": 0.0175
+  },
+  "N2": {
+   "grouped_lower_bound_above_chance": 0.0075,
+   "mean_pooled_accuracy": 0.33158333333333334,
+   "pooled_binomial_p_below_0.05_above_chance": 0.1375
+  },
+  "N3": {
+   "grouped_lower_bound_above_chance": 0.0075,
+   "mean_pooled_accuracy": 0.3331145833333333,
+   "pooled_binomial_p_below_0.05_above_chance": 0.095
+  },
+  "guard_passed": true,
+  "settings": {
+   "datasets": 400,
+   "draws": 1000,
+   "seed": 20261222
+  }
+ }
+}
