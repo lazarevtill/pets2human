@@ -4,12 +4,25 @@
   see [Blocker](#blocker-2026-12-22))
 - Species and scope: dogs; S02 only; young dogs playing with their caregiver in one laboratory, room microphone
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5)
-  is track owner, data steward and analyst; checker pending
+  is track owner, data steward and analyst; a second Claude agent checked head `250038b`, not blind
+  (see [Handoffs](#handoffs-and-track-record))
 - Repository base `49cad9a7882c3c2ee8ba4e6ee66ad416f85c23daa8c9d1be866125520f946be7`, date 2026-12-22.
-  Code (`experiments/d01_learned_frames.py`) follows in a separate commit before scoring
+  Code (`experiments/d01_learned_frames.py`) follows in a separate commit before scoring.
+  Reproduction command: none yet, because no harness exists (see [Blocker](#blocker-2026-12-22))
 - Dataset source, pinned version and permitted use: S02, Cuaya et al., [Zenodo 23806945](https://doi.org/10.5281/zenodo.23806945),
   release of 2026-10-30, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the readme reports caregiver
   consent for public sharing and reuse. Local analysis and model fitting with credit; only aggregates published
+- Credits and changes: dataset by Laura V. Cuaya and coauthors ([full list](../../SOURCES.md#s02-dog-play-pant)),
+  collected at BARKS Lab, Eötvös Loránd University; annotation by Louisa Pillwax, Csenge Reisinger and Liene
+  Kruskopa, review by Paula Pérez-Fraga. Changes so far: none published (admission counts only). Planned: channels
+  averaged and reduced in memory to log-mel features and probabilities, which are not saved
+- Documented basis for each step: checksum, admission and split recount (done), and local features and logistic
+  fits (planned) rest on CC BY 4.0, which permits analysis and adaptation with credit; publishing aggregates with
+  credit and a notice of changes rests on the same license. No unresolved terms gap. The open gap is the training
+  gate (see [Blocker](#blocker-2026-12-22))
+- Results and conclusion: none; nothing was scored
+- One next discriminating test: score this unchanged plan once on the 7 reserved dates, after a gate entry the
+  guard accepts is recorded
 
 ## Plan
 
@@ -173,15 +186,60 @@ Only the plan above, the admission check and the counts in it exist.
 - *Next owner:* @lazarevtill (gate entry), then the analyst implements and scores once under this
   unchanged plan.
 
+## Notes after the plan (2026-12-22; the plan above is unchanged)
+
+Added by the second agent's check of head `250038b`. Nothing here changes the question, detector, split,
+metric, decision rule or falsifier. Whoever scores applies the plan as written.
+
+- **A result that became available after the plan.** The plan was frozen at 01:51Z and the blocker at 02:05Z. At
+  02:29Z, [#41](https://github.com/lazarevtill/pets2human/pull/41) committed a room-microphone broadband
+  pant-time score of −0.108. That is a mean over 3 aligned dogs from 3 dates: two of the 12 reserved dogs and one
+  explored dog, out of a 13-dog, 8-date cohort. Its chance correction differs from this plan's. It shifts one
+  frame mask by half the stretch rather than averaging 19 interval shifts. This number was not known when the
+  plan and its forecast were written. The scorer must list it under data already inspected.
+- **A gap in the frozen decision rule.** The claim is a gain of at least 0.15. A 95% interval lying wholly between
+  0 and 0.15 rules out that gain, yet under the rule it counts as *inconclusive*, not *contradicted*. The rule stays
+  as frozen. The scorer reports the verdict the rule gives. It may also say, as a plain fact about the interval,
+  whether the upper bound is below 0.15, but it must not relabel the verdict.
+- **Session length.** The primary-metric bullet says "exactly as D01 Amendment 1". Amendment 1's loader
+  (`experiments/pant_boundary_agreement.py`) took each session's length from the metadata field `Total_duration-s`.
+  This plan uses the decoded sample count, as it says. The formula and scoring code are the same, but the length
+  input is not. Both rules in the paired comparison use the same decoded length, so the primary statistic is well
+  defined. The 0.56 reference beside it was computed with the metadata length, so the two are not built exactly
+  alike.
+
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: D01, parents [#3](https://github.com/lazarevtill/pets2human/pull/3)
   and [#16](https://github.com/lazarevtill/pets2human/pull/16); plan commit `9eb03c0`;
   [PR #44](https://github.com/lazarevtill/pets2human/pull/44) (draft)
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill as owner, data steward and
-  analyst; checker pending
+  analyst. Checker: a second Claude Code (Opus 5.5) agent. It is the same model, not an independent person, and
+  it was not blind: it read the plan, the blocker and the PR body
 - Output from each role and unresolved responsibility: steward: source and terms check, digests,
-  admission and split recount. Analyst: none yet (blocked)
-- Independent replay or self-check; separate fresh-data replication if any: none yet
-- Links to contribution log, source-use row and proposed discovery impact: LOG.md, SOURCES.md and
-  DISCOVERY_REVIEWS.md rows will be added with the result
+  admission and split recount. Analyst: none yet (blocked). Checker: the check below. Unresolved: the gate
+  entry (@lazarevtill), then the harness and one scoring pass (analyst)
+- Independent replay or self-check; separate fresh-data replication if any: the second agent checked head
+  `250038b` on 2026-12-22. It confirmed:
+  - The plan commit came before the blocker commit. The blocker changed only the status line, the Blocker
+    section and the handoff fields, so no amendment was needed.
+  - The MD5 values of private files 03, 04, 05 and 07 match this record and `experiments/d01/inputs.py`.
+  - The private environment versions match the Blocker section.
+  - It reran D01's unchanged `audit()` with `-I` from outside the data folder: 30 sessions, maximum
+    cross-session r 0.981755. Splits: development 2 dates, 2 dogs, 3 sessions, 141 pants; validation 2, 3, 5,
+    296; reserved 7, 12, 22, 857.
+  - The cited prior numbers match the committed records, and the frozen detector description matches D01's code.
+  - No harness source, feature, fitted model or score exists. The training guard's negation filter does match
+    "waiting".
+  - The diff holds no raw media, file names, dog or owner IDs, features, predictions or models.
+  - All 20 test modules pass and the link checker finds 0 broken links.
+
+  It raised five issues. The major one: no LOG.md, SOURCES.md or DISCOVERY_REVIEWS.md rows, and no harness,
+  result or command. The minor ones: #41's later result, the 0-to-0.15 gap in the decision rule, the
+  session-length wording, and missing template fields. The follow-up commit adds the three rows with a blocked
+  status, the [notes above](#notes-after-the-plan-2026-12-22-the-plan-above-is-unchanged) and the missing header
+  fields. It fitted and scored nothing. The harness, the score and a ready PR still wait for the gate, so the PR
+  stays a draft
+- Links to contribution log, source-use row and proposed discovery impact: [LOG.md](../../LOG.md#contributions),
+  [SOURCES.md](../../SOURCES.md#use-log) and [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md) rows for PR #44,
+  marked blocked before scoring. They will be updated in place with the result
