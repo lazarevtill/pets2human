@@ -177,6 +177,9 @@ the two thresholds in every seed.
 - *Part of the gap ratio is the fold draw.* Each refit resample draws new folds. T-6's 20 fold draws spread the gap over
   0.055 to 0.085, and the three fixed draws here gave 0.069, 0.070 and 0.055. From that range alone, a fresh fold draw
   may add roughly a quarter to the fixed gap width (a width ratio of about 1.25). It does not account for the full 1.6.
+  Arithmetic, written out in the cleanup: a range of 0.030 over 20 draws is about 3.7 to 4 standard deviations, so a
+  fold-draw SD of 0.0075 to 0.008. Added in quadrature to the fixed gap SD (0.0103) it gives a width ratio of 1.24 to
+  1.27. This assumes the two sources are independent and roughly normal.
 - *Where the flag applies.* The rule asks this record to flag the fixed-prediction intervals of C01, T-6, T-9 and D01.
   C01 and T-6 resample fitted predictions, so the flag fits them. T-9 states that nothing is fitted to the test cats and
   uses leave-one-cat-out intervals. D01's detectors have no fitted parameters. For those two this run measures nothing
@@ -236,7 +239,7 @@ and the published sources do not document permission from the video owners. The 
 - Track [T-6](2026-12-21-dogspeak-split-inflation.md), parent [PR #6](https://github.com/lazarevtill/pets2human/pull/6);
   frozen plan commit `fb52a7b`; code commit `1ac7ce2`; [PR #47](https://github.com/lazarevtill/pets2human/pull/47)
 - Owner @lazarevtill. Track owner, data steward and analyst: Claude Code (Opus 5.5) for @lazarevtill.
-  Checker: a second Claude Code (Opus 5.5) agent, which saw this record and verdict, so not blind
+  Checker: a second Claude Code (Opus 5.5) agent, which read the PR, this record and the verdict, so not blind
 - Outputs: plan, harness, five synthetic tests (one reproduces T-6's stored arms exactly when no dog is duplicated),
   one scoring run and this record. Unresolved: no second implementation; the next test above
 - Check of head `ad20e20`, 2026-12-22, by the second agent. It reran the full scoring with the same code on the local S01
@@ -245,8 +248,12 @@ and the published sources do not document permission from the video owners. The 
   against the plan, every number against the JSON, and the three records were also checked. It found that "upper bound" and
   "up to about 1.6" were not supported, because the fixed gap width moves with the fold draw and the pre-registered draw
   is the widest. It also found three wording slips: a fold-draw share stated differently in the PR body, a cross-seed
-  envelope of gap intervals labelled as one interval, and a PR claim line that implied held out also reached 1.5. Those
-  passages were corrected in the next commit, with no rescoring. The verdict under the frozen rule did not change
+  envelope of gap intervals labelled as one interval, and a PR claim line that implied held out also reached 1.5. Its
+  outcome for `ad20e20` was therefore not a clean pass: one major issue (the unsupported bound) and three minor ones.
+  Those passages were corrected in `86dcb1f`, with no rescoring. The verdict under the frozen rule did not change
+- Cleanup of head `86dcb1f`, 2026-12-22, no rescoring and no new fit: the arithmetic behind the exploratory "roughly a
+  quarter" fold-draw figure is written out, and the check's outcome is recorded here, in the PR, the log and the
+  discovery review. The frozen plan text is unchanged since `fb52a7b` apart from the status line
 - This is a replay on the same data with the same code, a self-check by the project's agents rather than an independent
   person. No second implementation and no replication on other dogs
 - Records: [log](../../LOG.md), [sources](../../SOURCES.md) S01 and S12,
