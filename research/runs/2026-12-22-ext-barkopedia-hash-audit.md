@@ -1,14 +1,16 @@
 # Run: do the Barkopedia dog sets reuse DogSpeak clips, and do their test splits hold dogs out?
 
 - Status: **supported within scope** for reuse: 90.0% of breed clips are DogSpeak files. The frozen
-  leakage rule says the breed split does not hold dogs out, but only one of 81 held-out dogs leaks
-  (6 of 2,172 clips). The plan was frozen at `0bcf8bb` before any hash was compared; scored once
+  leakage rule says the breed split does not hold dogs out. Only one of 81 held-out dogs is confirmed
+  in training (6 of 2,172 clips; 11 dogs and 123 of 2,180 clips if ambiguous sounds count). The effect
+  on Barkopedia's score was not measured. The plan was frozen at `0bcf8bb` before any hash was
+  compared; scored once. Wording fixed after an independent check (see the dated section below)
 - Species and scope: dogs; three Barkopedia challenge sets (breed, age group, individual dog) against
   DogSpeak (S01) as the reference. Published file listings and label tables only, no audio. Breed,
   age group and dog number are dataset labels, not situation, meaning or intent
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.5)
-  acts as track owner, data steward, analyst and first checker. An independent checker agent reviews
-  the PR afterwards
+  acts as track owner, data steward, analyst and first checker. An independent checker agent replayed
+  head `06ada74` and asked for wording fixes
 - Date: 2026-12-22. Runtime: Python 3.13, standard library only
 - Commands (fixed before scoring), from the repository root, with `DIR` outside Git:
   `python -m experiments.barkopedia_hash_audit fetch DIR`, then
@@ -180,12 +182,14 @@ DogSpeak dogs behind the uniquely mapped clips (validation and test together as 
 
 **Verdict under the frozen rule.** Breed: **rule 3**. M is 90.0%, D is 1 and C1 is 100%. By the letter,
 the breed benchmark does not hold dogs out, and Barkopedia cannot be an independent second source for
-T-6. The forecast was half wrong: most clips matched, but almost no held-out dog had training clips.
+T-6. The forecast was half wrong: most clips matched, but almost no held-out dog had matched training
+clips.
 
-**Reading, decided after seeing the counts.** Rule 3 was written with a random split in mind. This split
-is nearly dog-held-out: 80 of 81 held-out dogs have no training clip. One dog with 6 test clips cannot
-produce the 0.068 macro-F1 inflation T-6 measured. So "T-6's inflation applies" overstates this case.
-The reuse finding needs no such qualification.
+**Reading, decided after seeing the counts.** Rule 3 was written with a random split in mind. On the
+uniquely mapped part, this split is nearly dog-held-out: 80 of 81 held-out dogs have no training clip.
+Counting ambiguous sounds under each of their dogs gives 11 shared dogs and 123 of 2,180 held-out clips
+(C4a). There is too little confirmed overlap to assume T-6's effect transfers; impact on Barkopedia's
+score was not measured. The reuse finding does not depend on this reading.
 
 **Secondary sets.** Age group: rule 4. Its 19.4% matched part holds dogs out, as the card claims; the
 other 80.6% cannot be checked here. Individual dog: 99.8% are DogSpeak files. The same 59 dogs are in
@@ -193,8 +197,9 @@ every split, as a closed-set identity task requires, so its rule-3 output is exp
 
 ### Controls
 
-- **C1, breed labels.** 23,987 of 23,987 (100%) agree. The matches are real copies, and Barkopedia's
-  "manually verified" labels changed no DogSpeak breed on these clips. The verdict is not downgraded.
+- **C1, breed labels.** 23,987 of 23,987 (100%) agree. Equal SHA-256 values already mean equal bytes,
+  so C1 shows only that Barkopedia's breed labels follow DogSpeak's: its "manually verified" labels
+  changed no DogSpeak breed on these clips. The verdict is not downgraded.
 - **C2, dog numbers.** The 60 Barkopedia numbers map to 59 DogSpeak dogs. No number spans two DogSpeak
   dogs. One DogSpeak dog is split over two numbers (126 and 130 labelled clips). Either DogSpeak's ID
   joins two dogs, or Barkopedia splits one; hashes cannot tell which.
@@ -231,8 +236,14 @@ Individual 8,477 of 8,491; 59 shared dogs. The same agent wrote both, so this is
 ## Evidence strength and limits
 
 - **Strong** for byte identity: published SHA-256, a deterministic count, recounted by a second route.
-- **Moderate** for "nearly dog-held-out": it covers the 94% of held-out breed clips that match. The 140
-  unmatched held-out clips could come from training dogs.
+- **Moderate** for "nearly dog-held-out": it covers the 94% of held-out breed clips that match. The gap
+  goes both ways. The 140 unmatched held-out clips could come from training dogs. The larger side:
+  2,662 unmatched eligible training clips (10.3% of training) could come from held-out dogs. Either
+  would add shared dogs. The independent checker's own exploratory probe by byte size agreed with the
+  nearly dog-held-out reading: of the unmatched clips whose byte size only one DogSpeak dog has, 17 of
+  17 training clips point to training-only dogs and 3 of 3 held-out clips to held-out-only dogs. Byte
+  size is weak evidence, and that probe is not part of this harness.
+- The effect of the shared dogs on Barkopedia's score was not measured.
 - The hashes are the Hub's published LFS object IDs. They were not recomputed from downloaded audio.
 - Re-encoded, trimmed or rescaled copies do not match. 10.0% of breed clips and 80.6% of age clips are
   unmatched, and their origin is unknown.
@@ -245,13 +256,42 @@ Individual 8,477 of 8,491; 59 shared dogs. The same agent wrote both, so this is
 - Breed, age group and dog number are labels. Nothing here concerns situation, meaning or feeling.
 
 **What it means for T-6 and the translator goal.** The Barkopedia breed and individual sets are not a
-second source: they are DogSpeak files under new names. Barkopedia breed leaderboard scores come from
-almost entirely unheard DogSpeak dogs. They say nothing about dogs from other channels or sources.
+second source: they are mostly DogSpeak files under new names (90.0% and 99.8% of eligible clips).
+Barkopedia's breed leaderboard is scored mostly on clips of DogSpeak dogs with no matched training clips.
+There is too little confirmed overlap to assume T-6's effect transfers; impact on Barkopedia's score
+was not measured. Either way, the scores say nothing about dogs from other channels or sources.
 
 **Next discriminating test.** Compare the age set's 17,245 unmatched eligible clips with S52 (CATVD),
 whose card also lists Labrador. Use clip durations from byte sizes and the ordered-run screen of
 [PR #67](https://github.com/lazarevtill/pets2human/pull/67). If they match, the age set is also a
 re-release, and Barkopedia holds no new dogs for T-6.
+
+## Changes after independent check, 2026-12-22
+
+An independent checker replayed head `06ada74`
+([comment](https://github.com/lazarevtill/pets2human/pull/69#issuecomment-7938134553)). Every count
+reproduced, and the audit output was byte-identical. The maintainer had asked for one rewording
+([comment](https://github.com/lazarevtill/pets2human/pull/69#issuecomment-7936224162)). No reserved
+group was used for tuning. The plan, code, aggregate JSON, counts and verdicts are unchanged. Only
+wording changed:
+
+1. **Overclaim.** The reading said "One dog with 6 test clips cannot produce the 0.068 macro-F1
+   inflation T-6 measured. So 'T-6's inflation applies' overstates this case." The meaning section said
+   "Barkopedia breed leaderboard scores come from almost entirely unheard DogSpeak dogs." Neither was
+   measured, and C4(a) gives 11 shared dogs and 123 of 2,180 held-out clips. Both now say: too little
+   confirmed overlap to assume T-6's effect transfers; impact on Barkopedia's score was not measured.
+2. **Missing limit.** Added the larger side of the gap: 2,662 unmatched eligible training clips (10.3%
+   of training) could come from held-out dogs. The checker's byte-size probe is cited as theirs.
+3. **Wording.** C1 said "The matches are real copies". Equal SHA-256 values already mean equal bytes,
+   so C1 now says only that Barkopedia's breed labels follow DogSpeak's. "DogSpeak files under new
+   names" now says "mostly", because 10.0% of breed clips are unmatched.
+4. **Source ID.** Open [PR #71](https://github.com/lazarevtill/pets2human/pull/71) also adds a ledger
+   row S84, for another source. This PR used S84 first (plan commit 03:19 UTC, #71's at 03:25 UTC).
+   Whichever PR merges second renumbers its row.
+
+Rerun after the edits, from a new data folder outside Git: `fetch` passed every pin; `audit` gave
+SHA-256 `4d82151a…` again; `explore` and the awk recount gave the same numbers; the 9 synthetic tests
+and the full suite (158 tests) passed.
 
 ## Reproduction
 
@@ -271,7 +311,8 @@ S01 against T-6's pins. `DIR` holds file names and hashes; keep it outside Git.
 - Track T-6, parent [PR #6](https://github.com/lazarevtill/pets2human/pull/6); plan commit `0bcf8bb`;
   harness `210cb22`; [PR #69](https://github.com/lazarevtill/pets2human/pull/69)
 - Owner @lazarevtill. Track owner, data steward, analyst and first checker: Claude Code (Opus 5.5).
-  An independent checker agent reviews the PR afterwards
+  An independent checker agent replayed `06ada74`, reproduced every count and asked for the wording
+  fixes listed above
 - Outputs: the aggregate JSON, the run record, the harness, its tests and the awk recount. Unresolved:
   the origin of unmatched clips, and the terms conflict
 - Records: [log](../../LOG.md), [sources](../../SOURCES.md) S01, S12 and S84,
