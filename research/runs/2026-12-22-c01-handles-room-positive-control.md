@@ -126,6 +126,27 @@ including unequal clip counts) and a range of strengths, reported by mean accura
 of studies ending in each verdict, and the null rate of the plain distance. The table is added to
 this record in the code commit, before the real score, and does not change the rule.
 
+**Table added in the code commit, before scoring.** Synthetic only, no audio; 2,000 studies per row:
+`python -m experiments.c01_handles_room_control WAV_DIR --simulate 2000` (3.5 min, 2 processes).
+
+| Room strength | Mean accuracy | Handles see place | Insensitive | Inconclusive | p ≤ 0.05 | Plain distance: accuracy, p ≤ 0.05 |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 (no room) | 0.499 | 2.3% | 38% | 59% | 3.8% | 0.528, 5.1% |
+| 0.3 | 0.551 | 7.4% | 25% | 68% | 11% | 0.574, 12% |
+| 0.45 | 0.607 | 17% | 12% | 72% | 23% | 0.625, 23% |
+| 0.6 | 0.678 | 28% | 2.4% | 69% | 41% | 0.688, 44% |
+| 0.75 | 0.752 | 48% | 0.4% | 52% | 68% | 0.753, 69% |
+| 0.9 | 0.816 | 65% | 0.05% | 35% | 85% | 0.814, 87% |
+| 1.2 | 0.912 | 93% | 0% | 7.5% | 98% | 0.904, 97% |
+| 1.8 | 0.983 | 100% | 0% | 0.2% | 100% | 0.978, 100% |
+
+Read it as follows. With no room effect the rule calls "see place" 2.3% of the time. The plain
+distance drifts to 0.528 from unequal clip counts alone; the clip-count term removes that drift.
+The rule finds a room effect 80% of the time only at a true accuracy near 0.87. When the true
+accuracy is 0.68 or more, it calls the handles insensitive in at most 2.4% of studies, so an
+"insensitive" verdict means the effect is probably smaller than that. Between about 0.55 and 0.8 an
+inconclusive result is the most likely outcome.
+
 ## Rival explanations
 
 | Explanation | Handles | Handles without level | F-only check | Meow |
