@@ -6,6 +6,14 @@ import tempfile
 import unittest
 from pathlib import Path
 
+try:
+    import numpy  # noqa: F401
+    import scipy  # noqa: F401
+except ModuleNotFoundError as exc:
+    if exc.name not in {"numpy", "scipy"}:
+        raise
+    raise unittest.SkipTest("needs numpy and scipy") from exc
+
 from experiments import cat_call_gaze_null as g
 
 NEG, POS = {"hiss", "yowl"}, {"trill", "purr"}

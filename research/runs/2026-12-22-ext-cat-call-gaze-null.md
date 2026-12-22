@@ -224,12 +224,12 @@ visual 1.8969, matching the harness. The two activity-pair ratios equal the arti
 stimulus type once.
 
 **Exploratory, decided after scoring.** In the same script: the first sound of a test day drew more gaze than
-the later one (cat-centred ln(gaze + 1) +0.21), so cats habituated. Negative calls were 23 of the 48 first sounds
-(48%), so order is balanced and cannot explain the primary result.
+the later one (cat-centred ln(gaze + 1) +0.21), consistent with habituation. Negative calls were 23 of the
+48 first sounds (48%). This near balance does not rule out effects of order within cats or homes.
 
 **Conclusion.** For gaze toward the speaker, the published auditory null is informative. With homes as clusters,
-cats did not gaze 1.9 times longer after hiss and yowl than after trill and purr; the data allow a ratio of at most
-1.00 for these recordings, and at most 1.22 when the recordings are treated as a sample. If anything,
+the upper end of the 95% interval for the geometric mean of the within-cat ratios (gaze + 1 s)
+was 1.004 for these recordings and 1.22 when the recordings were resampled. Both fall below 1.90. If anything,
 cats looked less after negative calls, mostly after hiss compared with purr. That reverse effect was not mentioned
 in the article's text, and it is not shown beyond the six recordings involved. This says how long cats looked. It
 does not say what the calls mean to them or what the callers felt.
@@ -252,7 +252,7 @@ pending.
 
 **One next discriminating test.** Measure the length of each of the 12 played recordings from the article's
 audio supplement 12 (CC BY 4.0), without playing them to any animal, and test across recordings whether gaze
-follows call length within each valence. If it does, the hiss–purr difference is about length, not valence.
+follows call length within each valence. An association would make length a plausible explanation for the hiss–purr difference.
 
 **Reproduce.** Unpack `data_auditory.csv` and `data_visual.csv` from `5. PROCESSED DATA.zip` and `RAW_auditory.csv`
 from `3. RAW DATA.zip` into one private folder, then run

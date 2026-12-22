@@ -1,0 +1,118 @@
+{
+ "verdict": "supported within scope: not an artifact of each cat's situation mix",
+ "prior_reference": 0.325,
+ "permutations": 1000,
+ "seed": 20261221,
+ "counts": {
+  "clips": 439,
+  "cats": 21,
+  "homes": 11,
+  "blocks": 101,
+  "cats_whose_labels_can_move": 18,
+  "clips_whose_labels_can_move": 407,
+  "permutations_leaving_every_label_unchanged": 0
+ },
+ "observed_home_bootstrap": {
+  "each_cats_mean_removed": {
+   "clips": 439,
+   "households": 11,
+   "vocal_macro_f1": 0.4554,
+   "vocal_ci95": [
+    0.3757,
+    0.5338
+   ],
+   "handles_macro_f1": 0.4067,
+   "handles_ci95": [
+    0.3309,
+    0.5022
+   ],
+   "delta": 0.0487,
+   "delta_ci95": [
+    -0.0301,
+    0.1266
+   ]
+  },
+  "frozen_pipeline": {
+   "clips": 439,
+   "households": 11,
+   "vocal_macro_f1": 0.3763,
+   "vocal_ci95": [
+    0.2575,
+    0.4342
+   ],
+   "handles_macro_f1": 0.3942,
+   "handles_ci95": [
+    0.3146,
+    0.5072
+   ],
+   "delta": -0.0179,
+   "delta_ci95": [
+    -0.1922,
+    0.1086
+   ]
+  }
+ },
+ "control_reproduced": true,
+ "within_cat_null": {
+  "vocal_centred": {
+   "observed": 0.4554,
+   "null_mean": 0.3291,
+   "null_ci95": [
+    0.2547,
+    0.4031
+   ],
+   "excess_over_null_mean": 0.1263,
+   "p": 0.001
+  },
+  "handles_centred": {
+   "observed": 0.4067,
+   "null_mean": 0.327,
+   "null_ci95": [
+    0.2575,
+    0.3972
+   ],
+   "excess_over_null_mean": 0.0797,
+   "p": 0.016
+  },
+  "vocal_frozen": {
+   "observed": 0.3763,
+   "null_mean": 0.3094,
+   "null_ci95": [
+    0.216,
+    0.4134
+   ],
+   "excess_over_null_mean": 0.067,
+   "p": 0.1029
+  },
+  "handles_frozen": {
+   "observed": 0.3942,
+   "null_mean": 0.3494,
+   "null_ci95": [
+    0.2567,
+    0.4431
+   ],
+   "excess_over_null_mean": 0.0448,
+   "p": 0.1758
+  },
+  "vocal_minus_handles_centred": {
+   "observed": 0.0487,
+   "null_mean": 0.0021,
+   "null_ci95": [
+    -0.102,
+    0.103
+   ],
+   "excess_over_null_mean": 0.0466,
+   "p": 0.1618
+  },
+  "vocal_gain_from_removal": {
+   "observed": 0.079,
+   "null_mean": 0.0197,
+   "null_ci95": [
+    -0.0755,
+    0.1224
+   ],
+   "excess_over_null_mean": 0.0593,
+   "p": 0.1169
+  }
+ }
+}
