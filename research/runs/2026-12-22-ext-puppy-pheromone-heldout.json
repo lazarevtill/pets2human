@@ -1,0 +1,107 @@
+{
+  "input_sha256": "2efd361b49f942568cc4bc3acd7904f3865ebc45cd17a03b098e8e52fe011d5f",
+  "seed": 20261222,
+  "sign_flips": 20000,
+  "bootstrap_draws": 2000,
+  "counts": {
+    "sessions": 140,
+    "sessions_all_six_features": 139,
+    "puppies": 35,
+    "litters": 7,
+    "puppies_per_litter": [
+      7,
+      7,
+      7,
+      6,
+      6,
+      1,
+      1
+    ]
+  },
+  "condition_means": {
+    "CONTROL": {
+      "shimmer": 6.2376,
+      "f0_mean": 967.0156571428572
+    },
+    "HARNESS": {
+      "shimmer": 6.478685714285714,
+      "f0_mean": 915.0367999999999
+    },
+    "PHEROMONE": {
+      "shimmer": 4.563914285714286,
+      "f0_mean": 943.2601142857143
+    },
+    "BOTH": {
+      "shimmer": 4.934794117647058,
+      "f0_mean": 923.3862352941176
+    }
+  },
+  "test1_shimmer_pheromone_minus_other": {
+    "n": 35,
+    "mean": -1.5640142857142858,
+    "p": 4.999750012499375e-05,
+    "n_negative": 34,
+    "ci95_puppy_bootstrap": [
+      -1.9734392857142857,
+      -1.1596353571428575
+    ]
+  },
+  "test2_f0_harness_minus_other": {
+    "n": 35,
+    "mean": -35.10904285714286,
+    "p": 0.0007999600019999,
+    "n_negative": 22,
+    "ci95_puppy_bootstrap": [
+      -52.31147464285714,
+      -17.457725714285743
+    ]
+  },
+  "test3_pairwise": {
+    "shimmer_pheromone_minus_control": {
+      "n": 35,
+      "mean": -1.673685714285714,
+      "p": 4.999750012499375e-05,
+      "n_negative": 31
+    },
+    "f0_harness_minus_control": {
+      "n": 35,
+      "mean": -51.97885714285714,
+      "p": 0.002599870006499675,
+      "n_negative": 26
+    }
+  },
+  "test4_shimmer_readability_in_sample": {
+    "n": 35,
+    "mean_within_puppy_auc": 0.8928571428571429,
+    "ci95_puppy_bootstrap": [
+      0.8285714285714286,
+      0.95
+    ],
+    "puppies_auc_1": 25,
+    "puppies_auc_le_0_5": 5
+  },
+  "control5a_day_order_auc": {
+    "n": 35,
+    "mean_within_puppy_auc": 0.6,
+    "ci95_puppy_bootstrap": [
+      0.4928571428571429,
+      0.7071428571428572
+    ]
+  },
+  "control5b_shimmer_day_centred": {
+    "n": 35,
+    "mean": -1.538150324129652,
+    "p": 4.999750012499375e-05,
+    "n_negative": 33
+  },
+  "control6_litter": {
+    "n": 7,
+    "mean": -1.6166258503401356,
+    "p": 0.015625,
+    "n_negative": 7,
+    "leave_one_litter_out_mean_range": [
+      -1.750857142857143,
+      -1.3219655172413793
+    ]
+  }
+}
