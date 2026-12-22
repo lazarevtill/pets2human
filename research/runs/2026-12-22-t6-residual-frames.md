@@ -313,8 +313,9 @@ revision and runtime added at the top.
   frames only, no duration).
 - Synthetic tests check the frame rule, cap, stop rule, candidate filters, the cepstra's match with
   T-6 and the scoring path. They say nothing about dogs. The analyst is the same agent that froze the
-  plan. The check below replayed the eligibility counts and a 2-shuffle partial scoring run,
-  but not the 200-shuffle null, so the shuffled means, p values and share interval are not replayed.
+  plan. The check below replayed the eligibility counts and a 2-shuffle partial scoring run. A later
+  full replay of the scoring command, 200-shuffle null included, matched the committed JSON exactly (see
+  Handoffs). Both replays reuse this code on the same clips; neither is an independent implementation.
 
 **Next discriminating test.** Split each clip's quiet frames into those before the first near-peak
 frame (lead-in) and those after the last (tail). Reverberation and decaying bark energy can leak only
@@ -351,14 +352,14 @@ document permission from the video owners. No other external material was used.
   (also Claude Code, Opus 5.5) resumed on 2026-12-22, wrote the scoring step and ran it once. Checker:
   a second Claude agent (Opus 5.5). Owner, steward and analyst roles overlap
 - Outputs: the frozen plan, the eligibility harness, the scoring step with synthetic tests, and the
-  aggregate JSON. Unresolved: a replay of the 200-shuffle null, then the lead-in versus tail test
+  aggregate JSON. Unresolved: the lead-in versus tail test (the 200-shuffle null is now replayed)
 - Check: a second Claude agent (Opus 5.5) checked head
   `f3a83dcd0ad41439ad79679c99c6dc4c8faf3bb22463dbfde49f951e0a10cc81` on 2026-12-22, not blind. It
   reran the 21 test modules (all pass), the link checker (0 broken), the eligibility command (equal to
   the JSON, including 1,418 / 392 clips before the cap) and a partial scoring replay with 2 shuffles,
   which reproduced dogs, clips, macro-F1, intervals, fold-draw ranges, per-class F1 and mean confusion
-  exactly for both gates. It did not rerun the 200-shuffle null, so the shuffled means, p values and
-  share interval are not replayed; the share point estimate recomputes from the JSON. It found the
+  exactly for both gates. It did not rerun the 200-shuffle null; the share point estimate recomputes from the JSON.
+  The full scoring command, 200-shuffle null included, was replayed later on 2026-12-22 by the orchestrating Claude agent (not blind) on the same local data in 4 min: all 101 result fields equal the committed JSON (shuffled means, p values and the quiet-share interval included). It found the
   commit order (plan text unchanged since `99c5a28`, one score output), privacy, design and every
   reported number consistent with the plan and the JSON. It found two minor wording errors, both fixed
   after that head: the chihuahua and shiba inu pair is the top confusion by rate, not by count, under
