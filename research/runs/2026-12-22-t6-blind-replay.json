@@ -1,5 +1,5 @@
 {
- "run": "T-6 blind replay, eligibility only; scoring blocked by the training guard, nothing fitted or scored",
+ "run": "T-6 blind replay, frozen plan scored once",
  "source": "S01 DogSpeak, revision 34c9047dcff6744700ce772d6acb313884ba8b14, CC BY-NC-SA 4.0",
  "counts": {
   "candidates": 3344,
@@ -58,5 +58,179 @@
   ]
  },
  "matches_plan": true,
- "features_per_clip": 41
+ "features_per_clip": 41,
+ "scores": {
+  "random_split": {
+   "mean": 0.4948895750940026,
+   "sd": 0.002790597273689266,
+   "min": 0.4880659930085752,
+   "max": 0.49918050252063145,
+   "interval": [
+    0.45692049859957695,
+    0.5318714991391342
+   ],
+   "per_class": {
+    "f1": {
+     "chihuahua": 0.4669,
+     "german shepherd": 0.4941,
+     "husky": 0.5444,
+     "pitbull": 0.4762,
+     "shiba inu": 0.4929
+    },
+    "support_clips_per_draw": {
+     "chihuahua": 400,
+     "german shepherd": 520,
+     "husky": 480,
+     "pitbull": 500,
+     "shiba inu": 620
+    },
+    "confusion_rows_true_cols_predicted_summed_over_draws": [
+     [
+      4283,
+      763,
+      548,
+      596,
+      1810
+     ],
+     [
+      1054,
+      4874,
+      1386,
+      1633,
+      1453
+     ],
+     [
+      829,
+      1000,
+      5265,
+      1489,
+      1017
+     ],
+     [
+      1113,
+      1789,
+      1279,
+      4708,
+      1111
+     ],
+     [
+      3066,
+      904,
+      1264,
+      1348,
+      5818
+     ]
+    ]
+   }
+  },
+  "dog_held_out": {
+   "mean": 0.43240075708084175,
+   "sd": 0.007137813280222248,
+   "min": 0.4152194618829381,
+   "max": 0.44566403602741944,
+   "interval": [
+    0.3950098950563496,
+    0.46856949606378
+   ],
+   "per_class": {
+    "f1": {
+     "chihuahua": 0.3924,
+     "german shepherd": 0.4231,
+     "husky": 0.4913,
+     "pitbull": 0.4053,
+     "shiba inu": 0.4499
+    },
+    "support_clips_per_draw": {
+     "chihuahua": 400,
+     "german shepherd": 520,
+     "husky": 480,
+     "pitbull": 500,
+     "shiba inu": 620
+    },
+    "confusion_rows_true_cols_predicted_summed_over_draws": [
+     [
+      3530,
+      1072,
+      622,
+      682,
+      2094
+     ],
+     [
+      1167,
+      4237,
+      1476,
+      1954,
+      1566
+     ],
+     [
+      867,
+      1219,
+      4773,
+      1693,
+      1048
+     ],
+     [
+      1154,
+      2054,
+      1600,
+      4000,
+      1192
+     ],
+     [
+      3273,
+      1046,
+      1361,
+      1408,
+      5312
+     ]
+    ]
+   }
+  },
+  "gap": {
+   "mean": 0.06248881801316085,
+   "sd": 0.008425892593291011,
+   "min": 0.046983624432429594,
+   "max": 0.08252954793105005,
+   "interval": [
+    0.051785423314232866,
+    0.0758339044444163
+   ],
+   "draws_above_0": 20
+  },
+  "shuffled_label_control": {
+   "permutations": 100,
+   "chance_mean_shuffled_held_out": 0.19739820011037373,
+   "mean_shuffled_random": 0.29621058236594844,
+   "shuffled_held_out_range": [
+    0.1656876124674522,
+    0.23664301830616202
+   ],
+   "held_out_p": 0.009900990099009901,
+   "kept_share": 0.3321520910009993,
+   "kept_share_at_least_half": false
+  },
+  "t6_rule_verdict": "supported",
+  "transfers_to_unheard_dogs_p_below_0_05": true,
+  "agreement_with_t6": "reproduced",
+  "t6_published": {
+   "verdict": "supported",
+   "random": 0.499,
+   "held_out": 0.431,
+   "gap": 0.068,
+   "gap_interval": [
+    0.056,
+    0.082
+   ],
+   "held_out_p": 0.005,
+   "kept": 0.33
+  }
+ },
+ "fits": {
+  "total": 20200,
+  "hit_max_iter": 0,
+  "permutations_moving_some_dog": 100,
+  "cpu_seconds": 567.0,
+  "wall_seconds": 667.1,
+  "processes": 2
+ }
 }
