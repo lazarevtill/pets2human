@@ -4,7 +4,8 @@
   harness committed in `ec634ca`, scored once)
 - Species and scope: dogs; DogSpeak only; breed is dataset metadata, not situation, meaning or intent
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
-  (Opus 5.5) acts as data steward and analyst; checker pending
+  (Opus 5.5) acts as data steward and analyst; a second Claude agent checked the result, not blind
+  (see [Handoffs](#handoffs-and-track-record))
 - Repository commit, runtime version, date, command: plan written on `49cad9a` (main), 2026-12-22,
   Python 3.13 with [T-6's pinned packages](../../experiments/dogspeak_requirements.txt). Scored on
   `ec634ca`: `python -m experiments.t6_recording_descriptors DIR` (see [Reproduce](#reproduce))
@@ -163,8 +164,9 @@ either (p = 0.060).
 | B minus A | 0.221 | 0.184 to 0.258 |
 
 Eleven of 200 shuffles scored at least as high as arm A, and ten as high as arm C. Chance for arm A
-(0.188) is below 0.2 because a level-only model with meaningless labels puts most clips into a few
-classes. T-6's published chance for arm B is 0.200.
+(0.188) is below 0.2. A likely explanation, not tested here, is that a level-only model given
+meaningless labels puts most clips into a few classes; the run did not record the shuffles'
+confusions. T-6's published chance for arm B is 0.200.
 
 **Also reported (planned; none can change the verdict)**
 
@@ -214,12 +216,14 @@ replay gate checked against T-6.
 
 On these 126 DogSpeak dogs, six numbers describing level, peak, crest factor, clipping, DC offset and
 dynamic range of the released clips recover at most about 18% of T-6's held-out breed score above
-chance, and were not shown to beat shuffled labels at all. Simple gain, loudness or clipping habits of
-the channels therefore do not explain most of the breed signal T-6 found with cepstral features.
+chance, and were not shown to beat shuffled labels at all. For the one frozen linear model, on clips
+the authors had already denoised and trimmed, simple gain, loudness or clipping habits of the
+channels therefore do not explain most of the breed signal T-6 found with cepstral features.
 
 **Remaining confounds and limits**
 
-- This rules out a level-and-gain shortcut, not a channel shortcut. A microphone's or platform's
+- This argues against a level-and-gain shortcut for this linear model on the released clips. It does
+  not rule out a channel shortcut. A microphone's or platform's
   spectral colouring lives in the cepstra, not in these numbers, and remains as T-6 left it.
 - The authors denoised every clip with AudioSep and cut it with a bark detector. Level, clipping and DC
   offset describe that output, which may have removed level differences that the original videos had.
@@ -233,9 +237,11 @@ the channels therefore do not explain most of the breed signal T-6 found with ce
 - Same clips as T-6, so a reanalysis, not new dogs. Breed is metadata; nothing here concerns
   situation, meaning or feeling.
 
-**What it means for the translator goal.** A model that hears dogs it has never heard cannot get most
-of its breed cue from how loud or how clipped a recording is. That makes level normalization a minor
-concern for this kind of cue. It does not show that the cue is in the dog's voice.
+**What it means for the translator goal.** On dogs it has never heard, a linear model on these six
+numbers gets little of T-6's breed cue from how loud or how clipped the released clips are. That level
+normalization is a minor concern for this kind of cue is a hypothesis, not a conclusion: no
+level-normalized refit of arm B was run, a nonlinear model might find more, and the clips were
+already denoised. It does not show that the cue is in the dog's voice.
 
 **One next discriminating test.** Repeat arm B on the same folds with each clip's mean cepstrum
 removed, keeping only the 20 cepstral SDs and log duration. A fixed microphone or platform colouring
@@ -280,14 +286,28 @@ from the video owners. The authors were not asked. No other external material wa
   [PR #6](https://github.com/lazarevtill/pets2human/pull/6); plan commit `36df63e`, harness `ec634ca`;
   [PR #49](https://github.com/lazarevtill/pets2human/pull/49).
 - Track owner / data steward / analyst / checker: @lazarevtill owner; Claude Code (Opus 5.5) for
-  @lazarevtill as data steward and analyst (one agent in both roles); checker pending.
+  @lazarevtill as data steward and analyst (one agent in both roles). Checker: a second Claude agent
+  (Opus 5.5) checked head `31c842b` on 2026-12-22. It was not blind (it read the PR) and passed the
+  result with minor issues.
 - Output from each role and unresolved responsibility: steward: source terms, input digest and
-  eligibility counts; analyst: harness, synthetic tests, one scoring run, aggregate JSON, self-check.
-  Unresolved: an independent checker's replay; no human has checked the audio or the code.
+  eligibility counts; analyst: harness, synthetic tests, one scoring run, aggregate JSON, self-check;
+  checker: the replay below. Unresolved: an independent reimplementation; no human has checked the
+  audio or the code.
 - Independent replay or self-check; separate fresh-data replication if any: the replay gate reproduced
-  T-6's arm exactly, and the descriptor self-check above was written by the same agent. No
-  independent replay and no fresh-data replication.
+  T-6's arm exactly, and the descriptor self-check above was written by the analyst. The checker reran
+  the scoring harness from a clean checkout of `31c842b` on the local DogSpeak folder; the output was
+  byte-identical to the committed JSON (same SHA-256). It reran the self-check script (every quoted
+  number matched), compared arm B with T-6's run record cell for cell, checked every number in this
+  record, the PR, LOG and DISCOVERY_REVIEWS against the JSON, confirmed that the plan section was not
+  edited after scoring and that the verdict follows the frozen rule, checked the diff for private
+  data, and ran the tests and link checker. This is a replay of the same code on the same data, not
+  an independent reimplementation. No fresh-data replication.
+- Cleanup after the check (2026-12-22, wording only; no score, rule or plan text changed): the
+  translator-goal paragraph and the conclusion now say "one linear model on the released, denoised
+  clips" and present level normalization as a hypothesis; the explanation of arm A's chance below 0.2
+  is marked untested; the PR title, PR body, LOG and DISCOVERY_REVIEWS rows carry the same scope
+  qualifiers, and the title says "above chance".
 - Links to contribution log, source-use row and proposed discovery impact: [log](../../LOG.md),
   [sources](../../SOURCES.md), [discovery review](../../DISCOVERY_REVIEWS.md). Proposed discovery
-  impact: none; it qualifies T-6's confound list (level and gain are unlikely to explain its breed
-  score).
+  impact: none; it qualifies T-6's confound list (for one linear model on the released clips, level
+  and gain are unlikely to explain its breed score).
