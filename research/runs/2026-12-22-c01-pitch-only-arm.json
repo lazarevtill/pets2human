@@ -1,0 +1,284 @@
+{
+ "admitted": 439,
+ "dropped_miscoded_duplicates": 1,
+ "label_order": [
+  "B",
+  "F",
+  "I"
+ ],
+ "class_support": {
+  "B": 127,
+  "F": 92,
+  "I": 220
+ },
+ "blocks": 101,
+ "unvoiced_clips": 1,
+ "verdict": "inconclusive",
+ "prior": {
+  "majority_macro_f1": 0.2226,
+  "proportional_guess_macro_f1": 0.3247,
+  "reference": 0.3247
+ },
+ "primary": {
+  "clips": 439,
+  "households": 11,
+  "pitch_macro_f1": 0.3518,
+  "pitch_ci95": [
+   0.2669,
+   0.3987
+  ],
+  "handles_macro_f1": 0.3942,
+  "handles_ci95": [
+   0.3159,
+   0.5079
+  ],
+  "delta": -0.0424,
+  "delta_ci95": [
+   -0.1757,
+   0.0304
+  ]
+ },
+ "pitch": {
+  "accuracy": 0.4055,
+  "per_class_f1": {
+   "B": 0.0808,
+   "F": 0.4426,
+   "I": 0.5321
+  },
+  "confusion_actual_rows_predicted_columns": [
+   [
+    8,
+    49,
+    70
+   ],
+   [
+    8,
+    54,
+    30
+   ],
+   [
+    55,
+    49,
+    116
+   ]
+  ]
+ },
+ "handles": {
+  "accuracy": 0.4146,
+  "per_class_f1": {
+   "B": 0.4678,
+   "F": 0.2407,
+   "I": 0.4741
+  },
+  "confusion_actual_rows_predicted_columns": [
+   [
+    69,
+    29,
+    29
+   ],
+   [
+    35,
+    26,
+    31
+   ],
+   [
+    64,
+    69,
+    87
+   ]
+  ]
+ },
+ "households": [
+  {
+   "id": "H01",
+   "support": {
+    "B": 57,
+    "F": 39,
+    "I": 91
+   },
+   "pitch_correct": 69,
+   "handles_correct": 58
+  },
+  {
+   "id": "H02",
+   "support": {
+    "B": 26,
+    "F": 2,
+    "I": 26
+   },
+   "pitch_correct": 18,
+   "handles_correct": 20
+  },
+  {
+   "id": "H03",
+   "support": {
+    "B": 0,
+    "F": 3,
+    "I": 45
+   },
+   "pitch_correct": 26,
+   "handles_correct": 35
+  },
+  {
+   "id": "H04",
+   "support": {
+    "B": 10,
+    "F": 11,
+    "I": 10
+   },
+   "pitch_correct": 15,
+   "handles_correct": 16
+  },
+  {
+   "id": "H05",
+   "support": {
+    "B": 10,
+    "F": 14,
+    "I": 3
+   },
+   "pitch_correct": 4,
+   "handles_correct": 11
+  },
+  {
+   "id": "H06",
+   "support": {
+    "B": 4,
+    "F": 8,
+    "I": 15
+   },
+   "pitch_correct": 13,
+   "handles_correct": 6
+  },
+  {
+   "id": "H07",
+   "support": {
+    "B": 11,
+    "F": 10,
+    "I": 0
+   },
+   "pitch_correct": 8,
+   "handles_correct": 9
+  },
+  {
+   "id": "H08",
+   "support": {
+    "B": 0,
+    "F": 0,
+    "I": 20
+   },
+   "pitch_correct": 17,
+   "handles_correct": 14
+  },
+  {
+   "id": "H09",
+   "support": {
+    "B": 4,
+    "F": 4,
+    "I": 6
+   },
+   "pitch_correct": 7,
+   "handles_correct": 5
+  },
+  {
+   "id": "H10",
+   "support": {
+    "B": 3,
+    "F": 1,
+    "I": 1
+   },
+   "pitch_correct": 1,
+   "handles_correct": 4
+  },
+  {
+   "id": "H11",
+   "support": {
+    "B": 2,
+    "F": 0,
+    "I": 3
+   },
+   "pitch_correct": 0,
+   "handles_correct": 4
+  }
+ ],
+ "secondary": {
+  "block_permutation_pitch": {
+   "permutations": 1000,
+   "null_mean": 0.3151,
+   "p": 0.2478
+  },
+  "each_cats_mean_removed": {
+   "clips": 439,
+   "households": 11,
+   "pitch_macro_f1": 0.3504,
+   "pitch_ci95": [
+    0.3173,
+    0.4148
+   ],
+   "handles_macro_f1": 0.4067,
+   "handles_ci95": [
+    0.3349,
+    0.5031
+   ],
+   "delta": -0.0563,
+   "delta_ci95": [
+    -0.1242,
+    0.037
+   ]
+  },
+  "voicing_by_situation": {
+   "B": {
+    "clips": 127,
+    "unvoiced_clips": 1,
+    "mean_voiced_frame_share": 0.7218
+   },
+   "F": {
+    "clips": 92,
+    "unvoiced_clips": 0,
+    "mean_voiced_frame_share": 0.7939
+   },
+   "I": {
+    "clips": 220,
+    "unvoiced_clips": 0,
+    "mean_voiced_frame_share": 0.8504
+   }
+  },
+  "pitch_without_duration": {
+   "clips": 439,
+   "households": 11,
+   "pitch_macro_f1": 0.3127,
+   "pitch_ci95": [
+    0.1923,
+    0.3675
+   ],
+   "handles_macro_f1": 0.3942,
+   "handles_ci95": [
+    0.3159,
+    0.5079
+   ],
+   "delta": -0.0815,
+   "delta_ci95": [
+    -0.2955,
+    0.0387
+   ]
+  },
+  "duration_only": {
+   "clips": 439,
+   "households": 11,
+   "pitch_macro_f1": 0.414,
+   "pitch_ci95": [
+    0.3421,
+    0.5342
+   ],
+   "handles_macro_f1": 0.3942,
+   "handles_ci95": [
+    0.3159,
+    0.5079
+   ],
+   "delta": 0.0198,
+   "delta_ci95": [
+    -0.0451,
+    0.0771
+   ]
+  }
+ }
+}
