@@ -1,17 +1,17 @@
 # Run: does a random event split overstate play-sound classification on dogs from held-out dates?
 
-- Status: **blocked before scoring** (plan frozen in `c51211a`; no harness code committed,
-  no audio read and no model fitted by this run; see [Blocker](#blocker-2026-12-22)). A
-  payload-free recount script was added after the check; see
-  [Notes after the check](#notes-after-the-independent-check-2026-12-22)
+- Status: **H2 supported here, at the margin**: scored once on 2026-12-22 at commit `c85b75b`
+  after a [delay at the training guard](#scoring-delay-note-2026-12-22); the gap clears the
+  frozen 0.05 bar by about 0.001. See [Results](#results-2026-12-22). Plan frozen in `c51211a` and
+  unchanged
 - Species and scope: dogs; S02 Dog play pant only; reviewed sound-type labels during
   dog–human social play in one laboratory
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
   (Opus 5.5) acts as track owner, data steward and analyst; checker pending
-- Repository commit, runtime version, date, command: plan commit `c51211a`; Python 3.13, numpy
-  2.3.5, scipy 1.16.3, scikit-learn 1.7.2; 2026-12-22;
-  `python -I experiments/s02_split_inflation.py DATA_DIR` (not yet written; see
-  [Blocker](#blocker-2026-12-22)). Support recount: `python -I experiments/s02_event_counts.py DATA_DIR`
+- Repository commit, runtime version, date, command: plan commit `c51211a`; harness and tests
+  committed in `c85b75b` before scoring; Python 3.13.13, numpy 2.3.5, scipy 1.16.3, scikit-learn
+  1.7.2; scored 2026-12-22 with `python -I experiments/s02_split_inflation.py DATA_DIR`. Support
+  recount: `python -I experiments/s02_event_counts.py DATA_DIR`
 - Dataset source, pinned version and permitted use: S02, Zenodo
   [10.5281/zenodo.23806945](https://doi.org/10.5281/zenodo.23806945), release of 2026-10-30,
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), which allows analysis and
@@ -206,17 +206,185 @@ shorter than 0.3 s, 3 cardioid sessions and 0 windows past the end of a recordin
 plan once. The pattern of R, S and G separates bout or session adjacency (R > S ≈ G), dog, day
 or microphone shortcuts (R and S > G), and transfer (R ≈ G).
 
+## Scoring delay note, 2026-12-22
+
+Scoring was delayed because the local training guard refused the orchestrator's first override
+wording: the gate lines contained "without waiting", which the guard reads as not approved (see
+[Blocker](#blocker-2026-12-22)). That was a wording problem in the run's instructions, not in the
+plan. The plan text above is unchanged since `c51211a`. A second runner agent (Claude Code, Opus
+5.5) resumed the run on 2026-12-22 under a gate entry the guard accepted, which records the user's
+approval of fully automatic research for this batch. Before writing code it confirmed from the
+branch history that no harness, result file or score existed, and reran the support recount on
+the local files: same digests and counts (1,919 events, 30 sessions, 17 dogs, 11 dates, 0 windows
+past the end). It then wrote the harness and tests, committed them in `c85b75b` and scored once.
+
+Implementation choices the plan left open, all fixed in `c85b75b` before any score:
+
+- **Exploratory arm G5:** `GroupKFold(5)` over dates, so about 80% of events train, as in R and S.
+  It tests the training-size rival named [after the check](#notes-after-the-independent-check-2026-12-22)
+  and does not enter the verdict.
+- Dates are numbered 1–11 by descending event count (ties broken by the date, which is never
+  published); the date resample draws on that numbering.
+- Pooled macro-F1 is the mean of the four per-class F1 values of the summed confusion table
+  (C01's `macro_f1`). The verdict is taken on unrounded values.
+- Run as `python -I` (which leaves the repository off the import path), the script adds the
+  repository root itself, to reuse C01's `summary` and `macro_f1` unchanged.
+
+## Results, 2026-12-22
+
+**On these play sessions, a random event split overstated 4-class sound-type macro-F1 by 0.051
+(95% date-resample interval 0.020 to 0.060) relative to holding out whole recording dates. By the
+frozen rule this is "H2 supported here", but only just: the gap clears the 0.05 bar by about
+0.001, and the interval reaches down to 0.020.** Most of the gap already appeared when whole
+sessions were held out. That points to neighbouring events of the same session, not to dog or day
+shortcuts.
+
+Scored once at commit `c85b75b` in 1 min 40 s, one process. Output
+[`2026-12-22-s02-event-split-inflation.json`](2026-12-22-s02-event-split-inflation.json), SHA-256
+`b9a6d00688e391a2e23880960741b44681d66c9534955c84829849462268cc7b`. 1,919 events (Pant 1,294,
+Growl 198, Grunt 163, Other 264), 30 sessions, 11 dates; no window ran past the end of its
+recording. SciPy warned that it skipped a non-audio WAV chunk it did not recognise; the sample data
+were read.
+
+| Arm | Pooled macro-F1 (95% interval) | Accuracy | Training share per fold |
+| --- | --- | --- | --- |
+| R, random events (mean of 10 seeds; seeds 0.531–0.547) | 0.537 (0.472–0.565) | 0.592 | 0.80 |
+| S, sessions held out | 0.498 (0.428–0.535) | 0.557 | 0.80 |
+| G, dates held out | 0.486 (0.440–0.516) | 0.556 | 0.91 |
+| G5, dates held out in 5 folds (exploratory) | 0.485 (0.435–0.513) | 0.551 | 0.80 |
+| Label prior for G (mean of 1,000 draws) | 0.240 | | |
+
+| Difference | Value (95% interval) |
+| --- | --- |
+| **R − G, primary** | **0.051 (0.020 to 0.060)** |
+| R − S | 0.040 (0.020 to 0.063) |
+| S − G | 0.011 (−0.020 to 0.029) |
+| R − G5 (exploratory) | 0.053 (0.028 to 0.062) |
+| G5 − G (exploratory) | −0.002 (−0.009 to 0.002) |
+
+Each R seed minus G gives 0.044 to 0.061, so with the least favourable seed the gap would sit
+below 0.05.
+
+**Which explanation?** The pattern is R > S ≈ G, the row "neighbouring events of the same bout or
+session share sound". S − G's interval includes 0 but reaches 0.029, so a small dog, day or
+microphone effect is not excluded; it is not needed for most of the gap. In R, 88.2% of test events
+(87.7–88.6% over seeds) had a training event from the same session within 5 s, and 69.2%
+(68.0–71.1%) had one of the same type.
+
+**Training size, the rival named before scoring, does not explain the gap.** Exploratory: the
+5-fold date split, training on 80% like R, scored 0.002 below G (−0.009 to 0.002), and R − G5 was
+0.053 (0.028 to 0.062).
+
+**Per class** (F1; R averaged over seeds). Exploratory reading: the random split helped the rare
+types most.
+
+| Type | R | S | G | R − G |
+| --- | --- | --- | --- | --- |
+| Pant | 0.694 | 0.668 | 0.677 | 0.017 |
+| Growl | 0.652 | 0.608 | 0.566 | 0.086 |
+| Grunt | 0.422 | 0.371 | 0.352 | 0.070 |
+| Other | 0.381 | 0.345 | 0.352 | 0.030 |
+
+Dates held out, confusion (actual rows, predicted columns; R summed over seeds and S are in the
+JSON):
+
+| | Pant | Growl | Grunt | Other |
+| --- | --- | --- | --- | --- |
+| Pant | 722 | 57 | 138 | 377 |
+| Growl | 11 | 120 | 66 | 1 |
+| Grunt | 22 | 38 | 84 | 19 |
+| Other | 85 | 11 | 27 | 141 |
+
+Sound types did transfer to unheard dates: G's 0.486 is about twice the label prior of 0.240.
+Pant and Other are often confused with each other, and Grunt with Growl.
+
+**Per date** (numbered by event count; exploratory reading of the planned table). R's mean correct
+count minus G's, dates 1 to 11: +31.9, +10.8, +17.5, +9.9, +0.3, −4.9, +3.7, +1.2, +0.4, −1.3,
++0.2; 69.7 events in total. Dates 1 and 3 (656 of 1,919 events) carry 49.4 of them. The gap is
+therefore uneven across dates, which may be why resamples mostly gave smaller gaps than the full
+data and the point estimate sits near the top of its interval.
+
+**Synthetic validation, not evidence about dogs.** `tests/test_s02_split_inflation.py` checks the
+decision rule, the sample-format scaling, the window drop, the leakage share and two invented data
+sets: with one type per session and session-specific features R − G exceeds 0.3; with type-specific
+features and no session cue |R − G| < 0.05 and the verdict is a counterexample.
+
+**Conclusion, no stronger than the evidence.** In one laboratory's play recordings, with C01's
+cepstral summary and a linear classifier, scoring sound types on randomly split events overstated
+performance on dogs from an unheard date by about 0.05 macro-F1 (0.02 to 0.06), about a tenth of
+the held-out score, most of it from the same session. S02 or similar sound-type scores from random
+event splits need a session- or date-held-out check before they are believed. [PR #6](https://github.com/lazarevtill/pets2human/pull/6)
+found a gap of 0.068 (0.056 to 0.082) for DogSpeak breed labels with dogs held out; the source,
+label and held-out unit differ, so neither result replicates the other. Nothing here concerns what
+the sounds mean to a dog.
+
+## Limits, after scoring
+
+- The size criterion is met only at the point estimate: 0.0509 against 0.05, and most of the
+  interval lies below 0.05. Read it as a small inflation of about 0.02 to 0.06, not as "at least
+  0.05".
+- The interval resamples dates with predictions fixed and ignores refitting variation. It is a
+  percentile interval whose point estimate sits near the upper end; its shape was not summarised
+  further, which would need a rerun.
+- Eleven dates, two of which carry most of the gap; one laboratory; young dogs. One feature set and
+  a linear classifier; in #6 a more flexible model gained more from random splits.
+- Annotators were assigned per session, so the within-session gain could be annotation convention
+  as well as sound. Pant labels mostly mark whole bouts and the 0.3 s window sees only their start.
+- Labels are acoustic event types, not situations, intent or translation.
+
+**One next discriminating test.** Split the R − S gain into bout adjacency and session-level cues
+(room, microphone placement, annotator). Freeze a random event split that drops from training every
+same-session event within 5 s of a test event, with training size matched to R by random removal,
+on the same features and classifier. If adjacency drives the gap, it should fall to about S
+(0.498); if session-level cues drive it, it should stay near R (0.537).
+
+**Reproduce.** DATA_DIR holds S02 files 03, 04 and 05 under those short names; both scripts check
+the pinned digests first.
+
+```
+python -I experiments/s02_event_counts.py DATA_DIR
+python -I experiments/s02_split_inflation.py DATA_DIR > research/runs/2026-12-22-s02-event-split-inflation.json
+python -m unittest tests.test_s02_split_inflation tests.test_s02_event_counts
+```
+
+About 2 minutes in one process on a laptop. Runtime as in the header.
+
+## Sources and permission
+
+S02, "Dog play pant: An annotated dataset of dog vocalizations during dog-human social play", by
+Laura V. Cuaya, Paula Pérez-Fraga, Raúl Hernández-Pérez, Louisa Pillwax, Ines Waldecker, Csenge
+Reisinger, Tamás Faragó, Sasha Winkler, Ludwig Huber and Claus Lamm, collected at the BARKS Lab,
+Eötvös Loránd University; annotation by Louisa Pillwax, Csenge Reisinger and Liene Kruskopa,
+review by Paula Pérez-Fraga. [Zenodo 10.5281/zenodo.23806945](https://doi.org/10.5281/zenodo.23806945),
+2026-10-30 release, [dataset paper](https://www.nature.com/articles/s41597-026-09095-x), terms
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ([credit](../../SOURCES.md#s02-dog-play-pant)).
+Subset: files 03 (recordings), 04 (only the reviewed second-layer tables, `calls` tier, four types)
+and 05 (metadata), checked against the SHA-256 and MD5 digests above. Actions, local and
+non-commercial: 30 WAVs read from the archive without extracting, channels averaged, rescaled and
+resampled to 16 kHz, 1,919 windows of 0.3 s reduced to 26 numbers each, 71 logistic regressions
+fitted (50 R, 5 S, 11 G, 5 G5) and predictions summarised as counts. CC BY 4.0 permits this
+analysis and adaptation with credit and a notice of changes; the readme reports caregiver consent
+for sharing and reuse. Published: code, synthetic tests, and aggregate counts, scores and intervals
+derived from the source (a change: summaries, not source material); dates appear only as numbers
+1–11 ordered by event count. Not published: audio, features, predictions, models, file names, dog
+codes, names or dates; the source files are not redistributed and keep their own license. Not
+used: first-pass annotations, video and other files. No other external input. No gap is known for
+this use.
+
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: T-6, parent
-  [PR #6](https://github.com/lazarevtill/pets2human/pull/6); plan commit `c51211a`;
-  draft [PR #43](https://github.com/lazarevtill/pets2human/pull/43)
-- Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill
-  as owner, data steward and analyst; a second Claude agent as checker
+  [PR #6](https://github.com/lazarevtill/pets2human/pull/6); plan commit `c51211a`; harness and
+  tests `c85b75b`, committed before scoring; [PR #43](https://github.com/lazarevtill/pets2human/pull/43)
+- Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill as
+  owner, data steward and analyst (one runner agent froze the plan; a second runner agent resumed
+  and scored it on 2026-12-22); checker for the scored result pending. A second Claude agent
+  checked the plan at `f75a670`
 - Output from each role and unresolved responsibility: data steward checked digests, archive
-  members, label counts and terms; analyst stopped at the training guard before writing the
-  harness. Unresolved: the gate entry above, then harness, tests and one scoring run
-- Checker: a second Claude agent checked head `f75a670` on 2026-12-22. It was not blind: it had
+  members, label counts and terms before the plan and again on resuming; analyst wrote the harness
+  and synthetic tests, committed them before scoring and scored once. Unresolved: an independent
+  check of the scored result
+- Plan checker: a second Claude agent checked head `f75a670` on 2026-12-22. It was not blind: it had
   this record and the PR. It confirmed that `c51211a` holds only the plan and that the plan lines
   are byte-identical in `f75a670`, with no code or result commits. It found no private identifier
   in the diff or PR body. It confirmed that each dog has a single date, that the classifier and
@@ -229,8 +397,9 @@ or microphone shortcuts (R and S > G), and transfer (R ≈ G).
   next commit added the three rows, the recount script and its test, the
   [notes above](#notes-after-the-independent-check-2026-12-22) and the header fix. No audio was
   read and nothing was fitted or scored
-- Independent replay or self-check: the checker's recount above; nothing was scored
+- Independent replay or self-check: none yet for the scored result; synthetic tests only. No
+  fresh-data replication
 - Links to contribution log, source-use row and proposed discovery impact:
   [LOG](../../LOG.md#contributions), [source use](../../SOURCES.md#use-log) and
-  [discovery review](../../DISCOVERY_REVIEWS.md) rows for PR #43; no discovery changed while
-  blocked
+  [discovery review](../../DISCOVERY_REVIEWS.md) rows for PR #43; proposed impact: no new finding
+  about dogs; supports protocol H2 for event types, at the margin
