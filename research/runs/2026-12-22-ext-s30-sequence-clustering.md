@@ -155,7 +155,7 @@ python -m experiments.s30_sequence_clustering SUPPLEMENT_DIR
 
 ## Results
 
-Not yet scored.
+Not yet scored. Simulated power and controls 1 and 2 were committed first, before any outcome was read: [power output](2026-12-22-ext-s30-sequence-clustering-power.json).
 
 ## Handoffs and track record
 
