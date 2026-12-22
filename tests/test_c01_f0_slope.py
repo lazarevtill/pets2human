@@ -92,7 +92,9 @@ class SyntheticTest(unittest.TestCase):
         self.assertLess(abs(out["noise_control_F_minus_pseudo_I_octaves"]["estimate"]), .01)
         self.assertAlmostEqual(out["secondary"]["f0_change_B_minus_I_octaves"]["estimate"], span / 2, delta=.03)
         self.assertAlmostEqual(out["secondary"]["log_duration_I_minus_F"]["estimate"], 0, places=9)
-        self.assertEqual(out["situations_among_F_and_I_cats"]["F"]["usable_f0_change"], 18)
+        food = out["situations_among_F_and_I_cats"]["F"]
+        self.assertEqual((food["usable_f0_change"], food["homes_with_usable_f0_change"]), (18, 6))
+        self.assertAlmostEqual(food["f0_change_home_mean"], span / 2, delta=.02)
 
 
 if __name__ == "__main__":

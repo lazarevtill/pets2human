@@ -108,17 +108,29 @@ def pseudo_isolation(clips):
     return out
 
 
+def home_mean(clips):
+    """Mean over homes of the mean over cats of the clip values (frozen also-reported item 4)."""
+    cats, homes = {}, {}
+    for c in clips:
+        cats.setdefault((c["home"], c["cat"]), []).append(c["change"])
+    for (home, _), v in sorted(cats.items()):
+        homes.setdefault(home, []).append(np.mean(v))
+    return (np.mean([np.mean(v) for v in homes.values()]) if homes else None), len(homes)
+
+
 def situation_table(clips):
     out = {}
     for s in "BFI":
         group = [c for c in clips if c["situation"] == s]
         kept = [c for c in group if c["kept"]]
         usable = [c["change"] for c in kept if not np.isnan(c["change"])]
+        mean, homes = home_mean([c for c in kept if not np.isnan(c["change"])])
         out[s] = {"clips": len(group), "pass_20db": sum(bool(c["gap"] >= GAP_DB) for c in group),
                   "pass_20db_and_voicing": len(kept), "usable_f0_change": len(usable),
                   "mean_voiced_fraction": np.mean([c["voiced"] for c in group]) if group else None,
                   "f0_change_clip_mean": np.mean(usable) if usable else None,
-                  "f0_change_clip_median": np.median(usable) if usable else None}
+                  "f0_change_clip_median": np.median(usable) if usable else None,
+                  "f0_change_home_mean": mean, "homes_with_usable_f0_change": homes}
     return out
 
 
