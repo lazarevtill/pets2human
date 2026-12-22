@@ -1,0 +1,156 @@
+{
+ "plan": "research/runs/2026-12-22-ext-inat-background-recorder.md",
+ "seed": 20261222,
+ "admitted": {
+  "files": 419,
+  "exact_duplicates_dropped": 4,
+  "undecodable": 2,
+  "near_copies_dropped": 43,
+  "scored_observer_recordings": 181,
+  "metric_recordings": 189
+ },
+ "background_seconds_per_scored_recording_p10_p50_p90": [
+  0.28,
+  2.3,
+  7.56
+ ],
+ "metric_recordings": {
+  "background": 75,
+  "vocal": 83
+ },
+ "background_arm": {
+  "recordings": 93,
+  "blocks": 72,
+  "observers": 19
+ },
+ "primary_background": {
+  "estimable": true,
+  "observers": 19,
+  "observer_pairs": 171,
+  "matches": 12103,
+  "estimate": 0.7714,
+  "p": 0.0001,
+  "ci95": [
+   0.6485,
+   0.8925
+  ]
+ },
+ "verdict": "supported within scope",
+ "checks": {
+  "discordant_dates": {
+   "estimable": true,
+   "observers": 16,
+   "observer_pairs": 61,
+   "matches": 2942,
+   "estimate": 0.7851,
+   "p": 0.0001,
+   "ci95": [
+    0.6375,
+    0.9117
+   ]
+  },
+  "same_format": {
+   "estimable": true,
+   "observers": 15,
+   "observer_pairs": 18,
+   "matches": 929,
+   "estimate": 0.877,
+   "p": 0.0002,
+   "ci95": [
+    0.6667,
+    1.0
+   ]
+  },
+  "vocal_vs_background_same_blocks": {
+   "background": {
+    "estimable": true,
+    "observers": 9,
+    "observer_pairs": 36,
+    "matches": 1347,
+    "estimate": 0.6948,
+    "p": 0.0386,
+    "ci95": [
+     0.4985,
+     0.8654
+    ]
+   },
+   "vocal": {
+    "estimable": true,
+    "observers": 9,
+    "observer_pairs": 36,
+    "matches": 1347,
+    "estimate": 0.7525,
+    "p": 0.0094,
+    "ci95": [
+     0.495,
+     0.925
+    ]
+   },
+   "vocal_minus_background": {
+    "estimate": 0.0576,
+    "ci95": [
+     -0.221,
+     0.2857
+    ]
+   }
+  },
+  "cosine_auc": {
+   "observers": 19,
+   "estimate": 0.7196,
+   "ci95_approximate": [
+    0.6176,
+    0.8134
+   ]
+  }
+ },
+ "date_gap_days_of_date_pairs_p10_p50_p90": [
+  26.4,
+  292.0,
+  845.8
+ ],
+ "formats_of_scored_recordings": [
+  [
+   "aac 44100",
+   34
+  ],
+  [
+   "mp3float 48000",
+   16
+  ],
+  [
+   "mp3float 44100",
+   15
+  ],
+  [
+   "pcm_s16le 44100",
+   9
+  ],
+  [
+   "pcm_s16le 48000",
+   6
+  ],
+  [
+   "pcm_f32le 44100",
+   5
+  ],
+  [
+   "pcm_s24le 44100",
+   2
+  ],
+  [
+   "pcm_s16le 192000",
+   2
+  ],
+  [
+   "aac 32000",
+   2
+  ],
+  [
+   "aac 48000",
+   2
+  ]
+ ],
+ "observers_with_mixed_formats": 6,
+ "harness_commit": "5b22a77",
+ "note": "As scored. The near-copy step had a float32 precision bug (fixed in 9f9aa08); see the corrected JSON."
+}

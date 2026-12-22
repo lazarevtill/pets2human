@@ -1,0 +1,187 @@
+{
+ "recordings": 30,
+ "clips_located": 149,
+ "loud_frame_share_median": 0.34212,
+ "eligibility": {
+  "frozen_0.5s_0.4s": {
+   "recordings": 9,
+   "clips": 40,
+   "cats": 7,
+   "homes": 5,
+   "recordings_per_home": [
+    1,
+    1,
+    1,
+    3,
+    3
+   ],
+   "gap_pieces": 57,
+   "situations": {
+    "B": 1,
+    "F": 2,
+    "I": 6
+   }
+  },
+  "sensitivity_0.25s_0.4s": {
+   "recordings": 11,
+   "clips": 52,
+   "cats": 7,
+   "homes": 5,
+   "recordings_per_home": [
+    1,
+    1,
+    3,
+    3,
+    3
+   ],
+   "gap_pieces": 99,
+   "situations": {
+    "B": 1,
+    "F": 2,
+    "I": 8
+   }
+  },
+  "editor_1s_0.8s": {
+   "recordings": 2,
+   "clips": 7,
+   "cats": 1,
+   "homes": 1,
+   "recordings_per_home": [
+    2
+   ],
+   "gap_pieces": 7,
+   "situations": {
+    "I": 2
+   }
+  }
+ },
+ "handle_copy_check": {
+  "all_located": {
+   "handles": 298,
+   "inside_recording": 287,
+   "copies_r_above_0.999": 163
+  },
+  "eligible": {
+   "handles": 80,
+   "inside_recording": 79,
+   "copies_r_above_0.999": 46
+  }
+ },
+ "primary_different_homes": {
+  "homes": 5,
+  "accuracy": 0.98476,
+  "ci95": [
+   0.93823,
+   1.0
+  ],
+  "leave_one_home_out_range": [
+   0.97695,
+   1.0
+  ],
+  "p": 5e-05,
+  "null_mean": 0.49911
+ },
+ "secondary_same_home": {
+  "homes": 2,
+  "accuracy": 0.8625,
+  "ci95": null,
+  "leave_one_home_out_range": null,
+  "p": 0.00125,
+  "null_mean": 0.49879
+ },
+ "level_handle_minus_gap_db": {
+  "estimate": 0.44716,
+  "ci95": [
+   -0.02262,
+   0.91695
+  ],
+  "leave_one_home_out_range": [
+   0.33408,
+   0.57711
+  ]
+ },
+ "homes": [
+  {
+   "id": "H1",
+   "recordings": 3,
+   "clips": 15,
+   "gap_pieces": 13,
+   "different_homes_accuracy": 0.98866,
+   "same_home_accuracy": 0.725
+  },
+  {
+   "id": "H2",
+   "recordings": 3,
+   "clips": 11,
+   "gap_pieces": 31,
+   "different_homes_accuracy": 0.9722,
+   "same_home_accuracy": 1.0
+  },
+  {
+   "id": "H3",
+   "recordings": 1,
+   "clips": 9,
+   "gap_pieces": 5,
+   "different_homes_accuracy": 0.97685,
+   "same_home_accuracy": null
+  },
+  {
+   "id": "H4",
+   "recordings": 1,
+   "clips": 3,
+   "gap_pieces": 3,
+   "different_homes_accuracy": 0.98611,
+   "same_home_accuracy": null
+  },
+  {
+   "id": "H5",
+   "recordings": 1,
+   "clips": 2,
+   "gap_pieces": 5,
+   "different_homes_accuracy": 1.0,
+   "same_home_accuracy": null
+  }
+ ],
+ "sensitivity_margin_0.25s": {
+  "different_homes": {
+   "homes": 5,
+   "accuracy": 0.9837,
+   "ci95": [
+    0.92622,
+    1.0
+   ],
+   "leave_one_home_out_range": [
+    0.96931,
+    0.99612
+   ],
+   "p": 5e-05,
+   "null_mean": 0.49983
+  },
+  "same_home": {
+   "homes": 3,
+   "accuracy": 0.8608,
+   "ci95": [
+    0.44483,
+    1.0
+   ],
+   "leave_one_home_out_range": [
+    0.7912,
+    0.9537
+   ],
+   "p": 0.00065,
+   "null_mean": 0.5003
+  },
+  "level_handle_minus_gap_db": {
+   "estimate": 0.59758,
+   "ci95": [
+    0.28523,
+    0.90994
+   ],
+   "leave_one_home_out_range": [
+    0.50987,
+    0.68295
+   ]
+  }
+ },
+ "verdict": "handles represent the recording background"
+}

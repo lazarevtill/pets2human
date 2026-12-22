@@ -310,7 +310,7 @@ asked for four wording fixes. None changes a test, a number or a verdict. The fr
    `b9b8802`) word for word, except #72's closing note about this PR. That adds the article
    licence (CC BY 4.0) and the credit to the second video coder, Jenna Yeisley, checked in the
    article's acknowledgements ([PMC13218337](https://pmc.ncbi.nlm.nih.gov/articles/PMC13218337)).
-   Whichever PR merges second keeps one S79 row. Both use-log rows stay.
+   This draft shares S79 with #72 and records its own use separately.
 
 **Rerun on 2026-12-22.** Archive SHA-1 and CSV SHA-256 values match. All 155 unit tests pass. The part B
 scoring output is byte-identical to the committed [JSON](2026-12-22-ext-cat-call-approach-homes.json)
