@@ -67,10 +67,20 @@ class GrowlListenerGrouping(unittest.TestCase):
         self.assertEqual(r["point"]["B"], 1.0)
         self.assertEqual(r["two_stage"]["A"]["lo"], 1.0)
         self.assertEqual(r["repeat"]["agreement"], 1.0)
-        self.assertEqual(g.verdicts(r)["primary"], "supported")
+        self.assertEqual(g.verdicts(r, guard_passed=True)["primary"], "supported")
+
+    def test_failed_calibration_guard_downgrades_only_positive_verdicts(self):
+        r = g.score(self.load(lambda lid, s, truth: truth), draws=200)
+        r["two_stage"]["B"]["lo"] = 0.4  # one negative verdict must stay negative
+        v = g.verdicts(r, guard_passed=False)
+        self.assertTrue(v["primary"].startswith("inconclusive"))
+        self.assertTrue(all(x.startswith("inconclusive") for x in v["per_situation"].values()))
+        self.assertEqual(v["secondary"], "falsifier met")
+        self.assertFalse(v["calibration_guard_passed"])
 
     def test_one_growl_blind_rule_for_all_listeners_scores_exactly_chance_in_every_draw(self):
-        # Exact only when every listener uses the same rule; listener-specific rules give 1/3 on average.
+        # Exact only when every listener uses the same rule; listener-specific rules give A = 1/3,
+        # B = 0.5 and D_c = 0 on average only.
         d = self.load(lambda lid, s, truth: "FG")
         rng = np.random.default_rng(0)
         m = g.metrics(d["Y"], d["ctx"], d["dog"], g.weights(rng, 300, 40), g.weights(rng, 300, 18))

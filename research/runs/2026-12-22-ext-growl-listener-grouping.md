@@ -3,7 +3,9 @@
 - Status: **supported within scope** for the overall claim; food guarding and play above chance,
   threat not; the two agonistic situations are **not shown apart** once dogs and listeners are
   resampled (falsifier met, borderline). Plan frozen in `cb422d4`, calibration committed in
-  `7f69179`, real answers scored once. Reanalysis of one study, not a new sample.
+  `7f69179`, real answers scored once. Reanalysis of one study, not a new sample. An independent
+  check of `4c8c786` reproduced every number; its fixes are listed under
+  [Changes after independent check](#changes-after-independent-check-2026-12-22).
 - Species and scope: dog growls, judged by human listeners. One published listening study, reanalyzed.
   No sounds are played or fetched. This is a check of how a published claim was counted, and a human
   baseline for any growl "translator". It is not evidence about what dogs mean.
@@ -23,8 +25,9 @@
   ID, age or gender, and no audio. Per-growl accuracy would be published only as sample codes a1–c8,
   which identify no person.
 - Documented basis: both figshare items state CC BY 4.0 (API read 2026-12-22, version 1 of each);
-  the article states CC BY 4.0. New source ID S77 (S68–S69 are already claimed by parallel PRs; the
-  maintainer may renumber at merge).
+  the article states CC BY 4.0. New source ID S166 (the plan said S77; renumbered after the
+  independent check because PR #64 also claims S77. See
+  [Changes after independent check](#changes-after-independent-check-2026-12-22)).
 - Labels and meaning: *context* is the recording situation named by the authors: "a dog guarding food
   from a conspecific (food guarding), when threatened by a stranger (threatening) and when playing
   tug-of-war with the owner (play)". *Answer* is a listener's forced choice among those three names.
@@ -241,7 +244,7 @@ either: the interval reaches 0.77. See the exploratory check below: this verdict
 
 | Check | Result |
 | --- | --- |
-| 2. Where the width comes from (A) | two-stage 0.517–0.748 (width 0.230); dogs only 0.565–0.699 (0.134); listeners only 0.561–0.709 (0.148); answers as independent, Wilson 0.571–0.692 (0.121). The grouped interval is 1.9 times the pooled one |
+| 2. Where the width comes from (A) | two-stage 0.517–0.748 (width 0.230); dogs only 0.565–0.699 (0.134); listeners only 0.561–0.709 (0.148); answers as independent, Wilson 0.571–0.692 (0.121), computed here (the paper printed only a binomial p). The grouped interval is 1.9 times the pooled one. The grouped interval is conservative (calibration above), so 1.9 is an upper bound on how much too narrow the pooled interval is |
 | 3. Leave one dog out | A 0.618 to 0.653 over 18 drops; B 0.597 to 0.649 over 12 drops; no drop crosses chance. No single dog carries either point estimate |
 | 4. Same dog, two situations | share answered "food guarding", its food-guarding growl minus its threat growl: dog 1 +0.06, dog 3 +0.57, dog 5 0.00, dog 6 +0.26. Three of four positive, one zero. Four dogs; no test |
 | 5. Outline's per-dog mean | 0.629, 0.469 to 0.781 (two-stage); description only |
@@ -251,14 +254,16 @@ either: the interval reaches 0.77. See the exploratory check below: this verdict
 **Correction to the plan text (no rule changed).** The plan says any growl-blind rule scores exactly
 1/3 on A. That is exact only when every listener uses the same rule, such as the planned baseline of
 always giving the most common answer. When the rule differs between listeners, 1/3 holds on average;
-the synthetic world N3 covers that case. Found by the unit test before scoring.
+the synthetic world N3 covers that case. Found by the unit test before scoring. The same holds for
+B (exactly 0.5) and D_c (exactly 0): exact for one shared rule, on average otherwise (added after the
+independent check).
 
 ### Exploratory, decided after seeing the results
 
 - *B with one factor resampled.* The outline proposed a dog-only bootstrap for B; the frozen plan
   resampled dogs and listeners. Dogs only: **0.529 to 0.715**. Listeners only: 0.521 to 0.719. Each
-  alone keeps the lower bound above 0.5; only both together reach 0.466. So the agonistic result
-  holds for these 40 listeners across these dogs, but not clearly for listeners in general. The
+  alone keeps the lower bound above 0.5; only both together reach 0.466. So no single factor
+  causes the miss: it appears only when dogs and listeners are resampled together. The
   frozen verdict stands. The calibration shows the grouped interval is conservative, so this is a
   borderline miss, not evidence of no separation. B itself was not calibrated.
 - *Pooled confusion* (rows: recording situation; columns: answer). Most errors are agonistic
@@ -281,7 +286,7 @@ point. This is human naming of recording situations, not dog intent or meaning.
 **Evidence strength.** Moderate for the overall claim: the grouped interval is calibrated on this
 design and conservative, and no single dog carries it, but it is one study's 24 recordings
 reanalyzed. Weak for the agonistic pair: the verdict sits at the boundary and depends on resampling
-listeners.
+dogs and listeners together.
 
 **Limits**
 
@@ -303,6 +308,42 @@ threat growl, does the two-way accuracy B stay above 0.5 within dogs, with dogs 
 resampled? Here only four dogs gave both (three positive, one zero). That design separates situation
 from caller; it needs new recordings or a dataset with that structure.
 
+## Changes after independent check (2026-12-22)
+
+An [independent check](https://github.com/lazarevtill/pets2human/pull/66#issuecomment-7937719488)
+of `4c8c786` reran all four commands and got a byte-identical JSON. Its own replay (other readers,
+its own bootstrap, another seed) matched every count and point estimate, and every interval within
+Monte Carlo error. It found no problem with the order of plan, calibration and scoring. It asked for
+four fixes. None changes a number or a verdict. The plan sections above are unchanged, except the
+source ID label.
+
+1. **Source ID collision.** PR #64 claimed S77 for another source two minutes before this plan. On
+   2026-12-22, S68, S69, S70, S75, S77, S79, S84, S88, S93 to S97, S120 and S121 were claimed by open
+   branches. The Faragó supplements are now **S166** (was S77) and Owen (2007) is **S167** (was S78), numbered after this
+   PR so that parallel PRs are unlikely to pick them. Neither was used on `main` or on any open
+   branch. The maintainer assigns the final numbers at merge.
+2. **Width ratio wording.** The discovery row said the paper's pooled test is "1.9 times too narrow".
+   The grouped interval is conservative (0.25% to 0.75% false positives against a nominal 2.5%), so
+   1.9 is only an upper bound. The row, the log row and check 2 now say "the grouped interval is 1.9
+   times the pooled one", with that bound. The Wilson interval was computed here; the paper printed
+   only a binomial p. The PR text no longer calls it the paper's interval.
+3. **Which factor the agonistic miss depends on.** The exploratory note said the result holds "for
+   these 40 listeners across these dogs, but not clearly for listeners in general", and the evidence
+   strength said it "depends on resampling listeners". Both pointed at one factor. Listeners alone
+   keep B above 0.5 (0.521 to 0.719), as do dogs alone. The miss appears only when both are resampled
+   together. Both sentences now say so.
+4. **Plan and code.** `verdicts()` did not read the calibration guard, although the plan says a
+   failed guard downgrades positive verdicts. It now does, and records `calibration_guard_passed` in
+   the JSON. Scoring also stops unless the calibration is already in the output file. A new unit test
+   checks that a failed guard turns positive verdicts into "inconclusive" and leaves negative ones.
+   The guard passed, so no verdict changes. The "exact only for one shared rule" correction now
+   names B and D_c as well as A.
+
+**Rerun.** The calibration, the scoring and the exploratory step were run again from an empty output
+file with the fixed harness. The only change in the JSON is the new `calibration_guard_passed: true`
+field. Scoring the real answers again gives the same numbers because the code is deterministic; no
+decision used the rerun. The unit test (6 cases) and the full suite pass.
+
 ## Reproduction
 
 From the repository root, with the two supplement files in a folder `DATA` (digests above; the
@@ -322,7 +363,12 @@ Runtime about 40 s for the calibration and a few seconds for the rest (numpy 2.4
 
 **Self-check (same agent).** A separate plain-Python recount of the 240 answers, outside the harness
 and not committed, gave the same 152 correct, A = 0.6346, per-situation accuracies and B = 0.6204.
-The bootstrap intervals were not recomputed independently.
+The bootstrap intervals were not recomputed independently by this agent.
+
+**Independent check.** A separate checker replayed the bootstrap intervals with its own code and
+seed. They agree within Monte Carlo error (for example A 0.518 to 0.746 against 0.517 to 0.748, B
+0.460 to 0.766 against 0.466 to 0.767). See the
+[check comment](https://github.com/lazarevtill/pets2human/pull/66#issuecomment-7937719488).
 
 ## Handoffs and track record
 
@@ -332,11 +378,15 @@ The bootstrap intervals were not recomputed independently.
   dogs as listeners. No open PR tests human judgments of dog calls; [#52](https://github.com/lazarevtill/pets2human/pull/52)
   and [#55](https://github.com/lazarevtill/pets2human/pull/55) use growl acoustics from another study.
 - Track owner / data steward / analyst / checker: @lazarevtill accountable; Claude Code (Opus 5.5) as
-  owner, steward and analyst, and first self-check. An independent checker agent reviews afterwards.
+  owner, steward and analyst, and first self-check. A separate checker agent checked `4c8c786`; the
+  same agent then made the fixes listed above.
 - Output from each role and unresolved responsibility: steward — digests, terms, design map (above);
   analyst — harness, test, calibration, one scoring run, labeled exploratory checks; self-check — the
-  recount above. Open: an independent replay of the bootstrap intervals by the checker.
-- Independent replay or self-check: self-check only so far (same agent). No fresh-data replication.
+  recount above; checker — full rerun and own replay of counts, point estimates and intervals.
+  Open: calibration of B, and any acoustic or background control.
+- Independent replay or self-check: self-check by the same agent, then an independent replay that
+  matched ([check comment](https://github.com/lazarevtill/pets2human/pull/66#issuecomment-7937719488)).
+  No fresh-data replication.
 - Links to contribution log, source-use row and proposed discovery impact: [LOG.md](../../LOG.md),
-  [SOURCES.md](../../SOURCES.md) (S77), [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md): qualifies a
+  [SOURCES.md](../../SOURCES.md) (S166, S167), [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md): qualifies a
   published finding; no new discovery.

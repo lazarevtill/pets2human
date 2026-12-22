@@ -337,6 +337,7 @@
   }
  },
  "verdicts": {
+  "calibration_guard_passed": true,
   "per_situation": {
    "FG": "above chance",
    "PL": "above chance",

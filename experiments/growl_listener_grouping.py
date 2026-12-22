@@ -226,14 +226,21 @@ def score(d, draws=5000, seed=SEED):
     }
 
 
-def verdicts(r):
+def verdicts(r, guard_passed):
+    """Planned decision rules; a failed calibration guard downgrades every positive verdict."""
     two = r["two_stage"]
-    per = {}
-    for c, code in enumerate(CODES):
-        per[code] = "above chance" if two["A_c"]["lo"][c] > 1 / 3 and two["D_c"]["lo"][c] > 0 else "not above chance"
-    return {"primary": "supported" if two["A"]["lo"] > 1 / 3 else "falsifier met",
+
+    def rule(ok, yes, no):
+        if not ok:
+            return no
+        return yes if guard_passed else "inconclusive (calibration guard failed)"
+
+    per = {code: rule(two["A_c"]["lo"][c] > 1 / 3 and two["D_c"]["lo"][c] > 0, "above chance", "not above chance")
+           for c, code in enumerate(CODES)}
+    return {"primary": rule(two["A"]["lo"] > 1 / 3, "supported", "falsifier met"),
             "per_situation": per,
-            "secondary": "separated beyond the dog" if two["B"]["lo"] > 0.5 else "falsifier met"}
+            "secondary": rule(two["B"]["lo"] > 0.5, "separated beyond the dog", "falsifier met"),
+            "calibration_guard_passed": bool(guard_passed)}
 
 
 def exploratory(d, draws=5000, seed=SEED):
@@ -307,8 +314,10 @@ if __name__ == "__main__":
     elif args.exploratory:
         result["exploratory_after_scoring"] = exploratory(data)
     else:
+        if "synthetic_calibration" not in result:
+            sys.exit("stop: run --simulate first; the plan scores only after the calibration is recorded")
         result["listener_evidence"] = score(data)
-        result["verdicts"] = verdicts(result["listener_evidence"])
+        result["verdicts"] = verdicts(result["listener_evidence"], result["synthetic_calibration"]["guard_passed"])
     path.write_text(json.dumps(result, indent=1, sort_keys=True) + "\n")
     shown = {k: v for k, v in result.items() if k != "listener_evidence"}
     if "listener_evidence" in result:
