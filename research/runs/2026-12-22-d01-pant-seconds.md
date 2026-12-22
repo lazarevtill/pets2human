@@ -112,3 +112,19 @@ edge cases, then make one scoring pass per cohort. Allow 15 minutes of CPU
 time per implementation using Python 3.11+ and its standard library. Stop on
 a mismatch and preserve failed attempts. Publish the program, aggregate JSON,
 all comparisons, limitations and a next test in this contribution.
+
+### Implementation details and attempt history
+
+The two implementations agreed to use repeated `Random.choice` draws in shuffled
+split order before either scored. Only complete seconds [0, floor(cutoff)) are
+retained, with an end exactly at the cutoff assigned to the preceding second.
+The checker's first path check stopped before scoring because the first-layer
+names have compound extensions. Match table basenames before the first dot.
+The checker then completed one pass from the frozen plan without seeing the
+analyst's code or numbers. Its aggregate counts arrived before the analyst ran.
+The two implementations therefore check arithmetic on the same records, with
+one blind reconstruction. No outcome or threshold changed.
+
+Before scoring, one synthetic assertion expected one hit for a reversed
+five-second pattern. Reversing the underlying list gives zero. The test now
+computes that expectation from the list. No change to the scoring code.
