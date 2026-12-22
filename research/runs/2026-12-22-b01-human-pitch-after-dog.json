@@ -1,0 +1,79 @@
+{
+ "eligibility": {
+  "human_intervals": 581,
+  "excluded_overlap_or_session_start": 239,
+  "AFTER_all_dogs": 140,
+  "OTHER_all_dogs": 202,
+  "dogs_with_units": 17,
+  "dogs": 10,
+  "dates": 7,
+  "AFTER": 121,
+  "OTHER": 200
+ },
+ "sessions_read": 19,
+ "primary": {
+  "dogs": 10,
+  "dates": 7,
+  "mean": 2.6491,
+  "interval": [
+   0.7471,
+   4.2355
+  ],
+  "permutation_p": 0.0635,
+  "per_dog_sorted": [
+   -1.9988,
+   -1.2696,
+   -0.019,
+   0.1568,
+   1.594,
+   3.2173,
+   4.4865,
+   4.7448,
+   4.9251,
+   10.6537
+  ]
+ },
+ "verdict": "inconclusive",
+ "duration_matched": {
+  "dogs": 5,
+  "dates": 4,
+  "mean": 0.5923,
+  "interval": [
+   -1.436,
+   4.2174
+  ]
+ },
+ "within_30_s_blocks": {
+  "dogs": 8,
+  "dates": 6,
+  "mean": 4.1817,
+  "interval": [
+   -0.8624,
+   9.9314
+  ]
+ },
+ "level_db": {
+  "dogs": 10,
+  "dates": 7,
+  "mean": 0.6337,
+  "interval": [
+   -2.7587,
+   4.6408
+  ]
+ },
+ "counts": {
+  "AFTER": {
+   "units": 121,
+   "kept": 63,
+   "dropped_under_5_voiced_frames": 58,
+   "voiced_frame_share": 0.2612
+  },
+  "OTHER": {
+   "units": 200,
+   "kept": 113,
+   "dropped_under_5_voiced_frames": 87,
+   "voiced_frame_share": 0.2323
+  },
+  "dogs_without_both_classes_after_drop": 0
+ }
+}

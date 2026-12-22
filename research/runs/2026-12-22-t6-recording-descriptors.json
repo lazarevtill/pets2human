@@ -1,0 +1,260 @@
+{
+ "dogs": 126,
+ "clips": 2520,
+ "dropped_candidates": {
+  "too_short": 164,
+  "dogs_left_short": 4,
+  "repeated_pcm": 12
+ },
+ "breed_order": [
+  "chihuahua",
+  "german shepherd",
+  "husky",
+  "pitbull",
+  "shiba inu"
+ ],
+ "arms": {
+  "A_descriptors": {
+   "columns": 6,
+   "random_split": {
+    "macro_f1": 0.226,
+    "ci95": [
+     0.2036,
+     0.2484
+    ],
+    "fold_draw_min_max": [
+     0.2179,
+     0.2311
+    ]
+   },
+   "dog_held_out": {
+    "macro_f1": 0.2103,
+    "ci95": [
+     0.1896,
+     0.2304
+    ],
+    "fold_draw_min_max": [
+     0.1964,
+     0.2269
+    ]
+   },
+   "random_minus_held_out": 0.0157,
+   "dog_held_out_per_breed_f1": {
+    "chihuahua": 0.3124,
+    "german shepherd": 0.2541,
+    "husky": 0.2906,
+    "pitbull": 0.1107,
+    "shiba inu": 0.0841
+   },
+   "dog_held_out_mean_confusion_actual_rows_predicted_columns": [
+    [
+     186.8,
+     80.0,
+     78.8,
+     28.0,
+     26.4
+    ],
+    [
+     139.7,
+     143.8,
+     154.1,
+     48.3,
+     34.0
+    ],
+    [
+     111.1,
+     110.8,
+     176.4,
+     57.6,
+     24.0
+    ],
+    [
+     136.6,
+     123.1,
+     168.8,
+     40.4,
+     31.0
+    ],
+    [
+     222.0,
+     154.3,
+     156.0,
+     55.4,
+     32.3
+    ]
+   ],
+   "p": 0.0597
+  },
+  "B_cepstra": {
+   "columns": 41,
+   "random_split": {
+    "macro_f1": 0.4987,
+    "ci95": [
+     0.4611,
+     0.5361
+    ],
+    "fold_draw_min_max": [
+     0.4905,
+     0.5099
+    ]
+   },
+   "dog_held_out": {
+    "macro_f1": 0.4311,
+    "ci95": [
+     0.3954,
+     0.4661
+    ],
+    "fold_draw_min_max": [
+     0.4211,
+     0.4398
+    ]
+   },
+   "random_minus_held_out": 0.0676,
+   "dog_held_out_per_breed_f1": {
+    "chihuahua": 0.3845,
+    "german shepherd": 0.431,
+    "husky": 0.5018,
+    "pitbull": 0.3899,
+    "shiba inu": 0.4487
+   },
+   "dog_held_out_mean_confusion_actual_rows_predicted_columns": [
+    [
+     172.0,
+     55.4,
+     27.3,
+     36.8,
+     108.6
+    ],
+    [
+     61.2,
+     217.8,
+     67.8,
+     92.4,
+     80.8
+    ],
+    [
+     41.0,
+     59.2,
+     242.2,
+     85.8,
+     51.8
+    ],
+    [
+     58.4,
+     103.8,
+     84.8,
+     191.0,
+     62.0
+    ],
+    [
+     162.0,
+     54.4,
+     63.2,
+     73.5,
+     267.0
+    ]
+   ]
+  },
+  "C_descriptors_and_log_duration": {
+   "columns": 7,
+   "random_split": {
+    "macro_f1": 0.2391,
+    "ci95": [
+     0.2149,
+     0.2629
+    ],
+    "fold_draw_min_max": [
+     0.2332,
+     0.2453
+    ]
+   },
+   "dog_held_out": {
+    "macro_f1": 0.2153,
+    "ci95": [
+     0.1942,
+     0.2362
+    ],
+    "fold_draw_min_max": [
+     0.1986,
+     0.239
+    ]
+   },
+   "random_minus_held_out": 0.0238,
+   "dog_held_out_per_breed_f1": {
+    "chihuahua": 0.3166,
+    "german shepherd": 0.24,
+    "husky": 0.3002,
+    "pitbull": 0.1263,
+    "shiba inu": 0.0934
+   },
+   "dog_held_out_mean_confusion_actual_rows_predicted_columns": [
+    [
+     186.3,
+     69.2,
+     69.6,
+     35.2,
+     39.8
+    ],
+    [
+     133.4,
+     127.6,
+     152.5,
+     64.6,
+     41.9
+    ],
+    [
+     106.0,
+     99.1,
+     179.9,
+     68.8,
+     26.2
+    ],
+    [
+     126.4,
+     114.6,
+     166.2,
+     50.1,
+     42.7
+    ],
+    [
+     224.6,
+     133.0,
+     150.2,
+     74.4,
+     37.8
+    ]
+   ],
+   "p": 0.0547
+  }
+ },
+ "chance_mean_shuffled_A": 0.1879,
+ "chance_range95_shuffled_A": [
+  0.16,
+  0.2202
+ ],
+ "chance_mean_shuffled_C": 0.1903,
+ "chance_B_published_by_T6": 0.2,
+ "share_A": {
+  "value": 0.092,
+  "ci95": [
+   0.0073,
+   0.1752
+  ]
+ },
+ "share_C": {
+  "value": 0.1125,
+  "ci95": [
+   0.0274,
+   0.1973
+  ]
+ },
+ "B_minus_A": {
+  "value": 0.2209,
+  "ci95": [
+   0.1836,
+   0.2579
+  ]
+ },
+ "replay_B_equals_T6_published": true,
+ "verdict": "not shown"
+}

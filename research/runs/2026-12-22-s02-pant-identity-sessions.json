@@ -1,0 +1,120 @@
+{
+ "counts": {
+  "pants": 823,
+  "shorter_than_0.2_s": 23,
+  "without_background": 0,
+  "sessions_on_0.3_s_background": 0,
+  "background_windows": 403,
+  "dogs_with_two_or_more_sessions": 10,
+  "eligible_dogs": 10,
+  "session_1_events": 287,
+  "later_session_events": 513,
+  "dogs_on_a_microphone_no_other_eligible_dog_used": 1,
+  "events_per_eligible_dog_session_1_and_later": [
+   [
+    63,
+    57
+   ],
+   [
+    53,
+    56
+   ],
+   [
+    38,
+    31
+   ],
+   [
+    35,
+    57
+   ],
+   [
+    22,
+    40
+   ],
+   [
+    21,
+    64
+   ],
+   [
+    19,
+    12
+   ],
+   [
+    16,
+    13
+   ],
+   [
+    15,
+    75
+   ],
+   [
+    5,
+    108
+   ]
+  ]
+ },
+ "verdict": "supported within scope (same day)",
+ "dogs": 10,
+ "pairs": 45,
+ "test_events": 513,
+ "primary": {
+  "vocal": {
+   "pairwise_accuracy": 0.69293,
+   "ci95": [
+    0.61902,
+    0.77632
+   ],
+   "p_one_sided": 0.0001
+  },
+  "background": {
+   "pairwise_accuracy": 0.58246,
+   "ci95": [
+    0.4712,
+    0.68732
+   ],
+   "p_one_sided": 0.05219
+  },
+  "delta": {
+   "pairwise_accuracy": 0.11048,
+   "ci95": [
+    0.02554,
+    0.19908
+   ],
+   "p_one_sided": 0.024
+  }
+ },
+ "pair_groups": {
+  "same_date": {
+   "pairs": 4,
+   "vocal": 0.534,
+   "background": 0.44174,
+   "delta": 0.09226
+  },
+  "different_date": {
+   "pairs": 41,
+   "vocal": 0.70844,
+   "background": 0.59618,
+   "delta": 0.11225
+  },
+  "without_other_microphone_dog": {
+   "pairs": 36,
+   "vocal": 0.65854,
+   "background": 0.53615,
+   "delta": 0.12239
+  }
+ },
+ "vocal_no_human_overlap": {
+  "test_events_kept": 474,
+  "dogs_with_events": 10,
+  "pairs_scored": 45,
+  "pairwise_accuracy": 0.70622
+ },
+ "naming_one_of_n_balanced_accuracy": {
+  "vocal": 0.30724,
+  "background": 0.16953
+ },
+ "chance": {
+  "pairwise": 0.5,
+  "naming": 0.1
+ }
+}

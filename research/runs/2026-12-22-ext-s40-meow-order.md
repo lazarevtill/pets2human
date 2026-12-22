@@ -46,10 +46,14 @@ measurements by the authors.
 - **Supplementary Material 1** (`41598_2025_31536_MOESM1_ESM.docx`, 38,815 bytes, SHA-256
   `72e277cc413e29cda402ac570823e621fa1c1c2207e553210d73c94afcadb628`) was read for Table S1. It lists name,
   sex, breed and call counts per cat. **It has no home or household column**, so no cat-to-home map exists.
-- **Licence:** the article page states CC BY 4.0, which allows analysis and adaptation with credit, a link
-  to the licence and a note of changes. The supplement is published with the article without a separate
-  notice. PR #33 records that gap: no publisher sentence names the supplement explicitly. It matters for
-  redistribution only, and nothing is redistributed here.
+- **Licence basis for this use.** The [article of record](https://pmc.ncbi.nlm.nih.gov/articles/PMC12695941/)
+  carries [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Its Associated Data section lists both
+  supplements among the materials included in the article. The methods identify the authors’ duration
+  measurements as part of Data S1. No separate credit exception was found for these tables. As in T-18,
+  this analysis relies on the article licence for the authors’ own tables. No separate licence explicitly
+  naming the files was found, as [PR #33](https://github.com/lazarevtill/pets2human/pull/33) notes.
+  This record covers local analysis and aggregate reporting only. It does not assess model training
+  or redistribution of the files.
 - **Use:** local, non-commercial analysis of durations and of call order. **Published:** original code and
   aggregate numbers only. Cats are numbered by amount of data. No cat name, cat ID, file name, date or
   per-call row is published. **Changes:** durations are reduced to rank statistics and percentages.
