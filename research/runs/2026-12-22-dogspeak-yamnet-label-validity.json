@@ -1,0 +1,514 @@
+{
+ "dogs": 126,
+ "clips": 2520,
+ "windows": 7271,
+ "breed_order": [
+  "chihuahua",
+  "german shepherd",
+  "husky",
+  "pitbull",
+  "shiba inu"
+ ],
+ "dogs_by_breed": [
+  20,
+  26,
+  24,
+  25,
+  31
+ ],
+ "verdict": "candidate channel confound for T-6 (claim supported within scope)",
+ "primary_non_dog": {
+  "share": 0.2429,
+  "ci95": [
+   0.2167,
+   0.2694
+  ],
+  "kruskal_h": 14.469,
+  "epsilon_squared": 0.1158,
+  "breed_p": 0.004,
+  "by_breed": {
+   "chihuahua": {
+    "share": 0.3125,
+    "ci95": [
+     0.235,
+     0.3925
+    ]
+   },
+   "german shepherd": {
+    "share": 0.1692,
+    "ci95": [
+     0.1231,
+     0.2173
+    ]
+   },
+   "husky": {
+    "share": 0.1917,
+    "ci95": [
+     0.1417,
+     0.2458
+    ]
+   },
+   "pitbull": {
+    "share": 0.256,
+    "ci95": [
+     0.196,
+     0.322
+    ]
+   },
+   "shiba inu": {
+    "share": 0.2887,
+    "ci95": [
+     0.2339,
+     0.3452
+    ]
+   }
+  }
+ },
+ "by_group": {
+  "speech-like": {
+   "share": 0.1353,
+   "ci95": [
+    0.1179,
+    0.1532
+   ],
+   "kruskal_h": 2.741,
+   "epsilon_squared": 0.0219,
+   "breed_p": 0.6072,
+   "by_breed": {
+    "chihuahua": {
+     "share": 0.145,
+     "ci95": [
+      0.0999,
+      0.1925
+     ]
+    },
+    "german shepherd": {
+     "share": 0.1135,
+     "ci95": [
+      0.0808,
+      0.1519
+     ]
+    },
+    "husky": {
+     "share": 0.1354,
+     "ci95": [
+      0.0896,
+      0.1875
+     ]
+    },
+    "pitbull": {
+     "share": 0.146,
+     "ci95": [
+      0.11,
+      0.186
+     ]
+    },
+    "shiba inu": {
+     "share": 0.1387,
+     "ci95": [
+      0.1065,
+      0.1726
+     ]
+    }
+   }
+  },
+  "music": {
+   "share": 0.0393,
+   "ci95": [
+    0.0306,
+    0.0484
+   ],
+   "kruskal_h": 8.606,
+   "epsilon_squared": 0.0688,
+   "breed_p": 0.0765,
+   "by_breed": {
+    "chihuahua": {
+     "share": 0.035,
+     "ci95": [
+      0.0125,
+      0.06
+     ]
+    },
+    "german shepherd": {
+     "share": 0.0385,
+     "ci95": [
+      0.0192,
+      0.0596
+     ]
+    },
+    "husky": {
+     "share": 0.0312,
+     "ci95": [
+      0.0146,
+      0.05
+     ]
+    },
+    "pitbull": {
+     "share": 0.028,
+     "ci95": [
+      0.01,
+      0.05
+     ]
+    },
+    "shiba inu": {
+     "share": 0.0581,
+     "ci95": [
+      0.0403,
+      0.0774
+     ]
+    }
+   }
+  },
+  "other animals": {
+   "share": 0.1226,
+   "ci95": [
+    0.1056,
+    0.1405
+   ],
+   "kruskal_h": 21.712,
+   "epsilon_squared": 0.1737,
+   "breed_p": 0.0005,
+   "by_breed": {
+    "chihuahua": {
+     "share": 0.17,
+     "ci95": [
+      0.12,
+      0.225
+     ]
+    },
+    "german shepherd": {
+     "share": 0.0769,
+     "ci95": [
+      0.0481,
+      0.1115
+     ]
+    },
+    "husky": {
+     "share": 0.0646,
+     "ci95": [
+      0.0417,
+      0.0896
+     ]
+    },
+    "pitbull": {
+     "share": 0.126,
+     "ci95": [
+      0.086,
+      0.168
+     ]
+    },
+    "shiba inu": {
+     "share": 0.1726,
+     "ci95": [
+      0.1339,
+      0.2129
+     ]
+    }
+   }
+  },
+  "other": {
+   "share": 0.1516,
+   "ci95": [
+    0.1294,
+    0.1742
+   ],
+   "kruskal_h": 12.281,
+   "epsilon_squared": 0.0982,
+   "breed_p": 0.011,
+   "by_breed": {
+    "chihuahua": {
+     "share": 0.2325,
+     "ci95": [
+      0.1575,
+      0.315
+     ]
+    },
+    "german shepherd": {
+     "share": 0.1,
+     "ci95": [
+      0.0712,
+      0.1288
+     ]
+    },
+    "husky": {
+     "share": 0.1083,
+     "ci95": [
+      0.0708,
+      0.1501
+     ]
+    },
+    "pitbull": {
+     "share": 0.162,
+     "ci95": [
+      0.106,
+      0.226
+     ]
+    },
+    "shiba inu": {
+     "share": 0.1677,
+     "ci95": [
+      0.1306,
+      0.2065
+     ]
+    }
+   }
+  }
+ },
+ "checks": {
+  "canidae_counted_as_dog": {
+   "share": 0.2429,
+   "ci95": [
+    0.2167,
+    0.2694
+   ],
+   "kruskal_h": 14.469,
+   "epsilon_squared": 0.1158,
+   "breed_p": 0.004,
+   "by_breed": {
+    "chihuahua": {
+     "share": 0.3125,
+     "ci95": [
+      0.235,
+      0.3925
+     ]
+    },
+    "german shepherd": {
+     "share": 0.1692,
+     "ci95": [
+      0.1231,
+      0.2173
+     ]
+    },
+    "husky": {
+     "share": 0.1917,
+     "ci95": [
+      0.1417,
+      0.2458
+     ]
+    },
+    "pitbull": {
+     "share": 0.256,
+     "ci95": [
+      0.196,
+      0.322
+     ]
+    },
+    "shiba inu": {
+     "share": 0.2887,
+     "ci95": [
+      0.2339,
+      0.3452
+     ]
+    }
+   }
+  },
+  "any_human_voice": {
+   "share": 0.1639,
+   "ci95": [
+    0.1428,
+    0.1857
+   ],
+   "kruskal_h": 7.661,
+   "epsilon_squared": 0.0613,
+   "breed_p": 0.1014,
+   "by_breed": {
+    "chihuahua": {
+     "share": 0.2025,
+     "ci95": [
+      0.1375,
+      0.2725
+     ]
+    },
+    "german shepherd": {
+     "share": 0.1173,
+     "ci95": [
+      0.0827,
+      0.1558
+     ]
+    },
+    "husky": {
+     "share": 0.15,
+     "ci95": [
+      0.1,
+      0.2083
+     ]
+    },
+    "pitbull": {
+     "share": 0.182,
+     "ci95": [
+      0.132,
+      0.234
+     ]
+    },
+    "shiba inu": {
+     "share": 0.1742,
+     "ci95": [
+      0.1387,
+      0.2129
+     ]
+    }
+   }
+  },
+  "confident_non_dog_score_at_least_0.5": {
+   "share": 0.0798,
+   "ci95": [
+    0.0675,
+    0.0925
+   ],
+   "kruskal_h": 7.335,
+   "epsilon_squared": 0.0587,
+   "breed_p": 0.1209,
+   "by_breed": {
+    "chihuahua": {
+     "share": 0.08,
+     "ci95": [
+      0.055,
+      0.105
+     ]
+    },
+    "german shepherd": {
+     "share": 0.0519,
+     "ci95": [
+      0.0308,
+      0.075
+     ]
+    },
+    "husky": {
+     "share": 0.0625,
+     "ci95": [
+      0.0417,
+      0.0854
+     ]
+    },
+    "pitbull": {
+     "share": 0.104,
+     "ci95": [
+      0.068,
+      0.142
+     ]
+    },
+    "shiba inu": {
+     "share": 0.0968,
+     "ci95": [
+      0.0694,
+      0.1274
+     ]
+    }
+   }
+  },
+  "first_window_only": {
+   "share": 0.2468,
+   "ci95": [
+    0.2202,
+    0.2738
+   ],
+   "kruskal_h": 13.794,
+   "epsilon_squared": 0.1104,
+   "breed_p": 0.0045,
+   "by_breed": {
+    "chihuahua": {
+     "share": 0.31,
+     "ci95": [
+      0.235,
+      0.3875
+     ]
+    },
+    "german shepherd": {
+     "share": 0.175,
+     "ci95": [
+      0.1288,
+      0.225
+     ]
+    },
+    "husky": {
+     "share": 0.1958,
+     "ci95": [
+      0.1479,
+      0.2479
+     ]
+    },
+    "pitbull": {
+     "share": 0.26,
+     "ci95": [
+      0.196,
+      0.328
+     ]
+    },
+    "shiba inu": {
+     "share": 0.2952,
+     "ci95": [
+      0.2387,
+      0.3532
+     ]
+    }
+   }
+  },
+  "dog_score_below_0.1": {
+   "share": 0.1631,
+   "ci95": [
+    0.1401,
+    0.1865
+   ],
+   "kruskal_h": 11.995,
+   "epsilon_squared": 0.096,
+   "breed_p": 0.0165,
+   "by_breed": {
+    "chihuahua": {
+     "share": 0.2225,
+     "ci95": [
+      0.1475,
+      0.305
+     ]
+    },
+    "german shepherd": {
+     "share": 0.1192,
+     "ci95": [
+      0.0846,
+      0.1558
+     ]
+    },
+    "husky": {
+     "share": 0.1146,
+     "ci95": [
+      0.0708,
+      0.1708
+     ]
+    },
+    "pitbull": {
+     "share": 0.162,
+     "ci95": [
+      0.116,
+      0.214
+     ]
+    },
+    "shiba inu": {
+     "share": 0.2,
+     "ci95": [
+      0.1532,
+      0.25
+     ]
+    }
+   }
+  }
+ },
+ "dog_share_min_quartiles_max": [
+  0.0,
+  0.1,
+  0.25,
+  0.3,
+  0.75
+ ],
+ "dogs_with_share_at_least_half": 14,
+ "top_non_dog_winners": {
+  "Speech": 233,
+  "Cat": 36,
+  "Livestock, farm animals, working animals": 28,
+  "Roaring cats (lions, tigers)": 25,
+  "Music": 20,
+  "Fowl": 13,
+  "Crying, sobbing": 13,
+  "Wild animals": 13,
+  "Turkey": 12,
+  "Grunt": 12
+ }
+}

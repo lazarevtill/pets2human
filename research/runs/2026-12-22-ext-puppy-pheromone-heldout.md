@@ -55,7 +55,7 @@ this run does not test that reading.
   audio exists in the record; none is requested.
 - Privacy: the table holds dogs' names, file names and dates. These stay outside Git. Puppies and
   litters are reported by count only.
-- Source ID: S68, provisional (Q05 may add the same record; the maintainer can merge the rows).
+- Source ID: S68, shared with [PR #50](https://github.com/lazarevtill/pets2human/pull/50).
 - No animal interventions. Existing data only.
 
 ## Data already inspected (before the plan commit)
@@ -289,4 +289,4 @@ check also needs SciPy).
   worktree, or the user scores it.
 - Independent replay or self-check: self-check only, by the same agent. No new puppies.
 - Links to contribution log, source-use row and proposed discovery impact: [LOG.md](../../LOG.md),
-  [SOURCES.md](../../SOURCES.md) (S68, provisional), [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md).
+  [SOURCES.md](../../SOURCES.md) (S68), [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md).

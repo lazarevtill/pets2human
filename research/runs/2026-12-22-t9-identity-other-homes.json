@@ -1,0 +1,264 @@
+{
+ "dropped_miscoded_duplicates": 1,
+ "test": {
+  "clips": 213,
+  "cats": 8,
+  "homes": 8
+ },
+ "metric_from": {
+  "clips": 187,
+  "cats": 10,
+  "homes": 1
+ },
+ "not_used_single_session": {
+  "clips": 39,
+  "cats": 3
+ },
+ "clips_per_cat": {
+  "C01": 54,
+  "C02": 48,
+  "C03": 27,
+  "C04": 27,
+  "C05": 26,
+  "C06": 21,
+  "C07": 5,
+  "C08": 5
+ },
+ "blocks": 47,
+ "shared_audio_audit": {
+  "comparisons": 30206,
+  "matches": 0
+ },
+ "verdict": "supported within scope",
+ "wording_limit": null,
+ "primary_other_session": {
+  "cats": 8,
+  "cat_pairs": 24,
+  "matchings": 128,
+  "vocal": {
+   "estimate": 0.78785,
+   "ci95": [
+    0.49166,
+    1.0
+   ],
+   "p": 5e-05,
+   "range_dropping_one_cat": [
+    0.70784,
+    0.8636
+   ]
+  },
+  "handles": {
+   "estimate": 0.44345,
+   "ci95": [
+    0.12099,
+    0.76591
+   ],
+   "p": 0.7768,
+   "range_dropping_one_cat": [
+    0.34214,
+    0.53383
+   ]
+  },
+  "delta": {
+   "estimate": 0.3444,
+   "ci95": [
+    0.01192,
+    0.67688
+   ],
+   "p": 0.00025,
+   "range_dropping_one_cat": [
+    0.26127,
+    0.4125
+   ]
+  },
+  "p_primary": 0.00025,
+  "per_cat_vocal_handles": {
+   "C01": [
+    0.68333,
+    0.50433
+   ],
+   "C02": [
+    1.0,
+    0.95
+   ],
+   "C03": [
+    0.98214,
+    0.43588
+   ],
+   "C04": [
+    0.81548,
+    0.40893
+   ],
+   "C05": [
+    0.75357,
+    0.39167
+   ],
+   "C06": [
+    0.69583,
+    0.52222
+   ],
+   "C07": [
+    0.9,
+    0.33333
+   ],
+   "C08": [
+    0.5,
+    0.1
+   ]
+  }
+ },
+ "secondary": {
+  "other_session_and_other_situation": {
+   "cats": 8,
+   "cat_pairs": 22,
+   "matchings": 74,
+   "vocal": {
+    "estimate": 0.84625,
+    "ci95": [
+     0.62856,
+     1.0
+    ],
+    "p": 5e-05,
+    "range_dropping_one_cat": [
+     0.78056,
+     0.90578
+    ]
+   },
+   "handles": {
+    "estimate": 0.36022,
+    "ci95": [
+     0.0,
+     0.73537
+    ],
+    "p": 0.9282,
+    "range_dropping_one_cat": [
+     0.2592,
+     0.44027
+    ]
+   },
+   "delta": {
+    "estimate": 0.48603,
+    "ci95": [
+     0.08731,
+     0.88475
+    ],
+    "p": 0.0001,
+    "range_dropping_one_cat": [
+     0.39368,
+     0.56277
+    ]
+   },
+   "p_primary": 0.0001,
+   "per_cat_vocal_handles": {
+    "C01": [
+     0.6875,
+     0.40476
+    ],
+    "C02": [
+     1.0,
+     1.0
+    ],
+    "C03": [
+     0.98701,
+     0.3583
+    ],
+    "C04": [
+     0.8382,
+     0.41017
+    ],
+    "C05": [
+     0.79762,
+     0.25595
+    ],
+    "C06": [
+     0.85,
+     0.55
+    ],
+    "C07": [
+     0.9,
+     0.1
+    ],
+    "C08": [
+     0.75,
+     0.0
+    ]
+   }
+  },
+  "pitch_and_duration_as_vocal_arm": {
+   "cats": 8,
+   "cat_pairs": 24,
+   "matchings": 128,
+   "vocal": {
+    "estimate": 0.8384,
+    "ci95": [
+     0.50185,
+     1.0
+    ],
+    "p": 5e-05,
+    "range_dropping_one_cat": [
+     0.78289,
+     0.95421
+    ]
+   },
+   "handles": {
+    "estimate": 0.44345,
+    "ci95": [
+     0.12099,
+     0.76591
+    ],
+    "p": 0.7768,
+    "range_dropping_one_cat": [
+     0.34214,
+     0.53383
+    ]
+   },
+   "delta": {
+    "estimate": 0.39495,
+    "ci95": [
+     -0.04535,
+     0.83525
+    ],
+    "p": 0.00035,
+    "range_dropping_one_cat": [
+     0.32344,
+     0.51394
+    ]
+   },
+   "p_primary": 0.00035,
+   "per_cat_vocal_handles": {
+    "C01": [
+     0.82987,
+     0.50433
+    ],
+    "C02": [
+     0.75,
+     0.95
+    ],
+    "C03": [
+     0.96023,
+     0.43588
+    ],
+    "C04": [
+     0.97321,
+     0.40893
+    ],
+    "C05": [
+     0.55714,
+     0.39167
+    ],
+    "C06": [
+     0.91667,
+     0.52222
+    ],
+    "C07": [
+     1.0,
+     0.33333
+    ],
+    "C08": [
+     0.7,
+     0.1
+    ]
+   }
+  }
+ }
+}
