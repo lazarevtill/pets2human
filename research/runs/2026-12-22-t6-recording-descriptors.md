@@ -229,9 +229,10 @@ channels therefore do not explain most of the breed signal T-6 found with cepstr
   offset describe that output, which may have removed level differences that the original videos had.
 - One linear model, as frozen. A nonlinear model could find more in the same six numbers; T-6 found
   that a more flexible model gained more from a random split.
-- The observed score is a mean over 20 fold draws and each shuffle a mean over 5, so the null spread is
-  slightly wider than for a 20-draw mean and p is, if anything, conservative. The draws vary the score
-  by about 0.03, much less than the shuffles do (0.06).
+- The observed score averages 20 fold draws and each shuffle averages 5. The p-values are
+  approximate because these statistics differ. Fewer draws may increase the null spread, but
+  the direction of the error is unknown. The draws vary the score by about 0.03 and the
+  shuffles by about 0.06.
 - Intervals resample dogs with predictions fixed and leave out the variation from training on other
   dogs. Results cover dogs with at least 20 usable clips. Some labels are wrong (T-6's release audit).
 - Same clips as T-6, so a reanalysis, not new dogs. Breed is metadata; nothing here concerns
