@@ -1,6 +1,7 @@
 # Run: within one cat, do brushing and food meows match their own situation across sessions?
 
-- Status: **proposed**. This commit freezes the plan; nothing has been scored.
+- Status: **inconclusive** (plan frozen in `7c8f27f`, code and power in `cfa335f`, scored once).
+  The plan text below is unchanged; results follow it.
 - Species and scope: cats; CatMeows 1.0.2, brushing (B) and waiting-for-food (F) clips of the
   cats that have both situations in one session number and another B or F block in a different one
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
@@ -9,9 +10,10 @@
   whitener and the block design of [T-9, PR #9](https://github.com/lazarevtill/pets2human/pull/9)
 - Date: 2026-12-22. Runtime: Python 3.13, numpy 2.3.5, scipy 1.16.3
 - Commands (added with the code commit, before scoring; run from the repository root):
-  `python -I -m experiments.c01_within_cat_bf WAV_DIR --power` (file names only) and
-  `python -I -m experiments.c01_within_cat_bf WAV_DIR` (the single scored run).
-  Tests: `python -m unittest tests.test_c01_within_cat_bf`
+  `python -m experiments.c01_within_cat_bf WAV_DIR --power` (file names only) and
+  `python -m experiments.c01_within_cat_bf WAV_DIR` (the single scored run).
+  Tests: `python -m unittest tests.test_c01_within_cat_bf`. Here both runs used `python -I`
+  with the repository root added to `sys.path` and `runpy`, which runs the same module code
 
 ## Question
 
@@ -188,12 +190,113 @@ handled by the label-swap null, which keeps every block's clips together.
 The JSON record holds counts, accuracies, intervals, p-values and the power table only. No file
 names, cat or owner codes, per-cat values, features, predictions, models or audio are published.
 
+## Results, scored once on 2026-12-22
+
+Scored at `cfa335f` with seed 20261221 and 20,001 label patterns (the true labels plus 20,000
+draws). About 3 s on one process. Counts matched the plan: 439 clips admitted, 68 B or F blocks,
+22 pairs; **65 triplets from 11 cats in 7 homes**, 176 clips; 13 squares from 7 cats in 5 homes.
+Aggregates: [JSON](2026-12-22-c01-within-cat-bf-sessions.json).
+
+**Verdict: inconclusive under the frozen rule.** Primary p = max(0.057, 0.346) = 0.346, so not
+supported; the meow interval reaches 0.963 and the difference interval reaches 0.598, so not
+contradicted.
+
+| Triplets (primary) | Accuracy | 95% interval, home jackknife, t 6 df | Dropping one home | One-sided p |
+| --- | --- | --- | --- | --- |
+| Meow | 0.660 | 0.356 to 0.963 | 0.603 to 0.769 | 0.057 |
+| Handles | 0.557 | 0.335 to 0.779 | 0.483 to 0.594 | 0.309 |
+| Meow minus handles | 0.102 | −0.393 to 0.598 | 0.036 to 0.286 | 0.346 |
+
+Chance is 0.50, but the pre-score simulation puts the no-cue meow average at 0.54 to 0.56 for these
+block sizes, so the meow estimate is about 0.10 above what the structure alone gives. The intervals
+are wide because 6 of the 7 homes hold one cat each, so each of those cats weighs as much as the
+five cats of the largest home, and 4 cats contribute only one or two triplets. The power table predicted this: a 1 SD cue would have been called supported 8% of
+the time.
+
+**Secondary, squares (cannot change the verdict; p uncorrected).**
+
+| Squares | Accuracy | 95% interval, home jackknife, t 4 df | Dropping one home | One-sided p |
+| --- | --- | --- | --- | --- |
+| Meow | 1.000 | 1.000 to 1.000 (degenerate) | 1.000 to 1.000 | 0.001 |
+| Handles | 0.533 | 0.061 to 1.000 | 0.417 to 0.667 | 0.447 |
+| Meow minus handles | 0.467 | −0.005 to 0.939 | 0.333 to 0.583 | 0.014 |
+
+All 13 squares point the right way: in each of the 7 cats with both situations in two session
+numbers, the brushing-minus-food difference of the meow in one session points the same way as in
+the other. The handles do so about half the time. Post hoc reading, not part of the rule:
+
+- The 13 squares hold only 10 independent comparisons (a cat with three paired sessions gives
+  three squares, two of them independent). All 10 agreeing has chance 2^−10 ≈ 0.001 under the
+  label-swap null, which matches the permutation p.
+- Unlike the triplets, a square does not depend on the centring or on block size: each session's
+  B − F difference changes sign when its labels swap, so its p for the meow arm is exact under that
+  null. The jackknife interval is degenerate because every home scored 1; it says nothing about
+  uncertainty.
+- This is the strongest pattern in the run, found in a secondary analysis on 7 cats. It is a
+  reason to make the square test primary next time, not a finding.
+
+**Controls.** The edge background did not tell brushing from food within a cat across sessions
+(handles p = 0.31 for triplets, 0.45 for squares). So a room or activity background that also
+fills the edges is not what lifts the meow numbers. Background that overlaps only the meow, such
+as brush sounds during the call, is not excluded.
+
+**Self-check, after scoring.** A loop implementation written from the plan's wording in
+`tests/test_c01_within_cat_bf.py` (`python -m tests.test_c01_within_cat_bf --replay WAV_DIR`)
+reproduced the triplet accuracies (0.65952 meow, 0.55714 handles) and square accuracies (1.0,
+0.53333) from the same block vectors. It reuses the module's features and whitening, so it checks
+design, scoring and weighting, not feature extraction. The unit tests check the swap shortcut
+against relabelled loops for all 16 patterns of a toy design. The same agent wrote both: this is a
+self-check, not an independent replay.
+
+## Limits
+
+- 11 cats in 7 homes, one home holding 5 of them; the primary test could only detect a large
+  effect (80% power near a 3 SD cue, meow accuracy about 0.87).
+- The same clips were used by C01, T-8, T-9 and the PR #24 amendment; C01's cat-mean-removed
+  result motivated this test. This is a reanalysis of one dataset, not a replication.
+- The meow arm keeps level and duration, so a difference in loudness or length counts as a meow
+  difference. Brush or handling sounds under the call, posture and arousal are not separated.
+- The whitener includes situation differences between other cats, which may shrink some of the
+  directions that carry situation.
+- Situation labels only. Nothing here says what a meow means or what the cat wants.
+
+## Next discriminating test
+
+Make the square test primary (meow and handles arms, label-swap null with exact p) and freeze it
+before recording or obtaining new cats with brushing and waiting-for-food sessions on at least two
+separate days each. If their B − F differences again agree across sessions while the handles do
+not, the pattern is a recurrent within-cat difference; if they agree at chance, these 7 cats were
+a fluctuation. CatMeows has no further B and F squares. Brushing-versus-isolation squares in the
+same cats are possible now, but they are weaker because isolation was recorded in another place.
+
+## Sources and permission
+
+CatMeows 1.0.2 by Luca Andrea Ludovico, Giorgio Presti, Simona Cannas, Monica Battini and Silvana
+Mattiello, [10.5281/zenodo.4008297](https://doi.org/10.5281/zenodo.4008297),
+`dataset.zip` MD5 `b5fa911bcd6514e39dfef6876f747df4`. Terms: the Zenodo record's
+[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) for scientific research and
+non-commercial purposes, stricter than the paper's CC BY 4.0; cited as Ludovico et al.,
+[CatMeows: A Publicly-Available Dataset of Cat Vocalizations](https://doi.org/10.1007/978-3-030-67835-7_20),
+2021, per [S03](../../SOURCES.md#s03-catmeows). Subset: all 439 admitted clips were read locally;
+the 176 B and F clips of the 11 triplet cats were scored, and all 439 informed the
+leave-one-home-out whitening. Actions: cutting, cepstral summaries, averaging and comparisons, non-commercial, on
+this machine. Published: original code, counts, accuracies, intervals, p-values and a synthetic
+power table. Not published: audio, file names, cat or owner codes, per-cat or per-home values,
+features or block vectors. No new recordings, interventions or playback. Prior results of C01,
+PR #24 and T-9 are this project's own. No other external inputs. No gap found for this use.
+
 ## Handoffs and track record
 
-- Track ID, parent contribution, exact plan commit and verified PR: C01; parent PR #1; plan is
-  this commit; PR added after GitHub assigns it
+- Track ID, parent contribution, exact plan commit and verified PR: C01; parent
+  [PR #1](https://github.com/lazarevtill/pets2human/pull/1); plan `7c8f27fa42cf11fce6ac4d4e8be50933d3261b9988958cf9fbc642426f763d44`;
+  code and power `cfa335fbd6f9819668e4884c450efbe1735f3aec3f41329b0a9bc326cc7ca7ee`;
+  [PR #30](https://github.com/lazarevtill/pets2human/pull/30)
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill as
-  owner, data steward and analyst; checker pending
-- Output from each role and unresolved responsibility: plan only
-- Independent replay or self-check: pending
-- Links to contribution log, source-use row and proposed discovery impact: added with the result
+  owner, data steward and analyst (one agent, three roles); checker pending
+- Output from each role and unresolved responsibility: steward checked version, hash, terms and
+  file-name counts; analyst froze the plan, computed power from counts, scored once and wrote this
+  record. Unresolved: an independent replay by a separately started agent
+- Independent replay or self-check: self-check only (loop implementation above); no new cats
+- Links to contribution log, source-use row and proposed discovery impact: [LOG](../../LOG.md),
+  [use log](../../SOURCES.md#use-log), [discovery reviews](../../DISCOVERY_REVIEWS.md): no discovery
+  changed

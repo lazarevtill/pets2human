@@ -41,6 +41,22 @@ def slow_accuracy(z, blocks, label):
     return np.mean([np.mean(s) for s in homes.values()])
 
 
+def slow_squares(z, blocks):
+    """Square accuracy as loops: (a_B - a_F).(b_B - b_F) > 0 for two sessions with both situations."""
+    homes = {}
+    for h, c in sorted({b[:2] for b in blocks}):
+        mine = {(b[2], b[3]): z[k] for k, b in enumerate(blocks) if b[:2] == (h, c)}
+        both = sorted(v for s, v in mine if s == "B" and ("F", v) in mine)
+        scores = []
+        for i, u in enumerate(both):
+            for v in both[i + 1:]:
+                gap = (mine["B", u] - mine["F", u]) @ (mine["B", v] - mine["F", v])
+                scores.append(.5 if abs(gap) < 1e-9 else float(gap > 0))
+        if scores:
+            homes.setdefault(h, []).append(np.mean(scores))
+    return np.mean([np.mean(s) for s in homes.values()])
+
+
 @unittest.skipIf(np is None, "numpy and scipy are not installed")
 class WithinCat(unittest.TestCase):
     def test_design(self):
@@ -86,6 +102,9 @@ class WithinCat(unittest.TestCase):
         self.assertTrue((study.hits(z, squares, np.ones(len(blocks), bool)) == .5).all())
         z[[b[2] == "B" for b in blocks]] = 1
         self.assertTrue((study.hits(study.centre(z, study.block_cats(blocks)), squares, None) == 1).all())
+        z = np.random.default_rng(2).normal(size=(len(blocks), 4))
+        m = study.home_weights(squares, blocks)
+        self.assertAlmostEqual(m.mean(0) @ study.hits(z, squares, None), slow_squares(z, blocks))
 
     def test_jackknife_and_verdict(self):
         est, ci, spread = study.jackknife(np.array([.5, .6, .7, .8]), 0)
@@ -113,9 +132,12 @@ def replay(folder):
     rows, _ = study.admit(folder)
     blocks = study.design(rows)[0]
     clips = [study.read(Path(folder) / r[0]) for r in rows]
-    label = [b[2] for b in blocks]
-    return {arm: round(float(slow_accuracy(study.block_vectors(np.array([c[arm] for c in clips]), rows, blocks),
-                                           blocks, label)), 5) for arm in ("vocal", "handles")}
+    label, out = [b[2] for b in blocks], {}
+    for arm in ("vocal", "handles"):
+        z = study.block_vectors(np.array([c[arm] for c in clips]), rows, blocks)
+        out[arm] = {"triplets": round(float(slow_accuracy(z, blocks, label)), 5),
+                    "squares": round(float(slow_squares(z, blocks)), 5)}
+    return out
 
 
 if __name__ == "__main__":
