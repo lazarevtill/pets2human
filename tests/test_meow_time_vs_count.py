@@ -89,6 +89,13 @@ class Fit(unittest.TestCase):
         self.assertIn(m.outcome(m.partial(m.sums(self.data("count", rng), "duration"), (8, 4), 300, rng)),
                       ("count", "inconclusive"))
 
+    def test_calibration_by_planted_size(self):
+        from experiments.meow_time_vs_count_check.self_check import calibrate_sizes
+        rng = np.random.default_rng(3)
+        recs = self.data("none", rng)
+        table = calibrate_sizes(recs, m.scales(recs), (4,), rng, worlds=3, resamples=200)
+        self.assertEqual(table, {"4x margin along count": {"count": 1.0}, "4x margin along time": {"time": 1.0}})
+
 
 if __name__ == "__main__":
     unittest.main()

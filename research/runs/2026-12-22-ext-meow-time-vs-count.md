@@ -1,7 +1,8 @@
 # Run: on uncut home recordings, does meow length follow elapsed time or the number of calls?
 
 - Status: **contradicted** within scope. Neither count nor elapsed time carries a 25% change in call length.
-  Plan frozen in `995f8c9`; harness `f133679`; scored once.
+  Plan frozen in `995f8c9`; harness `f133679`; scored once. An independent check reproduced every number;
+  its wording fixes are listed under "Changes after independent check (2026-12-22)".
 - Species and scope: domestic cats. Recordings uploaded to Freesound and Wikimedia Commons (the S11 "wild"
   list) and to iNaturalist (S88, provisional ID). Each upload is taken as one uncut recording. CatMeows (S03)
   is used only to validate the call detector.
@@ -206,7 +207,8 @@ python -m experiments.meow_time_vs_count score WILD_CSV WILD_DIR INAT_DIR WAV_DI
 WILD_CSV is the pinned wild list. INAT_DIR holds the frozen query's `sounds_manifest.tsv`, its
 `observations/page_*.json` and `sounds/`; the harness checks each sound's SHA-256 against the manifest.
 YAMNET_DIR holds S65's `yamnet.tflite`. The score run took about 10 minutes on two cores.
-The [self-check](../../experiments/meow_time_vs_count_check/self_check.py) takes the first three paths.
+The [self-check](../../experiments/meow_time_vs_count_check/self_check.py) takes the first three paths
+(about 5 minutes on two cores with the calibration added after the independent check).
 
 ## Results
 
@@ -214,8 +216,8 @@ Scored once, from `f133679`. [Aggregate output](2026-12-22-ext-meow-time-vs-coun
 Everything above this heading is the frozen plan; only the status line and the reproduction notes changed.
 
 **Verdict under the frozen rule: contradicted.** Over a typical recording (11 complete calls in 21 s), the
-count effect and the time effect both lie inside ±25%. Neither carries a change of 25% or more. The planner
-forecast this outcome.
+count effect and the time effect both lie inside the frozen margin (−20% to +25%). Neither carries a change
+of 25% or more. The planner forecast this outcome.
 
 **Gate 1, detector on S03.** 127 of the 149 located clips had a detected onset within 100 ms: recall 0.85
 (pass at 0.70). Detected and clip durations agreed with Kendall tau-b 0.62 (pass at 0.50). The median detected
@@ -247,6 +249,8 @@ The margin is −20% to +25%, that is ±log 1.25.
   (−0.43 to +0.33). The background did not get louder or quieter as calls went on.
 - Check 4 kept 1,943 of the 4,512 calls (43%), in 142 recordings from 99 uploaders. The other calls scored
   higher for speech than for cat, or their recording fell under 4 cat-scored calls.
+- Check 2 measures inside the call that the threshold found, so it can only shorten that call. The plan says
+  it does not depend on the threshold; that is not fully true. (Added after the independent check.)
 - Check 6, collinearity: within a recording, index and time correlate with median r 0.99; pooled within
   recordings r 0.97. Each explains all but 6% of the other's within-recording variance.
 
@@ -258,9 +262,12 @@ The margin is −20% to +25%, that is ±log 1.25.
 | 25% along count | 5% | 3% | 0% | 92% |
 | 25% along time | 4% | 0% | 5% | 91% |
 
-The test can bound both effects, but it almost never names the variable behind a trend at the margin. With
-6% unique variance, a 25% trend along either variable leaves both intervals wide. A false "neither" at
-exactly 25% happened 4% to 5% of the time.
+A false "neither" at exactly 25% happened 4% to 5% of the time. The 3% to 5% of correct names says nothing
+about collinearity. At exactly the margin, no rule of this kind can name the variable: a trend is called
+"beyond" only when its whole 95% interval lies above the margin, and for an unbiased estimate that happens
+about 2.5% of the time, whatever the collinearity. (Corrected after the independent check. The first version
+read this as collinearity blocking attribution. An exploratory calibration with larger trends is under
+"Changes after independent check".)
 
 ## Deviations
 
@@ -271,6 +278,10 @@ exactly 25% happened 4% to 5% of the time.
 - The harness was committed (`f133679`) while the scoring run was already reading it. The file was not
   edited between the start of the run and the commit.
 - Checks 4 and 5 reuse the primary K and T, so all effects share one scale. The plan did not say.
+- Noted after the independent check: the frozen licence basis lists CC0, public domain, CC BY, CC BY-SA and
+  CC BY-NC, and says clips under any other licence are left out. But the frozen iNaturalist query also asks for
+  CC BY-NC-SA, and its 7 CC BY-NC-SA sounds were used. That licence allows this local, non-commercial analysis
+  with credit, and the SOURCES.md row lists it, so the use is permitted. The plan text was inconsistent.
 
 ## Self-check and exploratory checks (decided after scoring)
 
@@ -296,30 +307,86 @@ In 263 uploaded recordings from 150 uploaders, neither the number of calls nor t
 carries a 25% change in call length over a typical recording of 11 calls and 21 seconds. The intervals stay
 within about −17% to +19%. T-8's null extends to these independent recordings, with a narrower interval.
 
-This does not show that no cat changes, that smaller changes are absent, or which variable would carry a
-trend near the margin: the data cannot separate the two at that size. It says nothing about pitch, situations
-or what a call means.
+This does not show that no cat changes or that smaller changes are absent. At exactly the margin, no rule of
+this kind can name the variable behind a trend. In an exploratory calibration added after the independent
+check, trends of about 40% or more were named correctly 88.5% to 100% of the time, trends of 32% about half the
+time, and the wrong variable was never named. It says nothing about pitch, situations or what a call means.
 
-**For the translator:** a single call stays the input unit for duration. A model need not track how many calls
-came before, or for how long, to read call length.
+**For the translator:** a single call stays the input unit for duration. In these uploads, call length does
+not change by 25% or more with count or with time over about 11 calls and 21 s. Smaller changes are not ruled
+out: both primary intervals exclude zero.
 
 **Evidence strength:** moderate for the bound (150 uploaders, a detector validated on S03, four checks
-agree); weak for attribution between count and time (calibration 3% to 5%).
+agree, and an independent checker reproduced every number). This result needs no attribution: neither
+effect came near the margin. Collinearity (r 0.97) widens the intervals (half-widths 0.078 and 0.091 log
+units). In the exploratory calibration it still let the fit name the variable behind a trend of about 40% or
+more in 88.5% to 100% of data sets.
 
 ## Known limits after scoring
 
 - Uploaders stand in for cats. Uploads may be trimmed, so the count starts at the upload.
-- The detector was validated on 8 kHz collar recordings, not on these uploads. Check 4 kept only 43% of the
-  calls. The verdict is the same with and without that filter.
+- The detector was validated on 8 kHz collar recordings, not on these uploads. After the YAMNet cat filter
+  and the 4-call rule, check 4 kept 43% of the calls. The verdict is the same with and without that filter.
+- Check 2 is not fully independent of the threshold: it measures inside the call the threshold found.
 - Freesound previews are lossy. Situations differ between recordings and are not modelled.
 - Many uploads were short: 158 of 479 decodable files ran under 10 s.
 
 ## One next discriminating test
 
-Use silent pauses to break the collinearity. In recordings where a cat stops calling for 10 s or more and then
+Use silent pauses for a direct contrast between count and time. Here the two share 94% of their
+within-recording variance, and in the exploratory calibration trends of 32% were named only about half the
+time. A pause moves time without adding calls. In recordings where a cat stops calling for 10 s or more and then
 resumes, compare the calls just before and after the pause. If length follows elapsed time, it shifts by the
-time effect of the pause. If it follows count, it does not shift. Count such recordings first; this set may
-hold too few.
+time effect of the pause. If it follows count, it does not shift. This could also test the small opposite
+effects. Count such recordings first; this set may hold too few.
+
+## Changes after independent check (2026-12-22)
+
+An independent checker agent reran head `808dd6a`
+([comment](https://github.com/lazarevtill/pets2human/pull/78#issuecomment-7939567073)). Every number
+reproduced, and the verdict follows the frozen rule. It asked for six fixes; none changes the verdict. The frozen plan above is
+unchanged. Earlier wording is quoted here; Git history keeps the rest.
+
+1. **The calibration was read wrongly (major).** The first version said a planted 25% trend "was named
+   correctly only 3% to 5% of the time". It read this as "Collinearity is the limit", "the data cannot
+   separate them at that size" and "weak for telling count from time". That was wrong. At exactly the margin,
+   a trend is called "beyond" only when its whole 95% interval lies above the margin. For an unbiased estimate
+   that happens about 2.5% of the time, whatever the collinearity. The calibration paragraph, the conclusion,
+   the evidence strength and the next test are reworded. An exploratory calibration with larger trends was
+   added (below). It was decided after scoring and changes no rule.
+2. **"Inside ±25%"** now reads "inside the frozen margin (−20% to +25%)" in the results, LOG.md and
+   DISCOVERY_REVIEWS.md. Every interval lies inside it.
+3. **The translator sentence** "A model need not track how many calls came before, or for how long, to read
+   call length" went beyond the bound. It now states the bound only, and that smaller changes are not ruled out.
+4. **CC BY-NC-SA.** The use is permitted, but the plan text was inconsistent. Noted under Deviations.
+5. **Check 2** measures inside the call the threshold found, so it is not fully independent of the threshold.
+   Noted under Other checks and Known limits after scoring.
+6. **43%** is what remained after the cat filter and the 4-call rule. The PR body is fixed; this record had
+   it right.
+
+**Rerun after the fixes.** I fetched the 93 S11 clips again. Four answered HTTP 429 and arrived on a retry a
+minute later; all 93 SHA-256 digests match the first fetch. I extracted S03 again (MD5s checked) and reran
+`score` from the unchanged harness. Its output is byte-identical to the committed JSON. The self-check
+reproduces every earlier field and adds the calibration below. Tests: 155 pass (29 skipped with the run venv,
+49 without numpy).
+
+**Exploratory calibration by planted size.** The frozen calibration's shuffling, with trends of 1, 1.25, 1.5
+and 2 times the margin (on the log scale) planted along count or along time. 200 data sets per world, 1,000
+resamples each, seed 20261222. [Output](2026-12-22-ext-meow-time-vs-count-selfcheck.json), key
+`exploratory_after_check_calibration_by_planted_size`.
+
+| Planted first-to-last change | Along count: count named | Along time: time named | Wrong variable named |
+| --- | --- | --- | --- |
+| +25% (the margin) | 2.5% | 4.5% | 0% |
+| +32% (1.25 × margin) | 47% | 43% | 0% |
+| +40% (1.5 × margin) | 98.5% | 88.5% | 0% |
+| +56% (2 × margin) | 100% | 100% | 0% |
+
+The rest were inconclusive, or "neither" at the margin (2% and 5%). The margin row repeats the frozen
+calibration with a different random stream (3% and 5% there). The design names the variable behind a trend
+of about 40% or more in most data sets and never named the wrong one. Collinearity widens the intervals but
+does not block attribution at that size. The checker's own exploratory run, with 100 data sets per world,
+gave 47% and 44%, 100% and 85%, and 100% and 100%.
 
 ## Handoffs and track record
 
@@ -327,11 +394,13 @@ hold too few.
   [PR #8](https://github.com/lazarevtill/pets2human/pull/8). Plan commit `995f8c9`; harness `f133679`;
   [PR #78](https://github.com/lazarevtill/pets2human/pull/78).
 - Track owner / data steward / analyst / checker: @lazarevtill is accountable. One Claude Code agent
-  (Opus 5.5) holds the steward, analyst and first-check roles. An independent checker agent reviews later.
+  (Opus 5.5) holds the steward, analyst and first-check roles. An independent checker agent reviewed head
+  `808dd6a`.
 - Output from each role: steward, eligibility counts, terms, fetch and private credit manifest (outside
   Git); analyst, harness, tests, score and calibration; first check, the self-check above.
-- Independent replay or self-check: self-check only so far. An independent checker agent reviews next. No
-  human has listened to the audio or checked the code. There is no fresh-data replication.
+- Independent replay or self-check: an independent checker agent reran head `808dd6a` from a fresh worktree
+  ([comment](https://github.com/lazarevtill/pets2human/pull/78#issuecomment-7939567073)). Every number reproduced. Its wording fixes are listed above. No human has listened to the
+  audio or checked the code. There is no fresh-data replication.
 - Links: [log](../../LOG.md), [sources](../../SOURCES.md), [discovery review](../../DISCOVERY_REVIEWS.md).
   Proposed discovery impact: none; this extends a negative result.
 - Related work: [PR #51](https://github.com/lazarevtill/pets2human/pull/51) tests call order on S40's Berlin

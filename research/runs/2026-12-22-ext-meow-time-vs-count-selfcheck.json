@@ -40,5 +40,39 @@
     0.15195
    ]
   }
+ },
+ "exploratory_after_check_calibration_by_planted_size": {
+  "1x margin along count": {
+   "count": 0.025,
+   "inconclusive": 0.955,
+   "neither": 0.02
+  },
+  "1x margin along time": {
+   "inconclusive": 0.905,
+   "neither": 0.05,
+   "time": 0.045
+  },
+  "1.25x margin along count": {
+   "count": 0.47,
+   "inconclusive": 0.53
+  },
+  "1.25x margin along time": {
+   "inconclusive": 0.57,
+   "time": 0.43
+  },
+  "1.5x margin along count": {
+   "count": 0.985,
+   "inconclusive": 0.015
+  },
+  "1.5x margin along time": {
+   "inconclusive": 0.115,
+   "time": 0.885
+  },
+  "2x margin along count": {
+   "count": 1.0
+  },
+  "2x margin along time": {
+   "time": 1.0
+  }
  }
 }

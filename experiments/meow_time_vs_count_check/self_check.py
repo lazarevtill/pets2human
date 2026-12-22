@@ -1,4 +1,5 @@
-"""Self-check of the primary fit by a second route, plus exploratory checks decided after scoring.
+"""Self-check of the primary fit by a second route, plus exploratory checks decided after scoring
+(the calibration by planted size was added after the independent check).
 
     python -m experiments.meow_time_vs_count_check.self_check WILD_CSV WILD_DIR INAT_DIR
 
@@ -27,6 +28,21 @@ def stacked(recs):
     return np.linalg.lstsq(np.vstack(rows), np.concatenate(y), rcond=None)[0]
 
 
+def calibrate_sizes(recs, scale, factors, rng, worlds=m.WORLDS, resamples=m.WORLD_RESAMPLES):
+    """Exploratory, added after the independent check: the frozen calibration with trends of
+    factor x the margin (on the log scale) planted along count or along time."""
+    table = {}
+    for factor in factors:
+        for world, axis, key in (("count", 0, "index"), ("time", 1, "time")):
+            tally = Counter()
+            for _ in range(worlds):
+                fake = [{**r, "duration": np.exp(np.log(rng.permutation(r["duration"]))
+                                                  + factor * m.MARGIN / scale[axis] * r[key])} for r in recs]
+                tally[m.outcome(m.partial(m.sums(fake, "duration"), scale, resamples, rng))] += 1
+            table[f"{factor}x margin along {world}"] = {k: v / worlds for k, v in sorted(tally.items())}
+    return table
+
+
 def main(wild_csv, wild_dir, inat_dir):
     recs, counts = m.recordings(Path(wild_csv), Path(wild_dir), Path(inat_dir))
     recs = m.measure(recs, counts)
@@ -48,7 +64,9 @@ def main(wild_csv, wild_dir, inat_dir):
             "exploratory_bootstrap_correlation_of_the_two_effects": float(np.corrcoef(bb, cc)[0, 1]),
             "exploratory_net_percent_over_typical_recording": [float(100 * np.expm1(b * k + c * t)),
                                                                 *map(float, np.percentile(net, [2.5, 97.5]))],
-            "exploratory_without_largest_uploader": rest_fit | {"percent": m.percent(rest_fit)}}
+            "exploratory_without_largest_uploader": rest_fit | {"percent": m.percent(rest_fit)},
+            "exploratory_after_check_calibration_by_planted_size":
+                calibrate_sizes(recs, (k, t), (1, 1.25, 1.5, 2), np.random.default_rng(m.SEED))}
 
 
 if __name__ == "__main__":
