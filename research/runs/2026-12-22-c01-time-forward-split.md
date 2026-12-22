@@ -6,7 +6,8 @@
 - Species and scope: cats; CatMeows only; three recorded situations (brushing, waiting for
   food, isolation in an unfamiliar place)
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
-  (Opus 5.5) acts as data steward and analyst; checker pending
+  (Opus 5.5) acts as data steward and analyst; checker: a second Claude agent (Opus 5.5) checked head `d5fe0209c371c961045b3ceaa0d44b897c5e55e455b402c616083feb851be79c` on 2026-12-22, not blind (see
+  [Handoffs](#handoffs-and-track-record))
 - Date: 2026-12-22. Runtime: Python 3.13, [pinned packages](../../experiments/c01_requirements.txt)
 - Command: `python -m experiments.c01_time_forward WAV_DIR` (exact invocation under
   [Reproduce](#reproduce))
@@ -220,14 +221,15 @@ vocal 0.376, background 0.394 and prior 0.325. Its post hoc version with each ca
 either in the core or in the handles of synthetic noise clips. The planted arm scores 1.0 and the
 other arm under 0.6. The frozen rule then returns "supported" or "contradicted". The test also
 checks that the overlap audit counts one deliberately copied later clip and that the output
-contains no source code.
+contains no source identifiers (no owner or cat codes from the synthetic file names).
 
 **Exploratory reading, after the scores (cannot change the verdict)**
 
 - T01 is the ten-cat home whose monthly session order is documented ([S43](https://doi.org/10.3390/ani10122390)). It has 9 test cats. There the cat-mean-removed arms nearly tie (39 vs 38
   correct), while the raw meow leads (50 vs 33). Most of the (b) advantage comes from the other
-  seven homes (meow 40 vs handles 28 correct, of 61). Each has one test cat. In those homes,
-  removing the cat's mean also removes the home's mean. Reading their session digits as recording
+  seven homes (meow 40 vs handles 28 correct, of 61). Each has one test cat. Six are one-cat
+  homes, where removing the cat's mean also removes the home's mean; T07 (4 test clips) has a
+  second cat with no test clips, so there the two means differ. Reading their session digits as recording
   order is an assumption, not documented (the checker raised this before scoring).
 - So the primary result rests mostly on small homes whose session order is unverified. In the one
   home with documented order, the adjusted meow did not beat its background.
@@ -305,11 +307,19 @@ outside one home is a scientific gap, not a rights gap.
 - Track owner: @lazarevtill. Data steward and analyst: Claude Code (Opus 5.5) for @lazarevtill.
   A first runner agent wrote the plan, the data check and the blocker note. A second runner agent
   re-checked the data, wrote the harness, scored once and wrote these results. The same model
-  filled both roles in both runs. Checker: pending.
+  filled both roles in both runs. Checker: a second Claude agent (Opus 5.5) checked head `d5fe0209c371c961045b3ceaa0d44b897c5e55e455b402c616083feb851be79c` on 2026-12-22, not blind. It reran
+  `runtests.sh` (21 modules OK), the link checker (0 broken) and the exact Reproduce command on
+  the local S03 copy with the guard's gate lines in place (output byte-identical to the committed
+  JSON). It also checked commit order and the unchanged frozen plan, matched every published
+  number to the JSON, and matched all 974 CatMeows file names and name tokens against the added
+  lines (no identifiers). It found only wording issues, fixed in place: T07 is not a one-cat home,
+  the synthetic test checks for source identifiers rather than source code, and the LOG track
+  row lacked #37. It could not verify that the harness predates any feature read.
 - Steward output: source and terms check, digest and split recount. Analyst output: harness,
-  synthetic tests, one scoring run, aggregate JSON and this record. Unresolved: an independent check.
-- Independent replay or self-check: self-check only. The synthetic tests pass, and the harness
-  recount matches the frozen counts. No independent replay and no fresh-data replication yet.
+  synthetic tests, one scoring run, aggregate JSON and this record. Unresolved: an independent human or blind check.
+- Independent replay or self-check: the synthetic tests pass, and the harness recount matches
+  the frozen counts. A second agent of the same model replayed the scoring byte-identically, not
+  blind. No independent human replay and no fresh-data replication yet.
 - Links: [contribution log](../../LOG.md#contributions), [source-use row](../../SOURCES.md#use-log)
   and [discovery review](../../DISCOVERY_REVIEWS.md). Proposed discovery impact: qualifies C01
   within the same homes; no translation claim.
