@@ -216,6 +216,30 @@ This is the first test in the repository with cats as listeners. It comes from a
 (Hannover colony), call type and species than [PR #10](https://github.com/lazarevtill/pets2human/pull/10),
 which tested dogs. It applies the difference-of-effects check of PR #10 to cats.
 
+## Amendment 0, before scoring (2026-12-22)
+
+Made after `--describe` showed the file's structure and coding counts, and before any per-cat
+value or test was computed.
+
+- **Numbers stored as text.** The file stores the 166 non-responses as the number 1.0 and the 72
+  orientation latencies as text, such as "0.28". The frozen rule sends "text" to 1.0 s. That was
+  meant for non-numeric codes; read literally, it would have erased every orientation. Text that
+  reads as a number is now read as a number. Result: 72 orientations inside 1 s (30%) and 166
+  non-responses already at the window end. 72 is inside the planned 40–120 range and close to the
+  paper's 36% (within 5 s) times 85% (within 1 s), about 31%. No other rule touched any row.
+- **Stop rules passed.** 17 cats, 8 coded female, 238 rows, 7 Low and 7 High rows per cat, 4
+  experienced females.
+- **Caller route.** `raw data_GEE` has no caller column; its labels are animal ID, sex,
+  experience, arousal, trial and latency [s]. `raw data_Acoustic analysis` has `Sender (Kitten ID)`,
+  `Arousal` (high, low) and `female latency [s]`: 7 senders with one High and one Low call each.
+  So route 2 applies for females. There is no male latency column, so **the male caller check is
+  blocked**. Added check: each female heard each stimulus once, so the sheet's mean over the 7
+  High (and the 7 Low) stimuli must equal the GEE sheet's female mean over High (and Low) trials.
+  The record reports both.
+- **Seen by accident.** While printing the acoustic sheet's labels, its first two data rows were
+  shown: two High-call female latencies (0.805 and 0.775 s) and acoustic values. No rule was
+  changed after that.
+
 ## Results
 
 Not run yet.
