@@ -1,0 +1,48 @@
+{
+ "sessions": 30,
+ "dogs": 17,
+ "dates": 11,
+ "reviewed_dog_events": 2055,
+ "first_layer_dog_events": 2341,
+ "pairs": 1554,
+ "agreed_relabelled": {
+  "Pant": [
+   863,
+   163
+  ],
+  "Other": [
+   245,
+   33
+  ],
+  "Grunt": [
+   72,
+   28
+  ],
+  "Growl": [
+   140,
+   10
+  ]
+ },
+ "relabelled_per_dog_sorted": [
+  47,
+  33,
+  24,
+  24,
+  17,
+  17,
+  16,
+  11,
+  8,
+  8,
+  8,
+  7,
+  5,
+  4,
+  2,
+  2,
+  1
+ ],
+ "qualifying_dogs": 13,
+ "qualifying_dates": 9,
+ "paired_events_under_0.1_s": 8
+}

@@ -4,8 +4,9 @@
   2026-12-22: gap 0.062 macro-F1 (0.052 to 0.076), against T-6's 0.068. Plan frozen in `9b4ad6a`; eligibility code
   `5a0a34e`; scoring code `326dddc`, committed before the run. Scoring was delayed by a local training guard and
   resumed by a second runner the same day (see *Delay and resumption*)
-- Species and scope: dogs; an independent replay of [T-6](2026-12-21-dogspeak-split-inflation.md) on the same
-  recordings, rebuilt from its written plan. **Not a replication:** no new dogs, channels or clips.
+- Species and scope: dogs; an independent replay of [T-6](2026-12-21-dogspeak-split-inflation.md) from the same
+  3,344 candidates, rebuilt from its written plan. The runs share 2,049 of 2,520 selected clips
+  and all 126 dogs. The analyst knew the headline results but did not see the original code.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5) is track owner,
   data steward and analyst. Checker: a second Claude agent (Opus 5.5), not blind, checked head `6b9165d` on
   2026-12-22 (see *Handoffs and track record*).
@@ -271,8 +272,9 @@ was run, because the agreement rule calls for one only when the numbers disagree
 
 ## Limits
 
-- Same recordings and the same 3,344 downloaded candidates as T-6. The agreement shows robustness to implementation
-  choices, not to new dogs, channels or clips. This is a replay, not a replication.
+- The two runs shared the same 3,344 candidates and selected 2,049 clips in common. Both the implementation
+  and the choice of the other 471 clips differed, so their effects cannot be separated. No new dogs or
+  channels were tested.
 - One dog is one channel, so breed, dog and channel are confounded. The held-out signal may come from recording
   traits shared within a breed's channels.
 - The analyst knew T-6's headline numbers and, through the batch summary, two secondary ones. All choices were frozen
@@ -342,7 +344,7 @@ the video owners. This run does not close that gap.
 - Output from each role and unresolved responsibility: the steward verified checksums and terms; the analyst wrote
   and tested the code and scored the plan once. Unresolved: the video owners' permission. The sample
   match with T-6's harness is now checked (same 126 dogs, 2,049 of 2,520 clips shared)
-- Independent replay or self-check: an independent replay of T-6 from its written plan on the same recordings,
+- Independent replay or self-check: an independent replay of T-6 from its written plan on the same pool of candidates,
   blind to T-6's code and results section with the disclosed exceptions. Reproduced. No replication on new dogs
 - Links: [LOG.md](../../LOG.md#contributions), [SOURCES.md use log](../../SOURCES.md#use-log),
   [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md); proposed discovery impact: none (T-6 supports protocol H2 and
