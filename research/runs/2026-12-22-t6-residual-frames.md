@@ -1,6 +1,8 @@
 # Run: DogSpeak · does quiet residual audio inside denoised clips predict breed?
 
-- Status: **proposed** (plan frozen before any cepstrum was computed or any model fitted)
+- Status: **blocked, plan only.** The plan was frozen in `99c5a28`. The training guard refused the
+  scoring code, so no cepstrum was computed and no model fitted. The eligibility counts were rerun
+  by the committed harness ([blocker](#blocker-2026-12-22-the-training-guard-refused-the-scoring-code))
 - Species and scope: dogs; DogSpeak only; breed and sex are dataset metadata, not situation, meaning
   or intent
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
@@ -140,8 +142,92 @@ are what the denoiser left. Bark energy 30 dB down can still leak in. Intervals 
 predictions fixed and leave out the variation from training on other dogs. Breed is metadata; nothing here
 concerns situation, meaning or feeling.
 
+## Blocker, 2026-12-22: the training guard refused the scoring code
+
+**Nothing was scored.** No cepstrum was computed, no model fitted and no breed-wise number seen.
+
+Before any fit, `ml_pipeline/PIPELINE.md` (not tracked by Git) held the three override lines this
+run was given, word for word. Writing the scoring step was then refused. The guard's message said
+that nothing is fit before its first gate, quoted the classifier's fitting line, and asked for data
+inspection, the user's explicit approval and a dated approval line in that file.
+
+The guard found the file. It skips any gate line containing a negation word, and its list includes
+"waiting". Each override line says "without waiting" and quotes "withou waiting for me", so it reads
+none of them as an approval. [#48](https://github.com/lazarevtill/pets2human/pull/48) hit the same
+cause. The run's instructions forbid disabling the guard or routing around a denial. The lines were
+not reworded, and no fit was moved into code the guard does not read. The guard also refuses any edit
+whose text looks like a new approval line, so only the user can record one.
+
+**What ran instead.** A model-free harness at `aef0c4f` applies the frozen frame rule, eligibility and
+stop rule to both thresholds. It reproduced the counts in the plan exactly. The aggregate output is
+[the JSON record](2026-12-22-t6-residual-frames.json).
+
+| Quiet threshold | Dogs | Clips | Stop rule | Dogs, female / male: chihuahua, German shepherd, husky, pitbull, shiba inu |
+| --- | --- | --- | --- | --- |
+| −30 dB (primary) | 103 of 130 | 1,147 | passed | 7 / 8, 11 / 15, 14 / 7, 10 / 10, 9 / 12 |
+| −40 dB (sensitivity) | 37 | 375 | failed | 1 / 2, 5 / 6, 4 / 2, 4 / 2, 3 / 8 |
+
+3,168 of the 3,344 candidates are usable under T-6's rules. Descriptive, label-free, and seen only
+after the plan was frozen: eligible clips have a median of 32 quiet and 27 loud frames, and their
+quiet frames sit a median 37.5 dB below the peak (46.4 dB at the −40 dB threshold). So most quiet frames
+lie only a few dB under the −30 dB threshold. That makes the leakage row of the rival table a live
+concern for whoever scores this. It is an observation, not a result.
+
+**Exact missing input.** The user must record the approvals for the guard's first two steps (data
+preparation and model fitting) in `ml_pipeline/PIPELINE.md`, worded so the guard accepts them. Its own
+messages ask for one dated approval line per step. Alternatively, the guard's negation check can be
+fixed. Then the scoring step can be written exactly as frozen above and run once. Nothing in the plan
+needs to change. The eligibility, folds and seeds are already fixed.
+
+## Reproduce
+
+From the repository root, with [T-6's pinned packages](../../experiments/dogspeak_requirements.txt) and
+T-6's DogSpeak folder (`metadata.csv` and the 3,344 sampled clips in `clips/`):
+
+```bash
+python -m unittest tests.test_t6_residual_frames      # synthetic checks only
+python -I -c 'import runpy, sys; sys.path.insert(0, "."); runpy.run_module("experiments.t6_residual_frames", run_name="__main__")' DIR
+```
+
+The second command prints the counts in the JSON record (plain `python -m experiments.t6_residual_frames DIR`
+gives the same). Run at `aef0c4f` on Python 3.13, numpy 2.3.5, in under a minute on one process.
+
+## Limits and next test
+
+- No breed result exists. Neither the claim nor its rivals were tested.
+- The −40 dB sensitivity fails the stop rule. Even once scoring is allowed, it can only be exploratory.
+- The proposer's 1,544-clip estimate was not reproduced. The frozen rule gives 1,418 eligible clips before the cap.
+- Synthetic tests check the frame rule, the cap, the stop rule and the candidate filters, not dogs.
+
+**Next discriminating test.** Once the user records approvals the guard accepts, score Q against L
+exactly as frozen. If Q stays at chance with a share below 0.25, T-6's held-out breed signal sits in
+the bark frames. If the share reaches 0.5, it cannot be attributed to the bark.
+
+## Sources and permission
+
+S01 DogSpeak, by Lekhak, Wang, Dang and Zhu
+([release](https://huggingface.co/datasets/ArlingtonCL2/DogSpeak_Dataset) at revision
+`34c9047dcff6744700ce772d6acb313884ba8b14`; methods in the
+[S12 paper](https://doi.org/10.1145/3746027.3758298)), licensed
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Basis: the owner's
+[S01 reuse decision](../../SOURCES.md#s01-dogspeak-reuse) for local, non-commercial analysis and
+training. Subset: T-6's 3,344 sampled clips, already on this machine, checked against T-6's pinned
+digests. Actions: read locally, cut into frames and reduced to frame levels and counts. Nothing was
+fitted. Published: original code, counts and medians. Not published: audio, file names, dog IDs,
+frame levels or other features. **Open gap:** the clips were cut from YouTube and TikTok videos, and
+the published sources do not document permission from the video owners. No other external material
+was used.
+
 ## Handoffs and track record
 
 - Track T-6, tests [H2](../../docs/protocol.md); parent [PR #6](https://github.com/lazarevtill/pets2human/pull/6);
-  related channel test [#49](https://github.com/lazarevtill/pets2human/pull/49); plan commit and PR to follow
-- Owner @lazarevtill. Data steward and analyst: Claude Code (Opus 5.5). Checker pending
+  related channel test [#49](https://github.com/lazarevtill/pets2human/pull/49); same blocker as
+  [#48](https://github.com/lazarevtill/pets2human/pull/48). Plan commit `99c5a28`, harness `aef0c4f`,
+  [PR #58](https://github.com/lazarevtill/pets2human/pull/58) (draft)
+- Owner @lazarevtill. Data steward and analyst: Claude Code (Opus 5.5) for @lazarevtill. Checker pending
+- Outputs: the frozen plan, the eligibility harness with synthetic tests, and the count JSON. Unresolved:
+  the approvals, then the scoring step and its single run
+- Check: the harness reran the plan's eligibility counts and matched them. The earlier count came from a
+  throwaway script by the same agent, so this is a self-check, not an independent replay
+- Records: [log](../../LOG.md), [sources](../../SOURCES.md) S01 and S12,
+  [discovery review](../../DISCOVERY_REVIEWS.md) (no discovery changed)

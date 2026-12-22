@@ -1,0 +1,69 @@
+{
+ "run": "T-6 residual frames, eligibility only",
+ "plan_commit": "99c5a28",
+ "harness_commit": "aef0c4f",
+ "status": "blocked: the training guard refused the scoring code; no model fitted, no cepstrum computed",
+ "dataset": "S01 DogSpeak 34c9047dcff6744700ce772d6acb313884ba8b14",
+ "candidates_usable": 3168,
+ "candidate_dogs": 130,
+ "primary_gate_30_db": {
+  "dogs": 103,
+  "clips": 1147,
+  "stop_rule_passed": true,
+  "dogs_female_male_by_breed": {
+   "chihuahua": [
+    7,
+    8
+   ],
+   "german shepherd": [
+    11,
+    15
+   ],
+   "husky": [
+    14,
+    7
+   ],
+   "pitbull": [
+    10,
+    10
+   ],
+   "shiba inu": [
+    9,
+    12
+   ]
+  },
+  "median_quiet_frames_per_clip": 32.0,
+  "median_loud_frames_per_clip": 27.0,
+  "median_quiet_db_below_peak": 37.5
+ },
+ "sensitivity_gate_40_db": {
+  "dogs": 37,
+  "clips": 375,
+  "stop_rule_passed": false,
+  "dogs_female_male_by_breed": {
+   "chihuahua": [
+    1,
+    2
+   ],
+   "german shepherd": [
+    5,
+    6
+   ],
+   "husky": [
+    4,
+    2
+   ],
+   "pitbull": [
+    4,
+    2
+   ],
+   "shiba inu": [
+    3,
+    8
+   ]
+  },
+  "median_quiet_frames_per_clip": 35.0,
+  "median_loud_frames_per_clip": 30.0,
+  "median_quiet_db_below_peak": 46.4
+ }
+}
