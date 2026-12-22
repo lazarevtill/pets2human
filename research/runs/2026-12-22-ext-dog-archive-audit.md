@@ -1,9 +1,9 @@
 # Run: can sound archives and citizen-science platforms carry a waiting dog test?
 
-- Status: **proposed**. Plan frozen before any record content was read.
+- Status: **supported within scope** (the forecast "none qualifies" holds). No subset of 804 dog sound records meets every need of any test. Plan frozen at `6e565d6` before any record content was read.
 - Species and scope: domestic dogs; public record metadata only. No recording is fetched, played, decoded or scored.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5) as track owner, data steward, analyst and first checker
-- Repository commit, runtime version, date, command: branch `ext-dog-archive-audit` from `49cad9a`; Python 3.13; 2026-12-22. Command fixed after the code exists.
+- Repository commit, runtime version, date, command: branch `ext-dog-archive-audit` from `49cad9a`; Python 3.13.13, standard library only; 2026-12-22. Commands under [Reproduction](#reproduction).
 - Dataset source, pinned version and permitted use: public metadata APIs, read once on 2026-12-22 (see "Inputs"). Each record keeps its own licence.
 - Creator, collection and annotation credits, source and terms links: recorders on each platform; Museum für Naturkunde Berlin (S62); GBIF; iNaturalist; Wikimedia Commons. Credited in SOURCES.md with the result.
 - Exact input subset, intended actions, commercial status, consent and limits on public outputs: dog records with sound and their text, read to count recorders, licences, situations and breeds. Non-commercial. Only counts and original code are published. No record IDs, recorder names, logins, places or descriptions.
@@ -152,8 +152,139 @@ Recorder is a proxy for household and dog. Uploader text is written at upload, n
 not listed above (Freesound, Macaulay Library, xeno-canto, British Library, BBC sound effects) are not covered. Nobody is
 contacted. "None found" is about these queries on this date.
 
+## Result (2026-12-22)
+
+**Claim tested: no archive or platform subset meets every need of a waiting dog test, the dog H1 floor or the
+size-matched breed rule.** The claim holds. Every subset fails every test, under both licence readings, with the owner's
+reading and with the keyword rules. All counts are in the [result file](2026-12-22-ext-dog-archive-audit.json).
+
+| Subset | Dog sound records | Recorders | Eligible records (recorders) | G1 | G2 and size rule | G3 | G4 | H1 floor |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Berlin archive | 93 | 8 | 27 (4) | cannot | cannot | cannot | cannot | cannot |
+| Other GBIF datasets | 69 | 11 | 0 (0) | cannot | cannot | cannot | cannot | cannot |
+| iNaturalist | 573 | 401 | 398 (245) | cannot | cannot | cannot | cannot | cannot |
+| Wikimedia Commons | 69 | 34 | 68 (33) | cannot | cannot | cannot | cannot | cannot |
+| All four, duplicates merged | 804 | 454 | 493 (282) | cannot | cannot | cannot | cannot | cannot |
+
+"Eligible" means an open licence on the sound file, a recorder and a date, and no sign of distress.
+
+**H1 floor (two situations with 10 or more recorders each).** Only 121 of the 282 eligible recorders wrote any text at all.
+After every one of their records was read, the largest situations were play (5 recorders), someone passing by or arriving
+(4), and kennel or shelter, another animal, and another dog (3 each). No situation reaches 10, so no subset has two.
+
+**Breeds (G2 and T-6's size-matched rule).** No breed reaches 10 dogs. The most were 2 recorders each for beagle, basset
+and labrador. 15 breeds were named once or twice. No breed standard was looked up, because none reached the floor.
+
+**G1 and G3.** None of the four platforms stores time-aligned event annotations, and no record says such annotations exist.
+
+**G4.** Three records mention a response. All three describe the caller's own call in response to something: a TV
+theme tune (two files of one malamute) or a disturbance by other dogs. None describes a listener's behaviour before and after
+a dog's call.
+
+## Terms
+
+| Subset | Per-file terms read | S1 |
+| --- | --- | --- |
+| Berlin | GBIF lists CC BY-NC-SA for 91 sound files and CC BY-SA for 2. The archive's own export lists CC BY-SA for 52 of them, CC BY-NC-SA for 27, and does not contain 14 | 28 met (same terms in both); 51 conflict and 14 not in the export: unknown |
+| Other GBIF | 66 Borror Laboratory files say "Copyright Borror Lab of Bioacoustics, Ohio State University 2018" while the record says CC0. 3 files have no licence of their own | 0 met |
+| iNaturalist | Set by each recorder: CC BY-NC 352, CC BY 33, CC0 13, CC BY-SA 6, CC BY-NC-ND 2, CC BY-NC-SA 1, none (all rights reserved) 166 | 407 met |
+| Commons | CC BY-SA 53, CC BY 6, public domain 6, CC0 4 | 69 met |
+
+The forecast that the Berlin archive "stays undecided on terms" holds for 65 of its 93 files. It does not matter for any
+verdict: its 93 sound files come from 8 recorders, and GBIF holds no text for any of them, so no floor of 10 recorders
+can be reached whatever the terms. The two licence readings give the same marks, because the plan reads licence basis
+"as strict" for a single file.
+
+## Check
+
+- **Blind re-mark (self-check by a second method).** The seeded draw took 66 of the 326 records with any text (20%).
+  The owner marked them from the text alone and hashed the marks (`34d33af6…`) before any comparison.
+
+  | Field | Agree | Rules coded, reading none | Reading coded, rules none | Rule recall of the reading's codes |
+  | --- | --- | --- | --- | --- |
+  | Situation | 55 of 66, kappa 0.22 | 4 | 7 | 0.22 (2 of 9) |
+  | Breed | 62 of 66 | 3 | 1 | 0.86 |
+  | Distress | 64 of 66 | 2 | 0 | 1.00 |
+  | Reply | 66 of 66 | 0 | 0 | none to find |
+
+- **Decision rule applied as frozen.** Situation and breed recall were below 0.9. The rules counted 12 recorders for
+  "another animal" across all four platforms and 8 on iNaturalist, both at least half a floor. So every text-bearing eligible record
+  on iNaturalist and Commons was read in full: 162 more records, 228 in all. That reading decides those subsets.
+  It confirmed 3 recorders for "another animal". Most rule hits were birders who named the birds they were recording.
+- **The rules alone give the same verdicts.** Their largest counts are 12 recorders for "another animal" and 5 for play, so
+  only one situation reaches 10.
+- **Robustness, as planned.** Counting ambiguous records for every situation they match, or including
+  distress-flagged records, changes no verdict.
+- **Exploratory, decided after the data were seen.** (a) Adding the archive's own descriptions to the 93 Berlin files
+  gives text for 79 of them, but still only 8 recorders: no verdict changes. (b) Counting all kept records whatever
+  their licence, the rules give 18 recorders for "another animal" and 6 for play. That is still one situation, and the
+  reading showed the rules overcount "another animal".
+
+## Deviations and limits
+
+- **Totals.** iNaturalist's 615 dog observations with sound include 42 dingo observations, so 573 were kept, as planned.
+  Of GBIF's 259 dog records with sound, 93 are the Berlin files, 70 copy kept iNaturalist observations and 27 copy
+  iNaturalist dingo observations from Australia. GBIF files these 27 under *Canis familiaris*, so the plan's name rule missed
+  them. All 27 matched iNaturalist's 42 dingo observations in one extra request, and they were dropped.
+- **Fetching.** The Commons search often answered "too busy", and once with HTTP 429. Retries with 15 s waits were added,
+  and the fetch was made resumable. Field names, ID formats and licence counts of the first Berlin replies were looked
+  at to write the matching code. No text field was read before the plan said so. All replies used here come from one
+  run on 2026-12-22: 56 replies, combined SHA-256 `7a464f5f…`. The archive export has SHA-256 `a411cd43…`.
+- **Archive export.** The export address was found in the site's own scripts. *Canis lupus f. familiaris* worked; three other
+  names returned nothing. The plan reads the archive for terms only, and GBIF has no text for the
+  Berlin files, so Berlin has no situation text in the main result. The archive's descriptions were used only in
+  exploratory check (a).
+- **Commons first look.** The queries found 1,747 files. Before reading, a script set aside 702 with no dog word in title or
+  description and 640 human pronunciation files: 557 from Lingua Libre and 83 by title pattern, all listed and glanced at.
+  A second word list run over the 702 recovered 2 dog soundscapes. The other 405 were read, and 67 kept: 69 files in all.
+  Dropped on reading: wolves, coyotes, jackals, African wild dogs, New Guinea singing dogs, raccoon dogs,
+  prairie dogs, a coin-operated dog voice, one file with only a dog category and no text, music, audiobooks, speech and
+  pronunciations.
+- **Code.** A first draft used a record's licence when its file had none, under the licence-basis reading. A unit test
+  showed that this did not match the plan, and it was removed before any count was seen.
+- **The reader.** The owner wrote the codebook and did all of the reading. The full reading of 162 records came after the aggregate rule counts and the
+  sample agreement had been seen, but no per-record rule marks were shown. Distress was read more widely than the
+  keyword list: a crying puppy, a squealing dog, separation distress, barking at fireworks, fear of the microphone and
+  puppies that needed comforting were flagged and not used.
+- **Proxies.** A recorder stands in for household and dog. One Commons uploader has 23 files of several named dogs.
+  iNaturalist observations are mostly single files: 345 of 401 recorders have one.
+- **Not covered.** Freesound, Macaulay Library, xeno-canto (dogs only as background), British Library and BBC sound effects.
+  Freesound probably holds the most dog sounds with per-file licences and uploader descriptions. No audio was fetched,
+  so whether a dog is audible in each file was not checked. Text is written at upload, not coded at the time.
+  The platforms change daily; counts are for 2026-12-22.
+- Nobody was contacted.
+
+## Evidence strength
+
+Moderate, for these four platforms on this date. The decisive counts are far below the floors: at most 5 recorders per
+situation and 2 per breed, against 10. Every eligible record with text was read. Against this: one reader, who also wrote the rules,
+and rules that agreed poorly with the reading. An independent re-mark has not yet been done.
+
+## Next discriminating test
+
+Run the same frozen needs and codebook on Freesound's dog sounds. It is the only open platform where uploaders routinely
+describe what happened, under per-file Creative Commons licences. Its API needs a key, so the maintainer decides. If two
+situations there reach 10 recorders each, a dog H1 test becomes possible without new recordings.
+
+## Reproduction
+
+```
+python -I experiments/archive_dog_audit.py fetch SCRATCH     # about 60 requests; Commons retries can take 30 minutes
+# owner's first look: one 16-hex key per kept Commons file in SCRATCH/commons_keep.txt
+python -I experiments/archive_dog_audit.py sample SCRATCH    # 66 of 326 text-bearing records with this snapshot
+# owner's marks: SCRATCH/reading.csv with columns h, pass (sample or full), situation, breed, distress, reply
+python -I experiments/archive_dog_audit.py summary SCRATCH > research/runs/2026-12-22-ext-dog-archive-audit.json
+python -m unittest tests.test_archive_dog_audit
+```
+
+The platforms change, so a new fetch will not match this snapshot exactly. The replies, the keep list (SHA-256
+`8262e3de…`) and the reading (`483b0e95…`) stay in private scratch for the checker. They hold record IDs and recorder names.
+Rerunning `summary` on that scratch reproduces the result file exactly.
+
 ## Handoffs and track record
 
-- Track ID, parent contribution, exact plan commit, and verified PR: T-19 follow-up; parent [PR #19](https://github.com/lazarevtill/pets2human/pull/19); plan commit and PR added after push
-- Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for owner, steward, analyst and the first self-check; an independent checker agent reviews afterwards
-- Links to contribution log, source-use row and proposed discovery impact: added with the result
+- Track ID, parent contribution, exact plan commit, and verified PR: T-19 follow-up; parent [PR #19](https://github.com/lazarevtill/pets2human/pull/19); plan commit `6e565d6`; [PR #70](https://github.com/lazarevtill/pets2human/pull/70)
+- Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) did the owner, steward and analyst work and the first self-check. It froze the plan, wrote the code, fetched the metadata, made the Commons first look and did all of the reading. An independent checker agent reviews afterwards. @lazarevtill is accountable.
+- Output from each role and unresolved responsibility: the result file and this record. Still open: an independent re-mark of the seeded draw and the counted records
+- Independent replay or self-check: a self-check only, comparing keyword rules with reading. Not a replication
+- Links to contribution log, source-use row and proposed discovery impact: [log](../../LOG.md), [sources](../../SOURCES.md) (S62, S94 to S96), [discovery review](../../DISCOVERY_REVIEWS.md). Proposed discovery impact: none
