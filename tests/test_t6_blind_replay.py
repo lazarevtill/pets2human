@@ -127,6 +127,33 @@ class BlindReplayTest(unittest.TestCase):
         for bad in ({"gap": 0.049}, {"interval": [0.0, 0.09]}, {"draw_gaps": ok[:-1] + [0.0]}, {"p": 0.05}):
             self.assertEqual(rule(**bad), "not reproduced")
 
+    def test_scoring_on_separable_synthetic_breeds(self):
+        rng = np.random.default_rng(5)
+        breed, sex = np.repeat(np.arange(5), 2), np.array(["female", "male"] * 5)
+        dog = np.repeat(np.arange(10), 20)
+        X = rng.normal(size=(200, 41))
+        X[np.arange(200), breed[dog]] += 6
+        r, h, capped = t.both_arms(X, dog, breed, sex, np.random.default_rng(6), np.random.default_rng(7))
+        self.assertEqual((r.sum(), h.sum(), capped), (200, 200, 0))
+        self.assertEqual((t.macro_f1(t.confusion(r, breed)), t.macro_f1(t.confusion(h, breed))), (1.0, 1.0))
+        t._init(X, dog, breed, sex)
+        with patch.object(t, "DRAWS", (11, 12)):
+            real = [t._task(("real", s)) for s in t.DRAWS]
+            perms = [t._task(("perm", k)) for k in (1, 2, 3)]
+        self.assertTrue(np.array_equal(real[0][0], t._task(("real", 11))[0]))
+        for _, fake, _, _ in perms:
+            self.assertEqual(sorted(fake[sex == "male"]), sorted(breed[sex == "male"]))
+        perm = np.array([o[0] for o in perms])
+        out = t.summarize(np.array([o[0] for o in real]), np.array([o[1] for o in real]), perm, breed,
+                          ["a", "b", "c", "d", "e"])
+        self.assertEqual((out["random_split"]["mean"], out["dog_held_out"]["mean"], out["gap"]["mean"]), (1, 1, 0))
+        self.assertEqual(out["gap"]["interval"], [0, 0])
+        self.assertAlmostEqual(out["shuffled_label_control"]["held_out_p"], 0.25)
+        self.assertAlmostEqual(out["shuffled_label_control"]["chance_mean_shuffled_held_out"], perm[:, 1].mean())
+        self.assertEqual(out["t6_rule_verdict"], "contradicted")
+        self.assertEqual(out["agreement_with_t6"], "not reproduced")
+        self.assertEqual(out["random_split"]["per_class"]["support_clips_per_draw"]["a"], 40)
+
 
 if __name__ == "__main__":
     unittest.main()
