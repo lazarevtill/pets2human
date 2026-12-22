@@ -1,14 +1,18 @@
 # Run: B01 · do female but not male cats respond faster to high-arousal kitten calls when each cat counts once?
 
-- Status: **proposed; plan frozen before the data table was opened**
+- Status: **supported within scope, for these 7 call pairs.** Each cat counted once, female cats
+  sped up to High calls more than male cats did: +0.111 s (95% interval +0.044 to +0.190), exact
+  p = 0.008. The female effect was **not shown across the 7 kitten callers** (p = 0.0625), and
+  the speed-up is mostly a higher share of orientations inside 1 s. Reanalysis, partly foreseeable.
+  Plan frozen in `fb7effc`, amendment 0 in `588be84` before scoring, scored once on 2026-12-22.
 - Species and scope: adult cats as listeners. One published playback study with 17 cats from one
   breeding colony, reanalyzed. This project plays no sounds to animals.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code
   (Opus 5.5) acts as the owner's agent, data steward, analyst and first checker. An independent
   checker agent reviews the PR afterwards.
 - Repository commit, runtime version, date, command: branched from `49cad9a`, 2026-12-22.
-  Python 3.13, standard library only. Command in [Reproduction](#reproduction), filled in after
-  the run.
+  Python 3.13, standard library only; the self-check uses numpy 2.4.6. Commands in
+  [Reproduction](#reproduction).
 - Dataset source, pinned version and permitted use: Additional file 1 of
   [Konerding and coauthors (2016)](https://doi.org/10.1186/s12862-016-0718-9),
   `12862_2016_718_MOESM1_ESM.xlsx`, 18,914 bytes, MD5 `e852313747004317eaff8fcfba70179a`,
@@ -26,15 +30,18 @@
   `Raw data_Acoustic analysis` is opened only for the caller check below, and only its stimulus
   labels and any latency columns are read. Non-commercial research. Public outputs: aggregates,
   per-cat summaries under new labels (F1–F8, M1–M9), and original code. The authors' cat IDs
-  are not published.
+  are not published. *Note after scoring:* the authors' IDs turned out to be the same generic
+  codes, F1–F8 and M1–M9, so the new labels coincide with them. They name no person or home and
+  sit in a CC0 table, so they are kept. The 7 kitten IDs are not published; callers are reported
+  only as sorted values.
 - Documented basis: the article's Rights statement says the article is
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and that the
   [CC0 waiver](https://creativecommons.org/publicdomain/zero/1.0/) applies to the data made
   available in the article. The figshare item lists CC BY 4.0 and CC0. Either allows analysis and
   publication of derived numbers; credit is given anyway. The
   [T-18 audit](2026-12-21-cat-source-audit.md) listed this file as a table of measurements with
-  7 callers and recorded its license as "none found" for the paper PDF; the figshare item corrects
-  that. New source ID **S84** (provisional; renumber if another PR takes it first). The kitten
+  7 callers under CC BY 4.0, and the paper itself with license "none found". The article's Rights
+  statement corrects the second entry. New source ID **S84** (provisional; renumber if another PR takes it first). The kitten
   recordings are not part of the file and are not used.
 - Labels and meaning: see [Labels](#labels).
 
@@ -240,22 +247,117 @@ value or test was computed.
   shown: two High-call female latencies (0.805 and 0.775 s) and acoustic values. No rule was
   changed after that.
 
-## Results
+## Results (2026-12-22, scored once)
 
-Not run yet.
+Output: [`2026-12-22-ext-kitten-arousal-cat-level.json`](2026-12-22-ext-kitten-arousal-cat-level.json)
+(aggregates and per-cat summaries under new labels). 238 presentations, 17 cats, 72 orientations
+inside 1 s. Speed-up d is Low minus High restricted mean latency, in seconds; positive means
+sooner (or more often) after High calls.
+
+**Primary.** Female mean d minus male mean d = **+0.111 s**, 95% bootstrap interval **+0.044 to
++0.190**. Exact two-sided **p = 0.008** (194 of 24,310 labelings at least as extreme). Under the
+frozen rule: **supported at the cat level.** Published reference: Sex × Arousal W = 11.81,
+p < 0.001 (quoted, not refitted).
+
+| Group | Cats | Mean d (s) | 95% interval | d > 0 / = 0 / < 0 | Exact test |
+| --- | --- | --- | --- | --- | --- |
+| Females | 8 | +0.093 | +0.052 to +0.139 | 8 / 0 / 0 | one-sided p = 1/256 = 0.004 |
+| Males | 9 | −0.018 | −0.082 to +0.032 | 4 / 3 / 2 | two-sided p = 0.63 |
+
+The male interval excludes the female mean in this sample. Male d ranged from −0.223 to +0.080;
+the two negative males (−0.223 and −0.109) oriented less often after High calls.
+
+**Caller check (route 2, females only).** Per kitten, the authors' female mean latency to the Low
+call minus that to the High call. Their means equal this run's GEE-sheet female means (Low 0.821 s,
+High 0.729 s), so the two sheets agree and use the same coding. Mean +0.093 s; 5 of 7 callers
+positive; sorted values −0.065, −0.005, +0.055, +0.065, +0.095, +0.190, +0.315. Exact one-sided
+**p = 0.0625** (8 of 128). Leaving one caller out, the mean stays between +0.056 and +0.119.
+Under the frozen rule: **not shown across callers.** The male caller check is **blocked**: the
+file has no per-stimulus male latency.
+
+**Robustness checks** (planned; none can change the verdict):
+
+| Check | Female − male | Exact p | Reading |
+| --- | --- | --- | --- |
+| R1 medians | +0.176 s | 0.089 | 11 of 17 cats have a median difference of 0, as foreseen in the plan |
+| R2 share of orientations inside 1 s, High − Low | +0.175 | 0.060 | Females +0.143, males −0.032 |
+| R3 latency among orientations only (6 F, 6 M) | +0.009 s | 0.89 | Females +0.041 s, males +0.031 s |
+| R4 leave one cat out (17 runs) | +0.085 to +0.123 s | 0.002 to 0.023 | No sign change; every p ≤ 0.05 |
+| R5 adjusted for trial number | +0.088 s | 0.022 | High trials came 0.50 (F) and 0.14 (M) positions earlier on average |
+| R6 experience (females, descriptive) | experienced +0.061 s, naive +0.124 s | — | 4 against 4 |
+| Figure 3b check | 8 of 8 females faster to High | — | Matches the paper |
+
+The female High/Low mean ratio is 0.887, matching the paper's "about 10% faster".
+
+**What the checks say.** The cat-level sex difference does not rest on one cat or on trial order.
+It rests on how often a cat turned within the 1 s window: among presentations where a cat did
+turn, females and males sped up by similar small amounts (R3). With non-responses scored as 1.0 s,
+the paper's "latency" mixes how often and how fast; this run cannot separate them with confidence
+(R2 p = 0.06, R3 has 12 cats and low power). The caller check leaves open that a few of the 7 call
+pairs carry the female effect.
+
+## Self-check
+
+`experiments/kitten_arousal_cat_level_check/selfcheck.py` reparses the workbook with regular
+expressions and recomputes with numpy: 238 rows, 72 orientations, D = +0.11063, 194 of 24,310,
+female sign-flip p = 1/256, caller p = 0.0625, female ratio 0.887. All match. Same agent as the
+analyst, so this is a self-check, not an independent replay.
+
+## Conclusion
+
+In this one colony of 17 cats, female cats changed their response to High against Low kitten
+calls more than male cats did, and this holds when each cat counts once (p = 0.008). The female
+effect was not shown to generalize across the 7 kittens whose calls were played: 5 of 7 call pairs
+point the same way (p = 0.0625). So the claim "females, but not males" holds for these recordings
+and these cats, not yet for kitten calls in general. The difference shows up mostly as how often a
+cat turned within 1 s. "High arousal" names how the kitten was handled during recording; nothing
+here says what the call means to a cat.
+
+**Evidence strength:** moderate within scope. One reanalysis of a published table; the female sign
+was printed in advance (Figure 3b). One colony, 17 cats, 7 call pairs. Sex goes together with
+housing group and test cage. No independent data.
+
+**Limits.**
+
+- Every cat heard the same 14 calls, and the trial table does not say which call each trial
+  played. So the primary test treats the calls as fixed. Only females have per-call values.
+- Sex, same-sex housing group and test cage cannot be separated in this design.
+- Non-responses are scored as 1.0 s, as the authors did. Speed and response rate are mixed.
+- The answer for females was foreseeable from Figure 3b. Two female High-call values were seen
+  by accident before scoring (Amendment 0); no rule changed.
+- This is a replay on the authors' data, not a replication with new cats or new kittens.
+
+**One next discriminating test.** A crossed test that treats both cats and the 7 kittens as
+sampled units, for males too. It needs the stimulus played in each trial (the sender of each
+of the 238 rows), which the file does not hold. If the female-minus-male difference stays above
+zero with callers as a second random unit, the claim extends beyond these recordings; if it does
+not, it stays a property of these 7 call pairs. The maintainer decides whether to ask the authors.
 
 ## Reproduction
 
-Filled in after the run.
+```sh
+# XLSX: figshare file 7152122, SHA-256 16691c2e…f0837508 (checked by the harness)
+python -m experiments.kitten_arousal_cat_level XLSX --describe
+python -m experiments.kitten_arousal_cat_level XLSX --out research/runs/2026-12-22-ext-kitten-arousal-cat-level.json
+python experiments/kitten_arousal_cat_level_check/selfcheck.py XLSX   # needs numpy
+python -m unittest tests.test_kitten_arousal_cat_level
+```
+
+Python 3.13; the harness uses the standard library only, the self-check numpy 2.4.6. Run time
+under 1 s. Tested at the commit that adds this section.
 
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: B01; parent
-  [PR #10](https://github.com/lazarevtill/pets2human/pull/10); plan commit and PR added after
-  publication.
+  [PR #10](https://github.com/lazarevtill/pets2human/pull/10); plan `fb7effc`; amendment 0
+  `588be84`; [PR #71](https://github.com/lazarevtill/pets2human/pull/71).
 - Track owner / data steward / analyst / checker: @lazarevtill is the accountable owner. Claude
-  Code (Opus 5.5) fills the owner's agent, data steward, analyst and first-check roles in one
+  Code (Opus 5.5) filled the owner's agent, data steward, analyst and first-check roles in one
   session; the first check is a self-check. An independent checker agent reviews the PR afterwards.
-- Output from each role and unresolved responsibility: this plan; results pending.
-- Independent replay or self-check: pending.
-- Links to contribution log, source-use row and proposed discovery impact: added with the results.
+- Output from each role and unresolved responsibility: steward, digests and license basis above;
+  analyst, harness, JSON and this record; first check, the self-check above. Open: an independent
+  replay, and the per-trial stimulus identity for the crossed test.
+- Independent replay or self-check: self-check only, by a second parsing and computing route.
+- Links to contribution log, source-use row and proposed discovery impact: [LOG.md](../../LOG.md),
+  [SOURCES.md](../../SOURCES.md) (S84, provisional), [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md):
+  qualifies a published finding; no new discovery; README unchanged.
