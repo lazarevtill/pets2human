@@ -43,7 +43,7 @@ Sex can explain only the pairs that include the one male.
 
 ## Source and eligibility
 
-CatMeows 1.0.2 by Ludovico, Ntalampiras, Presti, Cannas, Battini and Mattiello,
+CatMeows 1.0.2 by Ludovico, Presti, Cannas, Battini and Mattiello,
 [10.5281/zenodo.4008297](https://doi.org/10.5281/zenodo.4008297), `dataset.zip`, MD5
 `b5fa911bcd6514e39dfef6876f747df4`. The Zenodo record says CC BY-NC 4.0 and the
 [dataset paper](https://doi.org/10.1007/978-3-030-67835-7_20) says CC BY 4.0; this run follows the
@@ -293,7 +293,12 @@ The scoring run used `python -I` with the repository on `sys.path` because it re
 
 ## Sources and permission
 
-CatMeows 1.0.2 ([S03](../../SOURCES.md#s03-catmeows)) by Luca Andrea Ludovico, Stavros Ntalampiras,
+**Credit correction after scoring.** The [Zenodo metadata](https://zenodo.org/api/records/4008297)
+lists five creators. The original plan additionally named Stavros Ntalampiras,
+a coauthor of the associated [classification paper](https://doi.org/10.3390/ani9080543).
+The source credits now distinguish the deposit from that paper. The test and results are unchanged.
+
+CatMeows 1.0.2 ([S03](../../SOURCES.md#s03-catmeows)) by Luca Andrea Ludovico,
 Giorgio Presti, Simona Cannas, Monica Battini and Silvana Mattiello,
 [10.5281/zenodo.4008297](https://doi.org/10.5281/zenodo.4008297), `dataset.zip` (MD5
 `b5fa911bcd6514e39dfef6876f747df4`). The Zenodo record's [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)
