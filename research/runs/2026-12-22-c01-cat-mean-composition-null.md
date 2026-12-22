@@ -7,8 +7,8 @@
 - Species and scope: cats; a check of a published, exploratory [C01](2026-12-21-c01-household-handle-control.md) result
   on spent clips. It cannot confirm anything about cats in new homes
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5) is track owner,
-  data steward and analyst. Checker: a second Claude agent replayed the same code at `c6cf968` and matched (not independent;
-  see Handoffs)
+  data steward and analyst. Checker: a second Claude agent (Opus 5.5) checked head `c6cf968` on 2026-12-22, not blind (it
+  read the PR); its same-code replay matched; one major wording problem and three minor ones, all fixed (see Handoffs)
 - Date: 2026-12-22. Python 3.13.13, numpy 2.3.5, scikit-learn 1.7.2, `experiments/c01_requirements.txt`.
   Command: `python -m experiments.c01_composition_null WAV_DIR` at `ce31a52`, 159 s with two processes
 - [Output](2026-12-22-c01-cat-mean-composition-null.json), SHA-256 `b971b8821d245405d89195f7d20dc135ea641e06c8db03afdb63d0c1ac298d5a`
@@ -211,18 +211,25 @@ It uses two processes and took 159 s on the run machine. The unit tests use synt
   a planted within-cat signal reaches *p* = 1/20 while noise does not, labels fixed by cat are never moved, and the run stops
   before any shuffle if a published score is off by more than 0.001. A second implementation of the shuffles, without fitting,
   produced the same 1,000 label vectors. A second fitting implementation was not run.
-- **Check of head `c6cf968` by a second Claude agent** (not blind: it saw the plan, code, results and verdict). A replay of the
-  same code, not an independent implementation. It reran `experiments.c01_composition_null` on the local CatMeows 1.0.2 copy
-  (C01's digest passed): the output was byte-identical to the committed JSON (820 s on a loaded machine). A separate parse of the
-  file names, without fitting, confirmed the counts, that 31.0% to 72.2% of labels changed per shuffle (mean 51.5%), and that no
-  shuffle left every label unchanged. Every number in this record, the PR body, LOG and DISCOVERY_REVIEWS matched the JSON after
-  rounding, and the verdict follows the frozen rule. The plan commit `0d27536` holds only the plan and precedes the code and
-  results. A privacy scan of the diff found no clip names, cat or owner codes, features, predictions or models. All 21 test
-  modules pass. It found four problems, corrected in the next commit: (1) the PR title, the PR body and the LOG row said the
-  *gain* from removing the mean is not a leak, although only the centred score was tested and the gain's control has
-  *p* = 0.117 (the plan's own table uses the same wording; see *What the verdict covers*); (2) "keeps each cat's mix" overstated
-  the null, which keeps block counts while the clip mix moves (Limits); (3) the PR was marked ready before any check of the
+- **Check of head `c6cf968` by a second Claude agent (Opus 5.5), 2026-12-22.** Not blind: it read the PR, including the
+  plan, code, results and verdict. Outcome at that head: not a pass, because of one major wording problem, plus three minor
+  ones; the numbers, verdict rule and privacy checked out. What it reran: the same code, not an independent implementation,
+  `experiments.c01_composition_null` on the local CatMeows 1.0.2 copy (C01's digest passed). The output was byte-identical to
+  the committed JSON (820 s on a loaded machine). A separate parse of the file names, without fitting, confirmed the counts,
+  that 31.0% to 72.2% of labels changed per shuffle (mean 51.5%), and that no shuffle left every label unchanged. Every number
+  in this record, the PR body, LOG and DISCOVERY_REVIEWS matched the JSON after rounding, and the verdict follows the frozen
+  rule. The plan commit `0d27536` holds only the plan and precedes the code and results. A privacy scan of the diff found no
+  clip names, cat or owner codes, features, predictions or models. All 21 test modules pass. Its four problems, corrected in
+  `721484a` without touching the plan or rescoring: (1, major) the PR title, the PR body and the LOG row said the *gain* from
+  removing the mean is not a leak, although only the centred score was tested and the gain's control has *p* = 0.117 (the
+  plan's own table uses the same wording; see *What the verdict covers*); (2, minor) "keeps each cat's mix" overstated the
+  null, which keeps block counts while the clip mix moves (Limits); (3, minor) the PR was marked ready before any check of the
   fitted result, which ROLES.md requires; this replay is that check, and it is a same-code replay, not an independent one;
-  (4) a note about internal tooling was replaced with plain wording.
+  (4, minor) a note about internal tooling was replaced with plain wording.
+- **Cleanup, 2026-12-22.** Only these handoff notes, the header, and this PR's LOG and DISCOVERY_REVIEWS rows were reworded
+  to record the check's date, model, outcome and fixes. Nothing was refitted or rescored. The frozen title, decision table and
+  code docstring still say "the gain" and stay unchanged (see *What the verdict covers*). A deterministic check found every
+  rounded number above equal to the JSON, the plan section byte-identical to `0d27536`, the code and tests unchanged since
+  `ce31a52`, and no clip name or cat, owner or session code in the diff.
 - **Open:** an independent implementation of the fitted null, and the residual-meow test above.
 - **Records:** [log](../../LOG.md), [sources](../../SOURCES.md), [discovery review](../../DISCOVERY_REVIEWS.md).
