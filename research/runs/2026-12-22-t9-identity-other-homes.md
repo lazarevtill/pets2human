@@ -153,6 +153,32 @@ not answered.
   F0 552 Hz). C01 and its follow-ups scored all 439 clips for **situation**, not identity. To our
   knowledge no identity score has been computed on these cats; none has been computed in this run.
 
+## Error rate and power (added after the plan commit, before scoring)
+
+Synthetic features only, no audio: T-9's simulation with the cohorts swapped, on this cohort's real
+clip counts per cell, 1,000 studies per row, 1,000 shuffles each. It informs how to read the result
+and changes nothing above. `python -m tests.test_cat_identity_other_homes --simulate 1000`
+
+| Synthetic truth | Meow | Handles | p ≤ 0.05 | p ≤ 0.01 | Supported | Contradicted |
+| --- | --- | --- | --- | --- | --- | --- |
+| Nothing stable | 0.50 | 0.50 | 1.0% | 0.1% | 0% | 57% |
+| Same background in both arms, weak | 0.65 | 0.65 | 5.6% | 0.7% | 0% | 7% |
+| Same, stronger | 0.79 | 0.79 | 4.6% | 0.8% | 0% | 1% |
+| Same, half masked by the meow | 0.61 | 0.79 | 0% | 0% | 0% | 31% |
+| Background in two cats only | 0.67 | 0.68 | 2.7% | 0.5% | 0% | 1% |
+| Stable voice | 0.64 | 0.50 | 34% | 15% | 7% | 8% |
+| Stable voice | 0.72 | 0.50 | 64% | 38% | 21% | 1% |
+| Stable voice | 0.79 | 0.50 | 86% | 65% | 40% | 0.1% |
+| Stable voice | 0.85 | 0.50 | 94% | 84% | 62% | 0.1% |
+| Stable voice | 0.89 | 0.50 | 98% | 92% | 77% | 0% |
+| Stable voice plus weak background | 0.90 | 0.65 | 80% | 55% | 36% | 0% |
+
+No background-only row was called supported. The requirement that the Δ interval lies above 0 costs
+much of the power: a voice as strong as T-9's (0.87) is called supported in roughly 70% of studies,
+and a weaker one usually ends inconclusive. Synthetic sessions are exchangeable and the background is
+the same shape in both arms, so these rates do not cover a home effect that the meow picks up more
+strongly than the handles do (T-9's rival that got through).
+
 ## What this decides for the translator
 
 - **If supported:** cat-specific meow cues are not limited to one Maine Coon household, and per-cat
@@ -166,6 +192,6 @@ This test says nothing about meaning, feelings or intent.
 ## Handoffs and track record
 
 - Track ID: T-9 (second cohort). Parent: [T-9, PR #9](https://github.com/lazarevtill/pets2human/pull/9).
-  Plan commit: this commit.
+  Plan commit: `7a4a5d7`.
 - Track owner: @lazarevtill. Data steward and analyst: Claude Code (Opus 5.5), one agent in all three
   roles. Checker: pending.
