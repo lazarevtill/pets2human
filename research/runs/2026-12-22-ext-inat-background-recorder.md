@@ -1,6 +1,7 @@
 # Run: does the background of open cat recordings identify the recorder on another date?
 
-- Status: **proposed** (plan frozen in this commit; nothing scored)
+- Status: **supported within scope** (plan frozen in `32f8975`; scored once with harness `5b22a77`, then run once more
+  after a bug fix in `9f9aa08`; same verdict)
 - Species and scope: cats; iNaturalist sound recordings of domestic cats from observers who uploaded sounds on 2 or more dates
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.5) acts as track
   owner's agent, data steward, analyst and first checker; an independent checker agent reviews the PR afterwards
@@ -22,11 +23,12 @@
 - Baseline, comparison and primary metric: pairwise matching accuracy, chance 0.5; see Primary statistic
 - Seed, validation procedure, resource budget and stop condition: seed 20261222; no tuning; about 10 minutes with 2
   processes; stop rule below
-- Results: none yet
-- Control outcome and plausible remaining confounds: none yet
-- Reproduction artifacts: planned `experiments/inat_background_recorder.py`, a test under `tests/`, aggregate JSON
-- Conclusion: none yet
-- One next discriminating test: after scoring
+- Results: see [Results](#results)
+- Control outcome and plausible remaining confounds: see [Results](#results) and [Conclusion](#conclusion)
+- Reproduction artifacts: [`experiments/inat_background_recorder.py`](../../experiments/inat_background_recorder.py),
+  [test](../../tests/test_inat_background_recorder.py), [aggregate JSON](2026-12-22-ext-inat-background-recorder.json)
+- Conclusion: see [Conclusion](#conclusion)
+- One next discriminating test: see [Next test](#next-test)
 
 ## Question
 
@@ -229,11 +231,127 @@ are checks of the code, not evidence about cats.
 
 This test says nothing about meaning, feelings or intent.
 
+## Results
+
+Everything above this heading is the frozen plan of `32f8975`. Only the status line, the template fields that
+point to the sections below and the handoff section at the end have changed.
+
+**Verdict under the frozen rule: supported within scope.** Quiet background matched cat recordings to the same
+observer across dates far better than chance. The forecast was 0.6 to 0.7; the estimate is higher.
+
+### Two runs: as scored, and after a bug fix
+
+The harness was scored once from `5b22a77` (8 minutes, 2 processes). An exploratory audit after scoring then found a
+bug in the near-copy step. PyAV returns float32 audio, and the running sum of squares in `peak_similarity` lost
+precision in quiet stretches. "Correlations" reached 716, so the rule flagged 118 pairs and dropped 43 recordings,
+mostly by mistake. None of the flagged pairs was the same decoded audio, and only 12 still exceeded 0.90 after a
+300 Hz high-pass. The fix (`9f9aa08`) decodes to float64 and skips windows more than 80 dB below the loudest one. A
+regression test reproduces the failure (old code 120.9, new 0.10). The scoring code and the decision rule did not
+change. The fixed harness was run once more from `9f9aa08`.
+
+The float64 decoding also changed which frames fell below the 30th percentile in 10 recordings. Background features
+moved by at most 0.25 on a scale of about 6; no recording changed eligibility.
+
+| Run | Near copies dropped | Observers, pairs | Matching accuracy, chance 0.50 | 95% interval | p | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| As scored, `5b22a77` ([JSON](2026-12-22-ext-inat-background-recorder.json)) | 43 (bug) | 19, 171 | 0.771 | 0.649 to 0.893 | 0.0001 | supported |
+| **Corrected, `9f9aa08`** ([JSON](2026-12-22-ext-inat-background-recorder-corrected.json)) | 16 | 20, 190 | **0.770** | **0.652 to 0.882** | 0.0001 | **supported** |
+
+p is the smallest possible with 10,000 orders. The rest of this section reports the corrected run. The as-scored
+checks are in its JSON and point the same way.
+
+### Who was scored (corrected run)
+
+| Stage | Recordings | Observers with 2+ dates |
+| --- | --- | --- |
+| 419 files; 4 exact copies dropped; 2 MP3 files could not be decoded | | |
+| Scored observers' recordings, decoded | 224 | 36 |
+| After the near-copy rule (16 dropped) | 208 | |
+| In blocks of observers with 2+ background dates | 110 (86 blocks) | 20 |
+
+Many recordings are short or mostly loud: background per scored-observer recording had a median of 2.4 s (10% to
+90%: 0.3 to 7.9 s), so only about half reached 2 s. Metric recordings: 189, of which 75 had 2 s of background and
+set the scaling. The stop rule (10 observers) was not reached. Two dates of the same observer were a median 343 days
+apart (10% to 90%: 27 to 828). The 110 recordings came in 10 codec and rate combinations (AAC 51, MP3 32, PCM 27);
+7 of the 20 observers used more than one.
+
+### Primary and named checks (corrected run; checks uncorrected)
+
+| Test | Observers, pairs | Estimate | 95% interval | p |
+| --- | --- | --- | --- | --- |
+| **Primary: background, chance 0.50** | 20, 190 | **0.770** | 0.652 to 0.882 | 0.0001 |
+| 1. Discordant dates only (time drift would push this below 0.5) | 20, 87 | 0.794 | 0.665 to 0.902 | 0.0001 |
+| 2. Same codec and sample rate in all four blocks | 16, 22 | 0.884 | 0.709 to 0.990 | 0.0001 |
+| 3. Same blocks: background | 11, 55 | 0.715 | 0.563 to 0.861 | 0.012 |
+| 3. Same blocks: louder cat frames (not cat identity) | 11, 55 | 0.683 | 0.435 to 0.863 | 0.026 |
+| 3. Cat frames minus background | 11, 55 | −0.032 | −0.336 to +0.206 | |
+| 4. Cosine AUC, mean over observers, chance 0.50 | 20 | 0.719 | 0.622 to 0.808 (approximate) | |
+
+Neither a drift in phones or the platform over the years nor the file format explains the match: both checks stay
+near the primary. Where both could be measured, the louder cat frames matched the observer no better than the quiet
+background.
+
+### Exploratory, chosen after seeing the result
+
+[`experiments/inat_background_recorder_explore.py`](../../experiments/inat_background_recorder_explore.py), on the
+corrected run's private features. These cannot change the verdict.
+
+| Check | Observers, pairs | Estimate | 95% interval |
+| --- | --- | --- | --- |
+| E1. No near-copy drop at all | 20, 190 | 0.792 | 0.675 to 0.903 |
+| E2. Both observers' dates at least 30 days apart | 18, 153 | 0.791 | 0.673 to 0.907 |
+| E2. Both at least 180 days apart | 14, 91 | 0.812 | 0.656 to 0.930 |
+| E3. Nearest block on another date is the same observer's (chance 0.039) | 20 | 0.204 | 0.082 to 0.345 |
+
+**Self-check.** The same script recounts the primary with plain loops and a separately written whitener:
+0.7696, 20 observers, 190 pairs, identical to the harness. On the first run it gave 0.7714, also identical. The
+synthetic tests pass: no signature gives about 0.5, a planted one is found, and a steady drift pushes the
+discordant-dates check below 0.5. This is a second implementation by the same agent, not an independent check.
+
+## Conclusion
+
+In open iNaturalist recordings of cats, the quiet part that YAMNet did not mark as cat or voice matched the person
+who recorded it across dates: pairwise accuracy 0.77 (0.65 to 0.88; chance 0.50), 20 observers, median gap
+343 days. It held where time drift works against it, within one file format, across gaps of 180 days or more, and
+whether near copies were dropped or not. Naming one observer among 20 from the nearest block on another date worked
+20% of the time against 4% by chance.
+
+T-9's background control scored 0.505 in one home with one headset model. That does not carry over to web
+recordings: there, the background carries who recorded, and it matches about as well as the louder cat frames.
+This is a finding about recordings and recorders, not about cats. It says nothing about meaning, feelings or intent.
+
+**Strongest surviving confounds.** (1) Quiet cat sounds that YAMNet misses, from the same cat recorded by the same
+person on both dates. (2) Phone and place cannot be separated: one observer usually records with the same phone in
+the same home.
+
+**Evidence strength: moderate.** One frozen primary test, with the interval well above 0.5, a p-value at the floor
+and two named rival checks that hold. Against it: 20 observers; a bug that forced a second run (the verdict did not
+change); YAMNet's cat gate was not checked by ear; only a self-check so far.
+
+**For the translator.** On web recordings, recorder and animal are confounded. A cat identity or context test on
+such data needs a background arm scored with the same statistic and recorder-held-out splits; per-animal
+calibration there would partly learn the recorder. For [T-18](2026-12-21-cat-source-audit.md): an uploader behaves
+like one recording setup across dates, which is also why a model can learn the uploader instead of the situation.
+
+## Next test
+
+Separate phone from place. Within the same observers, compare the background match between pairs of dates recorded
+at nearby places and at distant ones (iNaturalist coordinates, used privately, for example more than 1 km apart).
+If the match holds across distant places, the phone carries it; if it falls to 0.5, the room does.
+
 ## Handoffs and track record
 
-- Track ID: T-9 (cat identity), parent C01. Plan commit: this commit. PR: to be opened as a draft after this commit.
+- Track ID: T-9 (cat identity), parent C01. Plan commit `32f8975`; harness `5b22a77` (scored once); bug fix
+  `9f9aa08` (run once more). [PR #77](https://github.com/lazarevtill/pets2human/pull/77).
 - Track owner's agent, data steward, analyst and first checker: Claude Code (Opus 5.5), one agent in all roles, for
-  @lazarevtill. Independent checker: a separate agent, after the PR is ready.
-- Unresolved: everything after the plan.
-- Records: [log](../../LOG.md), [sources](../../SOURCES.md), [discovery review](../../DISCOVERY_REVIEWS.md), added
-  with the result.
+  @lazarevtill. It froze the plan, checked terms and digests, wrote the harness and tests, scored, found and fixed
+  the bug, ran the exploratory checks and wrote the records.
+- Independent checker: a separate agent, after the PR is marked ready. Suggested replay:
+  `python -m experiments.inat_background_recorder CACHE_DIR YAMNET_DIR OUT_DIR`, then the exploratory script.
+- Unresolved: no human listened to the frames; no independent replay yet.
+- Reproduction: `python -m experiments.inat_background_recorder CACHE_DIR YAMNET_DIR OUT_DIR` (about 8 minutes with 2
+  processes; packages in [the requirements file](../../experiments/inat_background_recorder_requirements.txt)), then
+  `python -m experiments.inat_background_recorder_explore CACHE_DIR OUT_DIR` and
+  `python -m unittest tests.test_inat_background_recorder`. CACHE_DIR holds the private manifest and the 419 sounds
+  of the frozen query, checked against the pinned digests.
+- Records: [log](../../LOG.md), [sources](../../SOURCES.md) (S88), [discovery review](../../DISCOVERY_REVIEWS.md).
