@@ -277,9 +277,11 @@ python -I experiments/archive_dog_audit.py summary SCRATCH > research/runs/2026-
 python -m unittest tests.test_archive_dog_audit
 ```
 
-The platforms change, so a new fetch will not match this snapshot exactly. The replies, the keep list (SHA-256
-`8262e3de…`) and the reading (`483b0e95…`) stay in private scratch for the checker. They hold record IDs and recorder names.
-Rerunning `summary` on that scratch reproduces the result file exactly.
+Before the replies were deleted, rerunning `summary` on them reproduced the result file byte for byte. The replies and
+the reading sheets held record IDs, recorder names and descriptions, so they were deleted after the run. The owner's
+keep list (SHA-256 `8262e3de…`) and marks (`483b0e95…`) remain in private scratch for the checker. They hold
+truncated hashes of record keys, not names or text. A checker fetches again and runs `summary` with them. The platforms
+change, so expect small differences from the snapshot digest above.
 
 ## Handoffs and track record
 
