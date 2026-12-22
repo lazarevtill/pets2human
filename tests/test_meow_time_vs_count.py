@@ -1,13 +1,117 @@
 """Checks for experiments/meow_time_vs_count.py on synthetic data only."""
 
 import csv
+import hashlib
+import json
 import tempfile
 import unittest
+from collections import Counter
 from pathlib import Path
+from unittest.mock import patch
 
 from experiments import meow_time_vs_count as m
 
 np = m.np
+
+
+class ObservationLicences(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.page = self.root / "observations" / "page_001.json"
+        self.page.parent.mkdir()
+        self.manifest = self.root / "sounds_manifest.tsv"
+        self.audio = self.root / "sounds" / "test.bin"
+        self.audio.parent.mkdir()
+        self.audio.write_bytes(b"synthetic")
+        self.counts = Counter()
+
+    def fixture(self, licence="cc-by", sound="cc-by-nc", oid="1", note="a cat"):
+        obs = {"id": 1, "description": note, "license_code": licence,
+               "sounds": [{"id": 2, "license_code": sound}]}
+        self.page.write_text(json.dumps({"results": [obs]}))
+        self.manifest.write_text("sound_file\tsha256\tsound_id\tsound_license\tobservation_id\tobserver_login\n"
+                                 f"test.bin\t{hashlib.sha256(b'synthetic').hexdigest()}\t2\t{sound}\t{oid}\tuser\n")
+        for field, value in (("INAT_PAGES", {self.page.name: hashlib.sha256(self.page.read_bytes()).hexdigest()}),
+                             ("INAT_MANIFEST", hashlib.sha256(self.manifest.read_bytes()).hexdigest())):
+            change = patch.object(m, field, value)
+            change.start()
+            self.addCleanup(change.stop)
+
+    def test_exclude_before_decoding_description_or_opening_sound(self):
+        self.audio.unlink()
+        for licence, sound in [(None, "cc0"), ("unknown", "cc0"), ("cc-by-nd", "cc0"), ("cc0", "unknown")]:
+            with self.subTest(licence=licence, sound=sound):
+                self.fixture(licence, sound, note='private "cats" field')
+                with patch.object(json, "loads", wraps=json.loads) as loads:
+                    self.assertEqual(m.inat_recordings(self.root, self.counts), [])
+                    for call in loads.call_args_list:
+                        self.assertNotIn(b"private", call.args[0])
+        self.assertEqual(self.counts["iNaturalist dropped: licence"], 4)
+        self.assertNotIn("iNaturalist dropped: more than one cat", self.counts)
+
+    def test_licensed_notes_still_filtered(self):
+        self.fixture(note='one "cat"')
+        self.assertEqual(len(m.inat_recordings(self.root, self.counts)), 1)
+        self.fixture(note='two "cats"')
+        self.assertEqual(m.inat_recordings(self.root, self.counts), [])
+        self.assertEqual(self.counts["iNaturalist dropped: more than one cat"], 1)
+
+    def test_missing_changed_or_unmatched_inputs_stop(self):
+        self.fixture(oid="3")
+        with self.assertRaisesRegex(ValueError, "unmatched"):
+            m.inat_recordings(self.root, self.counts)
+        self.fixture()
+        self.audio.write_bytes(b"changed")
+        with self.assertRaisesRegex(ValueError, "sound differs"):
+            m.inat_recordings(self.root, self.counts)
+        self.page.write_bytes(b"changed")
+        with self.assertRaisesRegex(ValueError, "page differs"):
+            m.inat_recordings(self.root, self.counts)
+        self.page.unlink()
+        with self.assertRaisesRegex(ValueError, "missing"):
+            m.inat_recordings(self.root, self.counts)
+        self.manifest.write_bytes(b"changed")
+        with self.assertRaisesRegex(ValueError, "manifest differs"):
+            m.inat_recordings(self.root, self.counts)
+
+
+class InputChecks(unittest.TestCase):
+    def test_failed_gate_does_not_open_recordings(self):
+        with patch.object(m, "np", object()), patch.object(m, "gate", return_value={"pass": False}), \
+                patch.object(m, "recordings") as load, patch("builtins.print"), \
+                patch("sys.argv", ["study", "score", "list", "wild", "obs", "wav", "seq", "model"]):
+            m.main()
+            load.assert_not_called()
+
+    def test_changed_list_stops_before_fetch(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(m.urllib.request, "urlopen") as get:
+            path = Path(tmp) / "list.csv"
+            path.write_text("other list")
+            with self.assertRaisesRegex(ValueError, "frozen release"):
+                m.fetch(path, Path(tmp))
+            get.assert_not_called()
+
+    def test_fetch_manifest_integrity_and_coverage(self):
+        row = {"url": "a.mp3", "artist": "sample", "page": "freesound"}
+        with tempfile.TemporaryDirectory() as tmp, patch.object(m, "checked_wild_rows", return_value=[(0, row)]), \
+                patch.object(m, "inat_recordings", return_value=[]):
+            root = Path(tmp)
+            audio = root / m.wild_name(0, row)
+            audio.write_bytes(b"sample")
+            table = root / "manifest.tsv"
+            header = "row\tstatus\tbytes\tsha256\n"
+            item = "0\tok\t6\t" + hashlib.sha256(audio.read_bytes()).hexdigest() + "\n"
+            for lines in ["", item * 2]:
+                table.write_text(header + lines)
+                with self.assertRaisesRegex(ValueError, "eligible row"):
+                    m.recordings(None, root, root)
+            table.write_text(header + item)
+            self.assertEqual(len(m.recordings(None, root, root)[0]), 1)
+            audio.write_bytes(b"tampered")
+            with self.assertRaisesRegex(ValueError, "media missing or different"):
+                m.recordings(None, root, root)
 
 
 class Filters(unittest.TestCase):

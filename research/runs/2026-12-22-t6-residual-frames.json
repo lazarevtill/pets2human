@@ -1,0 +1,339 @@
+{
+ "run": "T-6 residual frames, scored once",
+ "plan_commit": "99c5a28",
+ "harness_commit": "aef0c4f",
+ "scoring_commit": "a07cc38",
+ "status": "scored once on 2026-12-22; frozen rule at -30 dB: supported within scope. The -40 dB arm fails the stop rule and is exploratory; its rule_if_applied field is shown for completeness only, no rule applies to it",
+ "dataset": "S01 DogSpeak 34c9047dcff6744700ce772d6acb313884ba8b14",
+ "arms": "quiet_Q and loud_L: mean and SD of T-6's 20 mel cepstra over the quiet and loud frames of the same clips; macro-F1 on dog-held-out folds, 20 draws, 200 within-sex breed shuffles, 10,000 resamples of dogs within breed",
+ "runtime": "Python 3.13.13, numpy 2.3.5, scikit-learn 1.7.2, 2 worker processes; 28 min wall clock on a shared machine (load average 145 to 230 on 8 cores), 1,107 s user CPU",
+ "candidates_usable": 3168,
+ "candidate_dogs": 130,
+ "primary_gate_30_db": {
+  "dogs": 103,
+  "clips": 1147,
+  "stop_rule_passed": true,
+  "dogs_female_male_by_breed": {
+   "chihuahua": [
+    7,
+    8
+   ],
+   "german shepherd": [
+    11,
+    15
+   ],
+   "husky": [
+    14,
+    7
+   ],
+   "pitbull": [
+    10,
+    10
+   ],
+   "shiba inu": [
+    9,
+    12
+   ]
+  },
+  "median_quiet_frames_per_clip": 32.0,
+  "median_loud_frames_per_clip": 27.0,
+  "median_quiet_db_below_peak": 37.5,
+  "eligible_clips_before_cap": 1418,
+  "scores": {
+   "dogs": 103,
+   "clips": 1147,
+   "quiet_Q": {
+    "macro_f1": 0.3656,
+    "ci95": [
+     0.3325,
+     0.3984
+    ],
+    "fold_draw_min_max": [
+     0.3383,
+     0.3874
+    ],
+    "shuffled_label_mean": 0.1968,
+    "shuffled_label_range95": [
+     0.1642,
+     0.229
+    ],
+    "p": 0.005,
+    "per_class_f1": {
+     "chihuahua": 0.3533,
+     "german shepherd": 0.4062,
+     "husky": 0.392,
+     "pitbull": 0.3609,
+     "shiba inu": 0.3155
+    },
+    "mean_confusion_actual_rows_predicted_columns": [
+     [
+      66.8,
+      16.5,
+      17.0,
+      17.0,
+      40.6
+     ],
+     [
+      32.4,
+      102.8,
+      41.2,
+      60.0,
+      39.6
+     ],
+     [
+      29.8,
+      35.6,
+      92.2,
+      47.6,
+      35.0
+     ],
+     [
+      27.7,
+      40.7,
+      43.9,
+      86.2,
+      32.6
+     ],
+     [
+      63.4,
+      34.2,
+      35.6,
+      35.8,
+      73.0
+     ]
+    ]
+   },
+   "loud_L": {
+    "macro_f1": 0.4667,
+    "ci95": [
+     0.4246,
+     0.5082
+    ],
+    "fold_draw_min_max": [
+     0.4469,
+     0.4843
+    ],
+    "shuffled_label_mean": 0.1949,
+    "shuffled_label_range95": [
+     0.1597,
+     0.2312
+    ],
+    "p": 0.005,
+    "per_class_f1": {
+     "chihuahua": 0.4351,
+     "german shepherd": 0.5427,
+     "husky": 0.4976,
+     "pitbull": 0.3922,
+     "shiba inu": 0.4661
+    },
+    "mean_confusion_actual_rows_predicted_columns": [
+     [
+      75.6,
+      17.9,
+      12.4,
+      18.2,
+      34.0
+     ],
+     [
+      22.3,
+      146.3,
+      29.2,
+      44.0,
+      34.2
+     ],
+     [
+      16.5,
+      27.8,
+      119.3,
+      41.8,
+      34.6
+     ],
+     [
+      31.2,
+      45.7,
+      39.8,
+      86.8,
+      27.6
+     ],
+     [
+      44.0,
+      25.4,
+      38.8,
+      20.6,
+      113.2
+     ]
+    ]
+   },
+   "quiet_share": 0.6211,
+   "quiet_share_ci95": [
+    0.5146,
+    0.7404
+   ],
+   "rule_if_applied": "supported within scope"
+  }
+ },
+ "sensitivity_gate_40_db": {
+  "dogs": 37,
+  "clips": 375,
+  "stop_rule_passed": false,
+  "dogs_female_male_by_breed": {
+   "chihuahua": [
+    1,
+    2
+   ],
+   "german shepherd": [
+    5,
+    6
+   ],
+   "husky": [
+    4,
+    2
+   ],
+   "pitbull": [
+    4,
+    2
+   ],
+   "shiba inu": [
+    3,
+    8
+   ]
+  },
+  "median_quiet_frames_per_clip": 35.0,
+  "median_loud_frames_per_clip": 30.0,
+  "median_quiet_db_below_peak": 46.4,
+  "eligible_clips_before_cap": 392,
+  "scores": {
+   "dogs": 37,
+   "clips": 375,
+   "quiet_Q": {
+    "macro_f1": 0.2907,
+    "ci95": [
+     0.25,
+     0.3291
+    ],
+    "fold_draw_min_max": [
+     0.2625,
+     0.3209
+    ],
+    "shuffled_label_mean": 0.1926,
+    "shuffled_label_range95": [
+     0.1447,
+     0.2388
+    ],
+    "p": 0.005,
+    "per_class_f1": {
+     "chihuahua": 0.2152,
+     "german shepherd": 0.3915,
+     "husky": 0.1571,
+     "pitbull": 0.2777,
+     "shiba inu": 0.4119
+    },
+    "mean_confusion_actual_rows_predicted_columns": [
+     [
+      8.0,
+      3.4,
+      6.6,
+      6.0,
+      8.0
+     ],
+     [
+      5.5,
+      41.5,
+      26.9,
+      20.2,
+      21.9
+     ],
+     [
+      8.4,
+      18.4,
+      10.2,
+      6.8,
+      15.3
+     ],
+     [
+      6.8,
+      15.4,
+      9.0,
+      17.7,
+      14.2
+     ],
+     [
+      13.4,
+      17.0,
+      18.2,
+      13.8,
+      42.6
+     ]
+    ]
+   },
+   "loud_L": {
+    "macro_f1": 0.4012,
+    "ci95": [
+     0.3327,
+     0.4637
+    ],
+    "fold_draw_min_max": [
+     0.3727,
+     0.4474
+    ],
+    "shuffled_label_mean": 0.1931,
+    "shuffled_label_range95": [
+     0.1365,
+     0.2535
+    ],
+    "p": 0.005,
+    "per_class_f1": {
+     "chihuahua": 0.287,
+     "german shepherd": 0.5402,
+     "husky": 0.3485,
+     "pitbull": 0.3931,
+     "shiba inu": 0.437
+    },
+    "mean_confusion_actual_rows_predicted_columns": [
+     [
+      10.8,
+      4.8,
+      3.3,
+      5.1,
+      8.0
+     ],
+     [
+      5.5,
+      59.2,
+      12.0,
+      18.4,
+      20.8
+     ],
+     [
+      6.6,
+      6.6,
+      22.4,
+      8.5,
+      14.9
+     ],
+     [
+      6.2,
+      15.8,
+      9.6,
+      25.4,
+      5.9
+     ],
+     [
+      14.2,
+      16.6,
+      21.8,
+      9.0,
+      43.3
+     ]
+    ]
+   },
+   "quiet_share": 0.4713,
+   "quiet_share_ci95": [
+    0.3048,
+    0.6814
+   ],
+   "rule_if_applied": "inconclusive"
+  }
+ },
+ "verdict": "supported within scope"
+}

@@ -44,6 +44,7 @@ def calibrate_sizes(recs, scale, factors, rng, worlds=m.WORLDS, resamples=m.WORL
 
 
 def main(wild_csv, wild_dir, inat_dir):
+    # Apply the same pinned observation and sound licence checks before measurement.
     recs, counts = m.recordings(Path(wild_csv), Path(wild_dir), Path(inat_dir))
     recs = m.measure(recs, counts)
     k, t = m.scales(recs)
@@ -58,7 +59,7 @@ def main(wild_csv, wild_dir, inat_dir):
     rest = [r for r in recs if r["uploader"] != per.most_common(1)[0][0]]
     rest_fit = m.partial(m.sums(rest, "duration"), (k, t), m.RESAMPLES, rng)
     second = stacked(recs)
-    return {"recordings": len(recs), "uploaders": len(table),
+    return {"counts": dict(sorted(counts.items())), "recordings": len(recs), "uploaders": len(table),
             "self_check_count_and_time_log_effects": [float(b * k), float(c * t)],
             "second_route_count_and_time_log_effects": [float(second[0] * k), float(second[1] * t)],
             "exploratory_bootstrap_correlation_of_the_two_effects": float(np.corrcoef(bb, cc)[0, 1]),

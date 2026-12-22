@@ -1,68 +1,80 @@
 {
- "recordings": 263,
- "uploaders": 150,
+ "counts": {
+  "S11 eligible rows": 93,
+  "dropped: byte duplicate": 3,
+  "dropped: does not decode": 2,
+  "dropped: fewer than 4 complete calls": 54,
+  "dropped: shorter than 10 s": 158,
+  "iNaturalist dropped: licence": 31,
+  "iNaturalist dropped: more than one cat": 27,
+  "iNaturalist observations": 343,
+  "iNaturalist observations excluded: licence": 22,
+  "iNaturalist sounds": 419
+ },
+ "recordings": 237,
+ "uploaders": 149,
  "self_check_count_and_time_log_effects": [
-  0.07532,
-  -0.06259
+  0.06574,
+  -0.0563
  ],
  "second_route_count_and_time_log_effects": [
-  0.07532,
-  -0.06259
+  0.06574,
+  -0.0563
  ],
- "exploratory_bootstrap_correlation_of_the_two_effects": -0.91527,
+ "exploratory_bootstrap_correlation_of_the_two_effects": -0.91813,
  "exploratory_net_percent_over_typical_recording": [
-  1.28131,
-  -4.10362,
-  2.9435
+  0.94877,
+  -4.12068,
+  2.45379
  ],
  "exploratory_without_largest_uploader": {
-  "uploaders": 149,
-  "count": 0.07305,
+  "uploaders": 148,
+  "count": 0.06608,
   "count_ci95": [
-   0.00969,
-   0.17693
+   0.008,
+   0.16207
   ],
-  "time": -0.06085,
+  "time": -0.05667,
   "time_ci95": [
-   -0.19077,
-   0.00152
+   -0.17963,
+   0.00012
   ],
   "failed_resamples": 0,
   "percent": {
    "count": [
-    7.57808,
-    0.97341,
-    19.35514
+    6.83101,
+    0.80323,
+    17.59434
    ],
    "time": [
-    -5.90398,
-    -17.36789,
-    0.15195
+    -5.50942,
+    -16.44231,
+    0.01206
    ]
   }
  },
  "exploratory_after_check_calibration_by_planted_size": {
   "1x margin along count": {
    "count": 0.025,
-   "inconclusive": 0.955,
-   "neither": 0.02
+   "inconclusive": 0.93,
+   "neither": 0.045
   },
   "1x margin along time": {
-   "inconclusive": 0.905,
-   "neither": 0.05,
-   "time": 0.045
+   "inconclusive": 0.945,
+   "neither": 0.03,
+   "time": 0.025
   },
   "1.25x margin along count": {
-   "count": 0.47,
-   "inconclusive": 0.53
+   "count": 0.58,
+   "inconclusive": 0.42
   },
   "1.25x margin along time": {
-   "inconclusive": 0.57,
-   "time": 0.43
+   "inconclusive": 0.535,
+   "time": 0.465
   },
   "1.5x margin along count": {
-   "count": 0.985,
-   "inconclusive": 0.015
+   "count": 0.965,
+   "inconclusive": 0.035
   },
   "1.5x margin along time": {
    "inconclusive": 0.115,

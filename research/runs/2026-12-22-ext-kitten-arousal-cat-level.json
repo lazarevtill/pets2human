@@ -1,0 +1,411 @@
+{
+ "design": {
+  "sheets": [
+   "raw data_GEE",
+   "raw data_Acoustic analysis"
+  ],
+  "sheet": "raw data_GEE",
+  "labels": [
+   "animal id",
+   "sex (1: male/2: female)",
+   "experience (0: naive/1: experienced)",
+   "arousal (1: low/2: high)",
+   "trial",
+   "latency [s]"
+  ],
+  "caller_column": false,
+  "rows": 238,
+  "coding": {
+   "blank_or_text": 0,
+   "negative": 0,
+   "above_window": 0,
+   "zero_as_code": 0,
+   "at_window_already": 166,
+   "oriented_inside_window": 72,
+   "milliseconds": false,
+   "numbers_stored_as_text": 72
+  },
+  "notes": [],
+  "sha256": "16691c2ef895488e94365a2f4c4af9941ccbb73f9477e29eb3301ebe0e837508"
+ },
+ "primary": {
+  "difference": 0.11063492063492064,
+  "p_two_sided": 0.007980255039078569,
+  "labelings": 24310,
+  "ci95": {
+   "female": [
+    0.05214285714285717,
+    0.1392857142857143
+   ],
+   "male": [
+    -0.08190476190476192,
+    0.03174603174603177
+   ],
+   "difference": [
+    0.04396825396825401,
+    0.18992063492063496
+   ]
+  },
+  "verdict": "supported at the cat level"
+ },
+ "each_sex": {
+  "female": {
+   "mean": 0.09285714285714286,
+   "p": 0.00390625,
+   "assignments": 256,
+   "positive": 8,
+   "zero": 0,
+   "n": 8
+  },
+  "male": {
+   "mean": -0.01777777777777778,
+   "p": 0.625,
+   "assignments": 512,
+   "positive": 4,
+   "zero": 3,
+   "n": 9
+  }
+ },
+ "callers": {
+  "route": 2,
+  "latency_columns": [
+   "female latency [s]"
+  ],
+  "female latency [s]": {
+   "mean": 0.09285714285714285,
+   "p": 0.0625,
+   "assignments": 128,
+   "positive": 5,
+   "zero": 0,
+   "n": 7,
+   "leave_one_out_min": 0.05583333333333331,
+   "leave_one_out_max": 0.11916666666666664,
+   "shown_across_callers": false,
+   "sheet_mean": {
+    "low": 0.8214285714285714,
+    "high": 0.7285714285714286
+   }
+  },
+  "gee_female_mean": {
+   "low": 0.8214285714285714,
+   "high": 0.7285714285714285
+  }
+ },
+ "robustness": {
+  "R1_medians": {
+   "difference": 0.1761111111111111,
+   "p_two_sided": 0.08914027149321267,
+   "labelings": 24310,
+   "cats": {
+    "F": 8,
+    "M": 9
+   },
+   "female_mean": 0.185,
+   "male_mean": 0.00888888888888889
+  },
+  "R2_response_share_high_minus_low": {
+   "difference": 0.1746031746031746,
+   "p_two_sided": 0.060180995475113123,
+   "labelings": 24310,
+   "cats": {
+    "F": 8,
+    "M": 9
+   },
+   "female_mean": 0.14285714285714285,
+   "male_mean": -0.031746031746031744
+  },
+  "R3_latency_among_responses": {
+   "difference": 0.009444444444444415,
+   "p_two_sided": 0.8896103896103896,
+   "labelings": 924,
+   "cats": {
+    "F": 6,
+    "M": 6
+   },
+   "female_mean": 0.04055555555555556,
+   "male_mean": 0.031111111111111145
+  },
+  "R4_leave_one_cat_out": {
+   "p_min": 0.0024864024864024864,
+   "p_max": 0.023251748251748253,
+   "difference_min": 0.08499999999999999,
+   "difference_max": 0.12285714285714287,
+   "sign_changes": 0,
+   "p_above_0.05": 0,
+   "each": [
+    {
+     "dropped": "F1",
+     "difference": 0.11736961451247166,
+     "p": 0.009615384615384616
+    },
+    {
+     "dropped": "F2",
+     "difference": 0.1198185941043084,
+     "p": 0.006643356643356644
+    },
+    {
+     "dropped": "F3",
+     "difference": 0.1198185941043084,
+     "p": 0.006643356643356644
+    },
+    {
+     "dropped": "F4",
+     "difference": 0.10349206349206351,
+     "p": 0.019143356643356643
+    },
+    {
+     "dropped": "F5",
+     "difference": 0.10430839002267574,
+     "p": 0.019143356643356643
+    },
+    {
+     "dropped": "F6",
+     "difference": 0.1165532879818594,
+     "p": 0.010314685314685315
+    },
+    {
+     "dropped": "F7",
+     "difference": 0.1108390022675737,
+     "p": 0.016083916083916083
+    },
+    {
+     "dropped": "F8",
+     "difference": 0.09287981859410432,
+     "p": 0.023251748251748253
+    },
+    {
+     "dropped": "M1",
+     "difference": 0.11285714285714286,
+     "p": 0.012121212121212121
+    },
+    {
+     "dropped": "M2",
+     "difference": 0.11357142857142859,
+     "p": 0.011344211344211345
+    },
+    {
+     "dropped": "M3",
+     "difference": 0.12285714285714287,
+     "p": 0.0024864024864024864
+    },
+    {
+     "dropped": "M4",
+     "difference": 0.08499999999999999,
+     "p": 0.014141414141414142
+    },
+    {
+     "dropped": "M5",
+     "difference": 0.11499999999999999,
+     "p": 0.010567210567210567
+    },
+    {
+     "dropped": "M6",
+     "difference": 0.11285714285714286,
+     "p": 0.012121212121212121
+    },
+    {
+     "dropped": "M7",
+     "difference": 0.11285714285714286,
+     "p": 0.012121212121212121
+    },
+    {
+     "dropped": "M8",
+     "difference": 0.12142857142857144,
+     "p": 0.004972804972804973
+    },
+    {
+     "dropped": "M9",
+     "difference": 0.0992857142857143,
+     "p": 0.014141414141414142
+    }
+   ]
+  },
+  "R5_trial_order": {
+   "difference": 0.08784992136179422,
+   "p_two_sided": 0.021966269025092553,
+   "labelings": 24310,
+   "cats": {
+    "F": 8,
+    "M": 9
+   },
+   "female_mean": 0.0838033979003497,
+   "male_mean": -0.004046523461444524,
+   "mean_trial_gap_high_minus_low": {
+    "F": -0.4999999999999999,
+    "M": -0.14285714285714285
+   }
+  },
+  "R6_experience": {
+   "experienced_mean": 0.061428571428571416,
+   "naive_mean": 0.1242857142857143,
+   "experienced_n": 4,
+   "naive_n": 4
+  },
+  "printed_fact_females_faster_to_high": {
+   "females_with_lower_raw_mean_for_high": 8,
+   "of": 8,
+   "paper": "8 of 8"
+  }
+ },
+ "per_cat": [
+  {
+   "cat": "F1",
+   "experienced": true,
+   "d": 0.04571428571428571,
+   "d_median": 0.36,
+   "share_gap": 0.14285714285714285,
+   "responders_gap": -0.08333333333333337,
+   "d_order": 0.07025188916876575
+  },
+  {
+   "cat": "F2",
+   "experienced": true,
+   "d": 0.02857142857142858,
+   "d_median": 0.03999999999999998,
+   "share_gap": 0.0,
+   "responders_gap": 0.040000000000000036,
+   "d_order": 0.022562814070351756
+  },
+  {
+   "cat": "F3",
+   "experienced": true,
+   "d": 0.02857142857142858,
+   "d_median": 0.0,
+   "share_gap": 0.0,
+   "responders_gap": 0.06666666666666665,
+   "d_order": 0.018140703517587942
+  },
+  {
+   "cat": "F4",
+   "experienced": true,
+   "d": 0.1428571428571428,
+   "d_median": 0.0,
+   "share_gap": 0.2857142857142857,
+   "responders_gap": 0.040000000000000036,
+   "d_order": 0.1406896551724138
+  },
+  {
+   "cat": "F5",
+   "experienced": false,
+   "d": 0.13714285714285723,
+   "d_median": 0.52,
+   "share_gap": 0.14285714285714285,
+   "responders_gap": 0.12,
+   "d_order": 0.20517241379310347
+  },
+  {
+   "cat": "F6",
+   "experienced": false,
+   "d": 0.05142857142857149,
+   "d_median": 0.0,
+   "share_gap": 0.14285714285714285,
+   "responders_gap": null,
+   "d_order": 0.04339285714285713
+  },
+  {
+   "cat": "F7",
+   "experienced": false,
+   "d": 0.09142857142857141,
+   "d_median": 0.0,
+   "share_gap": 0.14285714285714285,
+   "responders_gap": null,
+   "d_order": 0.07711340206185567
+  },
+  {
+   "cat": "F8",
+   "experienced": false,
+   "d": 0.21714285714285708,
+   "d_median": 0.56,
+   "share_gap": 0.2857142857142857,
+   "responders_gap": 0.06,
+   "d_order": 0.09310344827586207
+  },
+  {
+   "cat": "M1",
+   "experienced": false,
+   "d": 0.0,
+   "d_median": 0.0,
+   "share_gap": 0.0,
+   "responders_gap": null,
+   "d_order": -0.0
+  },
+  {
+   "cat": "M2",
+   "experienced": false,
+   "d": 0.005714285714285783,
+   "d_median": 0.0,
+   "share_gap": 0.0,
+   "responders_gap": 0.040000000000000036,
+   "d_order": -0.01660714285714284
+  },
+  {
+   "cat": "M3",
+   "experienced": false,
+   "d": 0.08000000000000007,
+   "d_median": 0.36000000000000004,
+   "share_gap": 0.0,
+   "responders_gap": 0.14,
+   "d_order": 0.15213917525773196
+  },
+  {
+   "cat": "M4",
+   "experienced": false,
+   "d": -0.22285714285714298,
+   "d_median": -0.28,
+   "share_gap": -0.42857142857142855,
+   "responders_gap": 0.12,
+   "d_order": -0.11290055248618784
+  },
+  {
+   "cat": "M5",
+   "experienced": false,
+   "d": 0.017142857142857015,
+   "d_median": 0.0,
+   "share_gap": 0.14285714285714285,
+   "responders_gap": -0.17999999999999994,
+   "d_order": 0.0060453400503778275
+  },
+  {
+   "cat": "M6",
+   "experienced": false,
+   "d": 0.0,
+   "d_median": 0.0,
+   "share_gap": 0.0,
+   "responders_gap": null,
+   "d_order": -0.0
+  },
+  {
+   "cat": "M7",
+   "experienced": false,
+   "d": 0.0,
+   "d_median": 0.0,
+   "share_gap": 0.0,
+   "responders_gap": 0.0,
+   "d_order": -0.011155778894472371
+  },
+  {
+   "cat": "M8",
+   "experienced": false,
+   "d": 0.06857142857142862,
+   "d_median": 0.0,
+   "share_gap": 0.2857142857142857,
+   "responders_gap": null,
+   "d_order": 0.03918367346938775
+  },
+  {
+   "cat": "M9",
+   "experienced": false,
+   "d": -0.10857142857142854,
+   "d_median": 0.0,
+   "share_gap": -0.2857142857142857,
+   "responders_gap": 0.06666666666666676,
+   "d_order": -0.0931234256926952
+  }
+ ],
+ "reference": {
+  "published_sex_by_arousal_W": 11.81,
+  "published_p": "< 0.001",
+  "published_female_arousal_W": 22.67,
+  "published_male_arousal_W": 0.0
+ }
+}

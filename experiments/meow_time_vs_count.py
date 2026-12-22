@@ -1,6 +1,7 @@
 """Does meow length follow elapsed time or the number of calls already made?
 Frozen plan: research/runs/2026-12-22-ext-meow-time-vs-count.md
 
+    # Pass the S03 gate before fetch, audit, scoring or self-check.
     python -m experiments.meow_time_vs_count gate WAV_DIR SEQUENCE_DIR
     python -m experiments.meow_time_vs_count fetch WILD_CSV WILD_DIR
     python -m experiments.meow_time_vs_count audit WILD_CSV WILD_DIR INAT_DIR
@@ -63,11 +64,21 @@ def wild_name(n, row):
     return f"{n:03d}{Path(row['url'].split('?')[0]).suffix.lower()}"
 
 
+S11_SHA256 = "eb3af882c63cabd1c5f25c91a164d3524523456934906ed9cb86b7817771bc84"
+
+
+def checked_wild_rows(path):
+    """Verify the frozen list before using its licences, credits or media URLs."""
+    if hashlib.sha256(path.read_bytes()).hexdigest() != S11_SHA256:
+        raise ValueError("S11 list differs from the frozen release")
+    return wild_rows(path)
+
+
 def fetch(wild_csv, out):
     """Download eligible clips once, at most one request per second; record status privately."""
     out.mkdir(parents=True, exist_ok=True)
     lines = ["row\tstatus\tbytes\tsha256"]
-    for n, row in wild_rows(wild_csv):
+    for n, row in checked_wild_rows(wild_csv):
         target, status = out / wild_name(n, row), "ok"
         if not target.exists():
             time.sleep(1)
@@ -89,14 +100,101 @@ def fetch(wild_csv, out):
     return Counter(line.split("\t")[1] for line in lines[1:])
 
 
+INAT_LICENCES = {"cc0", "cc-by", "cc-by-sa", "cc-by-nc", "cc-by-nc-sa"}
+INAT_PAGES = {
+    "page_001.json": "7e98b724901b6d87278e111136aea1e256dd89fed1060482d42903eb3eec7a69",
+    "page_002.json": "da9cbe4ca02f7949f2c00a50973ee1b1023e336f8ee74efd4520fe5f1af22472",
+}
+INAT_MANIFEST = "01b9f90cf899f1ffd5dfb68eb44b06a15cf48a4a3670c55d8b8cbf12a05c135e"
+
+
+def observation_metadata(raw):
+    """Parse the pinned JSON, deferring description strings until both licences pass.
+
+    Match complete JSON strings, including escaped quotes, so text inside another
+    string cannot be mistaken for a field. Each note becomes its byte span.
+    """
+    strings = re.compile(rb'("description"\s*:\s*)?("[^"\\]*(?:\\.[^"\\]*)*")')
+
+    def defer(match):
+        if not match[1]:
+            return match[0]
+        start, end = match.span(2)
+        return match[1] + f"[{start},{end}]".encode()
+
+    return json.loads(strings.sub(defer, raw))["results"]
+
+
+def licensed_observations(inat_dir, counts):
+    """Index sounds by pinned observation. None means exclude the entire observation."""
+    pages = {p.name: p for p in (inat_dir / "observations").glob("page_*.json")}
+    if pages.keys() != INAT_PAGES.keys():
+        raise ValueError("unexpected or missing iNaturalist observation pages")
+    observations = {}
+    for name, digest in INAT_PAGES.items():
+        raw = pages[name].read_bytes()
+        if hashlib.sha256(raw).hexdigest() != digest:
+            raise ValueError("iNaturalist observation page differs from the frozen query")
+        for obs in observation_metadata(raw):
+            oid = str(obs["id"])
+            if oid in observations:
+                raise ValueError("duplicate iNaturalist observation")
+            sounds = {str(s["id"]): s.get("license_code") for s in obs["sounds"]}
+            if obs.get("license_code") not in INAT_LICENCES:
+                counts["iNaturalist observations excluded: licence"] += 1
+                notes = None
+            elif not sounds or not all(code in INAT_LICENCES for code in sounds.values()):
+                counts["iNaturalist observations excluded: sound licence"] += 1
+                notes = None
+            else:
+                span = obs.get("description")
+                notes = json.loads(raw[span[0]:span[1]]) if span else ""
+            observations[oid] = (sounds, notes)
+    counts["iNaturalist observations"] = len(observations)
+    return observations
+
+
+def inat_recordings(inat_dir, counts):
+    manifest = inat_dir / "sounds_manifest.tsv"
+    if hashlib.sha256(manifest.read_bytes()).hexdigest() != INAT_MANIFEST:
+        raise ValueError("iNaturalist manifest differs from the frozen query")
+    observations = licensed_observations(inat_dir, counts)
+    found, seen = [], set()
+    with manifest.open(newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f, delimiter="\t"):
+            oid, sid = row["observation_id"], row["sound_id"]
+            if oid not in observations or sid not in observations[oid][0] or sid in seen:
+                raise ValueError("unmatched or duplicate iNaturalist sound")
+            seen.add(sid)
+            sounds, notes = observations[oid]
+            if row["sound_license"] != sounds[sid]:
+                raise ValueError("iNaturalist sound licence mismatch")
+            if notes is None:
+                counts["iNaturalist dropped: licence"] += 1
+                continue
+            path = inat_dir / "sounds" / Path(row["sound_file"]).name
+            if hashlib.sha256(path.read_bytes()).hexdigest() != row["sha256"]:
+                raise ValueError("an iNaturalist sound differs from the manifest")
+            if MULTI.search(notes):
+                counts["iNaturalist dropped: more than one cat"] += 1
+                continue
+            found.append({"source": "iNaturalist", "uploader": f"inat:{row['observer_login']}", "path": path})
+    if len(seen) != sum(len(sounds) for sounds, _ in observations.values()):
+        raise ValueError("incomplete iNaturalist sound manifest")
+    counts["iNaturalist sounds"] = len(seen)
+    return found
+
+
 def recordings(wild_csv, wild_dir, inat_dir):
     """All candidate recordings with source and uploader, plus exclusion counts."""
     counts, found = Counter(), []
-    status = {}
-    manifest = wild_dir / "manifest.tsv"
-    if manifest.exists():
-        status = {int(r["row"]): r["status"] for r in csv.DictReader(manifest.open(), delimiter="\t")}
-    rows = wild_rows(wild_csv)
+    rows = checked_wild_rows(wild_csv)
+    with (wild_dir / "manifest.tsv").open(newline="", encoding="utf-8") as f:
+        entries = list(csv.DictReader(f, delimiter="\t"))
+    manifest = {int(r["row"]): r for r in entries}
+    if len(manifest) != len(entries) or set(manifest) != {n for n, _ in rows}:
+        raise ValueError("S11 manifest must cover each eligible row once")
+    status = {n: r["status"] for n, r in manifest.items()}
     freesound_refused = any(status.get(n, "").startswith(("http 401", "http 403"))
                             for n, r in rows if "freesound" in r["page"])
     for n, row in rows:
@@ -104,26 +202,15 @@ def recordings(wild_csv, wild_dir, inat_dir):
         path = wild_dir / wild_name(n, row)
         if platform == "fs" and freesound_refused:
             counts["S11 dropped: Freesound asked for login"] += 1
-        elif not path.exists():
+        elif status[n] != "ok":
             counts["S11 dropped: not fetched"] += 1
+        elif not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != manifest[n]["sha256"]:
+            raise ValueError("S11 media missing or different from the fetch manifest")
         else:
             found.append({"source": "S11", "uploader": f"{platform}:{row['artist']}", "path": path})
     counts["S11 eligible rows"] = len(rows)
 
-    notes = {}
-    for page in sorted((inat_dir / "observations").glob("page_*.json")):
-        for obs in json.loads(page.read_text())["results"]:
-            notes[str(obs["id"])] = obs.get("description") or ""
-    with open(inat_dir / "sounds_manifest.tsv", newline="", encoding="utf-8") as f:
-        for row in csv.DictReader(f, delimiter="\t"):
-            path = inat_dir / "sounds" / row["sound_file"].split("/")[-1]
-            if hashlib.sha256(path.read_bytes()).hexdigest() != row["sha256"]:
-                raise ValueError("an iNaturalist sound differs from the manifest")
-            if MULTI.search(notes.get(row["observation_id"], "")):
-                counts["iNaturalist dropped: more than one cat"] += 1
-                continue
-            found.append({"source": "iNaturalist", "uploader": f"inat:{row['observer_login']}", "path": path})
-    counts["iNaturalist sounds"] = sum(1 for _ in open(inat_dir / "sounds_manifest.tsv")) - 1
+    found.extend(inat_recordings(inat_dir, counts))
 
     seen, unique = set(), []
     for rec in found:
@@ -479,8 +566,8 @@ def main():
     elif args.step == "fetch":
         result = fetch(*p)
     else:
-        recs, counts = recordings(*p[:3])
         if args.step == "audit":
+            recs, counts = recordings(*p[:3])
             kept = measure(recs, counts)
             result = {"counts": dict(sorted(counts.items())), **size(kept),
                       "enough_uploaders": len({r["uploader"] for r in kept}) >= MIN_UPLOADERS}
@@ -489,6 +576,7 @@ def main():
             if not report["pass"]:
                 result = {"gate": report, "verdict": "blocked: detector failed validation"}
             else:
+                recs, counts = recordings(*p[:3])
                 kept = measure(recs, counts)
                 if len({r["uploader"] for r in kept}) < MIN_UPLOADERS:
                     result = {"gate": report, "counts": dict(sorted(counts.items())), **size(kept),

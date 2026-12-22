@@ -1,0 +1,137 @@
+{
+ "verdict": "inconclusive",
+ "rule": "supported if matched AUC interval > 0.5 and point >= 0.6; contradicted if the interval includes 0.5 with upper < 0.6 or upper < 0.5 (inconclusive if the control's lower bound <= 0.25); otherwise inconclusive",
+ "counts": {
+  "pairs": 1554,
+  "relabelled": 234,
+  "qualifying_dogs": 13,
+  "qualifying_dates": 9,
+  "qualifying_relabelled": 225,
+  "agreed": 1320,
+  "dates": 11,
+  "events_padded_to_0.1_s": 8,
+  "events_past_recording_end": 0,
+  "touching_human_voice": {
+   "relabelled": 13,
+   "agreed": 141
+  }
+ },
+ "matched_auc": {
+  "point": 0.592,
+  "interval": [
+   0.4794,
+   0.6417
+  ],
+  "undefined_draws": 0,
+  "coverage": {
+   "strata": 103,
+   "relabelled": 211,
+   "agreed": 618,
+   "pairs": 1728
+  }
+ },
+ "also_reported": {
+  "within_dog_auc_unmatched": {
+   "mean": 0.5367,
+   "interval": [
+    0.4848,
+    0.6001
+   ],
+   "dogs_sorted": [
+    0.3976,
+    0.4003,
+    0.4017,
+    0.4402,
+    0.4616,
+    0.5345,
+    0.5441,
+    0.5573,
+    0.6048,
+    0.634,
+    0.6544,
+    0.6644,
+    0.6821
+   ]
+  },
+  "class_stratified_auc": {
+   "point": 0.5424,
+   "interval": [
+    0.4575,
+    0.5993
+   ],
+   "undefined_draws": 0,
+   "coverage": {
+    "strata": 34,
+    "relabelled": 225,
+    "agreed": 1054,
+    "pairs": 10362
+   }
+  },
+  "matched_auc_without_human_overlap": {
+   "point": 0.6013,
+   "interval": [
+    0.4895,
+    0.6577
+   ],
+   "undefined_draws": 0,
+   "coverage": {
+    "strata": 101,
+    "relabelled": 197,
+    "agreed": 554,
+    "pairs": 1515
+   }
+  },
+  "matched_auc_leave_one_date_out": [
+   0.555,
+   0.6159
+  ]
+ },
+ "positive_control": {
+  "balanced_accuracy": 0.5453,
+  "interval": [
+   0.4805,
+   0.5947
+  ],
+  "recall": {
+   "Pant": 0.7207,
+   "Growl": 0.7,
+   "Grunt": 0.3889,
+   "Other": 0.3714
+  },
+  "confusion_true_by_predicted": [
+   [
+    622,
+    10,
+    23,
+    208
+   ],
+   [
+    2,
+    98,
+    31,
+    9
+   ],
+   [
+    6,
+    24,
+    28,
+    14
+   ],
+   [
+    100,
+    29,
+    25,
+    91
+   ]
+  ],
+  "chance": 0.25
+ },
+ "settings": {
+  "seed": 20261221,
+  "draws": 10000,
+  "bootstrap": "dates, held-out scores fixed, no refit",
+  "numpy": "2.3.5",
+  "scipy": "1.16.3",
+  "sklearn": "1.7.2"
+ }
+}
