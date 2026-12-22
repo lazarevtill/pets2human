@@ -81,6 +81,24 @@ class HashAuditTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "label folders"):
                 b.clips(None, "breed")
 
+    def test_explore_describes_the_shared_dog_and_split_numbers(self):
+        sounds = {h(1): {"d1"}, h(2): {"d1"}, h(3): {"d2"}, h(4): {"d1", "d2"}}
+        items = {"breed": [("train", "husky", h(1), BIG), ("test", None, h(2), BIG),
+                           ("test", None, h(3), BIG), ("validation", "husky", h(4), BIG)],
+                 "age": [("test", None, h(1), BIG)],
+                 "individual": [("train", "1", h(1), BIG), ("train", "2", h(2), BIG)]}
+        meta = [{"dog_id": "d1"}] * 3 + [{"dog_id": "d2"}]
+        with mock.patch.object(b, "reference", return_value=(sounds, {"d1": "husky", "d2": "husky"})), \
+                mock.patch.object(b, "clips", side_effect=lambda f, k: items[k]), \
+                mock.patch.object(b.s01, "metadata", return_value=meta):
+            out = b.explore(b.Path("unused"))
+        self.assertEqual(out["breed_shared_dogs"], [{"breed": "husky", "dogspeak_clips": 3,
+                                                     "clips_by_split": {"train": 1, "test": 1}}])
+        self.assertEqual(out["breed_dogs_train_only_held_out_only_any"], [0, 1, 2, 2])
+        self.assertEqual(out["breed_ambiguous_clips"]["dogs_per_clip"], [2])
+        self.assertEqual(out["individual_dogspeak_dogs_on_2_plus_numbers_clips"], [[1, 1]])
+        self.assertEqual(out["clips_also_in_breed_training_by_split"]["age"], {"test": 1})
+
     def test_blob_id_matches_git(self):
         self.assertEqual(b.blob_id(b""), "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391")
 

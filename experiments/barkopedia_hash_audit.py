@@ -3,6 +3,7 @@ Plan: research/runs/2026-12-22-ext-barkopedia-hash-audit.md
 
     python -m experiments.barkopedia_hash_audit fetch DIR   # file listings and label tables, no audio
     python -m experiments.barkopedia_hash_audit audit DIR   # aggregate counts as JSON
+    python -m experiments.barkopedia_hash_audit explore DIR # exploratory, chosen after the audit
 
 DIR stays outside Git. Only published SHA-256 values, sizes and label tables are read.
 Printed output is aggregate only; no file name, dog ID or hash appears.
@@ -235,9 +236,47 @@ def audit(folder):
     return out
 
 
+def explore(folder):
+    """Exploratory, chosen after the audit had been run: what lies behind the counts."""
+    sounds, breed_of = reference(folder)
+    items = {key: clips(folder, key) for key in SETS}
+    per = defaultdict(Counter)
+    for split, _, dogs in mapped(items["breed"], sounds):
+        per[next(iter(dogs))][split] += 1
+    sizes = Counter(r["dog_id"] for r in s01.metadata(folder / "s01"))
+    shared = [d for d, c in per.items() if c["train"] and (c["validation"] or c["test"])]
+    ambiguous = [(split, frozenset(sounds[digest])) for split, _, digest, size in items["breed"]
+                 if digest in sounds and size >= MIN_BYTES and len(sounds[digest]) > 1]
+    numbers = defaultdict(Counter)
+    for _, label, dogs in mapped(items["individual"], sounds):
+        if label is not None:
+            numbers[next(iter(dogs))][label] += 1
+    in_breed_training = {c[2] for c in items["breed"] if c[0] == "train" and c[2]}
+    return {
+        "breed_shared_dogs": [{"breed": breed_of[d], "clips_by_split": dict(per[d]),
+                               "dogspeak_clips": sizes[d]} for d in shared],
+        "breed_dogs_train_only_held_out_only_any": [
+            sum(c["train"] > 0 and c["train"] == sum(c.values()) for c in per.values()),
+            sum(c["train"] == 0 for c in per.values()), len(per), len(sizes)],
+        "breed_dogs_by_dogspeak_breed": {side: dict(sorted(Counter(
+            breed_of[d] for d, c in per.items() if test(c)).items())) for side, test in
+            (("train", lambda c: c["train"]), ("held_out", lambda c: c["validation"] + c["test"]))},
+        "breed_ambiguous_clips": {"by_split": dict(Counter(s for s, _ in ambiguous)),
+                                  "distinct_dog_sets": len({g for _, g in ambiguous}),
+                                  "dogs_per_clip": sorted(len(g) for _, g in ambiguous)},
+        "breed_unmatched_eligible_by_split": dict(Counter(
+            c[0] for c in items["breed"] if c[2] and c[3] >= MIN_BYTES and c[2] not in sounds)),
+        "individual_dogspeak_dogs_on_2_plus_numbers_clips": [
+            sorted(c.values()) for c in numbers.values() if len(c) > 1],
+        "clips_also_in_breed_training_by_split": {key: dict(Counter(
+            c[0] for c in items[key] if c[2] and c[3] >= MIN_BYTES and c[2] in in_breed_training))
+            for key in ("age", "individual")}}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("step", choices=("fetch", "audit"))
+    parser.add_argument("step", choices=("fetch", "audit", "explore"))
     parser.add_argument("folder", type=Path)
     args = parser.parse_args()
-    print(json.dumps({"fetch": fetch, "audit": audit}[args.step](args.folder), indent=1))
+    steps = {"fetch": fetch, "audit": audit, "explore": explore}
+    print(json.dumps(steps[args.step](args.folder), indent=1))
