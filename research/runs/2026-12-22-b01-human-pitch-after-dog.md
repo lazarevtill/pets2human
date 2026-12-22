@@ -1,14 +1,18 @@
 # Run: B01 · does a person speak higher just after a dog's play sound?
 
-- Status: **proposed** (plan only; nothing about pitch or level has been computed on real audio)
+- Status: **inconclusive** (plan frozen in `2e48719`, harness and pre-scoring amendment in `5622ae4`,
+  scored once on 2026-12-22). Human utterances after a dog sound were higher by +2.6 semitones on
+  average, but the interval (+0.7 to +4.2) does not clear the planned 1-semitone bar
 - Species and scope: dogs; one lab; dog–human play recorded by S02. The recipient is the human
   who speaks. Speaker identity (caregiver or researcher) is not annotated
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
   (Opus 5.5) acts as data steward and analyst; checker pending
-- Repository commit, runtime version, date, command: plan written on `49cad9a` (main), 2026-12-22,
-  Python 3.13 with numpy and scipy. Command, once the harness exists:
-  `python -I -m experiments.b01_human_pitch DIR` from the repository root, where DIR holds
-  release files 03, 04 and 05
+- Repository commit, runtime version, date, command: plan written on `49cad9a` (main), scored at
+  `5622ae4`, 2026-12-22, Python 3.13.13, numpy 2.3.5, scipy 1.16.3. Command:
+  `python -m experiments.b01_human_pitch DIR` from the repository root, where DIR holds release
+  files 03, 04 and 05 ([reproduce](#reproduce)). The plan's `python -I -m` form does not find the
+  package, because `-I` drops the current directory from the import path; the scoring run used
+  `python -I` with the repository root added explicitly
 - Dataset source, pinned version and permitted use: S02, Cuaya and coauthors,
   [10.5281/zenodo.23806945](https://doi.org/10.5281/zenodo.23806945), release of 2026-10-30,
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) on the record and in the readme
@@ -174,12 +178,119 @@ Made while writing the harness, before any real audio was read; committed with t
 
 No threshold, frame, unit, metric or decision value changed.
 
+## Results (scored once, 2026-12-22, at `5622ae4`)
+
+**Verdict: inconclusive under the frozen rule.** The 95% interval of the primary metric runs from
++0.75 to +4.24 semitones. It does not lie wholly above +1 semitone, so a reply of at least one
+semitone is not shown; it does not lie within ±1 semitone either, so such a reply is not ruled out.
+[Aggregate output](2026-12-22-b01-human-pitch-after-dog.json).
+
+| Estimate | Dogs (dates) | Mean | 95% interval, whole dates resampled |
+| --- | --- | --- | --- |
+| **Primary:** AFTER minus OTHER, median semitones per dog | 10 (7) | **+2.65** | **+0.75 to +4.24** |
+| Duration-matched pairs (within 0.3 s, at least 3 pairs per dog) | 5 (4) | +0.59 | −1.44 to +4.22 |
+| Within 30 s blocks holding both classes | 8 (6) | +4.18 | −0.86 to +9.93 |
+| Level, AFTER minus OTHER (dB) | 10 (7) | +0.63 dB | −2.76 to +4.64 |
+
+- Within-dog permutation (labels shuffled within each dog, 10,000 draws): two-sided p = 0.064.
+- Per-dog primary differences, sorted, without identifiers: −2.00, −1.27, −0.02, +0.16, +1.59,
+  +3.22, +4.49, +4.74, +4.93, +10.65 semitones. Seven of ten are above 0, six above +1.
+- Voicing: 58 of 121 AFTER units and 87 of 200 OTHER units had fewer than 5 voiced frames and were
+  dropped (48% and 44%). Voiced frames made up 26% of AFTER frames and 23% of OTHER frames. Kept:
+  63 AFTER and 113 OTHER units. Every eligible dog kept at least one unit of each class, so all 10
+  entered the primary metric. 19 sessions were read.
+- Eligibility recount by the harness matched the frozen plan exactly: 581 human intervals, 239
+  excluded (overlap or session start), 140 AFTER and 202 OTHER across 17 dogs; 10 eligible dogs from
+  7 dates with 121 AFTER and 200 OTHER units.
+
+**Self-check.** Separately written code by the same agent reproduced the dog count, the kept counts
+and the mean exactly, and gave +0.78 to +4.28 with a different resampler ([handoffs](#handoffs-and-track-record)).
+
+**Reading the controls (they cannot change the verdict).** The duration-matched subset keeps only
+5 dogs and shrinks the mean to +0.6 semitones. That fits the rival in which short exclamations,
+which follow dog sounds and are higher, carry the difference, but five dogs cannot separate it from
+the loss of dogs. Within 30 s blocks the difference stays positive and wide, so slow changes in
+activity over a session do not obviously produce it. Level does not differ clearly, which gives no
+support to the louder-speech rival but does not exclude it.
+
+**Exploratory, decided after seeing the results.** The primary interval lies above 0, so a smaller
+upward shift is plausible; this test was not built to judge shifts below one semitone, and the
+permutation p of 0.064 does not support even that on its own. One dog contributes +10.65 semitones;
+without it the mean of the other nine is +1.76. A percentile interval from seven dates is probably
+too narrow, not too wide.
+
+**Control outcome and plausible remaining confounds.** The speaker of each utterance is unknown: if
+a researcher or the caregiver tends to speak right after dog sounds, a difference between speakers
+would look like a reply. Almost half of the units were dropped for weak voicing, and the dropped
+share is similar in both classes. An unannotated dog sound under an utterance, more likely just
+after a dog sound, could shift its pitch either way. Laughter and exclamations count as speech.
+
+**Synthetic validation (separate from the animal result).** 11 synthetic tests: the tracker finds
+80–550 Hz harmonic tones within 0.15 semitone, survives a strong second harmonic, leaves noise and
+filtered rumble unvoiced; unit classes follow the 2 s rule at its edges; matching, blocks and the
+verdict bounds behave as frozen; a planted +3 semitone shift is recovered as "supported" and a
+planted null as "contradicted".
+
+**Conclusion, no stronger than the evidence.** In 10 dogs' play sessions, human utterances that
+began within 2 s after a dog sound tended to be higher than other utterances, by about 2.6
+semitones on average, but the data do not show that the shift reaches one semitone, and the
+duration-matched control, though small, shrinks it. This is a recipient-side observation about
+voices, not a reading of what the dog's sound means.
+
+**One next discriminating test.** Attribute each kept utterance to caregiver or researcher, from the
+muted video and blind to its timing relative to dog sounds, then rerun the frozen contrast within
+the caregiver only, with duration-matched pairs as the primary metric. A shift that survives within
+one speaker and matched durations supports a prosodic reply; one that vanishes points to speaker
+turns or short exclamations.
+
+## Reproduce
+
+```sh
+python -m unittest tests.test_b01_human_pitch            # synthetic checks, about 15 s
+python -m experiments.b01_human_pitch DIR > out.json      # about 80 s, 2 processes
+python -m experiments.b01_human_pitch_check DIR           # self-check, about 20 minutes on a busy machine
+```
+
+DIR holds release files 03, 04 and 05 under those names; the harness refuses other digests and any
+eligibility count that differs from the plan. scipy warns that some WAV chunks that are not audio are
+skipped; the audio itself is read in full.
+
+## Sources and permission
+
+S02, *Dog play pant: An annotated dataset of dog vocalizations during dog-human social play*, by
+Laura V. Cuaya, Paula Pérez-Fraga, Raúl Hernández-Pérez, Louisa Pillwax, Ines Waldecker, Csenge
+Reisinger, Tamás Faragó, Sasha Winkler, Ludwig Huber and Claus Lamm; collected at the BARKS Lab,
+Eötvös Loránd University; annotated by Louisa Pillwax, Csenge Reisinger and Liene Kruskopa and
+reviewed by Paula Pérez-Fraga ([Zenodo 10.5281/zenodo.23806945](https://doi.org/10.5281/zenodo.23806945),
+release of 2026-10-30; [paper](https://doi.org/10.1038/s41597-026-09095-x)). Terms:
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), which permits analysis and adaptation
+with credit and a notice of changes. The readme reports caregivers' explicit consent to public
+sharing and reuse of identifiable audio and video, which covers the human voices. Subset: files 03,
+04 and 05 for the 19 sessions of 10 eligible dogs (all 30 sessions' annotations were counted).
+Actions: audio read locally by script, averaged over channels, high-pass filtered, cut at annotated
+human intervals and reduced to one pitch and one level number per interval, then to per-dog
+differences and pooled aggregates. Nobody listened to the audio. Published: code, counts, per-dog
+differences without identifiers, means and intervals. Not published: audio, pitch tracks,
+per-utterance values, file names, dog codes, names or dates. The local copies stay outside Git. No
+gap in the basis for this use.
+
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: B01, after
-  [PR #7](https://github.com/lazarevtill/pets2human/pull/7); plan commit and PR to be added
-- Track owner / data steward / analyst / checker: @lazarevtill, owner; Claude Code (Opus 5.5),
-  data steward and analyst; checker pending
-- Output from each role and unresolved responsibility: plan only so far
-- Independent replay or self-check; separate fresh-data replication if any: none yet
-- Links to contribution log, source-use row and proposed discovery impact: added with the result
+  [PR #7](https://github.com/lazarevtill/pets2human/pull/7); plan `2e48719`, harness `5622ae4`;
+  [PR #45](https://github.com/lazarevtill/pets2human/pull/45)
+- Track owner / data steward / analyst / checker: @lazarevtill, accountable owner; Claude Code
+  (Opus 5.5) for @lazarevtill as data steward and analyst (role overlap); independent checker pending
+- Output from each role and unresolved responsibility: steward verified the three file digests, the
+  terms and consent, and counted eligibility from annotations before reading audio; analyst froze
+  the plan, wrote the harness and tests, amended two tracker details before scoring, scored once and
+  wrote this record. Unresolved: an independent replay, and speaker attribution
+- Independent replay or self-check; separate fresh-data replication if any: self-check only, by the same agent with
+  separately written code ([`b01_human_pitch_check.py`](../../experiments/b01_human_pitch_check.py)):
+  units found by bisection, a time-domain tracker computed one lag at a time, and numpy date
+  resampling; it shares only the audio reader and filter. It reproduced 10 dogs, 63 and 113 kept
+  units and the mean of +2.6491 exactly, and gave +0.78 to +4.28 with its own resampler, the same
+  verdict. Not an independent replay, and not a replication on new dogs or people
+- Links to contribution log, source-use row and proposed discovery impact: [LOG](../../LOG.md),
+  [SOURCES use log](../../SOURCES.md#use-log), [DISCOVERY_REVIEWS](../../DISCOVERY_REVIEWS.md): no
+  discovery changed
