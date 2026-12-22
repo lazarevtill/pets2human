@@ -7,7 +7,8 @@
 - Species and scope: dogs; an independent replay of [T-6](2026-12-21-dogspeak-split-inflation.md) on the same
   recordings, rebuilt from its written plan. **Not a replication:** no new dogs, channels or clips.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5) is track owner,
-  data steward and analyst. Checker pending.
+  data steward and analyst. Checker: a second Claude agent (Opus 5.5), not blind, checked head `6b9165d` on
+  2026-12-22 (see *Handoffs and track record*).
 - Repository commit, runtime version, date, command: base `49cad9a`, Python 3.13, numpy 2.3.5, scipy 1.16.3,
   scikit-learn 1.7.2 (`experiments/dogspeak_requirements.txt`); 2026-12-22;
   `OMP_NUM_THREADS=1 python -I experiments/t6_blind_replay.py DOGSPEAK_DIR research/runs/2026-12-22-t6-blind-replay.json`
@@ -192,8 +193,8 @@ until after scoring. If it has read them, the run must be labelled a self-check,
 Scoring was delayed because the local training guard refused the orchestrating script's first override wording
 (see *Block* above): that wording contained "waiting", which the guard reads as a negation. It was a wording error in
 the workflow, not a change of plan. **The plan text is unchanged** since `9b4ad6a`: `git diff 9b4ad6a HEAD` on this
-record shows changes only to the header status, command and output lines, the *Reading* and *Block* wording, and the
-appended sections. A second runner agent, Claude Code (Opus 5.5), resumed the draft on 2026-12-22. It recreated
+record shows changes only to the header status, command and output lines, a new *Labels and meaning* header line,
+the *Reading* and *Block* wording, and the appended sections. A second runner agent, Claude Code (Opus 5.5), resumed the draft on 2026-12-22. It recreated
 the locally excluded `ml_pipeline/PIPELINE.md` with three override lines for Gates A, B and C. These record the
 user's same-day request for fully automatic research and avoid the guard's negation words. The runner then wrote the
 scoring code, committed it (`326dddc`) and ran it once.
@@ -279,11 +280,12 @@ was run, because the agreement rule calls for one only when the numbers disagree
 - The control used 100 permutations, not 200, so p cannot go below 0.0099 and cannot equal T-6's 0.005. The rule only
   needs p < 0.05.
 - One feature set and one linear classifier, as in T-6's plan. Other models are not covered.
-- No independent check of this head yet.
+- The check of head `6b9165d` was not blind and reran the same code on the same clips. It shows the output is
+  reproducible, not that the result is independent of the shared inputs.
 
 ## One next discriminating test
 
-Score the same frozen plan once on a disjoint sample of clips from the same 126 dogs: up to 26 DogSpeak clips per dog
+Score the same frozen plan once on a disjoint sample of clips from the 126 dogs selected here: up to 26 DogSpeak clips per dog
 that T-6 did not download, under the same eligibility rules and seeds. The gap does not survive new clips if its mean
 is below 0.05, its dog-level interval includes 0, or any draw's gap is 0 or less. This separates clip sampling from
 implementation. New dogs and channels still need another dataset.
@@ -324,10 +326,19 @@ the video owners. This run does not close that gap.
   `326dddc` (scoring); [PR #48](https://github.com/lazarevtill/pets2human/pull/48)
 - Track owner / data steward / analyst / checker: @lazarevtill, accountable owner. Claude Code (Opus 5.5) acted as
   track owner, data steward and analyst, in two runs: the first froze the plan and ran eligibility, and the second
-  (resumed 2026-12-22) wrote the scoring code and scored once. Checker pending
+  (resumed 2026-12-22) wrote the scoring code and scored once. Checker: a second Claude agent (Opus 5.5) checked
+  head `6b9165d195d9489fd8f72bbbfdf5f53be41a18649a829fc90ee9853ec60758ba` on 2026-12-22, not blind (it saw this record and its results). It
+  reran the full scoring command once on the local DogSpeak folder (output identical to the committed JSON apart from
+  the two timing fields under `fits`), the test runner (all modules pass, including 9 tests in
+  `tests.test_t6_blind_replay`) and the link checker (0 broken). It confirmed the commit order (plan, eligibility
+  code, guard block, scoring code, results), that the frozen plan text is unchanged, that the code matches the plan,
+  that every published number matches the JSON, and that the diff holds no file names, dog IDs or channel links. It
+  found two minor wording issues, fixed in place: the LOG row called the dogs T-6's own, although only counts per
+  breed-by-sex cell were compared here, and the delay note left out the new *Labels and meaning* header line. Not
+  checked: whether the 126 dogs and the 2,049 shared clips match T-6's harness
 - Output from each role and unresolved responsibility: the steward verified checksums and terms; the analyst wrote
-  and tested the code and scored the plan once. Unresolved: an independent check of this head, and the video owners'
-  permission
+  and tested the code and scored the plan once. Unresolved: whether the selected dogs and clips match T-6's harness, and
+  the video owners' permission
 - Independent replay or self-check: an independent replay of T-6 from its written plan on the same recordings,
   blind to T-6's code and results section with the disclosed exceptions. Reproduced. No replication on new dogs
 - Links: [LOG.md](../../LOG.md#contributions), [SOURCES.md use log](../../SOURCES.md#use-log),
