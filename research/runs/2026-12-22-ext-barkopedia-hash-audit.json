@@ -1,0 +1,809 @@
+{
+ "dogspeak_sounds": 77055,
+ "min_bytes": 6444,
+ "breed": {
+  "matches": {
+   "train": {
+    "eligible": 25785,
+    "matched": 23123,
+    "uniquely_mapped": 23119,
+    "matched_share": 0.8968
+   },
+   "validation": {
+    "eligible": 927,
+    "matched": 870,
+    "uniquely_mapped": 868,
+    "matched_share": 0.9385
+   },
+   "test": {
+    "eligible": 1393,
+    "matched": 1310,
+    "uniquely_mapped": 1304,
+    "matched_share": 0.9404
+   },
+   "all": {
+    "eligible": 28105,
+    "matched": 25303,
+    "uniquely_mapped": 25291,
+    "matched_share": 0.9003
+   }
+  },
+  "leakage": {
+   "train_dogs": 72,
+   "validation": {
+    "dogs": 77,
+    "shared_dogs": 0,
+    "mapped_clips": 868,
+    "clips_of_shared_dogs": 0,
+    "share": 0.0
+   },
+   "test": {
+    "dogs": 81,
+    "shared_dogs": 1,
+    "mapped_clips": 1304,
+    "clips_of_shared_dogs": 6,
+    "share": 0.0046
+   },
+   "held_out": {
+    "dogs": 81,
+    "shared_dogs": 1,
+    "mapped_clips": 2172,
+    "clips_of_shared_dogs": 6,
+    "share": 0.0028
+   }
+  },
+  "inside": {
+   "repeated_values": 48,
+   "clips_in_them": 117,
+   "values_under_2_plus_labels": 1,
+   "values_in_train_and_held_out": 2
+  },
+  "verdict": "does not hold dogs out; reuses DogSpeak",
+  "c1_breed_agreement": {
+   "labelled_mapped_clips": 23987,
+   "same_breed": 23987,
+   "share": 1.0
+  },
+  "c4_robustness": {
+   "a_ambiguous_under_each_dog": {
+    "train_dogs": 79,
+    "validation": {
+     "dogs": 80,
+     "shared_dogs": 9,
+     "mapped_clips": 870,
+     "clips_of_shared_dogs": 52,
+     "share": 0.0598
+    },
+    "test": {
+     "dogs": 85,
+     "shared_dogs": 11,
+     "mapped_clips": 1310,
+     "clips_of_shared_dogs": 71,
+     "share": 0.0542
+    },
+    "held_out": {
+     "dogs": 85,
+     "shared_dogs": 11,
+     "mapped_clips": 2180,
+     "clips_of_shared_dogs": 123,
+     "share": 0.0564
+    }
+   },
+   "b_every_non_empty_clip": {
+    "matches": {
+     "eligible": 29334,
+     "matched": 26523,
+     "uniquely_mapped": 26511,
+     "matched_share": 0.9042
+    },
+    "leakage": {
+     "train_dogs": 72,
+     "validation": {
+      "dogs": 78,
+      "shared_dogs": 1,
+      "mapped_clips": 920,
+      "clips_of_shared_dogs": 1,
+      "share": 0.0011
+     },
+     "test": {
+      "dogs": 81,
+      "shared_dogs": 1,
+      "mapped_clips": 1382,
+      "clips_of_shared_dogs": 6,
+      "share": 0.0043
+     },
+     "held_out": {
+      "dogs": 81,
+      "shared_dogs": 1,
+      "mapped_clips": 2302,
+      "clips_of_shared_dogs": 7,
+      "share": 0.003
+     }
+    }
+   },
+   "c_at_least_5_clips_each_side": {
+    "train_dogs": 72,
+    "validation": {
+     "dogs": 77,
+     "shared_dogs": 0,
+     "mapped_clips": 868,
+     "clips_of_shared_dogs": 0,
+     "share": 0.0
+    },
+    "test": {
+     "dogs": 81,
+     "shared_dogs": 1,
+     "mapped_clips": 1304,
+     "clips_of_shared_dogs": 6,
+     "share": 0.0046
+    },
+    "held_out": {
+     "dogs": 81,
+     "shared_dogs": 1,
+     "mapped_clips": 2172,
+     "clips_of_shared_dogs": 6,
+     "share": 0.0028
+    }
+   },
+   "d_by_dogspeak_breed": {
+    "chihuahua": {
+     "train_dogs": 12,
+     "validation": {
+      "dogs": 12,
+      "shared_dogs": 0,
+      "mapped_clips": 130,
+      "clips_of_shared_dogs": 0,
+      "share": 0.0
+     },
+     "test": {
+      "dogs": 12,
+      "shared_dogs": 0,
+      "mapped_clips": 200,
+      "clips_of_shared_dogs": 0,
+      "share": 0.0
+     },
+     "held_out": {
+      "dogs": 12,
+      "shared_dogs": 0,
+      "mapped_clips": 330,
+      "clips_of_shared_dogs": 0,
+      "share": 0.0
+     }
+    },
+    "german shepherd": {
+     "train_dogs": 11,
+     "validation": {
+      "dogs": 21,
+      "shared_dogs": 0,
+      "mapped_clips": 198,
+      "clips_of_shared_dogs": 0,
+      "share": 0.0
+     },
+     "test": {
+      "dogs": 21,
+      "shared_dogs": 0,
+      "mapped_clips": 303,
+      "clips_of_shared_dogs": 0,
+      "share": 0.0
+     },
+     "held_out": {
+      "dogs": 21,
+      "shared_dogs": 0,
+      "mapped_clips": 501,
+      "clips_of_shared_dogs": 0,
+      "share": 0.0
+     }
+    },
+    "husky": {
+     "train_dogs": 18,
+     "validation": {
+      "dogs": 11,
+      "shared_dogs": 0,
+      "mapped_clips": 99,
+      "clips_of_shared_dogs": 0,
+      "share": 0.0
+     },
+     "test": {
+      "dogs": 12,
+      "shared_dogs": 0,
+      "mapped_clips": 154,
+      "clips_of_shared_dogs": 0,
+      "share": 0.0
+     },
+     "held_out": {
+      "dogs": 12,
+      "shared_dogs": 0,
+      "mapped_clips": 253,
+      "clips_of_shared_dogs": 0,
+      "share": 0.0
+     }
+    },
+    "pitbull": {
+     "train_dogs": 9,
+     "validation": {
+      "dogs": 18,
+      "shared_dogs": 0,
+      "mapped_clips": 277,
+      "clips_of_shared_dogs": 0,
+      "share": 0.0
+     },
+     "test": {
+      "dogs": 19,
+      "shared_dogs": 1,
+      "mapped_clips": 406,
+      "clips_of_shared_dogs": 6,
+      "share": 0.0148
+     },
+     "held_out": {
+      "dogs": 19,
+      "shared_dogs": 1,
+      "mapped_clips": 683,
+      "clips_of_shared_dogs": 6,
+      "share": 0.0088
+     }
+    },
+    "shiba inu": {
+     "train_dogs": 22,
+     "validation": {
+      "dogs": 15,
+      "shared_dogs": 0,
+      "mapped_clips": 164,
+      "clips_of_shared_dogs": 0,
+      "share": 0.0
+     },
+     "test": {
+      "dogs": 17,
+      "shared_dogs": 0,
+      "mapped_clips": 241,
+      "clips_of_shared_dogs": 0,
+      "share": 0.0
+     },
+     "held_out": {
+      "dogs": 17,
+      "shared_dogs": 0,
+      "mapped_clips": 405,
+      "clips_of_shared_dogs": 0,
+      "share": 0.0
+     }
+    }
+   }
+  }
+ },
+ "age": {
+  "matches": {
+   "train": {
+    "eligible": 16712,
+    "matched": 3229,
+    "uniquely_mapped": 3229,
+    "matched_share": 0.1932
+   },
+   "validation": {
+    "eligible": 1875,
+    "matched": 360,
+    "uniquely_mapped": 360,
+    "matched_share": 0.192
+   },
+   "test": {
+    "eligible": 2799,
+    "matched": 552,
+    "uniquely_mapped": 552,
+    "matched_share": 0.1972
+   },
+   "all": {
+    "eligible": 21386,
+    "matched": 4141,
+    "uniquely_mapped": 4141,
+    "matched_share": 0.1936
+   }
+  },
+  "leakage": {
+   "train_dogs": 31,
+   "validation": {
+    "dogs": 7,
+    "shared_dogs": 0,
+    "mapped_clips": 360,
+    "clips_of_shared_dogs": 0,
+    "share": 0.0
+   },
+   "test": {
+    "dogs": 7,
+    "shared_dogs": 0,
+    "mapped_clips": 552,
+    "clips_of_shared_dogs": 0,
+    "share": 0.0
+   },
+   "held_out": {
+    "dogs": 7,
+    "shared_dogs": 0,
+    "mapped_clips": 912,
+    "clips_of_shared_dogs": 0,
+    "share": 0.0
+   }
+  },
+  "inside": {
+   "repeated_values": 19,
+   "clips_in_them": 42,
+   "values_under_2_plus_labels": 1,
+   "values_in_train_and_held_out": 0
+  },
+  "verdict": "holds dogs out on the matched part; reuses DogSpeak",
+  "c4_robustness": {
+   "a_ambiguous_under_each_dog": {
+    "train_dogs": 31,
+    "validation": {
+     "dogs": 7,
+     "shared_dogs": 0,
+     "mapped_clips": 360,
+     "clips_of_shared_dogs": 0,
+     "share": 0.0
+    },
+    "test": {
+     "dogs": 7,
+     "shared_dogs": 0,
+     "mapped_clips": 552,
+     "clips_of_shared_dogs": 0,
+     "share": 0.0
+    },
+    "held_out": {
+     "dogs": 7,
+     "shared_dogs": 0,
+     "mapped_clips": 912,
+     "clips_of_shared_dogs": 0,
+     "share": 0.0
+    }
+   },
+   "b_every_non_empty_clip": {
+    "matches": {
+     "eligible": 22808,
+     "matched": 4268,
+     "uniquely_mapped": 4268,
+     "matched_share": 0.1871
+    },
+    "leakage": {
+     "train_dogs": 31,
+     "validation": {
+      "dogs": 7,
+      "shared_dogs": 0,
+      "mapped_clips": 369,
+      "clips_of_shared_dogs": 0,
+      "share": 0.0
+     },
+     "test": {
+      "dogs": 7,
+      "shared_dogs": 0,
+      "mapped_clips": 573,
+      "clips_of_shared_dogs": 0,
+      "share": 0.0
+     },
+     "held_out": {
+      "dogs": 7,
+      "shared_dogs": 0,
+      "mapped_clips": 942,
+      "clips_of_shared_dogs": 0,
+      "share": 0.0
+     }
+    }
+   },
+   "c_at_least_5_clips_each_side": {
+    "train_dogs": 31,
+    "validation": {
+     "dogs": 7,
+     "shared_dogs": 0,
+     "mapped_clips": 360,
+     "clips_of_shared_dogs": 0,
+     "share": 0.0
+    },
+    "test": {
+     "dogs": 7,
+     "shared_dogs": 0,
+     "mapped_clips": 552,
+     "clips_of_shared_dogs": 0,
+     "share": 0.0
+    },
+    "held_out": {
+     "dogs": 7,
+     "shared_dogs": 0,
+     "mapped_clips": 912,
+     "clips_of_shared_dogs": 0,
+     "share": 0.0
+    }
+   },
+   "d_by_dogspeak_breed": {
+    "chihuahua": {
+     "train_dogs": 2,
+     "validation": {
+      "dogs": 1,
+      "shared_dogs": 0,
+      "mapped_clips": 34,
+      "clips_of_shared_dogs": 0,
+      "share": 0.0
+     },
+     "test": {
+      "dogs": 1,
+      "shared_dogs": 0,
+      "mapped_clips": 56,
+      "clips_of_shared_dogs": 0,
+      "share": 0.0
+     },
+     "held_out": {
+      "dogs": 1,
+      "shared_dogs": 0,
+      "mapped_clips": 90,
+      "clips_of_shared_dogs": 0,
+      "share": 0.0
+     }
+    },
+    "german shepherd": {
+     "train_dogs": 4,
+     "validation": {
+      "dogs": 1,
+      "shared_dogs": 0,
+      "mapped_clips": 2,
+      "clips_of_shared_dogs": 0,
+      "share": 0.0
+     },
+     "test": {
+      "dogs": 1,
+      "shared_dogs": 0,
+      "mapped_clips": 5,
+      "clips_of_shared_dogs": 0,
+      "share": 0.0
+     },
+     "held_out": {
+      "dogs": 1,
+      "shared_dogs": 0,
+      "mapped_clips": 7,
+      "clips_of_shared_dogs": 0,
+      "share": 0.0
+     }
+    },
+    "husky": {
+     "train_dogs": 3,
+     "validation": {
+      "dogs": 1,
+      "shared_dogs": 0,
+      "mapped_clips": 70,
+      "clips_of_shared_dogs": 0,
+      "share": 0.0
+     },
+     "test": {
+      "dogs": 1,
+      "shared_dogs": 0,
+      "mapped_clips": 111,
+      "clips_of_shared_dogs": 0,
+      "share": 0.0
+     },
+     "held_out": {
+      "dogs": 1,
+      "shared_dogs": 0,
+      "mapped_clips": 181,
+      "clips_of_shared_dogs": 0,
+      "share": 0.0
+     }
+    },
+    "pitbull": {
+     "train_dogs": 2,
+     "validation": {
+      "dogs": 0,
+      "shared_dogs": 0,
+      "mapped_clips": 0,
+      "clips_of_shared_dogs": 0,
+      "share": null
+     },
+     "test": {
+      "dogs": 0,
+      "shared_dogs": 0,
+      "mapped_clips": 0,
+      "clips_of_shared_dogs": 0,
+      "share": null
+     },
+     "held_out": {
+      "dogs": 0,
+      "shared_dogs": 0,
+      "mapped_clips": 0,
+      "clips_of_shared_dogs": 0,
+      "share": null
+     }
+    },
+    "shiba inu": {
+     "train_dogs": 20,
+     "validation": {
+      "dogs": 4,
+      "shared_dogs": 0,
+      "mapped_clips": 254,
+      "clips_of_shared_dogs": 0,
+      "share": 0.0
+     },
+     "test": {
+      "dogs": 4,
+      "shared_dogs": 0,
+      "mapped_clips": 380,
+      "clips_of_shared_dogs": 0,
+      "share": 0.0
+     },
+     "held_out": {
+      "dogs": 4,
+      "shared_dogs": 0,
+      "mapped_clips": 634,
+      "clips_of_shared_dogs": 0,
+      "share": 0.0
+     }
+    }
+   }
+  }
+ },
+ "individual": {
+  "matches": {
+   "train": {
+    "eligible": 6794,
+    "matched": 6785,
+    "uniquely_mapped": 6784,
+    "matched_share": 0.9987
+   },
+   "validation": {
+    "eligible": 672,
+    "matched": 671,
+    "uniquely_mapped": 671,
+    "matched_share": 0.9985
+   },
+   "test": {
+    "eligible": 1025,
+    "matched": 1021,
+    "uniquely_mapped": 1021,
+    "matched_share": 0.9961
+   },
+   "all": {
+    "eligible": 8491,
+    "matched": 8477,
+    "uniquely_mapped": 8476,
+    "matched_share": 0.9984
+   }
+  },
+  "leakage": {
+   "train_dogs": 59,
+   "validation": {
+    "dogs": 59,
+    "shared_dogs": 59,
+    "mapped_clips": 671,
+    "clips_of_shared_dogs": 671,
+    "share": 1.0
+   },
+   "test": {
+    "dogs": 59,
+    "shared_dogs": 59,
+    "mapped_clips": 1021,
+    "clips_of_shared_dogs": 1021,
+    "share": 1.0
+   },
+   "held_out": {
+    "dogs": 59,
+    "shared_dogs": 59,
+    "mapped_clips": 1692,
+    "clips_of_shared_dogs": 1692,
+    "share": 1.0
+   }
+  },
+  "inside": {
+   "repeated_values": 10,
+   "clips_in_them": 21,
+   "values_under_2_plus_labels": 0,
+   "values_in_train_and_held_out": 3
+  },
+  "verdict": "does not hold dogs out; reuses DogSpeak",
+  "c2_purity": {
+   "numbers_mapped": 60,
+   "numbers_with_2_plus_dogspeak_dogs": 0,
+   "dogspeak_dogs_mapped": 59,
+   "dogspeak_dogs_with_2_plus_numbers": 1
+  },
+  "c4_robustness": {
+   "a_ambiguous_under_each_dog": {
+    "train_dogs": 65,
+    "validation": {
+     "dogs": 59,
+     "shared_dogs": 59,
+     "mapped_clips": 671,
+     "clips_of_shared_dogs": 671,
+     "share": 1.0
+    },
+    "test": {
+     "dogs": 59,
+     "shared_dogs": 59,
+     "mapped_clips": 1021,
+     "clips_of_shared_dogs": 1021,
+     "share": 1.0
+    },
+    "held_out": {
+     "dogs": 59,
+     "shared_dogs": 59,
+     "mapped_clips": 1692,
+     "clips_of_shared_dogs": 1692,
+     "share": 1.0
+    }
+   },
+   "b_every_non_empty_clip": {
+    "matches": {
+     "eligible": 8923,
+     "matched": 8908,
+     "uniquely_mapped": 8907,
+     "matched_share": 0.9983
+    },
+    "leakage": {
+     "train_dogs": 59,
+     "validation": {
+      "dogs": 59,
+      "shared_dogs": 59,
+      "mapped_clips": 708,
+      "clips_of_shared_dogs": 708,
+      "share": 1.0
+     },
+     "test": {
+      "dogs": 59,
+      "shared_dogs": 59,
+      "mapped_clips": 1074,
+      "clips_of_shared_dogs": 1074,
+      "share": 1.0
+     },
+     "held_out": {
+      "dogs": 59,
+      "shared_dogs": 59,
+      "mapped_clips": 1782,
+      "clips_of_shared_dogs": 1782,
+      "share": 1.0
+     }
+    }
+   },
+   "c_at_least_5_clips_each_side": {
+    "train_dogs": 59,
+    "validation": {
+     "dogs": 59,
+     "shared_dogs": 59,
+     "mapped_clips": 671,
+     "clips_of_shared_dogs": 671,
+     "share": 1.0
+    },
+    "test": {
+     "dogs": 59,
+     "shared_dogs": 59,
+     "mapped_clips": 1021,
+     "clips_of_shared_dogs": 1021,
+     "share": 1.0
+    },
+    "held_out": {
+     "dogs": 59,
+     "shared_dogs": 59,
+     "mapped_clips": 1692,
+     "clips_of_shared_dogs": 1692,
+     "share": 1.0
+    }
+   },
+   "d_by_dogspeak_breed": {
+    "chihuahua": {
+     "train_dogs": 9,
+     "validation": {
+      "dogs": 9,
+      "shared_dogs": 9,
+      "mapped_clips": 98,
+      "clips_of_shared_dogs": 98,
+      "share": 1.0
+     },
+     "test": {
+      "dogs": 9,
+      "shared_dogs": 9,
+      "mapped_clips": 152,
+      "clips_of_shared_dogs": 152,
+      "share": 1.0
+     },
+     "held_out": {
+      "dogs": 9,
+      "shared_dogs": 9,
+      "mapped_clips": 250,
+      "clips_of_shared_dogs": 250,
+      "share": 1.0
+     }
+    },
+    "german shepherd": {
+     "train_dogs": 7,
+     "validation": {
+      "dogs": 7,
+      "shared_dogs": 7,
+      "mapped_clips": 80,
+      "clips_of_shared_dogs": 80,
+      "share": 1.0
+     },
+     "test": {
+      "dogs": 7,
+      "shared_dogs": 7,
+      "mapped_clips": 117,
+      "clips_of_shared_dogs": 117,
+      "share": 1.0
+     },
+     "held_out": {
+      "dogs": 7,
+      "shared_dogs": 7,
+      "mapped_clips": 197,
+      "clips_of_shared_dogs": 197,
+      "share": 1.0
+     }
+    },
+    "husky": {
+     "train_dogs": 13,
+     "validation": {
+      "dogs": 13,
+      "shared_dogs": 13,
+      "mapped_clips": 159,
+      "clips_of_shared_dogs": 159,
+      "share": 1.0
+     },
+     "test": {
+      "dogs": 13,
+      "shared_dogs": 13,
+      "mapped_clips": 238,
+      "clips_of_shared_dogs": 238,
+      "share": 1.0
+     },
+     "held_out": {
+      "dogs": 13,
+      "shared_dogs": 13,
+      "mapped_clips": 397,
+      "clips_of_shared_dogs": 397,
+      "share": 1.0
+     }
+    },
+    "pitbull": {
+     "train_dogs": 9,
+     "validation": {
+      "dogs": 9,
+      "shared_dogs": 9,
+      "mapped_clips": 101,
+      "clips_of_shared_dogs": 101,
+      "share": 1.0
+     },
+     "test": {
+      "dogs": 9,
+      "shared_dogs": 9,
+      "mapped_clips": 153,
+      "clips_of_shared_dogs": 153,
+      "share": 1.0
+     },
+     "held_out": {
+      "dogs": 9,
+      "shared_dogs": 9,
+      "mapped_clips": 254,
+      "clips_of_shared_dogs": 254,
+      "share": 1.0
+     }
+    },
+    "shiba inu": {
+     "train_dogs": 21,
+     "validation": {
+      "dogs": 21,
+      "shared_dogs": 21,
+      "mapped_clips": 233,
+      "clips_of_shared_dogs": 233,
+      "share": 1.0
+     },
+     "test": {
+      "dogs": 21,
+      "shared_dogs": 21,
+      "mapped_clips": 361,
+      "clips_of_shared_dogs": 361,
+      "share": 1.0
+     },
+     "held_out": {
+      "dogs": 21,
+      "shared_dogs": 21,
+      "mapped_clips": 594,
+      "clips_of_shared_dogs": 594,
+      "share": 1.0
+     }
+    }
+   }
+  }
+ },
+ "c3_between_sets": {
+  "breed_and_age": 2025,
+  "breed_and_individual": 4064,
+  "age_and_individual": 914
+ }
+}

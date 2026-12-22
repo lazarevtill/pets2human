@@ -1,0 +1,243 @@
+{
+ "decision": {
+  "verdict": "contradicted at this scale",
+  "human_trend_live_rival": false,
+  "human_interval_excludes_0": false
+ },
+ "main_reviewed_layer_30s": {
+  "counts": {
+   "sessions": 25,
+   "blocks": 182,
+   "constant_pant_sessions": 0,
+   "constant_voiced_sessions": 9,
+   "constant_human_sessions": 0,
+   "sessions_dropped_under_3_blocks": 5,
+   "sessions_cut_at_last_label": 1
+  },
+  "pant": {
+   "dogs": 17,
+   "dates": 11,
+   "mean": -0.0376,
+   "interval": [
+    -0.2399,
+    0.1666
+   ],
+   "p": 0.702,
+   "dogs_above_0": 8,
+   "dogs_below_0": 8
+  },
+  "voiced": {
+   "dogs": 17,
+   "dates": 11,
+   "mean": -0.1771,
+   "interval": [
+    -0.2621,
+    -0.1078
+   ],
+   "p": 0.004,
+   "dogs_above_0": 2,
+   "dogs_below_0": 11
+  },
+  "human": {
+   "dogs": 17,
+   "dates": 11,
+   "mean": 0.0324,
+   "interval": [
+    -0.1729,
+    0.2074
+   ],
+   "p": 0.7434,
+   "dogs_above_0": 9,
+   "dogs_below_0": 8
+  },
+  "difference": {
+   "dogs": 17,
+   "dates": 11,
+   "mean": 0.1394,
+   "interval": [
+    -0.1125,
+    0.4091
+   ],
+   "p": 0.2746,
+   "dogs_above_0": 9,
+   "dogs_below_0": 6
+  }
+ },
+ "sensitivity_first_layer_30s": {
+  "counts": {
+   "sessions": 26,
+   "blocks": 187,
+   "constant_pant_sessions": 0,
+   "constant_voiced_sessions": 4,
+   "constant_human_sessions": 2,
+   "sessions_dropped_under_3_blocks": 4,
+   "sessions_cut_at_last_label": 0
+  },
+  "pant": {
+   "dogs": 17,
+   "dates": 11,
+   "mean": 0.0558,
+   "interval": [
+    -0.089,
+    0.1689
+   ],
+   "p": 0.4369,
+   "dogs_above_0": 10,
+   "dogs_below_0": 7
+  },
+  "voiced": {
+   "dogs": 17,
+   "dates": 11,
+   "mean": -0.2019,
+   "interval": [
+    -0.3017,
+    -0.0649
+   ],
+   "p": 0.0116,
+   "dogs_above_0": 3,
+   "dogs_below_0": 13
+  },
+  "human": {
+   "dogs": 17,
+   "dates": 11,
+   "mean": -0.0436,
+   "interval": [
+    -0.186,
+    0.0894
+   ],
+   "p": 0.5718,
+   "dogs_above_0": 6,
+   "dogs_below_0": 10
+  },
+  "difference": {
+   "dogs": 17,
+   "dates": 11,
+   "mean": 0.2577,
+   "interval": [
+    0.0247,
+    0.4296
+   ],
+   "p": 0.0178,
+   "dogs_above_0": 12,
+   "dogs_below_0": 5
+  }
+ },
+ "sensitivity_reviewed_layer_20s": {
+  "counts": {
+   "sessions": 27,
+   "blocks": 278,
+   "constant_pant_sessions": 0,
+   "constant_voiced_sessions": 9,
+   "constant_human_sessions": 0,
+   "sessions_dropped_under_3_blocks": 3,
+   "sessions_cut_at_last_label": 1
+  },
+  "pant": {
+   "dogs": 17,
+   "dates": 11,
+   "mean": -0.0184,
+   "interval": [
+    -0.1768,
+    0.1542
+   ],
+   "p": 0.8057,
+   "dogs_above_0": 7,
+   "dogs_below_0": 9
+  },
+  "voiced": {
+   "dogs": 17,
+   "dates": 11,
+   "mean": -0.0906,
+   "interval": [
+    -0.1647,
+    -0.0426
+   ],
+   "p": 0.1447,
+   "dogs_above_0": 4,
+   "dogs_below_0": 10
+  },
+  "human": {
+   "dogs": 17,
+   "dates": 11,
+   "mean": 0.0522,
+   "interval": [
+    -0.0663,
+    0.1669
+   ],
+   "p": 0.4491,
+   "dogs_above_0": 10,
+   "dogs_below_0": 6
+  },
+  "difference": {
+   "dogs": 17,
+   "dates": 11,
+   "mean": 0.0722,
+   "interval": [
+    -0.1093,
+    0.2845
+   ],
+   "p": 0.5081,
+   "dogs_above_0": 8,
+   "dogs_below_0": 9
+  }
+ },
+ "reserved_dates_only_30s": {
+  "counts": {
+   "sessions": 18,
+   "blocks": 116,
+   "constant_pant_sessions": 0,
+   "constant_voiced_sessions": 7,
+   "constant_human_sessions": 0,
+   "sessions_dropped_under_3_blocks": 4,
+   "sessions_cut_at_last_label": 1
+  },
+  "pant": {
+   "dogs": 12,
+   "dates": 7,
+   "mean": -0.0242,
+   "interval": [
+    -0.2678,
+    0.2545
+   ],
+   "p": 0.8525,
+   "dogs_above_0": 5,
+   "dogs_below_0": 6
+  },
+  "voiced": {
+   "dogs": 12,
+   "dates": 7,
+   "mean": -0.1852,
+   "interval": [
+    -0.3116,
+    -0.0996
+   ],
+   "p": 0.0352,
+   "dogs_above_0": 2,
+   "dogs_below_0": 7
+  },
+  "human": {
+   "dogs": 12,
+   "dates": 7,
+   "mean": -0.0023,
+   "interval": [
+    -0.2345,
+    0.2065
+   ],
+   "p": 0.9868,
+   "dogs_above_0": 6,
+   "dogs_below_0": 6
+  },
+  "difference": {
+   "dogs": 12,
+   "dates": 7,
+   "mean": 0.161,
+   "interval": [
+    -0.1413,
+    0.5663
+   ],
+   "p": 0.3398,
+   "dogs_above_0": 6,
+   "dogs_below_0": 4
+  }
+ }
+}
