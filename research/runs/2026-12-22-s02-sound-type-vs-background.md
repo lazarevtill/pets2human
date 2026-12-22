@@ -159,8 +159,8 @@ its recording. Confusion, actual rows and predicted columns in the order Pant, G
 Other: vocal `[[644,49,119,332],[9,76,49,1],[12,30,63,13],[74,10,21,106]]`, background
 `[[265,266,244,369],[48,27,30,30],[31,29,29,29],[36,38,36,101]]`.
 
-- The background arm is **not informative**: its macro-F1 is below the label prior, and its
-  interval only reaches it (0.244). In this setup, the room, microphone, date and the 0.3 s
+- The background arm is **not informative**: its macro-F1 is below the label prior, and the
+  upper end of its interval (0.244) is level with the prior (0.243). In this setup, the room, microphone, date and the 0.3 s
   before a sound do not carry its type to new dates.
 - The vocal arm got more events right than the background arm in **all 17 dogs**. Its
   per-dog accuracy ranged from 0.38 to 0.89.
@@ -169,7 +169,7 @@ Other: vocal `[[644,49,119,332],[9,76,49,1],[12,30,63,13],[74,10,21,106]]`, back
 - The main vocal error is Pant called Other (332 of 1,144 pants, 29%) or Grunt (119).
   Growl is the clearest class: 76 of 135 correct and only 9 called Pant.
 
-**Prespecified checks** (refitted on the subset, same folds and draws rule)
+**Prespecified checks** (each refitted on its subset with the same date folds and bootstrap)
 
 | Check | Events / dates | Prior | Vocal | Background | Vocal minus background (95% interval) |
 | --- | --- | --- | --- | --- | --- |
