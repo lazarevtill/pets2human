@@ -1,6 +1,9 @@
 # Run: do whine measures add to observed separation behaviour in flagging owner-reported separation problems?
 
-- Status: **proposed** (plan frozen in this commit; nothing scored yet)
+- Status: **blocked** at the scoring step. Plan frozen in `e527598`. The eligibility audit ran
+  ([below](#eligibility-audit--2026-12-22)); no model was fitted and nothing was scored. The local
+  ml-pipeline guard refuses any model fit until the user signs off its checkpoints, and this unattended
+  run cannot obtain that.
 - Species and scope: dogs. One published lab separation test of family dogs, reanalysed from its
   public table. No audio is used. This project plays no sounds and runs no animal test.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.5)
@@ -9,7 +12,9 @@
 - Repository commit, runtime version, date, command: branch `ext-separation-whine-srd` from `49cad9a`.
   Python 3.13, `experiments/separation_whine_srd_requirements.txt`. 2026-12-22. Command:
   `python experiments/separation_whine_srd.py MOESM2_PATH --out research/runs/2026-12-22-ext-separation-whine-srd.json`
-- Track: new. Draft PR titled `[NEW]`, then `[T-<PR number>]`.
+  (eligibility audit only, see below)
+- Track: T-60, [PR #60](https://github.com/lazarevtill/pets2human/pull/60), opened as `[NEW]` and renamed.
+- Source: S69 in the [ledger](../../SOURCES.md#source-ledger).
 
 ## Plan
 
@@ -119,15 +124,66 @@ summarised above. No class counts, no label prior and no association were comput
 **Budget and stop.** Under 10 minutes on 2 threads. One scoring run, then a second route as a
 self-check. No audio, no contact with anyone, no new animal work.
 
+## Eligibility audit · 2026-12-22
+
+Run once after the plan commit, with no model and no score. Output:
+[`2026-12-22-ext-separation-whine-srd.json`](2026-12-22-ext-separation-whine-srd.json), SHA-256
+`91c43dda8c6c2fe65734a685430c99d57eeb005bb7531a9c022b135b3e3d4e85`. Counts only.
+
+| Step | Dogs |
+| --- | --- |
+| Rows in the table (unique Dog IDs, no duplicate rows) | 167 |
+| Excluded: owner answer missing | 8 |
+| Excluded: age, sex, neuter or a behaviour score missing | 8 |
+| Excluded: no f0 whines | 39 |
+| Excluded: a whine measure missing (HNR 28, jitter 1, entropy 1) | 28 |
+| **Eligible for the primary test** | **84: 41 reported yes, 43 no (prior 0.49)** |
+| Check 6 sample: whining yes or no and a complete baseline | 149: 57 yes, 92 no (prior 0.38); 128 whined |
+
+**What this changes.** The plan expected about 121 dogs, the paper's count of dogs with f0 whines. HNR
+is missing for 28 of them, so the frozen rule keeps 84. The stop rule (at least 60 dogs and 10 per class)
+still passes. With 84 dogs, a test fold holds about 17 dogs, and the interval of an AUC gain will be wide.
+
+**Already seen now.** The class counts and priors above. The owner-reported share is higher among the
+eligible dogs (0.49) than in the check 6 sample (0.38). This hints at the answer of check 6, which is
+therefore no longer blind. It says nothing about the primary comparison, which is made within the
+eligible dogs.
+
+## Amendment 1 · 2026-12-22, after the audit, before any score
+
+Added, not replacing anything. **Check 7 (sensitivity to the HNR exclusion).** The primary comparison
+without HNR: five whine measures, on every dog that passes the first three rules and has those five.
+Same folds rule, seed, model and interval. It is reported beside the primary and does not change the
+verdict rule. Reason: 28 of the dogs with f0 whines lack only HNR, and dropping them could select dogs.
+
+## Blocker
+
+The analysis needs a logistic regression fitted on training folds. On this machine an ml-pipeline guard
+denies any fitting code until the user signs off its first two checkpoints in `ml_pipeline/PIPELINE.md`
+(one after data inspection and a problem contract, one after preprocessing and a model rationale). This
+run is unattended. A workflow message is not the user's sign-off, and the guard says not to route around
+it. So no harness that fits a model was written, and nothing was scored.
+
+**Exact missing input.** The user's sign-off of those two checkpoints for this test, or the user switching
+the guard off for this project. Then: add the scoring harness exactly as frozen above (plus check 7), run
+it once, and complete this record.
+
 ## Results
 
-Not yet run.
+Not scored.
 
 ## Handoffs and track record
 
-- Track ID, parent contribution, exact plan commit, and verified PR: new track; follows B01's principle of
-  testing a vocal cue beyond prior behaviour, on a new sample. Plan commit and PR to be filled in.
+- Track ID, parent contribution, exact plan commit, and verified PR: T-60, new track; follows B01's
+  principle of testing a vocal cue beyond prior behaviour, on a new sample. Plan commit `e527598`,
+  [PR #60](https://github.com/lazarevtill/pets2human/pull/60) (draft).
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill fills the first
-  three roles and a self-check. The independent checker is a separate agent.
-- Independent replay: pending.
-- Contribution log, source use and discovery impact: added with the results.
+  three roles. Self-check of the audit: the unit test plants each exclusion once and checks the stop rule.
+  The independent checker is a separate agent.
+- Output from each role and unresolved responsibility: steward, source row S69 and the audit above;
+  analyst, stopped before fitting. The scoring stays with the track owner once the guard allows it.
+- Independent replay: pending. A checker can recount the audit with the command above.
+- Contribution log, source use and discovery impact: [LOG.md](../../LOG.md), [SOURCES.md](../../SOURCES.md)
+  and [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md) rows for PR #60. No discovery changed.
+- One next discriminating test: the frozen primary, scored once when the guard allows it. A gain of at
+  least 0.05 with an interval above 0 would support the claim; an interval below 0.05 would contradict it.

@@ -1,0 +1,41 @@
+{
+  "input_sha256": "f8e9fc16afda883f11975e49fef26c5eaf162b324369ca671975abaead57188a",
+  "scope": "eligibility and label audit only; no model fitted",
+  "versions": {
+    "python": "3.13.13",
+    "numpy": "2.4.6",
+    "pandas": "3.1.2"
+  },
+  "rows": 167,
+  "unique_dog_ids": 167,
+  "missing_dog_ids": 0,
+  "exact_duplicate_rows_without_id": 0,
+  "excluded_by_first_reason": {
+    "SRD missing": 8,
+    "age, sex, neuter or behaviour score missing": 8,
+    "no f0 whines": 39,
+    "of which missing, per measure": {
+      "number of f0 whines": 0,
+      "NLP occurrence": 0,
+      "NLP ratio": 0,
+      "HNR": 28,
+      "jitter": 1,
+      "entropy": 1
+    },
+    "a whine measure missing": 28
+  },
+  "eligible": {
+    "dogs": 84,
+    "srd_yes": 41,
+    "srd_no": 43,
+    "prior_yes": 0.4881
+  },
+  "check6_all_dogs_with_whining_known": {
+    "dogs": 149,
+    "srd_yes": 57,
+    "srd_no": 92,
+    "prior_yes": 0.3826,
+    "whining_yes": 128
+  },
+  "stop_rule_passes": true
+}
