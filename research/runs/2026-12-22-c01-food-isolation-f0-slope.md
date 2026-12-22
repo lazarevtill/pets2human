@@ -1,6 +1,7 @@
 # Run: do food meows rise more than isolation meows within the same cat?
 
-- Status: **proposed** (frozen plan; nothing scored)
+- Status: **inconclusive** under the frozen rule (plan frozen in `535d95b`, scored once at
+  `54f8fb3`; [results](#results-2026-12-22))
 - Species and scope: cats; CatMeows 1.0.2 only; pitch change within single meows, compared
   between the food and isolation situations of the same cat
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
@@ -175,12 +176,153 @@ The control adds measured background but not reverberation, distance or the cat'
 - 8 kHz audio stored after A-law coding; the tracker is checked here only on synthetic tones.
 - These recordings were used in C01, T-8 and T-9. This is a new question on spent clips.
 
+## Results (2026-12-22)
+
+Scored once from a clean export of `54f8fb3` (4 s on one process). [Aggregate output](2026-12-22-c01-food-isolation-f0-slope.json),
+regenerated at `ef2e9ba` with the one descriptive field the harness had left out (see deviations).
+
+**Verdict under the frozen rule: inconclusive.** Within cats, food meows did not rise more than
+isolation meows: the home mean is −0.05 semitones. But the 95% home interval runs from −1.97 to
++1.96 semitones. It contains the 1-semitone SESOI and reaches S04's figure-read forecast of
++1.9, so neither "supported" nor "contradicted" applies.
+
+| Primary, food minus isolation | Value |
+| --- | --- |
+| Cats / homes entering | 11 of 12 / 7 of 8 (one single-cat home kept no usable food clip) |
+| Mean over homes, F0 change F − I | −0.0039 octave = **−0.05 semitones** |
+| 95% home bootstrap (10,000 draws, seed 20261221) | −0.164 to +0.163 octave = **−1.97 to +1.96 semitones** |
+| Exact one-sided sign-flip p (128 patterns) | **0.52** |
+| Home values, semitones, sorted | −3.64, −3.47, −0.80, −0.73, +2.05, +2.81, +3.46 |
+| Leaving out one home at a time | −0.63 to +0.55 semitones |
+
+Rule check: the upper bound (+0.163 octave) is above the SESOI (0.083), so it is not contradicted;
+p > 0.05 and the lower bound is below 0, so it is not supported. Homes disagree in sign, and each
+disagrees by about 3 semitones, which is larger than the effect S04 implies.
+
+**Noise control.** 49 pseudo-isolation clips (food cores plus the cat's isolation background at
+the isolation handle-to-core power ratio): F minus pseudo-I = +0.004 semitones (−0.01 to +0.02),
+p = 0.375, 7 homes; no home moved by more than 0.05 semitones. Additive isolation background at its
+measured level does not move this measure, so it cannot explain a difference here. Isolation
+handles were quiet, which makes this a weak test of background: it does not cover echo, distance or
+the microphone.
+
+**Frozen secondary measures (no verdict, no correction for two tests)**
+
+| Measure | Cats / homes | Mean over homes | 95% interval | One-sided p |
+| --- | --- | --- | --- | --- |
+| Log core duration, I − F | 11 / 7 | +0.276 (isolation 32% longer) | +0.053 to +0.499 (5% to 65%) | 0.039 |
+| F0 change, B − I | 14 / 8 | −0.19 semitones | −2.58 to +2.04 semitones | 0.55 |
+
+The duration difference has the direction and size S04 reports for carrier against food
+(+0.25 in log units, Table 2), in 6 of 7 homes; leaving out one home gives +0.20 to +0.36. Here
+duration is the length of the core that the dataset authors cut, not a measured call length.
+
+**Voicing and F0 change per situation** (the 12 cats with food and isolation clips; semitones)
+
+| Situation | Clips | ≥ 20 dB over handles | and ≥ 50% voiced | Usable F0 change | Mean voiced fraction | Clip mean | Clip median | Mean over homes (homes) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Brushing | 86 | 76 | 60 | 58 | 0.72 | −0.63 | −0.36 | +0.46 (7) |
+| Food | 69 | 57 | 49 | 42 | 0.76 | +0.79 | +0.45 | −0.32 (7) |
+| Isolation | 182 | 178 | 178 | 178 | 0.86 | −0.56 | −1.48 | +0.35 (8) |
+
+Pooled over clips, isolation meows fall by a median of 1.5 semitones and food meows rise slightly,
+which looks like S04. With each home counted once, the pattern disappears. Counting clips gives most
+weight to the cats with many isolation clips. A clip-pooled analysis would have suggested a
+replication that the within-cat comparison does not support. This is description, not a test.
+
+The filters removed 39% of food clips (27 of 69) but 2% of isolation clips (4 of 182).
+
+### Deviations and self-check
+
+- Also-reported item 4 ("as home means") was missing from the harness at `54f8fb3`. It was added
+  after the scoring run in `ef2e9ba`. A rerun from a clean export changed only those six added
+  fields; every other number is identical.
+- Fixed in code before scoring, not stated in the plan: the bootstrap resamples home values in
+  ascending order, so the interval can be replayed from the JSON. Noise and core power are taken
+  after removing each piece's mean.
+- The T-9 tracker now exposes per-frame values through `track()`. `pitch()` gave identical output
+  on three synthetic signals before and after, and the T-9 tests pass.
+- **Self-check, not independent:** a separate enumeration of sign patterns and bootstrap from the
+  published home values reproduces every p and interval (one bound differs by 0.00001 from
+  rounding). No other agent has replayed the run.
+
+### Limits
+
+- Seven homes, with a spread of about 2.9 semitones (SD) between home values. The test cannot tell a
+  1–2 semitone effect from none in either direction.
+- S03 isolation (alone in an unfamiliar room) is not S04's carrier context (in a carrier with the
+  owner nearby). A real carrier effect would not have to appear here.
+- This run's measure is a thirds difference, not S04's regression slope over 100 manually
+  corrected points. The tracker is validated only on synthetic tones. The audio is 8 kHz after
+  A-law coding, and octave jumps are not corrected.
+- Food clips failed the level and voicing filters far more often than isolation clips. The kept
+  food clips may be a louder, cleaner subset.
+- Situation and place stay tied. The control adds measured background only.
+- These recordings were already used in C01, T-8 and T-9. This is a new question on spent clips,
+  not fresh data.
+
+### What this decides for the translator
+
+Nothing yet. This run does not justify reading a rising contour as "food" or a falling one as
+"alone" for these situations. It does not rule out that reading at S04's size either. The duration
+difference is the stronger lead, but it is a secondary result and could come from where clips were cut.
+
+**One next discriminating test.** Run this frozen harness, unchanged, on new homes that each have
+food and alone recordings. At the observed spread between homes, about 33 homes would be needed for
+an interval of ±1 semitone around zero (exploratory projection: 1.96 × 0.242 / √H < 1/12). That
+assumes no true effect and the same spread. [T-18](2026-12-21-cat-source-audit.md) found no public
+source of this kind. Meowsic access from the Lund group would be the candidate.
+
+## Reproduce
+
+Download `dataset.zip` from [Zenodo](https://doi.org/10.5281/zenodo.4008297) under its terms. Check
+MD5 `b5fa911bcd6514e39dfef6876f747df4` and extract it outside the repository. From the repository
+root at `ef2e9ba` or later:
+
+```sh
+pip install -r experiments/c01_requirements.txt
+python -m unittest tests.test_c01_f0_slope tests.test_cat_identity_one_household
+python -m experiments.c01_f0_slope WAV_DIR > out.json
+diff out.json research/runs/2026-12-22-c01-food-isolation-f0-slope.json
+```
+
+The runner refuses any input but the 440 pinned clips. It uses one process and about 4 s, with no
+model, no random tuning and nothing written to disk.
+
+## Sources and permission
+
+- **S03 CatMeows 1.0.2**, Luca Andrea Ludovico, Giorgio Presti, Simona Cannas, Monica Battini and
+  Silvana Mattiello, [10.5281/zenodo.4008297](https://doi.org/10.5281/zenodo.4008297); cite
+  [Ludovico et al. 2021](https://doi.org/10.1007/978-3-030-67835-7_20). The Zenodo record specifies
+  [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) and "scientific research and
+  non-commercial purposes". The dataset paper says CC BY 4.0, and this run follows the stricter
+  record. Subset: of the 439 admitted clips, 371 clips from the 16 cats (9 homes) with food and
+  isolation or brushing and isolation were read locally. Actions: each clip was cut into core and
+  handles, F0 was tracked, and the handle background was mixed into food cores in memory. Only the
+  aggregate output was saved, privately and then here. Published: aggregate counts, means and intervals, and home-level values without
+  labels. Not published: audio, file names, cat, owner or session codes, F0 tracks or per-clip
+  values. Non-commercial research with credit is within the stated terms.
+- **S04**, Susanne Schötz, Joost van de Weijer and Robert Eklund (2024),
+  [10.1016/j.applanim.2023.106146](https://doi.org/10.1016/j.applanim.2023.106146), open access under
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) ([DiVA full text](https://diva-portal.org/smash/get/diva2:1824144/FULLTEXT02.pdf)).
+  The text and tables were read in full and figures 3–4 were viewed. Short quotations and table
+  values are cited. Figure values are approximate readings by eye. The PDF was kept outside Git for
+  reading only. No data, figure or recording from S04 is reused.
+- Gaps: none known for this use. Publishing clips, features or models would be a separate decision.
+
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: C01; parent
-  [PR #1](https://github.com/lazarevtill/pets2human/pull/1); plan commit and PR recorded after push.
-- Track owner / data steward / analyst / checker: @lazarevtill accountable; Claude Code
-  (Opus 5.5) as owner's agent, data steward and analyst; checker pending.
-- Output from each role and unresolved responsibility: this frozen plan.
-- Independent replay or self-check; separate fresh-data replication if any: none yet.
-- Links to contribution log, source-use row and proposed discovery impact: added with results.
+  [PR #1](https://github.com/lazarevtill/pets2human/pull/1). Plan `535d95b`, harness `54f8fb3`
+  (scored), descriptive field `ef2e9ba`; [PR #31](https://github.com/lazarevtill/pets2human/pull/31).
+- Track owner / data steward / analyst / checker: @lazarevtill is accountable. Claude Code
+  (Opus 5.5) acted as owner's agent, data steward and analyst, so one agent held three roles. The
+  checker is pending.
+- Output from each role and unresolved responsibility: the steward checked terms, counts and
+  privacy (no identifiers in the JSON). The analyst produced the harness, tests, one scoring run
+  and this record. Unresolved: an independent replay from the plan and new homes.
+- Independent replay or self-check; separate fresh-data replication if any: a self-check of the
+  statistics from the published home values only. No replay, and no new cats.
+- Links to contribution log, source-use row and proposed discovery impact:
+  [LOG.md](../../LOG.md), [SOURCES.md use log](../../SOURCES.md#use-log),
+  [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md). No discovery changed.
