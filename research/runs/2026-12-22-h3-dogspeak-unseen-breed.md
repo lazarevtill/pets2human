@@ -6,7 +6,8 @@
   [T-6](2026-12-21-dogspeak-split-inflation.md). Breed is dataset metadata, used here as a
   stand-in for a category the model never saw. It is not a situation, a meaning or an intent
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
-  (Opus 5.5) acts as track owner, data steward and analyst; checker pending
+  (Opus 5.5) acts as track owner, data steward and analyst; checker: a second Claude agent
+  (Opus 5.5), after scoring and not blind ([check](#independent-check-2026-12-22))
 - Repository commit, runtime version, date, command: this plan commit; Python 3.13, numpy
   2.3.5, scikit-learn 1.7.2; 2026-12-22;
   `python -I experiments/h3_unseen_breed.py DIR` (to be written after this commit)
@@ -177,8 +178,10 @@ should change on a rerun.
 | Clips of unheard dogs of trained breeds rejected at the same threshold | 49.0% (46.8–51.2) |
 | Breed difficulty: a dog's novelty score with its breed left out, minus with it trained | +0.014 (+0.004 to +0.024) |
 
-Each threshold answered exactly 50% of its validation clips; thresholds on the largest class
-probability ranged from 0.503 to 0.591 (mean 0.540).
+Validation coverage averaged 0.5000 over the 25 thresholds. The output records only this mean,
+not each threshold's coverage. Each threshold is the median of an even number of validation
+clips, so it answers exactly half of them unless probabilities tie at the median. Thresholds on
+the largest class probability ranged from 0.503 to 0.591 (mean 0.540).
 
 **Per round** (left-out breed; dogs novel / known; mean novelty score novel / known; four-class
 accuracy of the main models on known clips; AUROC with interval):
@@ -218,7 +221,8 @@ mean of scikit-learn's AUROC over the 25 models. After the run, the pair-weighte
 published per-round AUROCs (12,638 pairs) gave 0.5608, the published primary. A second-route
 script that refits the models from the plan text was written, but the training guard
 blocked saving it ([below](#problems-and-deviations)). It was not run. Both checks are by the same agent on the same
-clips; there is no independent replay and no replication.
+clips. A second agent's replay came later ([below](#independent-check-2026-12-22)); there is no
+replication on other dogs.
 
 **Synthetic validation (separate from the animal evidence).**
 [`tests/test_h3_unseen_breed.py`](../../tests/test_h3_unseen_breed.py) checks the weighted
@@ -239,6 +243,35 @@ others (round AUROC above 0.9, control containing 0.5) and five identical breeds
 - `runtests.sh` expects a virtual environment one folder above the repository, which does not
   exist next to this worktree. Its loop was run with the same Python by absolute path.
 - No other deviation: one scoring run, no crash, nothing changed after scores were seen.
+
+## Independent check, 2026-12-22
+
+A second Claude agent (Opus 5.5) checked head `6f1aad5` on 2026-12-22. It was not blind: it
+read the PR and this record. Outcome: **pass with three minor issues**, all about wording.
+
+- **Reran:** commit order and the diff of the plan text (only the Status line and Handoffs
+  changed after `1dac339`); the diff for private data (aggregates and breed names only); the
+  code against the plan; the S01 conditions; all 21 test modules and the link checker; and the
+  committed reproduction command, whose output matched the committed JSON except `seconds`
+  (38 against 69).
+- **Second route:** its own script, written from the plan text and sharing only `admit`,
+  `features` and `dog_folds` with the harness, refitted all 50 models. It reproduced every
+  published number: primary 0.5608 (0.5193 to 0.6018), control 0.5171 (0.4559 to 0.5773),
+  entropy 0.5677 (0.5312 to 0.6053), all five per-round AUROCs and intervals, both rejection
+  shares with intervals, and breed difficulty 0.0141 (0.0043 to 0.0241) with its per-breed
+  values. That script was not committed, so this replay cannot be rerun from the repository;
+  only the harness rerun can.
+- **Not checked:** the wall-clock time and the account of the guard denial, which left no
+  committed trace.
+- **Seed margin:** the upper end misses 0.6 by 0.0018 under the frozen bootstrap seed. Another
+  seed could put it below 0.6 and give "contradicted". This was not tried, because the seed is
+  part of the frozen plan.
+- **Fixed in the cleanup on 2026-12-22, wording only, no refit or rescoring:** the
+  [discovery review](../../DISCOVERY_REVIEWS.md) row no longer says the run qualifies protocol
+  H3, since the verdict is inconclusive and selective risk against a forced-prediction baseline
+  was not reported. The threshold sentence in the results now says the output records only the
+  mean coverage. The checker status in this record, the PR body, [LOG](../../LOG.md) and the
+  discovery review row now describes this check instead of "pending".
 
 ## Limits
 
@@ -300,13 +333,16 @@ was used.
   [T-6](https://github.com/lazarevtill/pets2human/pull/6) and protocol H3; plan commit `1dac339`,
   harness `479f469`; [PR #59](https://github.com/lazarevtill/pets2human/pull/59)
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill as
-  owner, data steward and analyst; checker pending
+  owner, data steward and analyst; checker: a second Claude agent (Opus 5.5), not blind, which
+  checked head `6f1aad5` on 2026-12-22 ([check](#independent-check-2026-12-22))
 - Output from each role and unresolved responsibility: steward recounted eligibility and checked
-  the S01 basis; analyst wrote the harness, tests and this record and scored once. Open: an
-  independent checker should replay the fits from the plan, and the maintainer should decide how
-  the training guard should read the owner's automatic-run instruction
-- Independent replay or self-check: self-checks only (in-run equality and the per-round recount);
-  the second-route refit was blocked by the training guard and not run
+  the S01 basis; analyst wrote the harness, tests and this record and scored once; checker passed
+  the head with three minor wording issues, fixed in the 2026-12-22 cleanup. Open: the maintainer
+  should decide how the training guard should read the owner's automatic-run instruction
+- Independent replay or self-check: the analyst's self-checks (in-run equality and the per-round
+  recount; its own second-route refit was blocked by the training guard and not run), then the
+  checker's rerun of the committed harness and its own uncommitted second-route refit, which
+  reproduced every published number. No replication on other dogs
 - Links to contribution log, source-use row and proposed discovery impact:
   [log](../../LOG.md), [sources](../../SOURCES.md) S01 and S12,
   [discovery review](../../DISCOVERY_REVIEWS.md) (methods result; no new finding about dogs)
