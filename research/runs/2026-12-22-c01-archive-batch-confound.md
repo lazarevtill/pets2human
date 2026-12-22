@@ -6,7 +6,8 @@
 - Species and scope: cats; a technical audit of how the CatMeows 1.0.2 clips were packaged, for the
   [C01](2026-12-21-c01-household-handle-control.md) track and the T-9 identity runs. It asks about files, not about cats
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5) is track
-  owner, data steward and analyst. Checker pending
+  owner, data steward and analyst. Checker: a second Claude agent (Opus 5.5) checked head `76fe66f` on 2026-12-22, not blind (it read the PR): pass with
+  minor issues (see [Handoffs](#handoffs-and-track-record))
 - Repository commit, runtime version, date, command: base `49cad9a`, code `e6e72f1`; Python 3.13.
   numpy 2.3.5, scipy 1.16.3 (`experiments/c01_requirements.txt`); 2026-12-22;
   `python -I experiments/c01_batch_audit.py DATASET_ZIP WAV_DIR`. [Output](2026-12-22-c01-archive-batch-confound.json),
@@ -132,7 +133,9 @@ Only the effect size kept the verdict from "not a confound".
 | (c) Spearman, zip time vs session digit within cats, 18 cats | mean 0.09 (−0.16 to 0.34) | – | 9 positive, 8 negative |
 
 Situation entropy given home is 1.229 bits, so the batches carry about 18% of it, as random block assignment
-would. 10,000 draws for each null, seed 20261221.
+would. 10,000 draws for each null, seed 20261221. The code gives each null and bootstrap its own stream,
+`numpy.random.default_rng([20261221, k])`: k = 0 for the primary null (CMI and V), 1 for the V bootstrap,
+2 for (a), 3 for (b) and 4 for (c). A replay with a single `default_rng(20261221)` would give different draws.
 
 **Batches.** 439 clips, 21 cats, 11 homes and 101 blocks. The 15 calendar dates merged into 10 date clusters.
 Each cluster has a single chunk layout, so the 10 batches are the 10 date clusters. The four earliest clusters
@@ -149,15 +152,18 @@ each numbered home are in the [output](2026-12-22-c01-archive-batch-confound.jso
   hint that some sessions were edited one situation at a time. It is one of four secondary tests. It would pass
   a Bonferroni threshold of 0.0125, but that correction was not planned.
 - *(b) Batches do not differ in handle peak level within a situation (p = 0.34), but they do differ in where the
-  meow starts relative to the documented 0.5 s (p = 0.002).* The batches are more than labels: the cut was
-  placed differently in different batches. This test uses each block's majority batch; 29 clips (7%) are in
-  another batch than their block.
+  meow starts relative to the documented 0.5 s (p = 0.002).* This is consistent with the cut being placed
+  differently in different batches, or with differences between the cats in each batch (see Limits). This test
+  uses each block's majority batch; 29 clips (7%) are in another batch than their block.
 - *(c) Archive times do not follow session order within cats.* The dates are not a proxy for recording sessions
   in order.
 
 **Exploratory, decided after seeing the results.** The block null's mean V (0.41) is already above the 0.3
-cutoff. With these home sizes and blocks, the frozen rule could return "not a confound" only if batches were
-nearly constant within homes. The cutoff was not checked against the null before freezing. Read the observed V
+cutoff. Under the same null (seed stream [20261221, 0], 10,000 draws), V fell below 0.3 in 1.75% of draws
+(minimum 0.240, 5th percentile 0.322), so with these home sizes the frozen rule was very unlikely to return
+"not a confound", though not impossible. The cutoff was not checked against the null before freezing. These
+figures come from [a replay of the primary null](../../experiments/c01_batch_check/null_v.py), added after
+scoring at the checker's request; it reproduces the observed V 0.4064 and the null mean 0.4127. Read the observed V
 as being at its chance level, not as a moderate association. The primary test and the effect size do not show
 that batch lines up with situation across the whole home. Checks (a) and (b) suggest that editing differs
 between batches and may follow situation inside sessions.
@@ -174,7 +180,8 @@ p = 1 and a detected level difference when batch follows session. They are softw
 
 - The DOS dates in the zip are local times written by whoever built the archive. They may record export or
   copying rather than editing. The extra timestamp fields were not read.
-- With 10 eligible homes and 101 blocks the null is coarse, and one home holds half of the CMI.
+- With 10 eligible homes and 101 blocks the null is coarse, and one home holds nearly half of the CMI (0.108 of
+  0.225 bits).
 - The onset difference may come from cats rather than editing. Within a home and situation, the null swaps
   batches between blocks of different cats, so a batch that holds one cat's clips also differs in that cat's
   meow onset.
@@ -194,8 +201,9 @@ extracted `dataset` folder. Both stay outside Git.
 
 ```
 pip install -r experiments/c01_requirements.txt
-python -I experiments/c01_batch_audit.py DATASET_ZIP WAV_DIR > out.json      # one process, about 1 minute
+python -I experiments/c01_batch_audit.py DATASET_ZIP WAV_DIR > out.json      # one process, 1 to 3 minutes
 python -I experiments/c01_batch_check/second_route.py DATASET_ZIP WAV_DIR     # self-check, about 1 minute
+python -I experiments/c01_batch_check/null_v.py DATASET_ZIP WAV_DIR           # exploratory V null, about 1 minute
 python -m unittest tests.test_c01_batch_audit
 ```
 
@@ -218,11 +226,20 @@ or owner codes, dates, per-file rows or features. No new recordings, no animal c
   [PR #1](https://github.com/lazarevtill/pets2human/pull/1); plan `c2bc9f0`, code `e6e72f1`;
   [PR #36](https://github.com/lazarevtill/pets2human/pull/36)
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill as owner, data steward and
-  analyst; checker pending
+  analyst; checker: a second Claude agent (Opus 5.5) checked head `76fe66f` on 2026-12-22, not blind (it read the PR): pass with
+  minor issues
 - Output from each role and unresolved responsibility: the steward verified the zip MD5, the CRCs and the admitted
-  set. The analyst scored once and wrote the second route. An independent checker has not replayed it
-- Independent replay or self-check: self-check by the same agent (second route above); no independent replay; no
-  new data
+  set. The analyst scored once and wrote the second route. The checker confirmed that the plan commit holds only
+  the run record and that the Plan section is unchanged after scoring, found no private data in the diff, and
+  matched every reported number to the JSON. It found four minor issues, fixed in a cleanup on 2026-12-22: the
+  exploratory V claim was too strong (now the 1.75% figure above), the onset result (b) was read causally (now
+  hedged), the DISCOVERY_REVIEWS row placed (b) "within sessions" (reworded), and the per-test seed streams were
+  not stated (now stated). No result, plan text or verdict changed
+- Independent replay or self-check: the same agent's second route, plus the checker's rerun of head `76fe66f`: the
+  audit gave byte-identical JSON (SHA-256 above, about 3 minutes wall time), the second route matched, all 21
+  test modules passed and the link checker found 0 broken links. The checker also recomputed the V null (1.75%
+  of draws below 0.3), reproduced in the cleanup by `null_v.py`. The checker was not blind and no new data were
+  used
 - Links to contribution log, source-use row and proposed discovery impact: [LOG.md](../../LOG.md),
   [SOURCES.md use log](../../SOURCES.md#use-log), [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md): no discovery
   changed
