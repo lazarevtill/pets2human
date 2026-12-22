@@ -1,19 +1,21 @@
 # Run: within one cat, do brushing and food meows match their own situation across sessions?
 
 - Status: **inconclusive** (plan frozen in `7c8f27f`, code and power in `cfa335f`, scored once).
-  The plan text below is unchanged; results follow it.
+  The plan and the pre-score power section below are as committed before scoring. The result
+  commit edited the Commands line after scoring; that edit was undone and is now
+  [post-score note 1](#notes-added-after-scoring).
 - Species and scope: cats; CatMeows 1.0.2, brushing (B) and waiting-for-food (F) clips of the
   cats that have both situations in one session number and another B or F block in a different one
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
-  (Opus 5.5) acts as track owner, data steward and analyst for this test; checker pending
+  (Opus 5.5) acts as track owner, data steward and analyst for this test; a second Claude agent
+  (Opus 5.5) checked it, not blind (see [Handoffs](#handoffs-and-track-record))
 - Track: C01. Parent: [PR #1](https://github.com/lazarevtill/pets2human/pull/1). Borrows the
   whitener and the block design of [T-9, PR #9](https://github.com/lazarevtill/pets2human/pull/9)
 - Date: 2026-12-22. Runtime: Python 3.13, numpy 2.3.5, scipy 1.16.3
 - Commands (added with the code commit, before scoring; run from the repository root):
-  `python -m experiments.c01_within_cat_bf WAV_DIR --power` (file names only) and
-  `python -m experiments.c01_within_cat_bf WAV_DIR` (the single scored run).
-  Tests: `python -m unittest tests.test_c01_within_cat_bf`. Here both runs used `python -I`
-  with the repository root added to `sys.path` and `runpy`, which runs the same module code
+  `python -I -m experiments.c01_within_cat_bf WAV_DIR --power` (file names only) and
+  `python -I -m experiments.c01_within_cat_bf WAV_DIR` (the single scored run).
+  Tests: `python -m unittest tests.test_c01_within_cat_bf`
 
 ## Question
 
@@ -208,7 +210,7 @@ contradicted.
 | Meow minus handles | 0.102 | −0.393 to 0.598 | 0.036 to 0.286 | 0.346 |
 
 Chance is 0.50, but the pre-score simulation puts the no-cue meow average at 0.54 to 0.56 for these
-block sizes, so the meow estimate is about 0.10 above what the structure alone gives. The intervals
+block sizes, so the meow estimate is 0.10 to 0.12 above what the structure alone gives. The intervals
 are wide because 6 of the 7 homes hold one cat each, so each of those cats weighs as much as the
 five cats of the largest home, and 4 cats contribute only one or two triplets. The power table predicted this: a 1 SD cue would have been called supported 8% of
 the time.
@@ -235,10 +237,12 @@ the other. The handles do so about half the time. Post hoc reading, not part of 
 - This is the strongest pattern in the run, found in a secondary analysis on 7 cats. It is a
   reason to make the square test primary next time, not a finding.
 
-**Controls.** The edge background did not tell brushing from food within a cat across sessions
-(handles p = 0.31 for triplets, 0.45 for squares). So a room or activity background that also
-fills the edges is not what lifts the meow numbers. Background that overlaps only the meow, such
-as brush sounds during the call, is not excluded.
+**Controls.** The edges did not detectably separate brushing from food within a cat across
+sessions (handles p = 0.31 for triplets, 0.45 for squares). The handles arm has low power
+(intervals 0.335 to 0.779 and 0.061 to 1.000), so this does not rule out a room or activity
+background that also fills the edges. Only the secondary square difference (p = 0.014,
+uncorrected) argues against such background explaining the meow squares. Background that
+overlaps only the meow, such as brush sounds during the call, is not excluded.
 
 **Self-check, after scoring.** A loop implementation written from the plan's wording in
 `tests/test_c01_within_cat_bf.py` (`python -m tests.test_c01_within_cat_bf --replay WAV_DIR`)
@@ -247,6 +251,46 @@ reproduced the triplet accuracies (0.65952 meow, 0.55714 handles) and square acc
 design, scoring and weighting, not feature extraction. The unit tests check the swap shortcut
 against relabelled loops for all 16 patterns of a toy design. The same agent wrote both: this is a
 self-check, not an independent replay.
+
+**Second-agent check, after scoring.** A second Claude agent (Opus 5.5) checked head `342b1e8` on
+2026-12-22. It was not blind: it read the PR. It reran the scored run, `--power` and `--replay`
+from the local clips and matched the committed JSON exactly. Its own reimplementation reused only
+C01's `admit` and `read`. Whitening, block means, centring, triplets, squares, weights and the
+jackknife were rewritten, and they matched every estimate, interval and range to 5 decimals.
+Its own label-swap null (seed 777, 3,000 draws) gave p_meow 0.058 and p_diff 0.339. Result: pass
+with minor issues, which were fixed in the notes below.
+
+## Notes added after scoring
+
+Dated 2026-12-22 and written after scoring. None changes the rule, a scored number or the verdict.
+
+1. **Commands (amendment).** The frozen commands use `python -I -m`. With `-I`, Python leaves the
+   current directory off `sys.path`, so `experiments` cannot be imported from the repository
+   root and that form fails. The runs here used `python -I` with the repository root put on
+   `sys.path` through `runpy`, which runs the same module code. To reproduce, run
+   `python -m experiments.c01_within_cat_bf WAV_DIR --power` and
+   `python -m experiments.c01_within_cat_bf WAV_DIR` from the repository root. The result commit
+   first made this change by editing the Commands line. The cleanup restored that line and moved
+   the change here.
+2. **Equal-block figure not reproduced.** The pre-score sentence "With every block set to 3 clips
+   the same simulation gives 0.497 and 4.3%" came from a call that was not committed, and its
+   seed is not known. The committed `simulate()` with every block at 3 clips, on the no-cue row
+   and that row's seed 0, gives a mean meow accuracy of 0.501. It gives p_meow ≤ 0.05 in 6.1% of
+   1,000 studies. The checker's seeds 0 to 3 gave 0.499 to 0.502 and 4.4% to 6.1%. Equal blocks
+   do remove the shift in mean accuracy, from 0.56 to 0.50. With 1,000 studies (standard error
+   about 0.8 points), how much of the real-size 7.5% comes from block sizes is not resolved.
+   Reproduce (file names only, about 20 s):
+   `python -c "import sys, numpy as np; from experiments import c01_within_cat_bf as s; r, _ = s.admit(sys.argv[1]); b, p, t, _ = s.design(r); print(s.simulate(b, np.full(len(b), 3), t, len(p), s.POWER_ROWS[0], 1000, 2000, 0))" WAV_DIR`
+3. **Session number is an assumption.** The plan's "Why this test" says that whatever two
+   same-number B and F blocks share cancels between them. That needs them to come from one
+   session or day. CatMeows does not document this.
+   [T-9](2026-12-21-cat-identity-one-household.md) says only that same-number sessions "may share
+   a day and a headset fitting". If they were recorded apart, day artefacts would not cancel
+   and could act like a situation cue. The inconclusive verdict does not depend on this.
+4. **Wording.** The Controls paragraph above used to say the edge background "is not what lifts
+   the meow numbers". That reading ignored the handles arm's low power, and the paragraph was
+   reworded. The checker field and the replay status in this record, the PR, [LOG](../../LOG.md)
+   and [DISCOVERY_REVIEWS](../../DISCOVERY_REVIEWS.md) were updated.
 
 ## Limits
 
@@ -292,11 +336,20 @@ PR #24 and T-9 are this project's own. No other external inputs. No gap found fo
   code and power `cfa335fbd6f9819668e4884c450efbe1735f3aec3f41329b0a9bc326cc7ca7ee`;
   [PR #30](https://github.com/lazarevtill/pets2human/pull/30)
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill as
-  owner, data steward and analyst (one agent, three roles); checker pending
+  owner, data steward and analyst (one agent, three roles). Checker: a second Claude agent
+  (Opus 5.5) checked head `342b1e8` on 2026-12-22. It was not blind (it read the PR), and its
+  result was pass with minor issues
 - Output from each role and unresolved responsibility: steward checked version, hash, terms and
   file-name counts; analyst froze the plan, computed power from counts, scored once and wrote this
-  record. Unresolved: an independent replay by a separately started agent
-- Independent replay or self-check: self-check only (loop implementation above); no new cats
+  record. The checker checked the commit order and that the frozen rule was unchanged. It also
+  ran the test suite and the link checker, and the scored, `--power` and `--replay` runs, all of
+  which matched the JSON exactly. Its reimplementation of the scoring matched to 5 decimals, and
+  it checked the published files for private data. Fixed in the cleanup:
+  the restored Commands line, the unreproduced equal-block figure, the Controls wording, the
+  session-number assumption and this checker field. Unresolved: a blind replay by an agent given
+  only the plan; new cats
+- Independent replay or self-check: self-check (loop implementation) and a non-blind second-agent
+  reimplementation that reused C01's feature code; no new cats
 - Links to contribution log, source-use row and proposed discovery impact: [LOG](../../LOG.md),
   [use log](../../SOURCES.md#use-log), [discovery reviews](../../DISCOVERY_REVIEWS.md): no discovery
   changed
