@@ -2,11 +2,13 @@
 
 - Status: **supported within scope** under the frozen rule: the centred meow score is not an artifact of each cat's
   situation mix (*p* = 0.001). But the background beats the same null too, so the signal is not shown to be in the meow.
+  The gain from removing the mean (*p* = 0.12) and the meow's lead over the background (*p* = 0.16) stay unresolved.
   Plan frozen in `0d27536` before any code; code `ce31a52`; scored once
 - Species and scope: cats; a check of a published, exploratory [C01](2026-12-21-c01-household-handle-control.md) result
   on spent clips. It cannot confirm anything about cats in new homes
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5) is track owner,
-  data steward and analyst. Checker pending
+  data steward and analyst. Checker: a second Claude agent replayed the same code at `c6cf968` and matched (not independent;
+  see Handoffs)
 - Date: 2026-12-22. Python 3.13.13, numpy 2.3.5, scikit-learn 1.7.2, `experiments/c01_requirements.txt`.
   Command: `python -m experiments.c01_composition_null WAV_DIR` at `ce31a52`, 159 s with two processes
 - [Output](2026-12-22-c01-cat-mean-composition-null.json), SHA-256 `b971b8821d245405d89195f7d20dc135ea641e06c8db03afdb63d0c1ac298d5a`
@@ -92,14 +94,20 @@ models.
 
 ## Results · 2026-12-22 (code `ce31a52`, run once, 159 s, no crash)
 
-**Under the frozen rule: supported within scope. With labels shuffled inside each cat, so that each cat keeps its mix of
-situations, the centred meow pipeline scores 0.329 on average, close to the 0.325 prior. The observed 0.455 was higher than all
-1,000 shuffles (*p* = 0.001, the smallest value 1,000 permutations can give). The score with each cat's mean removed is not
-explained by each cat's situation mix.**
+**Under the frozen rule: supported within scope. With labels shuffled between whole blocks inside each cat, so that each cat
+keeps its number of blocks per situation, the centred meow pipeline scores 0.329 on average, close to the 0.325 prior. The
+observed 0.455 was higher than all 1,000 shuffles (*p* = 0.001, the smallest value 1,000 permutations can give). The score
+with each cat's mean removed is not explained by each cat's situation mix.**
 
 **But the background, with each cat's mean removed, also beats its shuffles (0.407 against 0.327, *p* = 0.016), and the meow's
 lead over the background does not (*p* = 0.16).** Within each cat, something in the clips separates the situations. This test
 cannot say that it is the meow rather than the sound of the session or room.
+
+**What the verdict covers.** The title and the frozen decision table word the verdict as "the gain" from removing the mean. The
+primary endpoint tested the centred score, not the gain. The gain was compared with its null only as a planned control, with no
+verdict attached, and it does not beat that null (0.079 against 0.020, *p* = 0.117). So the verdict covers the centred meow score
+only. Whether removing the mean adds the within-cat signal, and whether the meow carries more of it than the background, both stay
+unresolved. The plan is left unchanged.
 
 Step 1 passed first: 0.4554 and 0.4067 (published 0.455 and 0.407). The frozen pipeline also reproduced (0.3763 and 0.3942), so
 check 3 ran.
@@ -132,7 +140,8 @@ check 3 ran.
 **What this changes**
 
 - **For C01 ([#1](https://github.com/lazarevtill/pets2human/pull/1)):** its post hoc lead for the centred meow survives a
-  stricter null that keeps each cat's mix. That is still no meow advantage over the background, which is C01's question.
+  stricter null that keeps each cat's number of blocks per situation. That is still no meow advantage over the background,
+  which is C01's question.
 - **For Amendment 1 of [#24](https://github.com/lazarevtill/pets2human/pull/24):** no change. Its finding, no evidence that
   removing each cat's mean makes C01 easier to repeat, does not depend on this.
 - **For [#26](https://github.com/lazarevtill/pets2human/pull/26):** the frozen rule requires no qualification. Exploratory: the
@@ -144,11 +153,15 @@ check 3 ran.
 - Spent clips. This checks one exploratory result after many analyses of the same 439 clips.
 - Session and room. Within a cat, each situation has its own sessions, and isolation is away from home. The null breaks those
   links as well as the clip-to-situation link, so a low *p* does not locate the signal in the voice.
+- Block counts, not clip counts. The null keeps each cat's number of blocks per situation, but blocks differ in size, so each
+  cat's clip mix moves (as the plan disclosed under *Clip counts*). Clip-weighted total-variation distance from the true mix,
+  over the 1,000 seeded shuffles: mean 0.169, 97.5th percentile 0.221, max 0.244 (file names only, no fitting; measured by the
+  checker and recomputed by the owner).
 - Coarse shuffles. Three cats never move, and one movable cat (14 clips) has one block per situation, so its shuffles only swap
   whole situations.
 - Eleven homes, one with 187 of 439 clips and 10 of 21 cats.
-- A second code path for the fitted scores was refused by the training guard and not run (see Handoffs). The fitted null has
-  had no replay.
+- One replay of the fitted null, by a second Claude agent running the same code (see Handoffs). No second implementation of the
+  fitting has been run.
 
 **One next discriminating test.** Remove from each centred meow feature what the same clip's centred background predicts
 (a linear fit on training homes only), then rerun this within-cat null on the residual meow. If the residual still beats its
@@ -192,11 +205,24 @@ It uses two processes and took 159 s on the run machine. The unit tests use synt
   Parent: [PR #1](https://github.com/lazarevtill/pets2human/pull/1); checks the centred version used in Amendment 1 of
   [PR #24](https://github.com/lazarevtill/pets2human/pull/24) and in the secondary analysis of
   [PR #26](https://github.com/lazarevtill/pets2human/pull/26).
-- **Roles:** Claude Code (Opus 5.5) for @lazarevtill is owner, data steward and analyst. Checker pending.
+- **Roles:** Claude Code (Opus 5.5) for @lazarevtill is owner, data steward and analyst. Checker: a second Claude agent,
+  below.
 - **Self-checks.** Five synthetic tests: whole blocks move only inside a cat, the *p* formula counts ties, the verdict table,
   a planted within-cat signal reaches *p* = 1/20 while noise does not, labels fixed by cat are never moved, and the run stops
   before any shuffle if a published score is off by more than 0.001. A second implementation of the shuffles, without fitting,
-  produced the same 1,000 label vectors. A second fitting route was refused by the session's training guard even though
-  the override was recorded; per instruction it was not retried in another form.
-- **Open:** an independent replay of the fitted null, and the residual-meow test above.
+  produced the same 1,000 label vectors. A second fitting implementation was not run.
+- **Check of head `c6cf968` by a second Claude agent** (not blind: it saw the plan, code, results and verdict). A replay of the
+  same code, not an independent implementation. It reran `experiments.c01_composition_null` on the local CatMeows 1.0.2 copy
+  (C01's digest passed): the output was byte-identical to the committed JSON (820 s on a loaded machine). A separate parse of the
+  file names, without fitting, confirmed the counts, that 31.0% to 72.2% of labels changed per shuffle (mean 51.5%), and that no
+  shuffle left every label unchanged. Every number in this record, the PR body, LOG and DISCOVERY_REVIEWS matched the JSON after
+  rounding, and the verdict follows the frozen rule. The plan commit `0d27536` holds only the plan and precedes the code and
+  results. A privacy scan of the diff found no clip names, cat or owner codes, features, predictions or models. All 21 test
+  modules pass. It found four problems, corrected in the next commit: (1) the PR title, the PR body and the LOG row said the
+  *gain* from removing the mean is not a leak, although only the centred score was tested and the gain's control has
+  *p* = 0.117 (the plan's own table uses the same wording; see *What the verdict covers*); (2) "keeps each cat's mix" overstated
+  the null, which keeps block counts while the clip mix moves (Limits); (3) the PR was marked ready before any check of the
+  fitted result, which ROLES.md requires; this replay is that check, and it is a same-code replay, not an independent one;
+  (4) a note about internal tooling was replaced with plain wording.
+- **Open:** an independent implementation of the fitted null, and the residual-meow test above.
 - **Records:** [log](../../LOG.md), [sources](../../SOURCES.md), [discovery review](../../DISCOVERY_REVIEWS.md).
