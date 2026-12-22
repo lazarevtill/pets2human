@@ -7,7 +7,8 @@
 - Species and scope: dogs; S02 Dog play pant only; reviewed sound-type labels during
   dog–human social play in one laboratory
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
-  (Opus 5.5) acts as track owner, data steward and analyst; checker pending
+  (Opus 5.5) acts as track owner, data steward and analyst; a second Claude agent checked the
+  result at `9246e71` ([Handoffs](#handoffs-and-track-record))
 - Repository commit, runtime version, date, command: plan commit `c51211a`; harness and tests
   committed in `c85b75b` before scoring; Python 3.13.13, numpy 2.3.5, scipy 1.16.3, scikit-learn
   1.7.2; scored 2026-12-22 with `python -I experiments/s02_split_inflation.py DATA_DIR`. Support
@@ -235,9 +236,8 @@ Implementation choices the plan left open, all fixed in `c85b75b` before any sco
 **On these play sessions, a random event split overstated 4-class sound-type macro-F1 by 0.051
 (95% date-resample interval 0.020 to 0.060) relative to holding out whole recording dates. By the
 frozen rule this is "H2 supported here", but only just: the gap clears the 0.05 bar by about
-0.001, and the interval reaches down to 0.020.** Most of the gap already appeared when whole
-sessions were held out. That points to neighbouring events of the same session, not to dog or day
-shortcuts.
+0.001, and the interval reaches down to 0.020.** Most of the gap already appears once whole
+sessions are held out; a small dog, day or microphone effect is not excluded.
 
 Scored once at commit `c85b75b` in 1 min 40 s, one process. Output
 [`2026-12-22-s02-event-split-inflation.json`](2026-12-22-s02-event-split-inflation.json), SHA-256
@@ -312,11 +312,11 @@ features and no session cue |R − G| < 0.05 and the verdict is a counterexample
 **Conclusion, no stronger than the evidence.** In one laboratory's play recordings, with C01's
 cepstral summary and a linear classifier, scoring sound types on randomly split events overstated
 performance on dogs from an unheard date by about 0.05 macro-F1 (0.02 to 0.06), about a tenth of
-the held-out score, most of it from the same session. S02 or similar sound-type scores from random
-event splits need a session- or date-held-out check before they are believed. [PR #6](https://github.com/lazarevtill/pets2human/pull/6)
-found a gap of 0.068 (0.056 to 0.082) for DogSpeak breed labels with dogs held out; the source,
-label and held-out unit differ, so neither result replicates the other. Nothing here concerns what
-the sounds mean to a dog.
+the held-out score, most of it appearing once sessions are held out. S02 or similar sound-type
+scores from random event splits need a session- or date-held-out check before they are believed.
+[PR #6](https://github.com/lazarevtill/pets2human/pull/6) found a gap of 0.068 (0.056 to 0.082)
+for DogSpeak breed labels with dogs held out; the source, label and held-out unit differ, so neither
+result replicates the other. Nothing here concerns what the sounds mean to a dog.
 
 ## Limits, after scoring
 
@@ -378,12 +378,12 @@ this use.
   tests `c85b75b`, committed before scoring; [PR #43](https://github.com/lazarevtill/pets2human/pull/43)
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill as
   owner, data steward and analyst (one runner agent froze the plan; a second runner agent resumed
-  and scored it on 2026-12-22); checker for the scored result pending. A second Claude agent
-  checked the plan at `f75a670`
+  and scored it on 2026-12-22). A second Claude agent checked the plan at `f75a670` and another
+  checked the scored result at `9246e71`
 - Output from each role and unresolved responsibility: data steward checked digests, archive
   members, label counts and terms before the plan and again on resuming; analyst wrote the harness
-  and synthetic tests, committed them before scoring and scored once. Unresolved: an independent
-  check of the scored result
+  and synthetic tests, committed them before scoring and scored once. Unresolved: no fresh-data
+  replication
 - Plan checker: a second Claude agent checked head `f75a670` on 2026-12-22. It was not blind: it had
   this record and the PR. It confirmed that `c51211a` holds only the plan and that the plan lines
   are byte-identical in `f75a670`, with no code or result commits. It found no private identifier
@@ -397,8 +397,21 @@ this use.
   next commit added the three rows, the recount script and its test, the
   [notes above](#notes-after-the-independent-check-2026-12-22) and the header fix. No audio was
   read and nothing was fitted or scored
-- Independent replay or self-check: none yet for the scored result; synthetic tests only. No
-  fresh-data replication
+- Result checker: a second Claude agent (Opus 5.5) checked head
+  `9246e71dd35ebdf4e92042f8978ca3e799cbebb18826e94132a636f4bdde2698` on 2026-12-22. It was not
+  blind: it had this record, the PR and the batch record. It confirmed the commit order (plan only
+  in `c51211a`; no audio read before `c85b75b`; code unchanged in `9246e71`) and that the plan
+  section is byte-identical at `c51211a` and HEAD. It found no private identifier in the diff or
+  JSON. It confirmed that the arms, classifier, bootstrap, label prior, leakage measure and verdict
+  code match the plan, and checked every figure in this record, the PR, LOG and DISCOVERY_REVIEWS
+  against the JSON. All 22 test modules passed and no link was broken. It replayed the scorer on the
+  local S02 files 03, 04 and 05; the output was byte-identical to the committed JSON. It found no
+  major issue. Two were minor: the Results lead and the ledger rows ruled out dog or day effects
+  more firmly than S − G (0.011, −0.020 to 0.029) allows, and "rules out training size" overstated
+  one exploratory 5-fold date split. The next commit softened those lines; no number, code or plan
+  line changed. It did not check whether the scorer was run only once
+- Independent replay or self-check: the result checker's replay above reproduced the JSON byte for
+  byte. No fresh-data replication
 - Links to contribution log, source-use row and proposed discovery impact:
   [LOG](../../LOG.md#contributions), [source use](../../SOURCES.md#use-log) and
   [discovery review](../../DISCOVERY_REVIEWS.md) rows for PR #43; proposed impact: no new finding
