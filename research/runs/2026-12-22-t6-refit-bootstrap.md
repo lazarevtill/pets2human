@@ -1,8 +1,10 @@
 # Run: DogSpeak · do fixed-prediction dog-bootstrap intervals understate uncertainty?
 
-- Status: **understates, under the frozen rule** (gap ratio 1.60 to 1.66 in all three seeds), and an upper
-  bound: the refit centres moved, as the plan's first rival explanation anticipated. Plan frozen in `fb52a7b` before
-  any model was fitted for this run; code in `1ac7ce2`; scored once. [Results](#results-2026-12-22)
+- Status: **understates, under the frozen rule, for the gap** (gap ratio 1.60 to 1.66 in all three seeds against
+  the pre-registered fold draw, 1.66 to 2.08 against matching fold draws; held-out ratios 1.34 to 1.42 fall between
+  the thresholds). The factor is not a bound in either direction: duplicated dogs may inflate it, and the fixed width
+  it divides by depends on the fold draw. Plan frozen in `fb52a7b` before any model was fitted for this run; code in
+  `1ac7ce2`; scored once. [Results](#results-2026-12-22)
 - Species and scope: dogs; DogSpeak only; the T-6 sample, features and classifier. A methods check of
   how the project computes intervals. Breed is dataset metadata, not situation, meaning or intent
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5)
@@ -114,9 +116,11 @@ predictions or models.
 ## Results, 2026-12-22
 
 **Refitting every resample widened the interval of the random-minus-held-out gap by a factor of 1.60 to 1.66,
-and the interval of held-out macro-F1 by 1.34 to 1.42. Under the frozen rule the standard understates. Read the
-factors as upper bounds: the refit resamples scored a larger gap (0.103 against 0.069). That suggests training on fewer
-distinct dogs, about 63% per resample, contributes to the widening.**
+and the interval of held-out macro-F1 by 1.34 to 1.42, against the pre-registered fold draw. Under the frozen rule the
+standard understates, through the gap. These factors are not bounds. The refit resamples scored a larger gap (0.103
+against 0.069), which suggests that training on fewer distinct dogs, about 63% per resample, adds to the widening. The
+fixed width in the denominator also moves with the fold draw. Against the matching fold draw the gap ratios are 1.66 to
+2.08, so the pre-registered 1.6 is the lowest reading.**
 
 Scored once at code commit `1ac7ce2`, Python 3.13, numpy 2.3.5, scikit-learn 1.7.2, two worker processes.
 Wall time 23 min 35 s for scoring (23 min 48 s for the process), 8 min 26 s of user CPU, on a laptop shared with other runs (load average about 300 on
@@ -146,12 +150,15 @@ the two thresholds in every seed.
 
 1. *Centres.* The refit distributions sit 0.029 below the fixed held-out score and 0.034 above the fixed gap. The random
    arm barely moved (about 0.50 in both), so the shift comes from the held-out arm, which learns from fewer distinct dogs.
-   This is the plan's first rival explanation. The ratios include it and are upper bounds on the variation that training
-   on a fresh sample of 126 dogs would add.
+   This is the plan's first rival explanation. The ratios include it, so on this count they may overstate the variation
+   that training on a fresh sample of 126 dogs would add. The plan called the ratio an upper bound on this count alone;
+   check 3 pulls the other way, so it is not one.
 2. *Standard-deviation ratios* agree with the width ratios: 1.40 to 1.41 for held-out macro-F1, 1.60 to 1.70 for the gap.
 3. *Denominator.* Fixed widths for fold draws 20261222 and 20261223 were 0.0749 and 0.0721 (held out) and 0.0367 and
    0.0318 (gap), with gaps of 0.070 and 0.055. Against the fixed arm of the matching seed the ratios are 1.31 to 1.42
    (held out) and 1.66 to 2.08 (gap). The fixed gap width depends on the fold draw more than the held-out width does.
+   The pre-registered draw, seed 20261221, has the widest fixed gap interval of the three (0.0400). The mean refit width
+   over the mean fixed width is about 1.81 for the gap and 1.38 for held out.
 4. *Monte Carlo spread.* The three seeds' ratios differ by at most 0.09 (held out) and 0.06 (gap).
 5. *Time* as above.
 
@@ -159,28 +166,38 @@ the two thresholds in every seed.
 
 - *T-6's verdict survives.* Stretching T-6's published intervals around its point estimates by these factors gives
   roughly 0.38 to 0.48 for held-out macro-F1 and 0.048 to 0.091 for the gap. The held-out interval stays far above the
-  shuffled-label 0.200, and the gap interval stays above 0. The refit intervals themselves (at their widest 0.345 to 0.449
-  and 0.072 to 0.140) lead to the same answer. T-6 averaged 20 fold draws, which this run did not repeat, so the factor for its
-  published intervals is a rough transfer.
+  shuffled-label 0.200, and the gap interval stays above 0. The stretched gap interval (width about 0.043) is still about a
+  third narrower than every refit gap interval (widths 0.064 to 0.067), so the stretch understates the refit spread. The
+  refit intervals themselves lead to the same answer: held out 0.345 to 0.449 (seed 20261221, the widest), and gap intervals
+  whose envelope across the three seeds is 0.072 to 0.140 (the widest single interval is 0.073 to 0.139, seed 20261221).
+  T-6 averaged 20 fold draws, which this run did not repeat. Its published gap interval (0.056 to 0.082, width 0.026) is
+  narrower than this run's single-draw fixed interval, and the refit gap intervals are about 2.5 times as wide as it. That
+  crude comparison mixes methods and centres. The factor for T-6's published intervals is unmeasured and may be larger than
+  1.6.
 - *Part of the gap ratio is the fold draw.* Each refit resample draws new folds. T-6's 20 fold draws spread the gap over
   0.055 to 0.085, and the three fixed draws here gave 0.069, 0.070 and 0.055. From that range alone, a fresh fold draw
-  may add roughly a quarter to the fixed gap width. It does not account for the full 1.6.
+  may add roughly a quarter to the fixed gap width (a width ratio of about 1.25). It does not account for the full 1.6.
 - *Where the flag applies.* The rule asks this record to flag the fixed-prediction intervals of C01, T-6, T-9 and D01.
   C01 and T-6 resample fitted predictions, so the flag fits them. T-9 states that nothing is fitted to the test cats and
   uses leave-one-cat-out intervals. D01's detectors have no fitted parameters. For those two this run measures nothing
   directly. C01 is inconclusive, and a wider interval keeps it so.
 
 **Flag for later readers, as the frozen rule requires.** Fixed-prediction intervals in C01, T-6, T-9 and D01 may be too
-narrow: on T-6's data, by up to about 1.4 for a held-out score and 1.6 for a random-minus-held-out gap. This was measured
-on one dataset and model. It is an upper bound for that data, and for T-9 and D01 a warning rather than a measurement.
+narrow. On T-6's data, against the pre-registered fold draw, the factor is about 1.4 for a held-out score and about 1.6 for
+a random-minus-held-out gap. Against the matching fold draw it is 1.31 to 1.42 for held out and 1.66 to 2.08 for the gap.
+Duplicated dogs in the refit resamples may inflate these factors. The factor for T-6's published intervals, which averaged
+20 fold draws, is unmeasured and may be larger. This was measured on one dataset and model, and for T-9 and D01 it is a
+warning rather than a measurement.
 
 ## Limits
 
 - One dataset, one classifier, one feature set, 126 dogs. Ratios for 11 homes (C01) or a few dates (D01) may differ.
 - The refit bootstrap mixes three things: training on other dogs, fewer distinct training dogs, and a new fold draw.
-  This run cannot separate them, so 1.4 and 1.6 are upper bounds for the first.
+  This run cannot separate them. The second and third may inflate the factors, while the fixed width they divide by
+  depends on the fold draw, which moves them either way (gap 1.60 to 2.08 across the denominators measured here), so 1.4 and 1.6 are not bounds for the first.
 - Percentile widths from 500 resamples carry Monte Carlo error. Three seeds agree to within 0.09.
-- The fixed arm used one fold draw; T-6's published intervals averaged 20.
+- The fixed arm used one fold draw; T-6's published intervals averaged 20 and are narrower, so the factor for them is
+  unmeasured.
 - Breed is metadata. Nothing here concerns situation, meaning or feeling.
 
 **What it means for the translator goal.** For DogSpeak, an interval that holds the model fixed and resamples dogs
@@ -219,9 +236,18 @@ and the published sources do not document permission from the video owners. The 
 - Track [T-6](2026-12-21-dogspeak-split-inflation.md), parent [PR #6](https://github.com/lazarevtill/pets2human/pull/6);
   frozen plan commit `fb52a7b`; code commit `1ac7ce2`; [PR #47](https://github.com/lazarevtill/pets2human/pull/47)
 - Owner @lazarevtill. Track owner, data steward and analyst: Claude Code (Opus 5.5) for @lazarevtill.
-  Checker: pending
+  Checker: a second Claude Code (Opus 5.5) agent, which saw this record and verdict, so not blind
 - Outputs: plan, harness, five synthetic tests (one reproduces T-6's stored arms exactly when no dog is duplicated),
-  one scoring run and this record. Unresolved: no independent replay; the next test above
-- Self-check only: the synthetic tests. No second implementation and no replication on other dogs
+  one scoring run and this record. Unresolved: no second implementation; the next test above
+- Check of head `ad20e20`, 2026-12-22, by the second agent. It reran the full scoring with the same code on the local S01
+  clips, with six workers instead of two. The output matched the committed JSON exactly, apart from the worker count and
+  the seconds. All 21 test modules passed, and the link checker found no broken links. Commit order, privacy, design
+  against the plan, every number against the JSON, and the three records were also checked. It found that "upper bound" and
+  "up to about 1.6" were not supported, because the fixed gap width moves with the fold draw and the pre-registered draw
+  is the widest. It also found three wording slips: a fold-draw share stated differently in the PR body, a cross-seed
+  envelope of gap intervals labelled as one interval, and a PR claim line that implied held out also reached 1.5. Those
+  passages were corrected in the next commit, with no rescoring. The verdict under the frozen rule did not change
+- This is a replay on the same data with the same code, a self-check by the project's agents rather than an independent
+  person. No second implementation and no replication on other dogs
 - Records: [log](../../LOG.md), [sources](../../SOURCES.md) S01 and S12,
   [discovery review](../../DISCOVERY_REVIEWS.md) (a methods result; no finding about dogs changed)
