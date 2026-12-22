@@ -199,7 +199,8 @@ this run. None of these outcomes says anything about what a meow means.
 
 Scored once on 2026-12-22 from `8f43be8`. [Aggregate output](2026-12-22-c01-handles-vs-gap-background.json).
 Everything above this heading is the frozen plan. Only the status line has changed, and the
-handoffs section below has been filled in.
+handoffs section below has been filled in. The plan's role line still reads "checker pending" as
+frozen; the check made after scoring is recorded under the handoffs.
 
 **Verdict under the frozen rule: the handles represent the recording background.** Across homes,
 a clip's handles picked its own recording's call-free audio over another home's in almost every
@@ -225,8 +226,8 @@ swap.
 
 - *Handle copy check:* of 298 handles of located clips, 287 lie inside their recording and 163 of
   these are exact copies (r > 0.999) of the recording at the located position. Among the 40 scored
-  clips: 79 of 80 inside, 46 copies. So 43% of the handles differ slightly from the uncut audio
-  (see the exploratory checks below).
+  clips: 79 of 80 inside, 46 copies. So 43% of the in-recording handles are not exact copies of
+  the uncut audio (see the exploratory checks below: most are close, the lowest tenth is not).
 - *Level, description only:* handles were 0.45 dB louder than the gap pieces (−0.02 to 0.92;
   0.60, 0.29 to 0.91, with the 0.25 s margin). The handles are closer to the call, so a small
   excess, if real, fits sound near the call. Either way, they do not sit at a floor far below the room.
@@ -240,16 +241,18 @@ swap.
   result.
 - **Handles that are not exact copies** (124 of 287 inside a recording) still correlate with the
   recording at the located position: r at the 10th, 50th and 90th percentiles 0.786, 0.988 and 0.993.
-  They are the same audio with small sample-level differences, not padding. The cause, for example
-  re-encoding when the clips were saved, is unknown.
+  Most are the same audio with small sample-level differences, not padding, but the lowest tenth
+  (r below about 0.79) differs more than slightly. The cause, for example re-encoding when the
+  clips were saved, is unknown.
 - A replay of the frozen command after these additions gave byte-identical output.
 
 ### Controls and remaining confounds
 
 - **Codec or noise floor (rival 2): rejected for these homes.** A shared floor gives about 0.5;
   the interval's lower end is 0.938.
-- **Padding (rival 4): not supported.** 57% of in-recording handles are exact copies, and 90% of
-  the rest still correlate at r ≥ 0.79 with the audio at their position.
+- **Padding (rival 4): not supported.** 57% of in-recording handles are exact copies, and about
+  90% of the rest still correlate at r ≥ 0.786 (the exploratory 10th percentile) with the audio at
+  their position. The median is 0.988; the lower tail is not a slight difference.
 - **The cat's own sounds near calls (rival 3): not excluded.** Across homes, recording, cat, session,
   room and device setting all change together. The result shows that the handles carry something
   specific to the recording or home, not which of these it is. The within-home stratum (0.86, two
@@ -282,9 +285,10 @@ recording, and recordings must stay grouped in every split. Nothing here says wh
 - The margin and piece length were changed from the editor's rule before any feature was computed,
   because that rule left one home. The 0.25 s margin gives the same answer.
 - The gap pieces are quiet stretches between calls. They do not represent people or movement.
-- 43% of handles are near-copies (r about 0.99), not exact copies, for an unknown reason.
+- 43% of in-recording handles are not exact copies, for an unknown reason: median r 0.988, but
+  the lowest tenth falls below about 0.79 (exploratory).
 - A new question on spent recordings (T-8 used them), not fresh data. No human has checked the code
-  or listened to the audio.
+  or listened to the audio. A second Claude agent replayed the scoring, but it was not blind.
 
 **One next discriminating test.** On the same uncut recordings, ask whether a clip's handles pick
 their own recording over another recording **of the same cat in the same situation**. If they do,
@@ -336,15 +340,27 @@ per-clip values or positions. No gap in the basis is known. The `other_vocalizat
   [PR #8](https://github.com/lazarevtill/pets2human/pull/8). Plan `4821f57`, harness `969aa6e`,
   dependency fix and scoring `8f43be8`; [PR #35](https://github.com/lazarevtill/pets2human/pull/35).
 - Track owner / data steward / analyst / checker: @lazarevtill, owner. Claude Code (Opus 5.5) was
-  data steward and analyst, one agent in both roles. Checker pending.
+  data steward and analyst, one agent in both roles. Checker: a second Claude agent (Opus 5.5)
+  checked head `579cf1e` on 2026-12-22, not blind (it read the PR): pass with minor issues.
 - Output from each role and unresolved responsibility: steward: checksums, terms and eligibility
   counts, including the count that changed the editor's margin. Analyst: harness, synthetic tests,
-  one scoring run and the exploratory checks. An independent check of the decisive number is still
-  unassigned.
-- Independent replay or self-check; separate fresh-data replication if any: self-check only. The
-  scoring command was replayed with byte-identical output. Synthetic tests cover the margins, the
-  swap statistic (planted and unrelated backgrounds) and a full run on synthetic recordings. No
-  independent replay and no fresh-data replication.
+  one scoring run and the exploratory checks. Checker: replay, recount and a recomputation of the
+  decisive number (below). Its minor issues were wording only and were fixed in a cleanup commit:
+  the discovery-review row and the README now carry the T-9 and rival 3 hedges, the near-copy
+  wording uses the 0.786 threshold and describes the lower tail, and the checker line is filled
+  in. No number, plan text or verdict changed. No human check.
+- Independent replay or self-check; separate fresh-data replication if any: the analyst replayed
+  the scoring command with byte-identical output. Synthetic tests cover the margins, the swap
+  statistic (planted and unrelated backgrounds) and a full run on synthetic recordings. The checker,
+  in a scratch worktree at `579cf1e`, confirmed the plan commit precedes the harness and that the
+  plan text is unchanged above Results; checked the diff against the local clip, recording, cat and
+  owner names (no match); checked the code against the plan; ran all 21 test modules and the link
+  check; reran `--audit`, the scoring command (byte-identical JSON, about 51 s) and `--exploratory`
+  (every exploratory number matched); and recomputed the primary and same-home accuracies with a
+  brute-force loop written from the plan's definition (0.98476 and 0.8625). It did not run the code
+  at `8f43be8`, listen to audio, or check whether T-9's home is one of the two within-home homes.
+  This is a replay on the same data by a second agent of the same model, not blind; no
+  fresh-data replication.
 - Links to contribution log, source-use row and proposed discovery impact: [log](../../LOG.md),
   [sources](../../SOURCES.md), [discovery review](../../DISCOVERY_REVIEWS.md). Proposed impact:
   qualifies how the C01 and T-9 background arms are read; no new finding about cats.

@@ -46,7 +46,7 @@ what every PR must include.
 
 The [first CatMeows test](research/runs/2026-12-21-c01-household-handle-control.md) was **inconclusive**. On 439 clips from 11 held-out households, the vocal core with duration scored 0.376 macro-F1 and the surrounding audio scored 0.394. The uncertainty interval for the difference included zero. No translation claim follows from this comparison. See the [discoveries index](discoveries/README.md) for the evidence required to add a finding.
 
-Both results above use the 0.4 s at each end of a clip as its background. A [later check](research/runs/2026-12-22-c01-handles-vs-gap-background.md) found that this audio does carry the background of its own recording. In 5 homes, it matched the call-free audio of its own uncut recording over another home's 98.5% of the time (93.8% to 100%). Inside a home this was tested in 2 homes only.
+Both results above use the 0.4 s at each end of a clip as its background. A [later check](research/runs/2026-12-22-c01-handles-vs-gap-background.md) found, within scope, that this audio carries something specific to its own recording or home. In 5 homes, it matched the call-free audio of its own uncut recording over another home's 98.5% of the time (93.8% to 100%). Across homes, recording, cat, session and room change together, so sound from the cat near its calls is not excluded. Inside a home this was tested in 2 homes only. A second Claude agent replayed the result, not blind; there is no fresh-data replication.
 
 | Evidence stage | Repository status |
 | --- | --- |
