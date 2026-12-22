@@ -273,6 +273,9 @@ result was known.
 ### Controls and challenge
 
 The same scale is used across arms. Time spans the first to the last complete detected call.
+The frozen plan overstates the independence of the 15 dB check. The detector first chooses
+call boundaries using the recording threshold. The peak-relative measure searches only
+inside those boundaries, so it can miss the same quiet beginnings and endings.
 A threshold crossing can come from speech or another sound. The tagger comparison retains
 detections scored higher for cat than speech. It does not certify a call's source.
 
