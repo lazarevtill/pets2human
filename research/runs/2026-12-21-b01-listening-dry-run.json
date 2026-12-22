@@ -1,0 +1,90 @@
+{
+ "reserved": {
+  "counts": {
+   "main": 250,
+   "added": 96,
+   "repeat": 24,
+   "minutes_to_hear": 144,
+   "added_quieter": 48
+  },
+  "ids_once_each": true,
+  "same_number_for_both": 2,
+  "files_A": 370,
+  "files_B": 370,
+  "sample_rates": {
+   "48000": 740
+  },
+  "channels": {
+   "1": 740
+  },
+  "seconds_min_max": [
+   4.5,
+   24.0
+  ],
+  "pieces_with_a_clipped_sample": 0,
+  "peak_median": 0.15,
+  "megabytes": 1638,
+  "file_times_zeroed": true,
+  "score_with_empty_marks": {
+   "verdict": "inconclusive",
+   "added_voices_ratio": null
+  }
+ },
+ "practice1": {
+  "counts": {
+   "main": 20,
+   "added": 0,
+   "repeat": 0,
+   "minutes_to_hear": 8,
+   "added_quieter": 0
+  },
+  "ids_once_each": true,
+  "same_number_for_both": 0,
+  "files_A": 20,
+  "files_B": 20,
+  "sample_rates": {
+   "48000": 40
+  },
+  "channels": {
+   "2": 12,
+   "1": 28
+  },
+  "seconds_min_max": [
+   10.0,
+   24.0
+  ],
+  "pieces_with_a_clipped_sample": 0,
+  "peak_median": 0.1,
+  "megabytes": 115,
+  "file_times_zeroed": true
+ },
+ "practice2": {
+  "counts": {
+   "main": 20,
+   "added": 0,
+   "repeat": 0,
+   "minutes_to_hear": 8,
+   "added_quieter": 0
+  },
+  "ids_once_each": true,
+  "same_number_for_both": 1,
+  "files_A": 20,
+  "files_B": 20,
+  "sample_rates": {
+   "48000": 40
+  },
+  "channels": {
+   "2": 16,
+   "1": 24
+  },
+  "seconds_min_max": [
+   22.0,
+   24.0
+  ],
+  "pieces_with_a_clipped_sample": 0,
+  "peak_median": 0.16,
+  "megabytes": 129,
+  "file_times_zeroed": true
+ },
+ "files_left_in_scratch": 0
+}
