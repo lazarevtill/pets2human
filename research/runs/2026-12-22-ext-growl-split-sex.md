@@ -24,8 +24,8 @@ Pongrácz, Dobos, Zsilák, Faragó and Ferdinandy, ['Beware, I am large and dang
 be deceived by dynamic manipulation of the indexical content of agonistic dog
 growls](https://doi.org/10.1007/s00265-024-03452-9), Behavioral Ecology and Sociobiology 78:37, 2024.
 Growls recorded by Bálint, Faragó, Miklósi and Pongrácz for their
-[2016 study](https://doi.org/10.1007/s10071-016-1019-9). Proposed source ID **S68**, the same ID
-[PR #52](https://github.com/lazarevtill/pets2human/pull/52) proposes for this article (provisional).
+[2016 study](https://doi.org/10.1007/s10071-016-1019-9). Proposed source ID **S180**, the same ID
+[PR #52](https://github.com/lazarevtill/pets2human/pull/52) proposes for this article (first proposed as S68, which PR #50 had already taken for another source).
 
 | File | Bytes | SHA-256 |
 | --- | --- | --- |
@@ -184,5 +184,5 @@ prints aggregate counts only. About 7 CPU seconds (49 s on a busy shared machine
   [script](../../experiments/growl_sex_label_audit.py) and its [test](../../tests/test_growl_sex_label_audit.py).
   Unresolved: per-dog sex for the 56 dogs.
 - Check so far: self-check only. No fresh-data replication.
-- Records: [log](../../LOG.md), [sources](../../SOURCES.md) S68,
+- Records: [log](../../LOG.md), [sources](../../SOURCES.md) S180,
   [discovery review](../../DISCOVERY_REVIEWS.md): no discovery changed.

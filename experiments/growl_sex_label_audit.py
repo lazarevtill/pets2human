@@ -1,4 +1,4 @@
-"""Label audit for T-6 sex on the Pongrácz et al. 2024 growl workbook (S68): is `g` the dog's sex?
+"""Label audit for T-6 sex on the Pongrácz et al. 2024 growl workbook (S180): is `g` the dog's sex?
 
     python -I experiments/growl_sex_label_audit.py 265_2024_3452_MOESM1_ESM.xlsx > OUT.json
 
