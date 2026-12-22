@@ -8,7 +8,10 @@
 - Track: C01. Parent: [PR #1](https://github.com/lazarevtill/pets2human/pull/1). Borrows the
   whitener and the block design of [T-9, PR #9](https://github.com/lazarevtill/pets2human/pull/9)
 - Date: 2026-12-22. Runtime: Python 3.13, numpy 2.3.5, scipy 1.16.3
-- Command: added with the code commit, before scoring
+- Commands (added with the code commit, before scoring; run from the repository root):
+  `python -I -m experiments.c01_within_cat_bf WAV_DIR --power` (file names only) and
+  `python -I -m experiments.c01_within_cat_bf WAV_DIR` (the single scored run).
+  Tests: `python -m unittest tests.test_c01_within_cat_bf`
 
 ## Question
 
@@ -114,6 +117,40 @@ puts the same 1 SD cue in both arms. 1,000 synthetic studies per row, 2,000 null
 (not 20,000), seed 20261221. Reported: mean meow accuracy, share with p_meow ≤ 0.05, and the share
 supported, contradicted and inconclusive under the rule above. The table is added to this record
 before scoring and cannot change the rule.
+
+### Power, computed before scoring
+
+Computed at the code commit from file-name counts only, before any audio was read for this test
+(`--power`, about 25 s). 1,000 synthetic studies per row, 2,000 null patterns each.
+
+| Synthetic truth | Mean meow accuracy | p_meow ≤ 0.05 | Supported | Contradicted | Inconclusive |
+| --- | --- | --- | --- | --- | --- |
+| No cue | 0.560 | 7.5% | 2.2% | 15.1% | 82.7% |
+| Meow cue 0.5 SD | 0.571 | 9.7% | 2.7% | 11.6% | 85.7% |
+| Meow cue 1 SD | 0.615 | 20.8% | 8.0% | 4.4% | 87.6% |
+| No cue, session noise 0.5 | 0.536 | 5.6% | 1.8% | 25.2% | 73.0% |
+| Meow cue 0.5 SD, session noise 0.5 | 0.545 | 6.9% | 1.9% | 22.8% | 75.3% |
+| Meow cue 1 SD, session noise 0.5 | 0.575 | 14.0% | 4.7% | 15.7% | 79.6% |
+| Same 1 SD cue in both arms | 0.615 | 21.4% | 3.5% | 4.3% | 92.2% |
+| *Added:* meow cue 2 SD | 0.744 | 64.1% | 42.7% | 0.2% | 57.1% |
+| *Added:* meow cue 3 SD | 0.868 | 97.0% | 80.3% | 0% | 19.7% |
+
+**What this means before scoring.**
+
+- **The test is badly underpowered for the planned effect sizes.** A 1 SD cue is called
+  supported in 8% of studies, 0.5 SD in 3%. About 80% power needs a 3 SD cue, a true meow
+  accuracy near 0.87. The most likely outcome is inconclusive whatever the truth.
+- **Correction to the plan.** The sentence "unequal block sizes ... are handled by the label-swap
+  null" is wrong for the meow arm alone. Block means with fewer clips are noisier, swapping labels
+  does not move clips, and the real clip counts are not balanced between B and F. With no cue,
+  the meow accuracy averages 0.56 (0.54 with session noise) instead of 0.50, and p_meow ≤ 0.05
+  in 7.5% of studies. With every block set to 3 clips the same simulation gives 0.497 and 4.3%.
+  Both arms use the same blocks, so the bias cancels in the difference: the full rule was called
+  supported in at most 2.2% of no-cue studies and 3.5% of studies with the same cue in both arms.
+  **The rule is unchanged.** Read the meow estimate against 0.54 to 0.56, not 0.50, and treat
+  p_meow alone as slightly liberal.
+- The two 2 SD and 3 SD rows were added after the first seven were seen and before any audio was
+  read, to locate the power curve. They cannot change the rule.
 
 ## Also reported, cannot change the verdict
 
