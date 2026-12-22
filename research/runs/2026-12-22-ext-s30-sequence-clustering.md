@@ -187,9 +187,9 @@ contradiction of PR #10's assumption from the data.
 **First-move latency, pooled over the 231 dogs that moved** (planned description, not a test):
 quartiles 2.0, 6.2 and 14.3 s from playback onset; 45% within 5 s. The column has no unit; the
 values are read as seconds. A dog-call sequence holds 10 recordings and their pauses in about
-60 s, so roughly 6 s each. At least about half of first moves therefore come after the first
-recording.
-Design C's assumption holds for only part of the dogs.
+60 s. That average of roughly 6 s per slot includes pauses and applies only to dog calls.
+The quartiles pool all groups. Without each dog's first recording and its end time, we cannot
+tell how often a move fell within that recording. Design C's assumption remains unverified.
 
 **Self-check by a second route.** A separate pandas count from the raw table, not using the
 harness, found 237 dogs, 237 distinct group-and-sequence pairs, at most 1 dog per sequence, 231

@@ -1,0 +1,157 @@
+{
+ "rows": 276,
+ "eligible": {
+  "recordings": 32,
+  "calls": 228,
+  "cats": 12,
+  "home_proxy_units": 5
+ },
+ "eligible_length_labelled_calls": 14,
+ "primary_duration_tau": {
+  "units": 12,
+  "estimate": 0.12188,
+  "bootstrap_ci95": [
+   -0.02395,
+   0.2987
+  ],
+  "signflip_p": 0.05127,
+  "signflip_ci95": [
+   -0.00091,
+   0.28561
+  ],
+  "permutation_p": 0.0405,
+  "bootstrap_excludes_zero": false
+ },
+ "cats_tau_and_calls_minus_recordings": [
+  [
+   -0.04034,
+   48
+  ],
+  [
+   -0.0338,
+   26
+  ],
+  [
+   -0.2236,
+   23
+  ],
+  [
+   0.31056,
+   23
+  ],
+  [
+   0.11111,
+   15
+  ],
+  [
+   0.15385,
+   14
+  ],
+  [
+   0.26496,
+   13
+  ],
+  [
+   0.48148,
+   9
+  ],
+  [
+   0.19048,
+   9
+  ],
+  [
+   0.05556,
+   8
+  ],
+  [
+   0.33333,
+   4
+  ],
+  [
+   0.4,
+   4
+  ]
+ ],
+ "descriptive_first_to_last_percent": {
+  "estimate": 13.14535,
+  "bootstrap_ci95": [
+   -5.6928,
+   37.2437
+  ]
+ },
+ "descriptive_per_call_percent": {
+  "estimate": 2.30185,
+  "bootstrap_ci95": [
+   -0.98986,
+   6.67303
+  ]
+ },
+ "check_c1_shared_homes": {
+  "units": 5,
+  "estimate": 0.08785,
+  "bootstrap_ci95": [
+   -0.10011,
+   0.26605
+  ],
+  "signflip_p": 0.3125,
+  "signflip_ci95": null,
+  "verdict": "inconclusive"
+ },
+ "check_c2_without_length_labels": {
+  "units": 12,
+  "estimate": 0.16695,
+  "bootstrap_ci95": [
+   0.01033,
+   0.34194
+  ],
+  "signflip_p": 0.01953,
+  "signflip_ci95": [
+   0.03386,
+   0.32209
+  ],
+  "eligible": {
+   "recordings": 30,
+   "calls": 211,
+   "cats": 12,
+   "home_proxy_units": 5
+  },
+  "verdict": "inconclusive"
+ },
+ "check_c3_planted_25pct_longer": {
+  "units": 12,
+  "estimate": 0.24931,
+  "bootstrap_ci95": [
+   0.10605,
+   0.41228
+  ],
+  "signflip_p": 0.00098,
+  "signflip_ci95": [
+   0.13156,
+   0.40589
+  ],
+  "verdict": "inconclusive"
+ },
+ "check_c3_planted_20pct_shorter": {
+  "units": 12,
+  "estimate": -0.0785,
+  "bootstrap_ci95": [
+   -0.22431,
+   0.0892
+  ],
+  "signflip_p": 0.1748,
+  "signflip_ci95": [
+   -0.18231,
+   0.05629
+  ],
+  "verdict": "supported within scope: no shared trend of |tau| 0.25 or more"
+ },
+ "reference_t8_s03": {
+  "estimate": -0.042,
+  "ci95": [
+   -0.159,
+   0.131
+  ],
+  "source": "research/runs/2026-12-21-cat-call-order.json"
+ },
+ "verdict": "inconclusive"
+}
