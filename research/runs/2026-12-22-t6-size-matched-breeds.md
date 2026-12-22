@@ -323,8 +323,11 @@ copied.
   to the committed JSON, and every number in the run record, PR body, LOG and DISCOVERY_REVIEWS matched it.
   It found only wording issues: a stale draft note below, an overstated positive-control sentence, "nearly
   as well as" without the gap's interval, and records still saying the check was pending. This revision
-  fixes them without rescoring. This is a replay on the same data, not a replication on new dogs. Not
-  checked: whether the runner saw any score before committing the harness, which git history cannot show
+  fixes them without rescoring. This is a replay on the same data, not a replication on new dogs. Git history
+  cannot show whether the runner saw any score before committing the harness. The orchestrating Claude agent
+  then read the runner's local session log (not in Git, so not publicly checkable): its only runs on the data
+  before harness commit `9f80bcb` were T-6's eligibility `audit` (counts only) and the script's usage text, and
+  the scoring command started after that commit
 - Check of head `fae5843`, 2026-12-22, by a second Claude agent. It was not blind: it read the plan, the
   blocker and the PR body. It reran T-6's read-only `audit` (126 dogs, 2,520 clips, the same breed and sex
   counts; `metadata.csv` SHA-256 and the 3,344-clip count match), checked the confusion-matrix figures
