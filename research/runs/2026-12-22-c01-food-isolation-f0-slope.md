@@ -5,7 +5,8 @@
 - Species and scope: cats; CatMeows 1.0.2 only; pitch change within single meows, compared
   between the food and isolation situations of the same cat
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
-  (Opus 5.5) acts as track owner's agent, data steward and analyst; checker not yet assigned
+  (Opus 5.5) acts as track owner's agent, data steward and analyst; checker not yet assigned (at the
+  plan commit; the later check is in [Handoffs](#handoffs-and-track-record))
 - Date: 2026-12-22. Runtime: Python 3.13, [NumPy and SciPy](../../experiments/cat_identity_one_household_requirements.txt)
 - Command (after the code commit): `python -m experiments.c01_f0_slope WAV_DIR`
 
@@ -196,8 +197,9 @@ isolation meows: the home mean is −0.05 semitones. But the 95% home interval r
 | Leaving out one home at a time | −0.63 to +0.55 semitones |
 
 Rule check: the upper bound (+0.163 octave) is above the SESOI (0.083), so it is not contradicted;
-p > 0.05 and the lower bound is below 0, so it is not supported. Homes disagree in sign, and each
-disagrees by about 3 semitones, which is larger than the effect S04 implies.
+p > 0.05 and the lower bound is below 0, so it is not supported. Homes disagree in sign (four below
+zero, three above). The outer homes lie about 3 semitones either side of zero, more than the effect
+S04 implies; two homes are within 1 semitone of zero.
 
 **Noise control.** 49 pseudo-isolation clips (food cores plus the cat's isolation background at
 the isolation handle-to-core power ratio): F minus pseudo-I = +0.004 semitones (−0.01 to +0.02),
@@ -244,7 +246,10 @@ The filters removed 39% of food clips (27 of 69) but 2% of isolation clips (4 of
   on three synthetic signals before and after, and the T-9 tests pass.
 - **Self-check, not independent:** a separate enumeration of sign patterns and bootstrap from the
   published home values reproduces every p and interval (one bound differs by 0.00001 from
-  rounding). No other agent has replayed the run.
+  rounding). Before the check below, no other agent had replayed the run.
+- **Check by a second agent, not blind (2026-12-22):** a second Claude agent (Opus 5.5) read the PR
+  and reran the reproduce command at `18a15b7` on the local CatMeows 1.0.2 copy; the output was
+  byte-identical to the committed JSON. See [Handoffs](#handoffs-and-track-record).
 
 ### Limits
 
@@ -316,13 +321,23 @@ model, no random tuning and nothing written to disk.
   [PR #1](https://github.com/lazarevtill/pets2human/pull/1). Plan `535d95b`, harness `54f8fb3`
   (scored), descriptive field `ef2e9ba`; [PR #31](https://github.com/lazarevtill/pets2human/pull/31).
 - Track owner / data steward / analyst / checker: @lazarevtill is accountable. Claude Code
-  (Opus 5.5) acted as owner's agent, data steward and analyst, so one agent held three roles. The
-  checker is pending.
+  (Opus 5.5) acted as owner's agent, data steward and analyst, so one agent held three roles.
+  Checker: a second Claude agent (Opus 5.5) checked head `18a15b7` on 2026-12-22. It was not blind
+  (it read the PR) and passed the PR with minor issues.
 - Output from each role and unresolved responsibility: the steward checked terms, counts and
   privacy (no identifiers in the JSON). The analyst produced the harness, tests, one scoring run
-  and this record. Unresolved: an independent replay from the plan and new homes.
+  and this record. The checker reran the reproduce command at `18a15b7` (byte-identical JSON),
+  reran the scored commit `54f8fb3` from a clean export (only the six fields added at `ef2e9ba`
+  differ), compared `pitch()` before and after the T-9 refactor on all 440 clips (maximum
+  difference 0), recomputed every sign-flip p and the 33-home projection from the home values,
+  matched every number in the record, PR, LOG, SOURCES and DISCOVERY_REVIEWS to the JSON, recounted
+  the eligible cats and homes privately, confirmed no file-name codes in the diff, and confirmed the
+  plan commit came first and its text is unchanged. Fixed in the cleanup after the check: the
+  overstated sentence on how far homes spread, and relative links in the PR body. Unresolved: a
+  blind replay from the plan alone, and new homes.
 - Independent replay or self-check; separate fresh-data replication if any: a self-check of the
-  statistics from the published home values only. No replay, and no new cats.
+  statistics from the published home values, then the non-blind replay by the second agent above.
+  No blind replay and no new cats.
 - Links to contribution log, source-use row and proposed discovery impact:
   [LOG.md](../../LOG.md), [SOURCES.md use log](../../SOURCES.md#use-log),
   [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md). No discovery changed.
