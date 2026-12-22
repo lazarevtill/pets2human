@@ -268,7 +268,10 @@ Not independent. The [self-check script](../../experiments/s51_grunt_vs_human_ch
 ([output](2026-12-22-ext-s51-grunt-vs-human-selfcheck.json)) was written after scoring.
 
 - A second pairing route (the latest earlier `h2` of the same dog and type, not the row above)
-  finds the same 431 trials and the same counts.
+  finds the same 431 trials and the same counts. Both routes count 108 grunt trials.
+  The [earlier audit](2026-12-21-dog-source-audit.md) reported 107 and noted disagreement
+  between readers. The present count uses the explicit pairing and eligibility rules above.
+  Neither count identifies the caller or the recording played in a trial.
 - Exact sign-flip p-values: primary 0.246, control 0.509, check 1 0.020, check 7 0.017. The
   10,000-draw values above agree.
 
