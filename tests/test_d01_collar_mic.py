@@ -44,8 +44,11 @@ class CollarMic(unittest.TestCase):
             good = Path(tmp) / "good.wav"
             cm.write_member([data[:100], data[100:]], info, good)
             self.assertEqual(good.read_bytes(), payload)
+            cm.verified(info, good)
             bad = Path(tmp) / "bad.wav"
             info.CRC ^= 1
+            with self.assertRaises(ValueError):
+                cm.verified(info, good)
             with self.assertRaises(ValueError):
                 cm.write_member([data], info, bad)
             self.assertFalse(bad.exists())

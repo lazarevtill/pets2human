@@ -2,7 +2,7 @@
 
 Run from the repository root with D01's inputs (files 03, 04, 05, 07) in INPUTS:
 
-  python -m experiments.d01_collar_mic fetch INPUTS M1DIR   # M1DIR must not exist yet
+  python -m experiments.d01_collar_mic fetch INPUTS M1DIR   # a new private folder; rerun resumes
   python -m experiments.d01_collar_mic score INPUTS M1DIR > result.json
 
 The plan is research/runs/2026-12-22-d01-collar-mic-pants.md. Output holds aggregates only.
@@ -118,14 +118,27 @@ def write_member(chunks, info, path):
     if inflate is None and info.compress_type != zipfile.ZIP_STORED:
         raise ValueError("Unsupported compression")
     crc = size = 0
-    with path.open("xb") as out:
-        for chunk in [*chunks, b""]:
-            data = (inflate.decompress(chunk) if chunk else inflate.flush()) if inflate else chunk
-            out.write(data)
-            crc, size = zlib.crc32(data, crc), size + len(data)
-    if crc != info.CRC or size != info.file_size:
-        path.unlink()
-        raise ValueError("CRC-32 or size mismatch")
+    try:
+        with path.open("xb") as out:
+            for chunk in [*chunks, b""]:
+                data = (inflate.decompress(chunk) if chunk else inflate.flush()) if inflate else chunk
+                out.write(data)
+                crc, size = zlib.crc32(data, crc), size + len(data)
+        if crc != info.CRC or size != info.file_size:
+            raise ValueError("CRC-32 or size mismatch")
+    except BaseException:
+        path.unlink(missing_ok=True)
+        raise
+
+
+def verified(info, path):
+    """An earlier, interrupted fetch left only complete members; check them again."""
+    with path.open("rb") as file:
+        crc = 0
+        while block := file.read(1 << 24):
+            crc = zlib.crc32(block, crc)
+    if crc != info.CRC or path.stat().st_size != info.file_size:
+        raise ValueError("Existing copy fails its CRC-32")
 
 
 def download(info, path):
@@ -152,9 +165,12 @@ def fetch(inputs, out):
         total += size
     if list_digest(picked) != DOGS_SHA256:
         raise ValueError("Dog list differs from the frozen plan")
-    out.mkdir()
+    out.mkdir(exist_ok=True)  # resume only into this run's own folder
+    if {f.name for f in out.iterdir()} - {f"P-{dog:02d}-M1.wav" for dog in picked}:
+        raise ValueError("Folder holds other files")
     for dog in picked:
-        download(found[dog], out / f"P-{dog:02d}-M1.wav")
+        path = out / f"P-{dog:02d}-M1.wav"
+        verified(found[dog], path) if path.exists() else download(found[dog], path)
         print(f"verified {len(list(out.iterdir()))}/{len(picked)}", file=sys.stderr)
 
 
