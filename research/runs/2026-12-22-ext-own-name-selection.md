@@ -189,6 +189,29 @@ Sensitivity nulls are reported beside the primary null. They cannot change the v
 - A rebound to the name shows that cats can tell the name from other words by sound. It does not
   show what the name means to them.
 
+## Implementation notes before scoring
+
+Written after the plan commit `f2b5033` and after reading the table layout, before any score
+was computed. No analysis choice in the plan changed.
+
+- *Layout read.* The XLSX has one sheet per experiment, one row per clip, with each rater's 0–3
+  score and their average. Every tested cat is present: 16, 34, 29 and 33 cats with five clips
+  each. Words are labelled by presentation order (Noun or Name 1–4, then the cat's own name).
+  Stop rules 1 and 2 do not apply. Every printed average equals its raters' mean.
+- *One split cat ID.* In Experiment 2 one cat's four word clips and its name clip carry IDs
+  that differ only in letter case, in adjacent rows. Cat IDs are matched ignoring case.
+- *Homes.* The XLSX has no home column. Supplementary Tables S2–S5 give an owner ID per cat: 11
+  owners in Experiment 1 and 21 in Experiment 4, as the article and its correction state. The
+  table rows are in the same order as the XLSX cats, but some IDs are spelled differently.
+  Rows are paired by position, and the harness stops if any ID that matches exactly sits at
+  another position. Owner stands in for home; in Experiment 2 two owners share one home.
+- *Simulated cats.* The simulations draw as many cats as have all five scores (all of them).
+- *Software.* Standard library, plus scipy 1.17.1 for t-test p-values and pypdf 6.1.1 to read
+  owner IDs from the PDF ([requirements](../../experiments/own_name_selection_requirements.txt)).
+  The exact sign-flip count divides the scaled scores by their common divisor; the result is
+  the same.
+- *Tests* on synthetic inputs only: [tests/test_own_name_selection.py](../../tests/test_own_name_selection.py).
+
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: [NEW]; ID set after GitHub
