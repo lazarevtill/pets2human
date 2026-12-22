@@ -5,7 +5,7 @@
 - Species and scope: dogs; S02 only; young dogs in play with a person in one laboratory, each dog
   recorded on a single day
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code
-  (Opus 5.5) is data steward and analyst; checker pending
+  (Opus 5.5) is data steward and analyst; checker: a second Claude agent (Opus 5.5), not blind (see Handoffs)
 - Date: 2026-12-22. Runtime: Python 3.13 with numpy, scipy and soundfile
 - Command: `python -I experiments/s02_pant_identity.py DATA_DIR` (Python 3.13.13, numpy 2.2.6, scipy 1.15.3,
   soundfile 0.13.1, as pinned in [experiments/d01/requirements.txt](../../experiments/d01/requirements.txt))
@@ -176,7 +176,8 @@ score. Results go to a payload-free JSON next to this record.
 
 Scored once on 2026-12-22 from the committed harness `979d616`, in about 75 s with one process.
 [Aggregate output](2026-12-22-s02-pant-identity-sessions.json). Everything above this heading is the
-frozen plan; only the status and command lines changed. No post hoc analysis was run.
+frozen plan; at scoring only the status and command lines changed. The cleanup of 2026-12-22 also
+replaced "checker pending" in the role line with the checker's name. No post hoc analysis was run.
 
 **Counts.** 10 dogs with two or more sessions; all 10 eligible; 45 pairs. Their sessions hold 823
 reviewed pants; 23 shorter than 0.2 s were dropped, leaving 800 events: 287 in session 1 and 513 in
@@ -186,6 +187,10 @@ from 5 to 63, later events from 12 to 108.
 
 **Verdict under the frozen rule: supported within scope (same day).** The Δ interval lies above 0,
 p(Δ) = 0.024, and the 4 same-date pairs scored 0.534 on the vocal arm, above 0.5.
+
+As the plan warns, p(Δ) is not exact when both arms carry a dog signature, and the background arm
+comes close to carrying one (p = 0.052). The dog-resampling interval for Δ (0.026 to 0.199) is the
+better-founded evidence; p(Δ) = 0.024 is reported because the frozen rule uses it.
 
 | Pairwise accuracy, chance 0.50 | Estimate | 95% interval (dogs resampled) | One-sided p (profiles permuted) |
 | --- | --- | --- | --- |
@@ -231,7 +236,8 @@ p(Δ) = 0.024, and the 4 same-date pairs scored 0.534 on the vocal arm, above 0.
 
 In S02, ten young dogs' play pants matched their own first-session profile in later sessions of the
 same day better than chance (pairwise accuracy 0.69) and better than background audio from the same
-sessions (difference 0.11, 0.03 to 0.20, p = 0.024). The guard against recording-day effects rests
+sessions (difference 0.11, 0.03 to 0.20; permutation p = 0.024, not exact because the background
+also nearly carries a dog signature). The guard against recording-day effects rests
 on 4 pairs from 2 dates and passed only narrowly (0.53).
 
 This does not show that pants stay recognizable across days, that the cue is the voice rather than a
@@ -259,8 +265,12 @@ python -m unittest tests.test_s02_pant_identity   # synthetic checks; skip witho
 ```
 
 The harness checks the three MD5 values before reading and uses fixed seeds, so the same inputs and
-packages should print the [published JSON](2026-12-22-s02-pant-identity-sessions.json). It was run once;
-no rerun has confirmed this.
+packages print the [published JSON](2026-12-22-s02-pant-identity-sessions.json). It was scored once. On
+2026-12-22 a second Claude agent reran the same code at `de08574` on the same files and got
+byte-identical JSON. This was a replay of the same code, not an independent reimplementation. In the
+cleanup, the harness now counts `dogs_with_two_or_more_sessions` from the metadata. Before, the
+value was the number of dogs that had a kept event. Both are 10 here. A replay of the cleaned harness
+gave byte-identical JSON again.
 
 ## Sources and permission
 
@@ -285,9 +295,17 @@ stay outside Git. No other external material was used. No gap remains for this u
   only. Plan commit `876be69`, harness `979d616`.
   [PR #40](https://github.com/lazarevtill/pets2human/pull/40).
 - Track owner: @lazarevtill. Data steward and analyst: Claude Code (Opus 5.5) for @lazarevtill, one
-  agent in both roles. Checker: pending.
+  agent in both roles. Checker: a second Claude agent (Opus 5.5) checked head `de08574` on
+  2026-12-22. It was not blind, because it read the PR. Result: pass with minor issues. It reran the
+  committed harness on the MD5-checked files and got byte-identical JSON. It recounted dogs, sessions,
+  dates, same-date pairs and microphones from the metadata. It checked the commit order and the
+  harness against the plan, checked privacy, and ran all tests and the link checker. In the cleanup of
+  2026-12-22, the record now says the checker replayed the result. The p-value caveat is repeated
+  wherever p(Δ) is quoted. The harness's `dogs_with_two_or_more_sessions` count now comes from the
+  metadata, and the output is unchanged.
 - Output: frozen plan, harness with synthetic checks, one score, this record. Unresolved: no
-  independent replay yet; no human has checked the audio or the code; no replication on new dogs.
+  independent reimplementation (the replay used the same code); no human has checked the audio or
+  the code; no replication on new dogs.
 - Self-check: the synthetic tests plant a voice, a shared dog signature in both arms and nothing; the
   rule finds the first, rejects the second and stays near chance on the third. This is not a replay of
   the result.

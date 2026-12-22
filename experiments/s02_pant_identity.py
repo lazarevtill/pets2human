@@ -210,6 +210,7 @@ def load(root):
                 cut = lambda s, e: x[round(s * RATE):round(e * RATE)]
                 rows += [(code, k == 0, r["Recording_date"], r["Microphone"], h,
                           summary(cut(s, e)), summary(cut(g, g + n))) for s, e, g, n, h in kept]
+    counts["dogs_with_two_or_more_sessions"] = sum(len(v) >= 2 for v in sessions.values())
     return rows, counts
 
 
@@ -229,7 +230,7 @@ def run(root, draws=DRAWS):
     result = evaluate({"vocal": np.array([r[5] for r in rows]), "background": np.array([r[6] for r in rows])},
                       np.array([dogs.index(r[0]) for r in rows]), np.array([r[1] for r in rows]),
                       np.array([r[4] for r in rows]), [info[c][0] for c in dogs], odd, draws)
-    counts.update({"dogs_with_two_or_more_sessions": len(per), "eligible_dogs": len(dogs),
+    counts.update({"eligible_dogs": len(dogs),
                    "session_1_events": sum(r[1] for r in rows), "later_session_events": sum(not r[1] for r in rows),
                    "dogs_on_a_microphone_no_other_eligible_dog_used": len(odd),
                    "events_per_eligible_dog_session_1_and_later": sorted((per[c] for c in dogs), reverse=True)})
