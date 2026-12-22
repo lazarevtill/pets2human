@@ -3,7 +3,7 @@
 - Status: **proposed, plan frozen**. Nothing has been scored.
 - Species and scope: domestic cats. Sound-event labels only. iNaturalist observations with licensed sounds (primary arm), and published ethogram excerpts labelled by researchers (secondary arm, reported apart).
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.5) acts as track owner, data steward, analyst and first checker in sequence. An independent checker agent reviews the PR afterwards.
-- Repository commit, runtime version, date, command: branch `ext-yamnet-cat-labels` from `49cad9a`; Python 3.13 with ai-edge-litert 2.5.0 and numpy 2.4.6; 2026-12-22. The command is added with the code.
+- Repository commit, runtime version, date, command: branch `ext-yamnet-cat-labels` from `49cad9a`; Python 3.13 with [pinned packages](../../experiments/yamnet_cat_labels_requirements.txt) and macOS `afconvert`; 2026-12-22. Command: `python -m experiments.yamnet_cat_labels INAT_DIR KAPPEL_DIR BEH_WAV YAMNET_DIR SCRATCH_DIR OUT_JSON`
 
 ## Question
 
@@ -98,6 +98,13 @@ Robustness checks are reported beside the primary result. They do not change the
 
 - One scoring run, under 30 minutes of CPU, 2 threads. If a code error stops the run before it writes scores, the error is fixed, the rerun is reported, and nothing else changes.
 - Private scratch (decoded WAVs, per-item scores with IDs) stays outside Git and is deleted at the end.
+
+## Amendment 1, before scoring (2026-12-22)
+
+A decode-only pass over all 419 iNaturalist files, with no YAMNet, found 6 `.mp3` files that `afconvert` could not open.
+They hold AAC streams (ADTS), not MP3. `afconvert` picks its parser from the file extension.
+The script now gives such files to `afconvert` through a link ending in `.aac`. All 419 files then decode.
+This is still `afconvert`; PyAV is not needed. No audio had been scored when this was decided.
 
 ## Results
 
