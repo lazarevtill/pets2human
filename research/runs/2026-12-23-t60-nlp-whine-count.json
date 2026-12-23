@@ -1,0 +1,352 @@
+{
+ "input_sha256": "f8e9fc16afda883f11975e49fef26c5eaf162b324369ca671975abaead57188a",
+ "sheet": "Dataset",
+ "seed": 20261223,
+ "n_perm": 10000,
+ "n_boot": 2000,
+ "python": "3.13.13",
+ "numpy": "2.4.6",
+ "pandas": "3.1.2",
+ "scipy": "1.17.1",
+ "rows": 167,
+ "exact_duplicate_rows": 0,
+ "excluded": {
+  "SRD not Yes or No": 8,
+  "f0 whines not 1": 42,
+  "number of f0 whines missing or below 1": 0,
+  "NLP occurrence not 0 or 1": 0
+ },
+ "eligible": 117,
+ "srd_yes": 54,
+ "srd_no": 63,
+ "nlp_yes": 87,
+ "nlp_no": 30,
+ "nlp_flag_agrees_with_ratio_above_0": 117,
+ "ratio_missing": 0,
+ "crude": {
+  "table_abcd": [
+   44,
+   10,
+   43,
+   20
+  ],
+  "or": 2.046511627906977,
+  "interval": [
+   0.8749410377358491,
+   5.362274959083466
+  ],
+  "undefined_draws": 0,
+  "fisher_p_greater": 0.07691071244150328,
+  "fisher_p_two_sided": 0.13730631474026828
+ },
+ "quintiles": {
+  "edges": [
+   4.0,
+   12.0,
+   27.19999999999999,
+   54.60000000000002
+  ],
+  "sizes": [
+   26,
+   22,
+   22,
+   23,
+   24
+  ],
+  "mh_or": 1.0173967070518795,
+  "interval": [
+   0.3426751076532978,
+   3.1314174411194644
+  ],
+  "undefined_draws": 0,
+  "interval_flagged": false,
+  "informative_strata": 4,
+  "p_permutation": 0.617038296170383,
+  "p_exact": 0.6120053957626358,
+  "strata": 5,
+  "tables_abcd": {
+   "0": [
+    1,
+    6,
+    4,
+    15
+   ],
+   "1": [
+    9,
+    1,
+    9,
+    3
+   ],
+   "2": [
+    9,
+    2,
+    9,
+    2
+   ],
+   "3": [
+    13,
+    0,
+    10,
+    0
+   ],
+   "4": [
+    12,
+    1,
+    11,
+    0
+   ]
+  }
+ },
+ "tertiles": {
+  "edges": [
+   10.0,
+   35.33333333333333
+  ],
+  "sizes": [
+   40,
+   38,
+   39
+  ],
+  "mh_or": 1.6234809197925653,
+  "interval": [
+   0.6038713426322279,
+   5.16848584529505
+  ],
+  "undefined_draws": 0,
+  "interval_flagged": false,
+  "informative_strata": 3,
+  "p_permutation": 0.25377462253774624,
+  "p_exact": 0.2514682729027899,
+  "strata": 3,
+  "tables_abcd": {
+   "0": [
+    8,
+    7,
+    7,
+    18
+   ],
+   "1": [
+    15,
+    2,
+    19,
+    2
+   ],
+   "2": [
+    21,
+    1,
+    17,
+    0
+   ]
+  }
+ },
+ "deciles": {
+  "edges": [
+   1.6000000000000014,
+   4.0,
+   9.0,
+   12.0,
+   18.0,
+   27.19999999999999,
+   37.99999999999994,
+   54.60000000000002,
+   83.00000000000006
+  ],
+  "sizes": [
+   12,
+   14,
+   11,
+   11,
+   11,
+   11,
+   12,
+   11,
+   12,
+   12
+  ],
+  "mh_or": 1.1028212709821228,
+  "interval": [
+   0.4290702988411586,
+   2.95642864681374
+  ],
+  "undefined_draws": 0,
+  "interval_flagged": false,
+  "informative_strata": 7,
+  "p_permutation": 0.5802419758024198,
+  "p_exact": 0.5788266071473773,
+  "strata": 10,
+  "tables_abcd": {
+   "0": [
+    1,
+    2,
+    2,
+    7
+   ],
+   "1": [
+    0,
+    4,
+    2,
+    8
+   ],
+   "2": [
+    6,
+    1,
+    3,
+    1
+   ],
+   "3": [
+    3,
+    0,
+    6,
+    2
+   ],
+   "4": [
+    2,
+    1,
+    7,
+    1
+   ],
+   "5": [
+    7,
+    1,
+    2,
+    1
+   ],
+   "6": [
+    6,
+    0,
+    6,
+    0
+   ],
+   "7": [
+    7,
+    0,
+    4,
+    0
+   ],
+   "8": [
+    7,
+    1,
+    4,
+    0
+   ],
+   "9": [
+    5,
+    0,
+    7,
+    0
+   ]
+  }
+ },
+ "verdict": "not reproduced here",
+ "quintile_x_neuter": {
+  "dogs": 112,
+  "crude_same_dogs": {
+   "table_abcd": [
+    41,
+    10,
+    42,
+    19
+   ],
+   "or": 1.8547619047619048,
+   "interval": [
+    0.7822899857617466,
+    4.725362394957981
+   ],
+   "undefined_draws": 0,
+   "fisher_p_greater": 0.12028029352974311,
+   "fisher_p_two_sided": 0.1971875772322263
+  },
+  "mh_or": 0.8442567567567567,
+  "interval": [
+   0.2780802220076521,
+   2.7650987637112734
+  ],
+  "undefined_draws": 0,
+  "interval_flagged": false,
+  "informative_strata": 5,
+  "p_permutation": 0.7277272272772722,
+  "p_exact": 0.7244873060895779,
+  "strata": 10,
+  "tables_abcd": {
+   "0": [
+    0,
+    1,
+    0,
+    1
+   ],
+   "1": [
+    1,
+    5,
+    4,
+    13
+   ],
+   "2": [
+    4,
+    0,
+    4,
+    0
+   ],
+   "3": [
+    3,
+    1,
+    5,
+    3
+   ],
+   "4": [
+    3,
+    1,
+    4,
+    1
+   ],
+   "5": [
+    6,
+    1,
+    5,
+    1
+   ],
+   "6": [
+    2,
+    0,
+    7,
+    0
+   ],
+   "7": [
+    10,
+    0,
+    3,
+    0
+   ],
+   "8": [
+    5,
+    1,
+    5,
+    0
+   ],
+   "9": [
+    7,
+    0,
+    5,
+    0
+   ]
+  }
+ },
+ "count_by_srd": {
+  "dogs_yes": 54,
+  "dogs_no": 63,
+  "auc": 0.6124338624338624,
+  "median_yes": 25.0,
+  "median_no": 15.0,
+  "p_permutation": 0.038396160383961604,
+  "two_sided": true
+ },
+ "nlp_ratio_by_srd_10plus": {
+  "ratio_missing": 0,
+  "dogs_yes": 40,
+  "dogs_no": 40,
+  "auc": 0.5240625,
+  "median_yes": 0.18504273504273466,
+  "median_no": 0.20294117647058824,
+  "p_permutation": 0.35836416358364165,
+  "two_sided": false
+ }
+}

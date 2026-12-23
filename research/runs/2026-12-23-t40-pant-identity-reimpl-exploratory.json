@@ -1,0 +1,101 @@
+{
+  "label": "exploratory, after scoring and after reading T-40's code",
+  "primary_reading_5dp": {
+    "vocal": {
+      "value": 0.69278,
+      "interval_95": [
+        0.61914,
+        0.77601
+      ],
+      "p_one_sided": 0.0001
+    },
+    "background": {
+      "value": 0.58231,
+      "interval_95": [
+        0.47095,
+        0.68732
+      ],
+      "p_one_sided": 0.05499
+    },
+    "delta": {
+      "value": 0.11047,
+      "interval_95": [
+        0.02499,
+        0.19931
+      ],
+      "p_one_sided": 0.0225
+    }
+  },
+  "symmetric_hann": {
+    "vocal": {
+      "value": 0.69293,
+      "interval_95": [
+        0.61902,
+        0.77632
+      ],
+      "p_one_sided": 0.0001
+    },
+    "background": {
+      "value": 0.58246,
+      "interval_95": [
+        0.4712,
+        0.68732
+      ],
+      "p_one_sided": 0.05509
+    },
+    "delta": {
+      "value": 0.11048,
+      "interval_95": [
+        0.02554,
+        0.19908
+      ],
+      "p_one_sided": 0.0222
+    }
+  },
+  "symmetric_hann_and_t40_permutations": {
+    "vocal": {
+      "value": 0.69293,
+      "interval_95": [
+        0.61902,
+        0.77632
+      ],
+      "p_one_sided": 0.0001
+    },
+    "background": {
+      "value": 0.58246,
+      "interval_95": [
+        0.4712,
+        0.68732
+      ],
+      "p_one_sided": 0.05219
+    },
+    "delta": {
+      "value": 0.11048,
+      "interval_95": [
+        0.02554,
+        0.19908
+      ],
+      "p_one_sided": 0.024
+    }
+  },
+  "t40_published": {
+    "vocal": [
+      0.69293,
+      0.61902,
+      0.77632,
+      0.0001
+    ],
+    "background": [
+      0.58246,
+      0.4712,
+      0.68732,
+      0.05219
+    ],
+    "delta": [
+      0.11048,
+      0.02554,
+      0.19908,
+      0.024
+    ]
+  }
+}

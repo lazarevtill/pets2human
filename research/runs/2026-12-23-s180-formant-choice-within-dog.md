@@ -305,8 +305,11 @@ fell inside 0.45 to 0.49. The outcome, inconclusive, was the forecast's most lik
 
 ### Planned controls and checks
 
-1. **Positive control A, heavier dog: passed.** 0.597 (0.530 to 0.663), 3,400 answers, 56 dogs,
+1. **Positive control A, study-designated larger dog: passed.** 0.597 (0.530 to 0.663), 3,400 answers, 56 dogs,
    269 listeners. This reproduces #99's 0.597 (0.531 to 0.665) with new code. Published about 0.599.
+   The key `blt` agrees with the heavier dog on all 3,311 answers with unequal weights.
+   The frozen control includes the 89 answers with tied recorded weights, so it measures
+   agreement with the study key over all 3,400 answers.
 2. **Positive control B, lower dF between dogs: passed.** 0.574 (0.508 to 0.642). Published about
    0.572 (Table S4). So the dF coding and the estimator recover the between-dog direction. The
    within-dog answer-level reversal is not a coding error.
@@ -327,8 +330,8 @@ fell inside 0.45 to 0.49. The outcome, inconclusive, was the forecast's most lik
 | (d) Dose: Spearman rho, dog mean \|dF gap\| vs dog share | | 56 | 0.025 | | 0.85 | 1.0 |
 | (e1) Recording order: lower-dF from test 1 minus from test 2 | 2,343 | 18 | +0.021 | −0.129 to +0.162 | 0.77 | 1.0 |
 | (e2) Playback order: lower-dF played second minus first | 6,802 | 56 | +0.076 | +0.015 to +0.137 | 0.003 | **0.022** |
-| (f1) Lower-dF growl chosen, 23 man-and-woman dogs | 2,787 | 23 | 0.454 | 0.389 to 0.517 | 0.16 | 0.78 |
-| (f2) Lower-dF growl chosen, 33 same-sex dogs | 4,015 | 33 | 0.500 | 0.455 to 0.546 | 0.995 | 1.0 |
+| (f1) Lower-dF growl chosen, 23 dogs facing a man and a woman | 2,787 | 23 | 0.454 | 0.389 to 0.517 | 0.16 | 0.78 |
+| (f2) Lower-dF growl chosen, 33 dogs facing two strangers of the same sex | 4,015 | 33 | 0.500 | 0.455 to 0.546 | 0.995 | 1.0 |
 
 - **Listeners chose the lower-pitch growl as larger, at dog level.** Listeners chose the lower-pitch growl of the same
   dog in 0.552 (0.514 to 0.589), Holm p = 0.025. That is smaller than the published answer-level
@@ -340,15 +343,15 @@ fell inside 0.45 to 0.49. The outcome, inconclusive, was the forecast's most lik
   pitch and dF disagree. An exploratory split added after the independent check (below) shows that
   length also lines up against dF, so "pitch and length" describes the split better than pitch
   alone.
-- **No dose relation.** Dogs with larger dF gaps did not lean further either way (rho 0.025, p =
+- **No clear dose relation.** Dogs with larger dF gaps did not lean further either way (rho 0.025, p =
   0.85). By thirds of dogs (mean gaps 21, 88 and 341 Hz), the shares were 0.459, 0.490 and 0.496.
-  A dF-driven reversal would be expected to grow with the gap; it does not.
-- **Recording order** does not explain the result (e1: +0.021, 18 dogs; strata 0.488 when the
+  These data give little evidence for a reversal that grows with the gap.
+- **Recording order** shows little clear association in the subset with both orders (e1: +0.021, 18 dogs; strata 0.488 when the
   lower-dF growl came from test 1, 27 dogs; 0.466 from test 2, 47 dogs).
 - **Playback order matters.** The lower-dF growl was chosen 0.076 more often when played second
   (0.520 against 0.444). This fits #99's preference for the second-played growl. It is balanced
-  (3,410 first, 3,392 second), so it adds noise but does not bias P.
-- **Man-and-woman dogs** lean lower (0.454) than same-sex dogs (0.500). Neither interval excludes
+  (3,410 first, 3,392 second) and balancing the two positions within each dog barely changes P.
+- **Stranger pairings.** The share is 0.454 for a man and a woman and 0.500 for two men or two women. Neither interval excludes
   0.5. The paper links larger dF gaps in mixed pairs to the man-directed growl (Fig. 7); this test
   does not separate that from the dog spread.
 
@@ -358,7 +361,7 @@ fell inside 0.45 to 0.49. The outcome, inconclusive, was the forecast's most lik
 from the authors' `f_pref`, `p_pref` and `correct` columns instead of the side mapping, groups with
 pandas, resamples listener and dog indices in a separate bootstrap loop, and uses seed 20261224. It
 gives P = 0.4813, per-dog SD 0.1341, 23 dogs above and 31 below 0.5, answer share 0.4825, sign-flip
-p = 0.302, heavier-dog 0.5974, between-dog lower-dF 0.5744, and the same values for (a), (c1), (c2),
+p = 0.302, study size key 0.5974, between-dog lower-dF 0.5744, and the same values for (a), (c1), (c2),
 (f1) and (f2). The point values are identical. Its intervals differ from the planned ones by at most
 0.0017, as expected from another seed and resampler. This is a replay on the same data by the same agent, not an independent check
 and not a replication.
@@ -381,10 +384,9 @@ and not a replication.
   | higher-pitch and longer | 1,020 | 23 | 0.437 | 0.338 to 0.537 | 0.19 |
   | higher-pitch and shorter | 1,970 | 31 | 0.398 | 0.326 to 0.469 | 0.005 |
 
-  The share follows pitch first (about +0.12) and length second (about +0.04). The lower-dF growl is
-  the shorter one in 3,858 of 6,802 answers, so length, like pitch, lines up against dF in these
-  natural growls. A separate dF effect would move all four cells the same way. The cells lie on both
-  sides of 0.5, so such an effect is neither shown nor excluded. The checker's numbers match.
+  The descriptive differences across cells are about +0.12 by pitch and +0.04 by length.
+  The lower-dF growl was shorter in 3,858 of 6,802 answers. Different sets of dogs contribute
+  to each cell, and the acoustic features co-vary. This split cannot isolate a dF effect. The checker's numbers match.
   Decided after scoring; it does not change the verdict.
 
 ## Conclusion
@@ -394,8 +396,8 @@ in 0.483 of answers, close to the paper's 0.470 reversal. With the 56 dogs as un
 0.481, and the 95% interval (0.442 to 0.519) includes 0.5. So neither the size-cue direction nor the
 paper's reversal is shown to hold beyond these dogs' growl pairs. Within the same dog, the lower-pitch
 growl was chosen as larger at dog level (0.552, Holm p = 0.025), and the lower-dF growl was chosen
-less only when it had the higher pitch. Exploratory: it was chosen least when it was also the shorter
-growl, so pitch and length, not pitch alone, line up against dF. For the paper's "deception" reading this means: the third
+in 0.405 of trials at dog level when it had the higher pitch and 0.530 when it had the lower pitch.
+In the exploratory split its share was lowest when it was higher in pitch and shorter. For the paper's "deception" reading this means: the third
 link, that within-dog dF changes move listeners' size judgements, is not shown in either direction
 with dogs as units. Nothing here is about a dog's real size, intent or meaning; the outcome is a
 human size judgement.
@@ -414,8 +416,9 @@ listeners and dogs (Holm-corrected, planned); it is not a replication.
   stratification, not a manipulation. Only resynthesized growls with pitch and length fixed can
   separate them.
 - The 56 dogs are not a random sample of dogs. The 16 strangers of 2016 were not used as a unit.
-- The sign-flip test assumes each dog's share is symmetric around 0.5 under the null. The bootstrap
-  does not need that and agrees.
+- The sign-flip test assumes the joint null distribution is unchanged by independent sign
+  reversals by dog. Listeners judging several dogs could violate that assumption. The two-way
+  bootstrap also leaves the primary result inconclusive.
 - The outcome is the final click (`chosen_side`); `first_chosen_side` was not used.
 - The dose test changed from within-dog tertiles to a between-dog rank correlation before scoring,
   because only 2 dogs had answers in both extreme tertiles. Between dogs, the gap is confounded with

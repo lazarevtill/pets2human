@@ -1,0 +1,254 @@
+{
+ "cells_compared": 2240,
+ "cells_mismatched": 0,
+ "rows": [
+  140,
+  140
+ ],
+ "eligible_new_rule": 139,
+ "eligible_t50_rule": 139,
+ "eligible_sets_equal": true,
+ "features_present_on_dropped_row": {
+  "average_dur_wh": 1,
+  "mean_pitch_vr": 0,
+  "std_deviation_vr": 0,
+  "jitter_local": 0,
+  "shimmer_local": 0,
+  "mean_harmonics_to_noise": 0,
+  "entropy_mean": 0,
+  "prop_wh_nlp": 1,
+  "nbr_wh": 1,
+  "dur_wh": 1,
+  "lat_first_wh": 0,
+  "mean_intensity_dB": 0
+ },
+ "eligible_rows_same_values_and_order": true,
+ "normalized_max_abs_diff": {
+  "acoustic": 0.0,
+  "behaviour": 0.0,
+  "with_intensity": 0.0,
+  "after_behaviour": 0.0,
+  "additive": 5.329070518200751e-15
+ },
+ "identical_acoustic_vectors": 0,
+ "equal_values_within_puppy": {
+  "average_dur_wh": 0,
+  "mean_pitch_vr": 0,
+  "std_deviation_vr": 0,
+  "jitter_local": 0,
+  "shimmer_local": 0,
+  "mean_harmonics_to_noise": 0,
+  "entropy_mean": 0,
+  "prop_wh_nlp": 1
+ },
+ "equal_values_between_puppies": {
+  "average_dur_wh": 1,
+  "mean_pitch_vr": 0,
+  "std_deviation_vr": 0,
+  "jitter_local": 9,
+  "shimmer_local": 2,
+  "mean_harmonics_to_noise": 1,
+  "entropy_mean": 0,
+  "prop_wh_nlp": 2
+ },
+ "pr82_condition_pair_comparisons": {
+  "CONTROL-HARNESS": 595,
+  "CONTROL-PHEROMONE": 595,
+  "CONTROL-BOTH": 561,
+  "HARNESS-PHEROMONE": 595,
+  "HARNESS-BOTH": 561,
+  "PHEROMONE-BOTH": 561
+ },
+ "pr82_pairs_match": true,
+ "pr82_puppies_by_day_gap": {
+  "CONTROL-HARNESS": [
+   18,
+   11,
+   6
+  ],
+  "CONTROL-PHEROMONE": [
+   19,
+   10,
+   6
+  ],
+  "CONTROL-BOTH": [
+   12,
+   14,
+   8
+  ],
+  "HARNESS-PHEROMONE": [
+   15,
+   14,
+   6
+  ],
+  "HARNESS-BOTH": [
+   20,
+   10,
+   4
+  ],
+  "PHEROMONE-BOTH": [
+   20,
+   10,
+   4
+  ]
+ },
+ "pr82_gaps_match": true,
+ "V1_pooled_sd_exploratory": {
+  "acc": 0.8734015345268542,
+  "ci95": [
+   0.8235785658753343,
+   0.9161457825073382
+  ],
+  "p": 0.000999000999000999,
+  "share_of_pooled_variance": {
+   "average_dur_wh": 0.0,
+   "mean_pitch_vr": 0.8142,
+   "std_deviation_vr": 0.1753,
+   "jitter_local": 0.0,
+   "shimmer_local": 0.0001,
+   "mean_harmonics_to_noise": 0.0002,
+   "entropy_mean": 0.0,
+   "prop_wh_nlp": 0.0102
+  }
+ },
+ "against_t50_json": {
+  "primary": {
+   "t50": 0.9676,
+   "new": 0.9676,
+   "t50_ci": [
+    0.9417,
+    0.9871
+   ],
+   "new_ci": [
+    0.9416,
+    0.9865
+   ],
+   "comparisons_equal": true,
+   "abs_diff": 0.0,
+   "max_ci_bound_diff": 0.0006
+  },
+  "C1": {
+   "t50": 0.7737,
+   "new": 0.7737,
+   "t50_ci": [
+    0.6916,
+    0.8456
+   ],
+   "new_ci": [
+    0.696,
+    0.8442
+   ],
+   "comparisons_equal": true,
+   "abs_diff": 0.0,
+   "max_ci_bound_diff": 0.0044
+  },
+  "C2": {
+   "t50": 0.9348,
+   "new": 0.9348,
+   "t50_ci": [
+    0.8971,
+    0.9671
+   ],
+   "new_ci": [
+    0.8958,
+    0.965
+   ],
+   "comparisons_equal": true,
+   "abs_diff": 0.0,
+   "max_ci_bound_diff": 0.0021
+  },
+  "R1": {
+   "t50": 0.9727,
+   "new": 0.9727,
+   "t50_ci": [
+    0.9474,
+    0.9898
+   ],
+   "new_ci": [
+    0.9467,
+    0.9892
+   ],
+   "comparisons_equal": true,
+   "abs_diff": 0.0,
+   "max_ci_bound_diff": 0.0007
+  },
+  "R2": {
+   "t50": 0.9842,
+   "new": 0.9842,
+   "t50_ci": [
+    0.9697,
+    0.9956
+   ],
+   "new_ci": [
+    0.9693,
+    0.9952
+   ],
+   "comparisons_equal": true,
+   "abs_diff": 0.0,
+   "max_ci_bound_diff": 0.0004
+  },
+  "S2": {
+   "t50": 0.9373,
+   "new": 0.9373,
+   "t50_ci": [
+    0.861,
+    0.9845
+   ],
+   "new_ci": [
+    0.8666,
+    0.9845
+   ],
+   "comparisons_equal": true,
+   "abs_diff": 0.0,
+   "max_ci_bound_diff": 0.0056
+  },
+  "S3": {
+   "t50": 0.9732,
+   "new": 0.9732,
+   "t50_ci": [
+    0.9493,
+    0.9914
+   ],
+   "new_ci": [
+    0.9483,
+    0.9902
+   ],
+   "comparisons_equal": true,
+   "abs_diff": 0.0,
+   "max_ci_bound_diff": 0.0012
+  },
+  "S1_top1": {
+   "t50": 0.4604,
+   "new": 0.4604,
+   "abs_diff": 0.0
+  },
+  "C1_difference": {
+   "t50": 0.1939,
+   "new": 0.1939,
+   "t50_ci": [
+    0.1213,
+    0.2709
+   ],
+   "new_ci": [
+    0.1233,
+    0.2689
+   ],
+   "abs_diff": 0.0,
+   "max_ci_bound_diff": 0.002
+  },
+  "per_fold": {
+   "t50": [
+    0.9376,
+    0.9798,
+    0.9815,
+    0.9697
+   ],
+   "new": [
+    0.9376,
+    0.9798,
+    0.9815,
+    0.9697
+   ]
+  }
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "dogs": 32,
+ "release_files_between_R_clips_median_per_dog": {
+  "min": 15.0,
+  "median": 37.0,
+  "max": 400.0
+ },
+ "acc_R_leave_one_out": 0.9056,
+ "acc_R_leave_one_out_ci95": [
+  0.8712,
+  0.9356
+ ],
+ "acc_N": 0.8755,
+ "acc_N_ci95": [
+  0.8178,
+  0.9204
+ ],
+ "acc_F": 0.8617,
+ "acc_F_ci95": [
+  0.8137,
+  0.9015
+ ],
+ "ratio_N_over_R": 0.9257,
+ "ratio_N_over_R_ci95": [
+  0.8103,
+  1.0198
+ ],
+ "ratio_F_over_R": 0.8916,
+ "ratio_F_over_R_ci95": [
+  0.8081,
+  0.9663
+ ],
+ "same_breed_pairs": {
+  "pairs": 126,
+  "acc_R_leave_one_out": [
+   0.868,
+   [
+    0.8168,
+    0.9152
+   ]
+  ],
+  "acc_N": [
+   0.8024,
+   [
+    0.7039,
+    0.8877
+   ]
+  ],
+  "acc_F": [
+   0.8052,
+   [
+    0.7253,
+    0.8757
+   ]
+  ],
+  "ratio_F_over_N": [
+   1.0092,
+   [
+    0.8337,
+    1.3062
+   ]
+  ]
+ }
+}

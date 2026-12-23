@@ -1,0 +1,299 @@
+{
+ "plan": "research/runs/2026-12-23-t9-inat-dog-background.md",
+ "seed": 20261223,
+ "admitted": {
+  "files": 427,
+  "exact_duplicates_dropped": 9,
+  "undecodable": 4,
+  "near_copies_dropped": 0,
+  "scored_observer_recordings": 186,
+  "metric_recordings": 228
+ },
+ "background_seconds_per_scored_recording_p10_p50_p90": [
+  0.0,
+  0.695,
+  6.235
+ ],
+ "metric_recordings": {
+  "background": 59,
+  "vocal": 123
+ },
+ "background_arm": {
+  "recordings": 52,
+  "blocks": 43,
+  "observers": 11
+ },
+ "primary_background": {
+  "estimable": true,
+  "observers": 11,
+  "observer_pairs": 55,
+  "matches": 3102,
+  "estimate": 0.8309,
+  "p": 0.0001,
+  "ci95": [
+   0.7019,
+   0.9542
+  ]
+ },
+ "verdict": "supported within scope",
+ "checks": {
+  "discordant_dates": {
+   "estimable": true,
+   "observers": 10,
+   "observer_pairs": 25,
+   "matches": 681,
+   "estimate": 0.8351,
+   "p": 0.0002,
+   "ci95": [
+    0.6494,
+    1.0
+   ]
+  },
+  "same_format": {
+   "estimable": true,
+   "observers": 4,
+   "observer_pairs": 6,
+   "matches": 82,
+   "estimate": 0.9222,
+   "p": 0.0025,
+   "ci95": [
+    0.6667,
+    1.0
+   ]
+  },
+  "vocal_vs_background_same_blocks": {
+   "background": {
+    "estimable": true,
+    "observers": 7,
+    "observer_pairs": 21,
+    "matches": 405,
+    "estimate": 0.8638,
+    "p": 0.0004,
+    "ci95": [
+     0.7059,
+     0.9882
+    ]
+   },
+   "vocal": {
+    "estimable": true,
+    "observers": 7,
+    "observer_pairs": 21,
+    "matches": 405,
+    "estimate": 0.6745,
+    "p": 0.0735,
+    "ci95": [
+     0.4012,
+     0.92
+    ]
+   },
+   "vocal_minus_background": {
+    "estimate": -0.1893,
+    "ci95": [
+     -0.5046,
+     0.0353
+    ]
+   }
+  },
+  "cosine_auc": {
+   "observers": 11,
+   "estimate": 0.7651,
+   "ci95_approximate": [
+    0.6428,
+    0.8805
+   ]
+  },
+  "stricter_gate_same_blocks": {
+   "recorders": 7,
+   "blocks": 24,
+   "background": {
+    "estimable": true,
+    "observers": 7,
+    "observer_pairs": 21,
+    "matches": 469,
+    "estimate": 0.8118,
+    "p": 0.001,
+    "ci95": [
+     0.6218,
+     0.9905
+    ]
+   },
+   "thinned": {
+    "estimable": true,
+    "observers": 7,
+    "observer_pairs": 21,
+    "matches": 469,
+    "estimate": 0.8311,
+    "p": 0.0006,
+    "ci95": [
+     0.6097,
+     1.0
+    ]
+   },
+   "strict": {
+    "estimable": true,
+    "observers": 7,
+    "observer_pairs": 21,
+    "matches": 469,
+    "estimate": 0.8057,
+    "p": 0.0017,
+    "ci95": [
+     0.5732,
+     0.9877
+    ]
+   },
+   "strict_minus_thinned": {
+    "estimate": -0.0253,
+    "ci95": [
+     -0.0588,
+     0.0
+    ]
+   },
+   "strict_minus_background": {
+    "estimate": -0.006,
+    "ci95": [
+     -0.1111,
+     0.1543
+    ]
+   }
+  }
+ },
+ "date_gap_days_of_date_pairs_p10_p50_p90": [
+  14.8,
+  299.0,
+  1037.0
+ ],
+ "formats_of_scored_recordings": [
+  [
+   "aac 44100",
+   18
+  ],
+  [
+   "mp3float 48000",
+   9
+  ],
+  [
+   "aac 48000",
+   7
+  ],
+  [
+   "aac 8000",
+   7
+  ],
+  [
+   "pcm_f32le 44100",
+   5
+  ],
+  [
+   "pcm_s24le 48000",
+   2
+  ],
+  [
+   "pcm_s16le 44100",
+   2
+  ],
+  [
+   "mp3float 44100",
+   1
+  ],
+  [
+   "pcm_s16le 192000",
+   1
+  ]
+ ],
+ "observers_with_mixed_formats": 4,
+ "named_secondary_checks_explore": {
+  "E1_no_near_copy_drop": {
+   "background_arm": {
+    "recordings": 52,
+    "blocks": 43,
+    "observers": 11
+   },
+   "primary_background": {
+    "estimable": true,
+    "observers": 11,
+    "observer_pairs": 55,
+    "matches": 3102,
+    "estimate": 0.8309,
+    "p": 0.0001,
+    "ci95": [
+     0.7019,
+     0.9542
+    ]
+   }
+  },
+  "E2_both_gaps_at_least_30_days": {
+   "estimable": true,
+   "observers": 9,
+   "observer_pairs": 36,
+   "matches": 2213,
+   "estimate": 0.7851,
+   "p": 0.0004,
+   "ci95": [
+    0.6358,
+    0.9366
+   ]
+  },
+  "E2_both_gaps_at_least_180_days": {
+   "estimable": true,
+   "observers": 8,
+   "observer_pairs": 28,
+   "matches": 1090,
+   "estimate": 0.7853,
+   "p": 0.0037,
+   "ci95": [
+    0.6296,
+    0.931
+   ]
+  },
+  "E3_nearest_block_same_observer": {
+   "observers": 11,
+   "estimate": 0.4056,
+   "chance": 0.0693,
+   "ci95": [
+    0.1919,
+    0.6303
+   ]
+  },
+  "self_check_primary_by_loops": {
+   "observers": 11,
+   "observer_pairs": 55,
+   "estimate": 0.8309
+  }
+ },
+ "exploratory_after_scoring": {
+  "X1_leave_one_recorder_out": {
+   "recorders": 11,
+   "min": 0.8007,
+   "max": 0.8738
+  },
+  "X2_format_stratified_null": {
+   "strata": 9,
+   "blocks_alone_in_their_stratum": 2,
+   "strata_with_one_recorder": 5,
+   "blocks_in_one_recorder_strata": 13,
+   "estimable": true,
+   "observers": 11,
+   "observer_pairs": 55,
+   "matches": 3102,
+   "estimate": 0.8309,
+   "p": 0.0036,
+   "ci95": [
+    0.7013,
+    0.9531
+   ]
+  },
+  "X3_format_alone": {
+   "estimable": true,
+   "observers": 11,
+   "observer_pairs": 55,
+   "matches": 3102,
+   "estimate": 0.9008,
+   "p": 0.0001,
+   "ci95": [
+    0.783,
+    0.9792
+   ]
+  }
+ },
+ "harness_commit": "7a19ab5"
+}

@@ -1,0 +1,296 @@
+{
+ "run": "2026-12-23-c01-handles-gap-reimpl",
+ "seed": 20261221,
+ "permutations": 20000,
+ "inputs": {
+  "dataset_md5": "b5fa911bcd6514e39dfef6876f747df4",
+  "extras_md5": "7663bb5e1de2c808beeb202a52dc99ab",
+  "clips_in_archive": 440,
+  "admitted_clip_digest": "8d09b86500783ad7e7f59b2acd0c56bcf83228460dabbfcc3dfe3ae4405d717d",
+  "recording_digest": "72ae47dbe5c61665a8595412730a078093cde7388b5e9e890fd13a9d2350ad01"
+ },
+ "admitted": {
+  "clips": 439,
+  "cats": 21,
+  "homes": 11,
+  "recordings": 30,
+  "recording_sessions": 25,
+  "session_code_4_clips": 5
+ },
+ "location": {
+  "located": 149,
+  "located_in_two_recordings": 0,
+  "searched_pairs_not_located": 140,
+  "max_r_not_located": 0.5319,
+  "min_r_located": 0.999984
+ },
+ "primary_setting": {
+  "counts": {
+   "recordings": 9,
+   "clips": 40,
+   "cats": 7,
+   "homes": 5,
+   "recordings_per_home": [
+    1,
+    1,
+    1,
+    3,
+    3
+   ],
+   "gap_pieces": 57,
+   "situations": {
+    "B": 1,
+    "F": 2,
+    "I": 6
+   }
+  },
+  "primary": {
+   "accuracy": 0.9847633744855967,
+   "p": 4.999750012499375e-05,
+   "null_mean": 0.4991118580246914,
+   "interval95": [
+    0.9382217107478016,
+    1.0
+   ],
+   "homes": 5
+  },
+  "same_home": {
+   "accuracy": 0.8625,
+   "p": 0.0012499375031248437,
+   "null_mean": 0.4987913541666667,
+   "homes": 2
+  },
+  "per_home": [
+   {
+    "home": 1,
+    "recordings": 1,
+    "clips": 2,
+    "gap_pieces": 5,
+    "different_home_accuracy": 1.0,
+    "same_home_accuracy": null
+   },
+   {
+    "home": 2,
+    "recordings": 1,
+    "clips": 3,
+    "gap_pieces": 3,
+    "different_home_accuracy": 0.9861111111111112,
+    "same_home_accuracy": null
+   },
+   {
+    "home": 3,
+    "recordings": 1,
+    "clips": 9,
+    "gap_pieces": 5,
+    "different_home_accuracy": 0.9768518518518519,
+    "same_home_accuracy": null
+   },
+   {
+    "home": 4,
+    "recordings": 3,
+    "clips": 11,
+    "gap_pieces": 31,
+    "different_home_accuracy": 0.9721965020576131,
+    "same_home_accuracy": 1.0
+   },
+   {
+    "home": 5,
+    "recordings": 3,
+    "clips": 15,
+    "gap_pieces": 13,
+    "different_home_accuracy": 0.9886574074074074,
+    "same_home_accuracy": 0.725
+   }
+  ],
+  "level_db": {
+   "estimate": 0.4463091212223545,
+   "interval95": [
+    -0.022154642527579815,
+    0.9147728849722888
+   ],
+   "per_home": [
+    0.22,
+    -0.07,
+    0.9,
+    0.55,
+    0.64
+   ]
+  }
+ },
+ "editor_rule_counts": {
+  "recordings": 2,
+  "clips": 7,
+  "cats": 1,
+  "homes": 1,
+  "recordings_per_home": [
+   2
+  ],
+  "gap_pieces": 7,
+  "situations": {
+   "I": 2
+  }
+ },
+ "copy_check": {
+  "all_located": {
+   "handles": 298,
+   "inside_recording": 287,
+   "above_r_0.999": 163
+  },
+  "eligible": {
+   "handles": 80,
+   "inside_recording": 79,
+   "above_r_0.999": 46
+  }
+ },
+ "margin_0.25s": {
+  "counts": {
+   "recordings": 11,
+   "clips": 52,
+   "cats": 7,
+   "homes": 5,
+   "recordings_per_home": [
+    1,
+    1,
+    3,
+    3,
+    3
+   ],
+   "gap_pieces": 99,
+   "situations": {
+    "B": 1,
+    "F": 2,
+    "I": 8
+   }
+  },
+  "primary": {
+   "accuracy": 0.9837037037037037,
+   "p": 4.999750012499375e-05,
+   "null_mean": 0.4998259113425926,
+   "interval95": [
+    0.9262155262335067,
+    1.0
+   ],
+   "homes": 5
+  },
+  "same_home": {
+   "accuracy": 0.8608024691358024,
+   "p": 0.0006499675016249188,
+   "null_mean": 0.5003023456790124,
+   "homes": 3
+  }
+ },
+ "without_level": {
+  "counts": {
+   "recordings": 9,
+   "clips": 40,
+   "cats": 7,
+   "homes": 5,
+   "recordings_per_home": [
+    1,
+    1,
+    1,
+    3,
+    3
+   ],
+   "gap_pieces": 57,
+   "situations": {
+    "B": 1,
+    "F": 2,
+    "I": 6
+   }
+  },
+  "primary": {
+   "accuracy": 0.9630967078189301,
+   "p": 4.999750012499375e-05,
+   "null_mean": 0.499394941872428,
+   "interval95": [
+    0.8602083196378448,
+    1.0
+   ],
+   "homes": 5
+  },
+  "same_home": {
+   "accuracy": 0.8625,
+   "p": 0.0012999350032498376,
+   "null_mean": 0.49880850694444445,
+   "homes": 2
+  }
+ },
+ "spectrum_div_256": {
+  "counts": {
+   "recordings": 9,
+   "clips": 40,
+   "cats": 7,
+   "homes": 5,
+   "recordings_per_home": [
+    1,
+    1,
+    1,
+    3,
+    3
+   ],
+   "gap_pieces": 57,
+   "situations": {
+    "B": 1,
+    "F": 2,
+    "I": 6
+   }
+  },
+  "primary": {
+   "accuracy": 0.9872119341563786,
+   "p": 4.999750012499375e-05,
+   "null_mean": 0.4990101087962963,
+   "interval95": [
+    0.9474634699119061,
+    1.0
+   ],
+   "homes": 5
+  },
+  "same_home": {
+   "accuracy": 0.8555555555555556,
+   "p": 0.0014499275036248187,
+   "null_mean": 0.4988859375,
+   "homes": 2
+  }
+ },
+ "int_scale_loudness": {
+  "counts": {
+   "recordings": 9,
+   "clips": 40,
+   "cats": 7,
+   "homes": 5,
+   "recordings_per_home": [
+    1,
+    1,
+    1,
+    3,
+    3
+   ],
+   "gap_pieces": 57,
+   "situations": {
+    "B": 1,
+    "F": 2,
+    "I": 6
+   }
+  },
+  "primary": {
+   "accuracy": 0.9847633744855967,
+   "p": 4.999750012499375e-05,
+   "null_mean": 0.4991118580246914,
+   "interval95": [
+    0.9382217107478016,
+    1.0
+   ],
+   "homes": 5
+  },
+  "same_home": {
+   "accuracy": 0.8625,
+   "p": 0.0012499375031248437,
+   "null_mean": 0.4987913541666667,
+   "homes": 2
+  }
+ },
+ "verdict": "reproduced",
+ "difference_from_35": -0.00023662551440328805,
+ "numerically_different": false
+}
