@@ -1,0 +1,209 @@
+{
+ "source": "Pongracz et al. 2024, ESM 1, sheet acoust",
+ "sha256": "6c270d82459b2aa935a740821af03dc10fde0ed2c48e4087251c124ddf914585",
+ "growls": 215,
+ "dogs": 56,
+ "growls_per_dog": {
+  "3": 9,
+  "4": 47
+ },
+ "dogs_per_test_group": {
+  "f": 18,
+  "g": 23,
+  "m": 15
+ },
+ "printed_check": {
+  "pitchm": {
+   "printed": [
+    122.26,
+    46.39
+   ],
+   "observed_mean_sd1_sd0": [
+    122.258,
+    46.395,
+    46.287
+   ],
+   "ok": true
+  },
+  "dF": {
+   "printed": [
+    1113.5,
+    325.33
+   ],
+   "observed_mean_sd1_sd0": [
+    1113.5,
+    325.325,
+    324.568
+   ],
+   "ok": true
+  },
+  "cl": {
+   "printed": [
+    1.45,
+    1.23
+   ],
+   "observed_mean_sd1_sd0": [
+    1.454,
+    1.232,
+    1.229
+   ],
+   "ok": true
+  },
+  "w": {
+   "printed": [
+    18.04,
+    9.16
+   ],
+   "observed_mean_sd1_sd0": [
+    18.038,
+    9.204,
+    9.122
+   ],
+   "ok": true
+  }
+ },
+ "acoustic_triples_shared_by_two_dogs": 0,
+ "seed": 20261222,
+ "n_boot": 2000,
+ "n_perm": 2000,
+ "arms": {
+  "dF": {
+   "features": [
+    "dF"
+   ],
+   "alpha": 0.0,
+   "r2": 0.2992,
+   "rho": 0.4893,
+   "r2_kg": 0.2008,
+   "r2_ci95": [
+    0.038,
+    0.5376
+   ],
+   "rho_ci95": [
+    0.1402,
+    0.673
+   ],
+   "r2_kg_ci95": [
+    -0.007,
+    0.4209
+   ],
+   "p_perm_r2": 0.0005
+  },
+  "pitch": {
+   "features": [
+    "pitchm"
+   ],
+   "alpha": 0.0,
+   "r2": 0.2876,
+   "rho": 0.427,
+   "r2_kg": 0.1948,
+   "r2_ci95": [
+    0.0559,
+    0.487
+   ],
+   "rho_ci95": [
+    0.0515,
+    0.6115
+   ],
+   "r2_kg_ci95": [
+    0.0094,
+    0.38
+   ],
+   "p_perm_r2": 0.0005,
+   "dF_minus_this_r2": 0.0116,
+   "dF_minus_this_r2_ci95": [
+    -0.2296,
+    0.2407
+   ]
+  },
+  "length": {
+   "features": [
+    "cl"
+   ],
+   "alpha": 0.0,
+   "r2": -0.0599,
+   "rho": -0.979,
+   "r2_kg": -0.1083,
+   "r2_ci95": [
+    -0.2866,
+    0.068
+   ],
+   "rho_ci95": [
+    -0.9421,
+    0.1298
+   ],
+   "r2_kg_ci95": [
+    -0.277,
+    0.0189
+   ],
+   "p_perm_r2": 0.90905,
+   "dF_minus_this_r2": 0.3591,
+   "dF_minus_this_r2_ci95": [
+    0.0696,
+    0.6965
+   ]
+  },
+  "ridge_all": {
+   "features": [
+    "dF",
+    "pitchm",
+    "cl"
+   ],
+   "alpha": 1.0,
+   "r2": 0.3454,
+   "rho": 0.5439,
+   "r2_kg": 0.2752,
+   "r2_ci95": [
+    0.0158,
+    0.5738
+   ],
+   "rho_ci95": [
+    0.1701,
+    0.691
+   ],
+   "r2_kg_ci95": [
+    0.0275,
+    0.4479
+   ],
+   "p_perm_r2": 0.0005,
+   "dF_minus_this_r2": -0.0462,
+   "dF_minus_this_r2_ci95": [
+    -0.2184,
+    0.1528
+   ]
+  }
+ },
+ "slope_log_weight_per_100Hz_dF": {
+  "estimate": -0.1032,
+  "ci95": [
+   -0.1449,
+   -0.0655
+  ]
+ },
+ "control2_within_group_p": 0.0005,
+ "control3_single_growl_r2": 0.25,
+ "control4_one_test": {
+  "test1": {
+   "r2": 0.2223,
+   "rho": 0.4313,
+   "p_perm_r2": 0.0005
+  },
+  "test2": {
+   "r2": 0.2854,
+   "rho": 0.4549,
+   "p_perm_r2": 0.0005
+  }
+ },
+ "control5_drop_one_dog_r2": [
+  0.2364,
+  0.3527
+ ],
+ "decision": {
+  "verdict": "supported within scope",
+  "direction": "agrees with the classic cue",
+  "rivals": {
+   "pitch": "not separated",
+   "length": "dF better"
+  }
+ }
+}
