@@ -1,10 +1,10 @@
 # Run: is a dog's panting easier to find in the recording that the composite videos carry, and is that recording worn by the dog?
 
-**Short answer: we could not show that this recording was made on the dog, so the pant question stays open.** Only 3 of the 8 dogs could be used, and 6 were needed. In those
-3, human voices gained more from the room microphone to the video than the dog's voice did (W = −4.0 dB). A microphone on the dog should do the opposite. Three dogs are
-too few to say where the microphone was. As planned, the pant comparison was not run.
+**Short answer: blocked at step 1. Too few dogs could be used to tell if this recording was made on the dog, so the pant question stays open.** Only 3 of the 8 dogs could be used, and 6 were needed. In those
+3, human voices gained more from the room microphone to the video than the dog's voice did (W = −4.0 dB). That is not the direction the plan asked for, but three dogs
+are too few to conclude anything about where the microphone was. As planned, the pant comparison was not run.
 
-- Status: **step 1 not passed: not shown to be worn by the dog; step 2 not computed.** Plan `29ee297`, scored once at `c38522b`. Independent check pending
+- Status: **blocked at step 1 (3 usable dogs, 6 needed). Under the frozen rule: not shown to be worn by the dog; step 2 not computed.** Plan `29ee297`, scored once at `c38522b`. Independent check pending
 - Species and scope: dogs; S02 only; young dogs playing with their caregiver in one laboratory. Observable sounds only
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.6) wrote this plan and did the sound-only
   search below. A second Claude agent will be analyst, a third the checker
@@ -153,13 +153,13 @@ dog should do better than the room, unless its own rubbing noise fills the gaps.
 
 ### Limits
 
-- This says where the sound was *not shown* to come from. It does not say where the microphone was.
+- Nothing here says where the microphone was.
 - One laboratory, young dogs, play. Three of the 8 dogs have fewer than 5 voiced sounds. The video sound is compressed (AAC). Its pictures were not watched.
 - The exploratory numbers come from a script that is not in the repository.
 
 **One next test: arrival time.** A dog's own sound reaches a microphone on the dog first. So, against the room microphone, it should arrive earlier in the video sound than the caregiver's
 voice does. For a microphone on the caregiver, the order flips. This does not depend on loudness, automatic gain or compression, and pants could count as dog sounds, which all 8 dogs have.
-It must first be shown that the delay can be measured between these two recordings.
+Before any matched sound is measured, its plan must count the usable sounds of each dog and fix checks for clock drift, alignment error and whether the delay can be measured at all.
 
 ### Reproduce
 
@@ -181,6 +181,8 @@ and conversion before this script existed. A fresh `fetch` of one video gave an 
 
 S02: Laura V. Cuaya, Paula Pérez-Fraga, Raúl Hernández-Pérez, Louisa Pillwax, Ines Waldecker, Csenge Reisinger, Tamás Faragó, Sasha Winkler, Ludwig Huber and Claus Lamm, *Dog play pant*,
 [Zenodo 23806945](https://doi.org/10.5281/zenodo.23806945), with the [data paper](https://doi.org/10.1038/s41597-026-09095-x), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The readme reports the caregivers' explicit consent to
+"public sharing and reuse of identifiable audio and video recordings and associated annotations", which covers the composite videos and their sound.
 **Used:** files 03, 04 (SecondLayer), 05 and 07, and from file 02 the 17 `M1` files and the sound of the 17 composite videos, checked by CRC-32. **Changes:** sound aligned, band-passed and
 reduced to levels and the totals above. **Published:** code and totals only. The videos are deleted. The sound is kept privately until the independent check, then deleted.
 
