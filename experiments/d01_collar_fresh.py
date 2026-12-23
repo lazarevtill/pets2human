@@ -12,6 +12,7 @@ import argparse
 import csv
 import io
 import json
+import socket
 import sys
 import zipfile
 from collections import defaultdict
@@ -42,6 +43,7 @@ def ordered_dogs(rows):
 
 
 def fetch(inputs, out):
+    socket.setdefaulttimeout(60)  # a stalled range request otherwise hangs forever
     order = ordered_dogs(cm.read_rows(inputs))
     found = cm.collar_members(zipfile.ZipFile(cm.Remote()).infolist())
     out.mkdir(exist_ok=True)
