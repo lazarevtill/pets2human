@@ -213,6 +213,31 @@ class CatMeowReplyExplore(unittest.TestCase):
         self.assertEqual(sum(x2["sound_yes_picture_yes_no"] + x2["sound_no_picture_yes_no"]), 8)
         self.assertEqual(out["X3_picture_type_within_cat"]["cats"], 8)
 
+    def test_within_home_null_matches_brute_force(self):
+        from experiments import cat_meow_reply_explore_homes as h
+        cats = {("1", "a"): (1, 1), ("2", "a"): (0, 1), ("3", "a"): (1, 0), ("4", "b"): (1, 1), ("5", "b"): (0, 0)}
+        per_cat = {k: {"sound": s, "picture": p} for k, (s, p) in cats.items()}
+        dist, _ = h.within_home_null(per_cat)
+        counts = {}
+        a, b = [cats[k] for k in cats if k[1] == "a"], [cats[k] for k in cats if k[1] == "b"]
+        for pa in itertools.permutations(a):
+            for pb in itertools.permutations(b):
+                t = sum(s and p for (s, _), (_, p) in zip(pa + pb, a + b))
+                counts[t] = counts.get(t, 0) + 1
+        total = sum(counts.values())
+        for t, c in counts.items():
+            self.assertAlmostEqual(dist[t], c / total)
+        self.assertAlmostEqual(dist.sum(), 1.0)
+
+    def test_home_level_x2_runs_on_synthetic_tables(self):
+        from experiments import cat_meow_reply_explore_homes as h
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(h.m.SHA256, {k: None for k in h.m.SHA256}):
+            write_tables(tmp, dict.fromkeys(m.TYPES, 0.5), cats=8, homes=4)
+            out = h.main(tmp)["X4_X2_with_homes"]
+        self.assertEqual(out["homes"], 4)
+        self.assertEqual(sum(out["homes_sound_yes_picture_yes_no"] + out["homes_sound_no_picture_yes_no"]), 4)
+        self.assertLessEqual(out["within_home_permutation_p_two_sided"], 1.0)
+
 
 if __name__ == "__main__":
     unittest.main()

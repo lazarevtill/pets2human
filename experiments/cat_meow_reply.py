@@ -293,7 +293,7 @@ def main(data_dir):
                       "cats_per_recording_range": [int(min(np.sum(versions == v) for v in set(versions.ravel()))),
                                                    int(max(np.sum(versions == v) for v in set(versions.ravel())))],
                       "meowing_cats": meowing_cats, "auditory_trials_with_meow": int(meow.sum()),
-                      # cells of one cat are pooled so no single cat's outcome is shown
+                      # 3 and 4 pooled; with the meow-trial total the split is still derivable, but no cat is named
                       "cats_by_number_of_meow_trials_0_1_2_3plus": (np.bincount(meow.sum(1), minlength=5)[:4]
                                                                     + [0, 0, 0, int((meow.sum(1) == 4).sum())]).tolist()},
            "stop_rule_met": stopped}

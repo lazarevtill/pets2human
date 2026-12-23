@@ -2,13 +2,18 @@
 
 - Status: **inconclusive** for the primary under the frozen rule, as forecast. The test detected no difference by call
   type (5, 4, 5 and 5 of 24 cats; exact p = 1.0), but the interval of the valence difference (−0.225 to +0.140)
-  is too wide to rule out 0.15. Raw trial matches await replay. Plan frozen in `afbea17`,
-  amendment 1 in `f7436fa` before any statistic, scorer `01dbf8a`, scored once. [Results](#results--2026-12-23)
+  is too wide to rule out 0.15. The test had little power, so a call-dependent reply is not excluded. Plan frozen
+  in `afbea17`, amendment 1 in `f7436fa` before any statistic, scorer `01dbf8a`, scored once. The corrected raw
+  trial matching (`d99d6f6`) was replayed by the track owner and gives the same output byte for byte.
+  [Independent check](https://github.com/lazarevtill/pets2human/pull/106#issuecomment-8005699423): numbers
+  reproduced, three wording fixes. [Changes after independent check](#changes-after-independent-check--2026-12-23).
+  [Results](#results--2026-12-23)
 - Species and scope: cats as listeners. One published playback study in 13 homes (S79), reanalysed from its
   public trial tables. This project plays no sounds to animals and opens no audio or video. No model is fitted
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.5) acts as
   track owner, data steward, analyst and first self-checker. Roles overlap. A separate agent checked the earlier scorer
-  at `7943a85`. The revised raw matching still needs verification.
+  at `7943a85` ([check](https://github.com/lazarevtill/pets2human/pull/106#issuecomment-8005699423)). The track owner
+  replayed the revised raw matching (`d99d6f6`) with identical output; a separate replay of it is still open.
 - Repository commit, runtime version, date, command: branch from `781ac5b`. Date 2026-12-23. Python 3.13 with
   numpy 2.4.6 and scipy 1.17.1. Command, fixed now:
   `python -I experiments/cat_meow_reply.py DATA_DIR > research/runs/2026-12-23-b01-cat-meow-reply.json`
@@ -52,17 +57,22 @@
 - Control outcome and plausible remaining confounds: the sound-minus-picture interval includes zero.
   All tests omitting one home or recording remained nonsignificant. These checks
   did not recompute the bootstrap interval. The exploratory picture comparison was inconclusive.
-  Overlap between modalities may reflect a shared home or session. See [Controls](#secondary-questions-and-controls)
+  Cats that meowed in one modality mostly meowed in the other, but cats of a home mostly share that status,
+  so this overlap cannot separate a cat habit from a home or session effect (X2, X4). See [Controls](#secondary-questions-and-controls)
   and [Results](#results--2026-12-23)
 - Reproduction artifacts (public, payload-free): [scored output](2026-12-23-b01-cat-meow-reply.json) (SHA-256
   `b29e6d48838d834591e106eae520f5195342fabae28a167d0d3d7e39b0c9ddb1`) and
   [exploratory output](2026-12-23-b01-cat-meow-reply-exploratory.json) (SHA-256
-  `de6acb2d3325cba9e8a454da2bff82ed28c39d74e1c77fc953f7ba0b6376446b`). Code: `experiments/cat_meow_reply.py`,
-  `experiments/cat_meow_reply_check.py`, `experiments/cat_meow_reply_explore.py`; tests:
+  `de6acb2d3325cba9e8a454da2bff82ed28c39d74e1c77fc953f7ba0b6376446b`), and, after the independent check,
+  [exploratory homes output](2026-12-23-b01-cat-meow-reply-exploratory-homes.json) (SHA-256
+  `90c6f201d8c454a5d04b1e335c6464b3445eb906119d4aa9f6b62e7e7299d93a`). Code: `experiments/cat_meow_reply.py`,
+  `experiments/cat_meow_reply_check.py`, `experiments/cat_meow_reply_explore.py`,
+  `experiments/cat_meow_reply_explore_homes.py`; tests:
   `tests/test_cat_meow_reply.py` (synthetic data only)
-- The trial tables record whether a meow occurred in 120 seconds. The comparison is inconclusive.
-  Timing, direction and intended recipient are unknown. Checks that require matching raw trials
-  to recordings await a replay of the corrected matching rule.
+- The trial tables record whether a meow occurred in 120 seconds. There was no sign that call type changed
+  meowing. The test had little power, so a call-dependent reply is not excluded: the comparison is inconclusive.
+  Timing, direction and intended recipient are unknown. The raw-trial checks were replayed with the corrected
+  matching rule and did not change.
 - One next discriminating test: [below](#results--2026-12-23)
 
 ## Plan
@@ -251,6 +261,40 @@ for this check. The primary uses processed observations. Its original counts of 
 a contrast of −1/48. With 19 positives across four equally sized groups this is the most even split
 possible, so the exact upper-tail p-value for spread is 1.
 
+### Changes after independent check · 2026-12-23
+
+A separate checker agent replayed `7943a85`
+([comment](https://github.com/lazarevtill/pets2human/pull/106#issuecomment-8005699423)). Both JSON files matched
+byte for byte, and its own pandas code gave the same counts, p-values, Δ and intervals. It found no process or
+rights problem and asked for three wording fixes. The frozen plan, amendment 1 and every published number of the
+original run are unchanged. The maintainer made first wording fixes in `d99d6f6` and `8172151`. The track owner
+then completed them and added X4:
+
+1. **Overclaim removed.** Earlier text said meowing looked like "a habit of the cat or the session ... not a reply
+   to the call". The frozen rule gives inconclusive, not a null. The checker simulated each cat's meow total fixed,
+   with meows twice as likely in trill or purr trials; the frozen test reached p ≤ 0.05 in only about 16% of 200
+   runs. The record and PR now say: no sign that call type changed meowing; the test had little power, so a
+   call-dependent reply is not excluded.
+2. **X2 qualified for homes.** X2 (Fisher p = 0.013) treated cats as independent. New exploratory X4
+   (`experiments/cat_meow_reply_explore_homes.py`, decided after the check) repeats it with homes as units. Of 7
+   multi-cat homes, only 2 are mixed for sound meowing and 3 for picture meowing. With homes as units the table is
+   8 both, 0 sound only, 3 picture only, 2 neither: Fisher p = 0.13. An exact within-home permutation (sound status
+   shuffled among the cats of each home) gives 9 cats meowing in both against a null mean of 9.25, p = 1.0. So X2
+   cannot separate a cat habit from a home or session effect. These numbers match the checker's.
+3. **Pooling claim softened.** The scored output pools cats that meowed in 3 or 4 trials, but the bins
+   `[14, 4, 4, 2]` and the total of 19 still let a reader work out one cat with 3 and one with 4. X2 also has a
+   cell of one cat. The record and SOURCES.md no longer say that no single cat's outcome is shown. They say that
+   rare frequencies can be inferred from pooled totals and that no row or identifier is published. No output was
+   changed for this.
+
+**Replay of the corrected raw matching.** The maintainer's correction (`d99d6f6`) requires a unique match on
+subject, household, stimulus category, version, day and order before any raw comparison. I replayed that scorer on
+the same four local CSV files (digests checked). Its output is byte-identical to the archived scored JSON
+(`b29e6d48…c9ddb1`): every trial matched uniquely, none was unmatched, and the (b4), (d) and raw-presence
+numbers stand. The self-check and exploratory scripts also reproduced (`de6acb2d…76446b`). So the archived
+outputs remain the published result, and head reproduces them. This replay is by the track owner, not
+independent; a separate replay of the revised scorer is still open.
+
 ### Original result
 
 Scored once with code `01dbf8a` on the frozen plan and amendment 1. Runtime about one minute on a loaded machine.
@@ -296,7 +340,7 @@ heard a cat call than when they saw a silent photograph.
 - (b1) Purr-playback share minus the other sound trials: −0.083, one-sided exact p = 1.0.
 - (b2) Purr-playback trial minus the cat's picture trials: −0.063 (−0.121 to 0.000), one-sided p = 0.97.
 - The listener's purr was *rarest* in purr-playback trials. That is the opposite of what leakage predicts.
-- (b4) Original raw-code check, pending replay. The listener's `Hiss` and `Yowl` never appear in any sound trial. `Trill`
+- (b4) Raw-code check. Replayed with the corrected matching, same numbers. The listener's `Hiss` and `Yowl` never appear in any sound trial. `Trill`
   appears in 6 trials (3 hiss, 1 yowl, 2 trill, 0 purr), one-sided p = 0.48 for gathering in trill trials. So the
   coder did not mark played hisses or yowls as the cat's own, as far as these tables show.
 
@@ -306,7 +350,7 @@ is coded at position 5, outside the README's 1 to 4; it is pooled with position 
 position: 3 of 24, 4 of 24, 6 of 23, 6 of 25. By test day: 6 of 45, 12 of 47, 1 of 4. Of the cat-days with sound
 trials (48), 46 also had picture trials.
 
-**(d) Original raw comparison, pending replay.** In `data_auditory.csv`, `Meow` and `Purr` equal the raw counts in all 96 trials. They
+**(d) Raw comparison, replayed with the corrected matching, same numbers.** In `data_auditory.csv`, `Meow` and `Purr` equal the raw counts in all 96 trials. They
 are counts, not the 1-0 codes the README describes: 12 `Meow` and 5 `Purr` cells are above 1, up to 5 and 4. In
 `data_visual.csv` both columns are 1-0, and presence agrees with the raw file in all 96 trials (13 raw `Meow` and
 4 raw `Purr` counts above 1 were reduced to 1). Presence from the raw file gives the same primary result (0 trials
@@ -321,8 +365,9 @@ same purr counts, Δ −0.0208, p 1.0, sound-minus-picture −0.0417 over 24 cat
 
 **Output change after scoring, disclosure only.** The first output (SHA-256 `450d77f1…ac714`, kept privately) showed
 one position-5 trial on its own and the number of cats that meowed in 3 and in 4 trials, cells of one. The script
-now pools those cells. Some rare frequencies can still be inferred from the totals. No individual
-rows or identifiers are included in the report. Pooling changed no test statistic.
+now pools position 5 with 4 and 3 with 4 meowed trials. Pooling changed no test statistic. As the independent check
+noted, the pooled bins and the total of 19 still let a reader work out that one cat meowed in 3 trials and one in 4.
+No individual rows or identifiers are included in the report.
 
 **Exploratory, decided after scoring.** Script `experiments/cat_meow_reply_explore.py`.
 
@@ -330,29 +375,34 @@ rows or identifiers are included in the report. Pooling changed no test statisti
   home sign-flip p = 0.47. No clear day effect.
 - X2. Of the 10 cats that meowed in a sound trial, 9 also meowed in a picture trial. Of the 14 that did not, 5 did.
   Fisher exact p = 0.013 (odds ratio 16.2), cats as units, homes ignored. The [independent check](https://github.com/lazarevtill/pets2human/pull/106#issuecomment-8005699423)
-  also grouped by home. The 13-home comparison gave Fisher p = 0.13. The within-home
-  permutation was uninformative. Shared homes or sessions could explain the overlap.
+  also grouped by home. Cats of a home mostly share this status, so X2 cannot separate a cat habit from a home or
+  session effect. See X4 below.
 - X3. Picture type, within cat, with the frozen test: back arch 7, crouch 5, approach 5, roll 6 cats meowed.
   Exact p = 0.94. Δ (arch and crouch minus approach and roll) +0.021 (−0.100 to +0.109). Meowing did not track
   the picture either. In this protocol meowing showed no detectable dependence on any stimulus type, so the sound
   null says little about calls in particular.
+- X4, added after the independent check. X2 with homes as units: 8 homes with meowing in both modalities, 0 in
+  sound only, 3 in picture only, 2 in neither, Fisher p = 0.13. Within-home permutation p = 1.0 (9 cats meowing
+  in both, null mean 9.25). Only 2 of 7 multi-cat homes are mixed for sound meowing and 3 for picture meowing.
 
 **Clarifications.** Parsing reads complete rows locally. The scorer discards `Name` and the unused
 raw columns `Growl`, `Spit` and `Vocal_other` before analysis.
 
 **Conclusion.** In these 96 trials, 4 or 5 of 24 cats meowed during trials of each call type.
-The interval allows differences of about 0.2 in meow share. The comparison is inconclusive.
-The study had little power to detect differences and cannot exclude a response to call type.
-Among the ten cats that meowed during sound trials, nine also meowed during picture trials.
-That exploratory overlap cannot identify a habit, a reply or an intended recipient. The processed
-table shows no concentration of coded purring during purr playback.
+There was no sign that call type changed meowing. The interval allows differences of about 0.2 in
+meow share, and the test had little power, so a call-dependent reply is not excluded. The comparison
+is inconclusive. Among the ten cats that meowed during sound trials, nine also meowed during picture
+trials. That exploratory overlap follows homes as much as cats (X4), so it cannot identify a cat habit,
+a home or session effect, a reply or an intended recipient. The processed table shows no concentration
+of coded purring during purr playback.
 
 **Evidence strength.** Weak for the primary: 19 meow trials in 10 cats, 13 homes, one study, a reanalysis that was
 partly foreseeable from the cluster null. Moderate for the leakage audit within these tables: the direction is
 opposite to leakage, but purr counts are small (1 to 10 per cell). A [separate checker](https://github.com/lazarevtill/pets2human/pull/106#issuecomment-8005699423)
 reproduced both JSON outputs at `7943a85` and independently obtained the primary counts and interval.
-The checker also reported low power in an exploratory simulation. This replay used the same tables and
-preceded the trial matching correction in `d99d6f6`. It cannot validate the revised raw comparisons.
+The checker also reported low power in an exploratory simulation: about 16% for a twofold call-type effect. That
+replay preceded the trial matching correction in `d99d6f6`. The track owner then replayed the corrected scorer on the
+same tables; its output is byte-identical to the archived JSON. That replay is not independent.
 
 **Limits.**
 
@@ -364,15 +414,17 @@ preceded the trial matching correction in `d99d6f6`. It cannot validate the revi
 - Who the meow was for is unknown. Caregivers and the experimenter were around the sessions.
 - The picture comparison differs in more than sound: a photograph instead of a speaker, and its own order in the day.
 - The leakage audit can only see leakage that gathers by call type. Leakage spread evenly would not show.
-- Amendment 1 was made after seeing one cell value (4). It follows the plan's stated label meaning, and the original raw comparison
-  awaits verification with the corrected matching rule.
+- Amendment 1 was made after seeing one cell value (4). It follows the plan's stated label meaning. The raw
+  comparison was replayed with the corrected matching rule and did not change.
+- Low power: with these 19 meow trials, a twofold call-type effect would be detected in only about 16% of
+  simulated runs (independent check).
 - Valence is the authors' label for each call type, not a measured state.
 
 **One next discriminating test.** In the same S79 tables, test whether meowing and coded interaction
 with the caregiver occur in the same trial more often than expected within cat. Freeze the comparison
 across sound and picture trials before testing. Co-occurrence alone cannot establish whom a meow addresses.
 
-**Reproduce.** The archived outputs came from `14d6779`. Keep them intact and compare the revised
+**Reproduce.** The archived outputs came from `14d6779`. Keep them intact and compare the current
 scorer in a private working directory. Unpack `data_auditory.csv` and `data_visual.csv` from `5. PROCESSED DATA.zip` and `RAW_auditory.csv`
 and `RAW_visual.csv` from `3. RAW DATA.zip` into one private folder `DATA_DIR`, then, from the repository root:
 
@@ -380,13 +432,18 @@ and `RAW_visual.csv` from `3. RAW DATA.zip` into one private folder `DATA_DIR`, 
 python -I experiments/cat_meow_reply.py DATA_DIR > DATA_DIR/meow-audit.json
 python -I experiments/cat_meow_reply_check.py DATA_DIR
 python -I experiments/cat_meow_reply_explore.py DATA_DIR > DATA_DIR/meow-exploratory.json
+python -I experiments/cat_meow_reply_explore_homes.py DATA_DIR > DATA_DIR/meow-exploratory-homes.json
 python -m unittest tests.test_cat_meow_reply
 ```
 
 Python 3.13, numpy 2.4.6, scipy 1.17.1, pandas 3.1.2 for the self-check only. The scorer checks each file's SHA-256 first.
+At the head after the independent check, the first and third outputs are byte-identical to the archived JSON files
+(`b29e6d48…c9ddb1`, `de6acb2d…76446b`), and the fourth matches the published homes output (`90c6f201…99d93a`).
 
 The whole suite (`python -m unittest discover -s tests`) passed at `14d6779`: 699 tests, 2 skipped. On a heavily
-loaded machine it was run as two module lists in parallel (66 and 633 tests).
+loaded machine it was run as two module lists in parallel (66 and 633 tests). After the independent check the
+module has 16 synthetic tests (11 original, 3 from the maintainer's matching fix, 2 for X4); the whole-suite
+result at the new head is in [Changes after independent check](#changes-after-independent-check--2026-12-23).
 
 ## Handoffs and track record
 
@@ -395,12 +452,16 @@ loaded machine it was run as two module lists in parallel (66 and 633 tests).
   `afbea17`; amendment 1 `f7436fa`; scorer `01dbf8a`; [PR #106](https://github.com/lazarevtill/pets2human/pull/106),
   opened as a draft right after the plan commit
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill performs the track
-  owner, data steward, analyst and first self-check roles; roles overlap. A separate agent checked `7943a85`.
+  owner, data steward, analyst and first self-check roles; roles overlap. A separate agent checked `7943a85`
+  ([check](https://github.com/lazarevtill/pets2human/pull/106#issuecomment-8005699423)). The maintainer corrected
+  the raw trial matching in `d99d6f6`
 - Output from each role and unresolved responsibility: data steward, digests, terms and the raw-against-processed
-  audit (d); analyst, the two JSON outputs; first self-check, the pandas script and the Monte Carlo p. The revised
-  raw comparisons still need verification.
+  audit (d); analyst, the JSON outputs; first self-check, the pandas script and the Monte Carlo p; independent
+  checker, the replay and the power and home checks. The track owner replayed the revised raw comparisons with
+  identical output; a separate replay of them is still open. Open: the caregiver-interaction test above
 - Independent replay or self-check; separate fresh-data replication if any: self-check by a second route, same
-  agent, followed by the independent replay of the original outputs. No new sample was tested.
+  agent, followed by the independent replay of the original outputs and the track owner's replay of the corrected
+  matching. No new sample was tested.
 - Links to contribution log, source-use row and proposed discovery impact: [LOG.md](../../LOG.md),
   [SOURCES.md](../../SOURCES.md) (S79 use row), [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md). Proposed
   impact: no discovery changed; adds a bounded inconclusive result to B01 and a data note on the S79 tables

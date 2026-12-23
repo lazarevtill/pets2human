@@ -1,0 +1,23 @@
+{
+  "exploratory": true,
+  "decided_after_independent_check": true,
+  "X4_X2_with_homes": {
+    "homes": 13,
+    "multi_cat_homes": 7,
+    "multi_cat_homes_mixed_for_sound_meowing": 2,
+    "multi_cat_homes_mixed_for_picture_meowing": 3,
+    "homes_sound_yes_picture_yes_no": [
+      8,
+      0
+    ],
+    "homes_sound_no_picture_yes_no": [
+      3,
+      2
+    ],
+    "homes_fisher_odds_ratio": null,
+    "homes_fisher_p_two_sided": 0.128205,
+    "within_home_permutation_cats_meowing_in_both": 9,
+    "within_home_permutation_null_mean": 9.25,
+    "within_home_permutation_p_two_sided": 1.0
+  }
+}

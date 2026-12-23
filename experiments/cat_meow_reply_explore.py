@@ -22,7 +22,8 @@ from scipy import stats  # noqa: E402
 import cat_meow_reply as m  # noqa: E402
 
 
-def main(data_dir):
+def meow_trials(data_dir):
+    """(cat, home, day, meow, 'sound' or 'picture') for primary-eligible cats, plus the visual rows and cat keys."""
     d = Path(data_dir)
     aud = m.read_rows(d / "data_auditory.csv", m.SHA256["data_auditory.csv"])
     vis = m.read_rows(d / "data_visual.csv", m.SHA256["data_visual.csv"])
@@ -31,7 +32,19 @@ def main(data_dir):
     trials = [(r["Subject"], r["Household"], r["Test_day"], m.presence(r["Meow"]), kind)
               for kind, rows, known in (("sound", aud, m.VALENCE), ("picture", vis, m.POSTURES)) for r in rows
               if (r["Subject"], r["Household"]) in keys and r["Stim_category"].lower() in known]
-    trials = [t for t in trials if t[3] is not None]
+    return [t for t in trials if t[3] is not None], vis, keys
+
+
+def any_meow(trials):
+    """Per cat (cat, home): did it meow in any sound trial, and in any picture trial (1 or 0)."""
+    out = {}
+    for cat, home, _, meow, kind in trials:
+        out.setdefault((cat, home), {"sound": 0, "picture": 0})[kind] |= meow
+    return out
+
+
+def main(data_dir):
+    trials, vis, keys = meow_trials(data_dir)
 
     # X1: day 2 minus day 1, cats with trials on both days
     by_cat = {}
@@ -48,12 +61,10 @@ def main(data_dir):
           "exact_home_sign_flip_p_two_sided": m.sig(two)}
 
     # X2: cats meowing in any sound trial against cats meowing in any picture trial
-    any_meow = {}
-    for cat, home, _, meow, kind in trials:
-        any_meow.setdefault((cat, home), {"sound": 0, "picture": 0})[kind] |= meow
-    table = [[sum(v["sound"] == s and v["picture"] == p for v in any_meow.values()) for p in (1, 0)] for s in (1, 0)]
+    per_cat = any_meow(trials)
+    table = [[sum(v["sound"] == s and v["picture"] == p for v in per_cat.values()) for p in (1, 0)] for s in (1, 0)]
     odds, p = stats.fisher_exact(table)
-    x2 = {"cats": len(any_meow), "sound_yes_picture_yes_no": table[0], "sound_no_picture_yes_no": table[1],
+    x2 = {"cats": len(per_cat), "sound_yes_picture_yes_no": table[0], "sound_no_picture_yes_no": table[1],
           "odds_ratio": None if not np.isfinite(odds) else round(float(odds), 3), "fisher_p_two_sided": m.sig(p)}
     # X3: within-cat test across the four pictures, cats with one trial of each posture
     pics = {}
