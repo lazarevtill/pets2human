@@ -3,7 +3,9 @@
 - Status: **primary supported within scope, as a pheromone-or-room result.** For puppies from
   litters the model had not seen, it ranked the pheromone-room session above the same puppy's other
   session in 89% of pairs, averaged over puppies (within-puppy AUC 0.886, 0.821 to 0.943; test day
-  alone 0.607). The test was not blind: the secondary results on the same sessions were already known. **Secondary
+  alone 0.607). It needs the puppy's other sessions, because every value is taken relative to that
+  puppy's own mean. The test was not blind: the secondary results on the same sessions were already
+  known. The scoring passed an independent check on the same data. **Secondary
   supported within scope:** with one value per puppy, shimmer is 1.56 points lower with
   pheromone (−1.97 to −1.16; 34 of 35 puppies). The harness f0 drop holds on average but in only
   22 of 35 puppies. Room and pheromone are fully confounded. Plan frozen in `3c8e9ad`; the no-fit
@@ -245,7 +247,7 @@ chance. The acoustic model scored higher than day-only in 23 puppies, equal in 8
 
 What this measures: whether whine summaries order one puppy's sessions by condition, given a model
 from other litters. **It is a pheromone-or-room result.** Both pheromone conditions were recorded in one
-room and both others in another. A model that only learned the sound of the room would score the same way.
+room and both others in another. A model that only learned the sound of the room could score the same way.
 
 The proposal forecast 0.55 to 0.65. The score is far above that. After the secondary results it was
 expected. Ordering by lower shimmer alone gave 0.893 in test 4 below, so the six-feature model shows no
@@ -402,9 +404,61 @@ only (the check also needs SciPy). `--primary` needs scikit-learn and about a mi
   table structure, and kept names, file names and dates out of Git; analyst ran the no-fit tests
   once; first checker recounted tests 1 and 2 with separate code. On 2026-12-23 the analyst added
   the primary to the harness, pushed it, scored it once and recounted it with separate code.
-  Unresolved: an independent check of the primary.
+  The independent check of the primary is below. Unresolved: room against pheromone.
 - Independent replay or self-check: the secondary passed an
   [independent check](https://github.com/lazarevtill/pets2human/pull/54#issuecomment-7937018395) on
-  the same data. The primary has a self-check only. No new puppies.
+  the same data. The primary passed one on 2026-12-23, recorded below, also on the same data. No new puppies.
 - Links to contribution log, source-use row and proposed discovery impact: [LOG.md](../../LOG.md),
   [SOURCES.md](../../SOURCES.md) (S68), [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md).
+
+### Independent check of the primary, 2026-12-23
+
+Checker: a separate Claude Code (Opus 5.6) agent that wrote none of this run. Same table, so this is
+a check of the scoring, not a replication. **Decision: pass, with wording fixes.** No analysis changed.
+
+- **Scoring.** The checker wrote a scorer from the plan and amendment before opening the script or the
+  results: own table reader, own Newton fit, and scikit-learn as a second fit. Both gave acoustic
+  0.886 (0.821 to 0.943), day only 0.607 (0.500 to 0.718) and paired +0.279 (+0.146 to +0.404), with
+  the same puppy counts. Shuffled labels with another seed gave mean 0.498, highest 0.707 in 1,000.
+- **Order of work.** The design sections match `3c8e9ad`. GitHub shows the amendment and code pushed at
+  15:41:50 UTC; the scoring log starts at 15:42:38 and the results were pushed at 16:13:48. The secondary
+  JSON is unchanged since `95cf2a8` and still reproduces byte for byte. The 14 tests of this run pass.
+- **Rooms.** The preprint calls the two rooms "identically configured" and lists the equipment. It gives
+  no room size, echo or noise level. Its blind experimenter handled the puppies. It does not say whether
+  the person who cut out the whines and set the pitch window for each recording was blind. The codes in
+  the file names map one to one to the four conditions.
+- **Small mismatch in the source.** The preprint text gives p = 0.002 for the harness f0 drop, as quoted
+  in the plan. Its Table S1 gives 0.02. Nothing here depends on it.
+- **Fixed.** The status line, the log row and the PR title did not say that the model needs the puppy's
+  other sessions.
+
+**Checker's exploratory table. Every row was chosen after scoring and changes no verdict.** Same model
+and folds; the target is pheromone-or-room unless stated.
+
+| Input or comparison | Within-puppy AUC (95% puppy bootstrap) |
+| --- | --- |
+| Shimmer alone | 0.893 (0.829 to 0.950) |
+| HNR alone | 0.857 (0.793 to 0.914) |
+| Jitter alone | 0.807 (0.729 to 0.879) |
+| Mean f0 alone; f0 SD alone; entropy alone | 0.550; 0.593; 0.586 (all three intervals include 0.5) |
+| All features except shimmer | 0.886 (0.829 to 0.936) |
+| All features except shimmer, jitter and HNR | 0.607 (0.500 to 0.707) |
+| Yardstick: harness or not, pairs from the same room | 0.629 (0.514 to 0.743) |
+| Matched to the yardstick: pheromone-or-room, pairs with the same harness state | 0.900 (0.829 to 0.957) |
+| Frozen scores, pairs one day apart | 0.938 (0.881 to 0.986) |
+| The same, pheromone on the later day (31 puppies); on the earlier day (25 puppies) | 0.952; 0.900 |
+| Number of whines alone | 0.507 (0.407 to 0.614) |
+| Mean intensity; pitch-window settings; hand-marked share of whines with nonlinear phenomena | 0.471; 0.550; 0.436 (all three intervals include 0.5) |
+
+What the table says:
+
+- Slow drift does not explain the score. It holds between neighbouring days, in both directions.
+  It also holds whether the pheromone session had an earlier or a later test slot within its day (0.900 and 0.875).
+- Whine count, loudness and pitch-window settings do not explain it.
+- The signal sits in shimmer, jitter and HNR; each alone scores 0.81 to 0.89. These measure how regular
+  the recorded wave is from cycle to cycle. Echo, noise and microphone position can change them as well
+  as the voice can.
+- Not every condition is easy to read. The harness, which changed inside one room, was barely read. The
+  condition that changed together with the room was read well.
+- This fits the room-or-recording rival, and it does not rule out the pheromone. One point against plain
+  background noise: entropy did not fall while HNR rose. Echo and microphone position stay open.
