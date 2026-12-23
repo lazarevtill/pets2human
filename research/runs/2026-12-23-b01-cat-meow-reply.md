@@ -7,8 +7,8 @@
 - Species and scope: cats as listeners. One published playback study in 13 homes (S79), reanalysed from its
   public trial tables. This project plays no sounds to animals and opens no audio or video. No model is fitted
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.5) acts as
-  track owner, data steward, analyst and first self-checker. Roles overlap. An independent checker agent replays
-  the PR afterwards
+  track owner, data steward, analyst and first self-checker. Roles overlap. A separate agent checked the earlier scorer
+  at `7943a85`. The revised raw matching still needs verification.
 - Repository commit, runtime version, date, command: branch from `781ac5b`. Date 2026-12-23. Python 3.13 with
   numpy 2.4.6 and scipy 1.17.1. Command, fixed now:
   `python -I experiments/cat_meow_reply.py DATA_DIR > research/runs/2026-12-23-b01-cat-meow-reply.json`
@@ -20,8 +20,8 @@
 - Creator, collection and annotation credits, source and terms links, changes and applicable notices: Kiki E.
   Spoelstra, Jennifer Vonk, Evy van Berlo, José Kok and Mariska E. Kret collected, coded and released the data.
   Jenna Yeisley second-coded 20% of the videos. Article: [PeerJ, doi:10.7717/peerj.21292](https://doi.org/10.7717/peerj.21292)
-  (CC BY 4.0). Changes made here: the tables are reduced to new summary numbers. No table, row, per-cat,
-  per-home or per-recording value is published
+  (CC BY 4.0). Changes made here: the tables are reduced to new summary numbers. Only summary counts and statistics
+  are published. Pooled totals may still reveal rare frequencies.
 - Exact input subset, intended actions, commercial status, consent and limits on public outputs: four CSV files
   (below), read locally. The scorer loads and decodes each CSV before selecting columns. It retains
   `Subject`, `Household`, `Stim_valence`, `Stim_category`, `Stim_version`, `Stim_order`, `Test_day`,
@@ -51,8 +51,8 @@
   23 of 96 picture trials had a meow
 - Control outcome and plausible remaining confounds: the sound-minus-picture interval includes zero.
   All tests omitting one home or recording remained nonsignificant. These checks
-  did not recompute the bootstrap interval. Exploratory: picture type did not change meowing either,
-  and cats that meowed in one modality mostly meowed in the other. See [Controls](#secondary-questions-and-controls)
+  did not recompute the bootstrap interval. The exploratory picture comparison was inconclusive.
+  Overlap between modalities may reflect a shared home or session. See [Controls](#secondary-questions-and-controls)
   and [Results](#results--2026-12-23)
 - Reproduction artifacts (public, payload-free): [scored output](2026-12-23-b01-cat-meow-reply.json) (SHA-256
   `b29e6d48838d834591e106eae520f5195342fabae28a167d0d3d7e39b0c9ddb1`) and
@@ -320,17 +320,18 @@ tables with pandas and computes the exact p by a dictionary convolution. It give
 same purr counts, Δ −0.0208, p 1.0, sound-minus-picture −0.0417 over 24 cats and 10 of 96 picture trials with purr.
 
 **Output change after scoring, disclosure only.** The first output (SHA-256 `450d77f1…ac714`, kept privately) showed
-one position-5 trial on its own and the number of cats that meowed in 3 and in 4 trials, cells of one. Under the
-S79 terms no single trial's or cat's value is published. The script now pools position 5 with 4 and 3 with 4
-meowed trials. No statistic changed; the diff of the two outputs touches only those cells.
+one position-5 trial on its own and the number of cats that meowed in 3 and in 4 trials, cells of one. The script
+now pools those cells. Some rare frequencies can still be inferred from the totals. No individual
+rows or identifiers are included in the report. Pooling changed no test statistic.
 
 **Exploratory, decided after scoring.** Script `experiments/cat_meow_reply_explore.py`.
 
 - X1. Within cat, second test day minus first, sound and picture trials together: +0.040 (−0.036 to +0.125),
   home sign-flip p = 0.47. No clear day effect.
 - X2. Of the 10 cats that meowed in a sound trial, 9 also meowed in a picture trial. Of the 14 that did not, 5 did.
-  Fisher exact p = 0.013 (odds ratio 16.2), cats as units, homes ignored. The same cats tend to meow whatever the
-  stimulus.
+  Fisher exact p = 0.013 (odds ratio 16.2), cats as units, homes ignored. The [independent check](https://github.com/lazarevtill/pets2human/pull/106#issuecomment-8005699423)
+  also grouped by home. The 13-home comparison gave Fisher p = 0.13. The within-home
+  permutation was uninformative. Shared homes or sessions could explain the overlap.
 - X3. Picture type, within cat, with the frozen test: back arch 7, crouch 5, approach 5, roll 6 cats meowed.
   Exact p = 0.94. Δ (arch and crouch minus approach and roll) +0.021 (−0.100 to +0.109). Meowing did not track
   the picture either. In this protocol meowing showed no detectable dependence on any stimulus type, so the sound
@@ -341,14 +342,17 @@ raw columns `Growl`, `Spit` and `Vocal_other` before analysis.
 
 **Conclusion.** In these 96 trials, 4 or 5 of 24 cats meowed during trials of each call type.
 The interval allows differences of about 0.2 in meow share. The comparison is inconclusive.
+The study had little power to detect differences and cannot exclude a response to call type.
 Among the ten cats that meowed during sound trials, nine also meowed during picture trials.
 That exploratory overlap cannot identify a habit, a reply or an intended recipient. The processed
 table shows no concentration of coded purring during purr playback.
 
 **Evidence strength.** Weak for the primary: 19 meow trials in 10 cats, 13 homes, one study, a reanalysis that was
 partly foreseeable from the cluster null. Moderate for the leakage audit within these tables: the direction is
-opposite to leakage, but purr counts are small (1 to 10 per cell). Self-checked by a second route; independent
-check pending.
+opposite to leakage, but purr counts are small (1 to 10 per cell). A [separate checker](https://github.com/lazarevtill/pets2human/pull/106#issuecomment-8005699423)
+reproduced both JSON outputs at `7943a85` and independently obtained the primary counts and interval.
+The checker also reported low power in an exploratory simulation. This replay used the same tables and
+preceded the trial matching correction in `d99d6f6`. It cannot validate the revised raw comparisons.
 
 **Limits.**
 
@@ -391,16 +395,15 @@ loaded machine it was run as two module lists in parallel (66 and 633 tests).
   `afbea17`; amendment 1 `f7436fa`; scorer `01dbf8a`; [PR #106](https://github.com/lazarevtill/pets2human/pull/106),
   opened as a draft right after the plan commit
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill performs the track
-  owner, data steward, analyst and first self-check roles; roles overlap. Independent checker: a separate agent
-  after the PR is ready
+  owner, data steward, analyst and first self-check roles; roles overlap. A separate agent checked `7943a85`.
 - Output from each role and unresolved responsibility: data steward, digests, terms and the raw-against-processed
-  audit (d); analyst, the two JSON outputs; first self-check, the pandas script and the Monte Carlo p. Open: the
-  independent replay, and the caregiver-interaction test above
+  audit (d); analyst, the two JSON outputs; first self-check, the pandas script and the Monte Carlo p. The revised
+  raw comparisons still need verification.
 - Independent replay or self-check; separate fresh-data replication if any: self-check by a second route, same
-  agent; independent replay pending; no new-data replication
+  agent, followed by the independent replay of the original outputs. No new sample was tested.
 - Links to contribution log, source-use row and proposed discovery impact: [LOG.md](../../LOG.md),
   [SOURCES.md](../../SOURCES.md) (S79 use row), [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md). Proposed
   impact: no discovery changed; adds a bounded inconclusive result to B01 and a data note on the S79 tables
 - Credits: Kiki E. Spoelstra, Jennifer Vonk, Evy van Berlo, José Kok and Mariska E. Kret collected, coded and
   released the data; Jenna Yeisley second-coded 20% of the videos. Changes made here: the tables were reduced to
-  the summary numbers above. No table, row, per-cat, per-home or per-recording value is shared
+  the summary numbers above. Rare frequencies may be inferred from pooled totals.
