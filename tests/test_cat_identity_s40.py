@@ -7,6 +7,7 @@ from itertools import combinations
 from pathlib import Path
 
 from experiments import cat_identity_s40 as study
+from experiments import cat_identity_s40_explore as explore
 
 np = study.np
 MAIN = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
@@ -186,6 +187,27 @@ class Naming(unittest.TestCase):
         window, study.WINDOW = study.WINDOW, (0, 1)
         self.addCleanup(setattr, study, "WINDOW", window)
         self.assertEqual(len(study.score(noise, noise)), 6)
+
+
+@unittest.skipIf(np is None, "needs experiments/c01_requirements.txt")
+class FilterLabel(unittest.TestCase):
+    def test_label_alone(self):
+        calls = synthetic(.3, seed=1)
+        slots, block = study.blocks(calls, "recording")
+        own = explore.explore(calls, [f"{c}" for c in calls["cat"]], "recording", 200)
+        self.assertAlmostEqual(own["estimate"], 1)  # one label per cat matches every time
+        self.assertEqual(own["p"], 1 / 200)
+        same = explore.explore(calls, ["0020"] * len(block), "recording", 200)
+        self.assertAlmostEqual(same["estimate"], .5)
+        self.assertEqual(same["p"], 1)  # no information: every match is a tie
+        tied = same["measurements_where_label_is_tied"]
+        self.assertEqual(tied["matches"], same["matches"])
+        self.assertAlmostEqual(tied["accuracy"], study.accuracy(calls, slots, block, np.arange(len(slots))[None])[0])
+
+    def test_labels_follow_admitted_calls(self):
+        rows = [("Anna_0999_Meow_1_0502_BP_0,120.wav", 1, []), ("Bo wahrscheinlich_1300_Meow_1_0602_BP_0020.wav", 2, []),
+                ("Bo_1200_Meow_1_0502_BP_0512.wav", 2, [])]
+        self.assertEqual(explore.labels(rows), ["0,120", "0512"])
 
 
 if __name__ == "__main__":
