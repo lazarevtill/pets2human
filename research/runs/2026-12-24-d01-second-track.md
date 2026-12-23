@@ -1,7 +1,7 @@
 # Run: D01 · does the recorder's second track, probably the dog's own microphone, make the pant rule work better than the shotgun does?
 
 **Short answer: a gain of the planned size is not shown, and it is not firmly excluded.** The rule scored 0.044 higher on `M3` than on the shotgun (−0.011 to +0.099). The plan needed 0.10. By the
-frozen table this is "contradicted", but only by 0.001, and the [independent check](#independent-check) found that the verdict changes under several reasonable choices. A small gain on `M3` is likely. On both tracks the rule stays close
+frozen table this is "contradicted", but only by 0.001, and the [independent check](#independent-check) found that the verdict changes under several reasonable choices. The measured difference is positive, but its interval includes zero as well as values close to the bar. On both tracks the rule stays close
 to chance.
 
 - Status: **contradicted by the frozen table, by 0.001; not robust.** Plan `ae4b01b`, scored once at `d04f998`, rebuilt blind with the same result
@@ -115,7 +115,7 @@ Scored once at `d04f998`, exit 0, on 2026-12-23 at 23:39 CET. (The plan was froz
 | Local contrast of pants, AUC, 865 pants | 0.579 | 0.559 | +0.020 (−0.005 to +0.037) | no useful gain |
 | **Positive control:** local contrast of voiced sounds, 5 dogs, 216 sounds | **0.838** | 0.804 | +0.034 (+0.003 to +0.054) | passed: above 0.60 needed |
 
-- **`M3` leans better in every row.** The gain is small, and in two rows its interval reaches past 0.10.
+- **`M3` has the higher average in every row.** Two of the five intervals include zero, and two reach past 0.10.
 - **Pants hardly stand out on either track.** A frame inside a labelled pant is louder than one beside it 58% of the time on `M3` and 56% on the shotgun. For voiced sounds it is 84% and 80%.
 - **The control covers the local contrast only**, in the 5 dogs with at least 10 usable voiced sounds. (Six dogs have 10 labelled ones, as counted before freezing.) It does not test the primary rule itself.
 
@@ -137,7 +137,7 @@ Then it tried to break the verdict. All of this is exploratory:
 | Chance level from all shifts instead of the half shift | +0.054 (+0.012 to +0.089) | contradicted, but above zero |
 
 - **One session should have been trimmed.** The quality rule uses medians. It accepted a session in which 9 of 89 pieces are not one source on two channels and 6 hold no signal.
-- **Bumps are not the reason for the small gain.** Low frames, mostly below 200 Hz, are 28% of the detections on `M3`. They hold nearly as much pant time as the others (42% and 44%). Without them the gain is +0.045.
+- **Bumps do not explain the difference.** Low frames, mostly below 200 Hz, are 28% of the detections on `M3`. They hold nearly as much pant time as the others (42% and 44%). Without them the gain is +0.045.
 - **Clipping does not matter.** Hardly any pant frame on `M3` comes near its ceiling.
 
 ### What this adds

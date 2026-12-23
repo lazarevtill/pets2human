@@ -103,7 +103,7 @@ Scored once at `1a9393b`, exit 0. [Output](2026-12-24-t40-pant-identity-across-m
 ### What this adds
 
 T-40 could not rule out that the *recording path*, not the pant, was recognized. Two microphones at different places heard the same pants, and a profile from one still worked on the other. The rival that everything comes from one microphone's path is out for these
-dogs. What remains is what both microphones share: the dog's voice, but also the room, the day, the caregiver and the dog's way of moving.
+dogs. What remains is what both microphones share: the dog's voice, but also the room, the day, the caregiver and the dog's way of moving. So this result cannot be put down to the voice alone.
 
 **For the translator:** a profile of one animal can survive a change of microphone, but not for free. Tests that use one microphone throughout will look better than use on another device.
 
