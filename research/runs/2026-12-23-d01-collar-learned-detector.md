@@ -3,12 +3,12 @@
 **Not answered: the "collar" file is a mix, not a clean collar recording.** After the score was read,
 [#111](https://github.com/lazarevtill/pets2human/pull/111) found that S02's `M1` files, released as the collar microphone,
 match a mix of the shotgun microphone (`M2`) and a second track (`M3`) in the 14 dogs that have both files. An independent
-check found the same. `M3` is released as a ceiling microphone but may itself be the one on the dog. So this run compared a room
-recording with a mix that contains the room microphone. The plan below is kept as it was frozen; see
+check found the same. `M3` is released as a ceiling microphone but may itself be the one on the dog. So this run compared the
+released session recordings with a mix that contains the shotgun microphone. The plan below is kept as it was frozen; see
 [Note 1](#note-1--2026-12-23-written-after-the-score-was-read) and [Note 2](#note-2--2026-12-23-after-111s-independent-check).
 
 **What the frozen table reads: inconclusive.** The linear detector's AUC was 0.618 on the mix (file `M1`) and 0.591 on the
-room file, a difference of +0.027 (95% interval −0.000 to +0.0514, 17 dogs, 11 dates). A stronger model scored 0.68 on both.
+session file, a difference of +0.027 (95% interval −0.000 to +0.0514, 17 dogs, 11 dates). A stronger model scored 0.68 on both.
 
 - Status: **question not answered (file is a mix); frozen table reads inconclusive** (plan frozen in `308a947`, scored
   once at `e7077ca`)
@@ -238,16 +238,20 @@ Note 1 is kept as written, but two of its statements were too strong.
 - **What it means here:** if `M3` is on the dog, this run tested the dog's microphone diluted with the shotgun. A small or
   absent gain on such a mix does not show that the dog's own microphone would add nothing.
 
+- **The other arm is the released session recording, not a proven room microphone for every dog.** #111 found that 27 of the 30
+  session files are cuts of the shotgun and three, from two dogs, are cuts of `M3`. Below, that arm is called *session file*.
+  The plan and Note 1 say "room".
+
 No code, score or table changed. Below, "mix (file M1)" keeps its meaning.
 
 ## Results · 2026-12-23
 
 **Reading of the frozen table: inconclusive.** Scored once, at `e7077ca`, exit 0. The table was written for a collar
-microphone. Its reading now only describes a room recording against a mix that contains the room microphone.
+microphone. Its reading now only describes the session files against a mix that contains the shotgun microphone.
 
 ### Primary
 
-| 17 dogs, 11 dates | Mix (file M1) AUC | Room AUC | Mix minus room | Dogs higher on the mix |
+| 17 dogs, 11 dates | Mix (file M1) AUC | Session file AUC | Mix minus session | Dogs higher on the mix |
 | --- | ---: | ---: | ---: | ---: |
 | **As planned (D)** | 0.618 (0.574 to 0.667) | 0.591 (0.564 to 0.624) | **+0.027 (−0.00003 to +0.0514)** | 12 of 17 |
 | Each session centred (Dc) | 0.622 (0.589 to 0.660) | 0.614 (0.588 to 0.643) | +0.008 (−0.018 to +0.031) | 8 of 17 |
@@ -258,24 +262,24 @@ microphone. Its reading now only describes a room recording against a mix that c
 
 ### Planned next to the verdict: the stronger model
 
-| 17 dogs | Mix (file M1) AUC | Room AUC | Mix minus room |
+| 17 dogs | Mix (file M1) AUC | Session file AUC | Mix minus session |
 | --- | ---: | ---: | ---: |
 | Gradient boosting, sessions centred | 0.677 (0.651 to 0.704) | 0.678 (0.654 to 0.700) | −0.000 (−0.019 to +0.014) |
 
-On the room file alone, boosting beats the primary linear detector by 0.087, and the centred linear one, which has the
-same input, by 0.063. The plan's bar was 0.05, so **the linear model was a limit on room audio**. This does not depend on
-`M1`. It is a secondary result on dogs whose room audio had been used before.
+On the session file alone, boosting beats the primary linear detector by 0.087, and the centred linear one, which has the
+same input, by 0.063. The plan's bar was 0.05, so **the linear model was a limit on the session files**. This does not depend on
+`M1`. It is a secondary result on dogs whose session files had been used before.
 
 ### Controls
 
-| Control | Room | Mix (file M1) | Reading |
+| Control | Session file | Mix (file M1) | Reading |
 | --- | ---: | ---: | --- |
 | C1: voiced sounds, 9 dogs, 7 dates, 448 events | 0.924 (0.904 to 0.942) | 0.914 (0.884 to 0.937) | passed, 0.70 needed on both |
 | Pant labels rolled by half a session | 0.505 (0.490 to 0.518) | 0.494 (0.479 to 0.506) | near 0.5, as needed |
 | `M1` file of another date's dog, 24 sessions, 14 dogs | not applicable | 0.512 (0.503 to 0.522) | slightly above chance |
 
 - **C1** shows that the detector finds barks, growls and similar sounds in both files. The weak pant scores are therefore
-  not a broken pipeline. No planned control could notice that `M1` holds room sound: a mix with the room microphone aligns
+  not a broken pipeline. No planned control could notice that `M1` holds the shotgun's sound: a mix with the shotgun aligns
   well, passes C1 and fails the wrong-dog test, just as a clean collar recording would.
 - **The wrong-dog score is above the rolled level by about 0.02.** The plan said this would mean that something other than
   the dog's own sound carries part of the score. The two controls cover different dogs (14 and 17), and the cause was not
@@ -284,9 +288,9 @@ same input, by 0.063. The plan's bar was 0.05, so **the linear model was a limit
 
 ### Other secondary analyses (frozen, uncorrected)
 
-| Analysis | Mix (file M1), or as named | Room | Difference |
+| Analysis | Mix (file M1), or as named | Session file | Difference |
 | --- | ---: | ---: | ---: |
-| Both files together, minus room alone | 0.636 (both) | 0.591 | +0.045 (+0.018 to +0.065) |
+| Both files together, minus session file alone | 0.636 (both) | 0.591 | +0.045 (+0.018 to +0.065) |
 | Pants against quiet frames only | 0.643 | 0.604 | +0.039 (+0.018 to +0.061) |
 | Without frames after the last annotated sound | 0.618 | 0.591 | +0.027 (+0.0004 to +0.051) |
 | #44's score: top 20%, pant time above shifted copies | 0.064 | 0.059 | +0.006 (−0.032 to +0.030) |
@@ -307,12 +311,12 @@ same input, by 0.063. The plan's bar was 0.05, so **the linear model was a limit
 **Exploratory, chosen after scoring:** #111's sound-only rule names three dogs (four of their six sessions) whose `M1`
 file repeats the session file. Without them D is +0.021 (−0.012 to +0.043) and Dc is +0.003 (−0.026 to +0.024), 14 dogs, 9
 dates, from the saved probabilities with nothing refitted. The table would then read "contradicted". That still compares
-a room recording with a mix.
+the session files with a mix.
 
 ### What this run still shows
 
 - **No clean answer about a microphone on the dog**, in either direction.
-- For the *room* recording: a model that can combine features ranks pant frames better than #44's linear one, 0.678
+- For the *session files*: a model that can combine features ranks pant frames better than #44's linear one, 0.678
   against 0.591 (0.614 with centring). It still puts about a third of the pairs of one pant frame and one other frame in
   the wrong order, and stays below the first annotation pass (0.784).
 - Whether labels or detector set that remaining gap is open.
@@ -326,7 +330,7 @@ dog wore `M3`. #81's energy rule can do this without fitting a model. More dogs 
 
 - One laboratory, 17 young dogs, 11 dates. Seven of the dates have one dog, so the interval is approximate.
 - The table's reading turns on 0.0014 at one interval end.
-- The room arm of 12 dogs was already scored in #44. All 17 dogs are now spent for these detectors on the room file.
+- The session-file arm of 12 dogs was already scored in #44. All 17 dogs are now spent for these detectors on the session files.
 - One session's reviewed layer stops 142 s before its audio. Those frames trained the models as non-pant.
 - Many secondary numbers are shown without correction. Read them as descriptions.
 
@@ -355,9 +359,9 @@ code's hash before it scored. The track owner compared the two results after bot
 
 | Quantity | This run | Blind rebuild |
 | --- | ---: | ---: |
-| Mix minus room, as planned (D) | +0.0272 (−0.00003 to +0.0514) | +0.0273 (+0.0003 to +0.0516) |
-| Mix minus room, sessions centred (Dc) | +0.0076 (−0.0176 to +0.0313) | +0.0078 (−0.0172 to +0.0313) |
-| Voiced control, room and mix | 0.924 and 0.914 | 0.923 and 0.914 |
+| Mix minus session file, as planned (D) | +0.0272 (−0.00003 to +0.0514) | +0.0273 (+0.0003 to +0.0516) |
+| Mix minus session file, sessions centred (Dc) | +0.0076 (−0.0176 to +0.0313) | +0.0078 (−0.0172 to +0.0313) |
+| Voiced control, session file and mix | 0.924 and 0.914 | 0.923 and 0.914 |
 | First annotation pass | 0.784 (0.745 to 0.822) | 0.784 (0.745 to 0.822) |
 | Reading of the frozen table | inconclusive | inconclusive |
 
