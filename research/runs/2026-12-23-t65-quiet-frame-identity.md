@@ -355,8 +355,8 @@ In these 22 DogSpeak dogs, with #58's frames and features and no trained model, 
 of a far-band clip matched its own dog in 79% of pairwise tests. The bark frames matched in 84%.
 The quiet frames sit a median 39 dB below the clip's peak and at least 5 frame steps (50 ms) from
 any frame within 20 dB of it. That gate does not show they hold no dog sound: quieter barks, tails
-and breathing can pass it. Their match does not fade between the near and the far band. The quiet share of the bark score above
-chance is 0.85, but its interval (0.69 to 1.03) misses the 0.8 bar. So the frozen rule says
+and breathing can pass it. The near and far point estimates are similar. The quiet share of the bark score above
+chance is 0.85, but its interval (0.69 to 1.03) straddles the 0.8 bar. So the frozen rule says
 inconclusive.
 
 The interval rules out the voice-only reading's prediction (a share below 0.5). The null shows the
@@ -406,7 +406,7 @@ Split each clip's quiet frames into those **before the first** near-peak frame a
 the last** one, with a bar frozen in advance, and run the same far-band swap test on each. A bark's
 reverberation tail can reach only the trailing frames. If leading frames match as well as trailing
 ones, leak from the bark is not what carries the match, and the channel or denoiser reading gains.
-If trailing frames clearly beat leading ones, bark tails carry it. The checker's leak probe has
+A trailing advantage could reflect a lingering sound, level differences or processing at the clip edges. The checker's leak probe has
 already looked at these clips by distance to louder sound. A frozen version must list it as data
 already inspected, or use clips this PR did not score.
 
@@ -518,6 +518,6 @@ byte-identical to the committed JSON (SHA-256 `baab7c56…bcdf` and `ddc61553…
   reproducibility, not a new sample. Decision: fix needed, wording only; this revision addresses
   every finding ([changes](#changes-after-independent-check-2026-12-23))
 - Records: [LOG.md](../../LOG.md), [SOURCES.md](../../SOURCES.md#use-log) (S01, S12) and
-  [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md), each for PR #89. No README discoveries change:
-  #83's DogSpeak paragraph is not on main yet, and the primary is inconclusive. The maintainer decides
-  whether to qualify #83's wording with this result
+  [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md), each for PR #89. The primary is inconclusive.
+  The [leading and trailing frame check](https://github.com/lazarevtill/pets2human/pull/93)
+  follows up on #83 and this result.
