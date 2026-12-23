@@ -1,11 +1,5 @@
-"""Self-check by a second route (same agent as the analyst, not independent). macOS only.
+"""On hold. See the S79 source review in the #84 run record."""
 
-    python -I experiments/cat_gaze_call_length_check.py TABLE_DIR AUDIO_DIR
-
-Second decoder (macOS CoreAudio `afconvert` to 16-bit WAV, read with the stdlib `wave` module), its own frame
-code, recording scores with pandas, and Monte Carlo and brute-force permutation tests. Decoded copies go to a
-temporary folder that is deleted. Prints aggregates only.
-"""
 import itertools
 import subprocess
 import sys
@@ -20,6 +14,7 @@ from scipy import stats
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from experiments import cat_gaze_call_length as h  # noqa: E402  (only to compare the two routes' measures)
 
+h.require_audio_basis()
 table, audio = Path(sys.argv[1]), Path(sys.argv[2])
 
 

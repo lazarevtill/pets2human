@@ -1,12 +1,5 @@
-"""Exploratory checks decided after the scored run (not in the frozen plan). Aggregates only.
+"""On hold. See the S79 source review in the #84 run record."""
 
-    python -I experiments/cat_gaze_call_length_explore.py TABLE_DIR AUDIO_DIR > research/runs/2026-12-23-b01-gaze-call-length-exploratory.json
-
-E1. Negative against positive within a length-reversed pair: hiss against trill (hiss is the longer call) and
-    yowl against purr (purr is the longer call), per-cat ratio with the household bootstrap of PR #72.
-E2. Why file length and active length differ: within-valence rho between them, and the share of each file that
-    is active, by call type.
-"""
 import json
 import sys
 from pathlib import Path
@@ -17,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from experiments import cat_call_gaze_null as g  # noqa: E402
 from experiments import cat_gaze_call_length as h  # noqa: E402
 
+h.require_audio_basis()
 rows, _ = h.scores_and_trials(sys.argv[1])
 audio = h.audio_table(sys.argv[2])
 versions = sorted(audio)

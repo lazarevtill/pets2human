@@ -93,7 +93,14 @@ class Ratings(unittest.TestCase):
 
 
 class Digests(unittest.TestCase):
-    def test_run_stops_on_a_ratings_or_audio_digest_mismatch(self):
+    def test_blocked_study_does_not_open_tables_or_audio(self):
+        with self.assertRaisesRegex(SystemExit, "S79 supplement 12"):
+            m.run(None, None)
+        with self.assertRaisesRegex(SystemExit, "S79 supplement 12"):
+            m.audio_table(None)
+
+    @mock.patch.object(m, "require_audio_basis", return_value=None)
+    def test_run_stops_on_a_ratings_or_audio_digest_mismatch(self, _basis):
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / "validation_auditory.csv").write_text("not the pinned file")
             with self.assertRaisesRegex(ValueError, "validation_auditory.csv is not the pinned input"):

@@ -1,12 +1,8 @@
-"""B01, cats: does gaze at a played call follow the call's length, within each valence?
-Frozen plan: research/runs/2026-12-23-b01-gaze-call-length.md.
+"""B01, cats: synthetic checks for the gaze and call length plan.
 
-    python -m experiments.cat_gaze_call_length --power   # primary and S1 power
-    python -I experiments/cat_gaze_call_length.py TABLE_DIR AUDIO_DIR > research/runs/2026-12-23-b01-gaze-call-length.json
+    python -m experiments.cat_gaze_call_length --power
 
-TABLE_DIR holds data_auditory.csv and validation_auditory.csv from DataverseNL doi:10.34894/EYN5Y7 v1.0
-(CC BY-NC-ND 4.0). AUDIO_DIR holds the 12 files of PeerJ supplement 12 (CC BY 4.0). Both stay outside Git.
-The printed JSON holds aggregates only: no cat, home, recording, file name or per-file value.
+S79 stimulus analysis is on hold. See the source review in the #84 run record.
 """
 
 import hashlib
@@ -130,8 +126,13 @@ def version_of(name):
     return cats[0] + digits[0]
 
 
+def require_audio_basis():
+    raise SystemExit("S79 supplement 12 is on hold pending a documented source decision")
+
+
 def audio_table(folder):
     """version -> measures for every audio file; stops unless the files map one-to-one onto the 12 versions."""
+    require_audio_basis()
     import soundfile as sf
 
     files = sorted(p for p in Path(folder).rglob("*") if p.suffix.lower() in AUDIO_SUFFIXES and not p.name.startswith("."))
@@ -264,6 +265,7 @@ def verdict(test):
 
 
 def run(table_dir, audio_dir):
+    require_audio_basis()
     ratings_path = Path(table_dir) / "validation_auditory.csv"
     if ratings_path.exists():
         require_sha256(ratings_path.name, hashlib.sha256(ratings_path.read_bytes()).hexdigest(), RATINGS_SHA256)

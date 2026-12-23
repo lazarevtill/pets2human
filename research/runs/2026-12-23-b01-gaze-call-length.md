@@ -1,21 +1,17 @@
 # Run: B01 · does cats' gaze at a played call follow the call's length?
 
-- Status: **inconclusive: a length link is not shown** (reanalysis, low power). Within valence, the
-  rank link between call length and gaze was 0.17 (exact p = 0.60; home interval −0.36 to 0.65). Plan frozen in
-  `65b7173`, code in `80586a0`, scored once. [Results](#results--2026-12-23)
-- Species and scope: cats as listeners. One published playback study in 13 homes, reanalysed from its
-  public tables and its published stimulus files. This project plays no sounds to animals. The 12 stimulus
-  files are decoded locally only to measure their length and level
-- Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.5) acts as
-  track owner, data steward, analyst and first self-checker. An independent checker agent replays the PR afterwards
-- Date: 2026-12-23. Python 3.13.13 with numpy 2.4.6, scipy 1.17.1 and soundfile 0.14.0 (libsndfile 1.2.2)
-- Command: `python -I experiments/cat_gaze_call_length.py TABLE_DIR AUDIO_DIR > research/runs/2026-12-23-b01-gaze-call-length.json`.
-  `TABLE_DIR` holds `data_auditory.csv` and `validation_auditory.csv`; `AUDIO_DIR` holds the 12 MP3 files of
-  supplement 12. Both stay outside Git. [Reproduce](#reproduce)
-- [Output](2026-12-23-b01-gaze-call-length.json), aggregates only, SHA-256
-  `71f2c3cab79c0e3f36a29276a044bfb89a0647109121db8ce8dd52ce155425e0`.
-  [Exploratory output](2026-12-23-b01-gaze-call-length-exploratory.json), SHA-256
-  `7121bda0ab5004848362ab76da8c44912bad91b18c79c95a4186c664ecb12e87`
+- Status: **blocked on the source basis for S79 supplement 12**. The original agent measured
+  the stimuli before settling permission from the third-party creators. Its earlier clearance
+  judgment in the frozen plan is superseded. Both sets of estimates are withdrawn.
+- Scope: publicly released measurements of playback trials with cats in 13 homes.
+  This project did not play sounds to animals or collect new recordings.
+- Owner: @lazarevtill, [PR #84](https://github.com/lazarevtill/pets2human/pull/84).
+  Parent [PR #72](https://github.com/lazarevtill/pets2human/pull/72) used the trial tables only.
+  The new question requires the stimulus audio as well.
+- Record of attempts: plan `65b7173`, code `80586a0`, original analysis `2e501e8`,
+  input digest checks `49ae260`. The previous results remain in history. The
+  [primary](2026-12-23-b01-gaze-call-length.json) and
+  [exploratory](2026-12-23-b01-gaze-call-length-exploratory.json) files now report only the hold.
 
 > **This is a reanalysis, and part of the answer is foreseeable.** [PR #72](https://github.com/lazarevtill/pets2human/pull/72)
 > published the mean gaze per call type (hiss 4.93 s, yowl 6.13 s, trill 7.55 s, purr 7.98 s) and the article says
@@ -187,155 +183,36 @@ original output kept.
   (trill and hiss files small, purr files large, one yowl file small) was seen. No audio was decoded.
 - PMC open-data JSON for the article (licence code and file checksums).
 
-## Results · 2026-12-23
+## Source review and handoff · 2026-12-23
 
-Scored once with code `80586a0` on the frozen plan. A positive rho means recordings with longer calls drew more
-gaze than other recordings of the same valence.
+The [article](https://doi.org/10.7717/peerj.21292) is CC BY 4.0. The original videos used to
+prepare the MP3 stimuli came from internet sources and caregivers. The available notice
+does not establish permission for the exact use of that material. The data steward's earlier
+conclusion in the frozen plan is withdrawn. [PR #85](https://github.com/lazarevtill/pets2human/pull/85)
+also withdrew its use of this audio.
 
-**Checks.** 96 of 96 trials eligible: 24 cats, 13 homes, 12 recordings. The 12 MP3 files mapped one-to-one onto
-the 12 recordings by name, and the 12 rating IDs did too. All files are stereo at 44.1 kHz with 12 distinct
-digests. No active length exceeded its file length.
+Claude Code (Opus 5.5) handled data, analysis and first checks for @lazarevtill. The
+[independent checker](https://github.com/lazarevtill/pets2human/pull/84#issuecomment-7976202753)
+replayed the earlier calculation on the same inputs and flagged the rights gap. The
+maintainer review withdrew the primary and exploratory estimates and disabled their
+audio entry points. The next step is a documented source decision covering the specific
+third-party material, followed by a review of eligibility before any new audio work.
 
-**C1, the measure against the article.** Mean active length per call type: trill 0.42 s, hiss 0.87 s, yowl 0.90 s,
-purr 3.10 s. By active length (not file length; the JSON key says "file"), hiss and trill calls were shorter than
-purr and yowl calls in 30 of 36 pairs, and the planned check holds. C1 cannot catch a numbering swap within one call
-type; that stays an assumption (see the limits). But by active length yowl was no longer than hiss: the article's order rests on purr, and on yowl only
-when file length is used (exploratory E2 below).
+### Reproduce the synthetic checks
 
-**Primary.** Within valence, the rank correlation between log active length and the recording score was
-***ρ_w* = 0.17, exact p = 0.60** over 518,400 arrangements. Two negative-valence files have the same active length
-(10 ms steps), so the smallest possible p is 4/518,400, not the 2/518,400 the plan stated. **Verdict: not shown.** The test needed |*ρ_w*| ≥ 0.629
-and had about 26% power for a true correlation of 0.5. So this null is only weak evidence against a length link.
+Use Python 3.13 and the [pinned dependencies](../../experiments/cat_gaze_call_length_requirements.txt).
+No audio or study tables are needed. These tests check the method only.
 
-| Test | rho | Exact p | Reading |
-| --- | --- | --- | --- |
-| Primary: active length, within valence | 0.17 | 0.60 | not shown |
-| S1 within call type (1,296 arrangements) | 0.25 | 0.61 | not shown; power at most 48% even at 0.9 |
-| S2 file length, within valence | 0.49 | 0.14 | not shown; larger than with active length |
-| S3 expert intensity (mean of 6 raters), within valence | 0.16 | 0.64 | not shown |
-| C2 threshold 20 dB below the peak | 0.13 | 0.69 | same reading |
-| C2 threshold 40 dB below the peak | 0.37 | 0.27 | same reading |
-| C3 level as the predictor | −0.03 | 0.96 | no level link; level and active length rho 0.14; level range 6.8 dB |
-| C4 outcome without cat centring | 0.07 | 0.82 | same reading |
+```sh
+python -m unittest tests.test_cat_gaze_call_length -v
+python -m experiments.cat_gaze_call_length --power
+```
 
-**S4, homes resampled.** 95% interval for *ρ_w*: **−0.36 to 0.65** (10,000 draws; 62 dropped because a recording
-had no trial). 75% of draws were above 0. **C5:** leaving one home out gave *ρ_w* from −0.001 to 0.43; 12 of 13 sets
-stayed above 0. The descriptive rho over all 12 recordings, ignoring valence, was 0.14.
+### Credits
 
-**Exploratory, planned in outline: no length overlap between hiss and purr.** Every purr file was longer than every
-hiss file (0 hiss files reached the shortest purr). In these recordings length and call type cannot be separated
-for the hiss–purr pair. The hiss–purr ratio over all six recordings is 0.62, as in #72.
+Kiki E. Spoelstra, Jennifer Vonk, Evy van Berlo, José Kok and Mariska E. Kret prepared
+the stimuli and collected and released the trial data. Jenna Yeisley second-coded 20% of
+the videos. Six animal behaviour experts rated the stimuli. The original makers of the
+third-party footage were not named.
 
-**Forecast.** *ρ_w* about 0.4 with p > 0.05 was forecast. The sign and the "not shown" reading were right; the size
-was smaller (0.17). S1 was forecast near 0 and came out 0.25, not significant.
-
-**Self-check, second route (same agent, not independent).** `experiments/cat_gaze_call_length_check.py` decodes the
-MP3 files with macOS CoreAudio (`afconvert` to 16-bit WAV, read with the standard `wave` module), uses its own frame
-code, computes the scores with pandas, and tests by 20,000 random within-valence shuffles (another seed) and by
-brute-force enumeration for S1. It gives *ρ_w* 0.1729 (Monte Carlo p 0.608) and S1 0.25 (exact p 0.613), matching
-the harness. File and active lengths agree between the two decoders to 0.000 s, and the length order within each
-valence is the same.
-
-**Exploratory, decided after scoring** (`experiments/cat_gaze_call_length_explore.py`; same household bootstrap as
-#72, 10,000 draws, seed 20261223). The script was run twice: the second run only added the call-type file lengths
-in E2.
-
-- **E1. Negative against positive with length reversed.** Hiss calls were about twice as long as trills (active
-  length ratio 2.06), yet cats gazed less after hiss than after trill: ratio **0.68 (0.44 to 1.07)**. Purr was
-  about 3.4 times as long as yowl; yowl against purr gave 0.82 (0.54 to 1.20). In the hiss–trill pair the longer
-  call drew less gaze, so length cannot produce that gap. The interval includes equal gaze, valence still differs
-  between the two calls, and the comparison was chosen after seeing the results. It leans against length as the
-  explanation of less gaze after hiss; it does not show it.
-- **E2. File against active length.** Within valence they correlate at 0.47. Trill and yowl files are about 75%
-  active; hiss and purr files about 98%. Mean file length: trill 0.67 s, hiss 0.89 s, yowl 1.19 s, purr 3.18 s.
-  So "yowl longer than hiss" holds for whole files but not for the sounding part. S2's larger rho (0.49) likely
-  reflects this quieter part of trill and yowl files.
-
-**Conclusion.** In these 12 recordings, a link between how long a call sounded and how long cats then gazed toward
-the speaker was **not shown** within valence (0.17, p = 0.60) or within call type (0.25, p = 0.61). The test was
-small and could miss a moderate link. Length therefore stays possible as an explanation of less gaze after hiss
-than after purr, but these data cannot separate it from call type: every purr was longer than every hiss. An
-exploratory comparison points the other way (less gaze after hiss than after the shorter trill). Gaze is a
-listener's behaviour; this says nothing about what the calls mean or what the callers felt.
-
-**Evidence strength.** Weak. One study, 12 recordings, 24 cats in 13 homes, a reanalysis of trials already used in
-#72. Low power for the primary (26% at 0.5) and very low for S1. Self-checked by a second route, and an
-[independent check](https://github.com/lazarevtill/pets2human/pull/84#issuecomment-7976202753) by a separate agent reproduced every number. That check replayed the same data; it is
-not a replication on new cats.
-
-**Limits.**
-
-- A reanalysis of #72's trials with a new predictor, not a replication. The call-type part was foreseeable.
-- 12 recordings. Within valence, length and call type go together, so the primary does not isolate length.
-- The file numbering is assumed to match `Stim_version` and the rating IDs. Nothing verifies it; S1 depends on it most.
-- Active length measures the sounding part of the file. What a cat hears also depends on the speaker (a JBL Go),
-  the room and distance. The playback level in each home was not recorded.
-- The S2 (file length) result is larger than the primary. File length includes quiet parts, mainly in trill and
-  yowl. Which length matters to a cat is not known.
-- Gaze over 120 s is coarse. Other outcomes (approach, first look) were not tested here.
-
-**One next discriminating test.** Repeat the within-call-type test (S1) on a published playback study with many
-recordings per call type, per-trial listener responses, and stimulus files or listed durations. Here, with 3
-recordings per type, it needed rho ≥ 0.875 and had at most 48% power even if the true link were 0.9. If gaze rises
-with length among recordings of one call type, length is a real confound for B01 playback outcomes. If a test with
-enough power finds no such link, length becomes an unlikely explanation of call-type differences in response.
-
-## Reproduce
-
-1. Unpack `data_auditory.csv` and `validation_auditory.csv` from `5. PROCESSED DATA.zip` (S79, digests above)
-   into a private `TABLE_DIR`.
-2. Fetch `https://pmc-oa-opendata.s3.amazonaws.com/PMC13218337.1/peerj-14-21292-s012.zip` (SHA-256
-   `ddec4debb1a91da6140b705484ec452c6cf4f4c9303a0e5e5b680be9f6bb7044`) and unpack its 12 MP3 files into a private
-   `AUDIO_DIR`.
-3. With numpy 2.4.6, scipy 1.17.1 and soundfile 0.14.0 (`experiments/cat_gaze_call_length_requirements.txt`), run
-   from the repository root:
-   - `python -I experiments/cat_gaze_call_length.py TABLE_DIR AUDIO_DIR` (scored output, about 5 s)
-   - `python -m experiments.cat_gaze_call_length --power` (synthetic power figures for the primary and S1, about 20 s).
-     Before the fix after the independent check it printed only the primary figures, and the plan's S1 figures
-     needed `power(per_stratum=3, strata=4)`
-   - `python -I experiments/cat_gaze_call_length_check.py TABLE_DIR AUDIO_DIR` (self-check; macOS, pandas)
-   - `python -I experiments/cat_gaze_call_length_explore.py TABLE_DIR AUDIO_DIR` (exploratory output)
-   - `python -m unittest tests.test_cat_gaze_call_length` (synthetic data only)
-4. Delete the unpacked tables and audio afterwards.
-
-## Changes after independent check (2026-12-23)
-
-The [independent check](https://github.com/lazarevtill/pets2human/pull/84#issuecomment-7976202753) of `2e501e8` passed. It was a same-data replay by a separate agent: byte-identical
-output, and its own script matched every number to 4 decimals. It is not a replication on new cats. Its notes
-were handled as follows; the plan text above is unchanged.
-
-- *Digests.* The plan says the script stops on a digest mismatch, but the harness pinned only `data_auditory.csv`.
-  It now also stops unless `validation_auditory.csv` and the sorted audio-file digest match the values in the
-  sources table. The scoring command was rerun on the same inputs: the output is byte-identical (SHA-256
-  `71f2c3ca…25e0`), so no number changed. A synthetic test covers both stops.
-- *Power command.* `--power` now prints the S1 figures (four strata of 3) next to the primary ones. Rerun: bar
-  0.629, power 11%, 26%, 54%, 93%; S1 bar 0.875, power 2.5%, 6.3%, 18%, 48%, as in the plan.
-- *C1 wording.* The 30 of 36 pairs count active length, not file length. C1 cannot catch a numbering swap within
-  one call type.
-- *Records.* The run record, LOG and DISCOVERY_REVIEWS rows now cite the check instead of "pending".
-- *Not fixed here: audio source basis.* The checker asks the maintainer to confirm this narrow use of the
-  supplement-12 audio (local measurement of length and level; only call-type means published) or to record it as
-  the data steward's decision, as was done for S01 in PR #17. That decision belongs to the owner and is still open.
-
-## Handoffs and track record
-
-- Track: B01 (recipient response). Parent: [PR #72](https://github.com/lazarevtill/pets2human/pull/72), whose
-  stated next test this is. It is unclaimed: no open or closed PR or branch asks it
-  (`gh pr list --state all` and `git ls-remote --heads origin` checked on 2026-12-23)
-- Independence: #72 tested valence and never measured stimulus length or used the expert ratings.
-  [#74](https://github.com/lazarevtill/pets2human/pull/74) (draft) tests approach within 50 cm by call type, a
-  different outcome. Same trials as #72, so this is a reanalysis, not a replication
-- Track owner / data steward / analyst / first self-check: Claude Code (Opus 5.5) for @lazarevtill; the roles
-  overlap. Independent checker: a separate agent, [check of `2e501e8`](https://github.com/lazarevtill/pets2human/pull/84#issuecomment-7976202753): pass, a same-data replay
-- Plan commit `65b7173`; code `80586a0`; [PR #84](https://github.com/lazarevtill/pets2human/pull/84), opened
-  as a draft right after the plan commit
-- Outputs: data steward, the digests, terms and gap above and the cache entry for supplement 12; analyst, the
-  scored and exploratory JSON; first self-check, the second-route script. Open: the owner's decision on the narrow
-S79 audio use (see the changes below); maintainer review. The unpacked
-  tables and audio in the run's private scratch were deleted after the run
-- Records: [LOG.md](../../LOG.md), [SOURCES.md](../../SOURCES.md) (S79 use row), [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md).
-  Proposed impact: no discovery changed
-- Credits: Kiki E. Spoelstra, Jennifer Vonk, Evy van Berlo, José Kok and Mariska E. Kret designed the study,
-  prepared the stimuli, collected, coded and released the data; Jenna Yeisley second-coded 20% of the videos;
-  six animal behaviour experts rated the stimuli. The stimuli came from Internet photographs, YouTube videos and
-  caregivers' videos, whose makers are not named in the article
+[Log](../../LOG.md) · [Sources](../../SOURCES.md) · [Discovery review](../../DISCOVERY_REVIEWS.md)
