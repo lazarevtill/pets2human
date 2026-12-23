@@ -1,15 +1,21 @@
 # Run: DogSpeak · do quiet frames before a clip's first bark match its dog across the file range as well as quiet frames after its last bark?
 
 - Status: **inconclusive** under the frozen rule, sub-case "unresolved" ([results](#results-2026-12-23)).
-  Far band, 17 dogs: quiet frames before the first bark matched their dog in 0.689 of pairwise tests
-  (0.619 to 0.754), frames after the last bark in 0.758 (0.670 to 0.831). D = +0.069 (−0.006 to
-  +0.138). Plan frozen in `23f5f21` before any extra clip was fetched and before any cepstrum,
-  distance or score; harness and tests in `7a32aa2`; scored once. Self-checked by a second route.
-  An independent check is pending
+  Far band, 17 dogs: quiet frames before the first near-peak frame (within 20 dB of the clip's peak)
+  matched their dog in 0.689 of pairwise tests (0.619 to 0.754), quiet frames after the last
+  near-peak frame in 0.758 (0.670 to 0.831). D = +0.069 (−0.006 to +0.138). Plan frozen in
+  `23f5f21` before any extra clip was fetched and before any cepstrum, distance or score; harness
+  and tests in `7a32aa2`; scored once. Self-checked by a second route. An
+  [independent check](https://github.com/lazarevtill/pets2human/pull/93#issuecomment-7981501638)
+  at `8bd718f` reproduced every number and asked for wording and disclosure fixes, made on
+  2026-12-23 ([changes](#changes-after-independent-check-2026-12-23)). In the frozen title and plan,
+  "bark" means a near-peak frame
 - Outputs: [scored run](2026-12-23-t65-lead-trail-quiet.json), SHA-256
   `7647abac40eed8bf871d7db0180fec5cf95d9984e267fa9e03b091c9805fd88a`;
   [exploratory run](2026-12-23-t65-lead-trail-quiet-exploratory.json), SHA-256
-  `32f8b37336df401c90dafcc70d193c79c44ceb28bf872f2672b3a8e7d4eb6307`
+  `bc86ca8f06e2b6f0abdf9eb1df29111a9ab600a1e34267275e328a1a6bd4351b` (was
+  `32f8b37336df401c90dafcc70d193c79c44ceb28bf872f2672b3a8e7d4eb6307` before the label-free
+  clip-edge counts were added after the check)
 - Species and scope: dogs; DogSpeak (S01) only; the release dogs with at least 500 clips, in
   #83's file bands. "Dog" is the release's dog ID, which is one web channel. Nothing here concerns
   situation, meaning or feeling
@@ -358,7 +364,7 @@ and D (+0.03) too low.
    below the peak, the trailing ones 34.4 dB. Per clip, the trailing frames are a median **8.1 dB
    louder**; 478 of 574 clips have louder trailing frames. Mean distance from the near-peak run:
    leading 7.0 frame steps, trailing 10.0 (medians). So the trailing frames are louder although they
-   sit farther from the bark.
+   sit farther from the near-peak run.
 6. **Composition of #89's quiet arm (no score):** the rebuild of #89's admission gives 22 dogs and
    1,041 clips, as #89 reported. Of its 69,471 quiet frames, 9.0% are leading, 66.1% interior and
    24.9% trailing. So 91% of #89's quiet frames came after the first near-peak frame.
@@ -389,18 +395,24 @@ Output: [`2026-12-23-t65-lead-trail-quiet-exploratory.json`](2026-12-23-t65-lead
 code: [`t65_lead_trail_quiet_explore.py`](../../experiments/t65_lead_trail_quiet_explore.py). Same 17
 dogs, 574 clips and resample weights. These do not change the verdict.
 
-Does the trailing advantage follow the louder frames nearest the bark? Each side keeps m frames, but
-chosen differently:
+Does the trailing advantage follow the louder frames nearest the near-peak run? Each side keeps m
+frames, but chosen differently:
 
 | Frames kept per side | Leading | Trailing | D | Level gap, trailing minus leading |
 | --- | --- | --- | --- | --- |
-| Nearest the bark (the primary, reproduced) | 0.689 | 0.758 | +0.069 (−0.006 to +0.138) | 8.1 dB |
-| Farthest from the bark | 0.657 (0.580 to 0.731) | 0.738 (0.653 to 0.822) | +0.081 (−0.003 to +0.165) | 3.3 dB |
+| Nearest the near-peak run (the primary, reproduced) | 0.689 | 0.758 | +0.069 (−0.006 to +0.138) | 8.1 dB |
+| Farthest from the near-peak run | 0.657 (0.580 to 0.731) | 0.738 (0.653 to 0.822) | +0.081 (−0.003 to +0.165) | 3.3 dB |
 | Quietest | 0.675 (0.601 to 0.748) | 0.742 (0.660 to 0.825) | +0.068 (−0.009 to +0.143) | 3.4 dB |
 
 Cutting the level gap from 8 dB to about 3 dB leaves D where it was. So the extra trailing match does
-not seem to sit only in the loudest frames just after the bark. This is weak: with a median of 12
-trailing frames, the farthest frames are often still close to the bark.
+not seem to sit only in the loudest frames just after the last near-peak frame. This is weak: with a
+median of 12 trailing frames, the farthest frames are often still close to it.
+
+Added after the independent check, label-free, no score (`clip_edges_after_check` in the same JSON):
+in 489 of the 574 clips the selected leading frames include one of the clip's first 3 frames (its
+opening 45 ms). In 192 the selected trailing frames include one of its last 3. In 81 a frame above
+the 30 dB gate comes before at least one selected leading frame (in 50, before all of them). With 3
+frames cut from each clip end, 2 dogs keep 8 eligible clips per band, and 10 keep 4.
 
 ### Self-check, second route by the same agent
 
@@ -413,34 +425,44 @@ leading 0.6892 (0.6187 to 0.7540), trailing 0.7578 (0.6703 to 0.8311), D interva
 
 ### Reading, no stronger than the evidence
 
-In these 17 DogSpeak dogs, quiet frames **before** a far-band clip's first bark matched the clip's
-own dog in 69% of pairwise tests (chance 50%). That cue sits where this clip's bark tail cannot
-reach. So #89's quiet-frame match is not only bark tails. Some dog- or channel-specific sound is
-there before the bark.
+In these 17 DogSpeak dogs, quiet frames **before** a far-band clip's first near-peak frame (within
+20 dB of the clip's peak) matched the clip's own dog in 69% of pairwise tests (chance 50%). The tail
+of the clip's near-peak sound cannot reach these frames. So #89's quiet-frame match is not only the
+tails of near-peak sound. Some dog- or channel-specific sound is there before the first near-peak
+frame. Earlier, quieter sound (20 to 30 dB below the peak), breathing or a clip-start effect can
+still reach them. In 489 of 574 clips the selected leading frames include one of the clip's first 3
+frames, so in these data the leading cue cannot be told apart from a clip-start effect, such as the
+detector's cut or the denoiser starting up. The checker's exploratory probe without the 81 clips
+that have above-gate sound before a selected leading frame still found leading 0.654 (0.559 to
+0.738) on 11 dogs, and 0.709 (0.631 to 0.781) on 23 dogs at 4 clips per band.
 
-Quiet frames **after** the last bark matched better, 76%. The frozen interval for the difference
-just includes 0, so the rule says inconclusive. Every scored check points the same way, and four of
-them exclude 0. The trailing frames are also about 8 dB louder. At the stricter 40 dB gate, leading
-frames no longer matched (0.52) while trailing frames did (0.75).
+Quiet frames **after** the last near-peak frame matched better, 76%. The frozen interval for the
+difference just includes 0, so the rule says inconclusive. Every scored check points the same way,
+and four of them exclude 0. The trailing frames are also about 8 dB louder. At the stricter 40 dB
+gate, leading frames no longer matched (0.52) while trailing frames did (0.75).
 
-*Interpretation, not tested here:* both rivals carry part of the quiet-frame match. A pre-bark part
-fits the recording chain or the denoiser, or sound such as breathing. A trailing surplus fits sound
-that lingers after a bark, or a difference between clip starts and clip ends. This run does not
-tell those two apart. Exploratory: the surplus stays when the louder trailing frames are left out.
+*Interpretation, not tested here:* both rivals carry part of the quiet-frame match. A part before
+the first near-peak frame fits the recording chain, the denoiser or the clip start, or sound such as
+breathing. A trailing surplus fits sound that lingers after the near-peak sound, or a difference
+between clip starts and clip ends. This run does not tell those apart. Exploratory: the surplus
+stays when the louder trailing frames are left out.
 
-Context for #89: 91% of #89's quiet frames came after the first bark. So #89's quiet arm was mostly
-the part where tails can reach.
+Context for #89: 91% of #89's quiet frames came after the first near-peak frame. So #89's quiet arm
+was mostly the part where tails of near-peak sound can reach.
 
-For a translator: DogSpeak dog IDs are one channel each. Quiet frames before any bark still tell
-dogs apart, so a DogSpeak feature needs a channel control. None of this concerns situation, meaning
-or intent, and nothing here is a translation.
+For a translator: DogSpeak dog IDs are one channel each. Quiet frames at the clip start, before the
+first near-peak frame, still tell dogs apart, so a DogSpeak feature needs a channel control. None of
+this concerns situation, meaning or intent, and nothing here is a translation.
 
-**Evidence strength:** inconclusive for the primary D. Moderate, within scope, that pre-bark quiet
-frames alone match far-band dogs above chance (0.619 lower end, every band shuffle beaten, same in
-the near band and on fresh clips, but not at the 40 dB gate). Weak for a trailing surplus: one sign
-across all checks, but the primary interval touches 0 and the checks share dogs. Plan, harness and
-the single scoring run were committed in order. A second route by the same agent matched every
-primary number. One dataset, 17 of 32 dogs, 7 of them shiba inu. No independent check yet.
+**Evidence strength:** inconclusive for the primary D. Moderate, within scope, that quiet frames
+before the first near-peak frame, mostly the clip's opening frames, match far-band dogs above chance
+(0.619 lower end, every band shuffle beaten, same in the near band and on fresh clips, but not at the
+40 dB gate). This does not show sound before a bark, because a clip-start effect is not separated.
+Weak for a trailing surplus: one sign across all checks, but the primary interval touches 0 and the
+checks share dogs. Plan, harness and the single scoring run were committed in order. A second route
+by the same agent matched every primary number. An independent checker reproduced every number,
+rebuilt the split and the swap rule in its own loops, and found the same verdict. One dataset, 17 of
+32 dogs, 7 of them shiba inu.
 
 ### Limits
 
@@ -448,12 +470,20 @@ primary number. One dataset, 17 of 32 dogs, 7 of them shiba inu. No independent 
   17 of 32 dogs pass; 7 are shiba inu.
 - Most summaries rest on 3 to 5 frames per side (median m 4). The means-only check agrees, but the
   features are noisy.
-- Distance is matched by rank, not time. The trailing frames sit farther from the bark (10 against 7
-  frame steps) and are louder.
-- Leading frames are not pure channel. They can hold breathing, distant sound or the tail of an
-  earlier bark that the detector cut off.
-- Leading frames sit at clip starts and trailing frames at clip ends. A difference in how the
-  detector or the denoiser treats the two edges is not tested.
+- Distance is matched by rank, not time. The trailing frames sit farther from the near-peak run (10
+  against 7 frame steps) and are louder.
+- The arms are set by the first and last near-peak frame, not by a bark label. Leading frames are
+  not pure channel. They can hold breathing, distant sound or the tail of an earlier, quieter sound.
+  In 81 of 574 clips a frame above the 30 dB gate comes before a selected leading frame (in 50,
+  before all of them).
+- Leading frames sit at clip starts and trailing frames at clip ends. In 489 of 574 clips the
+  selected leading frames include one of the clip's first 3 frames; in 192 the selected trailing
+  frames include one of its last 3. Cutting 3 frames from each end leaves 2 eligible dogs. So a
+  clip-start effect (the detector's cut, the denoiser starting up) limits the leading match itself,
+  not only D, and it is not tested.
+- Power: the D interval has a half-width of about 0.072. Its upper end falls below 0.05 only if D is about
+  −0.02 or lower. So with 17 dogs the frozen rule could hardly return the channel reading, even if
+  both arms matched equally.
 - The primary's candidates include positions 1 to 30, which #83 and #89 scored before. The
   fresh-clip check agrees in direction, on 10 dogs.
 - The fetch depth (120) and the frame bar (m ≥ 3) were chosen from the label-free count on positions
@@ -462,7 +492,8 @@ primary number. One dataset, 17 of 32 dogs, 7 of them shiba inu. No independent 
   band.
 - The intervals resample dogs, with clips fixed. Variation from drawing other clips is left out.
 - The run used the shared environment's numpy 2.4.6 and scikit-learn 1.10.0, not T-6's pins.
-- The exploratory picks were chosen after the scores. The self-check was done by the same agent.
+- The exploratory picks and the clip-edge counts were chosen after the scores. The self-check was
+  done by the same agent. The checker's probes were its own exploratory choices.
 
 ### One next discriminating test
 
@@ -470,7 +501,10 @@ Separate a lingering tail from a clip-edge effect. Freeze a time bar, for exampl
 frames at least 300 ms after the last near-peak frame, where a room tail should have died away. Pick
 leading frames at the same level as those trailing frames. Count eligible clips label-free first. If
 these late trailing frames still beat level-matched leading frames, the surplus is a clip-end
-effect, not a tail. If the surplus disappears, sound lingering after the bark carries it.
+effect, not a tail. If the surplus disappears, sound lingering after the near-peak sound carries it.
+This test keeps the leading frames at the clip start. So it can separate a tail from a clip-end
+effect, but not sound before the first near-peak frame from a clip-start effect. That needs leading
+frames well inside the clip, which DogSpeak's cut clips rarely give (2 dogs at 8 clips per band).
 
 ### Reproduce
 
@@ -514,6 +548,45 @@ names, file numbers, dog IDs, features or per-clip values. Nothing adapted from 
 shared. **Open gap:** the published sources do not document permission from the YouTube and TikTok
 video owners. No new source ID; S336 to S338 stay unused.
 
+## Changes after independent check, 2026-12-23
+
+A separate checker agent replayed this PR at `8bd718f`
+([comment](https://github.com/lazarevtill/pets2human/pull/93#issuecomment-7981501638)). It matched
+every number and the verdict, and asked for four fixes. The maintainer's
+[earlier comment](https://github.com/lazarevtill/pets2human/pull/93#issuecomment-7981337092) asked
+for the first one too. The frozen plan, the scored code path and the scored JSON are unchanged. The
+verdict is unchanged: inconclusive, "unresolved".
+
+1. **Wording (major).** The status, reading, evidence, PR body, LOG row and DISCOVERY_REVIEWS row
+   said "before the first bark", "after the last bark" and "this clip's bark tail cannot reach
+   them". The arms are set by the first and last near-peak frame, within 20 dB of the clip's peak.
+   The text now says that, and the tail statement now covers only the near-peak sound. The frozen
+   title and plan keep their words; there "bark" means a near-peak frame. The PR title changed the
+   same way. The checker found above-gate frames (20 to 30 dB below the peak) before a selected
+   leading frame in 81 of 574 clips (in 50, before all of them). Its exploratory probe without those
+   clips: leading 0.654 (0.559 to 0.738), trailing 0.724, D +0.070 (−0.073 to +0.207), 11 dogs and
+   344 clips; at 4 clips per band, leading 0.709 (0.631 to 0.781), D +0.081 (−0.002 to +0.166), 23
+   dogs. The 81 and 50 were recounted here, label-free; the probe's scores are the checker's and
+   were not rerun.
+2. **Clip start (minor).** New label-free counts, no score, in the exploratory JSON
+   (`clip_edges_after_check`): in 489 of 574 clips the selected leading frames include one of the
+   clip's first 3 frames; in 192 the selected trailing frames include one of its last 3. With 3
+   frames cut from each clip end, 2 dogs keep 8 eligible clips per band (10 keep 4). So the leading
+   match cannot be separated from a clip-start effect in these data. The reading, evidence, limits
+   and next test now say this, and that the next test cannot separate it either.
+3. **Listing digest (minor).** The code checked every clip against `listing.csv` but not
+   `listing.csv` itself. It now stops unless `listing.csv` has the pinned SHA-256
+   `d19d372234c0812fc377a897d5da5e35298da535d242742a63a7c6d2fc2f8c05`. A synthetic test covers the
+   stop. The file matched in the scored run, so no number changes.
+4. **Power (minor).** The limits now say that the D interval's half-width (about 0.072) meant the
+   channel reading needed D at about −0.02 or lower, so the rule could hardly return it with 17 dogs.
+
+Also: the status, evidence and handoffs no longer say the independent check is pending. The module
+docstrings say near-peak frame instead of bark. Rerun after these changes with the planned commands:
+the scored JSON is byte-identical (`7647abac…d88a`). The exploratory JSON keeps all earlier keys
+unchanged and adds `clip_edges_after_check`; its SHA-256 changed from `32f8b373…6307` to
+`bc86ca8f…351b`. Full suite: 501 tests, 1 skipped, OK.
+
 ## Handoffs and track record
 
 - Track: T-65 ([PR #65](https://github.com/lazarevtill/pets2human/pull/65)); parent T-6
@@ -527,8 +600,14 @@ video owners. No new source ID; S336 to S338 stay unused.
   checked every clip's published digest, and kept identifiers out of Git and the JSON. As analyst it
   wrote the harness and tests, scored once and ran the exploratory step. As first self-check it redid
   the primary by a second route
-- Independent checker: pending. A separately started agent replays this PR. It should rebuild the
-  candidates, check the digests, rerun both JSON files and test its own strongest rival
+- Independent checker: a separately started agent replayed this PR at `8bd718f`
+  ([comment](https://github.com/lazarevtill/pets2human/pull/93#issuecomment-7981501638)). It read the
+  frozen plan before the record, reproduced both JSON files byte for byte and the pre-freeze count,
+  checked every digest, rebuilt the arm split and the four-distance rule in its own loops, and probed
+  three rivals. Decision: fix needed, for wording and disclosure. The fixes are listed in
+  [Changes after independent check](#changes-after-independent-check-2026-12-23)
+- Codex's automated review of `8bd718f` failed to run and was not retried here. The maintainer's
+  review and the #83 and #89 integration remain open
 - Records: [LOG.md](../../LOG.md), [SOURCES.md](../../SOURCES.md#use-log) (S01, S12) and
   [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md), each for PR #93. No README discoveries change:
   #83's and #89's DogSpeak readings are not on main, and the primary is inconclusive

@@ -40,6 +40,14 @@ class BandTest(unittest.TestCase):
         with mock.patch.object(t, "POSITIONS", 30):
             self.assertEqual(t.bands(rows, excluded)["dog_1", "F"], out["dog_1", "F"][:30])
 
+    def test_an_unpinned_listing_stops_before_any_clip_is_read(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(t, "metadata", return_value=([], {})):
+            (Path(folder) / "listing.csv").write_text("a.wav,abc\n")
+            with self.assertRaisesRegex(ValueError, "listing.csv is not the pinned version"):
+                t.candidates(Path(folder))
+
     def test_published_digest_is_sha256_or_the_git_blob_sha1(self):
         self.assertTrue(t.published(b"abc", hashlib.sha256(b"abc").hexdigest()))
         self.assertTrue(t.published(b"", "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"))
@@ -81,6 +89,25 @@ class FrameTest(unittest.TestCase):
         level[1], level[2] = -50, -40
         lead, trail = np.array([0, 1, 2, 3, 4]), np.array([10, 11, 12])
         self.assertEqual([s.tolist() for s in e.pick(lead, trail, level, "quietest")], [[1, 2, 4], [10, 11, 12]])
+
+    def test_edge_counts_find_clip_starts_ends_and_earlier_sound(self):
+        from experiments import t65_lead_trail_quiet_explore as e
+
+        def level(frames, peaks, above=()):
+            x = np.full(frames, -60.0)
+            x[list(peaks)] = 0.0
+            x[list(above)] = -25.0
+            return x
+        levels = {"plain": level(40, (10, 30)), "some": level(40, (10, 30), (2,)),
+                  "all": level(40, (10, 30), (0,)), "inner": level(70, (20, 40)),
+                  "late": level(70, (30, 60))}
+        split = {n: t.sides(x) for n, x in levels.items()}
+        chosen = {("dog_0", b): ["inner"] * 4 for b in ("R", "F")} | {("dog_1", b): ["plain"] * 4 for b in ("R", "F")}
+        out = e.edges(chosen, split, levels, list(levels))
+        self.assertEqual(out["selected_leading_touches_clip_start"], 4)
+        self.assertEqual(out["selected_trailing_touches_clip_end"], 4)
+        self.assertEqual(out["above_gate_frame_before_selected_leading"], {"some": 2, "all": 1})
+        self.assertEqual(out["dogs_eligible_without_edge_frames"], {"clips_per_band_8": 0, "clips_per_band_4": 1})
 
 
 @unittest.skipIf(np is None, "needs experiments/dogspeak_requirements.txt")

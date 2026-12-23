@@ -126,5 +126,19 @@
    "trailing": 40.43
   },
   "per_clip_trailing_minus_leading_mean_db_median": 3.43
+ },
+ "clip_edges_after_check": {
+  "clips": 574,
+  "edge_frames": 3,
+  "selected_leading_touches_clip_start": 489,
+  "selected_trailing_touches_clip_end": 192,
+  "above_gate_frame_before_selected_leading": {
+   "some": 81,
+   "all": 50
+  },
+  "dogs_eligible_without_edge_frames": {
+   "clips_per_band_8": 2,
+   "clips_per_band_4": 10
+  }
  }
 }

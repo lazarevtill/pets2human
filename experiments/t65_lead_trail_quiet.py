@@ -1,4 +1,4 @@
-"""Do quiet frames before a DogSpeak clip's first bark match its dog as well as quiet frames after its last bark?
+"""Do quiet frames before a DogSpeak clip's first near-peak frame match its dog as well as quiet frames after its last?
 Plan: research/runs/2026-12-23-t65-lead-trail-quiet.md
 
     python -I -c "import sys; sys.path.insert(0, '.'); from experiments.t65_lead_trail_quiet import main; main()" STEP ...
@@ -33,6 +33,7 @@ BOOT, PERMS, TIE = 2000, 1000, 1e-9
 BANDS = ("R", "N", "F")
 ARMS = ("leading", "trailing")
 CANDIDATES_SHA256 = "911d8d301b8c08e68b72dd12d83c8eef3038dd0238d16b84747b5a8e9060f0a0"  # #83's fetch
+LISTING_SHA256 = "d19d372234c0812fc377a897d5da5e35298da535d242742a63a7c6d2fc2f8c05"  # Hub file listing
 
 
 def number(name):
@@ -92,8 +93,10 @@ def candidates(folder, extra=None):
     rows, chosen = metadata(folder)
     if extra is None:
         chosen = {k: v[:PER_BAND] for k, v in chosen.items()}
-    with (folder / "listing.csv").open(newline="") as stream:
-        digest = dict(csv.reader(stream))
+    raw = (folder / "listing.csv").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != LISTING_SHA256:
+        raise ValueError("listing.csv is not the pinned version")
+    digest = dict(csv.reader(raw.decode().splitlines()))
     data, facts = {}, {}
     for key, source, part in (("cached", folder, slice(0, PER_BAND)), ("extra", extra, slice(PER_BAND, None))):
         if source is None:
