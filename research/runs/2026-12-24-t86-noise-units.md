@@ -1,7 +1,7 @@
 # Run: T-86 · do noise units carry the same small activity link as dog units?
 
-**Short answer: there is no sign that dog units carry more than noise units, and the link belongs to the whole sentence, not to any unit.** Within channels, the link to predicted activities is 0.0067 (0.0035 to 0.0089) for dog units and 0.0085 (0.0049 to 0.0112) for noise units from the same
-sentences: dog minus noise −0.0018 (−0.0052 to 0.0017). When unit names are shuffled inside each sentence, both links stay the same. So the small remainder in #100 is no evidence for a dog "word". The test cannot say whether the recording scene or the dog's sounds in that sentence make the link.
+**Short answer: there is no sign that dog units carry more than noise units.** Within channels, the link to predicted activities is 0.0067 (0.0035 to 0.0089) for dog units and 0.0085 (0.0049 to 0.0112) for noise units from the same
+sentences: dog minus noise −0.0018 (−0.0052 to 0.0017). So the small remainder in #100 is not special to dog units and is no evidence for a dog "word". The test cannot say whether the recording scene or the dog's sounds in that sentence make the link.
 
 - Status: **contradicted** ("dog units carry more"), as forecast. Plan `7c9f287`, scored once at `32e309e`. [Rebuilt blind with the same numbers](#independent-check-2026-12-24); the first reading, "the scene", was withdrawn
 - Species and scope: units found by a model in dog recordings (canineLexical, S310), joined to activities predicted by another model. Text annotations only, no sound or video. Nothing here is a meaning, an intent or a translation
@@ -102,8 +102,8 @@ Scored once at `32e309e`, exit 0. [Output](2026-12-24-t86-noise-units.json). 35 
 
 ### What this adds
 
-#100 left one question open: is the remaining 0.004 a signal of the dog units? Units the authors themselves set aside as noise do no worse, and shuffling the names inside a sentence changes nothing. Links of this size therefore say nothing about single dog vocal units in this release. A claimed
-link should be compared with shuffled names inside the same sentences, not only with zero or with shuffled activities.
+#100 left one question open: is the remaining 0.004 a signal of the dog units? Units the authors themselves set aside as noise do no worse. Links of this size therefore say nothing about dog vocal units in this release. A claimed
+link should be compared with noise units from the same sentences, not only with zero or with shuffled activities.
 
 It does not show that dog sounds never go with activities. The activities are guesses by a video model, the units come from a sound model, and both are coarse.
 
@@ -121,14 +121,17 @@ It does not show that dog sounds never go with activities. The activities are gu
 A separate Claude agent (Opus 5.6) rebuilt the test from the plan before it opened the harness, the score or the PR. It works for the same owner, so this is a second build, not outside review. All point values, unit lists and the verdict agree to five decimals; intervals differ by at most 0.0002 from
 random draws. It found no error in the code.
 
-**Its main finding, rerun here with [committed code](../../experiments/lexical_noise_units_explore.py)** ([output](2026-12-24-t86-noise-units-exploratory.json), exploratory). Unit names are shuffled among the units of each sentence:
+**The place in the sentence does not matter.** Rerun here with [committed code](../../experiments/lexical_noise_units_explore.py)** ([output](2026-12-24-t86-noise-units-exploratory.json), exploratory). Names are shuffled among the units of each sentence, so every unit keeps its sentences and loses its place in them:
 
-| | Link | Names shuffled inside sentences | Left to the unit itself |
+| | Link | Names shuffled inside sentences | Left to the place in the sentence |
 | --- | ---: | ---: | ---: |
 | Dog units | 0.0067 | 0.0067 | 0.0000 (−0.0004 to 0.0004) |
 | Noise units | 0.0085 | 0.0083 | 0.0001 (−0.0003 to 0.0006) |
 
-Which unit it is, and when it comes in the sentence, adds nothing measurable. The checker got the same from random time points.
+So the link rests on *which sentences* hold a unit, not on what happens just before or after it, although the measure is built on "before" and "after". This control cannot say whether it matters *which* unit it is, because each unit stays in its own sentences.
+On that point the checker has a second hint: grouping occurrences only by how densely a sentence is packed with units, ignoring their names, gives a link of 0.0100 (0.0053 to 0.0146). A coarse trait of the sentence is enough for a link of this size.
+
+**Corrected the same day.** The first version of this section, and of the PR text, read the shuffle as "the link does not belong to the unit". It does not show that.
 
 **Where the result is less firm** (exploratory, the checker's numbers):
 
