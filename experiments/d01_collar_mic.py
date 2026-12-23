@@ -258,13 +258,13 @@ def annotations(table):
     return [tuple(int(Decimal(r[k]) * 1_000_000) for k in ("tmin", "tmax")) for r in rows]
 
 
-def session_parts(room, collar, s, annotated):
+def session_parts(room, collar, s, annotated, envelope=lambda e: e):
     """Per microphone: frame tallies for both conditions, boundary counts, breath windows."""
     n = len(room) // FRAME
-    lag, ratio, ok = align(rms(collar, FRAME), rms(room, FRAME))
+    lag, ratio, ok = align(envelope(rms(collar, FRAME)), envelope(rms(room, FRAME)))
     lo, hi = max(0, -lag), min(n, len(collar) // FRAME - lag)
     cover = max(0, hi - lo) / n
-    info = dict(ratio=ratio, aligned=ok, cover=cover)
+    info = dict(ratio=ratio, aligned=ok, cover=cover, lag=lag)
     if not ok or cover < MIN_COVER:
         return info, None
     lo_t, hi_t = lo * STEP, hi * STEP

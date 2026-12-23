@@ -426,10 +426,9 @@ leading 0.6892 (0.6187 to 0.7540), trailing 0.7578 (0.6703 to 0.8311), D interva
 ### Reading, no stronger than the evidence
 
 In these 17 DogSpeak dogs, quiet frames **before** a far-band clip's first near-peak frame (within
-20 dB of the clip's peak) matched the clip's own dog in 69% of pairwise tests (chance 50%). The tail
-of the clip's near-peak sound cannot reach these frames. So #89's quiet-frame match is not only the
-tails of near-peak sound. Some dog- or channel-specific sound is there before the first near-peak
-frame. Earlier, quieter sound (20 to 30 dB below the peak), breathing or a clip-start effect can
+20 dB of the clip's peak) matched the clip's own dog in 69% of pairwise tests (chance 50%). These frames
+precede the loudest segment. Matching on this subset shows that cues are available before it.
+The composition and processing of these clips differ from a recording of untouched background. Earlier, quieter sound (20 to 30 dB below the peak), breathing or a clip-start effect can
 still reach them. In 489 of 574 clips the selected leading frames include one of the clip's first 3
 frames, so in these data the leading cue cannot be told apart from a clip-start effect, such as the
 detector's cut or the denoiser starting up. The checker's exploratory probe without the 81 clips
@@ -437,11 +436,11 @@ that have above-gate sound before a selected leading frame still found leading 0
 0.738) on 11 dogs, and 0.709 (0.631 to 0.781) on 23 dogs at 4 clips per band.
 
 Quiet frames **after** the last near-peak frame matched better, 76%. The frozen interval for the
-difference just includes 0, so the rule says inconclusive. Every scored check points the same way,
+difference includes 0, so the rule says inconclusive. Every scored check points the same way,
 and four of them exclude 0. The trailing frames are also about 8 dB louder. At the stricter 40 dB
-gate, leading frames no longer matched (0.52) while trailing frames did (0.75).
+gate, the leading estimate was close to chance (0.52) while the trailing estimate was 0.75.
 
-*Interpretation, not tested here:* both rivals carry part of the quiet-frame match. A part before
+*One possible interpretation* is that both rivals contribute to the quiet-frame match. A part before
 the first near-peak frame fits the recording chain, the denoiser or the clip start, or sound such as
 breathing. A trailing surplus fits sound that lingers after the near-peak sound, or a difference
 between clip starts and clip ends. This run does not tell those apart. Exploratory: the surplus
@@ -497,14 +496,12 @@ rebuilt the split and the swap rule in its own loops, and found the same verdict
 
 ### One next discriminating test
 
-Separate a lingering tail from a clip-edge effect. Freeze a time bar, for example trailing quiet
-frames at least 300 ms after the last near-peak frame, where a room tail should have died away. Pick
-leading frames at the same level as those trailing frames. Count eligible clips label-free first. If
-these late trailing frames still beat level-matched leading frames, the surplus is a clip-end
-effect, not a tail. If the surplus disappears, sound lingering after the near-peak sound carries it.
-This test keeps the leading frames at the clip start. So it can separate a tail from a clip-end
-effect, but not sound before the first near-peak frame from a clip-start effect. That needs leading
-frames well inside the clip, which DogSpeak's cut clips rarely give (2 dogs at 8 clips per band).
+Test whether the trailing advantage weakens with distance from the last near-peak frame.
+Freeze a minimum gap such as 300 ms and match leading and trailing frames on level. Count
+eligible clips before scoring. Compare short and long gaps on the same clips where possible.
+Attenuation would be consistent with a lingering tail, but reverberation could persist beyond
+the gap and clip-edge effects could also vary with distance. Separating the clip-start effect
+needs leading frames well inside the clip, which are rare (2 dogs at 8 clips per band).
 
 ### Reproduce
 
@@ -606,8 +603,8 @@ unchanged and adds `clip_edges_after_check`; its SHA-256 changed from `32f8b373â
   checked every digest, rebuilt the arm split and the four-distance rule in its own loops, and probed
   three rivals. Decision: fix needed, for wording and disclosure. The fixes are listed in
   [Changes after independent check](#changes-after-independent-check-2026-12-23)
-- Codex's automated review of `8bd718f` failed to run and was not retried here. The maintainer's
-  review and the #83 and #89 integration remain open
+- Codex's automated review of `8bd718f` failed to run and was not retried here. The present
+  review includes the integrated #83 and #89 records.
 - Records: [LOG.md](../../LOG.md), [SOURCES.md](../../SOURCES.md#use-log) (S01, S12) and
-  [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md), each for PR #93. No README discoveries change:
-  #83's and #89's DogSpeak readings are not on main, and the primary is inconclusive
+  [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md), each for PR #93. The primary remains
+  inconclusive. The finding in #83 is still limited to a dog and its channel.
