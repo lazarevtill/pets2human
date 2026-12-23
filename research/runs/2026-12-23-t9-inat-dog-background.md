@@ -14,8 +14,8 @@
   from the repository root: `python -m experiments.inat_dog_background_recorder CACHE_DIR YAMNET_DIR OUT_DIR`
 - Dataset source, pinned version and permitted use: iNaturalist dog sounds of #70's
   [frozen query](https://api.inaturalist.org/v1/observations?taxon_id=47144&sounds=true&without_taxon_id=924041&created_d2=2026-12-22),
-  fetched 2026-12-23. No source ID was reserved for this run; the SOURCES.md use-log row names the source in full, and
-  a ledger row (the dog counterpart of S88) waits for a maintainer-assigned ID. S65 YAMNet for frame gating. Details
+  fetched 2026-12-23. Source ID [S316](../../SOURCES.md#source-ledger), the dog counterpart of S88; the SOURCES.md
+  use-log row names the source in full. S65 YAMNet for frame gating. Details
   below
 - Creator, collection and annotation credits, source and terms links: each sound's creator, credited through the query
   link and a private credit list (sound ID, licence, attribution string). No creator names, logins, places or dog names
@@ -433,8 +433,8 @@ unchanged; the earlier wording is in Git history.
    confounds now say so and cite the checker's format-centred rescore (below).
 4. **Check 5 wording.** "Did not weaken this one" is now "barely changed this one": strict minus thinned is −0.025
    (−0.059 to 0.000), a small drop.
-5. **No ledger row yet.** Unchanged and still disclosed: no source ID was reserved for this run, so the maintainer
-   must assign one and add the ledger row (the dog counterpart of S88) before merge.
+5. **Ledger row.** No source ID was reserved for this run at that revision; S316 and its ledger row (the dog
+   counterpart of S88) were added later (note below).
 
 **The checker's own rival tests** (exploratory, chosen after seeing the result; its code is not in this repository):
 
@@ -459,6 +459,9 @@ scored run. The exploratory script gives the same output under `PYTHONHASHSEED` 
 shared venv 495 run, 1 skipped, OK; without third-party packages (Python 3.13) 471 run, 268 skipped, OK. In the venv
 with only the pinned packages the same 3 C01 tests that need scikit-learn error, as before.
 
+2026-12-23: source ID S316 assigned to the iNaturalist dog sounds; ledger row added and the "no source ID"
+placeholders replaced. No number or verdict changed.
+
 ## Handoffs and track record
 
 - Track ID: T-9 (recorder background), parent [PR #77](https://github.com/lazarevtill/pets2human/pull/77) and the
@@ -472,8 +475,7 @@ with only the pinned packages the same 3 C01 tests that need scikit-learn error,
   ([check](https://github.com/lazarevtill/pets2human/pull/87#issuecomment-7978253364)). Decision: pass; five small
   record fixes, none changing the verdict. This revision addresses every finding; see
   [Changes after independent check](#changes-after-independent-check-2026-12-23).
-- Unresolved: no human listened to the frames; no source ID was reserved for this source, so its ledger row waits for
-  the maintainer.
+- Unresolved: no human listened to the frames. Source ID: S316 (ledger row added 2026-12-23).
 - Reproduction, from the repository root with the pinned packages
   ([requirements](../../experiments/inat_background_recorder_requirements.txt)) and `OMP_NUM_THREADS=2`:
   `python -m experiments.inat_dog_background_recorder CACHE_DIR YAMNET_DIR OUT_DIR` (about 2 minutes with 2
@@ -482,5 +484,5 @@ with only the pinned packages the same 3 C01 tests that need scikit-learn error,
   `python -m unittest tests.test_inat_dog_background_recorder`. CACHE_DIR is the shared cache `inaturalist-dogs/`
   (427 sounds, manifest SHA-256 `44ae2d37…8c1f`); to rebuild it, `python -m experiments.inat_dog_sounds_fetch
   CACHE_DIR` (files the server no longer serves will differ). YAMNET_DIR is S65. OUT_DIR is a new private folder.
-- Records: [log](../../LOG.md), [sources](../../SOURCES.md) (use-log row, no source ID yet),
+- Records: [log](../../LOG.md), [sources](../../SOURCES.md) (S316 ledger and use-log rows),
   [discovery review](../../DISCOVERY_REVIEWS.md), README "Web recordings".
