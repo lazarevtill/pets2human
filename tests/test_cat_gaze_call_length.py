@@ -4,6 +4,7 @@ import random
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 try:
     import numpy as np
@@ -89,6 +90,21 @@ class Ratings(unittest.TestCase):
             self.assertEqual(out["hiss2"], (np.mean([1.5, 2.5, 3.5, 4.5, 5.5, 6.5]), 6))
             path.write_text("\n".join(lines[:-6]), encoding="utf-8")
             self.assertIsNone(m.intensity_by_version(path, VERSIONS)[0])
+
+
+class Digests(unittest.TestCase):
+    def test_run_stops_on_a_ratings_or_audio_digest_mismatch(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "validation_auditory.csv").write_text("not the pinned file")
+            with self.assertRaisesRegex(ValueError, "validation_auditory.csv is not the pinned input"):
+                m.run(tmp, tmp)
+        rows = synthetic_trials()
+        audio = {v: {"sha256": "0" * 64} for v in VERSIONS}
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.object(m, "scores_and_trials", return_value=(rows, m.version_scores(rows))), \
+                mock.patch.object(m, "audio_table", return_value=audio):
+            with self.assertRaisesRegex(ValueError, "audio file set is not the pinned input"):
+                m.run(tmp, tmp)
 
 
 class Outcome(unittest.TestCase):

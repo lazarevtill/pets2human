@@ -1,7 +1,7 @@
 """B01, cats: does gaze at a played call follow the call's length, within each valence?
 Frozen plan: research/runs/2026-12-23-b01-gaze-call-length.md.
 
-    python -m experiments.cat_gaze_call_length --power
+    python -m experiments.cat_gaze_call_length --power   # primary and S1 power
     python -I experiments/cat_gaze_call_length.py TABLE_DIR AUDIO_DIR > research/runs/2026-12-23-b01-gaze-call-length.json
 
 TABLE_DIR holds data_auditory.csv and validation_auditory.csv from DataverseNL doi:10.34894/EYN5Y7 v1.0
@@ -26,6 +26,8 @@ SEED, N_BOOT, N_POWER = 20261223, 10_000, 4_000
 FRAME_S, DB_BELOW, DB_ALT = 0.010, 30.0, (20.0, 40.0)
 VALENCE = {c: v for c, (v, _) in AUDITORY.items()}
 TABLE_SHA256 = {"data_auditory.csv": "8ca027592968145f02aeac523303cc29511d7606dcddad50d79828218f75aadb"}
+RATINGS_SHA256 = "c0c792783fbb5e82be6098211d65005113e155cd971e11edc1e202ac38789a2b"  # validation_auditory.csv
+AUDIO_SET_SHA256 = "914f2ed880bdb0fc5fe7753d22722caf74aa887824fcbec265b96b9e4cc3a41d"  # sorted file digests, concatenated
 AUDIO_SUFFIXES = {".wav", ".mp3", ".flac", ".ogg", ".aif", ".aiff"}
 
 
@@ -249,6 +251,12 @@ def hiss_purr_overlap(audio, scores):
     return out
 
 
+def require_sha256(label, got, want):
+    """Stop on a digest mismatch, as the frozen plan says."""
+    if got != want:
+        raise ValueError(f"{label} is not the pinned input (SHA-256 {got[:12]}..., want {want[:12]}...)")
+
+
 def verdict(test):
     if test["p_two_sided"] <= 0.05:
         return "supported: length is a plausible explanation" if test["rho"] > 0 else "counts against the length explanation"
@@ -256,9 +264,14 @@ def verdict(test):
 
 
 def run(table_dir, audio_dir):
+    ratings_path = Path(table_dir) / "validation_auditory.csv"
+    if ratings_path.exists():
+        require_sha256(ratings_path.name, hashlib.sha256(ratings_path.read_bytes()).hexdigest(), RATINGS_SHA256)
     rows, sc = scores_and_trials(table_dir)
     audio = audio_table(audio_dir)
     versions = sorted(audio)
+    audio_digest = hashlib.sha256("".join(sorted(audio[v]["sha256"] for v in versions)).encode()).hexdigest()
+    require_sha256("the audio file set", audio_digest, AUDIO_SET_SHA256)
     if set(sc) != set(versions):
         raise ValueError("the trial table and the audio files name different recordings")
     y = [sc[v] for v in versions]
@@ -273,8 +286,7 @@ def run(table_dir, audio_dir):
                 for c in sorted(AUDITORY)}
     out = {
         "plan_seed": SEED, "bootstrap_draws": N_BOOT, "frame_s": FRAME_S, "db_below_peak": DB_BELOW,
-        "inputs_sha256": TABLE_SHA256 | {"audio_files_sorted_digest": hashlib.sha256(
-            "".join(sorted(audio[v]["sha256"] for v in versions)).encode()).hexdigest()},
+        "inputs_sha256": TABLE_SHA256 | {"audio_files_sorted_digest": audio_digest},
         "counts": {"trials": len(rows), "cats": len({t["cat"] for t in rows}), "homes": len({t["home"] for t in rows}),
                    "recordings": len(versions), "audio_rates": sorted({audio[v]["rate"] for v in versions}),
                    "audio_channels": sorted({audio[v]["channels"] for v in versions}),
@@ -298,7 +310,6 @@ def run(table_dir, audio_dir):
         "descriptive_pooled_spearman_12": round(float(stats.spearmanr(xs, y)[0]), 4),
         "exploratory_hiss_purr_length_overlap": hiss_purr_overlap(audio, sc),
     }
-    ratings_path = Path(table_dir) / "validation_auditory.csv"
     intensity, reason = intensity_by_version(ratings_path, versions) if ratings_path.exists() else (None, "file missing")
     if intensity is None:
         out["S3_expert_intensity"] = {"run": False, "reason": reason}
@@ -311,7 +322,7 @@ def run(table_dir, audio_dir):
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["--power"]:
-        print(json.dumps(power(), indent=1))
+        print(json.dumps({"primary": power(), "S1_within_call_type": power(per_stratum=3, strata=4)}, indent=1))
     elif len(sys.argv) == 3:
         print(json.dumps(run(sys.argv[1], sys.argv[2]), indent=1))
     else:

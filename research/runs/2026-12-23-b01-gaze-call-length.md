@@ -197,8 +197,9 @@ the 12 recordings by name, and the 12 rating IDs did too. All files are stereo a
 digests. No active length exceeded its file length.
 
 **C1, the measure against the article.** Mean active length per call type: trill 0.42 s, hiss 0.87 s, yowl 0.90 s,
-purr 3.10 s. Hiss and trill files were shorter than purr and yowl files in 30 of 36 pairs, and the planned check
-holds. But by active length yowl was no longer than hiss: the article's order rests on purr, and on yowl only
+purr 3.10 s. By active length (not file length; the JSON key says "file"), hiss and trill calls were shorter than
+purr and yowl calls in 30 of 36 pairs, and the planned check holds. C1 cannot catch a numbering swap within one call
+type; that stays an assumption (see the limits). But by active length yowl was no longer than hiss: the article's order rests on purr, and on yowl only
 when file length is used (exploratory E2 below).
 
 **Primary.** Within valence, the rank correlation between log active length and the recording score was
@@ -258,8 +259,9 @@ exploratory comparison points the other way (less gaze after hiss than after the
 listener's behaviour; this says nothing about what the calls mean or what the callers felt.
 
 **Evidence strength.** Weak. One study, 12 recordings, 24 cats in 13 homes, a reanalysis of trials already used in
-#72. Low power for the primary (26% at 0.5) and very low for S1. Self-checked by a second route; independent
-check pending.
+#72. Low power for the primary (26% at 0.5) and very low for S1. Self-checked by a second route, and an
+[independent check](https://github.com/lazarevtill/pets2human/pull/84#issuecomment-7976202753) by a separate agent reproduced every number. That check replayed the same data; it is
+not a replication on new cats.
 
 **Limits.**
 
@@ -288,11 +290,32 @@ enough power finds no such link, length becomes an unlikely explanation of call-
 3. With numpy 2.4.6, scipy 1.17.1 and soundfile 0.14.0 (`experiments/cat_gaze_call_length_requirements.txt`), run
    from the repository root:
    - `python -I experiments/cat_gaze_call_length.py TABLE_DIR AUDIO_DIR` (scored output, about 5 s)
-   - `python -m experiments.cat_gaze_call_length --power` (synthetic power figures, about 35 s)
+   - `python -m experiments.cat_gaze_call_length --power` (synthetic power figures for the primary and S1, about 20 s).
+     Before the fix after the independent check it printed only the primary figures, and the plan's S1 figures
+     needed `power(per_stratum=3, strata=4)`
    - `python -I experiments/cat_gaze_call_length_check.py TABLE_DIR AUDIO_DIR` (self-check; macOS, pandas)
    - `python -I experiments/cat_gaze_call_length_explore.py TABLE_DIR AUDIO_DIR` (exploratory output)
    - `python -m unittest tests.test_cat_gaze_call_length` (synthetic data only)
 4. Delete the unpacked tables and audio afterwards.
+
+## Changes after independent check (2026-12-23)
+
+The [independent check](https://github.com/lazarevtill/pets2human/pull/84#issuecomment-7976202753) of `2e501e8` passed. It was a same-data replay by a separate agent: byte-identical
+output, and its own script matched every number to 4 decimals. It is not a replication on new cats. Its notes
+were handled as follows; the plan text above is unchanged.
+
+- *Digests.* The plan says the script stops on a digest mismatch, but the harness pinned only `data_auditory.csv`.
+  It now also stops unless `validation_auditory.csv` and the sorted audio-file digest match the values in the
+  sources table. The scoring command was rerun on the same inputs: the output is byte-identical (SHA-256
+  `71f2c3ca…25e0`), so no number changed. A synthetic test covers both stops.
+- *Power command.* `--power` now prints the S1 figures (four strata of 3) next to the primary ones. Rerun: bar
+  0.629, power 11%, 26%, 54%, 93%; S1 bar 0.875, power 2.5%, 6.3%, 18%, 48%, as in the plan.
+- *C1 wording.* The 30 of 36 pairs count active length, not file length. C1 cannot catch a numbering swap within
+  one call type.
+- *Records.* The run record, LOG and DISCOVERY_REVIEWS rows now cite the check instead of "pending".
+- *Not fixed here: audio source basis.* The checker asks the maintainer to confirm this narrow use of the
+  supplement-12 audio (local measurement of length and level; only call-type means published) or to record it as
+  the data steward's decision, as was done for S01 in PR #17. That decision belongs to the owner and is still open.
 
 ## Handoffs and track record
 
@@ -303,11 +326,12 @@ enough power finds no such link, length becomes an unlikely explanation of call-
   [#74](https://github.com/lazarevtill/pets2human/pull/74) (draft) tests approach within 50 cm by call type, a
   different outcome. Same trials as #72, so this is a reanalysis, not a replication
 - Track owner / data steward / analyst / first self-check: Claude Code (Opus 5.5) for @lazarevtill; the roles
-  overlap. Independent checker: a separate agent after the PR is opened
+  overlap. Independent checker: a separate agent, [check of `2e501e8`](https://github.com/lazarevtill/pets2human/pull/84#issuecomment-7976202753): pass, a same-data replay
 - Plan commit `65b7173`; code `80586a0`; [PR #84](https://github.com/lazarevtill/pets2human/pull/84), opened
   as a draft right after the plan commit
 - Outputs: data steward, the digests, terms and gap above and the cache entry for supplement 12; analyst, the
-  scored and exploratory JSON; first self-check, the second-route script. Open: independent replay. The unpacked
+  scored and exploratory JSON; first self-check, the second-route script. Open: the owner's decision on the narrow
+S79 audio use (see the changes below); maintainer review. The unpacked
   tables and audio in the run's private scratch were deleted after the run
 - Records: [LOG.md](../../LOG.md), [SOURCES.md](../../SOURCES.md) (S79 use row), [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md).
   Proposed impact: no discovery changed
