@@ -141,5 +141,98 @@
    "pitbull": 0.4883,
    "shiba inu": 0.561
   }
+ },
+ "after_independent_check": {
+  "label": "exploratory, decided after the independent check; no verdict changes",
+  "breed_kept_in_reference": {
+   "pooled": {
+    "breed_kept_auroc": 0.5006,
+    "breed_kept_ci95": [
+     0.4979,
+     0.5032
+    ],
+    "left_out_auroc": 0.5351,
+    "left_out_minus_kept": 0.0345,
+    "left_out_minus_kept_ci95": [
+     0.0237,
+     0.0471
+    ]
+   },
+   "per_round": {
+    "chihuahua": {
+     "breed_kept_auroc": 0.4552,
+     "breed_kept_ci95": [
+      0.3439,
+      0.5689
+     ],
+     "left_out_auroc": 0.5033,
+     "left_out_minus_kept": 0.0481,
+     "left_out_minus_kept_ci95": [
+      0.0208,
+      0.0783
+     ]
+    },
+    "german shepherd": {
+     "breed_kept_auroc": 0.4458,
+     "breed_kept_ci95": [
+      0.3442,
+      0.5469
+     ],
+     "left_out_auroc": 0.4858,
+     "left_out_minus_kept": 0.04,
+     "left_out_minus_kept_ci95": [
+      0.0254,
+      0.0577
+     ]
+    },
+    "husky": {
+     "breed_kept_auroc": 0.625,
+     "breed_kept_ci95": [
+      0.4881,
+      0.7553
+     ],
+     "left_out_auroc": 0.6826,
+     "left_out_minus_kept": 0.0576,
+     "left_out_minus_kept_ci95": [
+      0.029,
+      0.0907
+     ]
+    },
+    "pitbull": {
+     "breed_kept_auroc": 0.3251,
+     "breed_kept_ci95": [
+      0.2,
+      0.4622
+     ],
+     "left_out_auroc": 0.3323,
+     "left_out_minus_kept": 0.0071,
+     "left_out_minus_kept_ci95": [
+      -0.0004,
+      0.0166
+     ]
+    },
+    "shiba inu": {
+     "breed_kept_auroc": 0.6285,
+     "breed_kept_ci95": [
+      0.5127,
+      0.7396
+     ],
+     "left_out_auroc": 0.6526,
+     "left_out_minus_kept": 0.0241,
+     "left_out_minus_kept_ci95": [
+      0.0095,
+      0.0414
+     ]
+    }
+   }
+  },
+  "rounds_resampled_as_the_unit": {
+   "draws": 3125,
+   "ci95": [
+    0.4261,
+    0.6395
+   ],
+   "share_at_or_above_0_6": 0.1526
+  }
  }
 }

@@ -12,10 +12,16 @@ Plan and results: research/runs/2026-12-23-t59-distance-novelty.md
 4. Rival (e): the primary without the log-duration feature (40 of 41 features).
 5. Dog profile: distance from the dog's mean z-vector, not the mean of its clip distances, to the
    nearest trained centroid. Clip noise does not average out of a mean of distances.
+(6 in the record uses published round values only.) Added after the independent check of PR #95:
+7. Breed kept in the reference: the same pairs, but each novel dog is scored, with the known
+   dogs, against the cell's reference plus every other dog of its breed. No breed is novel, so
+   the AUROC shows how far distance alone ranks breeds; left out minus kept is what novelty adds.
+8. Rounds as the unit: the pooled AUROC over all 5^5 equally likely draws of whole rounds.
 Aggregate only, as the main harness.
 """
 
 import argparse
+import itertools
 import json
 import sys
 from pathlib import Path
@@ -61,6 +67,45 @@ def rounds_and_jackknife(x, breed, grid, names, w):
             "bootstrap_sd_per_round": rounded(boot.std(1)),
             "bootstrap_sd_pooled": round(float(pooled_auc([g for _, g in groups], w).std()), 4),
             "pooled_with_one_round_left_out": left_out}
+
+
+def rounds_as_unit(wins, n):
+    """Exact bootstrap over rounds: every ordered draw of len(n) whole rounds, all equally likely."""
+    draw = np.array(list(itertools.product(range(len(n)), repeat=len(n))))
+    pooled = wins[draw].sum(1) / n[draw].sum(1)
+    return {"draws": len(draw), "ci95": rounded(np.percentile(pooled, [2.5, 97.5])),
+            "share_at_or_above_0_6": round(float((pooled >= 0.6).mean()), 4)}
+
+
+def after_check(x, breed, grid, names, w):
+    """Checks 7 and 8; no seed beyond the dog resamples. Pairs as in the primary; in check 7 only
+    the reference changes, one per novel dog, and it never holds the dog it scores."""
+    left, kept, rounds = [], [], []
+    for r, novel, train, held, _ in grid:
+        s = clip_distances(x, breed, train, np.r_[novel, held]).mean(1)
+        left.append(pairs(novel, held, s[:len(novel)], s[len(novel):]))
+        rows = []
+        for d in novel:
+            s = clip_distances(x, breed, np.r_[train, novel[novel != d]], np.r_[d, held]).mean(1)
+            rows.append(pairs(novel[:1], held, s[:1], s[1:])[2][0])
+        kept.append((novel, held, np.array(rows)))
+        rounds.append(r)
+    one = np.ones((1, len(breed)))
+
+    def summary(idx):
+        lo, kp = [left[i] for i in idx], [kept[i] for i in idx]
+        return {"breed_kept_auroc": round(float(pooled_auc(kp, one)[0]), 4),
+                "breed_kept_ci95": rounded(np.percentile(pooled_auc(kp, w), [2.5, 97.5])),
+                "left_out_auroc": round(float(pooled_auc(lo, one)[0]), 4),
+                "left_out_minus_kept": round(float(pooled_auc(lo, one)[0] - pooled_auc(kp, one)[0]), 4),
+                "left_out_minus_kept_ci95": rounded(np.percentile(pooled_auc(lo, w) - pooled_auc(kp, w),
+                                                                  [2.5, 97.5]))}
+    by_round = [[i for i, q in enumerate(rounds) if q == r] for r in range(len(names))]
+    return {"breed_kept_in_reference": {"pooled": summary(range(len(grid))),
+                                        "per_round": {n: summary(by_round[r]) for r, n in enumerate(names)}},
+            "rounds_resampled_as_the_unit": rounds_as_unit(
+                np.array([sum(left[i][2].sum() for i in idx) for idx in by_round]),
+                np.array([sum(left[i][2].size for i in idx) for idx in by_round]))}
 
 
 def placement(x, breed, grid, names):
@@ -127,7 +172,10 @@ def main(folder):
             "interval_and_breeds": rounds_and_jackknife(x, breed, grid, names[0], w),
             "placement_of_breed_centroids": placement(x, breed, grid, names[0]),
             "without_log_duration": variant(x, breed, grid, names[0], w, no_duration),
-            "dog_profile_distance": variant(x, breed, grid, names[0], w, profile_distances)}
+            "dog_profile_distance": variant(x, breed, grid, names[0], w, profile_distances),
+            "after_independent_check": {
+                "label": "exploratory, decided after the independent check; no verdict changes",
+                **after_check(x, breed, grid, names[0], w)}}
 
 
 if __name__ == "__main__":

@@ -105,6 +105,21 @@ class DistanceNoveltyTest(unittest.TestCase):
         self.assertEqual(len(left), 5)
         self.assertEqual(e.profile_distances(x, breed, grid[0][2], grid[0][3]).shape, (len(grid[0][3]),))
 
+    def test_breed_kept_rival_removes_the_novelty_of_a_planted_breed(self):
+        centres = [[4, 4], [4, -4], [0, 0], [-4, 4], [-4, -4]]
+        x, breed, sex = synthetic(centres, seed=3)
+        out = e.after_check(x, breed, t.cells(breed, sex), self.names, t.dog_weights(breed, 50))
+        c = out["breed_kept_in_reference"]["per_round"]["c"]
+        self.assertGreater(c["left_out_auroc"], 0.9)  # far from the four others when left out
+        self.assertLess(c["breed_kept_auroc"], 0.8)   # near its own centroid when kept
+        self.assertAlmostEqual(c["left_out_minus_kept"], c["left_out_auroc"] - c["breed_kept_auroc"], places=3)
+        self.assertEqual(out["rounds_resampled_as_the_unit"]["draws"], 5 ** 5)
+
+    def test_rounds_as_unit_enumerates_whole_rounds(self):
+        out = e.rounds_as_unit(np.array([0.0, 10.0]), np.array([10.0, 10.0]))  # AUROC 0 and 1
+        self.assertEqual(out["draws"], 4)  # pooled 0, 0.5, 0.5, 1
+        self.assertEqual(out["share_at_or_above_0_6"], 0.25)
+
     def test_run_stops_when_rounds_differ_from_59(self):
         with self.assertRaises(SystemExit):
             t.run(*synthetic([[0, 0]] * 5), self.names, boot=10, expected=t.EXPECTED)
