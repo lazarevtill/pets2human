@@ -1,0 +1,102 @@
+{
+ "eligible": {
+  "own_recording": 8,
+  "room_mix": 7,
+  "not_aligned": 2,
+  "own_recording_share_range": [
+   0.01581,
+   0.027237
+  ],
+  "room_mix_share_range": [
+   0.922794,
+   0.987722
+  ]
+ },
+ "worn_scored_once": {
+  "dogs": 3,
+  "dates": 3,
+  "dogs_not_placed": 1,
+  "dogs_with_too_few_sounds": 4,
+  "verdict": "not shown to be worn by the dog",
+  "voiced_sounds": 126,
+  "human_sounds": 104,
+  "voiced_gain_db": 1.531985,
+  "human_gain_db": 5.538515,
+  "w_db": -4.006531,
+  "ci95": [
+   -9.874644,
+   -0.08787
+  ],
+  "one_date_out": [
+   -5.965861,
+   -1.072474
+  ],
+  "dogs_above_zero": 0
+ },
+ "exploratory_second_route_after_step_1": {
+  "note": "Private script: own parsing, alignment, band power by FFT and exact enumeration of date resamples. Its alignment has no 90% coverage rule, so one more dog stays.",
+  "w_db_same_three_dogs": -4.3,
+  "all_sounds": {
+   "dogs": 4,
+   "dates": 3,
+   "voiced": 132,
+   "human": 160,
+   "w_db": -4.561,
+   "ci95": [
+    -8.17,
+    -1.456
+   ]
+  },
+  "peak_below_0.9_in_video": {
+   "dogs": 4,
+   "dates": 3,
+   "w_db": -4.546,
+   "ci95": [
+    -8.16,
+    -1.446
+   ]
+  },
+  "at_least_6_db_above_background_in_both": {
+   "dogs": 4,
+   "dates": 3,
+   "w_db": -4.123,
+   "ci95": [
+    -8.389,
+    -0.066
+   ]
+  },
+  "human_sound_against_voiced_within_3_db_in_the_room": {
+   "dogs": 4,
+   "dates": 3,
+   "w_db": -1.9,
+   "ci95": [
+    -3.7,
+    -0.2
+   ],
+   "note": "Corrected after the independent check. Values transcribed to one decimal place from the run record at 0c021a3. One dog with fewer than five voiced sounds was excluded."
+  },
+  "level_above_own_background_db": {
+   "voiced": {
+    "dogs": 5,
+    "room": 25.9,
+    "video": 19.1
+   },
+   "human": {
+    "dogs": 7,
+    "room": 15.3,
+    "video": 10.8
+   }
+  },
+  "gain_of_loud_half_minus_quiet_half_db": {
+   "voiced": {
+    "dogs": 4,
+    "mean": -2.9
+   },
+   "human": {
+    "dogs": 5,
+    "mean": -3.1
+   }
+  },
+  "share_of_voiced_sounds_reaching_full_scale_in_video": 0.093
+ }
+}
