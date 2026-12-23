@@ -396,7 +396,9 @@ verdict are unchanged.
   the level result below.
 
 **Rerun.** At `978f471`, `python -I experiments/t39_type_triplets.py DATA_DIR` gave the same bytes
-as the committed output (SHA-256 `35bb9292…0e2b`). The full unit test suite was rerun; see the PR.
+as the committed output (SHA-256 `35bb9292…0e2b`). The full `python -m unittest discover -s tests`
+then passed in one run on the code of `32d8210` (first made as `37d7693`, then rebased onto `8a8d2e4`;
+no code changed): 694 tests, 2 skipped, about 34 minutes on the loaded machine.
 
 **Exploratory, decided after the check.** Both use the frozen primary triplets and the frozen date
 draws, with [`experiments/t39_type_triplets_explore.py`](../../experiments/t39_type_triplets_explore.py)
@@ -429,8 +431,8 @@ draws, with [`experiments/t39_type_triplets_explore.py`](../../experiments/t39_t
    The frozen rule gave "supported within scope" for 675 sets and "inconclusive" for 5. No set gave
    "contradicted". The lowest lower ends over all sets were 0.484 for V and −0.012 for V − B. So
    whichever three dogs #111 flags, the point estimate stays above chance, but in a few sets the
-   interval no longer excludes it. When #111 names the dogs, the matching set can be read off with
-   this script.
+   interval no longer excludes it. When #111 names the dogs, that one set can be scored the same
+   way with this script's `scores()`.
 
 **Verdict after the check.** Unchanged: supported within scope, small. The limits now say that
 level carries most of the match and that the microphone question from #111 is open.
