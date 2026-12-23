@@ -61,3 +61,17 @@ class YamnetCatSpecificity(unittest.TestCase):
         self.assertEqual(y.verdicts(quiet, secondary, purrs)["secondary_verdict"], "counts against specificity")
         r = y.robustness(primary, secondary, purrs)
         self.assertEqual(r["cat_over_threshold"]["primary"], 5)
+
+    def test_blocked_secondary_arm(self):
+        row = lambda named: {"item": "x", "named": named, "named_window_vote": named, "cat_over_threshold": True,
+                             "tie": False}
+        primary = [row("Meow"), row("Meow")] + [row("none")] * 4
+        v = y.verdicts(primary, None, None)
+        self.assertEqual(v["secondary_verdict"], y.S79_BLOCKED)
+        self.assertTrue(v["q23_gate"].startswith("blocked"))  # the primary alone fails its bar
+        self.assertNotIn("secondary_named_meow_or_purr", v)
+        primary[1] = row("none")
+        self.assertEqual(y.verdicts(primary, None, None)["q23_gate"], "not decided: S79 arm blocked")
+        r = y.robustness(primary, None, None)
+        self.assertEqual(r["named_window_vote"], {"primary_named_meow_or_purr": 1})
+        self.assertEqual(r["cat_over_threshold"], {"primary": 6, "named_among_non_target_with_cat": ["Meow"] + ["none"] * 5})
