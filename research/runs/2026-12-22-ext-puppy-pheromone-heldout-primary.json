@@ -1,0 +1,82 @@
+{
+  "input_sha256": "2efd361b49f942568cc4bc3acd7904f3865ebc45cd17a03b098e8e52fe011d5f",
+  "seed": 20261222,
+  "bootstrap_draws": 2000,
+  "scikit_learn": "1.7.2",
+  "counts": {
+    "sessions": 139,
+    "pheromone_sessions": 69,
+    "puppies": 35,
+    "litters_held_out_in_turn": 7
+  },
+  "acoustic": {
+    "n": 35,
+    "mean_within_puppy_auc": 0.8857142857142857,
+    "ci95_puppy_bootstrap": [
+      0.8214285714285714,
+      0.9428571428571428
+    ],
+    "ci95_litter_bootstrap": [
+      0.842391304347826,
+      0.946969696969697
+    ],
+    "puppies_by_auc": {
+      "0.5": 5,
+      "0.75": 6,
+      "1": 24
+    }
+  },
+  "day_only": {
+    "n": 35,
+    "mean_within_puppy_auc": 0.6071428571428571,
+    "ci95_puppy_bootstrap": [
+      0.5,
+      0.7179464285714281
+    ],
+    "ci95_litter_bootstrap": [
+      0.5791666666666667,
+      0.6579057017543859
+    ],
+    "puppies_by_auc": {
+      "0": 4,
+      "0.25": 4,
+      "0.375": 2,
+      "0.5": 6,
+      "0.625": 4,
+      "0.75": 4,
+      "1": 11
+    }
+  },
+  "acoustic_minus_day_only": {
+    "mean": 0.2785714285714286,
+    "ci95_puppy_bootstrap": [
+      0.14642857142857144,
+      0.4035714285714286
+    ],
+    "puppies_higher_equal_lower": [
+      23,
+      8,
+      4
+    ]
+  },
+  "verdict": "supported",
+  "sensitivity_day_only_all_sessions": {
+    "sessions": 140,
+    "mean_within_puppy_auc": 0.5928571428571429,
+    "acoustic_minus_day_only_ci95": [
+      0.16428571428571428,
+      0.4179464285714281
+    ]
+  },
+  "added_control_label_permutation": {
+    "permutations": 1000,
+    "chance_mean": 0.5004714285714286,
+    "chance_sd": 0.07306562617664841,
+    "chance_central95": [
+      0.35696428571428573,
+      0.6357142857142857
+    ],
+    "chance_max": 0.7142857142857143,
+    "p_one_sided": 0.000999000999000999
+  }
+}
