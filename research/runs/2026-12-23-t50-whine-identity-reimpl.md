@@ -4,7 +4,9 @@
   Scored once on 2026-12-23: 139 rows, 35 puppies, 2,346 comparisons, pairwise 0.9676 (0.9416 to
   0.9865), p = 0.001; #50 published 0.9676 (0.9417 to 0.9871). Plan frozen in `e268105`; code
   committed in `c207a96` before scoring; output committed in `9928f73` before #50's code or JSON
-  were opened. Results start at [Results](#results-2026-12-23-scored-once)
+  were opened. Results start at [Results](#results-2026-12-23-scored-once). An independent check of
+  head `e2db96e` passed ([comment](https://github.com/lazarevtill/pets2human/pull/98#issuecomment-7986307035)); see
+  [Changes after independent check](#changes-after-independent-check-2026-12-23)
 - Species and scope: dogs; the S68 table of 35 eight-week-old Beagle puppies, one row per puppy per
   day on four consecutive days. An independent reimplementation of
   [PR #50](https://github.com/lazarevtill/pets2human/pull/50) on the same data, not new data.
@@ -338,6 +340,8 @@ the match.
 - **What it does not show.** This is the same table, not new puppies. Anything in the table itself
   carries over: the authors measured each recording knowing the puppy, microphone placement per
   puppy is not recorded, and each row averages hundreds of whines. It is not a replication.
+- **Arousal.** C2 removes only a linear link to the three measured behaviour columns. A nonlinear
+  link, or arousal that these columns do not measure, is still possible and is not excluded here.
 - **Blinding.** The analyst knew the headline numbers, the top-1 count and the within-litter value
   before writing code. It was blind to #50's code and detailed results only. Agent and analyst
   family are the same as #50's (Claude Code, Opus 5.5).
@@ -376,19 +380,51 @@ python -m unittest tests.test_t50_whine_identity_reimpl
 
 The reader refuses any file whose SHA-256 differs from the frozen one.
 
+## Changes after independent check (2026-12-23)
+
+A separate checker agent checked head `e2db96e` and passed it
+([comment](https://github.com/lazarevtill/pets2human/pull/98#issuecomment-7986307035)). It reran both outputs byte for byte, replayed #50's
+code byte for byte, ran 495 tests and wrote its own route (openpyxl reader, swap rule in dot-product
+form), which gave the same numbers. Its own exploratory checks, with nothing fitted, found no unstated
+choice the result depends on: no centring 0.9719; centring within day only 0.9727; without both pitch
+features 0.9292; with only the three features not from the pitch tracker 0.9105.
+
+It raised two small wording points. Both are fixed. A maintainer comment is also addressed.
+
+- **PR body, edge readings.** It said "Eight stay within 0.004 of the primary". That was wrong.
+  Besides V1, all nine other readings stay within 0.004: seven on the primary statistic (V2 to V7
+  and V10), V8 on the interval and V9 on top-1. The PR body now says so. The edge-reading table and
+  "Only V1 moves the score by more than 0.004" above were already right. The frozen plan line "Each
+  is reported on the primary statistic (and V9 on top-1)" leaves out that V8, a bootstrap choice, is
+  reported on the interval. The plan text is kept as frozen.
+- **LOG.md and DISCOVERY_REVIEWS.md rows.** They said only the pooled SD "moved the score". V3 and
+  V4 moved it by −0.0026 and −0.0038. Both rows now say "by more than 0.004", the form used here.
+- **Arousal (maintainer comment).** C2 is a linear residual on measured behaviour. A new limit says
+  that a nonlinear or unmeasured arousal effect is not excluded. The Results wording, "a linear
+  arousal-level link does not explain it", is unchanged.
+- **Pending check.** The status line, the handoffs below, the LOG.md and DISCOVERY_REVIEWS.md rows
+  and the PR body now cite the check. The plan header's "replays the PR afterwards" is frozen plan
+  text and stays.
+
+**Rerun.** No code, number or verdict changed. The scoring command, rerun after these edits, gave
+SHA-256 `c8679ee6…bdc4` again, and the comparison gave `0d5a3b42…3473e` again.
+`python -m unittest discover -s tests`: 495 tests, OK, 1 unrelated skip. The SOURCES.md row was
+checked and needed no change: there are no new inputs, and the checker found it accurate.
+
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: T-50; parent
   [PR #50](https://github.com/lazarevtill/pets2human/pull/50) (plan `19b16fb`); plan `e268105`, code
   `c207a96`, output `9928f73`; [PR #98](https://github.com/lazarevtill/pets2human/pull/98)
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill filled owner,
-  data steward, analyst and first self-check. Role overlap: all four by one agent. An independent
-  checker agent replays the PR afterwards
+  data steward, analyst and first self-check. Role overlap: all four by one agent. A separate checker
+  agent checked head `e2db96e` and passed it ([comment](https://github.com/lazarevtill/pets2human/pull/98#issuecomment-7986307035))
 - Output from each role and unresolved responsibility: steward, digests, terms and the schema check;
   analyst, the scored output and the exploratory comparison; self-check, a byte-identical rerun of
-  both outputs. Open: the independent checker's replay; maintainer review
+  both outputs; checker, a byte-identical replay, its own code route and rival checks (pass).
+  Open: maintainer review
 - Independent replay or self-check: this PR is an independent reimplementation of #50 on the same data
-  (new reader, new code, blind to #50's code). Its own result is self-checked only. No fresh-data
-  replication
+  (new reader, new code, blind to #50's code). Its own result was self-checked, then independently
+  checked (pass). No fresh-data replication
 - Links: [LOG.md](../../LOG.md#contributions), [SOURCES.md](../../SOURCES.md#use-log) (S68),
   [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md); no discovery changed
