@@ -198,7 +198,7 @@ def donors(rng, n):
 
 
 def swap_control(L, swaps=SWAPS):
-    """Give each dog clip the speech track of another random dog clip; eligibility is recomputed."""
+    """Give each clip the speech track of another random clip of its group; eligibility is recomputed."""
     rng, real, null = np.random.default_rng(SEED), lean(table(L).sum(0)), []
     for _ in range(swaps):
         donor = donors(rng, L.n)
@@ -226,7 +226,7 @@ def analyse(clips, draws=DRAWS, swaps=SWAPS):
     out = {"counts": {"dog": counts(D), "bird": counts(B), "loud": counts(N)}}
     out["primary"] = p = compare(table(D), table(B), draws)
     p["verdict"] = verdict(p["dog"]["I"]["ci"], lean(table(D).sum(0)) - lean(table(B).sum(0)), p["D"]["ci"])
-    out["control_swapped_speech"] = swap_control(D, swaps)
+    out["control_swapped_speech"] = {"dog": swap_control(D, swaps), "bird": swap_control(B, swaps)}
 
     kinds = ["bark", "yip", "howl", "growl", "whimper"]
     soft = np.isin(D.kind, ["growl", "whimper"])
@@ -290,7 +290,7 @@ def calibrate(clips, rates=(0.0, 0.05, 0.1, 0.2, 0.3, 0.5), repeats=100):
     return out
 
 
-def power(clips, sims=400, draws=1000, levels=(0.05, 0.10, 0.15, 0.20), planted=np.arange(0, 0.55, 0.05)):
+def power(clips, sims=400, draws=1000, levels=(0.05, 0.10, 0.15, 0.20, 0.25), planted=np.arange(0, 0.55, 0.05)):
     """Chance of each verdict for planted D. Real eligible clips, synthetic outcomes; no real outcome is read.
 
     Outcomes fall only in clips with speech. All bouts of a clip share one outcome per direction, the least

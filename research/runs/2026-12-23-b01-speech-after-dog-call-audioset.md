@@ -164,3 +164,15 @@ points were open in it:
 **A limit seen while writing the tests.** The birdsong baseline removes uneven marking only if it acts on both sounds alike.
 If call ends were marked less exactly for barks than for birdsong, `D` could move with no reply at all. Secondary 2 is the
 only check on this.
+
+## Amendment 2 (2026-12-23, after the rehearsal, before scoring)
+
+**Seen when this was written:** every number the rehearsal gives on the evaluation file, and the power simulation. Nothing
+about speech after or before a call in the training file. No definition failed in the rehearsal, so **no definition,
+threshold, window or verdict rule changes**. Two reporting additions, neither of which can change the verdict:
+
+1. **Swapped clips for birds too.** The plan asks for this control in dogs only. In the rehearsal the swapped lean for dogs
+   was centred a little above 0 (0.02), although the swap breaks every link between call and speech. The shapes of the
+   tracks alone can therefore tilt the lean slightly. The same number for birds shows how much of `D` that could make.
+2. **One more level in the power table.** In the rehearsal, the mean of `F` and `B` was about 0.25 for dogs, above the
+   highest simulated level (0.20). A row for 0.25 is added; the other rows do not change.

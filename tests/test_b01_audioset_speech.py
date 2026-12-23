@@ -184,7 +184,7 @@ class Pipeline(unittest.TestCase):
                                + world("response", "Thunder", 100, 6)))
         out = f.analyse(clips, draws=200, swaps=50)
         self.assertGreater(out["primary"]["dog"]["I"]["value"], 0)
-        self.assertLess(out["control_swapped_speech"]["share_of_null_at_or_above_real"], 0.05)
+        self.assertLess(out["control_swapped_speech"]["dog"]["share_of_null_at_or_above_real"], 0.05)
         self.assertEqual(len(out["secondary"]["8_time_profile_0.25s_bins"]["dog"]["speech_starts_after"]), 12)
         made = f.calibrate(clips, rates=(0.0, 0.5), repeats=2)
         self.assertGreater(made[1]["I"], made[0]["I"])
