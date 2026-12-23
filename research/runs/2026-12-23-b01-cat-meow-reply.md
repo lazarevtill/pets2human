@@ -295,6 +295,11 @@ numbers stand. The self-check and exploratory scripts also reproduced (`de6acb2d
 outputs remain the published result, and head reproduces them. This replay is by the track owner, not
 independent; a separate replay of the revised scorer is still open.
 
+**Tests after the check.** `tests/test_cat_meow_reply.py` now has 16 synthetic tests (11 original, 3 from the
+matching fix, 2 for X4). The whole suite passed on the code of `3ea65c7`: 704 tests, 2 skipped, run as three module
+lists in parallel because of machine load. The two modules that read the records (`test_licensing`,
+`test_s01_s52_overlap`) were rerun on the final records and pass.
+
 ### Original result
 
 Scored once with code `01dbf8a` on the frozen plan and amendment 1. Runtime about one minute on a loaded machine.
