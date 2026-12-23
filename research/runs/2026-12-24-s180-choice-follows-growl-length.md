@@ -3,7 +3,7 @@
 **Short answer: not shown.** Across 23 dogs, the share of "larger dog" answers for the growl at the woman leaned toward dogs whose growl at the woman was longer, but weakly: correlation 0.24 (−0.22 to 0.72), p = 0.29. The interval allows
 anything from a weak opposite link to a strong one. In 33 other dogs, pitch did go with the choices: the lower the growl's pitch, the more often listeners picked it (−0.55, −0.79 to −0.19).
 
-- Status: **inconclusive**, as forecast. Plan `3a9d329`, scored once at `b9e719f`. Blind check pending
+- Status: **inconclusive**, as forecast. Plan `3a9d329`, scored once at `b9e719f`. [Rebuilt blind with the same numbers](#independent-check-2026-12-24); three wordings corrected
 - Species and scope: dog growls judged by human listeners; one published online study (S180), reanalysed. No sound is played or fetched. Nothing here says what a dog means or intends
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.6) wrote this plan and is data steward and analyst. A separate Claude
   agent that has not seen the score will rebuild the result from this plan
@@ -89,7 +89,7 @@ Scored once at `b9e719f`, exit 0. [Output](2026-12-24-s180-choice-follows-growl-
 
 - **Primary: inconclusive.** p is above 0.05, and the upper end is far above 0.4.
 - **Length leans the same way in both groups** (0.24 and 0.25). Neither is clear.
-- **Pitch is clear in the 33 dogs only.** It was a planned secondary. In the 23 dogs it points the same way and is weak. So pitch explains part of the spread in one group and is not shown to do so in the other.
+- **Pitch is clear in the 33 dogs only.** The plan named only length for these dogs; pitch and spacing were fixed in the code before scoring, not in the plan. In the 23 dogs pitch points the same way and is weak. So pitch goes with part of the spread in one group and is not shown to in the other. These are the same answers behind #101's pitch result, so this is not separate support for it.
 
 | Inside dogs: share in the two pairs with the longer growl minus the share in the other two | Dogs | Difference | p |
 | --- | ---: | ---: | ---: |
@@ -106,8 +106,29 @@ This is about how people judge recorded growls. It says nothing about what the d
 ### Limits
 
 - 23 dogs. The plan expected to find a true correlation of 0.4 only about half the time.
-- Pitch, length and spacing go together in natural growls. Only growls altered in one cue at a time could separate them.
+- These are natural growls, so other features may differ along with length or pitch. In this sample length goes only weakly with the other two (−0.25 to 0.19). Even a clear link would not show that listeners follow length; only growls altered in one cue at a time could.
 - The two groups share most listeners. One study; 254 published answers are missing from the release.
+
+### Independent check (2026-12-24)
+
+A separate Claude agent (Opus 5.6) rebuilt the test from the plan and the workbook before it opened the harness, the score or the PR. It works for the same owner, so this is a second build, not outside review.
+
+| | 23 dogs: harness | 23 dogs: blind | 33 dogs: harness | 33 dogs: blind |
+| --- | ---: | ---: | ---: | ---: |
+| Length | 0.24, p 0.29 | 0.24, p 0.28 | 0.25, p 0.18 | 0.25, p 0.17 |
+| Pitch | −0.21, p 0.34 | −0.21, p 0.34 | −0.55, p 0.0015 | −0.55, p 0.0014 |
+| Formant spacing | 0.27, p 0.21 | 0.27, p 0.22 | 0.17, p 0.37 | 0.17, p 0.37 |
+
+Same counts, same verdict. A rerun of the harness gave an identical file. Its further checks are exploratory:
+
+- **The 23-dog result is unsettled, not hidden by one dog.** Leaving out one dog gives 0.16 to 0.39 (lowest p 0.087); leaving out two gives −0.01 to 0.54.
+- **Order matters.** Dogs that met the woman first: 0.62. Dogs that met the man first: −0.16.
+- **The agreement between the two groups depends on the measure.** With seconds in place of the length ratio it is 0.25 in the 23 dogs and −0.07 in the 33.
+- **Pitch in the 33 dogs does not hang on one dog** (−0.60 to −0.48). Inside dogs, the higher- and lower-pitched pairs do not differ (+0.003, −0.091 to 0.087), which is too imprecise to support the link or to exclude it.
+- Drawing listeners at random as well widens the interval only slightly (−0.26 to 0.71).
+
+**Corrected after the check, no number changed.** (1) The plan says growls at the woman were 0.09 s *longer* on average. #97 reported man minus woman, so they were 0.09 s *shorter*. The plan text is kept as frozen. This reverses the direction the plan called partly
+foreseeable; the score does not use it. (2) Pitch in the 33 dogs was called a planned secondary; it was fixed in the code before scoring, not in the plan. (3) "Pitch explains part of the spread" is now "goes with".
 
 **One next test.** The same question on an already released listener table where one dog's growls differ in length only, or in pitch only. None is in the source ledger. Without one, S180 has little left to give on this point.
 
