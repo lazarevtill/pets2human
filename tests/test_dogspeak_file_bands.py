@@ -63,6 +63,23 @@ class SwapTest(unittest.TestCase):
         null_n, _ = fb.null(ref, near, far, np.random.default_rng(3))
         self.assertLess(abs(null_n.mean() - 0.5), 0.05)
 
+    def test_leave_one_out_matches_the_distance_rule(self):
+        from experiments.dogspeak_file_bands_explore import leave_one_out
+        band = np.random.default_rng(4).normal(size=(3, 4, 2))
+        a = leave_one_out(band)
+        for i, j in combinations(range(3), 2):
+            hits = []
+            for k, t in enumerate(band[i]):
+                for m, u in enumerate(band[j]):
+                    ri, rj = np.delete(band[i], k, 0).mean(0), np.delete(band[j], m, 0).mean(0)
+                    hits.append(np.sum((t - ri) ** 2) + np.sum((u - rj) ** 2)
+                                < np.sum((t - rj) ** 2) + np.sum((u - ri) ** 2))
+            self.assertAlmostEqual(a[i, j], np.mean(hits))
+            self.assertEqual(a[i, j], a[j, i])
+        from experiments.dogspeak_file_bands_explore import masked_mean
+        weight, off = np.array([[1, 2, 0], [1, 1, 1]]), ~np.eye(3, dtype=bool)
+        self.assertTrue(np.allclose(masked_mean(a, weight, off), fb.pair_mean(a, weight)))
+
     def test_verdict_bars(self):
         cases = (([0.6, 0.9], [0.8, 1.0], [0.1, 0.2], "identity transfers across distant parts"),
                  ([0.6, 0.9], [0.8, 1.0], [-0.1, 0.2], "identity transfers across the file range"),
