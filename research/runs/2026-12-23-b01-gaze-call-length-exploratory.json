@@ -1,0 +1,38 @@
+{
+ "note": "exploratory, decided after the scored run",
+ "seed": 20261223,
+ "draws": 10000,
+ "E1_hiss_over_trill": {
+  "gaze_ratio": 0.6761,
+  "ci95": [
+   0.4386,
+   1.0733
+  ],
+  "cats": 24,
+  "homes": 13,
+  "active_length_ratio": 2.055
+ },
+ "E1_yowl_over_purr": {
+  "gaze_ratio": 0.8214,
+  "ci95": [
+   0.5371,
+   1.204
+  ],
+  "cats": 24,
+  "homes": 13,
+  "active_length_ratio": 0.29
+ },
+ "E2_file_vs_active_length_rho_within_valence": 0.4718,
+ "E2_mean_active_share_of_file": {
+  "hiss": 0.979,
+  "purr": 0.975,
+  "trill": 0.741,
+  "yowl": 0.755
+ },
+ "E2_mean_file_s_per_call_type": {
+  "hiss": 0.887,
+  "purr": 3.181,
+  "trill": 0.673,
+  "yowl": 1.193
+ }
+}
