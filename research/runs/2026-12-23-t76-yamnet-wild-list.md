@@ -205,6 +205,18 @@ The original record took each clip's licence from the list's column. Under the o
 - The rule was written after reading the Commons metadata, but no per-clip score existed then: the original per-clip scores had been deleted. So the rule could not be fitted to outcomes.
 - The per-copy results (row, platform, status) stay in a private TSV outside Git. Credits and file names stay private.
 
+**Source check result** (`sources` mode at `60d72b3`, run 2026-12-23 19:59 UTC, before any new score; private TSV SHA-256 `6d6a8cc5…`). Every Commons licence on the page equals the list's.
+
+| Copies | Meow | Purr | Hiss | Caterwaul | Side arms (imitation, heat, chirp) | All |
+| --- | --- | --- | --- | --- | --- | --- |
+| Freesound, not verifiable at the source | 79 | 12 | 9 | 10 | 7, 5, 1 | 123 |
+| Commons, open review or licence problem | 1 | 1 | 0 | 0 | 0 | 2 |
+| Commons, no licence or waiver from the creator | 1 | 1 | 0 | 0 | 0 | 2 |
+| Commons, not own work and licence not reviewed | 1 | 1 | 0 | 0 | 0 | 2 |
+| **Commons, admitted** | **15** | **15** | **4** | **8** | 5, 1, 1 | **49** |
+
+So 42 primary clips are admitted, all from Commons. The 6 excluded Commons copies are: one video whose YouTube licence awaits review, one Flickr file whose licence has changed at Flickr since review, one "PD ineligible" claim, one government-work claim by an unknown author, one public-domain file from another site without review, and one older transfer that names only the uploader, not the author.
+
 ### Restated run on the admitted copies (retrospective)
 
 `score` runs once more, on the admitted copies only, with the frozen rule and decoder and seed 20261223. The rest of the frozen plan applies unchanged, including the falsifier and the per-class gates.
