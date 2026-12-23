@@ -382,9 +382,12 @@ S. Four of six planned reruns give the same verdict; the other two are inconclus
 
 Limits:
 
-- The activity labels are TSN predictions with top-1 accuracy 0.61. Label noise shrinks any link.
+- The activity labels are TSN predictions with top-1 accuracy 0.61. Errors in these predictions can distort the measured association.
   This tests the published pipeline's outputs, not dogs' behaviour.
-- The paper's own top 35 and its 87.1% judgement are not released. The paper picks "the 200
+- [Table 7](https://aclanthology.org/2024.findings-emnlp.816.pdf#page=8) prints the 35
+  units and their associated activities, as [PR #100](https://github.com/lazarevtill/pets2human/pull/100)
+  later pointed out. Individual plausibility judgements are unavailable. The authors selected
+  by CS from "the 200
   words with the highest occurrence counts" after its noise filter, and its code ranks words by
   frequency or tf-idf (`get_top100`). This run ranks by CS with its own frequency floor. None of
   the 35 selected words is among the 35 most frequent non-noisy words; their median frequency rank
@@ -472,7 +475,7 @@ values exactly. Output: [after-check JSON](2026-12-23-dog-lexical-channel-null-a
    Pooled CS on B was 0.0637 to 0.0993 (median 0.0748). Within-channel CS on B was 0.0129 to 0.0415
    (median 0.0325); its lower bound was above 0 on 3 of 5 salts. Salts 1 to 3 give the checker's
    point estimates. So about half of the pooled selection value repeats on other videos of the
-   same channels, and little of it carries to new channels. Videos of one channel share a dog, a
+   same channels, and little of it carries to new channels. Videos of one channel may share a dog, a
    setting and editing, so this is not evidence of word meaning. Changed: the exploratory
    paragraph that said "Selection noise and channel-specific links are not told apart" and the
    interpretation that said "plus noise".

@@ -1,0 +1,278 @@
+{
+ "test": "T-76 specificity",
+ "plan_commit": "fe88c68",
+ "threshold": 0.1,
+ "inputs": {
+  "yamnet_sha256": "4d8b4a53282dc83ef04e3e7dbc4fbc98082e34e44ed798e16c3a0cdd4c584faf",
+  "kappel_unmapped_md5": {
+   "12_cat_trill.mp4": "ec2bb86ea427092ffa6eab92d681035c",
+   "1_cat_chatter.mp4": "54825ce08df4bb738a5b69612091832c",
+   "2_cat_chirp.mp4": "9c791a4cb799c648c747b0997639573a",
+   "4_cat_growl.mp4": "284bc8a0ccbeb048c6dbe361dfa93e8d",
+   "6_cat_yawn.mp4": "0e455d545cdf7656af47c1a408474602",
+   "10_cat_sneeze.mp4": "ed034f70ca5e9e16bca5bd265ad6e44c"
+  }
+ },
+ "control_C0_replay_of_76": {
+  "pass": true,
+  "items": [
+   {
+    "file": "8_cat_meow.mp4",
+    "expected": [
+     "Meow",
+     3,
+     7
+    ],
+    "observed": [
+     "Meow",
+     3,
+     7
+    ]
+   },
+   {
+    "file": "9_cat_purr.mp4",
+    "expected": [
+     "Purr",
+     7,
+     31
+    ],
+    "observed": [
+     "Purr",
+     7,
+     31
+    ]
+   },
+   {
+    "file": "5_cat_hiss.mp4",
+    "expected": [
+     "none",
+     0,
+     6
+    ],
+    "observed": [
+     "none",
+     0,
+     6
+    ]
+   },
+   {
+    "file": "11_cat_spit.mp4",
+    "expected": [
+     "none",
+     0,
+     6
+    ],
+    "observed": [
+     "none",
+     0,
+     6
+    ]
+   },
+   {
+    "file": "7_cat_yowl.mp4",
+    "expected": [
+     "Purr",
+     1,
+     8
+    ],
+    "observed": [
+     "Purr",
+     1,
+     8
+    ]
+   },
+   {
+    "file": "3_cat_copulatory.mp4",
+    "expected": [
+     "Meow",
+     15,
+     39
+    ],
+    "observed": [
+     "Meow",
+     15,
+     39
+    ]
+   }
+  ]
+ },
+ "interpretable": true,
+ "primary_named_meow_or_purr": 2,
+ "primary_total": 6,
+ "primary_cat_heard": 3,
+ "primary_verdict": "falsifier met: Meow and Purr not specific enough to label calls for Q23",
+ "secondary_verdict": "blocked: no documented basis for the S79 supplement-12 audio (maintainer preflight and independent check on PR #85)",
+ "q23_gate": "blocked: Meow and Purr not shown specific",
+ "pooled_non_target": "not computed: blocked: no documented basis for the S79 supplement-12 audio (maintainer preflight and independent check on PR #85)",
+ "decode_failures": [],
+ "robustness": {
+  "named_threshold_0.05": {
+   "primary_named_meow_or_purr": 2
+  },
+  "named_threshold_0.2": {
+   "primary_named_meow_or_purr": 0
+  },
+  "named_window_vote": {
+   "primary_named_meow_or_purr": 2
+  },
+  "named_if_tie_went_other_way": {
+   "primary_named_meow_or_purr": 1
+  },
+  "cat_over_threshold": {
+   "primary": 3,
+   "named_among_non_target_with_cat": [
+    "Caterwaul",
+    "Meow",
+    "Meow"
+   ]
+  },
+  "ties": [
+   "trill"
+  ]
+ },
+ "primary_items": [
+  {
+   "item": "trill",
+   "named": "Meow",
+   "windows": 6,
+   "qualifying_windows": 1,
+   "mean_scores_qualifying": {
+    "Meow": 0.1992,
+    "Purr": 0.0312,
+    "Hiss": 0.0,
+    "Caterwaul": 0.1992
+   },
+   "tie": true,
+   "named_if_tie_went_other_way": "Caterwaul",
+   "named_threshold_0.05": "Meow",
+   "named_threshold_0.2": "none",
+   "named_window_vote": "Meow",
+   "cat_over_threshold": true,
+   "max_cat": 0.4141,
+   "windows_topped_by_named": 1,
+   "top3_other_classes_mean": {
+    "Silence": 0.4785,
+    "Animal": 0.1107,
+    "Duck": 0.0801
+   },
+   "label": "trill"
+  },
+  {
+   "item": "chatter",
+   "named": "Meow",
+   "windows": 19,
+   "qualifying_windows": 2,
+   "mean_scores_qualifying": {
+    "Meow": 0.1289,
+    "Purr": 0.0098,
+    "Hiss": 0.0,
+    "Caterwaul": 0.0488
+   },
+   "tie": false,
+   "named_if_tie_went_other_way": "Meow",
+   "named_threshold_0.05": "Meow",
+   "named_threshold_0.2": "none",
+   "named_window_vote": "Meow",
+   "cat_over_threshold": true,
+   "max_cat": 0.5,
+   "windows_topped_by_named": 2,
+   "top3_other_classes_mean": {
+    "Animal": 0.3514,
+    "Bird": 0.2588,
+    "Wild animals": 0.2488
+   },
+   "label": "chatter"
+  },
+  {
+   "item": "chirp",
+   "named": "none",
+   "windows": 5,
+   "qualifying_windows": 0,
+   "mean_scores_qualifying": null,
+   "tie": false,
+   "named_if_tie_went_other_way": "none",
+   "named_threshold_0.05": "none",
+   "named_threshold_0.2": "none",
+   "named_window_vote": "none",
+   "cat_over_threshold": false,
+   "max_cat": 0.0039,
+   "windows_topped_by_named": 0,
+   "top3_other_classes_mean": {
+    "Speech": 0.5422,
+    "Inside, small room": 0.0336,
+    "Child speech, kid speaking": 0.0156
+   },
+   "label": "chirp"
+  },
+  {
+   "item": "growl",
+   "named": "none",
+   "windows": 7,
+   "qualifying_windows": 0,
+   "mean_scores_qualifying": null,
+   "tie": false,
+   "named_if_tie_went_other_way": "none",
+   "named_threshold_0.05": "none",
+   "named_threshold_0.2": "none",
+   "named_window_vote": "none",
+   "cat_over_threshold": false,
+   "max_cat": 0.043,
+   "windows_topped_by_named": 0,
+   "top3_other_classes_mean": {
+    "Speech": 0.4604,
+    "Animal": 0.0954,
+    "Wild animals": 0.0949
+   },
+   "label": "growl"
+  },
+  {
+   "item": "yawn",
+   "named": "Caterwaul",
+   "windows": 6,
+   "qualifying_windows": 2,
+   "mean_scores_qualifying": {
+    "Meow": 0.373,
+    "Purr": 0.0625,
+    "Hiss": 0.0,
+    "Caterwaul": 0.5
+   },
+   "tie": false,
+   "named_if_tie_went_other_way": "Caterwaul",
+   "named_threshold_0.05": "Caterwaul",
+   "named_threshold_0.2": "Caterwaul",
+   "named_window_vote": "Caterwaul",
+   "cat_over_threshold": true,
+   "max_cat": 0.5859,
+   "windows_topped_by_named": 2,
+   "top3_other_classes_mean": {
+    "Domestic animals, pets": 0.1393,
+    "Animal": 0.1185,
+    "Vehicle": 0.084
+   },
+   "label": "yawn"
+  },
+  {
+   "item": "sneeze",
+   "named": "none",
+   "windows": 4,
+   "qualifying_windows": 0,
+   "mean_scores_qualifying": null,
+   "tie": false,
+   "named_if_tie_went_other_way": "none",
+   "named_threshold_0.05": "none",
+   "named_threshold_0.2": "none",
+   "named_window_vote": "none",
+   "cat_over_threshold": false,
+   "max_cat": 0.0586,
+   "windows_topped_by_named": 0,
+   "top3_other_classes_mean": {
+    "Inside, small room": 0.1641,
+    "Domestic animals, pets": 0.0703,
+    "Animal": 0.0645
+   },
+   "label": "sneeze"
+  }
+ ],
+ "secondary_items": null,
+ "purr_items": null
+}

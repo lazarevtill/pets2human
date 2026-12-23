@@ -14,6 +14,7 @@ import re
 import sys
 from collections import Counter, defaultdict
 
+# Noise IDs from UTA-ACL2/canineLexical (65f3c757). See the MIT notice in lexical_channel_cs.py.
 NOISE = {4, 10, 20, 23, 24, 32, 37, 39, 50, 52, 53, 54, 65, 71, 72, 78, 79,
          82, 85, 87, 89, 108, 109, 114, 119, 120, 122, 134, 137}
 
