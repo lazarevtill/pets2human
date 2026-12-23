@@ -1,9 +1,9 @@
 # Run: T-86 · do noise units carry the same small activity link as dog units?
 
-**Short answer: yes. Units marked as noise carry the link at least as strongly as dog units.** Within channels, the link to predicted activities is 0.0085 (0.0049 to 0.0112) for noise units and 0.0067 (0.0035 to 0.0089) for dog units: dog minus noise −0.0018 (−0.0052 to
-0.0017). So the small remainder in #100 is what the recording scene gives to any sound in the same sentences, and is not evidence for a dog "word".
+**Short answer: there is no sign that dog units carry more than noise units, and the link belongs to the whole sentence, not to any unit.** Within channels, the link to predicted activities is 0.0067 (0.0035 to 0.0089) for dog units and 0.0085 (0.0049 to 0.0112) for noise units from the same
+sentences: dog minus noise −0.0018 (−0.0052 to 0.0017). When unit names are shuffled inside each sentence, both links stay the same. So the small remainder in #100 is no evidence for a dog "word". The test cannot say whether the recording scene or the dog's sounds in that sentence make the link.
 
-- Status: **contradicted** ("dog units carry more"), as forecast. Plan `7c9f287`, scored once at `32e309e`. Blind check pending
+- Status: **contradicted** ("dog units carry more"), as forecast. Plan `7c9f287`, scored once at `32e309e`. [Rebuilt blind with the same numbers](#independent-check-2026-12-24); the first reading, "the scene", was withdrawn
 - Species and scope: units found by a model in dog recordings (canineLexical, S310), joined to activities predicted by another model. Text annotations only, no sound or video. Nothing here is a meaning, an intent or a translation
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.6) wrote this plan and is data steward and analyst. A separate Claude agent that has not seen the score will rebuild the result from this plan
 - Repository: branch from `781ac5b`, 2026-12-24. Python 3.13, NumPy. Counting only: no model is trained, loaded or tuned
@@ -95,25 +95,47 @@ Scored once at `32e309e`, exit 0. [Output](2026-12-24-t86-noise-units.json). 35 
 | Activity mix per video | 0.0014 (0.0000 to 0.0025) | 0.0015 (0.0001 to 0.0032) | −0.0002 (−0.0021 to 0.0016) |
 | Five other fold draws, lowest to highest | 0.0051 to 0.0072 | 0.0085 to 0.0094 | −0.0039 to −0.0016 |
 
-- **Verdict by the frozen table: contradicted.** The noise link is clearly above 0, and dog units adding 0.005 is excluded (upper end 0.0017).
-- **Every check points the same way:** the noise link is the larger one in all ten comparisons. Two of the five other fold draws put the whole interval below 0. That noise units carry *more* was not predicted and is not claimed.
-- **Both links are above the shuffle null** (p = 0.005 each, the smallest possible with 200 shuffles). So the scene does leave a real, tiny trace in both kinds of unit.
+- **Verdict by the frozen table: contradicted.** The noise link is clearly above 0, and dog units adding 0.005 is excluded (upper end 0.0017), with the picked activities held fixed.
+- **All ten planned comparisons point the same way:** the noise link is the larger one. They reuse the same units and data, and two of the checker's variants reverse the sign. That noise units carry *more* is not claimed.
+- **Both links are above the shuffle null** (p = 0.005 each, the smallest possible with 200 shuffles). So sentences do carry a real, tiny trace of the activity.
 - **Most of it is the video.** With each video's own mix of activities as the baseline, both links fall to 0.0015.
 
 ### What this adds
 
-#100 left one question open: is the remaining 0.004 a dog signal? Units the authors themselves set aside as noise give the same number or more. Links of this size between sound units and activities therefore say nothing about dog vocal units in this release. Any claimed link should be
-compared with noise units from the same sentences, not only with zero or with shuffled labels.
+#100 left one question open: is the remaining 0.004 a signal of the dog units? Units the authors themselves set aside as noise do no worse, and shuffling the names inside a sentence changes nothing. Links of this size therefore say nothing about single dog vocal units in this release. A claimed
+link should be compared with shuffled names inside the same sentences, not only with zero or with shuffled activities.
 
 It does not show that dog sounds never go with activities. The activities are guesses by a video model, the units come from a sound model, and both are coarse.
 
 ### Limits
 
 - The noise list is the authors' judgement of clusters. If some noise units hold dog sound, the two sets are more alike than they should be.
-- Noise and dog units sit in the same sentences, tens of milliseconds apart. That is the point of the control; it also means the test cannot tell whether a *sentence* of dog sounds goes with an activity.
+- Noise and dog units sit in the same sentences, tens of milliseconds apart: practically every noise unit shares its sentence with a dog unit. So the test cannot tell whether the scene or a *sentence* of dog sounds goes with an activity. The plan says otherwise ("the remainder describes the recording
+  scene"); that step does not follow and is withdrawn. The plan text is kept as frozen.
 - Matching is on count, not on how evenly a unit is spread over sentences.
 - The dog side was partly known from the pilot. The intervals keep the picked activities fixed.
 - No permission from the owners of the source videos is documented; only totals are published.
+
+### Independent check (2026-12-24)
+
+A separate Claude agent (Opus 5.6) rebuilt the test from the plan before it opened the harness, the score or the PR. It works for the same owner, so this is a second build, not outside review. All point values, unit lists and the verdict agree to five decimals; intervals differ by at most 0.0002 from
+random draws. It found no error in the code.
+
+**Its main finding, rerun here with [committed code](../../experiments/lexical_noise_units_explore.py)** ([output](2026-12-24-t86-noise-units-exploratory.json), exploratory). Unit names are shuffled among the units of each sentence:
+
+| | Link | Names shuffled inside sentences | Left to the unit itself |
+| --- | ---: | ---: | ---: |
+| Dog units | 0.0067 | 0.0067 | 0.0000 (−0.0004 to 0.0004) |
+| Noise units | 0.0085 | 0.0083 | 0.0001 (−0.0003 to 0.0006) |
+
+Which unit it is, and when it comes in the sentence, adds nothing measurable. The checker got the same from random time points.
+
+**Where the result is less firm** (exploratory, the checker's numbers):
+
+- **Picking the activities again in every resampling** doubles the interval: −0.0070 to 0.0056. That would be inconclusive by the frozen rule.
+- **Matching on the number of sentences** instead of occurrences gives +0.0010 (−0.0031 to 0.0052), inconclusive.
+- **Without the five or ten largest channels** the difference is +0.0014 or +0.0024, inconclusive. No single channel matters.
+- **Not decisive:** the 0.005 margin (same verdict at 0.002), any one activity, before or after.
 
 **One next test.** The question needs observed, not predicted, activities, on channels that were not used to find the units. No open release with that is in the source ledger.
 
@@ -125,4 +147,5 @@ It does not show that dog sounds never go with activities. The activities are gu
 python -m unittest tests.test_lexical_noise_units
 python experiments/lexical_noise_units.py DIR --inspect
 python experiments/lexical_noise_units.py DIR OUT.json
+python experiments/lexical_noise_units_explore.py DIR EXPLORE.json   # written after the check
 ```

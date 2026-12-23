@@ -4,6 +4,7 @@ import numpy as np
 
 from experiments import lexical_frequent_words_heldout as h
 from experiments import lexical_noise_units as t
+from experiments import lexical_noise_units_explore as x
 
 
 def world(dog_follows, noise_follows, groups=80, sentences=24, seed=3):
@@ -79,6 +80,13 @@ class NoiseUnitTest(unittest.TestCase):
         null = t.shuffled(d, chosen, {k: float(t.link(c[k])) for k in chosen}, 19)
         self.assertLess(abs(null["dog"]["null_mean"]), 0.02)
         self.assertEqual(null["dog"]["p_one_sided"], 0.05)
+
+    def test_name_shuffle_keeps_every_sentence_and_its_units(self):
+        d = world(0.5, 0)
+        m = x.shuffle_names(d, np.random.default_rng(0))
+        count = lambda e: np.bincount(e["occ_sent"] * 4 + e["occ_word"])
+        self.assertEqual(count(d).tolist(), count(m).tolist())
+        self.assertGreater((d["occ_word"] != m["occ_word"]).mean(), 0.3)
 
 
 if __name__ == "__main__":
