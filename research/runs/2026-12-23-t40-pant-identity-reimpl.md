@@ -220,6 +220,20 @@ as such.
   but not without knowing what number the code gave.
 - T-40's own limits stay: 10 dogs, 4 same-date pairs, one day per dog, background outside the pant.
 
+## Additions after the plan commit, before scoring
+
+Found while writing the harness, fixed in the harness commit, before any real-data score:
+
+- **A18 Dog order for the random draws.** The plan did not say which dog gets which index in the
+  bootstrap and permutation draws. Indices follow the sorted `ID_dog` strings. The order changes
+  the exact draws, not their distribution.
+- **A9, wording.** "Two or more sessions" and "session 1" come from the metadata rows of the dog,
+  not from the sessions that keep events. This is T-40's text; the first draft of the harness
+  counted sessions from kept events.
+
+A synthetic end-to-end test (planted identity on 4 fake dogs) ran before scoring. No real-data
+score had been computed when these were fixed.
+
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: T-40. Parent: PR #40, plan
