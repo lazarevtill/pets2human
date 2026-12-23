@@ -246,9 +246,8 @@ plan's forecast, "carried mostly by Growl against Pant", holds only for Pant anc
 | 8. Anchor and pair dog on different dates | 1,454,455 | 0.556 (0.537 to 0.578) | 0.502 | – | 0.054 (0.030 to 0.071) |
 
 - Without matching (check 2), duration alone scores about as well as the vocal window:
-  V − D is 0.009 (−0.029 to 0.035). On long sounds, the reviewer's type is carried about equally
-  by the window's 26-number summary and by the sound's length, in this distance measure. Most of
-  that summary's match comes from overall level (exploratory, see
+  V − D is 0.009 (−0.029 to 0.035). These scores are close. Equivalence was not tested.
+  The separate exploratory level comparison uses the matched triplets (see
   [Changes after independent check](#changes-after-independent-check-2026-12-23)).
 - Short sounds do not carry more type than long ones (check 4): 0.539 on short against 0.559 on
   long, and the short-only V − B interval reaches below 0. So the match does not need short
@@ -317,14 +316,12 @@ than this measure does, as #39's 0.46 macro-F1 suggests; a small triplet score d
 a model could learn. Triplets share events, so only the date bootstrap measures precision. Two
 microphone types. No duplicate-audio search was run, as in #39. The analyst knew #39's headline
 numbers. The independent replay used the same dogs.
-Overall level carries most of the match (exploratory, after that check). Level also depends on the
-dog's distance to the microphone and on gain, which can change between play acts even within one
-session. All 30 session files enter this analysis, including the sessions of the three dogs whose
-collar and session files hold the same recording in the draft audit
-[#111](https://github.com/lazarevtill/pets2human/pull/111). Which of those files is wrong is open
-there. If those session files are collar recordings, this analysis mixes three microphone types,
-not two. With any three of the 17 dogs left out, the frozen rule still gave "supported within
-scope" in 675 of 680 sets and "inconclusive" in 5 (exploratory, after the check).
+The two level features scored 0.583 alone. The remaining features scored 0.549 alone.
+These exploratory comparisons cannot assign a fraction of the combined score to level.
+The dog's distance to the microphone and recording gain can affect level. The microphone
+assignments questioned in [#111](https://github.com/lazarevtill/pets2human/pull/111)
+remain provisional. The sensitivity check below drops triplets while keeping feature scaling
+and date draws fixed.
 
 **One next discriminating test.** On the same frozen long, duration-matched triplets, divide each
 candidate's distance by its mean distance to all eligible events of other dogs (a fixed hubness
@@ -414,28 +411,29 @@ draws, with [`experiments/t39_type_triplets_explore.py`](../../experiments/t39_t
    | Level only: mean and SD of c0, the overall log mel level | 0.583 | 0.567 to 0.621 | 0.083 (0.069 to 0.118) |
    | The other 24 numbers, without level | 0.549 | 0.533 to 0.569 | 0.049 (0.029 to 0.068) |
 
-   Level alone matches the type better than the full summary. Spectral shape without level still
-   carries a smaller match. So "the window's spectrum" overstates what carries the match: overall
-   level carries the largest part. Level depends on the sound, but also on the dog's distance to the
+   The point estimate was highest with level alone. The other 24 features also matched
+   above chance. Each comparison changes the distances between events. The three scores
+   cannot be added or split into contributions. Level also depends on the dog's distance to the
    microphone and on gain. Distance can differ between play acts, even within one session. This
    analysis cannot separate the two. The checker found the level match more even across type pairs
    (Growl>Pant 0.58).
 2. *Any three dogs left out.* The draft audit [#111](https://github.com/lazarevtill/pets2human/pull/111)
-   reports that for three of the 17 dogs the collar file and a session file hold the same
-   recording, wholly or in part. It has not yet found which file is wrong, and it does not name the
-   dogs in public. This analysis reads all 30 session files, so those dogs' sessions enter it, as
-   anchors and as pair dogs. If those session files are collar recordings, their windows come from
-   a microphone on the dog, which changes level most of all. Without the list, every set of three
-   of the 17 dogs was left out in turn (680 sets), dropping each triplet whose anchor or pair dog is
-   in the set. z-scores stay those over all events. V's point value stayed between 0.547 and 0.574.
+   flags possible shared recordings for three dogs. All 30 session files enter the analysis,
+   but only 15 of 17 dogs supplied a matched candidate pair. We cannot tell from public
+   summaries which roles the flagged dogs supplied. For each of the 680 possible sets of three,
+   the analyst removed triplets involving any of those dogs as anchor or pair dog.
+   Feature means and standard deviations still used all eligible events, and the date draws
+   stayed fixed. This tests sensitivity to removing triplets. The excluded dogs can still
+   affect the scaling. V's point value stayed between 0.547 and 0.574.
    The frozen rule gave "supported within scope" for 675 sets and "inconclusive" for 5. No set gave
    "contradicted". The lowest lower ends over all sets were 0.484 for V and −0.012 for V − B. So
    whichever three dogs #111 flags, the point estimate stays above chance, but in a few sets the
-   interval no longer excludes it. When #111 names the dogs, that one set can be scored the same
-   way with this script's `scores()`.
+   interval no longer excludes it. Once the affected sessions are verified privately,
+   a full exclusion check would recompute scaling and date resampling on the retained data.
 
-**Verdict after the check.** Unchanged: supported within scope, small. The limits now say that
-level carries most of the match and that the microphone question from #111 is open.
+**Verdict after the check.** The primary finding remains supported within scope and small.
+The exploratory comparisons leave both the role of recording level and the microphone
+question from #111 open.
 
 ## Handoffs and track record
 
@@ -457,5 +455,5 @@ level carries most of the match and that the microphone question from #111 is op
   [LOG](../../LOG.md#contributions), [SOURCES use log](../../SOURCES.md#use-log),
   [DISCOVERY_REVIEWS](../../DISCOVERY_REVIEWS.md). Qualifies the README finding "Telling dog play
   sounds apart": the type match survives full windows and matched durations, but is small, and
-  the two scores were close on unmatched long triplets, with no equivalence test. Exploratory,
-  after the independent check: overall level carries most of the match
+  the two scores were close on unmatched long triplets, with no equivalence test. The exploratory
+  comparison found matches both with level alone and after removing the level features.

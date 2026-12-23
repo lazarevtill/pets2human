@@ -5,8 +5,9 @@ experiments/t39_type_triplets.py, whose functions are reused unchanged. Nothing 
 1. Level: V from the two level numbers alone (mean and SD of the 0th cepstral coefficient, the
    overall log mel level) and V from the other 24 numbers, each against the full background B.
 2. Any three dogs left out: for each of the 680 sets of three of the 17 dogs, drop every triplet
-   whose anchor or pair dog is in the set, then score V, B and V - B with the frozen rule. This
-   bounds the effect of the three dogs that the S02 provenance audit (#111) flags, whichever they are.
+   whose anchor or pair dog is in the set, then score V, B and V - B with the frozen rule. The range
+   covers triplet removal only. Scaling still uses all events and the original date draws stay fixed.
+   See the S02 provenance audit (#111) for the microphone question.
 
     python -I experiments/t39_type_triplets_explore.py DATA_DIR
 
