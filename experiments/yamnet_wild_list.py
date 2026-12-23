@@ -1,0 +1,228 @@
+"""Do YAMNet's cat call classes agree with the call type uploaders named on the S11 wild list? (T-76)
+
+    python -m experiments.yamnet_wild_list fetch WILD_CSV CLIP_DIR
+    python -m experiments.yamnet_wild_list audit WILD_CSV CLIP_DIR
+    python -m experiments.yamnet_wild_list score WILD_CSV CLIP_DIR YAMNET_DIR SCRATCH_DIR OUT_JSON
+
+WILD_CSV is S11's benchmark/wild_labels.csv at commit ca63738b. `fetch` downloads the listed Freesound previews and
+Commons originals with curl into CLIP_DIR, one file per list row (named by row number), and writes a private
+manifest.tsv (row, status, bytes, SHA-256). `audit` prints the eligibility funnel and a decode-only check, no scores.
+`score` runs YAMNet once with T-76's frozen rule (#76) and writes aggregates only to OUT_JSON; per-item scores go to
+SCRATCH_DIR, which stays private. Needs the pinned packages in experiments/meow_time_vs_count_requirements.txt
+(ai-edge-litert, av, numpy) and macOS afconvert for the decoder check.
+"""
+import csv
+import hashlib
+import json
+import subprocess
+import sys
+import time
+from collections import Counter
+from pathlib import Path
+
+import numpy as np
+
+from experiments import meow_time_vs_count as t8w
+from experiments import yamnet_cat_labels as t76
+
+SR = t76.SR
+# Frozen from the label names and S11's README alone (plan commit).
+MAPPED = {"meow": "Meow", "F": "Meow", "I": "Meow", "B": "Meow", "out": "Meow", "wants_attention": "Meow",
+          "greet": "Meow", "purr": "Purr", "hiss": "Hiss", "yowl": "Caterwaul"}
+SIDE = ("human", "heat", "chirp")  # not in the primary; described apart
+AGENT = "pets2human-research/0.1 (non-commercial research)"
+MEDIA = ("audio/", "video/", "application/ogg")
+
+
+def platform(row):
+    return "commons" if "wikimedia.org" in row["page"] else "freesound"
+
+
+def rows(wild_csv):
+    """(row number, row, uploader, label) for every list row whose licence is allowed; checks the pinned list."""
+    path = Path(wild_csv)
+    if hashlib.sha256(path.read_bytes()).hexdigest() != t8w.S11_SHA256:
+        raise ValueError("S11 list differs from the pinned release")
+    out = []
+    with open(path, newline="", encoding="utf-8") as f:
+        for n, row in enumerate(csv.DictReader(f)):
+            assert row["label"] in MAPPED or row["label"] in SIDE, row["label"]
+            if t8w.LICENCE.fullmatch(row["license"].strip()):
+                out.append((n, row, platform(row) + "|" + row["artist"].strip().casefold(), row["label"]))
+    return out
+
+
+def fetch(wild_csv, out):
+    """curl each allowed clip once (1 s apart on Freesound, 10 s on Commons); private manifest of status and digests."""
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    lines = ["row\tstatus\tbytes\tsha256"]
+    for n, row, _, _ in rows(wild_csv):
+        target, status = out / t8w.wild_name(n, row), "ok"
+        if not target.exists():
+            time.sleep(10 if platform(row) == "commons" else 1)  # Commons answered HTTP 429 at 5 s
+            r = subprocess.run(["curl", "-fsSL", "--retry", "5", "--retry-delay", "30", "-A", AGENT, "-w", "%{content_type}",
+                                "-o", str(target), row["url"].split("?")[0]], capture_output=True, text=True)
+            if r.returncode or not r.stdout.startswith(MEDIA):
+                status = f"curl {r.returncode}" if r.returncode else "not audio"
+                target.unlink(missing_ok=True)
+        data = target.read_bytes() if target.exists() else b""
+        lines.append(f"{n}\t{status}\t{len(data)}\t{hashlib.sha256(data).hexdigest() if data else ''}")
+    (out / "manifest.tsv").write_text("\n".join(lines) + "\n")
+    return Counter(line.split("\t")[1] for line in lines[1:])
+
+
+def items(wild_csv, clip_dir):
+    """Every fetched, digest-checked, first-of-its-bytes clip as dicts, and the eligibility counts."""
+    clip_dir = Path(clip_dir)
+    with open(clip_dir / "manifest.tsv", newline="") as f:
+        manifest = {int(r["row"]): r for r in csv.DictReader(f, delimiter="\t")}
+    counts = Counter(list_rows=sum(1 for _ in open(wild_csv, encoding="utf-8")) - 1)
+    kept, seen = [], set()
+    for n, row, group, lab in rows(wild_csv):
+        counts["allowed_licence"] += 1
+        m, path = manifest.get(n), clip_dir / t8w.wild_name(n, row)
+        if not m or m["status"] != "ok" or not path.exists():
+            counts["not_fetched"] += 1
+            continue
+        assert t76.digest(path) == m["sha256"], f"digest differs for row {n}"
+        if m["sha256"] in seen:
+            counts["byte_duplicate"] += 1
+            continue
+        seen.add(m["sha256"])
+        kept.append({"row": n, "path": path, "group": group, "label": lab, "cls": MAPPED.get(lab),
+                     "clear": row["clarity"] == "clear", "platform": platform(row)})
+    counts["fetched_unique"] = len(kept)
+    return kept, dict(counts)
+
+
+def audit(wild_csv, clip_dir):
+    """Eligibility funnel and a decode-only pass (PyAV): counts and durations, no YAMNet."""
+    kept, counts = items(wild_csv, clip_dir)
+    seconds, failed = {}, Counter()
+    for it in kept:
+        try:
+            x = t8w.decode(it["path"])
+            assert len(x)
+            seconds.setdefault(it["cls"] or it["label"], []).append(len(x) / SR)
+        except Exception:  # any decode error drops the clip; counted by arm
+            failed[it["cls"] or it["label"]] += 1
+    return {"counts": counts, "decode_failures": dict(failed),
+            "by_arm": {k: {"clips": len(v), "uploaders": len({i["group"] for i in kept if (i["cls"] or i["label"]) == k}),
+                           "median_s": round(float(np.median(v)), 1), "max_s": round(float(np.max(v)), 1),
+                           "total_s": round(float(np.sum(v)))} for k, v in sorted(seconds.items())}}
+
+
+def score(wild_csv, clip_dir, yamnet_dir, scratch):
+    """YAMNet window scores (Meow, Purr, Hiss, Caterwaul, Cat) per clip: whole file, first 30 s, and via afconvert."""
+    scratch = Path(scratch)
+    scratch.mkdir(parents=True, exist_ok=True)
+    kept, counts = items(wild_csv, clip_dir)
+    net, out, failed = t76.Yamnet(yamnet_dir), [], Counter()
+    for it in kept:
+        try:
+            x = t8w.decode(it["path"])
+            assert len(x)
+        except Exception:  # any decode error drops the clip; counted by arm
+            failed[it["cls"] or it["label"]] += 1
+            continue
+        try:  # the decoder check: #76's route, where afconvert can read the file
+            af = net(t76.decode(it["path"], scratch)).tolist()
+        except Exception:  # afconvert cannot read Ogg or WebM
+            af = None
+        out.append({**{k: v for k, v in it.items() if k != "path"}, "scores": net(x).tolist(),
+                    "scores_30s": net(x[:30 * SR]).tolist(), "scores_afconvert": af})
+    counts.update(decode_failures=dict(failed), scored=len(out))
+    private = {"counts": counts, "items": out}
+    (scratch / "scores_private.json").write_text(json.dumps(private))
+    return private
+
+
+def gates(human, pred, groups, bar):
+    """Per-class recall and precision with uploader intervals; usable if both lower ends clear their bars."""
+    human, pred, out = np.asarray(human), np.asarray(pred), {}
+    for c in t76.ORDER:
+        recall = lambda a, b, c=c: np.mean(b[a == c] == c) if (a == c).any() else np.nan
+        precision = lambda a, b, c=c: np.mean(a[b == c] == c) if (b == c).any() else np.nan
+        (r_ci, r_undef), (p_ci, p_undef) = (t76.bootstrap(groups, human, pred, f) for f in (recall, precision))
+        share = float(np.mean(human == c))
+        out[c] = {"items": int((human == c).sum()), "predicted": int((pred == c).sum()),
+                  "recall": round(float(recall(human, pred)), 4) if (human == c).any() else None, "recall_ci95": r_ci,
+                  "precision": round(float(precision(human, pred)), 4) if (pred == c).any() else None,
+                  "precision_ci95": p_ci, "undefined_resamples": {"recall": r_undef, "precision": p_undef},
+                  "recall_bar": round(bar, 4), "precision_bar": round(share, 4),
+                  "usable": bool(r_ci and p_ci and r_ci[0] > bar and p_ci[0] > share)}
+    return out
+
+
+def summarise(rows, key="scores", **kw):
+    if not rows:
+        return None
+    human, groups = [r["cls"] for r in rows], [r["group"] for r in rows]
+    return t76.summary(human, [t76.predict(np.asarray(r[key]), **kw) for r in rows], groups)
+
+
+def ties(scores, thr=t76.THR):
+    s = np.asarray(scores)[:, :4]
+    q = s[s.max(1) > thr]
+    return bool(len(q)) and (lambda m: m[-1] == m[-2])(np.sort(q.mean(0)))
+
+
+def analyse(private):
+    every = private["items"]
+    prim = [r for r in every if r["cls"]]
+    human, groups = [r["cls"] for r in prim], [r["group"] for r in prim]
+    pred = [t76.predict(np.asarray(r["scores"])) for r in prim]
+    primary = t76.summary(human, pred, groups)
+    robust = {f"threshold_{t}": summarise(prim, thr=t) for t in (.05, .2)}
+    robust["window_vote"] = summarise(prim, rule="vote")
+    first = {}
+    for i, r in enumerate(prim):  # rows are in list order, so this keeps each uploader's first row
+        first.setdefault(r["group"], i)
+    robust["one_per_uploader"] = summarise([prim[i] for i in sorted(first.values())])
+    top = max(set(groups), key=groups.count)
+    robust["largest_uploader_left_out"] = dict(summarise([r for r in prim if r["group"] != top]),
+                                               left_out_items=groups.count(top))
+    robust["covered_items_only"] = summarise([r for r, p in zip(prim, pred) if p != "none"])
+    robust["clear_only"] = summarise([r for r in prim if r["clear"]])
+    robust["first_30_s"] = summarise(prim, key="scores_30s")
+    for p in ("freesound", "commons"):
+        robust[f"platform_{p}"] = summarise([r for r in prim if r["platform"] == p])
+    both = [r for r in prim if r["scores_afconvert"] is not None]
+    same = [t76.predict(np.asarray(r["scores"])) == t76.predict(np.asarray(r["scores_afconvert"])) for r in both]
+    robust["decoder_afconvert"] = {"items": len(both), "same_prediction": int(sum(same)),
+                                   "pyav": summarise(both), "afconvert": summarise(both, key="scores_afconvert")}
+    robust["meow_and_purr_only"] = summarise([r for r in prim if r["cls"] in ("Meow", "Purr")])
+    cat = np.array([np.asarray(r["scores"])[:, 4].max() > t76.THR for r in prim])
+    none = np.array(pred) == "none"
+    side = {}
+    for lab in SIDE:
+        rs = [r for r in every if r["label"] == lab]
+        side[lab] = {"items": len(rs), "uploaders": len({r["group"] for r in rs}),
+                     "predictions": dict(Counter(t76.predict(np.asarray(r["scores"])) for r in rs)),
+                     "generic_cat_over_threshold": int(sum(np.asarray(r["scores"])[:, 4].max() > t76.THR for r in rs))}
+    return {
+        "test": "T-76 wild list", "seed": t76.SEED, "bootstrap_resamples": t76.BOOT, "threshold": t76.THR,
+        "note": "'observers' in each summary means uploaders (platform plus uploader name).",
+        "eligibility": private["counts"], "primary": primary, "verdict": t76.verdict(primary),
+        "class_gates": gates(human, pred, groups, primary["majority_baseline"]["accuracy"]),
+        "items_decided_by_a_tie": int(sum(ties(r["scores"]) for r in prim)),
+        "windows": int(sum(len(r["scores"]) for r in prim)),
+        "generic_cat_class_over_threshold": {"items": int(cat.sum()), "share": round(float(cat.mean()), 4),
+                                             "share_among_none": round(float(cat[none].mean()), 4) if none.any() else None},
+        "robustness": robust, "side_arms": side,
+    }
+
+
+if __name__ == "__main__":
+    mode, args = (sys.argv[1], sys.argv[2:]) if len(sys.argv) > 1 else ("", [])
+    if mode == "fetch" and len(args) == 2:
+        print(dict(fetch(*args)))
+    elif mode == "audit" and len(args) == 2:
+        print(json.dumps(audit(*args), indent=1))
+    elif mode == "score" and len(args) == 5:
+        result = analyse(score(*args[:4]))
+        Path(args[4]).write_text(json.dumps(result, indent=1) + "\n")
+        print(json.dumps({k: result[k] for k in ("eligibility", "primary", "verdict", "class_gates")}, indent=1))
+    else:
+        sys.exit(__doc__)
