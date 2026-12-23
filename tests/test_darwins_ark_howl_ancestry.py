@@ -87,8 +87,15 @@ class Loader(unittest.TestCase):
         self.assertGreaterEqual(len(kept), 7)
 
     def test_non_numeric_kinship_stops(self):
-        with self.assertRaises(h.Stop):
-            h.related([{"dog1": "1", "dog2": "2", "kinship": "NA"}], {"1", "2"})
+        for value in ("NA", None, "NaN", "inf", "-Infinity", "1e999"):
+            with self.subTest(value=value), self.assertRaises(h.Stop):
+                h.related([{"dog1": "1", "dog2": "2", "kinship": value}], {"1", "2"})
+
+    def test_kinship_threshold_is_inclusive(self):
+        dogs = {"1", "2"}
+        for value, count in (("0.176", 0), ("0.177", 1)):
+            pairs, covered = h.related([{"dog1": "1", "dog2": "2", "kinship": value}], dogs)
+            self.assertEqual((len(pairs), covered), (count, 2))
 
 
 if __name__ == "__main__":

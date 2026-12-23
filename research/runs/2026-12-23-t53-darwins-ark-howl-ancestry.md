@@ -52,7 +52,7 @@
   [exploratory script](../../experiments/darwins_ark_howl_ancestry_explore.py),
   [self-check](../../experiments/darwins_ark_howl_ancestry_check.py),
   [tests](../../tests/test_darwins_ark_howl_ancestry.py).
-- Conclusion, no stronger than the evidence: in 1,037 unrelated, highly admixed Darwin's Ark dogs,
+- Conclusion, no stronger than the evidence: in 1,037 highly admixed Darwin's Ark dogs after pruning pairs with KING kinship ≥ 0.177,
   owner-reported howling did not rise clearly with ancestry from the frozen ancient set, and rose a
   little with scent-hound ancestry. The data do not support S75's wolf-likeness account as the
   better account of which mixed dogs howl. They do not formally contradict it either: the
@@ -337,6 +337,13 @@ B01, T-110, T-112 or the blocked drafts #26, #33, #52, #54, #60, #74 and #84.
 ## Results (2026-12-23)
 
 Scored once with the harness at `09a7cfc`. No eligibility check stopped the run.
+
+**Maintainer note after scoring.** The eligibility rule uses a largest breed fraction strictly below 0.45.
+Pruning pairs with KING kinship ≥ 0.177 cannot exclude more distant relatives or shared owners.
+The original parser counted a synthetic NaN as coverage and retained both dogs. The revised harness
+and self-check reject nonfinite kinship before pruning. This is a validation change only. The maintainer
+used synthetic inputs and did not inspect the release rows or rescore the study. Whether the original
+data contain any such values remains to be checked in the independent replay.
 
 **Counts.** 1,071 admixed dogs; 1,044 answered Q17 (27 did not). All 1,044 appear in the kinship
 file. 8 related pairs (KING ≥ 0.177); 7 dogs dropped; **1,037 kept**. No Q17 answer had a missing

@@ -112,8 +112,10 @@ def related(rows, dogs):
     for r in rows:
         try:
             k = float(r["kinship"])
-        except ValueError:
+        except (TypeError, ValueError):
             raise Stop("a kinship value is not numeric") from None
+        if not np.isfinite(k):
+            raise Stop("a kinship value is not finite")
         a, b = r["dog1"], r["dog2"]
         seen.update((a, b))
         if k >= KIN and a != b and a in dogs and b in dogs:

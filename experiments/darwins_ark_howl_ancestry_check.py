@@ -34,6 +34,8 @@ def main(zpath, rpath):
         q17 = ans.set_index("dog").answer.astype(int)
         elig = sorted(set(wide.index) & set(q17.index))
         kin = pd.read_csv(z.open(P + "kinship.csv"), dtype={"dog1": str, "dog2": str})
+    if not np.isfinite(kin.kinship.to_numpy(dtype=float)).all():
+        raise ValueError("Non-finite kinship in the release")
     es = set(elig)
     kin = kin[(kin.kinship >= 0.177) & kin.dog1.isin(es) & kin.dog2.isin(es) & (kin.dog1 != kin.dog2)]
     rel = {}
