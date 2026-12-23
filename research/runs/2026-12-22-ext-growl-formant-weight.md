@@ -2,7 +2,8 @@
 
 - Status: **supported within scope** (a positive control; the answer was partly foreseeable).
   Plan frozen in `f2f7919`; harness committed in `4762a04` before scoring; reserved dogs scored
-  once. **Process gap:** see [Training guard](#training-guard).
+  once. Independently replayed and refitted. **Process gap:** the fit ran before the owner had
+  approved it; approval came afterwards, see [Training guard](#training-guard).
 - Species and scope: dogs. One published table of 215 growls from 56 dogs, recorded in one lab
   setup (a threatening stranger approaches). Reanalysis of measured values; no audio.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code
@@ -279,15 +280,21 @@ Afterwards the guard blocked a scikit-learn self-check of the same numbers. The 
 switch the guard off or work around it. It ran no further model fits; only the correlations above,
 which fit no model. This hold applies to this run. [PR #43](https://github.com/lazarevtill/pets2human/pull/43) subsequently completed its own analysis.
 
-**Open:** the user decides whether this regression needed the gates. If it did, treat the result
-above as produced without that approval. The library self-check was not run.
+**Closed on 2026-12-23.** The repository owner gave a standing approval for model fitting on data with
+a clear licence. It came the day after this fit and does not change that order: the result above was
+produced without approval. The owner has not reviewed its figures or a data profile. After the
+approval, the blocked self-check was run with scikit-learn 1.7.2, refitting every model once per
+held-out dog. It gave the same held-out R² and rho as the harness to four decimals for all four
+models (dF 0.2992 and 0.4893; pitch 0.2876 and 0.4270; length −0.0599 and −0.9790; ridge 0.3454 and
+0.5439).
 
 ## Evidence strength
 
 Moderate for "a size cue exists in these growls and transfers to unseen dogs"; weak for its size.
 One lab sample of 56 dogs, one setup, a wide interval (R² 0.04 to 0.54), scored once by a frozen
 harness. The answer was foreseeable from earlier in-sample work, so this is a positive control, not
-a discovery. The decisive number has not yet been replayed by anyone else.
+a discovery. A second Claude agent replayed the output byte for byte and matched the three
+single-feature models with its own refit; that is the same data, not new dogs.
 
 ## Limits
 
@@ -336,8 +343,11 @@ The output should match the [result JSON](2026-12-22-ext-growl-formant-weight.js
   role so far is the same agent.
 - First check by the same agent: the synthetic tests show the vectorized leave-one-out equals
   explicit refits, with and without bootstrap copies, and that a planted cue is found and a null
-  one is not. The workbook matched every printed summary. The decisive number was not replayed:
-  the guard blocked the library self-check.
-- Open: an independent replay of the primary arm, and the user's decision on the training guard.
+  one is not. The workbook matched every printed summary.
+- Independent check: a second Claude agent, not blind (it had this PR), checked head `34c55c4` on
+  2026-12-22 ([comment](https://github.com/lazarevtill/pets2human/pull/52#issuecomment-7937223586)): pass. Byte-identical replay, and its own reader and refit matched.
+- Library self-check with scikit-learn on 2026-12-23 by Claude Code (Opus 5.6), after the owner's
+  approval: all four models match.
+- Open: no human check and no new dogs.
 - Records: [log](../../LOG.md), [sources](../../SOURCES.md) S180,
   [discovery review](../../DISCOVERY_REVIEWS.md).
