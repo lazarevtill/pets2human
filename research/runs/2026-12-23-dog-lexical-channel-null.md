@@ -1,23 +1,29 @@
-# Run: canineLexical · do the top dog "word" to activity links survive holding out YouTube channels?
+# Run: canineLexical · do the strongest Causality Strength links between dog "words" and activities survive holding out channels and accounts?
 
-- Status: **contradicted within scope** ([results](#results-2026-12-23)). The 35 strongest pooled
-  links, picked on half of the channels, showed no link inside the other half's channels:
-  within-channel CS 0.002 (−0.009 to 0.010). Two controls widen the upper bound to 0.03 and 0.04,
-  so a small link is not excluded under those variants. Plan frozen in `b61c453` before any count;
-  harness and tests in `0ca1e1c` before any scoring; scored once
+- Status: **contradicted within scope by the frozen rule on the frozen split; weak**
+  ([results](#results-2026-12-23)). The 35 strongest pooled CS links, picked on half of the
+  channels and accounts, gave within-channel CS 0.002 (−0.009 to 0.010) on the other half, under
+  the 0.02 bar. The verdict depends on the split draw. On 20 other split salts (exploratory, after
+  the independent check) the same rule gives contradicted 5 times and inconclusive 15 times, never
+  supported. On every draw the pooled link shrank, from 0.11–0.17 to 0.007–0.061, and the
+  within-channel upper bound stayed below 0.07, the smallest CS the paper treats as a link. See
+  [changes after independent check](#changes-after-independent-check--2026-12-23). Plan frozen in `b61c453` before any count; harness and
+  tests in `0ca1e1c` before any scoring; scored once
 - Species and scope: dogs; the released canineLexical text annotations only (no audio, no video).
   "Words" are model-derived vocal unit strings. "Activities" are video-model predictions. Nothing
   here concerns meaning, intent or feeling
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code
   (Opus 5.5) is track owner, data steward, analyst and first self-check, in sequence. A separately
-  started checker agent replays the PR afterwards
+  started checker agent replayed `6f9e473` ([comment](https://github.com/lazarevtill/pets2human/pull/86#issuecomment-7977805673))
 - Repository commit, runtime version, date, command: branched from `9c9343b`; scored at `0ca1e1c`
   with Python 3.13.13 and numpy 2.4.6 on 2026-12-23 (261 s on a shared machine). Command in
   [Reproduce](#reproduce)
 - Outputs: [scored run](2026-12-23-dog-lexical-channel-null.json), SHA-256
   `493f7ec193d1b2032b98375d24b549d6912b068a972beabdc93f209ce3a9e7d1`;
   [exploratory checks](2026-12-23-dog-lexical-channel-null-exploratory.json), SHA-256
-  `cd184bb5d9bbaaacea818044a60d7d5fa6cf4a100dc10f903489ae092bf550a0`
+  `cd184bb5d9bbaaacea818044a60d7d5fa6cf4a100dc10f903489ae092bf550a0`;
+  [checks after the independent check](2026-12-23-dog-lexical-channel-null-after-check.json), SHA-256
+  `9d3fc45d318b3ae696305ac2530d91ac1d8b11303cb4b75d835c952219b9a8da`
 - Track: **T-86** (new track; [PR #86](https://github.com/lazarevtill/pets2human/pull/86)). Parent claim: Wang, Li,
   Zhang, Wu and Zhu (2024), [Phonetic and Lexical Discovery of Canine Vocalization](https://aclanthology.org/2024.findings-emnlp.816),
   Findings of EMNLP 2024. Related grouping work: T-6 ([PR #6](https://github.com/lazarevtill/pets2human/pull/6)),
@@ -240,6 +246,12 @@ python -I experiments/lexical_channel_cs_explore.py DIR research/runs/2026-12-23
 python -I experiments/lexical_channel_cs_check.py DIR
 ```
 
+Added after the independent check (exploratory; about 10 s; aggregates only):
+
+```sh
+python -I experiments/lexical_channel_cs_after_check.py DIR research/runs/2026-12-23-dog-lexical-channel-null-after-check.json
+```
+
 A same-agent rerun of the scoring command gave identical JSON apart from the `seconds` field
 (277.5 against 260.8). The run takes about 4 to 5 minutes on 2 threads, most of it the 1,000
 permutations.
@@ -286,9 +298,11 @@ positive for 21 words and within-channel CS for 15. Within-channel CS exceeded 0
 and 0.07 for 1.
 
 **Decision: contradicted within scope.** The upper bound of M_within (0.0104) is below 0.02.
-The falsifier for the stable-semantics reading is met for this selection. The forecast
-(R about 0.3 to 0.5) was too high: the pooled link itself fell from 0.147 to 0.013 on new
-channels, and almost nothing of it was left inside channels.
+The falsifier for the stable-semantics reading is met for this selection on the frozen split.
+The forecast (R about 0.3 to 0.5) was too high: the pooled link itself fell from 0.147 to 0.013
+on new channels, and almost nothing of it was left inside channels. Added after the independent
+check: the same rule gives this verdict on only 5 of 20 other split draws
+([changes](#changes-after-independent-check--2026-12-23)).
 
 **Permutation (reported, not decisive).** Shuffling sentence contexts within E channels gave a
 null mean of 0.0002 (95% of permutations −0.0092 to 0.0098). One-sided p = 0.35. The observed
@@ -321,7 +335,10 @@ itself is unstable.
 - **Where the selection value came from.** On S itself, in sample, the 35 pairs had pooled CS
   0.147 and within-channel CS 0.083 (S-channel bootstrap 0.035 to 0.101). About 44% of the
   selection value was between-channel composition. The within-channel part did not carry to new
-  channels either (0.002 on E). Selection noise and channel-specific links are not told apart.
+  channels either (0.002 on E). A video split inside S, added after the independent check, partly
+  tells selection noise from channel-specific links: about half of the pooled selection value
+  repeats on other videos of the same channels, and little carries to new channels
+  ([changes](#changes-after-independent-check--2026-12-23)).
 - **Channel concentration.** The largest single channel held a median 47% of a selected word's S
   occurrences (quartiles 34% to 60%), against 18% (13% to 24%) for the other 186 eligible words.
   14 of the 35 selected words had more than half of their S occurrences in one channel; none of
@@ -347,23 +364,37 @@ words. This is a self-check by the same agent, not an independent replication.
 
 ### Interpretation, evidence strength and limits
 
-The strongest dog "word" to activity links in the released canineLexical data do not transfer to
-channels they were not picked on. They also show no link inside those channels. Ranking by pooled
-CS mostly finds words concentrated in one channel, plus noise. This does not show that the words
-carry no activity information. It shows that the top of a pooled CS ranking is not evidence of a
-stable link.
+The strongest Causality Strength links between dog "words" and activities in the released
+canineLexical data mostly do not transfer to channels and accounts they were not picked on. Their
+pooled CS fell by more than half on every one of 21 split draws. Inside the held-out channels the
+link was 0.002 on the frozen split. Over 20 other split draws it ranged from −0.004 to 0.0215, and
+15 of them could not exclude 0.02, so a small within-channel link is not ruled out. A link of 0.07,
+the smallest the paper treats as a link, is excluded on every draw. Ranking by pooled CS mostly
+finds words concentrated in one channel. Part of their selection value repeats on other videos of
+the same channels, and little carries to new channels. This does not show that the words carry no
+activity information. It shows that the top of a pooled CS ranking is not evidence of a stable link.
 
-Evidence strength: **moderate, for this release and this selection rule.** Frozen plan, one
-scoring run, a channel-grouped split, a null-calibrated estimator and a matching self-check. Four
-of six reruns give the same verdict; the other two are inconclusive, with wider intervals.
+Evidence strength: **weak, for this release and this selection rule** (moderate before the
+independent check). Frozen plan, one scoring run, a channel-grouped split, a null-calibrated
+estimator, a matching self-check and an independent replay that matched exactly. But the 0.02-bar
+verdict changes with the split draw, and the effective number of groups is about 14 in E and 21 in
+S. Four of six planned reruns give the same verdict; the other two are inconclusive.
 
 Limits:
 
 - The activity labels are TSN predictions with top-1 accuracy 0.61. Label noise shrinks any link.
   This tests the published pipeline's outputs, not dogs' behaviour.
-- The paper's own top 35 and its 87.1% judgement are not released. Its code ranks words by
-  frequency or tf-idf (`get_top100`) before people judged the plots. This run ranks by CS with
-  its own frequency floor, so it tests "the strongest CS links", not the paper's exact list.
+- The paper's own top 35 and its 87.1% judgement are not released. The paper picks "the 200
+  words with the highest occurrence counts" after its noise filter, and its code ranks words by
+  frequency or tf-idf (`get_top100`). This run ranks by CS with its own frequency floor. None of
+  the 35 selected words is among the 35 most frequent non-noisy words; their median frequency rank
+  is 181, and 13 lie outside the 200 most frequent ([changes](#changes-after-independent-check--2026-12-23)). So this tests the paper's CS
+  links, not its "87.1% of the top 35" claim.
+- The sample is smaller than its group count. In E the 5 largest groups hold 53% of the joined
+  occurrences, and the effective number of groups (1/Σp²) is 14.0; in S it is 20.8. The verdict
+  changes with the split draw.
+- Groups are YouTube channels and uploader accounts. The 56 accounts hold 39% of S sentences and
+  54% of E sentences.
 - A channel is not a dog. A channel can show several dogs, and one uploader may appear both as a
   YouTube channel and as an account. Such overlap would leak between halves and favour transfer.
 - The selection half is fixed; its uncertainty is not propagated. The swap (C5) picked a
@@ -373,12 +404,93 @@ Limits:
 
 ### One next discriminating test
 
-Does any within-channel word to activity link exist in these data? Rank words by S frequency
-instead of CS (the authors' `get_top100` rule: noise filter, top 100 by count), take each word's
-best S pair, and score within-channel CS on E once with the same split, bootstrap and 0.02 bar.
-Frequent words carry less selection noise. A positive result would mean the units hold some
-activity information that the CS ranking hides. A null would mean that, inside channels, these
-units carry no measurable activity link.
+Does any within-channel word to activity link exist in these data? Rank words by frequency, as
+the paper does: the 35 most frequent non-noisy words. Take each word's best pair on S and score
+within-channel CS on E once, with the same bootstrap and 0.02 bar. Freeze the decision over the 21
+split salts used here (20261223 and 1 to 20): report every draw, and decide on the median
+M_within and the share of draws whose upper bound is under 0.02. Frequent words carry less
+selection noise, and many split draws remove the dependence on one draw. A positive result would
+mean the units hold activity information that the CS ranking hides. A null would mean that,
+inside channels, these units carry no measurable activity link. (Updated after the independent
+check; the earlier version used the top 100 and one split.)
+
+## Changes after independent check · 2026-12-23
+
+A separate checker agent replayed head `6f9e473`
+([comment](https://github.com/lazarevtill/pets2human/pull/86#issuecomment-7977805673)). The
+scored JSON was identical apart from `seconds`, and every number in the record matched. The frozen
+rule was applied correctly. No reserved group was used for tuning. Decision: fix needed, because
+the wording claimed more than one split draw supports. The plan, the scored code, the scored JSON
+and the verdict under the frozen rule are unchanged. The plan text above is kept as frozen, also
+where finding 2 shows it was wrong. Everything below is exploratory: it was chosen after the
+scored run and after the check, and it decides nothing.
+
+New code: `experiments/lexical_channel_cs_after_check.py` imports the scored harness unchanged.
+It first rebuilds the primary through its own split helper and stops unless it gives the scored
+values exactly. Output: [after-check JSON](2026-12-23-dog-lexical-channel-null-after-check.json).
+
+1. **The verdict depends on the split draw (major).** The checker reran the primary with 5 other
+   hash salts. I reran it with salts 1 to 20 in place of 20261223 in the split hash; the bootstrap
+   seed is unchanged. Salts 11 to 15 give the checker's five point estimates exactly (M_within
+   −0.0013, 0.0125, 0.0004, 0.0215, 0.0017).
+
+   | Over the 20 other salts | Min | Median | Max |
+   | --- | --- | --- | --- |
+   | M_S, pooled CS on S | 0.109 | 0.133 | 0.165 |
+   | M_pooled, pooled CS on E | 0.0068 | 0.0195 | 0.0611 |
+   | M_within, within-channel CS on E | −0.0042 | 0.0081 | 0.0215 |
+   | Upper bound of M_within | 0.0067 | 0.0253 | 0.0578 |
+
+   The frozen rule gives contradicted on 5 salts and inconclusive on 15, never supported. The
+   lower bound of M_within is above 0 on 4 salts (3, 5, 6 and 14) and above 0.02 on none. Two
+   results hold on every draw: pooled CS on E is under half of M_S, and the upper bound of
+   M_within is under 0.07. A likely cause is concentration. On the frozen split the 5 largest E
+   groups hold 53% of joined occurrences, and the effective number of groups (1/Σp²) is 14.0 in E
+   and 20.8 in S; over the 20 salts it is 13.5 to 32.3 in E. So "585 channels and accounts"
+   overstates the sample.
+
+   Changed: the Status line, the interpretation and evidence strength (moderate to **weak**), the
+   limits, the README row, and the LOG, DISCOVERY_REVIEWS and PR text. Removed claims, quoted: "They
+   also show no link inside those channels" and "showed no link inside the other half's channels".
+
+2. **The selection is not the paper's top 35 (minor).** The frozen plan says the 35 are kept
+   "mirroring the paper's top 35". That matches the number, not the rule. The paper says it selects
+   "the 200 words with the highest occurrence counts in the sentences after excluding words that
+   contain more than half noise phones", and that "87.1% of the top 35 words are plausible". I
+   ranked non-noisy words by all joined occurrences. None of the 35 selected words is among the 35
+   most frequent. Their ranks run from 54 to 237, median 181 (the checker reported 180; tie order
+   may differ). 13 lie outside the 200 most frequent, and 199 of those 200 are among the 221
+   eligible words. So the run tests the paper's CS links, not its "87.1% of the top 35" claim.
+   Changed: the record title (it was "do the top dog "word" to activity links survive holding out
+   YouTube channels?"), the PR title (it said "published … links"), the limits and the
+   DISCOVERY_REVIEWS row.
+
+3. **Noise and channel-specific links can be partly told apart (minor).** Following the checker,
+   I used S channels only, so E was not touched again. Each S channel's videos were split by hash
+   into A and B (salts 1 to 5). The top 35 were picked on A with the plan's rule and scored on B,
+   with B's own channel base rates and a bootstrap over B channels. M_S on A was 0.150 to 0.155.
+   Pooled CS on B was 0.0637 to 0.0993 (median 0.0748). Within-channel CS on B was 0.0129 to 0.0415
+   (median 0.0325); its lower bound was above 0 on 3 of 5 salts. Salts 1 to 3 give the checker's
+   point estimates. So about half of the pooled selection value repeats on other videos of the
+   same channels, and little of it carries to new channels. Videos of one channel share a dog, a
+   setting and editing, so this is not evidence of word meaning. Changed: the exploratory
+   paragraph that said "Selection noise and channel-specific links are not told apart" and the
+   interpretation that said "plus noise".
+
+4. **Wording (minor).** The groups are YouTube channels and uploader accounts. The 56 accounts
+   hold 39% of S sentences and 54% of E sentences. The README row said "held-out YouTube
+   channels"; it now says channels and accounts, as do the titles. Source IDs are still not
+   assigned: none were reserved and none were added. The maintainer should assign them.
+
+5. **Pending check.** Lines that said an independent replay would follow now cite the comment
+   above. The next test now ranks by frequency, as the paper does, and freezes its decision over
+   the same 21 split salts.
+
+Rerun after the edits, from the read-only cache: the scored command gave JSON identical to the
+committed file apart from `seconds`; the exploratory script gave a byte-identical file; the
+self-check printed the same values; the after-check script took about 10 s. The 13 module tests
+pass (2 new, for the split helper and the concentration measure), and so does the full suite
+(501 tests, 1 skipped).
 
 ## Handoffs and track record
 
@@ -386,14 +498,19 @@ units carry no measurable activity link.
   claim Wang et al. 2024; plan commit `b61c453`, harness commit `0ca1e1c`;
   [PR #86](https://github.com/lazarevtill/pets2human/pull/86)
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill as
-  track owner, data steward, analyst and first self-check, in sequence (role overlap). An
-  independent checker agent replays the PR afterwards
+  track owner, data steward, analyst and first self-check, in sequence (role overlap). A separate
+  checker agent replayed `6f9e473` independently ([comment](https://github.com/lazarevtill/pets2human/pull/86#issuecomment-7977805673)) and asked for the changes
+  listed in [changes after independent check](#changes-after-independent-check--2026-12-23)
 - Output from each role and unresolved responsibility: steward: pinned files, digests, licence
-  basis and the open video-owner gap above. Analyst: harness, tests, scored and exploratory JSON.
+  basis and the open video-owner gap above. Analyst: harness, tests, scored and exploratory JSON,
+  and the checks after the independent check.
   Unresolved: this loop reserved no usable source IDs, so the maintainer should assign ledger IDs
   for the dataset, the paper and the authors' code
 - Independent replay or self-check: loop-based self-check by the same agent, identical point
-  estimates; independent replay to follow from the checker agent
+  estimates. Independent replay at `6f9e473` ([comment](https://github.com/lazarevtill/pets2human/pull/86#issuecomment-7977805673)): identical JSON apart from
+  `seconds`, and every number matched. It found the split dependence, which my own rerun of 20
+  split salts confirms. No fresh-data replication
 - Links to contribution log, source-use row and proposed discovery impact: [LOG.md](../../LOG.md),
   [SOURCES.md use log](../../SOURCES.md#use-log), [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md).
-  Proposed impact: qualifies the "explain meaning or translate" row with a bounded negative result
+  Proposed impact: qualifies the "explain meaning or translate" row with a bounded, weak negative
+  result

@@ -4,6 +4,7 @@ import unittest
 import numpy as np
 
 from experiments import lexical_channel_cs as t
+from experiments import lexical_channel_cs_after_check as ac
 
 
 def analysis2(ws, we, cs, ce, thr1=0.5, thr2=0.3):
@@ -171,6 +172,31 @@ class LexicalChannelTest(unittest.TestCase):
         self.assertEqual(out["primary"]["groups_s"] + out["primary"]["groups_e"], 60)
         self.assertEqual(len(out["controls"]), 7)
         self.assertLess(abs(out["primary"]["m_within_e"]), 0.1)  # no within-channel link built in
+
+    def test_split_cfg_reproduces_the_primary_halves(self):
+        names = [f"[UC{c}]_[v{v}]_{s:05d}_00000" for c in range(40) for v in range(2) for s in range(2)]
+        names += ["Some_Dog_video3_00001_00000", "abcdefghijk_00000_00001"]
+        d = {"names": names, "clip_s": np.zeros(1), "occ_sent": np.arange(len(names))}
+        base = t.setup(d)
+        cfg = ac.channel_split(d, base, t.SEED)
+        self.assertEqual(cfg["sent_half"].tolist(), base["sent_half"].tolist())
+        self.assertEqual(cfg["sent_grp"].tolist(), base["sent_grp"].tolist())
+        self.assertEqual(cfg["sent_strat"].tolist(), base["sent_strat"].tolist())
+        self.assertEqual((cfg["n_s"], cfg["n_e"], cfg["n_strata"]), (base["n_s"], base["n_e"], base["n_strata"]))
+        self.assertEqual(cfg["occ_e"].tolist(), base["occ_e"].tolist())
+        videos = ac.video_split(d, base, 1)
+        s_rows = base["sent_half"] == "S"
+        self.assertTrue((videos["sent_half"][~s_rows] == "").all())  # E and AudioSet never enter
+        same = {}
+        for n, h in zip(names, videos["sent_half"]):
+            if h:
+                self.assertEqual(same.setdefault(t.parse_group(n)[2], h), h)  # a video stays whole
+
+    def test_concentration(self):
+        cfg = {"occ_s": np.arange(4), "sent_grp": np.array([0, 0, 1, 2])}
+        c = ac.concentration({"occ_sent": np.arange(4)}, cfg, "S")
+        self.assertEqual(c["groups_with_words"], 3)
+        self.assertEqual(c["effective_groups"], round(1 / (0.25 + 0.0625 + 0.0625), 1))
 
     def test_noise_filter_and_verdict(self):
         self.assertTrue(t.is_noisy("4-10-5"))
