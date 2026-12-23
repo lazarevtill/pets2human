@@ -345,6 +345,88 @@
      "inconclusive": 0.0
     }
    ]
+  },
+  "0.25": {
+   "D_supported_80pct": 0.132,
+   "cells": [
+    {
+     "planted_D": 0.0,
+     "D_interval_above_0": 0.013,
+     "supported": 0.0,
+     "contradicted": 0.95,
+     "inconclusive": 0.05
+    },
+    {
+     "planted_D": 0.05,
+     "D_interval_above_0": 0.367,
+     "supported": 0.033,
+     "contradicted": 0.47,
+     "inconclusive": 0.497
+    },
+    {
+     "planted_D": 0.1,
+     "D_interval_above_0": 0.935,
+     "supported": 0.5,
+     "contradicted": 0.015,
+     "inconclusive": 0.485
+    },
+    {
+     "planted_D": 0.15,
+     "D_interval_above_0": 0.998,
+     "supported": 0.968,
+     "contradicted": 0.0,
+     "inconclusive": 0.033
+    },
+    {
+     "planted_D": 0.2,
+     "D_interval_above_0": 1.0,
+     "supported": 1.0,
+     "contradicted": 0.0,
+     "inconclusive": 0.0
+    },
+    {
+     "planted_D": 0.25,
+     "D_interval_above_0": 1.0,
+     "supported": 1.0,
+     "contradicted": 0.0,
+     "inconclusive": 0.0
+    },
+    {
+     "planted_D": 0.3,
+     "D_interval_above_0": 1.0,
+     "supported": 1.0,
+     "contradicted": 0.0,
+     "inconclusive": 0.0
+    },
+    {
+     "planted_D": 0.35,
+     "D_interval_above_0": 1.0,
+     "supported": 1.0,
+     "contradicted": 0.0,
+     "inconclusive": 0.0
+    },
+    {
+     "planted_D": 0.4,
+     "D_interval_above_0": 1.0,
+     "supported": 1.0,
+     "contradicted": 0.0,
+     "inconclusive": 0.0
+    },
+    {
+     "planted_D": 0.45,
+     "D_interval_above_0": 1.0,
+     "supported": 1.0,
+     "contradicted": 0.0,
+     "inconclusive": 0.0
+    },
+    {
+     "planted_D": 0.5,
+     "D_interval_above_0": 1.0,
+     "supported": 1.0,
+     "contradicted": 0.0,
+     "inconclusive": 0.0
+    }
+   ]
   }
  },
  "settings": {
