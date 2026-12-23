@@ -148,6 +148,9 @@ class CatMeowReply(unittest.TestCase):
                          out["b_purr_leakage"]["purr_cats_by_type"]["purr"])
         self.assertNotIn("Name", str(out))
         self.assertGreater(out["amendment_1_value_tally"]["auditory_Meow"]["cells_above_1"], 0)
+        self.assertEqual(set(out["c_balance"]["meow_by_stim_order"]), {"1", "2", "3", "4+"})
+        self.assertEqual(len(out["counts"]["cats_by_number_of_meow_trials_0_1_2_3plus"]), 4)
+        self.assertEqual(sum(out["counts"]["cats_by_number_of_meow_trials_0_1_2_3plus"]), 16)
         self.assertEqual(out["amendment_1_raw_presence_sensitivity"]["trials_differing_from_processed"], 0)
         self.assertEqual(out["amendment_1_raw_presence_sensitivity"]["exact_p"], out["primary"]["exact_p"])
 
@@ -158,6 +161,20 @@ class CatMeowReply(unittest.TestCase):
         self.assertTrue(out["stop_rule_met"])
         self.assertEqual(out["primary"]["verdict"], "inconclusive (too few meowing cats)")
         self.assertNotIn("exact_home_sign_flip_p_two_sided", out["a_sound_vs_picture"])
+
+
+
+class CatMeowReplyExplore(unittest.TestCase):
+    def test_exploratory_checks_run_on_synthetic_tables(self):
+        from experiments import cat_meow_reply_explore as x
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(x.m.SHA256, {k: None for k in x.m.SHA256}):
+            write_tables(tmp, {"hiss": 0.0, "yowl": 0.0, "trill": 0.9, "purr": 0.9}, cats=8, homes=4)
+            out = x.main(tmp)
+        x1, x2 = out["X1_day2_minus_day1"], out["X2_sound_vs_picture_meowers"]
+        self.assertEqual(x1["cats"], 8)
+        self.assertGreater(x1["mean_day2_minus_day1"], 0.3)  # trill and purr sit on day 2 in write_tables
+        self.assertEqual(sum(x2["sound_yes_picture_yes_no"] + x2["sound_no_picture_yes_no"]), 8)
+        self.assertEqual(out["X3_picture_type_within_cat"]["cats"], 8)
 
 
 if __name__ == "__main__":

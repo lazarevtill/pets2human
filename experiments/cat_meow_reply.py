@@ -269,7 +269,9 @@ def main(data_dir):
                       "cats_per_recording_range": [int(min(np.sum(versions == v) for v in set(versions.ravel()))),
                                                    int(max(np.sum(versions == v) for v in set(versions.ravel())))],
                       "meowing_cats": meowing_cats, "auditory_trials_with_meow": int(meow.sum()),
-                      "cats_by_number_of_meow_trials": np.bincount(meow.sum(1), minlength=5).tolist()},
+                      # cells of one cat are pooled so no single cat's outcome is shown
+                      "cats_by_number_of_meow_trials_0_1_2_3plus": (np.bincount(meow.sum(1), minlength=5)[:4]
+                                                                    + [0, 0, 0, int((meow.sum(1) == 4).sum())]).tolist()},
            "stop_rule_met": stopped}
 
     # Primary
@@ -349,7 +351,8 @@ def main(data_dir):
         "b4_raw_codes_descriptive": b4}
 
     # (c) balance
-    orders = np.array([c["stim_order"] for c in cats])
+    # positions after 4 are pooled with 4 so no single trial's outcome is shown
+    orders = np.array([[o if count(o) is None or count(o) < 4 else "4+" for o in c["stim_order"]] for c in cats])
     days = np.array([c["day"] for c in cats])
     aud_days = {(c["cat"], c["home"], dd) for c in cats for dd in c["day"]}
     vis_days = {(r["Subject"], r["Household"], r["Test_day"]) for r in vis

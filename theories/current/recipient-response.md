@@ -20,5 +20,7 @@ the human pitch comparison was inconclusive. Matching utterance duration reduced
 difference, and speaker identity was unknown. In [published cat playback trials](../../research/runs/2026-12-22-ext-cat-call-gaze-null.md)
 the ratio of gaze times for hiss and yowl versus trill and purr, adding one second to each
 mean, was 0.73 across 24 cats. The interval over 13 homes (0.54 to 1.004) excludes a rise
-as large as the visual comparison (1.90). It still includes equal gaze times. Neither analysis
+as large as the visual comparison (1.90). It still includes equal gaze times. In the same trials, [whether the cat meowed](../../research/runs/2026-12-23-b01-cat-meow-reply.md)
+did not differ by the call heard (4 or 5 of 24 cats per call), but the interval was too wide for a null. Cats meowed
+as often during silent pictures, and the coded listener purr did not follow the played purr. None of these analyses
 establishes prediction beyond the recipient's prior behavior.

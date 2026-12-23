@@ -1,0 +1,323 @@
+{
+  "plan_commit": "afbea17",
+  "seed": 20261223,
+  "inputs_sha256": {
+    "data_auditory.csv": "8ca027592968145f02aeac523303cc29511d7606dcddad50d79828218f75aadb",
+    "data_visual.csv": "ba2baf406129cd96c43089315ee074e21b6cb17baf904434018df29e74a8aff0",
+    "RAW_auditory.csv": "87530350908e13ae5c1e2d3f1bb9264eeef46316fe942b57e62505da3f7c6dfc",
+    "RAW_visual.csv": "a2ee82c3477ab23de56d157757c9a835abb2c79cf0cf0ca0629bfcdf16abe7b3"
+  },
+  "counts": {
+    "auditory_rows": 96,
+    "eligible_cats": 24,
+    "cats_left_out": 0,
+    "homes": 13,
+    "recordings": 12,
+    "cats_per_recording_range": [
+      7,
+      9
+    ],
+    "meowing_cats": 10,
+    "auditory_trials_with_meow": 19,
+    "cats_by_number_of_meow_trials_0_1_2_3plus": [
+      14,
+      4,
+      4,
+      2
+    ]
+  },
+  "stop_rule_met": false,
+  "primary": {
+    "meow_cats_by_type": {
+      "hiss": 5,
+      "yowl": 4,
+      "trill": 5,
+      "purr": 5
+    },
+    "n_per_type": 24,
+    "S": 0.00130208,
+    "exact_p": 1.0,
+    "cochran_q_reference": {
+      "Q": 0.2903,
+      "chi2_3df_p": 0.961838
+    },
+    "delta_neg_minus_pos": -0.0208,
+    "delta_exact_p_two_sided": 1.0,
+    "delta_ci95_home_bootstrap": [
+      -0.225,
+      0.14
+    ],
+    "leave_one_home_out": {
+      "p_min": 0.83941,
+      "p_max": 1.0,
+      "sets_with_p_le_0.05": 0,
+      "sets": 13
+    },
+    "yowl_highest_share": false,
+    "exact_p_without_yowl": 1.0,
+    "verdict": "inconclusive",
+    "tests_descriptive_only": false,
+    "self_check_monte_carlo_p": 1.0
+  },
+  "a_sound_vs_picture": {
+    "cats": 24,
+    "visual_trials": 96,
+    "visual_trials_with_meow": 23,
+    "mean_auditory_minus_visual": -0.0417,
+    "ci95_home_bootstrap": [
+      -0.1316,
+      0.0595
+    ],
+    "exact_home_sign_flip_p_two_sided": 0.53125
+  },
+  "b_purr_leakage": {
+    "cats": 24,
+    "purr_cats_by_type": {
+      "hiss": 3,
+      "yowl": 3,
+      "trill": 3,
+      "purr": 1
+    },
+    "b1_purr_trial_minus_other_auditory": -0.0833,
+    "b1_exact_p_one_sided": 1.0,
+    "b2_cats": 24,
+    "b2_purr_trial_minus_visual_mean": -0.0625,
+    "b2_ci95_home_bootstrap": [
+      -0.1207,
+      0.0
+    ],
+    "b2_exact_home_sign_flip_p_one_sided": 0.96875,
+    "b3_visual_trials_with_purr": [
+      10,
+      96
+    ],
+    "b3_non_purr_auditory_trials_with_purr": [
+      9,
+      72
+    ],
+    "reading": "not detected",
+    "b4_raw_codes_descriptive": {
+      "trials_without_raw_row": 0,
+      "Hiss": {
+        "trials_with_code_by_type_played": {
+          "hiss": 0,
+          "yowl": 0,
+          "trill": 0,
+          "purr": 0
+        },
+        "same_type_minus_other_types": 0.0,
+        "exact_p_one_sided": 1.0
+      },
+      "Yowl": {
+        "trials_with_code_by_type_played": {
+          "hiss": 0,
+          "yowl": 0,
+          "trill": 0,
+          "purr": 0
+        },
+        "same_type_minus_other_types": 0.0,
+        "exact_p_one_sided": 1.0
+      },
+      "Trill": {
+        "trials_with_code_by_type_played": {
+          "hiss": 3,
+          "yowl": 1,
+          "trill": 2,
+          "purr": 0
+        },
+        "same_type_minus_other_types": 0.0278,
+        "exact_p_one_sided": 0.484375
+      },
+      "Purr": {
+        "trials_with_code_by_type_played": {
+          "hiss": 3,
+          "yowl": 3,
+          "trill": 3,
+          "purr": 1
+        },
+        "same_type_minus_other_types": -0.0833,
+        "exact_p_one_sided": 1.0
+      }
+    }
+  },
+  "c_balance": {
+    "type_by_stim_order": {
+      "hiss": {
+        "1": 7,
+        "2": 3,
+        "3": 8,
+        "4+": 6
+      },
+      "yowl": {
+        "1": 5,
+        "2": 9,
+        "3": 3,
+        "4+": 7
+      },
+      "trill": {
+        "1": 6,
+        "2": 6,
+        "3": 6,
+        "4+": 6
+      },
+      "purr": {
+        "1": 6,
+        "2": 6,
+        "3": 6,
+        "4+": 6
+      }
+    },
+    "type_by_test_day": {
+      "hiss": {
+        "1": 12,
+        "2": 10,
+        "3": 2
+      },
+      "yowl": {
+        "1": 10,
+        "2": 14,
+        "3": 0
+      },
+      "trill": {
+        "1": 12,
+        "2": 12,
+        "3": 0
+      },
+      "purr": {
+        "1": 11,
+        "2": 11,
+        "3": 2
+      }
+    },
+    "meow_by_stim_order": {
+      "1": [
+        3,
+        24
+      ],
+      "2": [
+        4,
+        24
+      ],
+      "3": [
+        6,
+        23
+      ],
+      "4+": [
+        6,
+        25
+      ]
+    },
+    "meow_by_test_day": {
+      "1": [
+        6,
+        45
+      ],
+      "2": [
+        12,
+        47
+      ],
+      "3": [
+        1,
+        4
+      ]
+    },
+    "cat_days_auditory": 48,
+    "cat_days_visual": 49,
+    "cat_days_with_both": 46
+  },
+  "d_raw_vs_processed": {
+    "auditory": {
+      "Meow": {
+        "matched_trials": 96,
+        "mismatches": 0,
+        "unmatched": 0,
+        "raw_count_above_1": 12,
+        "processed_equals_raw_count": 96
+      },
+      "Purr": {
+        "matched_trials": 96,
+        "mismatches": 0,
+        "unmatched": 0,
+        "raw_count_above_1": 5,
+        "processed_equals_raw_count": 96
+      }
+    },
+    "visual": {
+      "Meow": {
+        "matched_trials": 96,
+        "mismatches": 0,
+        "unmatched": 0,
+        "raw_count_above_1": 13,
+        "processed_equals_raw_count": 83
+      },
+      "Purr": {
+        "matched_trials": 96,
+        "mismatches": 0,
+        "unmatched": 0,
+        "raw_count_above_1": 4,
+        "processed_equals_raw_count": 92
+      }
+    }
+  },
+  "amendment_1_value_tally": {
+    "auditory_Meow": {
+      "cells_above_1": 12,
+      "distinct_values": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "auditory_Purr": {
+      "cells_above_1": 5,
+      "distinct_values": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "visual_Meow": {
+      "cells_above_1": 0,
+      "distinct_values": [
+        0,
+        1
+      ]
+    },
+    "visual_Purr": {
+      "cells_above_1": 0,
+      "distinct_values": [
+        0,
+        1
+      ]
+    }
+  },
+  "amendment_1_raw_presence_sensitivity": {
+    "trials_differing_from_processed": 0,
+    "meow_cats_by_type": {
+      "hiss": 5,
+      "yowl": 4,
+      "trill": 5,
+      "purr": 5
+    },
+    "exact_p": 1.0,
+    "delta_neg_minus_pos": -0.0208,
+    "delta_ci95_home_bootstrap": [
+      -0.225,
+      0.14
+    ]
+  },
+  "e_one_recording_left_out": {
+    "sets": 12,
+    "p_min": 0.360291,
+    "p_max": 1.0,
+    "sets_with_p_le_0.05": 0,
+    "delta_min": -0.0625,
+    "delta_max": 0.0208,
+    "descriptive_only": false
+  }
+}
