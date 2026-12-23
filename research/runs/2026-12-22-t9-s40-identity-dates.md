@@ -1,8 +1,8 @@
 # Run: do S40's cats keep a recognizable meow from one recording to another, and does a clip split overstate it?
 
-- Status: **blocked before scoring** ([amendment 1](#amendment-1-before-any-score),
-  [resumption note](#resumption-note-before-any-score)). The plan was frozen as proposed at `e2910dc`; nothing
-  is fitted or scored. The training gate is now accepted; the supplement's licence basis is still open.
+- Status: **not scored yet** ([amendment 1](#amendment-1-before-any-score),
+  [resumption note 2](#resumption-note-2-before-any-score)). The plan was frozen as proposed at `e2910dc`; nothing
+  is fitted or scored. The licence basis was settled on 2026-12-23 by a scoped source decision.
 - Species and scope: domestic cats; the 14 cats whose meows are measured in the published supplement of
   Russo, Schild and Knörnschild 2025 (S40). Published per-call measurements only; no audio exists here.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5) acts as
@@ -283,6 +283,28 @@ published terms and the run record, without downloading the workbook, fitting or
 original decision to pause remains recorded above. [PR #51](https://github.com/lazarevtill/pets2human/pull/51)
 used the authors’ tabulated durations for a local aggregate analysis. Its scope does not settle the
 separate request to fit a classifier in this study.
+
+## Resumption note 2 before any score
+
+Added on 2026-12-23, before any experiment code, fit or score. The plan, amendment 1 and every frozen rule are unchanged.
+
+- **Missing input 2, the licence basis, is settled as option (d) above.** By the maintainer's direction of
+  2026-12-23, a use that the law and a clear licence allow is approved without a separate request for each one.
+  The runner has this direction from the coordinating agent. The maintainer can overrule it at review.
+- **Basis for this file:**
+  - The [article](https://www.nature.com/articles/s41598-025-31536-7) is under
+    [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). No credit line excludes the supplement.
+  - The article's data statement places all of its data in the electronic supplementary material.
+  - Both [publisher agreement forms](#publisher-agreements-checked-on-2026-12-22) define the article to include
+    supplementary information.
+  - The repository already accepts the same file, on the same article licence, for the local analysis in
+    [PR #51](https://github.com/lazarevtill/pets2human/pull/51). That entry did not assess model fitting.
+- **Remaining gap:** neither form is confirmed to be the one these authors signed, and no sentence on the article
+  page or in the file names the supplement's licence. This is a project decision, not legal clearance.
+- **Scope of the decision:** local, non-commercial fitting on the 12 published measurements. Only aggregate
+  numbers and original code are published, with credit and the licence link. The table, its rows, features and
+  fitted models are not redistributed. The decision is held in this PR's row of the
+  [use log](../../SOURCES.md#use-log).
 
 ## Handoffs and track record
 
