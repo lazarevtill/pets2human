@@ -96,6 +96,17 @@ class DogSettings(unittest.TestCase):
         self.assertTrue(all(strata[k] == strata[j] for row in order for j, k in enumerate(row)))
         self.assertGreater(len({tuple(row) for row in order}), 1)
 
+    def test_format_stratified_shuffles_do_not_depend_on_the_hash_seed(self):
+        import os
+        import subprocess
+        import sys
+        code = ("import numpy as np; from experiments.inat_dog_background_recorder_explore import stratified; "
+                "print(stratified([('aac',), ('wav',), ('mp3',), ('aac',), ('wav',), ('mp3',)] * 2, "
+                "np.random.default_rng(1)).sum(0).tolist())")
+        out = {subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True,
+                              env={**os.environ, "PYTHONHASHSEED": str(s)}).stdout for s in range(4)}
+        self.assertEqual(len(out), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

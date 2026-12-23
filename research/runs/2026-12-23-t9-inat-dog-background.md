@@ -1,12 +1,14 @@
 # Run: does the background of open dog recordings identify the recorder on another date?
 
 - Status: **supported within scope** (plan frozen in `a4f0c24`; harness committed in `7a19ab5` before scoring and
-  scored once from it)
+  scored once from it). Independently checked at `9f3cb74`: every number reproduced, decision pass
+  ([check](https://github.com/lazarevtill/pets2human/pull/87#issuecomment-7978253364); see
+  [Changes after independent check](#changes-after-independent-check-2026-12-23))
 - Species and scope: dogs; iNaturalist sound recordings of domestic dogs from recorder accounts that uploaded sounds on
   2 or more dates
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.5), one agent, acts
-  as track owner's agent, data steward, analyst and first self-checker. An independent checker agent replays the PR
-  afterwards
+  as track owner's agent, data steward, analyst and first self-checker. A separate checker agent replayed the PR at
+  `9f3cb74` and passed it
 - Repository commit, runtime version, date, command: plan written on `9c9343b` (origin/main), 2026-12-23. Python 3.13,
   packages as in [#77's requirements](../../experiments/inat_background_recorder_requirements.txt). Planned command,
   from the repository root: `python -m experiments.inat_dog_background_recorder CACHE_DIR YAMNET_DIR OUT_DIR`
@@ -278,8 +280,8 @@ This test says nothing about meaning, feelings or intent.
 
 ## Results
 
-Everything above this heading is the frozen plan of `a4f0c24`. Only the status line and the template fields that point
-to the sections below have changed.
+Everything above this heading is the frozen plan of `a4f0c24`. Only the status line, the role line and the template
+fields that point to the sections below have changed.
 
 **Verdict under the frozen rule: supported within scope.** Quiet background matched dog recordings to the same
 recorder account across dates far better than chance. The forecast was about 0.7; the estimate is higher.
@@ -292,7 +294,7 @@ after scoring.
 | Stage | Recordings | Recorders with 2+ dates |
 | --- | --- | --- |
 | 427 files; 9 exact copies dropped; 4 MP3 files could not be decoded | | |
-| Scored recorders' recordings, decoded | 186 | 37 |
+| Scored recorders' recordings, decoded | 186 | 36 (37 before decoding; corrected after the independent check) |
 | After the near-copy rule (0 dropped) | 186 | |
 | In blocks of recorders with 2+ background dates | 52 (43 blocks) | **11** |
 
@@ -354,12 +356,16 @@ These cannot change the verdict.
 | Check | Result |
 | --- | --- |
 | X1. Leave one recorder out (11 runs) | 0.801 to 0.874 |
-| X2. Background shuffled only among blocks with the same set of codec and rate (9 strata; 2 blocks alone in theirs) | 0.831, p = 0.0036 |
+| X2. Background shuffled only among blocks with the same set of codec and rate (9 strata; 2 blocks alone in theirs; 5 strata, with 13 of the 43 blocks, hold one recorder only) | 0.831 (the overall estimate, not a within-format effect size), p = 0.0036 |
 | X3. File format alone (one-hot codec and rate per block), swap test | 0.901 (0.783 to 0.979), p = 0.0001 |
 
 File format alone matches recorders even better than background: most accounts keep one phone app or file type.
-But X2 holds format fixed and the background still matches the recorder (p = 0.0036). So format does not explain the
-whole match. Format and phone remain entangled, and the strata are small.
+X2 holds format fixed and the background still matches the recorder (p = 0.0036). But X2 only changes the null; its
+0.831 is the overall estimate. In 5 of the 9 strata (13 of 43 blocks) one recorder used that format alone, so there
+format and recorder cannot be told apart. The independent checker centred each format's blocks on their mean and
+scored the 7 recorders in formats shared by 2 or more recorders: 0.749 (0.471 to 0.956), p = 0.011 (exploratory, the
+checker's code). So some of the match holds within a format, but that interval reaches chance. Format and phone
+remain entangled, and the strata are small.
 
 ## Conclusion
 
@@ -367,22 +373,31 @@ In open iNaturalist recordings of dogs, in pairwise tests, the quiet part that Y
 matched the same recorder account across dates: pairwise accuracy 0.83 (0.70 to 0.95; chance 0.50), 11 recorders,
 median gap 299 days. This repeats #77's cat result (0.77, 20 observers) on new recorders and another species, with
 the same frozen harness and decision rule. The match held where time drift works against it, across gaps of 180 days
-or more, when any one recorder was left out, and when background was shuffled only among blocks of the same file
-format. Naming one recorder among 11 from the nearest block on another date worked 41% of the time, against 7% by
-chance. A recorder account stands in for a recorder; it is not a person, and it is not a dog.
+or more, and when any one recorder was left out. Shuffling background only among blocks of the same file format
+still gave p = 0.0036, but in 5 of 9 formats only one recorder took part; within formats shared by 2 or more
+recorders, the checker's format-centred rescore gave 0.749 (0.471 to 0.956; 7 recorders), so the within-format
+match is uncertain. Naming one recorder among 11 from the nearest block on another date worked 41% of the time,
+against 7% by chance. A recorder account stands in for a recorder; it is not a person, and it is not a dog.
 
-The stricter gate, the check that weakened the cat result, did not weaken this one (−0.025, 7 recorders). The louder
-dog frames matched the recorder no better than the background (−0.19, −0.50 to +0.04, 7 recorders). This is a finding
-about recordings and recorders, not about dogs. It says nothing about meaning, feelings or intent.
+The stricter gate, the check that weakened the cat result, barely changed this one (−0.025, −0.059 to 0.000,
+7 recorders). The louder dog frames matched the recorder no better than the background (−0.19, −0.50 to +0.04,
+7 recorders). This is a finding about recordings and recorders, not about dogs. It says nothing about meaning,
+feelings or intent.
 
 **Strongest surviving confounds.** (1) File format and phone: format alone matches recorders at 0.90, and only 4
-recorders could be scored within one format. The within-format shuffle (exploratory) says format is not all of it.
-(2) Quiet dog sounds that YAMNet has no class for, from the same dog recorded by the same person. (3) Phone and place
-cannot be separated: one account usually records with one phone in one home.
+recorders could be scored within one format. The within-format checks (exploratory) suggest format is not all of it,
+but the format-centred rescore on 7 recorders reaches chance. The checker found that the level of the quiet frames
+alone matches at 0.785 (0.642 to 0.899): much of the match is how loud the quiet parts are, which points to the
+phone, the app's gain or the room, not to the dogs. (2) Quiet dog sounds that YAMNet has no class for, from the same
+dog recorded by the same person. Dropping windows that YAMNet tags as panting, sniffing, whimpering and similar
+classes left the match unchanged (0.827, the checker's exploratory check); untagged sounds are still untested.
+(3) Phone and place cannot be separated: one account usually records with one phone in one home.
 
 **Evidence strength: moderate within scope.** One frozen primary test with the interval well above 0.5, p at the
-floor, a self-check that reproduces it exactly, and named rival checks that hold. Against it: 11 recorders, just above
-the stop rule; checks 2, 3 and 5 rest on 4 to 7 recorders; the gate was not checked by ear; no independent check yet.
+floor, a self-check that reproduces it exactly, an independent check that reproduced every number, and named rival
+checks that hold. Against it: 11 recorders, just above the stop rule; checks 2, 3 and 5 rest on 4 to 7 recorders; the
+within-format match is uncertain; the gate was not checked by ear. The result shows that the recording chain persists
+across dates. It does not show that the room does.
 
 **For the translator.** On web dog recordings, as on web cat recordings, recorder and animal are confounded. A dog
 identity or context test on such data (DogSpeak in [T-65](https://github.com/lazarevtill/pets2human/pull/83),
@@ -395,6 +410,55 @@ Separate file format from phone and room. Pool this sample with #77's cat sample
 the recorder's codec or sample rate changed between the two dates. If the background still matches the recorder there,
 the format is not the carrier; if it falls to 0.5, it is. Frozen thresholds as here; recorders as the unit.
 
+## Changes after independent check (2026-12-23)
+
+A separate checker agent replayed `9f3cb74` in a fresh worktree with its own venv and the pinned packages
+([check](https://github.com/lazarevtill/pets2human/pull/87#issuecomment-7978253364)). It reproduced every field of
+the main and `--explore` JSON, recounted the primary through its own YAMNet scoring path (0.8309 again) and checked
+the diff for private data. Decision: pass. The verdict under the frozen rule stands. The frozen plan above is
+unchanged; the earlier wording is in Git history.
+
+1. **X2 did not reproduce exactly.** `stratified()` looped over `set(strata)`, whose order follows Python's string
+   hash seed. The checker got p = 0.0031 to 0.0039 across seeds. The loop now runs over `sorted(set(strata))`, and a
+   new test checks that the shuffles are the same under 4 hash seeds. The fixed script gives p = 0.0036 under every
+   seed tried (0 to 3 and unset), the same value as first reported, which came from one unpinned seed. Because the
+   random stream after X2 moved, X3's interval is now 0.7830 to 0.9792 (was 0.7826); its estimate and p are
+   unchanged. The JSON's exploratory block is updated.
+2. **Miscount.** The 186 decodable recordings of scored recorders come from 36 accounts, not 37. One two-date
+   account lost both its files to the MP3 decode errors. The "Who was scored" table and the SOURCES.md row are fixed.
+   The plan's 37 counts accounts before decoding and stays as written.
+3. **X2's estimate is not a within-format effect.** X2 changes only the null; 0.831 is the overall estimate. In 5 of
+   the 9 strata (13 of 43 blocks) one recorder used that format alone, so format and recorder cannot be told apart
+   there. The script now prints these two counts. The X2 row, the paragraph below it, the Conclusion and the
+   confounds now say so and cite the checker's format-centred rescore (below).
+4. **Check 5 wording.** "Did not weaken this one" is now "barely changed this one": strict minus thinned is −0.025
+   (−0.059 to 0.000), a small drop.
+5. **No ledger row yet.** Unchanged and still disclosed: no source ID was reserved for this run, so the maintainer
+   must assign one and add the ledger row (the dog counterpart of S88) before merge.
+
+**The checker's own rival tests** (exploratory, chosen after seeing the result; its code is not in this repository):
+
+| Check by the checker | Recorders | Result |
+| --- | --- | --- |
+| Also drop windows where Breathing, Gasp, Pant, Snort, Sniff, Whimper, Wail, Crying, Wild animals or Canidae score above 0.1 (median 0% of background frames removed) | 11 (42 blocks) | 0.827, against 0.825 for the harness gate and 0.825 thinned to the same count |
+| Level only: mean log energy of the quiet frames, one number per block | 11 | 0.785 (0.642 to 0.899), p = 0.0001 |
+| Shape only: mean cepstra 1–12, without the SDs | 11 | 0.776 (0.605 to 0.928) |
+| Digital silence | | not the cause: no recording had half its background below 1 LSB RMS |
+| Format removed: each format's mean block vector subtracted | 11 | 0.546 (0.285 to 0.815), but this removes all identity in the 13 single-recorder blocks by construction |
+| Format removed, only the formats shared by 2 or more recorders | 7 | 0.749 (0.471 to 0.956), p = 0.011 |
+
+So quiet dog sounds that YAMNet tags under these classes do not carry the match; untagged ones are still untested.
+Much of the match comes from how loud the quiet parts are. Some of it holds within a format, but that interval
+reaches chance. In the checker's words, the result shows that the recording chain persists across dates; it does not
+show that the room does.
+
+**Rerun for this revision.** From this revision, with a fresh private output folder and the pinned packages, the main
+run took 75 s with 2 processes. Its JSON, the `--explore` JSON and the private feature files equal those of the
+scored run. The exploratory script gives the same output under `PYTHONHASHSEED` 0 to 3 and unset. Tests:
+`python -m unittest tests.test_inat_dog_background_recorder` 7 OK; `python -m unittest discover -s tests` in the
+shared venv 495 run, 1 skipped, OK; without third-party packages (Python 3.13) 471 run, 268 skipped, OK. In the venv
+with only the pinned packages the same 3 C01 tests that need scikit-learn error, as before.
+
 ## Handoffs and track record
 
 - Track ID: T-9 (recorder background), parent [PR #77](https://github.com/lazarevtill/pets2human/pull/77) and the
@@ -403,7 +467,11 @@ the format is not the carrier; if it falls to 0.5, it is. Frozen thresholds as h
 - Track owner's agent, data steward, analyst and first self-checker: Claude Code (Opus 5.5), one agent in all roles,
   for @lazarevtill. It checked the terms, fetched and pinned the data, froze the plan, wrote the wrapper, check 5 and
   tests, scored once, ran the named and exploratory checks and wrote the records.
-- Independent checker: not yet. A separate checker agent is to replay the PR from the pinned cache.
+- Independent checker: a separate agent replayed `9f3cb74` in a fresh worktree with its own venv and recounted the
+  primary through its own scoring path
+  ([check](https://github.com/lazarevtill/pets2human/pull/87#issuecomment-7978253364)). Decision: pass; five small
+  record fixes, none changing the verdict. This revision addresses every finding; see
+  [Changes after independent check](#changes-after-independent-check-2026-12-23).
 - Unresolved: no human listened to the frames; no source ID was reserved for this source, so its ledger row waits for
   the maintainer.
 - Reproduction, from the repository root with the pinned packages
