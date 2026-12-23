@@ -1,7 +1,9 @@
 # Run: does the type of cat call played change whether a listening cat approaches?
 
-- Status: **blocked** for the assigned held-out question (part A unscored: the local training guard
-  needs the user's approval). Part B, scored once: **no evidence** that call type changes approach
+- Status: **not supported** for the assigned held-out question. Part A was scored once on 2026-12-23,
+  after part B was known. Call type did not improve prediction of approach in left-out homes:
+  log-loss gain −0.019 (−0.042 to +0.002), p = 0.62. Power is low, so sizeable effects are not
+  ruled out. See "Part A results". Part B, scored once: **no evidence** that call type changes approach
   in these cats (p = 0.72); valence contrast **inconclusive** (positive 15 of 48 approached,
   negative 10 of 47; the frozen home-weighted contrast is +15 points, −1 to +31; Holm p = 0.18).
   Wording corrected after the independent check; see "Changes after independent check"
@@ -196,6 +198,8 @@ Everything above this heading is the frozen plan; only its status line changed.
 
 ### Part A: blocked, not scored
 
+*(As of 2026-12-22. Part A has since been scored: see "Part A results (2026-12-23)" below.)*
+
 The guard refused to save the part A scorer, a leave-one-home-out scikit-learn
 `LogisticRegression`. Its message misread the held-out-home mask as fitting on the test
 split. With no `ml_pipeline/PIPELINE.md`, its code refuses any model fit anyway. The guard was
@@ -265,17 +269,17 @@ In this playback study, the type of cat call played did not detectably change wh
 within 50 cm of the speaker, beyond order and test day. A home-weighted valence difference of up
 to about 30 points is still possible. This is an in-sample result about 24 cats and 12 recordings. It says
 nothing about prediction in new homes, which part A was to test, and nothing about what a call
-means to a cat.
+means to a cat. *(Added 2026-12-23: part A is now scored, and call type did not help there either.)*
 
 **For the translator:** this sample gives no support for using a cat's approach to a speaker as
 a readout of the call type it heard.
 
 **Evidence strength:** weak. One study, 24 cats, one trial per call per cat, low power, a
-coarse outcome and no held-out prediction. An independent checker reproduced every number with
+coarse outcome and, on 2026-12-22, no held-out prediction. An independent checker reproduced every number with
 its own code on the same data; there is still no replication on new cats.
 
-**One next discriminating test.** Score part A once, as frozen, after the user approves model
-fitting. If it also finds nothing, a better test needs more cats from an existing study, not
+**Next test named on 2026-12-22, now done.** Score part A once, as frozen, after the user approves
+model fitting. If it also finds nothing, a better test needs more cats from an existing study, not
 another analysis of these 24.
 
 ## Changes after independent check (2026-12-22)
@@ -317,7 +321,7 @@ scoring output is byte-identical to the committed [JSON](2026-12-22-ext-cat-call
 (SHA-256 `8736f9dc…74d7`). The harness, tests and JSON are unchanged. The exploratory cat-unit
 figure came from a private script that imports the harness and prints aggregates only.
 
-**Status after the check:** still draft. Part A, the assigned primary, is unscored. Exact missing
+**Status after the check (2026-12-22):** still draft. Part A, the assigned primary, is unscored. Exact missing
 input: the user's ml-pipeline gate approval for this frozen plan, recorded in
 `ml_pipeline/PIPELINE.md`, or the user runs part A once as frozen.
 
@@ -361,6 +365,73 @@ The plan left these details open. They are fixed here:
 
 Command: `python -m experiments.cat_call_approach DATA_AUDITORY_CSV --held-out`. It is run once.
 
+## Part A results (2026-12-23)
+
+Scored once, from commit `b9513d5`, which was pushed first.
+[Aggregate output](2026-12-22-ext-cat-call-approach-homes-held-out.json) (SHA-256 `ff277cf7…df2c`).
+Python 3.13.13, numpy 2.3.5, scikit-learn 1.7.2, versions pinned in `experiments/c01_requirements.txt`.
+
+**What was measured.** Each of the 13 homes was left out once. Two logistic regressions were fitted on
+the other 12 homes and predicted approach in the left-out home. One used order and test day. The
+other also used call type. A positive gain means call type helped.
+
+| Comparison, 95 trials in 13 left-out homes | Order and day | With the call label | Gain (household-bootstrap 95%) | Shuffle p |
+| --- | --- | --- | --- | --- |
+| **Primary: call type, log-loss** | 0.596 | 0.615 | **−0.019 (−0.042 to +0.002)** | **0.62** |
+| Secondary: valence, log-loss | 0.596 | 0.600 | −0.004 (−0.031 to +0.021) | 0.34 |
+| Secondary: call type, Brier score | 0.201 | 0.209 | −0.007 (−0.014 to +0.0002) | 0.65 |
+
+**Verdict under the frozen rule: not supported.** The interval includes 0 and p is above 0.05, so the
+falsifier is met on both counts. Call type does not predict approach in new homes for this sample. The
+forecast null holds. The secondaries agree. They do not enter the decision.
+
+**How to read the negative gain.** Adding call type made predictions slightly worse. That is what
+useless extra columns do in a small sample. With call labels shuffled within cats, the mean gain was
+−0.013 and the middle 95% ran from −0.036 to +0.023. The real gain sits inside that range. It is
+not evidence that call type misleads.
+
+**Checks**
+
+- *Inputs, before any fit.* 95 of 96 trials, 25 approached. No missing cell in the columns used, no
+  repeated cat and call pair, and no cat in two homes, so no cat is on both sides of a fold. Each fit
+  had 21 to 25 approaches and at least 19 trials of each call. No fold had an unseen test day.
+- *Solvers.* The largest gap in predicted probability between scikit-learn at its defaults and the
+  Newton solver was 0.0006 on the unshuffled labels. p used the smaller observed gain of the two.
+- *Synthetic tests.* The scorer finds a planted call effect and rejects a pure cat effect. A left-out
+  home's outcomes do not change its own predictions.
+- *Part B.* Rerun from the same code. Its output is still byte-identical to the committed JSON.
+
+**Challenge (exploratory, after scoring).** Is the baseline itself useful? Probably not. Guessing the
+overall rate, 25 of 95, for every trial gives a log-loss of 0.576, better than both models. That guess
+uses the left-out outcomes, so it is a little flattering. Order and day add no visible skill here
+either. The test therefore compares two weak models.
+
+**Limits**
+
+- Part A is not blind. Part B, on the same trials, was known first. The two parts are not independent
+  evidence.
+- Power is low. The simulation above is for part B; part A's own power was not simulated. This null
+  does not rule out sizeable effects, such as a hiss that cuts the odds of approach to a quarter.
+- The interval keeps the fitted predictions fixed, which can understate uncertainty. The shuffle p is
+  the second gate for that reason.
+- One study, 24 cats, 12 recordings and one coarse movement. Nothing here says what a call means to a
+  cat.
+
+**Strongest rival explanation left.** Call type may change approach, but by too little, or too
+differently from cat to cat, for 24 cats with one trial per call to show it.
+
+**For the translator:** a cat's approach to a speaker is not supported as a readout of the call type it
+heard, neither in-sample nor in left-out homes.
+
+**Evidence strength:** weak, and null.
+
+**One next discriminating test.** Run this same scorer, unchanged, on another existing open study in
+which more cats in more homes heard labelled cat calls and approach was recorded. The source ledger holds
+none today. More analysis of these 24 cats cannot settle it. No new playback should be done for it.
+
+Reproduce: `python -m experiments.cat_call_approach PROCESSED/data_auditory.csv --held-out`, after
+installing `experiments/c01_requirements.txt`. It takes under a minute of processor time.
+
 ## Handoffs and track record
 
 - Track: B01, recipient response. Parent: [recipient response](../../theories/current/recipient-response.md).
@@ -373,5 +444,9 @@ Command: `python -m experiments.cat_call_approach DATA_AUDITORY_CSV --held-out`.
   First check: the unit tests and the exploratory challenges above, by the same agent.
   Independent check: digests, tests and scoring reproduced; its own code agrees within Monte
   Carlo error; four wording fixes, made in the section above.
-- Unresolved: part A needs the user's model-fitting approval. No replication on new cats.
+- Part A, 2026-12-23: Claude Code (Opus 5.6), one agent as data steward and analyst. Output: the
+  amendment, the part A scorer, six synthetic tests, one scoring run and this section. The earlier
+  independent check covers part B only. Part A has a self-check on synthetic data and still needs an
+  independent check.
+- Unresolved: an independent check of part A. No replication on new cats.
 - Records: [log](../../LOG.md), [sources](../../SOURCES.md), [discovery review](../../DISCOVERY_REVIEWS.md).
