@@ -1,4 +1,4 @@
-"""Blocked: the owner declined the S79 audio use on 2026-12-23. See the #84 run record."""
+"""Blocked: S79 audio use requires documented third-party permission. See the #84 run record."""
 
 import json
 import sys

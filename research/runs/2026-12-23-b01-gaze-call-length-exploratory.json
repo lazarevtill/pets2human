@@ -4,6 +4,6 @@
  "reason": "No documented basis for the third-party audio in S79 supplement 12",
  "plan_commit": "65b7173",
  "prior_analysis": "2e501e8",
- "owner_decision": "declined 2026-12-23: unclear rights chain for the third-party audio",
+ "owner_decision": "General source-use rule applied 2026-12-23. Use blocked pending documented third-party permission.",
  "unblock": "documented, purpose-specific permission covering the 12 stimulus files, including the third-party recordings"
 }

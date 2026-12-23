@@ -1,7 +1,7 @@
 # Run: B01 · does cats' gaze at a played call follow the call's length?
 
-- Status: **blocked; this PR is now a rights audit.** On 2026-12-23 the owner declined the use
-  of the S79 supplement 12 audio ([decision below](#owner-decision-on-stimulus-audio-2026-12-23)).
+- Status: **blocked; this PR is now a rights audit.** The study remains blocked pending permission
+  to use the S79 supplement 12 audio ([decision below](#owner-decision-on-stimulus-audio-2026-12-23)).
   The original agent measured the stimuli before settling permission from the third-party
   creators. Its earlier clearance judgment in the frozen plan is superseded. Both sets of
   estimates are withdrawn.
@@ -14,7 +14,7 @@
   input digest checks `49ae260`. The previous results remain in history. The
   [primary](2026-12-23-b01-gaze-call-length.json) and
   [exploratory](2026-12-23-b01-gaze-call-length-exploratory.json) files now report only the
-  withdrawal and the owner's decision.
+  withdrawal and the rights gap.
 
 > **This is a reanalysis, and part of the answer is foreseeable.** [PR #72](https://github.com/lazarevtill/pets2human/pull/72)
 > published the mean gaze per call type (hiss 4.93 s, yowl 6.13 s, trill 7.55 s, purr 7.98 s) and the article says
@@ -220,15 +220,15 @@ third-party footage were not named.
 
 ## Owner decision on stimulus audio (2026-12-23)
 
-**Decision.** On 2026-12-23 at about 16:00 CET the repository owner gave the coordinating agent
-this rule, outside GitHub: "All what allowed and clear licence - allowed - dont wait for me on
-anything". It is read as a general rule. A use with a clear licence goes ahead. A use with
-missing, conflicting or unclear rights is declined.
+**Basis for the hold.** On 2026-12-23 the coordinating agent applied the owner's general
+requirement for clear source rights to this proposed use. The record contains no separate
+authorization for the 12 recordings. The use remains blocked pending documented permission,
+and both sets of estimates remain withdrawn.
 
 **Applied to supplement 12.** The archive carries the article's CC BY 4.0 label. But the article
 says the 12 stimuli came from internet videos and from caregivers, and it documents no permission
-from those makers. The rights chain for the 12 files is unclear, so this use is **declined**. This
-is the second branch of the [question put to the owner](https://github.com/lazarevtill/pets2human/pull/84#issuecomment-7978545137).
+from those makers. The rights chain for the 12 files is unclear. This audit follows the
+hold described in the [question put to the owner](https://github.com/lazarevtill/pets2human/pull/84#issuecomment-7978545137).
 
 **What stays blocked.** Every length and level measure in the frozen plan comes from decoding
 the audio. So the primary, S1, S2, S4, C1 to C5 and the exploratory match stay blocked, and their
@@ -267,6 +267,6 @@ separated from call type.
 audit. No new number was computed, so there is nothing new to replay. The decisive fact, the
 missing permission, was flagged by the [independent checker](https://github.com/lazarevtill/pets2human/pull/84#issuecomment-7976202753)
 and confirmed by the [maintainer review](https://github.com/lazarevtill/pets2human/pull/84#issuecomment-7976985313).
-The decision is the owner's.
+The audit applies the owner's general source-use rule.
 
 [Log](../../LOG.md) · [Sources](../../SOURCES.md) · [Discovery review](../../DISCOVERY_REVIEWS.md)
