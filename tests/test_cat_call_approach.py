@@ -10,7 +10,9 @@ from experiments import cat_call_approach as m
 try:
     import numpy as np
     import sklearn  # noqa: F401
-except ImportError:
+except ModuleNotFoundError as exc:
+    if exc.name not in {"numpy", "sklearn"}:
+        raise
     np = None
 
 HEADER = "Subject;Name;Household;Stim_valence;Stim_category;Stim_order;Test_day;Appr_lat;Time_oos"

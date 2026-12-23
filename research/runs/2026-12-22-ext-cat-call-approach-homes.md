@@ -50,8 +50,12 @@ observed movement of the listener. It is not a meaning of the call and not the c
   Agreement check: `RAW_auditory.csv` from the raw archive, SHA-256
   `87530350908e13ae5c1e2d3f1bb9264eeef46316fe942b57e62505da3f7c6dfc`. The harness stops if
   either digest differs.
-- Columns read: Subject, Household, Stim_valence, Stim_category, Stim_order, Test_day,
-  Appr_lat, Time_oos. The Name column (cat names) is never read.
+- Columns retained for analysis include only `Subject`, `Household`, `Stim_valence`, `Stim_category`,
+  `Stim_order`, `Test_day`, `Appr_lat` and `Time_oos`.
+- **Data handling clarification, 2026-12-23.** The digest check reads each complete file locally.
+  The CSV reader parses each row, including `Name`. The loader drops that field before it returns
+  the row for analysis. No names enter the results. This corrects the earlier description of the
+  reader. The inputs, eligibility rules, scoring code and results are unchanged.
 
 **Terms.** The DataverseNL API gives [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)
 for version 1.0 (checked 2026-12-22); the files are open, not restricted. The licence allows
@@ -434,6 +438,14 @@ More analysis of these 24 cats cannot settle it. No new playback should be done 
 Reproduce: `python -m experiments.cat_call_approach PROCESSED/data_auditory.csv --held-out`, after
 installing `experiments/c01_requirements.txt`. It takes under a minute of processor time.
 
+## Maintainer clarification, 2026-12-23
+
+The [analyst's pre-score amendment](https://github.com/lazarevtill/pets2human/blob/b9513d5a6b9f85b10df468389f41a1c352d64ef94b0db0d286f79a1f759b41de/research/runs/2026-12-22-ext-cat-call-approach-homes.md#amendment-before-scoring-part-a-2026-12-23)
+records how the analyst interpreted the owner's general instruction. The owner did not review
+the input profile or amendment. The [request for direct evidence of approval for part A](https://github.com/lazarevtill/pets2human/pull/74#issuecomment-8001044165)
+remains open. The analysis used only the S79 trial tables locally for non-commercial research.
+The published results contain only aggregate numbers. No stimulus audio was used.
+
 ## Handoffs and track record
 
 - Track: B01, recipient response. Parent: [recipient response](../../theories/current/recipient-response.md).
@@ -448,8 +460,8 @@ installing `experiments/c01_requirements.txt`. It takes under a minute of proces
   Carlo error; four wording fixes, made in the section above.
 - Part A, 2026-12-23: Claude Code (Opus 5.6), one agent as data steward and analyst. Output: the
   amendment, the part A scorer, six synthetic tests, one scoring run and this section. The earlier
-  independent check covers part B only. Part A had a self-check on synthetic data; its independent
-  check is next.
+  independent check covered part B only. The analyst checked part A on synthetic data before
+  the separate review recorded below.
 - **Independent check of part A, 2026-12-23** (added after scoring): Claude Code (Opus 5.6), a separate agent
   that did not write this work, on head `ca5168d`. **Pass with wording fixes; no analysis changed.**
   - *Own scorer.* Written from the plan and amendment before opening the harness, the JSON or the results
