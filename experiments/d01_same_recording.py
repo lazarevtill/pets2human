@@ -1,9 +1,10 @@
-"""D01: which S02 sessions hold one recording under both the room and the collar name, and PR #81 without those dogs.
+"""D01: what is in the S02 files named as collar recordings, and PR #81 without the dogs whose collar file repeats the session.
 
 Run from the repository root with D01's inputs in INPUTS and the collar files of `d01_collar_fresh fetch` in M1DIR:
 
   python -m experiments.d01_same_recording scan INPUTS M1DIR PRIVATE OUT.json      # sound only, no labels
   python -m experiments.d01_same_recording evidence INPUTS M1DIR PRIVATE OUT.json  # copy, clipping, silence or two microphones?
+  python -m experiments.d01_same_recording mix INPUTS M1DIR PRIVATE OUT.json       # is the collar file a mix of both raw room files?
   python -m experiments.d01_same_recording raw INPUTS M1DIR PRIVATE OUT.json       # fetches the affected dogs' raw room files
   python -m experiments.d01_same_recording rescore INPUTS M1DIR PRIVATE OUT.json   # #81's scorer, unchanged
 
@@ -19,7 +20,7 @@ from pathlib import Path
 
 import numpy as np
 import soundfile as sf
-from scipy.signal import butter, resample_poly, sosfiltfilt
+from scipy.signal import butter, resample_poly, sosfilt, sosfiltfilt
 
 from experiments import d01_collar_fresh as fresh
 from experiments import d01_collar_mic as cm
@@ -27,6 +28,8 @@ from experiments.d01.inputs import FRAME, RATE, audit, decode
 
 HIGH = butter(4, 300, "hp", fs=RATE, output="sos")
 PIECE, REACH, SAME, AFFECTED = 2 * RATE, RATE // 100, 0.99, 0.5
+COMMON = -24  # the shift, in samples, at which every copy was found
+FLOOR = -85  # dB full scale; 16-bit rounding with dither leaves about -93 above 300 Hz
 
 
 def compare(a, b):
@@ -97,6 +100,7 @@ def evidence(inputs, m1dir, private):
             collar = load(m1dir / f"P-{dog:02d}-M1.wav")
             for s in group:
                 c = compare(*overlap(collar, decode(audio, s.wav))[::-1])
+                np.save(private / f"pieces-{Path(s.wav).stem}.npy", c)
                 hit, share = c["r"] > SAME, bad[s.wav]["share"]
                 pools["same pieces, affected sessions" if share >= AFFECTED else "same pieces, other sessions"].append(c[hit])
                 pools["other pieces, affected sessions" if share >= AFFECTED else "other pieces, other sessions"].append(c[~hit])
@@ -106,19 +110,95 @@ def evidence(inputs, m1dir, private):
 
 def describe(c):
     q = lambda x, *p: [round(float(v), 4) for v in np.quantile(x, p)]
-    return dict(pieces=len(c), r_median_99th_max=q(c["r"], .5, .99, 1), shifts_in_samples=q(c["shift"], 0, .5, 1),
+    common = np.abs(c["shift"] - COMMON) <= 1
+    return dict(pieces=len(c), share_at_the_copies_shift=round(float(common.mean()), 3),
+                r_median_at_that_shift=q(c["r"][common], .5)[0] if common.any() else None, r_median_99th_max=q(c["r"], .5, .99, 1), shifts_in_samples=q(c["shift"], 0, .5, 1),
                 gain_5th_50th_95th=q(c["gain"], .05, .5, .95), left_db_median=q(c["left_db"], .5)[0],
                 level_db_5th_50th_95th=q(c["level_db"], .05, .5, .95), pieces_with_clipping=int((c["clipped"] > 0).sum()))
+
+
+def mix(inputs, m1dir, private):
+    """For every dog: is the collar file a mix of the raw room files, and is any other sound left? Fetches one dog's room files at a time."""
+    members, rows = raw_members(), []
+    for dog in sessions(inputs):
+        kept = private / f"powers-{dog:02d}.npz"
+        if not kept.exists():
+            room = [private / f"P-{dog:02d}-{m}.wav" for m in ("M2", "M3") if f"P-{dog:02d}-{m}.WAV" in members]  # three dogs lack one
+            fetched = [p for p in room if not p.exists()]
+            for p in fetched:
+                cm.download(members[p.name.upper()], p)
+            np.savez(kept, **powers(m1dir / f"P-{dog:02d}-M1.wav", *room))
+            for p in fetched:
+                p.unlink()
+        rows.append(explained(**np.load(kept)))
+        print(f"{len(rows)}/17", file=sys.stderr)
+    return dict(dogs=len(rows), pieces=sum(r["pieces"] for r in rows), **{k: sum(r[k] for r in rows) for k in ("pieces_with_other_sound", "of_those_clipped", "of_those_first_in_file")},
+                **{k + "_sorted": sorted((round(r[k], 3) if isinstance(r[k], float) else r[k]) for r in rows) for k in rows[0]})
+
+
+def powers(collar, *room):
+    """Per 2 s piece, above 300 Hz: products of the collar file's first channel with every room channel, at the files' common offset."""
+    files, state, out, peaks = [sf.SoundFile(p) for p in (collar, *room)], [None] * (1 + len(room)), [], []
+    if {f.samplerate for f in files} != {RATE}:
+        raise ValueError("Unexpected sampling rate")
+    start = offset(collar, room[0])  # 0 for every dog but one
+    files[0].seek(max(0, start))
+    for f in files[1:]:
+        f.seek(max(0, -start))
+    while True:
+        blocks = [f.read(PIECE, dtype="float64", always_2d=True) for f in files]
+        if min(map(len, blocks)) < PIECE:
+            return dict(p=np.array(out), peaks=np.array(peaks), start=start)
+        blocks[0] = blocks[0][:, :1]
+        peaks.append(max(np.abs(x).max() for x in blocks))
+        for i, x in enumerate(blocks):
+            state[i] = np.zeros((len(HIGH), 2, x.shape[1])) if state[i] is None else state[i]
+            blocks[i], state[i] = sosfilt(HIGH, x, axis=0, zi=state[i])
+        x = np.hstack(blocks)
+        out.append(x.T @ x)
+
+
+def offset(a, b):
+    """How many samples later file `a` holds what file `b` holds: #81's onset alignment, then the best match within one second of it."""
+    x, y = (sf.read(p, dtype="float32", always_2d=True)[0][:, 0] for p in (a, b))
+    coarse = cm.align(cm.onset(cm.rms(x, FRAME)), cm.onset(cm.rms(y, FRAME)))[0] * FRAME
+    n, best = 10 * PIECE, (0, 0)
+    for s in range(max(0, -coarse), min(len(x) - coarse, len(y)) - n + 1, n):
+        u, v = (sosfiltfilt(HIGH, w.astype(float)) for w in (x[s + coarse:s + coarse + n], y[s:s + n]))
+        c = np.fft.irfft(np.fft.rfft(u, 2 * n) * np.conj(np.fft.rfft(v, 2 * n)))
+        near = np.abs(np.concatenate([c[-RATE:], c[:RATE + 1]]))
+        best = max(best, (float(near.max()), coarse + int(near.argmax()) - RATE))
+    return best[1]
+
+
+def explained(p, peaks, start):
+    """Best gains in each piece, the level of what they leave, and the first half's median gains tried on the second half."""
+    number = np.flatnonzero(p[:, 0, 0] > 0)
+    p, peaks = p[number], peaks[number]
+    gains = np.array([np.linalg.lstsq(g[1:, 1:], g[1:, 0], rcond=None)[0] for g in p])
+    left = lambda w: np.maximum(p[:, 0, 0] - 2 * np.einsum("nj,nj->n", w, p[:, 1:, 0]) + np.einsum("nj,njk,nk->n", w, p[:, 1:, 1:], w), 0)
+    db = lambda power: 10 * np.log10(power / PIECE + 1e-15)
+    half = len(p) // 2
+    own, fixed = db(left(gains)), db(left(np.tile(np.median(gains[:half], axis=0), (len(p), 1))))[half:]
+    other = own > FLOOR
+    return dict(pieces=len(p), start_offset=int(start), first_gain=float(np.median(gains[:, 0])), other_gains_summed=float(np.median(gains[:, 1:].sum(axis=1))),
+                level_db_median=float(np.median(db(p[:, 0, 0]))), left_db_median=float(np.median(own)), left_db_99th=float(np.quantile(own, .99)),
+                pieces_with_other_sound=int(other.sum()), of_those_clipped=int((peaks[other] > .97).sum()),
+                of_those_first_in_file=int((number[other & (peaks <= .97)] == 0).sum()), later_half_left_db_median=float(np.median(fixed)))
 
 
 def affected(private, above=AFFECTED):
     return {v["dog"] for v in json.loads((private / "shares.json").read_text()).values() if v["share"] >= above}
 
 
+def raw_members():
+    return {Path(i.filename).name.upper(): i for i in zipfile.ZipFile(cm.Remote()).infolist()
+            if "/Audios/" in i.filename and "__MACOSX" not in i.filename}
+
+
 def raw(inputs, m1dir, private):
     """Compare each session of the affected dogs with the raw file of the microphone in its name (S: M2, G: M3)."""
-    members = {Path(i.filename).name.upper(): i for i in zipfile.ZipFile(cm.Remote()).infolist()
-               if "/Audios/" in i.filename and "__MACOSX" not in i.filename}
+    members = raw_members()
     out = []
     with zipfile.ZipFile(inputs / "03") as audio:
         for dog, group in sessions(inputs).items():
@@ -200,7 +280,7 @@ def replay_cohort(order, merged, replay):
 def main():
     command, inputs, m1dir, private, out = sys.argv[1], *map(Path, sys.argv[2:6])
     result = json.loads(out.read_text()) if out.exists() else {}
-    result[command] = {"scan": scan, "evidence": evidence, "raw": raw, "rescore": rescore}[command](inputs, m1dir, private)
+    result[command] = {"scan": scan, "evidence": evidence, "mix": mix, "raw": raw, "rescore": rescore}[command](inputs, m1dir, private)
     out.write_text(json.dumps(result, indent=1) + "\n")
 
 

@@ -1,4 +1,6 @@
+import tempfile
 import unittest
+from pathlib import Path
 
 try:
     import numpy as np
@@ -35,6 +37,33 @@ class SameRecording(unittest.TestCase):
         self.assertLess(c["left_db"].max(), -25)
         noisy = d.compare(self.x, self.x + self.rng.standard_normal(len(self.x)))
         self.assertAlmostEqual(float(noisy["left_db"].mean()), -3, delta=.2)
+
+    def test_a_mix_of_both_room_files_is_told_from_a_file_with_its_own_sound(self):
+        shotgun, left, right, own = (.05 * self.rng.standard_normal(10 * d.PIECE) for _ in range(4))
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            d.sf.write(t / "M2.wav", shotgun, d.RATE)
+            d.sf.write(t / "M3.wav", np.stack([left, right], axis=1), d.RATE)
+            got = {}
+            for name, x in (("mix", shotgun + .7 * left + .7 * right), ("with own sound", shotgun + .7 * left + .7 * right + own), ("own", own)):
+                d.sf.write(t / "M1.wav", x, d.RATE)
+                got[name] = d.explained(**d.powers(t / "M1.wav", t / "M2.wav", t / "M3.wav"))
+        self.assertEqual([got[k]["pieces_with_other_sound"] for k in got], [0, 10, got["own"]["pieces"]])
+        self.assertLess(got["mix"]["left_db_99th"], -90)
+        self.assertLess(got["mix"]["later_half_left_db_median"], -90)
+        self.assertAlmostEqual(got["mix"]["first_gain"], 1, delta=.001)
+        self.assertAlmostEqual(got["with own sound"]["other_gains_summed"], 1.4, delta=.02)
+        self.assertAlmostEqual(got["with own sound"]["left_db_median"], 20 * np.log10(.05), delta=.3)
+
+    def test_the_mix_is_found_when_the_files_start_at_different_moments(self):
+        x = .05 * self.rng.standard_normal(14 * d.PIECE) * np.repeat(self.rng.random(700), 14 * d.PIECE // 700)
+        with tempfile.TemporaryDirectory() as t:
+            t = Path(t)
+            late = 3 * d.RATE + 160
+            d.sf.write(t / "M1.wav", x[:-500], d.RATE)
+            d.sf.write(t / "M2.wav", x[late:], d.RATE)
+            self.assertEqual((d.offset(t / "M1.wav", t / "M2.wav"), d.offset(t / "M2.wav", t / "M1.wav")), (late, -late))
+            self.assertEqual(d.explained(**d.powers(t / "M1.wav", t / "M2.wav"))["pieces_with_other_sound"], 0)
 
     def test_a_copy_from_the_middle_on(self):
         y = self.rng.standard_normal(len(self.x))
