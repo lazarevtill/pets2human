@@ -1,6 +1,7 @@
 # Run: do YAMNet's Meow and Purr classes agree with FSD50K's listener-checked cat labels?
 
-- Status: **plan frozen, not scored.** This commit holds the plan alone. Nothing has been fetched, decoded or scored.
+- Status: **supported within scope.** Kappa **0.733 (95% interval 0.645 to 0.823)** on 227 FSD50K clips from 160 uploaders (147 Meow, 80 Purr), against 0 for the majority baseline. All 11 named robustness checks keep kappa between 0.63 and 0.89, every lower bound above 0.54. **Specificity is not shown:** YAMNet also named Meow or Purr on 32 of 44 cat clips with no call label and on 3 of 8 hiss clips. Plan frozen in `aadfb52`, code in `abfb325`, scored once. [Results](#results-scored-once-2026-12-23)
+- The plan below is unchanged from `aadfb52`. Only this status line, the results and the handoffs were added after the score.
 - Species and scope: domestic cats. Sound-event labels only: which call a clip holds. Freesound clips in FSD50K 1.0 whose labels human listeners checked. No situation, recipient behaviour or intent. Nothing here says what a call means.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.5) acts as track owner, data steward, analyst and first self-checker, in sequence. An independent checker agent replays the PR afterwards.
 - Repository commit, runtime version, date, command: branch `loop-t76-yamnet-fsd50k-cats` from `781ac5b`. Python 3.13.13 in an own venv with [the T-76 pins](../../experiments/yamnet_cat_labels_requirements.txt) (ai-edge-litert 2.5.0, numpy 2.4.6) and macOS `afconvert`. 2026-12-23. Commands (script added in the next commit):
@@ -110,14 +111,125 @@ Same licence, S11, rip and draw rules. Reported as named-class counts, the share
 - Not a duplicate of #112 (other thread). #112 asks whether YAMNet tells dog barks from growls. It used FSD50K cat clips only for dog-class false alarms. Many of the same cat recordings appear here, but this test scores YAMNet's cat classes.
 - A search of all PRs and remote branches on 2026-12-23 found no PR or branch asking this question on FSD50K cats.
 
-## Results
+## Results (scored once, 2026-12-23)
 
-Not yet scored.
+Run on code `abfb325`. Aggregates in [the JSON](2026-12-23-t76-yamnet-fsd50k-cats.json).
+
+**Inputs.** All 361 drawn clips (all arms) matched the CRC-32 of the official archive. 361 decoded and were tagged. The 227 primary clips hold 33.6 minutes of sound. No primary clip was lost, so the 10% stop rule did not apply.
+
+**Primary.**
+
+| | YAMNet, #76's rule | Majority baseline (always Meow) |
+| --- | --- | --- |
+| Kappa (95% uploader interval) | **0.733 (0.645 to 0.823)** | 0 |
+| Accuracy | 0.855 (0.802 to 0.907) | 0.648 |
+| Macro recall | 0.876 | 0.5 |
+| Meow recall | 0.803 (0.730 to 0.874), 118 of 147 | 1 |
+| Purr recall | 0.950 (0.899 to 0.989), 76 of 80 | 0 |
+| Coverage (a call class over 0.1) | 0.903 | 1 |
+
+- Confusion. Listener Meow: named Meow 118, Purr 1, Caterwaul 10, none 18. Listener Purr: Purr 76, none 4. Hiss was never named.
+- **Verdict under #76's rule: supported within scope.** Kappa is at least 0.4 and the lower bound is above 0; the whole interval is above 0.4.
+- **Forecast missed on both points.** Kappa was higher than the forecast 0.5. Purr recall was higher than Meow recall, not lower.
+- 5 clips were decided by an exact tie (see the exploratory checks).
+- YAMNet's generic Cat class passed 0.1 on 208 of 227 clips (0.916), and on 6 of the 22 clips named "none".
+
+**Robustness (named in the plan; none can change the verdict).**
+
+| Check | Clips | Uploaders | Kappa (95% interval) | Meow recall | Purr recall |
+| --- | --- | --- | --- | --- | --- |
+| One clip per uploader | 160 | 160 | 0.783 (0.700 to 0.868) | 0.842 | 0.938 |
+| Development part | 141 | 83 | 0.716 (0.595 to 0.842) | 0.783 | 0.959 |
+| Evaluation part | 86 | 77 | 0.762 (0.635 to 0.882) | 0.836 | 0.935 |
+| PP-rated label only | 153 | 107 | 0.732 (0.619 to 0.845) | 0.786 | 1.000 |
+| NC and Sampling+ added (own draw) | 289 | 203 | 0.723 (0.644 to 0.806) | 0.801 | 0.932 |
+| S11 uploaders also excluded | 220 | 156 | 0.734 (0.648 to 0.824) | 0.801 | 0.949 |
+| Threshold 0.05 | 227 | 160 | 0.768 (0.679 to 0.855) | 0.823 | 0.975 |
+| Threshold 0.2 | 227 | 160 | 0.626 (0.543 to 0.714) | 0.714 | 0.900 |
+| Window vote | 227 | 160 | 0.746 (0.661 to 0.829) | 0.816 | 0.950 |
+| Largest uploader left out | 222 | 159 | 0.728 (0.639 to 0.818) | 0.797 | 0.949 |
+| Covered clips only | 205 | 153 | 0.892 (0.812 to 0.959) | 0.915 | 1.000 |
+
+- No check moves the lower bound below 0.54. The weakest is threshold 0.2, where more meows fall to "none".
+- The S11 side audit (counts only, seen before the plan): for all 24 S11 Freesound IDs inside FSD50K, S11's licence column and FSD50K's recorded licence name the same family (CC0 14, CC BY 8, CC BY-NC 2). This says the S11 column matched Freesound's own record at release time for these 24. It does not by itself admit #109's declined previews, which are different files.
+
+**Descriptive arms (no verdict).**
+
+| Arm | Clips | Uploaders | Named by YAMNet | Meow or Purr named (95% uploader interval) |
+| --- | --- | --- | --- | --- |
+| Meow and Purr both labelled | 15 | 13 | Purr 12, Meow 1, Caterwaul 1, none 1 | 13 (0.87, 0.71 to 1.00) |
+| Hiss only | 8 | 4 | none 5, Meow 3 | 3 (0.38, 0.00 to 1.00) |
+| Cat, no call label | 44 | 31 | Meow 28, Purr 4, Caterwaul 1, none 11 | 32 (0.73, 0.55 to 0.86) |
+
+- Clips with both labels are mostly named Purr.
+- **Specificity is not shown.** On cat clips without a Meow or Purr label, YAMNet named one of the two on most clips. These clips are all but one from the development part, whose labels were checked for presence, not exhaustively. So some may hold unlabelled meows. The arms are small and were not built to decide this.
+
+**Exploratory checks (chosen after the score was seen; cannot change the verdict).**
+
+- **Ties the other way.** If each of the 5 tie-decided clips went to the later tied class, kappa is 0.700 (0.612 to 0.791) and Meow recall 0.769.
+- **Call words in the clip text** (title, description and tags, #76's word patterns, counts only). Of the 44 no-call clips, 15 name a meow or purr in their text. YAMNet named Meow or Purr on 12 of those 15 and on 20 of the other 29. Of the 8 hiss clips, none names a meow or purr, and YAMNet named Meow on 3. So part of the no-call result looks like missing labels and part looks like false names. Text silence does not prove there is no meow.
+
+**Self-check (second route, same data).** [`yamnet_fsd50k_cats_check.py`](../../experiments/yamnet_fsd50k_cats_check.py) re-implements the naming rule, uses scikit-learn's `cohen_kappa_score` and its own uploader bootstrap. Kappa 0.7327 and the confusion table match exactly. Its interval with seed 1 is 0.640 to 0.822. The pool counts also match a separate metadata count made before the plan.
+
+## Controls and confounds
+
+- **Majority baseline:** kappa 0, accuracy 0.648. YAMNet's accuracy is 0.21 higher and its kappa interval is far from 0.
+- **Uploader as unit:** one clip per uploader gives 0.783. Many clips from one uploader do not drive the result.
+- **Label strength and part:** PP-only labels and the exhaustively labelled evaluation part give the same kappa.
+- **Licence arm:** adding NC and Sampling+ clips gives the same kappa.
+- **Overlap with #109:** S11 IDs and S11 uploaders removed; kappa unchanged.
+- **Remaining confounds:**
+  - FSD50K's candidate labels came partly from uploader tags mapped to the AudioSet ontology, then listeners checked them. YAMNet was trained on AudioSet with the same class definitions. Agreement on the ontology's own terms is expected to be higher than on free text (#76, #109).
+  - The clips were picked because they hold one labelled call. This is not a stream with mixed or absent calls.
+  - Purr clips may differ from meow clips in length and recording style, which can help any tagger.
+  - An uploader is not a cat. The number of cats is unknown.
+  - The rip regex is a crude screen. Seven clips were removed; other rips may remain.
+
+## Conclusion
+
+- On FSD50K Freesound clips that listeners labelled as a meow or a purr, YAMNet's Meow and Purr classes agree with the label: kappa 0.733 (0.645 to 0.823), 160 uploaders, under #76's rule with no tuning. This **supports #76's weak result** on a five times larger, independent sample, and clears Meow against Purr as vocal event names **for clean clips that hold one of the two**.
+- It does **not** clear the classes as detectors. On cat clips without a call label and on hisses, Meow or Purr were often named. With #85, specificity stays the open gate for Q23.
+- This is a check of a tool's labels. It says nothing about what a meow or a purr means.
+
+**Evidence strength:** moderate for the narrow claim. Independent recordings and labellers, 160 uploaders, a frozen rule, one scoring run, 11 robustness checks and an exact self-check. Limited by the label ontology shared with YAMNet's training and by the clean, preselected clips.
+
+## Limits
+
+- Clean single-call clips from Freesound. Home recordings with noise, speech or several calls may behave differently.
+- Specificity not shown (see the descriptive arms). Development-part labels are not exhaustive.
+- Licences come from the release-time record by Freesound's operator. They were not re-checked on today's Freesound pages.
+- No one in this project listened to the clips. Label quality is FSD50K's.
+- The forecast was wrong on both points, so the prior expectation was poorly calibrated.
+
+## One next discriminating test
+
+**Meow and Purr false names on exhaustively labelled clips.** In FSD50K's evaluation part, every label is complete. Take eval clips that carry no Meow and no Purr label: other animals, domestic sounds and human voice, uploaders as units. Freeze a bar before scoring, for example: Meow or Purr named on more than 5% of uploaders' clips under #76's rule. Passing would clear the two classes as detectors on clean clips for Q23. Failing would keep Q23 blocked, with the false-name rate measured.
+
+## Reproduction
+
+From a clean worktree at this PR's head, with the S412 metadata zips unpacked into `FSD_DIR` (digests above), S11's list at `WILD_CSV`, S65 in `YAMNET_DIR` and a private folder `PRIVATE_DIR`:
+
+```
+uv venv --python 3.13 venv && VIRTUAL_ENV=venv uv pip install -r experiments/yamnet_cat_labels_requirements.txt
+venv/bin/python -m experiments.yamnet_fsd50k_cats select FSD_DIR WILD_CSV PRIVATE_DIR OUT_JSON
+venv/bin/python -m experiments.yamnet_fsd50k_cats fetch PRIVATE_DIR OUT_JSON
+venv/bin/python -m experiments.yamnet_fsd50k_cats listen YAMNET_DIR PRIVATE_DIR
+venv/bin/python -m experiments.yamnet_fsd50k_cats score PRIVATE_DIR OUT_JSON
+venv/bin/python -m experiments.yamnet_fsd50k_cats explore FSD_DIR PRIVATE_DIR OUT_JSON
+python -I experiments/yamnet_fsd50k_cats_check.py PRIVATE_DIR   # needs numpy and scikit-learn
+```
+
+The loop's cache paths: `FSD_DIR` from `work/cache/fsd50k-meta/`, `WILD_CSV` = `work/cache/S11/wild_labels.csv`, `YAMNET_DIR` = `work/cache/S65/`. `select` is deterministic and must reproduce the draw counts above. The fetch needs about 271 MB. YAMNet took about 7 minutes on two threads.
+
+## Deviations from the plan
+
+- Before scoring, a guard was added so that an empty subset returns a count instead of failing. It did not trigger.
+- After scoring, the `explore` step and the self-check script were added. Both are labelled above. Nothing in the plan changed.
 
 ## Handoffs and track record
 
-- Track ID, parent contribution, exact plan commit, and verified PR: T-76; parents #76, #85 and #109. Plan commit: this commit. PR: draft, opened after this push.
+- Track ID, parent contribution, exact plan commit, and verified PR: T-76; parents [#76](https://github.com/lazarevtill/pets2human/pull/76), [#85](https://github.com/lazarevtill/pets2human/pull/85) and [#109](https://github.com/lazarevtill/pets2human/pull/109). Plan commit `aadfb52`; code `abfb325`; [PR #114](https://github.com/lazarevtill/pets2human/pull/114).
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill as track owner, data steward, analyst and first self-checker. The roles overlap in one agent. An independent checker agent replays the PR afterwards.
-- Output from each role and unresolved responsibility: data steward, the terms and eligibility above; analyst, the run and records after this commit.
-- Independent replay or self-check: pending.
-- Links to contribution log, source-use row and proposed discovery impact: added with the results.
+- Output from each role and unresolved responsibility: data steward, the terms, rip screen, S11 deduplication and side audit; analyst, one scoring run, robustness, exploratory checks and records; self-checker, the second route above. Open: the independent replay, and the S412 row shared with #110 and #112 for the maintainer.
+- Independent replay or self-check: self-check by a second route on the same data, matching exactly. Not an independent person and not a replication on new groups.
+- Links to contribution log, source-use row and proposed discovery impact: [LOG.md](../../LOG.md), [SOURCES.md](../../SOURCES.md) and [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md), PR #114 rows. Proposed impact: qualifies #76 (supports Meow against Purr naming on clean clips; specificity still open). A sentence is added to the README's "Detect a vocal event reliably" row.

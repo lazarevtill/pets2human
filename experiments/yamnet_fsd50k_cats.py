@@ -4,12 +4,14 @@
     python -m experiments.yamnet_fsd50k_cats fetch PRIVATE_DIR OUT_JSON
     python -m experiments.yamnet_fsd50k_cats listen YAMNET_DIR PRIVATE_DIR
     python -m experiments.yamnet_fsd50k_cats score PRIVATE_DIR OUT_JSON
+    python -m experiments.yamnet_fsd50k_cats explore FSD_DIR PRIVATE_DIR OUT_JSON
 
 FSD_DIR holds the unpacked FSD50K.ground_truth and FSD50K.metadata (S412), WILD_CSV is S11's wild_labels.csv (only its
 Freesound IDs and licence column are read), YAMNET_DIR yamnet.tflite (S65). PRIVATE_DIR gets the clips, the draw and
 everything tied to one clip or uploader, and never leaves the machine. OUT_JSON gets aggregates only. `select` uses
 labels and metadata alone; `fetch` downloads the drawn clips and keeps a clip only if its CRC-32 matches the official
 archive; `listen` runs the tagger and prints no score; `score` applies #76's frozen rule once.
+`explore` adds checks chosen after the score was seen.
 Needs macOS afconvert and experiments/yamnet_cat_labels_requirements.txt.
 """
 import csv
@@ -320,8 +322,53 @@ def score(private, out):
     return {k: result[k] for k in ("primary", "verdict") if k in result}
 
 
+# --- exploratory, chosen after the score was seen ---
+
+def flip_ties(s):
+    """#76's mean rule, except that an exact tie goes to the later tied class in ORDER."""
+    q = np.asarray(s)[:, :4]
+    q = q[q.max(1) > THR]
+    if not len(q):
+        return "none"
+    m = q.mean(0)
+    return t76.ORDER[np.flatnonzero(m == m.max())[-1]]
+
+
+def explore(fsd, private, out):
+    """Ties decided the other way; and, for clips with no Meow-or-Purr listener label, whether their own text
+    (title, description, tags) names a call with #76's word patterns: a missing label or a tagger error."""
+    private, out = Path(private), Path(out)
+    manifest, seen = (json.loads((private / n).read_text()) for n in ("manifest.json", "scores.json"))
+    clips, arms = manifest["clips"], manifest["arms"]
+    ids = [i for i in arms["primary"] if i in seen]
+    flipped = summary([clips[i]["kind"] for i in ids], np.array([flip_ties(seen[i]) for i in ids]),
+                      [clips[i]["who"] for i in ids])
+    text = {}
+    for part in ("dev", "eval"):
+        info = json.loads((Path(fsd) / f"FSD50K.metadata/{part}_clips_info_FSD50K.json").read_text())
+        text |= {i: " ".join([info[i]["title"], info[i]["description"], *info[i]["tags"]]) for i in clips if i in info}
+    words = {}
+    for a in ("hiss_only", "no_call_label"):
+        a_ids = [i for i in arms[a] if i in seen]
+        named = np.isin(names(a_ids, seen), ["Meow", "Purr"])
+        said = np.array([bool(t76.categories(text[i]) & {"Meow", "Purr"}) for i in a_ids])
+        words[a] = {"clips": len(a_ids), "text_names_meow_or_purr": int(said.sum()),
+                    "yamnet_meow_or_purr_and_text_too": int((named & said).sum()),
+                    "yamnet_meow_or_purr_text_not": int((named & ~said).sum()),
+                    "yamnet_other_and_text_names_meow_or_purr": int((~named & said).sum()),
+                    "development_part": sum(clips[i]["part"] == "dev" for i in a_ids)}
+    result = json.loads(out.read_text())
+    result["exploratory"] = {
+        "note": "Chosen after the score was seen; cannot change the verdict.",
+        "ties_go_to_the_later_class": {k: flipped[k] for k in ("kappa", "kappa_ci95", "accuracy", "recall")},
+        "call_words_in_clip_text": words}
+    out.write_text(json.dumps(result, indent=1) + "\n")
+    return result["exploratory"]
+
+
 if __name__ == "__main__":
-    step = {"select": (select, 4), "fetch": (fetch, 2), "listen": (listen, 2), "score": (score, 2)}.get(
+    step = {"select": (select, 4), "fetch": (fetch, 2), "listen": (listen, 2), "score": (score, 2),
+            "explore": (explore, 3)}.get(
         sys.argv[1] if len(sys.argv) > 1 else "")
     if not step or len(sys.argv) != step[1] + 2:
         sys.exit(__doc__)

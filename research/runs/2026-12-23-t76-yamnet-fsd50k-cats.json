@@ -1,0 +1,932 @@
+{
+ "test": "T-76 FSD50K cats",
+ "seed": 20261223,
+ "cap_per_uploader": 5,
+ "eligibility": {
+  "primary": {
+   "cat_clips_of_these_kinds": 329,
+   "licence_allowed": 260,
+   "not_on_s11_list": 241,
+   "no_rip_hit": 237,
+   "uploaders": 160,
+   "drawn": 227,
+   "drawn_by_kind": {
+    "Purr": 80,
+    "Meow": 147
+   },
+   "drawn_by_licence": {
+    "CC BY": 112,
+    "CC0": 115
+   },
+   "drawn_eval_part": 86,
+   "drawn_pp": 153
+  },
+  "with_nc_and_sampling_plus": {
+   "cat_clips_of_these_kinds": 329,
+   "licence_allowed": 329,
+   "not_on_s11_list": 309,
+   "no_rip_hit": 305,
+   "uploaders": 203,
+   "drawn": 289,
+   "drawn_by_kind": {
+    "Purr": 103,
+    "Meow": 186
+   },
+   "drawn_by_licence": {
+    "CC BY": 112,
+    "CC BY-NC": 48,
+    "Sampling+": 14,
+    "CC0": 115
+   },
+   "drawn_eval_part": 114,
+   "drawn_pp": 192
+  },
+  "meow_and_purr": {
+   "cat_clips_of_these_kinds": 22,
+   "licence_allowed": 17,
+   "not_on_s11_list": 17,
+   "no_rip_hit": 15,
+   "uploaders": 13,
+   "drawn": 15,
+   "drawn_by_kind": {
+    "Meow+Purr": 15
+   },
+   "drawn_by_licence": {
+    "CC0": 7,
+    "CC BY": 8
+   },
+   "drawn_eval_part": 6,
+   "drawn_pp": 0
+  },
+  "hiss_only": {
+   "cat_clips_of_these_kinds": 10,
+   "licence_allowed": 9,
+   "not_on_s11_list": 8,
+   "no_rip_hit": 8,
+   "uploaders": 4,
+   "drawn": 8,
+   "drawn_by_kind": {
+    "Hiss": 8
+   },
+   "drawn_by_licence": {
+    "CC0": 7,
+    "CC BY": 1
+   },
+   "drawn_eval_part": 0,
+   "drawn_pp": 0
+  },
+  "no_call_label": {
+   "cat_clips_of_these_kinds": 59,
+   "licence_allowed": 53,
+   "not_on_s11_list": 53,
+   "no_rip_hit": 52,
+   "uploaders": 31,
+   "drawn": 44,
+   "drawn_by_kind": {
+    "none": 44
+   },
+   "drawn_by_licence": {
+    "CC BY": 10,
+    "CC0": 34
+   },
+   "drawn_eval_part": 1,
+   "drawn_pp": 0
+  }
+ },
+ "s11_licence_audit": {
+  "s11_freesound_ids": 123,
+  "in_fsd50k_cat_clips": 24,
+  "by_kind": {
+   "Meow": 20,
+   "Hiss": 2,
+   "Growling+Hiss": 1,
+   "Growling": 1
+  },
+  "licence_pairs_s11_vs_fsd50k": {
+   "CC BY | CC BY": 8,
+   "CC BY-NC | CC BY-NC": 2,
+   "CC0 | CC0": 14
+  },
+  "family_matches": 24
+ },
+ "clips_to_fetch": 361,
+ "fetch": {
+  "clips_drawn": 361,
+  "clips_matching_the_official_crc": 361,
+  "minutes": 53.5,
+  "by_arm": {
+   "primary": {
+    "drawn": 227,
+    "usable": 227
+   },
+   "with_nc_and_sampling_plus": {
+    "drawn": 289,
+    "usable": 289
+   },
+   "meow_and_purr": {
+    "drawn": 15,
+    "usable": 15
+   },
+   "hiss_only": {
+    "drawn": 8,
+    "usable": 8
+   },
+   "no_call_label": {
+    "drawn": 44,
+    "usable": 44
+   }
+  }
+ },
+ "plan_commit": "aadfb52",
+ "primary": {
+  "clips": 227,
+  "uploaders": 160,
+  "kappa": 0.7327,
+  "kappa_ci95": [
+   0.645,
+   0.8227
+  ],
+  "kappa_undefined_resamples": 0,
+  "accuracy": 0.8546,
+  "accuracy_ci95": [
+   0.8018,
+   0.9074
+  ],
+  "coverage": 0.9031,
+  "support": {
+   "Meow": 147,
+   "Purr": 80
+  },
+  "recall": {
+   "Meow": 0.8027,
+   "Purr": 0.95
+  },
+  "recall_ci95": {
+   "Meow": [
+    0.7303,
+    0.8743
+   ],
+   "Purr": [
+    0.8985,
+    0.9889
+   ]
+  },
+  "macro_recall": 0.8764,
+  "confusion": {
+   "Meow": {
+    "Meow": 118,
+    "Purr": 1,
+    "Hiss": 0,
+    "Caterwaul": 10,
+    "none": 18
+   },
+   "Purr": {
+    "Meow": 0,
+    "Purr": 76,
+    "Hiss": 0,
+    "Caterwaul": 0,
+    "none": 4
+   }
+  },
+  "majority_baseline": {
+   "class": "Meow",
+   "accuracy": 0.6476,
+   "macro_recall": 0.5,
+   "kappa": 0.0
+  }
+ },
+ "verdict": "supported within scope",
+ "primary_clips_lost": 0,
+ "primary_seconds": 2016.8,
+ "primary_decided_by_a_tie": 5,
+ "generic_cat_class_over_threshold": {
+  "clips": 208,
+  "share": 0.9163,
+  "share_among_none": 0.2727
+ },
+ "robustness": {
+  "threshold_0.05": {
+   "clips": 227,
+   "uploaders": 160,
+   "kappa": 0.7682,
+   "kappa_ci95": [
+    0.6794,
+    0.8546
+   ],
+   "kappa_undefined_resamples": 0,
+   "accuracy": 0.8767,
+   "accuracy_ci95": [
+    0.8255,
+    0.9253
+   ],
+   "coverage": 0.9427,
+   "support": {
+    "Meow": 147,
+    "Purr": 80
+   },
+   "recall": {
+    "Meow": 0.8231,
+    "Purr": 0.975
+   },
+   "recall_ci95": {
+    "Meow": [
+     0.75,
+     0.8897
+    ],
+    "Purr": [
+     0.9383,
+     1.0
+    ]
+   },
+   "macro_recall": 0.8991,
+   "confusion": {
+    "Meow": {
+     "Meow": 121,
+     "Purr": 1,
+     "Hiss": 0,
+     "Caterwaul": 14,
+     "none": 11
+    },
+    "Purr": {
+     "Meow": 0,
+     "Purr": 78,
+     "Hiss": 0,
+     "Caterwaul": 0,
+     "none": 2
+    }
+   },
+   "majority_baseline": {
+    "class": "Meow",
+    "accuracy": 0.6476,
+    "macro_recall": 0.5,
+    "kappa": 0.0
+   }
+  },
+  "threshold_0.2": {
+   "clips": 227,
+   "uploaders": 160,
+   "kappa": 0.6258,
+   "kappa_ci95": [
+    0.5426,
+    0.714
+   ],
+   "kappa_undefined_resamples": 0,
+   "accuracy": 0.7797,
+   "accuracy_ci95": [
+    0.7246,
+    0.8389
+   ],
+   "coverage": 0.8062,
+   "support": {
+    "Meow": 147,
+    "Purr": 80
+   },
+   "recall": {
+    "Meow": 0.7143,
+    "Purr": 0.9
+   },
+   "recall_ci95": {
+    "Meow": [
+     0.637,
+     0.7899
+    ],
+    "Purr": [
+     0.8313,
+     0.961
+    ]
+   },
+   "macro_recall": 0.8071,
+   "confusion": {
+    "Meow": {
+     "Meow": 105,
+     "Purr": 0,
+     "Hiss": 0,
+     "Caterwaul": 6,
+     "none": 36
+    },
+    "Purr": {
+     "Meow": 0,
+     "Purr": 72,
+     "Hiss": 0,
+     "Caterwaul": 0,
+     "none": 8
+    }
+   },
+   "majority_baseline": {
+    "class": "Meow",
+    "accuracy": 0.6476,
+    "macro_recall": 0.5,
+    "kappa": 0.0
+   }
+  },
+  "window_vote": {
+   "clips": 227,
+   "uploaders": 160,
+   "kappa": 0.7462,
+   "kappa_ci95": [
+    0.6613,
+    0.8293
+   ],
+   "kappa_undefined_resamples": 0,
+   "accuracy": 0.8634,
+   "accuracy_ci95": [
+    0.8148,
+    0.9115
+   ],
+   "coverage": 0.9031,
+   "support": {
+    "Meow": 147,
+    "Purr": 80
+   },
+   "recall": {
+    "Meow": 0.8163,
+    "Purr": 0.95
+   },
+   "recall_ci95": {
+    "Meow": [
+     0.7481,
+     0.8832
+    ],
+    "Purr": [
+     0.8985,
+     0.9889
+    ]
+   },
+   "macro_recall": 0.8832,
+   "confusion": {
+    "Meow": {
+     "Meow": 120,
+     "Purr": 1,
+     "Hiss": 0,
+     "Caterwaul": 8,
+     "none": 18
+    },
+    "Purr": {
+     "Meow": 0,
+     "Purr": 76,
+     "Hiss": 0,
+     "Caterwaul": 0,
+     "none": 4
+    }
+   },
+   "majority_baseline": {
+    "class": "Meow",
+    "accuracy": 0.6476,
+    "macro_recall": 0.5,
+    "kappa": 0.0
+   }
+  },
+  "one_per_uploader": {
+   "clips": 160,
+   "uploaders": 160,
+   "kappa": 0.7834,
+   "kappa_ci95": [
+    0.7001,
+    0.868
+   ],
+   "kappa_undefined_resamples": 0,
+   "accuracy": 0.8812,
+   "accuracy_ci95": [
+    0.8313,
+    0.9313
+   ],
+   "coverage": 0.9187,
+   "support": {
+    "Meow": 95,
+    "Purr": 65
+   },
+   "recall": {
+    "Meow": 0.8421,
+    "Purr": 0.9385
+   },
+   "recall_ci95": {
+    "Meow": [
+     0.7683,
+     0.9121
+    ],
+    "Purr": [
+     0.8732,
+     0.9867
+    ]
+   },
+   "macro_recall": 0.8903,
+   "confusion": {
+    "Meow": {
+     "Meow": 80,
+     "Purr": 0,
+     "Hiss": 0,
+     "Caterwaul": 6,
+     "none": 9
+    },
+    "Purr": {
+     "Meow": 0,
+     "Purr": 61,
+     "Hiss": 0,
+     "Caterwaul": 0,
+     "none": 4
+    }
+   },
+   "majority_baseline": {
+    "class": "Meow",
+    "accuracy": 0.5938,
+    "macro_recall": 0.5,
+    "kappa": 0.0
+   }
+  },
+  "largest_uploader_left_out": {
+   "clips": 222,
+   "uploaders": 159,
+   "kappa": 0.7284,
+   "kappa_ci95": [
+    0.6393,
+    0.8179
+   ],
+   "kappa_undefined_resamples": 0,
+   "accuracy": 0.8514,
+   "accuracy_ci95": [
+    0.799,
+    0.906
+   ],
+   "coverage": 0.9009,
+   "support": {
+    "Meow": 143,
+    "Purr": 79
+   },
+   "recall": {
+    "Meow": 0.7972,
+    "Purr": 0.9494
+   },
+   "recall_ci95": {
+    "Meow": [
+     0.7197,
+     0.8731
+    ],
+    "Purr": [
+     0.9012,
+     0.9882
+    ]
+   },
+   "macro_recall": 0.8733,
+   "confusion": {
+    "Meow": {
+     "Meow": 114,
+     "Purr": 1,
+     "Hiss": 0,
+     "Caterwaul": 10,
+     "none": 18
+    },
+    "Purr": {
+     "Meow": 0,
+     "Purr": 75,
+     "Hiss": 0,
+     "Caterwaul": 0,
+     "none": 4
+    }
+   },
+   "majority_baseline": {
+    "class": "Meow",
+    "accuracy": 0.6441,
+    "macro_recall": 0.5,
+    "kappa": 0.0
+   }
+  },
+  "covered_clips_only": {
+   "clips": 205,
+   "uploaders": 153,
+   "kappa": 0.8924,
+   "kappa_ci95": [
+    0.8118,
+    0.9587
+   ],
+   "kappa_undefined_resamples": 0,
+   "accuracy": 0.9463,
+   "accuracy_ci95": [
+    0.9053,
+    0.9799
+   ],
+   "coverage": 1.0,
+   "support": {
+    "Meow": 129,
+    "Purr": 76
+   },
+   "recall": {
+    "Meow": 0.9147,
+    "Purr": 1.0
+   },
+   "recall_ci95": {
+    "Meow": [
+     0.8492,
+     0.9675
+    ],
+    "Purr": [
+     1.0,
+     1.0
+    ]
+   },
+   "macro_recall": 0.9574,
+   "confusion": {
+    "Meow": {
+     "Meow": 118,
+     "Purr": 1,
+     "Hiss": 0,
+     "Caterwaul": 10,
+     "none": 0
+    },
+    "Purr": {
+     "Meow": 0,
+     "Purr": 76,
+     "Hiss": 0,
+     "Caterwaul": 0,
+     "none": 0
+    }
+   },
+   "majority_baseline": {
+    "class": "Meow",
+    "accuracy": 0.6293,
+    "macro_recall": 0.5,
+    "kappa": 0.0
+   }
+  },
+  "development_part": {
+   "clips": 141,
+   "uploaders": 83,
+   "kappa": 0.7155,
+   "kappa_ci95": [
+    0.5947,
+    0.8415
+   ],
+   "kappa_undefined_resamples": 0,
+   "accuracy": 0.844,
+   "accuracy_ci95": [
+    0.7661,
+    0.9167
+   ],
+   "coverage": 0.9149,
+   "support": {
+    "Meow": 92,
+    "Purr": 49
+   },
+   "recall": {
+    "Meow": 0.7826,
+    "Purr": 0.9592
+   },
+   "recall_ci95": {
+    "Meow": [
+     0.6703,
+     0.8861
+    ],
+    "Purr": [
+     0.898,
+     1.0
+    ]
+   },
+   "macro_recall": 0.8709,
+   "confusion": {
+    "Meow": {
+     "Meow": 72,
+     "Purr": 1,
+     "Hiss": 0,
+     "Caterwaul": 9,
+     "none": 10
+    },
+    "Purr": {
+     "Meow": 0,
+     "Purr": 47,
+     "Hiss": 0,
+     "Caterwaul": 0,
+     "none": 2
+    }
+   },
+   "majority_baseline": {
+    "class": "Meow",
+    "accuracy": 0.6525,
+    "macro_recall": 0.5,
+    "kappa": 0.0
+   }
+  },
+  "evaluation_part": {
+   "clips": 86,
+   "uploaders": 77,
+   "kappa": 0.7615,
+   "kappa_ci95": [
+    0.6352,
+    0.8822
+   ],
+   "kappa_undefined_resamples": 0,
+   "accuracy": 0.8721,
+   "accuracy_ci95": [
+    0.7978,
+    0.939
+   ],
+   "coverage": 0.8837,
+   "support": {
+    "Meow": 55,
+    "Purr": 31
+   },
+   "recall": {
+    "Meow": 0.8364,
+    "Purr": 0.9355
+   },
+   "recall_ci95": {
+    "Meow": [
+     0.7428,
+     0.931
+    ],
+    "Purr": [
+     0.8333,
+     1.0
+    ]
+   },
+   "macro_recall": 0.8859,
+   "confusion": {
+    "Meow": {
+     "Meow": 46,
+     "Purr": 0,
+     "Hiss": 0,
+     "Caterwaul": 1,
+     "none": 8
+    },
+    "Purr": {
+     "Meow": 0,
+     "Purr": 29,
+     "Hiss": 0,
+     "Caterwaul": 0,
+     "none": 2
+    }
+   },
+   "majority_baseline": {
+    "class": "Meow",
+    "accuracy": 0.6395,
+    "macro_recall": 0.5,
+    "kappa": 0.0
+   }
+  },
+  "predominant_label_only": {
+   "clips": 153,
+   "uploaders": 107,
+   "kappa": 0.7321,
+   "kappa_ci95": [
+    0.6185,
+    0.8448
+   ],
+   "kappa_undefined_resamples": 0,
+   "accuracy": 0.8562,
+   "accuracy_ci95": [
+    0.7927,
+    0.9197
+   ],
+   "coverage": 0.915,
+   "support": {
+    "Meow": 103,
+    "Purr": 50
+   },
+   "recall": {
+    "Meow": 0.7864,
+    "Purr": 1.0
+   },
+   "recall_ci95": {
+    "Meow": [
+     0.7024,
+     0.8728
+    ],
+    "Purr": [
+     1.0,
+     1.0
+    ]
+   },
+   "macro_recall": 0.8932,
+   "confusion": {
+    "Meow": {
+     "Meow": 81,
+     "Purr": 0,
+     "Hiss": 0,
+     "Caterwaul": 9,
+     "none": 13
+    },
+    "Purr": {
+     "Meow": 0,
+     "Purr": 50,
+     "Hiss": 0,
+     "Caterwaul": 0,
+     "none": 0
+    }
+   },
+   "majority_baseline": {
+    "class": "Meow",
+    "accuracy": 0.6732,
+    "macro_recall": 0.5,
+    "kappa": 0.0
+   }
+  },
+  "s11_uploaders_excluded": {
+   "clips": 220,
+   "uploaders": 156,
+   "kappa": 0.734,
+   "kappa_ci95": [
+    0.6478,
+    0.8236
+   ],
+   "kappa_undefined_resamples": 0,
+   "accuracy": 0.8545,
+   "accuracy_ci95": [
+    0.8,
+    0.9087
+   ],
+   "coverage": 0.9045,
+   "support": {
+    "Meow": 141,
+    "Purr": 79
+   },
+   "recall": {
+    "Meow": 0.8014,
+    "Purr": 0.9494
+   },
+   "recall_ci95": {
+    "Meow": [
+     0.7257,
+     0.8803
+    ],
+    "Purr": [
+     0.8977,
+     0.9886
+    ]
+   },
+   "macro_recall": 0.8754,
+   "confusion": {
+    "Meow": {
+     "Meow": 113,
+     "Purr": 1,
+     "Hiss": 0,
+     "Caterwaul": 10,
+     "none": 17
+    },
+    "Purr": {
+     "Meow": 0,
+     "Purr": 75,
+     "Hiss": 0,
+     "Caterwaul": 0,
+     "none": 4
+    }
+   },
+   "majority_baseline": {
+    "class": "Meow",
+    "accuracy": 0.6409,
+    "macro_recall": 0.5,
+    "kappa": 0.0
+   }
+  },
+  "with_nc_and_sampling_plus": {
+   "clips": 289,
+   "uploaders": 203,
+   "kappa": 0.7225,
+   "kappa_ci95": [
+    0.6438,
+    0.8056
+   ],
+   "kappa_undefined_resamples": 0,
+   "accuracy": 0.8478,
+   "accuracy_ci95": [
+    0.8,
+    0.8973
+   ],
+   "coverage": 0.8893,
+   "support": {
+    "Meow": 186,
+    "Purr": 103
+   },
+   "recall": {
+    "Meow": 0.8011,
+    "Purr": 0.932
+   },
+   "recall_ci95": {
+    "Meow": [
+     0.7277,
+     0.8676
+    ],
+    "Purr": [
+     0.8824,
+     0.978
+    ]
+   },
+   "macro_recall": 0.8666,
+   "confusion": {
+    "Meow": {
+     "Meow": 149,
+     "Purr": 1,
+     "Hiss": 0,
+     "Caterwaul": 11,
+     "none": 25
+    },
+    "Purr": {
+     "Meow": 0,
+     "Purr": 96,
+     "Hiss": 0,
+     "Caterwaul": 0,
+     "none": 7
+    }
+   },
+   "majority_baseline": {
+    "class": "Meow",
+    "accuracy": 0.6436,
+    "macro_recall": 0.5,
+    "kappa": 0.0
+   }
+  }
+ },
+ "descriptive": {
+  "meow_and_purr": {
+   "clips": 15,
+   "uploaders": 13,
+   "named": {
+    "Purr": 12,
+    "Caterwaul": 1,
+    "Meow": 1,
+    "none": 1
+   },
+   "meow_or_purr_named": 13,
+   "share": 0.8667,
+   "share_ci95": [
+    0.7059,
+    1.0
+   ],
+   "generic_cat_over_threshold": {
+    "clips": 13,
+    "share": 0.8667,
+    "share_among_none": 0.0
+   }
+  },
+  "hiss_only": {
+   "clips": 8,
+   "uploaders": 4,
+   "named": {
+    "none": 5,
+    "Meow": 3
+   },
+   "meow_or_purr_named": 3,
+   "share": 0.375,
+   "share_ci95": [
+    0.0,
+    1.0
+   ],
+   "generic_cat_over_threshold": {
+    "clips": 3,
+    "share": 0.375,
+    "share_among_none": 0.0
+   }
+  },
+  "no_call_label": {
+   "clips": 44,
+   "uploaders": 31,
+   "named": {
+    "Meow": 28,
+    "Purr": 4,
+    "none": 11,
+    "Caterwaul": 1
+   },
+   "meow_or_purr_named": 32,
+   "share": 0.7273,
+   "share_ci95": [
+    0.5532,
+    0.8627
+   ],
+   "generic_cat_over_threshold": {
+    "clips": 34,
+    "share": 0.7727,
+    "share_among_none": 0.0909
+   }
+  }
+ },
+ "exploratory": {
+  "note": "Chosen after the score was seen; cannot change the verdict.",
+  "ties_go_to_the_later_class": {
+   "kappa": 0.7,
+   "kappa_ci95": [
+    0.6122,
+    0.7906
+   ],
+   "accuracy": 0.8326,
+   "recall": {
+    "Meow": 0.7687,
+    "Purr": 0.95
+   }
+  },
+  "call_words_in_clip_text": {
+   "hiss_only": {
+    "clips": 8,
+    "text_names_meow_or_purr": 0,
+    "yamnet_meow_or_purr_and_text_too": 0,
+    "yamnet_meow_or_purr_text_not": 3,
+    "yamnet_other_and_text_names_meow_or_purr": 0,
+    "development_part": 8
+   },
+   "no_call_label": {
+    "clips": 44,
+    "text_names_meow_or_purr": 15,
+    "yamnet_meow_or_purr_and_text_too": 12,
+    "yamnet_meow_or_purr_text_not": 20,
+    "yamnet_other_and_text_names_meow_or_purr": 3,
+    "development_part": 43
+   }
+  }
+ }
+}
