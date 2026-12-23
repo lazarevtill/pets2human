@@ -87,6 +87,15 @@ class DogSettings(unittest.TestCase):
         self.assertGreater(out["strict_minus_thinned"]["ci95"][0], 0)
         self.assertFalse(dog.strict_check(records[:6], metric)["estimable"])
 
+    @mock.patch.multiple("experiments.inat_background_recorder", ORDERS=50)
+    def test_format_stratified_shuffles_stay_within_their_format(self):
+        from experiments.inat_dog_background_recorder_explore import stratified
+        strata = [("aac",), ("wav",), ("aac",), ("aac", "wav"), ("wav",), ("aac",)]
+        order = stratified(strata, dog.np.random.default_rng(1))
+        self.assertTrue((order[0] == dog.np.arange(6)).all())
+        self.assertTrue(all(strata[k] == strata[j] for row in order for j, k in enumerate(row)))
+        self.assertGreater(len({tuple(row) for row in order}), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,6 +1,7 @@
 # Run: does the background of open dog recordings identify the recorder on another date?
 
-- Status: **proposed** (plan frozen in this commit; nothing scored)
+- Status: **supported within scope** (plan frozen in `a4f0c24`; harness committed in `7a19ab5` before scoring and
+  scored once from it)
 - Species and scope: dogs; iNaturalist sound recordings of domestic dogs from recorder accounts that uploaded sounds on
   2 or more dates
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.5), one agent, acts
@@ -29,13 +30,15 @@
 - Baseline, comparison and primary metric: pairwise matching accuracy, chance 0.5; see Primary statistic
 - Seed, validation procedure, resource budget and stop condition: seed 20261223; no tuning; about 15 minutes with 2
   processes; stop rule below
-- Results: not yet
-- Control outcome and plausible remaining confounds: not yet
+- Results: see [Results](#results)
+- Control outcome and plausible remaining confounds: see [Results](#results) and [Conclusion](#conclusion)
 - Reproduction artifacts: [`experiments/inat_dog_sounds_fetch.py`](../../experiments/inat_dog_sounds_fetch.py) (fetch,
-  SHA-256 `843d2ff6…10bd`, published unchanged in the harness commit), `experiments/inat_dog_background_recorder.py`
-  and its test, committed after this plan and before any scoring
-- Conclusion: not yet
-- One next discriminating test: not yet
+  SHA-256 `843d2ff6…10bd`, published unchanged in the harness commit),
+  [`experiments/inat_dog_background_recorder.py`](../../experiments/inat_dog_background_recorder.py),
+  [exploratory script](../../experiments/inat_dog_background_recorder_explore.py),
+  [test](../../tests/test_inat_dog_background_recorder.py), [aggregate JSON](2026-12-23-t9-inat-dog-background.json)
+- Conclusion: see [Conclusion](#conclusion)
+- One next discriminating test: see [Next test](#next-test)
 
 ## Question
 
@@ -272,3 +275,144 @@ signature planted in one arm only. These are checks of code, not evidence about 
 - **If inconclusive:** neither is settled for dogs; a web dog test must still score its own background.
 
 This test says nothing about meaning, feelings or intent.
+
+## Results
+
+Everything above this heading is the frozen plan of `a4f0c24`. Only the status line and the template fields that point
+to the sections below have changed.
+
+**Verdict under the frozen rule: supported within scope.** Quiet background matched dog recordings to the same
+recorder account across dates far better than chance. The forecast was about 0.7; the estimate is higher.
+
+The harness was scored once from `7a19ab5` (2 minutes with 2 processes, both passes). Nothing was rerun or changed
+after scoring.
+
+### Who was scored
+
+| Stage | Recordings | Recorders with 2+ dates |
+| --- | --- | --- |
+| 427 files; 9 exact copies dropped; 4 MP3 files could not be decoded | | |
+| Scored recorders' recordings, decoded | 186 | 37 |
+| After the near-copy rule (0 dropped) | 186 | |
+| In blocks of recorders with 2+ background dates | 52 (43 blocks) | **11** |
+
+Most dog recordings are short or mostly loud. Background per scored-recorder recording had a median of 0.7 s
+(10% to 90%: 0.0 to 6.2 s), so only 52 of 186 reached 2 s. That left 11 scored recorders, just above the stop rule
+of 10. Metric recordings: 228, of which 59 had 2 s of background and set the background scaling, and 123 the dog-frame
+scaling. Two dates of the same recorder were a median 299 days apart (10% to 90%: 15 to 1,037). The 52 recordings came
+in 9 codec and rate combinations (AAC 32, MP3 10, PCM 10); 4 of the 11 recorders used more than one.
+
+### Primary and named checks (checks uncorrected)
+
+| Test | Recorders, pairs | Estimate | 95% interval | p |
+| --- | --- | --- | --- | --- |
+| **Primary: background, chance 0.50** | 11, 55 | **0.831** | **0.702 to 0.954** | 0.0001 |
+| 1. Discordant dates only (time drift would push this below 0.5) | 10, 25 | 0.835 | 0.649 to 1.000 | 0.0002 |
+| 2. Same codec and sample rate in all four blocks | 4, 6 | 0.922 | 0.667 to 1.000 | 0.0025 |
+| 3. Same blocks: background | 7, 21 | 0.864 | 0.706 to 0.988 | 0.0004 |
+| 3. Same blocks: louder dog frames (not dog identity) | 7, 21 | 0.675 | 0.401 to 0.920 | 0.074 |
+| 3. Dog frames minus background | 7, 21 | −0.189 | −0.505 to +0.035 | |
+| 4. Cosine AUC, mean over recorders, chance 0.50 | 11 | 0.765 | 0.643 to 0.881 (approximate) | |
+| 5. Same blocks: harness background gate | 7, 21 | 0.812 | 0.622 to 0.991 | 0.001 |
+| 5. Same blocks: harness gate thinned to the strict frame count | 7, 21 | 0.831 | 0.610 to 1.000 | 0.0006 |
+| 5. Same blocks: stricter gate | 7, 21 | 0.806 | 0.573 to 0.988 | 0.0017 |
+| 5. Strict minus thinned | 7, 21 | −0.025 | −0.059 to 0.000 | |
+| 5. Strict minus harness gate | 7, 21 | −0.006 | −0.111 to +0.154 | |
+
+p = 0.0001 is the smallest possible with 10,000 orders. Neither a drift over the years nor a single file format
+explains the match, though check 2 rests on 4 recorders. Where both could be measured, the louder dog frames matched
+the recorder no better than the quiet background, with a wide interval.
+
+**Check 5, the rival test for leftover dog sound.** Unlike for cats, the stricter gate barely moved the match: 0.806
+against 0.831 for the harness gate thinned to the same frame count, a drop of 0.025 (−0.059 to 0.000) on the same 7
+recorders. For cats, #77's checker found 0.602 against 0.718 on 10 observers. So for these dog recordings, quiet
+frames next to windows YAMNet flags as dog or voice carry little of the match. Quiet dog sounds that YAMNet never
+flags (panting, sniffing, collar noise) are not tested by this check.
+
+### Named secondary checks (from #77's exploratory script, named in the plan)
+
+| Check | Recorders, pairs | Estimate | 95% interval |
+| --- | --- | --- | --- |
+| E1. No near-copy drop (no near copies were found, so the same as the primary) | 11, 55 | 0.831 | 0.702 to 0.954 |
+| E2. Both recorders' dates at least 30 days apart | 9, 36 | 0.785 | 0.636 to 0.937 |
+| E2. Both at least 180 days apart | 8, 28 | 0.785 | 0.630 to 0.931 |
+| E3. Nearest block on another date is the same recorder's (chance 0.069) | 11 | 0.406 | 0.192 to 0.630 |
+
+**Self-check.** The loop recount with a separately written whitener gave 0.8309 on 11 recorders and 55 pairs,
+identical to the harness. This is a second implementation by the same agent, not an independent check. The dog
+settings were also confirmed inside a worker process on synthetic audio before scoring. Tests: `python -m unittest
+discover -s tests` passes in the shared venv (494 run, 1 skipped) and without third-party packages (470 run, 267
+skipped). In a venv with only the pinned packages, 3 C01 tests that need scikit-learn error, with or without this PR's
+changes. The exploratory script and its stratified-shuffle test were added after scoring.
+
+### Exploratory, chosen after seeing the result
+
+[`experiments/inat_dog_background_recorder_explore.py`](../../experiments/inat_dog_background_recorder_explore.py), on
+the private features of the scored run. X2 and X3 copy the idea of #77's checker's format checks; the code is new.
+These cannot change the verdict.
+
+| Check | Result |
+| --- | --- |
+| X1. Leave one recorder out (11 runs) | 0.801 to 0.874 |
+| X2. Background shuffled only among blocks with the same set of codec and rate (9 strata; 2 blocks alone in theirs) | 0.831, p = 0.0036 |
+| X3. File format alone (one-hot codec and rate per block), swap test | 0.901 (0.783 to 0.979), p = 0.0001 |
+
+File format alone matches recorders even better than background: most accounts keep one phone app or file type.
+But X2 holds format fixed and the background still matches the recorder (p = 0.0036). So format does not explain the
+whole match. Format and phone remain entangled, and the strata are small.
+
+## Conclusion
+
+In open iNaturalist recordings of dogs, in pairwise tests, the quiet part that YAMNet did not mark as dog or voice
+matched the same recorder account across dates: pairwise accuracy 0.83 (0.70 to 0.95; chance 0.50), 11 recorders,
+median gap 299 days. This repeats #77's cat result (0.77, 20 observers) on new recorders and another species, with
+the same frozen harness and decision rule. The match held where time drift works against it, across gaps of 180 days
+or more, when any one recorder was left out, and when background was shuffled only among blocks of the same file
+format. Naming one recorder among 11 from the nearest block on another date worked 41% of the time, against 7% by
+chance. A recorder account stands in for a recorder; it is not a person, and it is not a dog.
+
+The stricter gate, the check that weakened the cat result, did not weaken this one (−0.025, 7 recorders). The louder
+dog frames matched the recorder no better than the background (−0.19, −0.50 to +0.04, 7 recorders). This is a finding
+about recordings and recorders, not about dogs. It says nothing about meaning, feelings or intent.
+
+**Strongest surviving confounds.** (1) File format and phone: format alone matches recorders at 0.90, and only 4
+recorders could be scored within one format. The within-format shuffle (exploratory) says format is not all of it.
+(2) Quiet dog sounds that YAMNet has no class for, from the same dog recorded by the same person. (3) Phone and place
+cannot be separated: one account usually records with one phone in one home.
+
+**Evidence strength: moderate within scope.** One frozen primary test with the interval well above 0.5, p at the
+floor, a self-check that reproduces it exactly, and named rival checks that hold. Against it: 11 recorders, just above
+the stop rule; checks 2, 3 and 5 rest on 4 to 7 recorders; the gate was not checked by ear; no independent check yet.
+
+**For the translator.** On web dog recordings, as on web cat recordings, recorder and animal are confounded. A dog
+identity or context test on such data (DogSpeak in [T-65](https://github.com/lazarevtill/pets2human/pull/83),
+Barkopedia, future collections) needs a background arm scored with the same statistic, a file-format control and
+recorder-held-out splits. The README's "Web recordings" caveat now has a dog replication.
+
+## Next test
+
+Separate file format from phone and room. Pool this sample with #77's cat sample (S88) and keep only date pairs where
+the recorder's codec or sample rate changed between the two dates. If the background still matches the recorder there,
+the format is not the carrier; if it falls to 0.5, it is. Frozen thresholds as here; recorders as the unit.
+
+## Handoffs and track record
+
+- Track ID: T-9 (recorder background), parent [PR #77](https://github.com/lazarevtill/pets2human/pull/77) and the
+  README "Web recordings" finding. Plan commit `a4f0c24`; harness `7a19ab5` (scored once).
+  [PR #87](https://github.com/lazarevtill/pets2human/pull/87).
+- Track owner's agent, data steward, analyst and first self-checker: Claude Code (Opus 5.5), one agent in all roles,
+  for @lazarevtill. It checked the terms, fetched and pinned the data, froze the plan, wrote the wrapper, check 5 and
+  tests, scored once, ran the named and exploratory checks and wrote the records.
+- Independent checker: not yet. A separate checker agent is to replay the PR from the pinned cache.
+- Unresolved: no human listened to the frames; no source ID was reserved for this source, so its ledger row waits for
+  the maintainer.
+- Reproduction, from the repository root with the pinned packages
+  ([requirements](../../experiments/inat_background_recorder_requirements.txt)) and `OMP_NUM_THREADS=2`:
+  `python -m experiments.inat_dog_background_recorder CACHE_DIR YAMNET_DIR OUT_DIR` (about 2 minutes with 2
+  processes), then `python -m experiments.inat_dog_background_recorder CACHE_DIR YAMNET_DIR OUT_DIR --explore` and
+  `python -m experiments.inat_dog_background_recorder_explore CACHE_DIR OUT_DIR`, and
+  `python -m unittest tests.test_inat_dog_background_recorder`. CACHE_DIR is the shared cache `inaturalist-dogs/`
+  (427 sounds, manifest SHA-256 `44ae2d37…8c1f`); to rebuild it, `python -m experiments.inat_dog_sounds_fetch
+  CACHE_DIR` (files the server no longer serves will differ). YAMNET_DIR is S65. OUT_DIR is a new private folder.
+- Records: [log](../../LOG.md), [sources](../../SOURCES.md) (use-log row, no source ID yet),
+  [discovery review](../../DISCOVERY_REVIEWS.md), README "Web recordings".
