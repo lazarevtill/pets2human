@@ -1,14 +1,16 @@
 # Run: does a learned pant detector work better on the dog's collar microphone than on the room microphone?
 
-**Not answered: the "collar" file is, on present evidence, not a collar recording.** After the score was read,
-[#111](https://github.com/lazarevtill/pets2human/pull/111) reported that S02's `M1` files, released as the collar
-microphone, are a mix of the *room* microphones. That finding is provisional until its independent check is finished. This run therefore says nothing about a microphone on the dog. The plan below is kept
-as it was frozen; see [Note 1](#note-1--2026-12-23-written-after-the-score-was-read).
+**Not answered: the "collar" file is a mix, not a clean collar recording.** After the score was read,
+[#111](https://github.com/lazarevtill/pets2human/pull/111) found that S02's `M1` files, released as the collar microphone,
+are the recorder's own stereo mix of the shotgun microphone (`M2`) and a second track (`M3`). An independent check confirmed
+the mix. `M3` is released as a ceiling microphone but may itself be the one on the dog. So this run compared a room
+recording with a mix that contains the room microphone. The plan below is kept as it was frozen; see
+[Note 1](#note-1--2026-12-23-written-after-the-score-was-read) and [Note 2](#note-2--2026-12-23-after-111s-independent-check).
 
 **What the frozen table reads: inconclusive.** The linear detector's AUC was 0.618 on the mix (file `M1`) and 0.591 on the
 room file, a difference of +0.027 (95% interval −0.000 to +0.0514, 17 dogs, 11 dates). A stronger model scored 0.68 on both.
 
-- Status: **question not answered (wrong recording); frozen table reads inconclusive** (plan frozen in `308a947`, scored
+- Status: **question not answered (file is a mix); frozen table reads inconclusive** (plan frozen in `308a947`, scored
   once at `e7077ca`)
 - Species and scope: dogs; S02 only; 17 young dogs playing with their caregiver in one laboratory
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.6) wrote this plan
@@ -223,10 +225,24 @@ question about a microphone on the dog is not answered.**
 research in automode" and "All what allowed and clear licence - allowed - dont wait for me on anything". They name neither
 this plan nor a model. The owner can confirm or overrule this in the PR.
 
+## Note 2 · 2026-12-23, after #111's independent check
+
+Note 1 is kept as written, but two of its statements were too strong.
+
+- **Confirmed:** `M1` = `M2` + 1.4125 × `M3` in 16 of 17 dogs, in both channels and over the full band. The one dog without
+  an `M3` file has the shotgun plus a second microphone in `M1`.
+- **Corrected:** Note 1 calls both parts room microphones. That holds for `M2`. The recorder's tags, the level at which
+  `M3` clips and the sounds it favours fit a clip-on microphone on the dog better than a ceiling microphone. This is
+  strong but indirect, and only the authors can settle it.
+- **What it means here:** if `M3` is on the dog, this run tested the dog's microphone diluted with the shotgun. A small or
+  absent gain on such a mix does not show that the dog's own microphone would add nothing.
+
+No code, score or table changed. Below, "mix (file M1)" keeps its meaning.
+
 ## Results · 2026-12-23
 
 **Reading of the frozen table: inconclusive.** Scored once, at `e7077ca`, exit 0. The table was written for a collar
-microphone. Its reading now only describes two versions of the room sound.
+microphone. Its reading now only describes a room recording against a mix that contains the room microphone.
 
 ### Primary
 
@@ -258,8 +274,8 @@ same input, by 0.063. The plan's bar was 0.05, so **the linear model was a limit
 | `M1` file of another date's dog, 24 sessions, 14 dogs | not applicable | 0.512 (0.503 to 0.522) | slightly above chance |
 
 - **C1** shows that the detector finds barks, growls and similar sounds in both files. The weak pant scores are therefore
-  not a broken pipeline. No planned control could notice that `M1` holds room sound: a mix of the room microphones aligns
-  well, passes C1 and fails the wrong-dog test, just as a collar recording would.
+  not a broken pipeline. No planned control could notice that `M1` holds room sound: a mix with the room microphone aligns
+  well, passes C1 and fails the wrong-dog test, just as a clean collar recording would.
 - **The wrong-dog score is above the rolled level by about 0.02.** The plan said this would mean that something other than
   the dog's own sound carries part of the score. The two controls cover different dogs (14 and 17), and the cause was not
   looked for. The excess is small beside the 0.118 above chance of the matching file. Six sessions had no placement with
@@ -290,21 +306,20 @@ same input, by 0.063. The plan's bar was 0.05, so **the linear model was a limit
 **Exploratory, chosen after scoring:** #111's sound-only rule names three dogs (four of their six sessions) whose `M1`
 file repeats the session file. Without them D is +0.021 (−0.012 to +0.043) and Dc is +0.003 (−0.026 to +0.024), 14 dogs, 9
 dates, from the saved probabilities with nothing refitted. The table would then read "contradicted". That still compares
-room sound with room sound.
+a room recording with a mix.
 
 ### What this run still shows
 
-- **Nothing about a microphone on the dog**, in either direction.
+- **No clean answer about a microphone on the dog**, in either direction.
 - For the *room* recording: a model that can combine features ranks pant frames better than #44's linear one, 0.678
   against 0.591 (0.614 with centring). It still puts about a third of the pairs of one pant frame and one other frame in
   the wrong order, and stays below the first annotation pass (0.784).
 - Whether labels or detector set that remaining gap is open.
 
-The plan's section "What each outcome means" does not apply, because all its branches assume a collar recording.
+The plan's section "What each outcome means" does not apply, because all its branches assume a clean collar recording.
 
-**Next discriminating test.** The same frozen comparison on a real recording from the dog. #111 is checking, from sound
-only, whether the sound of the composite videos is one. If it is not, S02 as released cannot answer this question.
-More dogs with `M1` would not help.
+**Next discriminating test.** `M3` on its own against `M2`, in the 14 dogs with both files, after a frozen test of whether the
+dog wore `M3`. #81's energy rule can do this without fitting a model. More dogs with `M1` would not help.
 
 ### Limits
 
@@ -390,8 +405,8 @@ SHA-256 of the scored [output](2026-12-23-d01-collar-learned-detector.json):
   wrote the plan; a second was data steward and analyst; a third, the blind checker, rebuilt the primary from the plan. The
   track owner compared the two results
 - Output from each role and unresolved responsibility: the analyst returned the script, tests, amendment 1, one scoring
-  pass and this record. Open: #111's check of file `M1`; deletion of the `M1` copies
-  (still needed by #111 and #113) and of the saved fold probabilities
+  pass and this record. Open: the owner's answer on the model fit; deletion of the `M1` copies
+  (still needed by #113) and of the saved fold probabilities
 - Independent replay or self-check; separate fresh-data replication if any: the summary was recomputed from
   the saved probabilities with identical figures (self-check, no refit); [the blind rebuild](#independent-check) agrees
   within 0.001 on every quantity it covers; no new dogs

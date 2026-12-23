@@ -8,7 +8,7 @@ Run from the repository root with D01's inputs (files 03, 04, 05, 07) in INPUTS:
 
 `--keep DIR` saves each fold's probabilities in a private folder, so that a crash costs one fold only.
 The plan is research/runs/2026-12-23-d01-collar-learned-detector.md. Output holds aggregates only.
-Learned after scoring: the M1 files, called "collar" here, are a mix of the room microphones (PR #111).
+Learned after scoring: the M1 files, called "collar" here, are a mix of two tracks (PR #111).
 """
 
 import argparse
