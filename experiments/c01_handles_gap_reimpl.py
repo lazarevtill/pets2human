@@ -5,7 +5,7 @@ Written only from the frozen plan text of #35 (plan commit 4821f57), the C01 pla
 text, as fixed in research/runs/2026-12-23-c01-handles-gap-reimpl.md. It does not import or reuse
 #35's, C01's or T-8's code. Nothing is trained or tuned: swap accuracies, permutations and a jackknife.
 
-    python -I experiments/c01_handles_gap_reimpl.py DATASET_ZIP EXTRAS_ZIP [OUT.json] [--audit]
+    python -I experiments/c01_handles_gap_reimpl.py DATASET_ZIP EXTRAS_ZIP [OUT.json] [--audit | --exploratory]
 
 Audio is read inside the CatMeows 1.0.2 archives (MD5 checked). Output holds aggregates only: no file
 names, cat or owner codes, features or per-clip values.
@@ -365,15 +365,15 @@ def run_setting(clips, recs, found, home_of_cat, margin, piece, int_level=False,
     return out
 
 
-def level(clips, recs, keep, found, cnames, recs_sorted, home_of_rec, rec_of_clip):
+def level(clips, recs, keep, found, cnames, recs_sorted, home_of_rec, rec_of_clip, floor=1e-9):
     """Handle level minus gap level (dB), averaged by recording, home, then homes; jackknife."""
     def ms(segs):
         return float(np.mean(np.concatenate([(s - s.mean()) / 32768.0 for s in segs]) ** 2))
-    gap_db = [10 * np.log10(ms([recs[r][0][a:b] for a, b in keep[r]]) + 1e-9) for r in recs_sorted]
+    gap_db = [10 * np.log10(ms([recs[r][0][a:b] for a, b in keep[r]]) + floor) for r in recs_sorted]
     by_rec = defaultdict(list)
     for c, r in zip(cnames, rec_of_clip):
         x = clips[c][0]
-        by_rec[r].append(10 * np.log10(ms([x[:HANDLE], x[-HANDLE:]]) + 1e-9) - gap_db[r])
+        by_rec[r].append(10 * np.log10(ms([x[:HANDLE], x[-HANDLE:]]) + floor) - gap_db[r])
     by_home = defaultdict(list)
     for r, v in by_rec.items():
         by_home[home_of_rec[r]].append(np.mean(v))
@@ -400,6 +400,29 @@ def copy_check(clips, recs, found, subset=None):
     return {"handles": total, "inside_recording": inside, "above_r_0.999": above}
 
 
+def same_cat_pairs(recordings):
+    """Recording pairs sharing the cat, and the cat and situation (exploratory counts)."""
+    p = [parse_recording(r) for r in sorted(recordings)]
+    pairs = [(x, y) for i, x in enumerate(p) for y in p[i + 1:]]
+    return {"pairs": len(pairs), "same_cat": sum(x["cat"] == y["cat"] for x, y in pairs),
+            "same_cat_and_situation": sum(x["cat"] == y["cat"] and x["sit"] == y["sit"] for x, y in pairs)}
+
+
+def exploratory(clips, recs, found, home_of_cat):
+    """Decided after scoring: counts for #35's next test, and the level without the 1e-9 floor."""
+    out = {"all_recordings": same_cat_pairs(recs)}
+    for name, margin in (("margin_0.5s", 4000), ("margin_0.25s", 2000)):
+        out[name] = same_cat_pairs(eligible(recs, found, margin, 3200)[0])
+    keep = eligible(recs, found, 4000, 3200)[0]
+    rs = sorted(keep)
+    codes = sorted({home_of_cat[parse_recording(r)["cat"]] for r in rs})
+    hor = [codes.index(home_of_cat[parse_recording(r)["cat"]]) + 1 for r in rs]
+    cn = sorted(c for c, v in found.items() if v["rec"] in keep)
+    ri = [rs.index(found[c]["rec"]) for c in cn]
+    out["level_db_without_floor"] = level(clips, recs, keep, found, cn, rs, hor, ri, floor=0.0)["estimate"]
+    return out
+
+
 def verdict(primary):
     p, jk = primary["p"], primary["interval95"]
     ok = p <= 0.05 and jk is not None and jk[0] > 0.5
@@ -412,6 +435,7 @@ def main(argv=None):
     ap.add_argument("extras_zip")
     ap.add_argument("out", nargs="?")
     ap.add_argument("--audit", action="store_true", help="counts only; no feature, similarity or level")
+    ap.add_argument("--exploratory", action="store_true", help="checks decided after scoring")
     a = ap.parse_args(argv)
     inputs = {"dataset_md5": md5(a.dataset_zip), "extras_md5": md5(a.extras_zip)}
     if inputs != {"dataset_md5": MD5["dataset"], "extras_md5": MD5["extras"]}:
@@ -435,6 +459,10 @@ def main(argv=None):
         aud["int_level_margin_0.5s"] = counts(eligible(recs, found, 4000, 3200, True)[0], found, home_of_cat)
         print(json.dumps(aud, indent=1))
         return aud
+    if a.exploratory:
+        res = exploratory(clips, recs, found, home_of_cat)
+        print(json.dumps(res, indent=1))
+        return res
     out = {"run": "2026-12-23-c01-handles-gap-reimpl", "seed": SEED, "permutations": N_PERM,
            "inputs": inputs, "admitted": admitted, "location": loc}
     main_res = run_setting(clips, recs, found, home_of_cat, 4000, 3200, detail=True)

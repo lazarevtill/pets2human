@@ -1,6 +1,8 @@
 # Run: C01 · does new code, written from #35's frozen plan alone, reproduce the handles-vs-gap background match?
 
-- Status: **proposed** (this commit freezes the plan; nothing has been scored)
+- Status: **reproduced** under the frozen rule: 0.985 (0.938 to 1.000), p = 0.00005, the same as
+  #35. Plan frozen in `55bdeeb`; harness `e4e1b53`; scored once on 2026-12-23; output committed in
+  `4d02d0e` before #35's code was opened
 - Species and scope: cats; CatMeows 1.0.2 only; the clips that can be found in the 30 uncut
   recordings published beside the dataset. An independent reimplementation of
   [PR #35](https://github.com/lazarevtill/pets2human/pull/35) on the same data, not new data.
@@ -233,18 +235,162 @@ Added by this plan, named before scoring:
 - The C01 and T-8 texts were written by the same project as #35; shared wording can carry shared
   mistakes.
 
+## Results
+
+Everything above this heading is the frozen plan of `55bdeeb`. Only the status line has changed,
+and the handoffs section below has been filled in.
+
+**Audit first, counts only.** `--audit` on 2026-12-23 matched #35's frozen feasibility count on
+every number: 439 clips, 21 cats, 11 homes; 30 recordings, 25 sessions; 149 clips located, none in
+two recordings (best r of the 140 other searched clip–recording pairs at most 0.532; lowest r of a
+located clip 0.99998). Margin 0.5 s: 9 recordings, 40 clips, 7 cats, 5 homes (1, 1, 1, 3 and 3
+recordings), 57 pieces, 6 isolation, 2 food and 1 brushing. Margin 0.25 s: 11 recordings, 52 clips,
+5 homes, 99 pieces. Editor's rule: 2 recordings, 7 clips, 1 home. **No code changed after the
+audit.**
+
+**Scored once** with harness `e4e1b53`. [Aggregate output](2026-12-23-c01-handles-gap-reimpl.json),
+SHA-256 `5139880cec067b92d611521d8a9c968b7e974a5f5b7021aab2265a8d1500f8bf`.
+
+**Verdict under the frozen rule: reproduced.** p ≤ 0.05 and the interval lies above 0.5. The
+accuracy differs from #35's published 0.985 by −0.0002, so it is not numerically different.
+
+| Measure | Units | This run | #35 (read after `4d02d0e`) |
+| --- | --- | --- | --- |
+| **Different homes (primary)** | 5 homes, 9 recordings, 40 clips | **0.98476** (0.93822 to 1.000), p = 0.00005 | 0.98476 (0.93823 to 1.000), p = 0.00005 |
+| Null mean | 20,000 shuffles | 0.49911 | 0.49911 |
+| Same home, other recording | 2 homes | 0.8625, p = 0.00125 | 0.8625, p = 0.00125 |
+| Margin 0.25 s, different homes | 5 homes, 11 recordings, 52 clips | 0.9837 (0.9262 to 1.000), p = 0.00005 | 0.9837 (0.9262 to 1.000), p = 0.00005 |
+| Margin 0.25 s, same home | 3 homes | 0.8608, p = 0.00065 | 0.8608, p = 0.00065 |
+| Handle minus gap level | 5 homes | +0.446 dB (−0.022 to +0.915) | +0.447 dB (−0.023 to +0.917) |
+| Handle copy check, all located | 298 handles | 287 inside, 163 above r = 0.999 | 287, 163 |
+| Handle copy check, scored clips | 80 handles | 79 inside, 46 above r = 0.999 | 79, 46 |
+
+- Per home, against other homes: 1.000, 0.986, 0.977, 0.972 and 0.989 (homes 1 to 5 here, by
+  sorted private code). Within a home: 1.000 and 0.725. Each matches one of #35's homes to five
+  decimals, with the same recordings, clips and pieces (#35 numbers homes by amount of data).
+- p = 0.00005 is 1/20,001, the smallest value 20,000 shuffles can give.
+
+**Checks named in this plan (cannot change the verdict)**
+
+| Check | Different homes | Same home |
+| --- | --- | --- |
+| 7. Without level (both coefficient-0 values dropped, 24 values) | 0.963 (0.860 to 1.000), p = 0.00005 | 0.8625, p = 0.0013 |
+| 8a. Power spectrum divided by 256 | 0.987 (0.947 to 1.000), p = 0.00005 | 0.856, p = 0.0014 |
+| 8b. Loud frames on the int16 scale | 0.98476 (0.93822 to 1.000), p = 0.00005; same 57 pieces | 0.8625, p = 0.00125 |
+
+Level is not needed for the match. The two choices #35's text left open do not move the verdict.
+
+**Self-check (same agent, not independent).** A second scoring run gave a byte-identical JSON. A
+brute-force recount of the primary accuracy, with explicit loops and direct dot products instead of
+the harness's matrix shortcut, gave 0.9847633744855967, equal to the harness.
+
+### Comparison with #35's code, read after `4d02d0e` (exploratory)
+
+After the output was committed, `experiments/c01_handles_gap.py` and the functions it imports from
+`c01_handle_control.py` and `cat_call_order.py` were read and compared with the new code.
+
+- **Same choices** on every point the text left open that matters here: Pearson location by FFT
+  sums, frames from 80f with no padding, |rfft(·, 256)|² with no rescaling, unnormalised HTK-mel
+  weights at bin frequencies, the orthonormal DCT, population SD, scaling on the handles, the
+  jackknife and the ≥ observed − 1e-12 rule.
+- **Different choices, no effect on counts or accuracies:** #35 computes frame power and level on
+  the int16 scale, this run on dBFS with a 1e-9 floor (check 8b shows identical pieces); #35
+  excludes frames strictly closer than the margin, this run at or below it.
+- **The one numerical difference:** the level differs by 0.001 dB, because this run adds the 1e-9
+  floor on the dBFS scale, where it is not negligible for the quietest handles. With the floor
+  removed, the same code gives +0.44716 dB, #35's value.
+- **Same permutation draws.** Both call `rng.permutation(R)` 20,000 times from
+  `default_rng(20261221)`, so the null means agree to five decimals. The p-values are therefore the
+  same draws, not a second sample; both sit at the floor of 1/20,001.
+- **Not in this plan:** #35 also gave an interval for the same-home stratum at 0.25 s (0.445 to
+  1.000) and a level at 0.25 s. #35's "without level" drops only the coefficient-0 mean (0.962,
+  0.860 to 1.000); this run drops its SD too (0.963).
+
+### Exploratory, decided after scoring
+
+- **Can #35's next test run?** It asks whether handles pick their own recording over another
+  recording of the same cat in the same situation. Of the 36 pairs of eligible recordings, 1
+  shares cat and situation (3 share the cat). At the 0.25 s margin, 4 of 55 pairs do. Across all
+  30 recordings, 29 of 435 pairs do, but most recordings have fewer than 3 gap pieces. Counts
+  only; no score was computed. `--exploratory` prints these counts and the level without the
+  floor. It was added after scoring; the scoring output stayed byte-identical.
+
+### Controls and remaining confounds
+
+- **Undocumented code choices (this run's rival): rejected.** New code from the text alone gives
+  the same counts and the same accuracies to five decimals. Check 8 shows the two open choices do
+  not matter here.
+- **A bug in #35's code that inflates the match: not found.** The brute-force recount agrees.
+- **Recorder gain only: rejected again.** 0.963 without level.
+- **The cat's own sounds near calls (#35's rival 3): not addressed.** This run uses the same rule
+  and data, so it inherits that confound unchanged.
+- **Shared author.** Both codes were written by Claude Opus 5.5 agents reading text by the same
+  project. The very close match shows that the text fixes the computation. It does not show that
+  the design is right.
+
+## Conclusion
+
+#35's background match does not rest on one code path. New code written from #35's frozen plan
+text, without its code, gives the same verdict and the same numbers: in 5 CatMeows homes, a clip's
+0.4 s handles match the quiet gaps of their own uncut recording over another home's in 98.5% of
+swaps (93.8% to 100%). This is a reproduction on the same data, not a replication on new homes. It
+does not explain why the same handles failed to see the isolation room within a cat in
+[#32](https://github.com/lazarevtill/pets2human/pull/32); the two tests use different references
+and contrasts. Nothing here says what a meow means.
+
+**Evidence strength:** strong for the narrow claim that the verdict is computed as the text says;
+unchanged (5 homes, one dataset, mostly isolation) for the claim about background itself.
+
+## Limits
+
+- Same data as #35 and T-8. 5 homes, 9 recordings, 40 clips. No fresh-data replication.
+- The analyst knew the headline. Both implementations come from the same model family, and the
+  plan texts were very detailed, so this tests the code, not independent judgement.
+- The permutation draws are the same as #35's, by design of the shared seed and call.
+- The gap rule excludes located clips and loud frames only; quiet calls or movement may remain.
+
+## One next discriminating test
+
+#35's own next test, made runnable: at the 0.25 s margin, 4 pairs of eligible recordings share
+cat and situation. Freeze a plan that scores, for those pairs only, whether a clip's handles pick
+their own recording over the other recording of the same cat in the same situation. If they do,
+the handle background is specific to the recording, not to the room or cat. With 4 pairs, the
+plan must state in advance what result would count as uninformative.
+
+## Reproduce
+
+Download `dataset.zip` and `extras.zip` from [Zenodo record 4008297](https://doi.org/10.5281/zenodo.4008297)
+under its terms. No extraction is needed; the harness reads the archives and checks both MD5
+values. From the repository root, with Python 3.13, numpy 2.4.6, scipy 1.17.1 and soundfile 0.14.0:
+
+```sh
+python -m unittest tests.test_c01_handles_gap_reimpl
+OMP_NUM_THREADS=2 python -I experiments/c01_handles_gap_reimpl.py DATASET_ZIP EXTRAS_ZIP --audit
+OMP_NUM_THREADS=2 python -I experiments/c01_handles_gap_reimpl.py DATASET_ZIP EXTRAS_ZIP research/runs/2026-12-23-c01-handles-gap-reimpl.json
+shasum -a 256 research/runs/2026-12-23-c01-handles-gap-reimpl.json   # 5139880c…
+OMP_NUM_THREADS=2 python -I experiments/c01_handles_gap_reimpl.py DATASET_ZIP EXTRAS_ZIP --exploratory
+```
+
+The scoring run takes about 50 s on one core. In this loop the archives were the read-only cache
+copies `work/cache/S03/dataset.zip` and `work/cache/S03/extras.zip`.
+
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: C01; parent
   [PR #35](https://github.com/lazarevtill/pets2human/pull/35) (plan commit `4821f57`), grandparent
   [PR #1](https://github.com/lazarevtill/pets2human/pull/1); location text from
-  [PR #8](https://github.com/lazarevtill/pets2human/pull/8). This plan commit and the PR are added
-  after push.
+  [PR #8](https://github.com/lazarevtill/pets2human/pull/8). Plan commit `55bdeeb`; harness
+  `e4e1b53`; output `4d02d0e`; [PR #94](https://github.com/lazarevtill/pets2human/pull/94).
 - Track owner / data steward / analyst / checker: @lazarevtill accountable; Claude Code (Opus 5.5)
-  as track owner, data steward, analyst and first self-check, one agent; an independent checker
-  agent replays afterwards.
-- Output from each role and unresolved responsibility: steward, digests, terms and counts;
-  analyst, harness, test and output after this commit; checker pending.
-- Independent replay or self-check; separate fresh-data replication if any: this run is itself an
-  independent reimplementation of #35's code path, on the same data. No fresh data.
-- Links to contribution log, source-use row and proposed discovery impact: added with the results.
+  as track owner, data steward, analyst and first self-check, one agent in all four roles. An
+  independent checker agent replays the PR afterwards.
+- Output from each role and unresolved responsibility: steward, archive digests, terms basis and
+  the counts-only audit; analyst, harness, synthetic test, one scoring run and the comparison with
+  #35; self-check, a byte-identical replay and a brute-force recount. The independent check is
+  pending.
+- Independent replay or self-check; separate fresh-data replication if any: this run is an
+  independent reimplementation of #35's code path on the same data, plus a self-check by the same
+  agent. No fresh data.
+- Links to contribution log, source-use row and proposed discovery impact: [LOG.md](../../LOG.md),
+  [SOURCES.md](../../SOURCES.md#use-log), [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md). The
+  README sentence on how #35 was checked is updated.
