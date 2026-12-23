@@ -1,7 +1,7 @@
 # Run: does an off-the-shelf sound tagger find and name dog barks and growls on recorders it was not trained on?
 
-- Status: **supported within scope** under the frozen rule: balanced accuracy 0.911 (0.833 to 0.974) for bark against growl, from 180 uploaders of barks
-  and 26 of growls. An [independent check](#independent-check) reached the same verdict; its other resamplers gave 0.892 to 0.911. The plan below is as frozen in `230fab8`; [results](#results-2026-12-23)
+- Status: **on hold for source review**. The [retrospective CC0 and CC BY comparison](#retrospective-cc0-and-cc-by-comparison)
+  covers 259 clips. The [original results](#results-2026-12-23) remain historical. The plan below is preserved.
 - Species and scope: dogs; sound clips that people uploaded to Freesound. Names of sounds only, nothing about why a dog calls
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.6) wrote this plan.
   A second Claude agent will be data steward and analyst, a third the checker
@@ -151,6 +151,9 @@ controls 2 and 3. No extra score is computed for it.
 
 ## Results (2026-12-23)
 
+**Historical full sample.** The original naming result and all detection controls below include uses under review.
+The open questions concern NC and Sampling+ terms for the reported use. The numerical verdict records the original decision only.
+
 Scored once, on commit `8298df8`. All 1,471 clips decoded. Numbers: [aggregate JSON](2026-12-23-yamnet-dog-calls-fsd50k.json).
 Brackets are 95% intervals from resampling uploaders.
 
@@ -266,6 +269,54 @@ Leaving out any one growl uploader gives 0.908 to 0.928. Counting only the class
 **Sensitivity to licence exclusions.** Without the Sampling+ clips the result is 0.908 (0.832 to 0.973). Without Sampling+ and NC clips it is 0.960 (0.901 to 0.994), with
 20 growl uploaders, the plan's minimum. The verdict is the same.
 
+### Retrospective CC0 and CC BY comparison
+
+The [independent checker’s reported sensitivity](https://github.com/lazarevtill/pets2human/pull/112#issuecomment-8007521436)
+gave **0.960 balanced accuracy (95% interval 0.901 to 0.994)** after excluding BY-NC and Sampling+.
+The frozen rule stops below 20 growl uploaders. This subset has exactly 20. The reported lower
+bound exceeds 0.75, but the exclusion was retrospective and does not replace the frozen primary.
+No subset detection rates or per-call recall follow from this number.
+
+| Original draw after exclusions | CC0 1.0 | CC BY 3.0 | Clips | Uploaders |
+| --- | ---: | ---: | ---: | ---: |
+| Bark | 119 | 103 | 222 | 142 |
+| Growl | 19 | 18 | 37 | 20 |
+| Both labels combined | 138 | 121 | 259 | 160 distinct |
+
+Two uploaders contribute to both rows. The maintainer reproduced these counts from the
+[FSD50K 1.0 release](https://zenodo.org/records/4060432) by Eduardo Fonseca, Xavier Favory,
+Jordi Pons, Frederic Font and Xavier Serra. The labels and metadata are credited under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The Freesound creators' item-level
+credits remain in the contributor's private list. The count check only groups the release
+metadata and sums counts. It uses no recordings or per-clip scores.
+
+To reproduce the counts, replace `FSD_DIR` with the parent directory of `FSD50K.ground_truth`
+and `FSD50K.metadata`. The release ZIP MD5 values are `ca27382c195e37d2269c4c866dd73485`
+and `b9ea0c829a411c1d42adb9da539ed237`, respectively. Use the harness at `0a42d81` with
+NumPy 2.4.6. Rebuild the original draw first, keeping at most ten clips per uploader per
+label with seed 20261223. Drop the excluded licences without drawing replacements.
+
+```python
+from experiments import yamnet_dog_calls as y
+
+clips = y.load_clips("FSD_DIR")
+who = {i: c["who"] for i, c in clips.items()}
+kept = {}
+for label in ("bark", "growl"):
+    pool = [i for i, c in clips.items() if label in y.group_of(c)]
+    original = y.draw(pool, who, y.CAP)
+    kept[label] = [i for i in original if y.LICENCES[clips[i]["licence"]] in {"CC0 1.0", "CC BY 3.0"}]
+    print(label, len(kept[label]), len({who[i] for i in kept[label]}))
+print("distinct uploaders", len({who[i] for ids in kept.values() for i in ids}))
+```
+
+The comparison uses the original bark versus growl decision, including its bark tie rule.
+Average correctness within each uploader and label, then average over uploaders for each
+label and take the mean of those two rates. Under the plan, the percentile interval resamples
+uploaders together across labels for 10,000 draws. The published aggregate JSON cannot
+reconstruct the subset score or interval. The maintainer verified the denominators only.
+The checker's exact subset code and item-level correspondence have not been independently verified.
+
 ## Limits
 
 - **Easy cases.** Clips labelled with both a bark and a growl (29) were left out by the plan. A sound that changes from one to the other was not tested on purpose.
@@ -292,12 +343,13 @@ the scores, counted per dog. If the interval falls below 0.75 there, clean clips
 
 FSD50K: Eduardo Fonseca, Xavier Favory, Jordi Pons, Frederic Font and Xavier Serra, [dataset](https://doi.org/10.5281/zenodo.4060432), CC BY 4.0, and the Freesound uploaders, each under
 their own licence. They are not named here, because that would identify the clips. A private list holds creator, title, licence and page of every clip.
-CC BY-NC 3.0 and CC Sampling+ 1.0 clips were copied and analysed locally for a non-commercial purpose. Sampling+ 1.0 allows non-commercial
-copying. No clip or adaptation is distributed. YAMNet: Google, Apache 2.0. No endorsement is implied. Changes: sound resampled to
+The contributors report local noncommercial analysis of CC BY-NC 3.0 and CC Sampling+ 1.0 clips. The scope of that use remains under review.
+No clip or adaptation is distributed. YAMNet: Google, Apache 2.0. No endorsement is implied. Changes: sound resampled to
 16 kHz and reduced to class scores, then to totals.
 
 ```
 python -m unittest tests.test_yamnet_dog_calls -v
+# Historical full-sample commands. Do not run while rights are unresolved.
 python -m experiments.yamnet_dog_calls fetch FSD_DIR PRIVATE_DIR OUT_JSON
 python -m experiments.yamnet_dog_calls listen YAMNET_DIR PRIVATE_DIR
 python -m experiments.yamnet_dog_calls score PRIVATE_DIR OUT_JSON
