@@ -1,8 +1,10 @@
 # Run: T-9 · does new code, written from #29's frozen plan alone, reproduce the eight-cat other-homes meow match?
 
 - Status: **reproduced** under the frozen rule (#29's counts, numbers and verdict "supported within
-  scope"). Two of the three named feature checks give "cat plus home" instead. The plan below was
-  frozen at `07fab38` before any code or score; results start at [Results](#results--2026-12-23).
+  scope"). Both edge-summary checks (S1, S3) give "cat plus home" instead, by small margins; the
+  edges never beat chance. The plan below was frozen at `07fab38` before any code or score; results
+  start at [Results](#results--2026-12-23). Wording fixed after the independent check, numbers
+  unchanged (see [Changes after independent check](#changes-after-independent-check-2026-12-23)).
 - Species and scope: cats; CatMeows 1.0.2 only; the 8 cats outside the ten-cat home that #29
   scored. An independent reimplementation of [PR #29](https://github.com/lazarevtill/pets2human/pull/29)
   on the same data, not new data.
@@ -319,7 +321,9 @@ Handles p = 0.77: the handles did not identify cat and home here.
 The meow arm does not move. The handles arm does: joining the two edges, or raising the floor of
 ln(band + 1) relative to the spectrum, moves handles toward 0.5 and Δ's lower end below 0. The
 handles sit near the recorder's codec floor (C01), so the +1 in ln(band + 1) decides how much of
-their quiet bands the features keep.
+their quiet bands the features keep. In every check the handles stay at chance (p 0.53 to 0.77),
+every leave-one-cat-out Δ is 0.19 or above, and Δ's p is 0.0025 or below (values from the JSON
+above; added after the independent check).
 
 ## Exploratory, after the output was committed
 
@@ -345,20 +349,27 @@ Labelled exploratory: decided and done after seeing the results.
 
 - **Conclusion, no stronger than the evidence:** #29's text is complete enough: new code written
   from it alone gives #29's counts, numbers and verdict. The eight cats are matched across sessions
-  by their meows under every check (0.788, p 0.00005). Whether the meow beats the clip's own edges
-  is not robust. Under two of three named, defensible ways to summarise the edges, Δ's interval
-  reaches below 0 and #29's own rule gives "cat plus home". #29's choices are the more natural
-  reading of T-9's text, but nothing in the text explains them, and the verdict depends on them.
+  by their meows under every check (0.788, p 0.00005). The meow's margin over the clip's own edges
+  is narrow. The verdict holds under the most literal reading of T-9's text ("subtract each
+  segment's mean", "power spectrum of integer samples"), which is also what #29's code does. It
+  fails by small margins under the two less literal edge summaries tested: edges joined into one
+  segment (S1, Δ's lower end −0.019) and power divided by 256 (S3, −0.055). #29's rule then says
+  "cat plus home". That label comes from a wide eight-cat t interval. It is not evidence that home
+  sound identifies the cats: the edges never beat chance in any version (handles p 0.53 to 0.77),
+  every leave-one-cat-out Δ stays at 0.19 or above, and Δ's p stays at 0.0025 or below.
 - **Evidence strength:** strong for the code path (an independent rebuild matches to five
   decimals). Moderate for the fragility of the margin over background (two pre-named checks, one
   dataset, 8 cats). Nothing here bears on what a meow means.
 - **Limits:** same data and the same project's texts as #29; not a replication on new cats. The
-  analyst knew the headline. S1 to S3 are three of many possible choices; S3 is a less literal
-  reading of "power spectrum of integer samples". p-values are Monte Carlo. 8 cats, two with 5
+  analyst knew the headline. S1 to S3 are three of many possible choices; S1 is a less literal
+  reading of "subtract each segment's mean" and S3 of "power spectrum of integer samples". p-values
+  are Monte Carlo. 8 cats, two with 5
   clips; T02's handles (0.950) and T08's (0.100) pull the handles interval wide. The handles are a
   weak background control (#32), so a margin over them is weak evidence of a voice either way.
 - **Proposed discovery impact:** qualifies the README sentence on the eight other-home cats: the
-  numbers reproduce, but the margin over surrounding audio depends on how that audio is summarised.
+  numbers reproduce, but the margin over surrounding audio is narrow and fails under two less
+  literal summaries of the edges. The edges never beat chance, so this is not evidence that home
+  sound identifies the cats.
 - **One next discriminating test:** a floor sweep of the background arm, frozen in advance. On the
   same 128 matches, score the handles with ln(band + c), with c set beforehand from the metric cats'
   handle band energies (for example their 1st, 10th and 50th percentiles), and the vocal arm
@@ -391,7 +402,8 @@ scratch copy of audio is made.
   agent replays afterwards.
 - Output from each role and unresolved responsibility: steward, digests, terms and name counts;
   analyst, harness, synthetic test, scored JSON and this record; self-check, byte-identical replay
-  and the post-commit trace to #29's JSON. Independent check pending.
+  and the post-commit trace to #29's JSON. The [independent check](https://github.com/lazarevtill/pets2human/pull/96#issuecomment-7984783949) of
+  `2070075` reran everything to a byte-identical JSON and asked for five record fixes, made below.
 - Independent replay or self-check; separate fresh-data replication if any: this run is itself an
   independent reimplementation of #29's code path on the same data, by an agent that did not read
   #29's code before scoring. No fresh data.
@@ -399,3 +411,34 @@ scratch copy of audio is made.
   [LOG.md](../../LOG.md), [SOURCES.md](../../SOURCES.md#use-log),
   [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md); README sentence on the eight other-home cats
   qualified.
+
+## Changes after independent check (2026-12-23)
+
+An [independent check](https://github.com/lazarevtill/pets2human/pull/96#issuecomment-7984783949) of head `2070075` ran the harness from a fresh
+worktree and got a byte-identical JSON (SHA-256 `876703bc…7616`). It matched every count, the audit,
+all four checks, and #29's JSON to five decimals. It found no rule changed after scoring. It asked for
+five fixes. None changes a number, a verdict or the frozen plan. After the fixes the harness was
+rerun and gave the same JSON hash, and the unit test and the full suite pass.
+
+1. **LOG row.** The #96 row had 4 cells in a 6-column table. It now has the Sources cell (S03) and
+   the Next step cell. The next step moved out of the result cell.
+2. **"Two of three."** The README and the conclusion said "two of three" plausible summaries of the
+   edges or surrounding audio. Only two edge summaries were tested, S1 and S3. S2 changes the meow's
+   duration, not the edges. They now say "both other edge summaries tested". LOG, DISCOVERY_REVIEWS,
+   the Status line and the PR body say the same.
+3. **The gap in the text.** The conclusion said "nothing in the text explains them". T-9's text says
+   "subtract each segment's mean" and "power spectrum of integer samples", and both support #29's
+   choices. The record admitted the less literal reading only for S3. The conclusion and limits now
+   say: the verdict holds under the most literal reading and fails by small margins (−0.019 and
+   −0.055) under two less literal ones.
+4. **What "cat plus home" means here.** In every version the edges never beat chance (handles p 0.53
+   to 0.77), every leave-one-cat-out Δ stays at 0.19 or above, and Δ's p stays at 0.0025 or below.
+   So "cat plus home" is the rule's label for a wide eight-cat t interval. It is not evidence that
+   home sound identifies the cats. The Results, the conclusion, the README, LOG and DISCOVERY_REVIEWS
+   now say so. These values were read from the committed JSON. Nothing new was computed.
+5. **Ready while the check was pending.** The PR was marked ready while this record said
+   "independent check pending". The handoff now cites the check.
+
+The checker also tested a rival, exploratory and not rerun here: without ln(duration), vocal is
+0.785 (0.499 to 1.000) and Δ 0.341 (0.006 to 0.677); duration alone gives 0.537, p 0.30. So clip
+length does not carry the vocal match.
