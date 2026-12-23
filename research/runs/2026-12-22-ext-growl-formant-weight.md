@@ -1,14 +1,15 @@
 # Run: T-6 · does growl formant spacing predict an unheard dog's body weight?
 
 - Status: **supported within scope** (a positive control; the answer was partly foreseeable).
-  Plan frozen in `f2f7919`; harness committed in `4762a04` before scoring; reserved dogs scored
-  once. Independently replayed and refitted. **Process gap:** the fit ran before the owner had
+  The plan was frozen in `f2f7919`. The analyst committed the harness locally in `4762a04`
+  before scoring and pushed it with the result in `34c55c4`. The reserved dogs were scored
+  once. A separate agent replayed the analysis and refitted the models. **Process gap:** the fit ran before the owner had
   approved it; approval came afterwards, see [Training guard](#training-guard).
 - Species and scope: dogs. One published table of 215 growls from 56 dogs, recorded in one lab
   setup (a threatening stranger approaches). Reanalysis of measured values; no audio.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code
-  (Opus 5.5) acts as track owner's agent, data steward, analyst and first checker. An independent
-  checker agent reviews the PR afterwards.
+  (Opus 5.5) acts as track owner's agent, data steward, analyst and first checker. A separate
+  agent reviewed the PR after seeing the results.
 - Repository commit, runtime version, date, command: branch `ext-growl-formant-weight` from
   `49cad9a`; Python 3.13, numpy 2.4.6, scipy 1.17.1; 2026-12-22.
   `python -m experiments.ext_growl_weight WORKBOOK --out RESULT.json`
@@ -309,9 +310,10 @@ single-feature models with its own refit; that is the same data, not new dogs.
 - Pitch did as well as dF. This sample cannot say which cue is better.
 - Weight is metadata about the caller. Nothing here concerns situation, intent or meaning.
 
-**What it means for T-6.** Size is audible in growls of dogs the model never heard, through both
-formant spacing and pitch. So a breed signal on unheard dogs can carry size. T-6's size rival stays
-open; a size-matched breed test is still needed.
+**What it means for T-6.** In this sample, measured growl formant spacing and pitch each
+predicted body weight for dogs left out of fitting. This analysis did not test what listeners
+can hear. Whether size contributes to breed classification from barks remains open. A
+size-matched breed comparison could test that possibility.
 
 **What it means for the translator goal.** Growl pitch and formants shift with the caller's size.
 A translator that reads situation from these features must first allow for size.
@@ -320,7 +322,8 @@ A translator that reads situation from these features must first allow for size.
 
 Rerun the frozen dF arm with whole breeds held out instead of single dogs. The breed would have to
 come from a new plan that reads only a breed column (if another sheet has one) or from the authors.
-If R² stays above 0, the cue is size across breeds. If it falls to 0, breed-mates carried it.
+A positive held-out R² would support transfer to the tested breeds. A drop to zero could reflect
+breed overlap in the original split, smaller training sets or a shift in the weight distribution.
 
 ## Reproduction
 
@@ -339,8 +342,7 @@ The output should match the [result JSON](2026-12-22-ext-growl-formant-weight.js
 
 - Track T-6; parent [PR #6](https://github.com/lazarevtill/pets2human/pull/6); plan commit `f2f7919`;
   harness `4762a04`; [PR #52](https://github.com/lazarevtill/pets2human/pull/52).
-- Owner @lazarevtill. Data steward, analyst and first checker: Claude Code (Opus 5.5), so every
-  role so far is the same agent.
+- Owner @lazarevtill. Claude Code (Opus 5.5) handled data stewardship, analysis and the first check.
 - First check by the same agent: the synthetic tests show the vectorized leave-one-out equals
   explicit refits, with and without bootstrap copies, and that a planted cue is found and a null
   one is not. The workbook matched every printed summary.
