@@ -5,12 +5,14 @@
   duration-matched triplets of sounds at least 0.3 s long, the vocal window matched the reviewer's
   type across dogs in 0.559 of triplets (0.544 to 0.580, chance 0.5), against 0.500 for the
   background just before (difference 0.059, 0.041 to 0.079). The interval excludes chance but includes the
-  0.55 falsifier bar. An independent agent reproduced the same result on the same dogs.
+  0.55 falsifier bar, so the effect is above chance but small. An independent agent reproduced the
+  same result on the same dogs ([check](https://github.com/lazarevtill/pets2human/pull/105#issuecomment-8004896971)). See
+  [Changes after independent check](#changes-after-independent-check-2026-12-23).
 - Species and scope: dogs; S02 Dog play pant only; the reviewer's sound-type labels for play
   sounds during dog–human social play in one laboratory. No trained or tuned model.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code
   (Opus 5.5) acts as track owner, data steward, analyst and first self-checker, in sequence
-  (roles overlap). A separate agent completed the replay on 2026-12-23.
+  (roles overlap). A separate agent completed the replay on 2026-12-23 ([check](https://github.com/lazarevtill/pets2human/pull/105#issuecomment-8004896971)).
 - Repository commit, runtime version, date, command: branch `loop-t39-type-triplets-long-sounds`
   from `781ac5b`; Python 3.13.13, numpy 2.4.6, scipy 1.17.1 (shared environment; scikit-learn
   1.10.0 is imported by the reused #39 module but nothing is fitted); 2026-12-23. Command:
@@ -243,9 +245,11 @@ plan's forecast, "carried mostly by Growl against Pant", holds only for Pant anc
 | 7. Positive and negative from one session | 1,012,294 | 0.559 (0.538 to 0.580) | 0.501 | – | 0.058 (0.036 to 0.078) |
 | 8. Anchor and pair dog on different dates | 1,454,455 | 0.556 (0.537 to 0.578) | 0.502 | – | 0.054 (0.030 to 0.071) |
 
-- Without matching (check 2), duration alone scores about as well as the spectral window:
+- Without matching (check 2), duration alone scores about as well as the vocal window:
   V − D is 0.009 (−0.029 to 0.035). On long sounds, the reviewer's type is carried about equally
-  by the window's spectrum and by the sound's length, in this distance measure.
+  by the window's 26-number summary and by the sound's length, in this distance measure. Most of
+  that summary's match comes from overall level (exploratory, see
+  [Changes after independent check](#changes-after-independent-check-2026-12-23)).
 - Short sounds do not carry more type than long ones (check 4): 0.539 on short against 0.559 on
   long, and the short-only V − B interval reaches below 0. So the match does not need short
   sounds or what follows them. In the short-only set, 96 of 2,000 draws left out a type pair; in
@@ -313,6 +317,14 @@ than this measure does, as #39's 0.46 macro-F1 suggests; a small triplet score d
 a model could learn. Triplets share events, so only the date bootstrap measures precision. Two
 microphone types. No duplicate-audio search was run, as in #39. The analyst knew #39's headline
 numbers. The independent replay used the same dogs.
+Overall level carries most of the match (exploratory, after that check). Level also depends on the
+dog's distance to the microphone and on gain, which can change between play acts even within one
+session. All 30 session files enter this analysis, including the sessions of the three dogs whose
+collar and session files hold the same recording in the draft audit
+[#111](https://github.com/lazarevtill/pets2human/pull/111). Which of those files is wrong is open
+there. If those session files are collar recordings, this analysis mixes three microphone types,
+not two. With any three of the 17 dogs left out, the frozen rule still gave "supported within
+scope" in 675 of 680 sets and "inconclusive" in 5 (exploratory, after the check).
 
 **One next discriminating test.** On the same frozen long, duration-matched triplets, divide each
 candidate's distance by its mean distance to all eligible events of other dogs (a fixed hubness
@@ -327,9 +339,12 @@ they stay below, Growl windows are dog-specific rather than a shared type.
 python -m unittest tests.test_t39_type_triplets
 python -I experiments/t39_type_triplets.py DATA_DIR > out.json   # about 2 to 12 minutes
 python -I experiments/t39_type_triplets_check.py DATA_DIR         # self-check
+python -I experiments/t39_type_triplets_explore.py DATA_DIR > explore.json   # exploratory, after the check
 ```
 
 The committed JSON has SHA-256 `35bb92920a9a601975126e8848a7093cddddf37fb4f275706837ff43371e0e2b`.
+The [exploratory output](2026-12-23-t39-type-triplets-long-sounds-explore.json) has SHA-256
+`7107a14b9a3f74a1d6750a5e587954edef88501cec78a16cfc3ae906019b2cad`.
 
 ### Sources and permission
 
@@ -346,7 +361,79 @@ symbolic links. Actions: audio read locally, resampled, cut into #39's 0.3 s win
 26 numbers each and compared by distance; no fitting, no listening, no video, no raw recordings
 (`02`). Published: aggregate counts, match rates and intervals, dogs numbered by event count, and
 original code. Not published: audio, features, distances, per-event rows, file names, dog codes,
-names and dates. No external input beyond S02. No new source ID; S400 to S402 unused.
+names and dates. No external input beyond S02. No new source ID; S400 to S402 unused. After the
+independent check, the exploratory script read the same files in the same way.
+
+## Changes after independent check (2026-12-23)
+
+A separate Claude agent checked head `8abbb03` ([check](https://github.com/lazarevtill/pets2human/pull/105#issuecomment-8004896971)). Decision: pass. It reran the
+command on the same S02 files and got the same output bytes. Its own loop, sharing no code with
+the harness or the self-check, gave the same point values. It found the plan, harness and results
+commits in order and the scored sets equal to the counts frozen in the plan. It asked for four wording fixes and suggested one exploratory line. The maintainer
+asked, [on the PR](https://github.com/lazarevtill/pets2human/pull/105#issuecomment-8004815108),
+whether the session files flagged by the draft S02 audit #111 enter this analysis. Separately,
+the maintainer reworded the duration controls (`978f471`): matched and unmatched
+duration results are now reported apart. After the check, the maintainer also added the section
+[Independent replay and microphone provenance](#independent-replay-and-microphone-provenance) and
+reworded the status line, the LOG row and the DISCOVERY_REVIEWS row (`8a8d2e4`). This section adds
+what the analyst changed after that. The frozen plan, the harness, the scored output and the
+verdict are unchanged.
+
+**Wording fixed**
+
+- Status line: "so the effect is real but small" is gone. The maintainer's wording (`8a8d2e4`)
+  says the interval excludes chance but includes the 0.55 bar; the analyst added "so the effect
+  is above chance but small". A lower end below the bar shows the effect is small, not that it
+  is real.
+- LOG row: "Every planned subset kept V − B above 0" now says, in the maintainer's wording, that
+  V − B was 0.054 to 0.061 in the four subsets of the primary set and that the short-only
+  interval included zero (−0.012). The unmatched long value is 0.064.
+- "No independent replay yet" in this record, the LOG row and the DISCOVERY_REVIEWS row now cites
+  the check (maintainer, `8a8d2e4`); the analyst added the link in the status line, the roles and
+  the handoffs, and replaced the same words in the PR body. The check replayed the result on the
+  same data, not on new dogs.
+- Results: "the window's spectrum" now reads "the window's 26-number summary", with a pointer to
+  the level result below.
+
+**Rerun.** At `978f471`, `python -I experiments/t39_type_triplets.py DATA_DIR` gave the same bytes
+as the committed output (SHA-256 `35bb9292…0e2b`). The full unit test suite was rerun; see the PR.
+
+**Exploratory, decided after the check.** Both use the frozen primary triplets and the frozen date
+draws, with [`experiments/t39_type_triplets_explore.py`](../../experiments/t39_type_triplets_explore.py)
+([output](2026-12-23-t39-type-triplets-long-sounds-explore.json)). Nothing is fitted. Its full
+26-number arm gives the scored values again (V 0.559, 0.544 to 0.580).
+
+1. *Level.* The checker's rival 2, reported in the maintainer's section above, recomputed with
+   this script. It gives the checker's numbers.
+
+   | Vocal arm, against the full background B | V | 95% date interval | V − B (95% interval) |
+   | --- | --- | --- | --- |
+   | All 26 numbers (scored) | 0.559 | 0.544 to 0.580 | 0.059 (0.041 to 0.079) |
+   | Level only: mean and SD of c0, the overall log mel level | 0.583 | 0.567 to 0.621 | 0.083 (0.069 to 0.118) |
+   | The other 24 numbers, without level | 0.549 | 0.533 to 0.569 | 0.049 (0.029 to 0.068) |
+
+   Level alone matches the type better than the full summary. Spectral shape without level still
+   carries a smaller match. So "the window's spectrum" overstates what carries the match: overall
+   level carries the largest part. Level depends on the sound, but also on the dog's distance to the
+   microphone and on gain. Distance can differ between play acts, even within one session. This
+   analysis cannot separate the two. The checker found the level match more even across type pairs
+   (Growl>Pant 0.58).
+2. *Any three dogs left out.* The draft audit [#111](https://github.com/lazarevtill/pets2human/pull/111)
+   reports that for three of the 17 dogs the collar file and a session file hold the same
+   recording, wholly or in part. It has not yet found which file is wrong, and it does not name the
+   dogs in public. This analysis reads all 30 session files, so those dogs' sessions enter it, as
+   anchors and as pair dogs. If those session files are collar recordings, their windows come from
+   a microphone on the dog, which changes level most of all. Without the list, every set of three
+   of the 17 dogs was left out in turn (680 sets), dropping each triplet whose anchor or pair dog is
+   in the set. z-scores stay those over all events. V's point value stayed between 0.547 and 0.574.
+   The frozen rule gave "supported within scope" for 675 sets and "inconclusive" for 5. No set gave
+   "contradicted". The lowest lower ends over all sets were 0.484 for V and −0.012 for V − B. So
+   whichever three dogs #111 flags, the point estimate stays above chance, but in a few sets the
+   interval no longer excludes it. When #111 names the dogs, the matching set can be read off with
+   this script.
+
+**Verdict after the check.** Unchanged: supported within scope, small. The limits now say that
+level carries most of the match and that the microphone question from #111 is open.
 
 ## Handoffs and track record
 
@@ -355,14 +442,18 @@ names and dates. No external input beyond S02. No new source ID; S400 to S402 un
   [PR #105](https://github.com/lazarevtill/pets2human/pull/105)
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill as
   owner, data steward, analyst and first self-checker (roles overlap). A separate agent checked the original
-  scored revision in the linked replay.
+  scored revision in the linked replay ([check](https://github.com/lazarevtill/pets2human/pull/105#issuecomment-8004896971), pass).
 - Output from each role and unresolved responsibility: the steward checked terms, digests and
   annotation-only counts before the plan. The analyst wrote the harness and test, committed them
   before scoring, and scored once. The self-check recomputed the primary values by a second route.
-  Maintainer review and the microphone provenance check remain open.
-- A separate agent reproduced the original output and checked the point estimates. No new dogs were tested.
+  The checker replayed the PR and tested two rivals. After the check, the maintainer and the
+  analyst fixed wording, and the analyst added two exploratory checks. Maintainer review and the
+  microphone provenance check remain open.
+- Independent replay or self-check: a separate agent reproduced the original output and checked
+  the point estimates. No new dogs were tested.
 - Links to contribution log, source-use row and proposed discovery impact:
   [LOG](../../LOG.md#contributions), [SOURCES use log](../../SOURCES.md#use-log),
   [DISCOVERY_REVIEWS](../../DISCOVERY_REVIEWS.md). Qualifies the README finding "Telling dog play
   sounds apart": the type match survives full windows and matched durations, but is small, and
-  the two scores were close on unmatched long triplets, with no equivalence test
+  the two scores were close on unmatched long triplets, with no equivalence test. Exploratory,
+  after the independent check: overall level carries most of the match

@@ -1,0 +1,118 @@
+{
+ "triplets": 1518509,
+ "dogs": 17,
+ "V_full": {
+  "V": {
+   "accuracy": 0.559,
+   "ci95": [
+    0.5442,
+    0.5803
+   ]
+  },
+  "B": {
+   "accuracy": 0.5,
+   "ci95": [
+    0.4913,
+    0.5119
+   ]
+  },
+  "V_minus_B": {
+   "delta": 0.059,
+   "ci95": [
+    0.0408,
+    0.0785
+   ]
+  },
+  "verdict": "supported within scope"
+ },
+ "V_level_only": {
+  "V": {
+   "accuracy": 0.5828,
+   "ci95": [
+    0.5668,
+    0.6214
+   ]
+  },
+  "B": {
+   "accuracy": 0.5,
+   "ci95": [
+    0.4913,
+    0.5119
+   ]
+  },
+  "V_minus_B": {
+   "delta": 0.0828,
+   "ci95": [
+    0.0689,
+    0.1176
+   ]
+  },
+  "verdict": "supported within scope"
+ },
+ "V_without_level": {
+  "V": {
+   "accuracy": 0.5488,
+   "ci95": [
+    0.5333,
+    0.5692
+   ]
+  },
+  "B": {
+   "accuracy": 0.5,
+   "ci95": [
+    0.4913,
+    0.5119
+   ]
+  },
+  "V_minus_B": {
+   "delta": 0.0488,
+   "ci95": [
+    0.0285,
+    0.0683
+   ]
+  },
+  "verdict": "supported within scope"
+ },
+ "any_three_dogs_left_out": {
+  "sets": 680,
+  "verdicts": {
+   "inconclusive": 5,
+   "supported within scope": 675
+  },
+  "V_point_range": [
+   0.5469,
+   0.5736
+  ],
+  "lowest_V_lower_end": 0.4841,
+  "lowest_V_minus_B_lower_end": -0.0115,
+  "lowest_V_set": {
+   "dogs_left_out": [
+    "D01",
+    "D05",
+    "D07"
+   ],
+   "V": {
+    "accuracy": 0.5469,
+    "ci95": [
+     0.5097,
+     0.6069
+    ]
+   },
+   "B": {
+    "accuracy": 0.501,
+    "ci95": [
+     0.4652,
+     0.5282
+    ]
+   },
+   "V_minus_B": {
+    "delta": 0.0459,
+    "ci95": [
+     0.0195,
+     0.0931
+    ]
+   },
+   "verdict": "supported within scope"
+  }
+ }
+}

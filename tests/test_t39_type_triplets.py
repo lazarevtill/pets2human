@@ -66,5 +66,51 @@ class TripletTest(unittest.TestCase):
         self.assertEqual(tt.kept_types(y, dog, np.ones(10, bool)), [0])
 
 
+@unittest.skipIf(not READY, "needs numpy and scipy")
+class ExploreTest(unittest.TestCase):
+    """The exploratory per-dog tally gives the scored date values, and leaving dogs out drops their triplets."""
+
+    def setUp(self):
+        from experiments import t39_type_triplets_explore as ex
+        np = tt.np
+        self.ex, rng = ex, np.random.default_rng(3)
+        self.dog = np.repeat([0, 1, 2], 6)
+        self.y = np.tile(np.repeat([0, 1], 3), 3)
+        self.date = np.array([0, 0, 1])[self.dog]  # dogs 0 and 1 share date 0
+        x = rng.normal(size=18) + 2 * self.y
+        self.dist = np.abs(x[:, None] - x[None])
+        self.loglen = np.zeros(18)
+
+    def tallies(self, keep):
+        trips = tt.triplets(self.y, self.dog, self.loglen, keep)
+        return trips, {"V": self.ex.by_dog(self.dist, trips, self.dog, 3),
+                       "B": self.ex.by_dog(tt.np.zeros((18, 18)), trips, self.dog, 3)}
+
+    def test_dog_tally_matches_date_tally(self):
+        np = tt.np
+        dog_date = np.array([0, 0, 1])
+        trips, tallies = self.tallies(np.ones(18, bool))
+        S, W = tt.tally(self.dist, trips, self.dog, self.date, dog_date)
+        m = tt.draws(2)
+        got = self.ex.scores(tallies, np.ones(3), m[:, dog_date])
+        point, _ = tt.accuracy(S, W, np.ones((1, 2)), dog_date)
+        self.assertAlmostEqual(got["V"]["accuracy"], round(float(point[0]), 4))
+        # every draw weighs each triplet as the scored run does (draws without a date pair stay empty)
+        np.testing.assert_allclose(tt.accuracy(*tallies["V"], m[:, dog_date], np.arange(3))[0],
+                                   tt.accuracy(S, W, m, dog_date)[0], equal_nan=True)
+        self.assertEqual(got["B"]["accuracy"], 0.5)
+
+    def test_leaving_a_dog_out_drops_its_triplets(self):
+        np = tt.np
+        _, tallies = self.tallies(np.ones(18, bool))
+        got = self.ex.scores(tallies, np.array([1.0, 1.0, 0.0]), tt.draws(2)[:, [0, 0, 1]])
+        trips, alone = self.tallies(self.dog != 2)
+        S, W = alone["V"]
+        self.assertAlmostEqual(got["V"]["accuracy"], round(float(tt.accuracy(S, W, np.ones((1, 3)), np.arange(3))[0][0]), 4))
+        out = self.ex.leave_out(tallies, tt.draws(2)[:, [0, 0, 1]], 3, k=1)
+        self.assertEqual(out["sets"], 3)
+        self.assertEqual(sum(out["verdicts"].values()), 3)
+
+
 if __name__ == "__main__":
     unittest.main()
