@@ -32,5 +32,70 @@
    -1.072474
   ],
   "dogs_above_zero": 0
+ },
+ "exploratory_second_route_after_step_1": {
+  "note": "Private script: own parsing, alignment, band power by FFT and exact enumeration of date resamples. Its alignment has no 90% coverage rule, so one more dog stays.",
+  "w_db_same_three_dogs": -4.3,
+  "all_sounds": {
+   "dogs": 4,
+   "dates": 3,
+   "voiced": 132,
+   "human": 160,
+   "w_db": -4.561,
+   "ci95": [
+    -8.17,
+    -1.456
+   ]
+  },
+  "peak_below_0.9_in_video": {
+   "dogs": 4,
+   "dates": 3,
+   "w_db": -4.546,
+   "ci95": [
+    -8.16,
+    -1.446
+   ]
+  },
+  "at_least_6_db_above_background_in_both": {
+   "dogs": 4,
+   "dates": 3,
+   "w_db": -4.123,
+   "ci95": [
+    -8.389,
+    -0.066
+   ]
+  },
+  "human_sound_against_voiced_within_3_db_in_the_room": {
+   "dogs": 5,
+   "dates": 4,
+   "w_db": -3.16,
+   "ci95": [
+    -6.288,
+    -0.636
+   ]
+  },
+  "level_above_own_background_db": {
+   "voiced": {
+    "dogs": 5,
+    "room": 25.9,
+    "video": 19.1
+   },
+   "human": {
+    "dogs": 7,
+    "room": 15.3,
+    "video": 10.8
+   }
+  },
+  "gain_of_loud_half_minus_quiet_half_db": {
+   "voiced": {
+    "dogs": 4,
+    "mean": -2.9
+   },
+   "human": {
+    "dogs": 5,
+    "mean": -3.1
+   }
+  },
+  "share_of_voiced_sounds_reaching_full_scale_in_video": 0.093
  }
 }

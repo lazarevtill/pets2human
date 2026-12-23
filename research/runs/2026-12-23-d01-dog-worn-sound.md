@@ -1,6 +1,10 @@
 # Run: is a dog's panting easier to find in the recording that the composite videos carry, and is that recording worn by the dog?
 
-- Status: proposed. Plan frozen by this commit. No label has been joined to this sound
+**Short answer: we could not show that this recording was made on the dog, so the pant question stays open.** Only 3 of the 8 dogs could be used, and 6 were needed. In those
+3, human voices gained more from the room microphone to the video than the dog's voice did (W = −4.0 dB). A microphone on the dog should do the opposite. Three dogs are
+too few to say where the microphone was. As planned, the pant comparison was not run.
+
+- Status: **step 1 not passed: not shown to be worn by the dog; step 2 not computed.** Plan `29ee297`, scored once at `c38522b`. Independent check pending
 - Species and scope: dogs; S02 only; young dogs playing with their caregiver in one laboratory. Observable sounds only
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.6) wrote this plan and did the sound-only
   search below. A second Claude agent will be analyst, a third the checker
@@ -103,13 +107,86 @@ Written with the harness, before any label was joined to this sound. It changes 
 
 ## Results · 2026-12-23
 
-**Cohort.** The sound-only rule gave the plan's split: 8 dogs with their own recording (2% to 3% of pieces at one shift), 7 with the room mix (92% to 99%), 2 not aligned.
+**Cohort.** The sound-only rule gave the plan's split again: 8 dogs with their own recording (2% to 3% of pieces at one shift), 7 with the room mix (92% to 99%), 2 not aligned.
 
-**Step 1, scored once at `c38522b`: not shown to be worn by the dog.** Only 3 dogs on 3 dates could be used, and 6 and 4 were needed. One dog left because a session could not be
-placed, four had fewer than 5 of one kind of sound. In these 3 dogs, W = −4.0 dB (−9.9 to −0.1): human sounds gained more in the video than the dog's voiced sounds did. The
-plan asked for +3 dB. **Step 2 is not computed.**
+### Step 1, scored once: not shown to be worn by the dog
+
+| Measure | Result | Needed |
+| --- | ---: | ---: |
+| Dogs, dates | 3, 3 | 6, 4 |
+| Voiced dog sounds, human sounds | 126, 104 | 5 of each per dog |
+| Video minus room, dog's voiced sounds | +1.5 dB | |
+| Video minus room, human sounds | +5.5 dB | |
+| **W** | **−4.0 dB (−9.9 to −0.1)** | at least +3, lower end above 0 |
+
+- **Why so few dogs.** Four had fewer than 5 of one kind of sound. One left because its video covers only 69% of a session.
+- **All 3 dogs are below zero.** With 3 dogs on 3 dates, the interval is simply the lowest and the highest dog.
+- **The plan had a flaw.** At most 4 of the 8 dogs have 5 usable sounds of each kind, even without the coverage rule. So this step could not have passed, whatever the sound was. The label
+  counts should have been checked first.
+- **The forecast was wrong.** It said step 1 would pass clearly.
+
+**Step 2 was not computed.** Its code ran on synthetic sound only. No pant label has been joined to this sound, so a later plan can still use it.
+
+### Challenge, exploratory and after scoring
+
+A private second script measured W by another route: its own parsing, alignment and band power, and every possible resample of the dates. It gave −4.3 dB for the same 3 dogs. It has no
+coverage rule, so it also keeps the dog that left.
+
+| Which sounds | Dogs, dates | W |
+| --- | --- | ---: |
+| All | 4, 3 | −4.6 dB (−8.2 to −1.5) |
+| Without sounds close to clipping in the video | 4, 3 | −4.5 dB (−8.2 to −1.4) |
+| At least 6 dB above the background in both recordings | 4, 3 | −4.1 dB (−8.4 to −0.1) |
+| Human sounds against dog sounds equally loud in the room (±3 dB) | 5, 4 | −3.2 dB (−6.3 to −0.6) |
+
+**The dog's voice also stands out less in the video.** It is 26 dB above the background in the room and 19 dB in the video (5 dogs). Human sounds: 15 and 11 dB (7 dogs). A microphone on the
+dog should do better than the room, unless its own rubbing noise fills the gaps.
+
+### Rival explanations left
+
+| Rival | What we know |
+| --- | --- |
+| **Automatic gain or compression turned down the loudest sounds**, and the microphone is on the dog after all | Strongest rival. Within each kind, the louder half gained about 3 dB less than the quieter half. Matching on room loudness left W negative, but does not remove this, because a sound can be much louder at the dog than in the room |
+| The microphone was on or near the caregiver, or in a camera | Fits the sign. Not tested |
+| The caregiver's mouth was close to the dog's collar in play | Would shrink W, not turn it negative |
+| Chance | 3 to 5 dogs. Not excluded |
+
+### Limits
+
+- This says where the sound was *not shown* to come from. It does not say where the microphone was.
+- One laboratory, young dogs, play. Three of the 8 dogs have fewer than 5 voiced sounds. The video sound is compressed (AAC). Its pictures were not watched.
+- The exploratory numbers come from a script that is not in the repository.
+
+**One next test: arrival time.** A dog's own sound reaches a microphone on the dog first. So, against the room microphone, it should arrive earlier in the video sound than the caregiver's
+voice does. For a microphone on the caregiver, the order flips. This does not depend on loudness, automatic gain or compression, and pants could count as dog sounds, which all 8 dogs have.
+It must first be shown that the delay can be measured between these two recordings.
+
+### Reproduce
+
+From the repository root on macOS, with [#81's four inputs and environment](2026-12-23-d01-collar-fresh-dogs.md#reproduce) in `$work` and an empty private folder outside Git for the sound:
+
+```sh
+"$work/env/bin/python" -m unittest tests.test_d01_dog_worn_sound
+"$work/env/bin/python" -m experiments.d01_collar_fresh fetch "$work" "$work/m1"
+"$work/env/bin/python" -m experiments.d01_dog_worn_sound fetch "$work" "$work/m1" "$work/video"     # 3.7 GB, deleted as it goes
+"$work/env/bin/python" -m experiments.d01_dog_worn_sound eligible "$work" "$work/m1" "$work/video"
+"$work/env/bin/python" -m experiments.d01_dog_worn_sound worn "$work" "$work/m1" "$work/video"
+"$work/env/bin/python" -m experiments.d01_dog_worn_sound score "$work" "$work/m1" "$work/video"    # refuses: step 1 did not pass
+```
+
+[Aggregate output](2026-12-23-d01-dog-worn-sound.json). Python 3.13.13, NumPy 2.2.6, SciPy 1.15.3, SoundFile 0.13.1. The sound used here was taken from the videos with the same download
+and conversion before this script existed. A fresh `fetch` of one video gave an identical sound file.
+
+### Sources and permission
+
+S02: Laura V. Cuaya, Paula Pérez-Fraga, Raúl Hernández-Pérez, Louisa Pillwax, Ines Waldecker, Csenge Reisinger, Tamás Faragó, Sasha Winkler, Ludwig Huber and Claus Lamm, *Dog play pant*,
+[Zenodo 23806945](https://doi.org/10.5281/zenodo.23806945), with the [data paper](https://doi.org/10.1038/s41597-026-09095-x), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+**Used:** files 03, 04 (SecondLayer), 05 and 07, and from file 02 the 17 `M1` files and the sound of the 17 composite videos, checked by CRC-32. **Changes:** sound aligned, band-passed and
+reduced to levels and the totals above. **Published:** code and totals only. The videos are deleted. The sound is kept privately until the independent check, then deleted.
 
 ## Handoffs and track record
 
 - Track D01. Parents: [#41](https://github.com/lazarevtill/pets2human/pull/41), [#81](https://github.com/lazarevtill/pets2human/pull/81), [#111](https://github.com/lazarevtill/pets2human/pull/111)
-- Plan commit: the first commit of this branch. Log, source and discovery rows: added with the results
+- [PR #113](https://github.com/lazarevtill/pets2human/pull/113), plan `29ee297`, harness `c38522b`, step 1 result `5a288d0`
+- One Claude agent (Opus 5.6) for @lazarevtill wrote the plan and searched the sound. A second was data steward and analyst: harness, scoring, self-check. The checker's work is still open
+- Links: [log](../../LOG.md#contributions), [source use](../../SOURCES.md#use-log), [discovery review](../../DISCOVERY_REVIEWS.md): no change
