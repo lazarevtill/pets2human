@@ -285,21 +285,26 @@ upper end allows an effect larger than the published one.
 
 What this shows. The released answers reproduce the published direction and size when answers or
 listeners are the unit (0.529, against 0.534 published). That interval excludes 0.5, as does the
-listener-only one. The dogs differ much more than chance allows: the per-dog shares have a standard
-deviation of 0.155, against 0.044 expected from answer noise alone. Once dogs are resampled, the
+listener-only one. The per-dog shares have a standard
+deviation of 0.155, against 0.044 estimated under independent binomial answer noise. Once dogs are resampled, the
 interval is 3.6 times as wide and includes 0.5. Leaving out any one dog moves P only between 0.513
 and 0.542, so no single dog carries the mean; the spread among dogs does. The paper's p < 0.001
-shows that listeners answered consistently about these 23 dogs' growls. It does not show that the
+summarizes evidence for an average preference conditional on the recorded growls. It does not show that the
 preference holds for dogs' growls in general.
 
 ### Planned controls and checks
 
-1. **Positive control, dog size: passed.** Choosing the heavier dog in 3,400 two-dog answers (56
+1. **Positive control, dog size: passed.** Choosing the side designated larger in 3,400 two-dog answers (56
    dogs, 269 listeners): 0.597 (0.531 to 0.665) with the multiway dog and listener bootstrap; 0.581
-   to 0.614 at the answer level. Published: about 0.599. No draw lost all pairs. So the dog-level
+   to 0.614 at the answer level. Published: about 0.599.
+   The frozen rule used every filled `correct` value. The plan assumed unequal weights,
+   but 89 of these answers paired dogs with equal recorded weights. On the other 3,311
+   answers the designated side always matched the heavier dog. The recorded control thus
+   measures agreement with the study key across all 3,400 answers.
+   No draw lost all pairs. So the dog-level
    estimator can detect an effect of about 0.1 across 56 dogs. That does not show it has power for
    a 0.034 effect across 23 dogs (see [Limits](#limits)).
-2. **Larger-stranger growl (33 same-sex dogs, 4,015 answers):** P = 0.516 (0.465 to 0.571); exact
+2. **Larger-stranger growl (33 dogs each facing two strangers of the same sex, 4,015 answers):** P = 0.516 (0.465 to 0.571); exact
    sign-flip p = 0.53 (computed by the shared code, not planned for this control). Answer level
    0.514 (0.499 to 0.530), binomial p = 0.072. Inconclusive. Direction: the released sheet leans
    *toward* the larger stranger's growl, as the paper's text says. ESM 2 Table S10 labels OR 0.948
@@ -333,7 +338,7 @@ preference holds for dogs' growls in general.
 streaming sheet reader, takes the outcome from the authors' `g_ch` instead of the side mapping, groups
 with pandas, enumerates all 2^23 sign patterns directly, and runs separate bootstrap code with
 seed 20261224. It gives P = 0.5273, strata 0.5716 and 0.4830, answer share 0.5292, sign-flip p =
-0.4044 and heavier-dog share 0.5974, all identical. Its interval, 0.465 to 0.591, differs from the
+0.4044 and agreement with the size key 0.5974, all identical. Its interval, 0.465 to 0.591, differs from the
 planned one by under 0.003, as expected from another seed. This is a replay on the same data by the
 same agent, not an independent check and not a replication.
 
@@ -342,7 +347,7 @@ same agent, not an independent check and not a replication.
 - **Recording order across dogs.** Woman-first minus man-first dog means: 0.089, exact p = 0.18
   over all 1,352,078 splits of the 23 dogs. This fits the paper's preference for the first-recorded
   growl (Table S6), but the dogs cannot show it apart from dog differences. The equal stratum
-  weights in P remove it either way.
+  weights in P cancel an additive recording-order effect shared across dogs.
 - **Direction count (post hoc).** I looked at this after seeing 17 of 23 per-dog shares above 0.5.
   Above half: 10 of 12 woman-first dogs and 7 of 11 man-first dogs. Two-sided sign test p = 0.035.
   Median dog share 0.552 (woman-first 0.573, man-first 0.528). Most dogs lean slightly toward the
@@ -359,7 +364,7 @@ In the released S180 answers, listeners chose a dog's growl at a woman as from t
 0.529 of answers, close to the published 0.534. With the 23 dogs as units the share is 0.527, and the
 95% interval (0.463 to 0.589) includes 0.5. The woman-growl preference is not shown to hold beyond
 these 23 dogs, and it is not ruled out either. The published claim of "functionally deceptive"
-growls toward women rests on answers that are not independent across dogs. Nothing here is about a
+growls toward women draws on many answers per dog with listeners judging multiple dogs. Nothing here is about a
 dog's intent, real size or meaning; the outcome is a human size judgement.
 
 **Evidence strength:** moderate for the counting point. Dog-level uncertainty is 3.6 times the
@@ -370,16 +375,17 @@ Weak about the effect itself: inconclusive.
 
 - One study and one released subset: 2,787 of 3,041 published answers. The missing listeners are
   not identified.
-- 23 dogs. At the observed spread, "supported" needs over 100 such dogs; "contradicted" is out of
-  reach at this n.
+- 23 dogs. At the observed spread and effect, a retrospective approximation suggests over 100
+  such dogs for a 50% chance of a lower bound above half. The observed interval is too wide
+  for the equivalence band.
 - Only 8 women and 8 men served as strangers in 2016. Stranger identity was not used as a unit. A
-  stranger-level effect could pass for a sex effect, and adding strangers as a unit would only widen
-  the interval.
+  stranger-level effect could pass for a sex effect. The interval may understate uncertainty
+  when generalizing to new strangers.
 - Owner gender moderated growl acoustics in the 2016 study. It is not used here. The `data` sheet
-  has a column named `ownergender`; its values were not read, and its meaning is not documented.
-- The sign-flip test assumes each dog's share is symmetric around 0.5 under the null. A
-  recording-order effect makes it conservative. The bootstrap does not need that assumption and
-  agrees.
+  has a column named `ownergender`; its values were not analyzed, and its meaning is not documented.
+- Exact enumeration gives a calibrated sign-flip test only if the null distribution is invariant
+  to independent sign reversals by dog. Recording-order effects or shared listeners could violate
+  that assumption. The two-way bootstrap also leaves the result inconclusive.
 - The outcome is the final click (`chosen_side`). Listeners could change their answer;
   `first_chosen_side` was not used.
 - The direction-count result is post hoc.
@@ -393,7 +399,7 @@ a length cue that varies by dog, not stranger sex as such. If it does not, the s
 explanation. Freeze a Spearman rank correlation, and pitch and dF as secondary cues, before reading
 `acoust` against these shares. Test it with a Monte Carlo permutation: shuffle the shares across dogs
 within the two recording-order strata, 100,000 draws with a fixed seed, p = (1 + hits) / (1 + draws).
-Full enumeration would need 23! orderings, which is not feasible. No model is needed.
+Permuting labels within the two groups gives 12! × 11! orderings, too many to enumerate. No model is needed.
 
 ## Changes after independent check (2026-12-23)
 
@@ -414,8 +420,8 @@ results and the verdict did not change.
    helpers. A new test reverses the map and expects the run to stop, so the mapping check stays
    strict. After the fix, the test module passed under `PYTHONHASHSEED` 0 to 19 (20 of 20); the old
    fixture still fails under seed 2. The full suite passed under seeds 0 and 2: 499 tests, 1 skipped.
-2. **Next test procedure.** The next test asked for an "exact permutation over dogs". For 23 dogs
-   that means 23! orderings. It now names a fixed-seed Monte Carlo permutation with 100,000 draws.
+2. **Next test procedure.** The next test asked for an "exact permutation over dogs". Unrestricted
+   permutations would involve 23! orderings. Restricting by recording order leaves 12! × 11!. It now names a fixed-seed Monte Carlo permutation with 100,000 draws.
 3. **Wording.** Planned control 1 said "So dogs as units can still show an effect of this size. The
    method is not simply too weak." That overstated it. The control shows the estimator can detect
    about 0.1 across 56 dogs, not that it has power for 0.034 across 23 dogs. The sentence now says

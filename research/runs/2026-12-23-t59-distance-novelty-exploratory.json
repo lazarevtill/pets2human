@@ -1,0 +1,238 @@
+{
+ "label": "exploratory, decided after the scored run; no verdict changes",
+ "second_route_primary": {
+  "pooled": 0.5351,
+  "per_round": {
+   "chihuahua": 0.5033,
+   "german shepherd": 0.4858,
+   "husky": 0.6826,
+   "pitbull": 0.3323,
+   "shiba inu": 0.6526
+  }
+ },
+ "interval_and_breeds": {
+  "bootstrap_correlation_between_rounds": [
+   [
+    1.0,
+    0.008,
+    -0.209,
+    -0.237,
+    -0.199
+   ],
+   [
+    0.008,
+    1.0,
+    -0.216,
+    -0.272,
+    -0.239
+   ],
+   [
+    -0.209,
+    -0.216,
+    1.0,
+    -0.281,
+    -0.336
+   ],
+   [
+    -0.237,
+    -0.272,
+    -0.281,
+    1.0,
+    -0.327
+   ],
+   [
+    -0.199,
+    -0.239,
+    -0.336,
+    -0.327,
+    1.0
+   ]
+  ],
+  "bootstrap_sd_per_round": [
+   0.0543,
+   0.0516,
+   0.0663,
+   0.0669,
+   0.0571
+  ],
+  "bootstrap_sd_pooled": 0.0056,
+  "pooled_with_one_round_left_out": {
+   "chihuahua": 0.5415,
+   "german shepherd": 0.5478,
+   "husky": 0.4996,
+   "pitbull": 0.5857,
+   "shiba inu": 0.4993
+  }
+ },
+ "placement_of_breed_centroids": {
+  "chihuahua": {
+   "novel_to_nearest_trained_centroid": 1.442,
+   "trained_to_nearest_other_trained_centroid": 1.492,
+   "novel_centroid_to_reference_mean": 1.571,
+   "trained_centroids_to_reference_mean": 1.195
+  },
+  "german shepherd": {
+   "novel_to_nearest_trained_centroid": 0.974,
+   "trained_to_nearest_other_trained_centroid": 1.706,
+   "novel_centroid_to_reference_mean": 1.228,
+   "trained_centroids_to_reference_mean": 1.268
+  },
+  "husky": {
+   "novel_to_nearest_trained_centroid": 2.385,
+   "trained_to_nearest_other_trained_centroid": 1.284,
+   "novel_centroid_to_reference_mean": 2.434,
+   "trained_centroids_to_reference_mean": 1.001
+  },
+  "pitbull": {
+   "novel_to_nearest_trained_centroid": 0.954,
+   "trained_to_nearest_other_trained_centroid": 1.73,
+   "novel_centroid_to_reference_mean": 1.063,
+   "trained_centroids_to_reference_mean": 1.292
+  },
+  "shiba inu": {
+   "novel_to_nearest_trained_centroid": 1.603,
+   "trained_to_nearest_other_trained_centroid": 1.491,
+   "novel_centroid_to_reference_mean": 1.523,
+   "trained_centroids_to_reference_mean": 1.23
+  }
+ },
+ "without_log_duration": {
+  "primary": {
+   "auroc": 0.5324,
+   "ci95": [
+    0.5229,
+    0.5434
+   ]
+  },
+  "pseudo_novel_control": {
+   "auroc": 0.5231,
+   "ci95": [
+    0.4612,
+    0.5844
+   ]
+  },
+  "per_round": {
+   "chihuahua": 0.5005,
+   "german shepherd": 0.4865,
+   "husky": 0.6842,
+   "pitbull": 0.3291,
+   "shiba inu": 0.6441
+  }
+ },
+ "dog_profile_distance": {
+  "primary": {
+   "auroc": 0.5562,
+   "ci95": [
+    0.5348,
+    0.581
+   ]
+  },
+  "pseudo_novel_control": {
+   "auroc": 0.502,
+   "ci95": [
+    0.4397,
+    0.564
+   ]
+  },
+  "per_round": {
+   "chihuahua": 0.6307,
+   "german shepherd": 0.4527,
+   "husky": 0.6658,
+   "pitbull": 0.4883,
+   "shiba inu": 0.561
+  }
+ },
+ "after_independent_check": {
+  "label": "exploratory, decided after the independent check; no verdict changes",
+  "breed_kept_in_reference": {
+   "pooled": {
+    "breed_kept_auroc": 0.5006,
+    "breed_kept_ci95": [
+     0.4979,
+     0.5032
+    ],
+    "left_out_auroc": 0.5351,
+    "left_out_minus_kept": 0.0345,
+    "left_out_minus_kept_ci95": [
+     0.0237,
+     0.0471
+    ]
+   },
+   "per_round": {
+    "chihuahua": {
+     "breed_kept_auroc": 0.4552,
+     "breed_kept_ci95": [
+      0.3439,
+      0.5689
+     ],
+     "left_out_auroc": 0.5033,
+     "left_out_minus_kept": 0.0481,
+     "left_out_minus_kept_ci95": [
+      0.0208,
+      0.0783
+     ]
+    },
+    "german shepherd": {
+     "breed_kept_auroc": 0.4458,
+     "breed_kept_ci95": [
+      0.3442,
+      0.5469
+     ],
+     "left_out_auroc": 0.4858,
+     "left_out_minus_kept": 0.04,
+     "left_out_minus_kept_ci95": [
+      0.0254,
+      0.0577
+     ]
+    },
+    "husky": {
+     "breed_kept_auroc": 0.625,
+     "breed_kept_ci95": [
+      0.4881,
+      0.7553
+     ],
+     "left_out_auroc": 0.6826,
+     "left_out_minus_kept": 0.0576,
+     "left_out_minus_kept_ci95": [
+      0.029,
+      0.0907
+     ]
+    },
+    "pitbull": {
+     "breed_kept_auroc": 0.3251,
+     "breed_kept_ci95": [
+      0.2,
+      0.4622
+     ],
+     "left_out_auroc": 0.3323,
+     "left_out_minus_kept": 0.0071,
+     "left_out_minus_kept_ci95": [
+      -0.0004,
+      0.0166
+     ]
+    },
+    "shiba inu": {
+     "breed_kept_auroc": 0.6285,
+     "breed_kept_ci95": [
+      0.5127,
+      0.7396
+     ],
+     "left_out_auroc": 0.6526,
+     "left_out_minus_kept": 0.0241,
+     "left_out_minus_kept_ci95": [
+      0.0095,
+      0.0414
+     ]
+    }
+   }
+  },
+  "rounds_resampled_as_the_unit": {
+   "draws": 3125,
+   "ci95": [
+    0.4261,
+    0.6395
+   ],
+   "share_at_or_above_0_6": 0.1526
+  }
+ }
+}
