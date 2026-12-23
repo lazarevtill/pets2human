@@ -321,6 +321,46 @@ figure came from a private script that imports the harness and prints aggregates
 input: the user's ml-pipeline gate approval for this frozen plan, recorded in
 `ml_pipeline/PIPELINE.md`, or the user runs part A once as frozen.
 
+## Amendment before scoring part A (2026-12-23)
+
+Written and pushed before any model was fitted to the real table. The frozen plan is unchanged.
+
+- **The missing input arrived.** On 2026-12-23 the owner gave a general instruction to continue all
+  permitted research without waiting. The main session recorded it as the training guard's gate
+  approval for this frozen plan. The owner has not reviewed the input
+  profile or this amendment.
+- **Part A is not blind.** Part B was scored on these same 95 trials first. Its result is known:
+  p = 0.72 for call type, and more approaches to positive calls. Part A keeps the comparison,
+  split, metric, tests and decision rule that were frozen before either part was scored.
+- **Low power.** The simulation above is for part B. It finds a hiss that cuts the odds to a
+  quarter about 30% of the time at a 24% approach rate. Part A needs an interval above 0 and
+  p below 0.05 together. Its own power was not simulated. A null will not rule out sizeable effects.
+
+The plan left these details open. They are fixed here:
+
+1. *Input.* The same 95 eligible trials as part B. Both models use the same trials in every fold.
+2. *Coding.* One column per level, none dropped: 4 orders, 3 days, 4 call types (or 2 valences).
+   The intercept is not penalised, as in scikit-learn. A day seen only in the left-out home would
+   get weight 0; no fold has one.
+3. *Scored value.* scikit-learn 1.7.2 `LogisticRegression` with C = 1, lbfgs and all other settings
+   at their defaults. The mean gain, both mean losses and the intervals come from it.
+4. *Shuffles.* The baseline does not use call labels, so it is fitted once. The call models for
+   10,000 shuffles × 13 folds are solved by a small Newton solver for the same penalised objective.
+   A synthetic test shows it matches scikit-learn, run to a tight tolerance of 1e-10, within 1e-6
+   in predicted probability. The default tolerance stops a little earlier. So p uses the smaller of
+   the two solvers' observed gains, which can only raise p. The largest gap is reported.
+5. *Interval.* Percentile interval. Whole homes are redrawn, and the mean is over trials, so a home
+   with more trials counts more, as in the primary metric.
+6. *Seeds.* 20261222, restarted for the shuffles and for each interval. Part B's random stream is
+   not touched.
+7. *Secondaries.* Two: valence with log-loss, and call type with Brier score. Each gets the same
+   interval and p. They are not corrected for multiple tests and do not enter the decision.
+   Valence labels follow from the same shuffled call labels.
+8. *Also reported.* The mean and middle 95% of the shuffled gains. Extra columns cost a little in
+   held-out loss, so the shuffled gain is expected to sit below 0.
+
+Command: `python -m experiments.cat_call_approach DATA_AUDITORY_CSV --held-out`. It is run once.
+
 ## Handoffs and track record
 
 - Track: B01, recipient response. Parent: [recipient response](../../theories/current/recipient-response.md).

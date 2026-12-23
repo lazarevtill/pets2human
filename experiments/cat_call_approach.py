@@ -1,12 +1,14 @@
 """B01, cats: does the type of cat call played change whether the listening cat approaches?
-Frozen plan: research/runs/2026-12-22-ext-cat-call-approach-homes.md (part B, no model fitting).
+Frozen plan: research/runs/2026-12-22-ext-cat-call-approach-homes.md.
 
-    python -m experiments.cat_call_approach DATA_AUDITORY_CSV --raw RAW_AUDITORY_CSV
+    python -m experiments.cat_call_approach DATA_AUDITORY_CSV --raw RAW_AUDITORY_CSV     # part B
+    python -m experiments.cat_call_approach DATA_AUDITORY_CSV --held-out     # part A, held-out homes
     python -m experiments.cat_call_approach --simulate     # error rates and power on synthetic data
 
 The two CSV files come from DataverseNL doi:10.34894/EYN5Y7 V1 (CC BY-NC-ND 4.0) and stay
-outside Git. The cat-name column is never read. Standard library only. Printed JSON holds
-aggregates only: no cat, home or name.
+outside Git. The cat-name column is never read. Part B needs the standard library only; part A
+fits logistic regressions and needs numpy and scikit-learn (experiments/c01_requirements.txt).
+Printed JSON holds aggregates only: no cat, home or name.
 """
 
 import argparse
@@ -195,7 +197,8 @@ def compare(rows, raw_rows):
     return {"unmatched": unmatched, "differ": differ}
 
 
-def score(path, raw_path=None):
+def load(path, raw_path=None):
+    """Pinned table only: all rows, eligible trials and the number excluded. Stops on any surprise."""
     for p in [path] + ([raw_path] if raw_path else []):
         if sha256(p) != SHA256[Path(p).name]:
             sys.exit(f"{Path(p).name}: SHA-256 does not match the pinned file")
@@ -206,6 +209,11 @@ def score(path, raw_path=None):
     labels = {(t["call"], t["valence"]) for t in trials}
     if any((t["call"] in POSITIVE) != (t["valence"] == "pos") for t in trials):
         sys.exit(f"valence labels differ from the plan: {sorted(labels)}")
+    return rows, trials, excluded
+
+
+def score(path, raw_path=None):
+    rows, trials, excluded = load(path, raw_path)
     rng = random.Random(SEED)
     b1, r = test_set(trials, rng, N_PERM)
     homes = valence_by_home(trials, r)
@@ -238,6 +246,122 @@ def score(path, raw_path=None):
     if raw_path:
         out["raw_table_agreement"] = compare(rows, read(raw_path))
     return out
+
+
+# ------------------------------------------------------------------ part A: homes left out of fitting
+def one_hot(values, levels):
+    import numpy as np
+    return (np.asarray(values)[..., None] == np.asarray(levels)).astype(float)
+
+
+def sklearn_proba(X, y, X_new, **options):
+    """The plan's model: scikit-learn LogisticRegression, L2 penalty, C = 1, lbfgs, other defaults."""
+    from sklearn.linear_model import LogisticRegression
+    return LogisticRegression(C=1.0, solver="lbfgs", **options).fit(X, y).predict_proba(X_new)[:, 1]
+
+
+def newton_proba(X, y, X_new):
+    """Same penalised objective solved for many designs at once; X is (draws, trials, columns)."""
+    import numpy as np
+    X, X_new = (np.concatenate([np.ones((*a.shape[:-1], 1)), a], axis=-1) for a in (X, X_new))
+    penalty = np.eye(X.shape[-1])
+    penalty[0, 0] = 0.0  # scikit-learn does not penalise the intercept
+    w = np.zeros((len(X), X.shape[-1], 1))
+    for _ in range(50):
+        p = 1 / (1 + np.exp(-(X @ w)))
+        Xt = X.transpose(0, 2, 1)
+        step = np.linalg.solve(Xt @ (X * p * (1 - p)) + penalty, Xt @ (p - y[:, None]) + penalty @ w)
+        w -= step
+        if np.abs(step).max() < 1e-10:
+            return (1 / (1 + np.exp(-(X_new @ w))))[..., 0]
+    raise RuntimeError("Newton solver did not converge")
+
+
+def held_out(X, y, homes, proba):
+    """Predicted approach for every trial from a model fitted without any trial of its home."""
+    import numpy as np
+    out = np.empty(X.shape[:-1])
+    for home in np.unique(homes):
+        held = homes == home
+        out[..., held] = proba(X[..., ~held, :], y[~held], X[..., held, :])
+    return out
+
+
+def shuffle_within_cats(calls, cats, n_draws, rng):
+    import numpy as np
+    draws = np.tile(calls, (n_draws, 1))
+    for cat in np.unique(cats):
+        idx = np.flatnonzero(cats == cat)
+        draws[:, idx] = rng.permuted(draws[:, idx], axis=1)
+    return draws
+
+
+def household_ci(gain, homes, rng, n_boot):
+    """95% interval of the mean per-trial gain when whole homes are redrawn; predictions stay fixed."""
+    import numpy as np
+    _, index = np.unique(homes, return_inverse=True)
+    sums, counts = np.bincount(index, gain), np.bincount(index)
+    pick = rng.integers(len(sums), size=(n_boot, len(sums)))
+    return percentile_ci((sums[pick].sum(1) / counts[pick].sum(1)).tolist())
+
+
+def log_loss(p, y):
+    import numpy as np
+    return -np.log(np.where(y == 1, p, 1 - p))
+
+
+LOSSES = {"log_loss": log_loss, "brier": lambda p, y: (p - y) ** 2}
+
+
+def verdict(ci, p):
+    return "supported within scope" if ci[0] > 0 and p < 0.05 else "not supported"
+
+
+def score_held_out(trials, n_perm=N_PERM, n_boot=N_BOOT, chunk=500):
+    """Part A: does call type improve held-out prediction beyond order and test day?"""
+    import numpy as np
+    y, homes, cats, calls, days, orders = (
+        np.array([t[k] for t in trials]) for k in ("y", "home", "cat", "call", "day", "order"))
+    context = np.hstack([one_hot(orders, (1, 2, 3, 4)), one_hot(days, np.unique(days))])
+    code = {"call": lambda c: one_hot(c, CALLS),
+            "valence": lambda c: one_hot(np.isin(c, sorted(POSITIVE)), (False, True))}
+
+    def full(labels, model):
+        extra = code[model](labels)
+        return np.concatenate([np.broadcast_to(context, (*extra.shape[:-1], context.shape[-1])), extra], axis=-1)
+
+    base = held_out(context, y, homes, sklearn_proba)
+    base_newton = held_out(context[None], y, homes, newton_proba)[0]
+    draws = shuffle_within_cats(calls, cats, n_perm, np.random.default_rng(SEED))
+    fitted, gap = {}, float(np.abs(base - base_newton).max())
+    for model in code:
+        scored = held_out(full(calls, model), y, homes, sklearn_proba)
+        same = held_out(full(calls[None], model), y, homes, newton_proba)[0]
+        gap = max(gap, float(np.abs(scored - same).max()))
+        shuffled = np.concatenate([held_out(full(draws[i:i + chunk], model), y, homes, newton_proba)
+                                   for i in range(0, n_perm, chunk)])
+        fitted[model] = scored, same, shuffled
+
+    def compare_models(model, loss):
+        cost, (scored, same, shuffled) = LOSSES[loss], fitted[model]
+        gain = cost(base, y) - cost(scored, y)
+        null = cost(base_newton, y).mean() - cost(shuffled, y).mean(axis=1)
+        # the smaller of the two solvers' values, so solver error can only raise p
+        observed = min(gain.mean(), (cost(base_newton, y) - cost(same, y)).mean())
+        p = (1 + int((null >= observed - 1e-12).sum())) / (1 + n_perm)
+        ci = household_ci(gain, homes, np.random.default_rng(SEED), n_boot)
+        return {"baseline": float(cost(base, y).mean()), "with_" + model: float(cost(scored, y).mean()),
+                "gain": float(gain.mean()), "ci95": ci, "p": p,
+                "shuffled_gain_mean": float(null.mean()), "shuffled_gain_95": percentile_ci(null.tolist())}
+
+    primary = compare_models("call", "log_loss")
+    return {"input": {"trials": len(trials), "approached": int(y.sum()), "cats": len(np.unique(cats)),
+                      "homes_left_out_one_at_a_time": len(np.unique(homes))},
+            "primary_call_type_log_loss": primary, "verdict": verdict(primary["ci95"], primary["p"]),
+            "secondary_valence_log_loss": compare_models("valence", "log_loss"),
+            "secondary_call_type_brier": compare_models("call", "brier"),
+            "largest_probability_gap_between_solvers": gap,
+            "seed": SEED, "permutations": n_perm, "bootstrap": n_boot}
 
 
 # ------------------------------------------------------------------ synthetic checks
@@ -295,12 +419,15 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("csv", nargs="?", help="data_auditory.csv from the processed-data archive")
     parser.add_argument("--raw", help="RAW_auditory.csv from the raw-data archive, for the agreement check")
+    parser.add_argument("--held-out", action="store_true", help="score part A instead of part B")
     parser.add_argument("--simulate", action="store_true")
     args = parser.parse_args(argv)
     if args.simulate:
         from multiprocessing import Pool
         with Pool(2) as pool:
             print(json.dumps(pool.map(simulate_one, SCENARIOS), indent=1))
+    elif args.csv and args.held_out:
+        print(json.dumps(score_held_out(load(args.csv, args.raw)[1]), indent=1))
     elif args.csv:
         print(json.dumps(score(args.csv, args.raw), indent=1))
     else:

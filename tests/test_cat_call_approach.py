@@ -7,6 +7,12 @@ from pathlib import Path
 
 from experiments import cat_call_approach as m
 
+try:
+    import numpy as np
+    import sklearn  # noqa: F401
+except ImportError:
+    np = None
+
 HEADER = "Subject;Name;Household;Stim_valence;Stim_category;Stim_order;Test_day;Appr_lat;Time_oos"
 
 
@@ -69,6 +75,68 @@ class CatCallApproach(unittest.TestCase):
     def test_null_simulation_runs(self):
         out = m.simulate_one("no effect, about half approach", n_sets=3, n_perm=50)
         self.assertEqual(out["data_sets"], 3)
+
+
+@unittest.skipIf(np is None, "needs experiments/c01_requirements.txt")
+class HeldOutHomes(unittest.TestCase):
+    def arrays(self, seed=3, **kwargs):
+        trials = m.synthetic(random.Random(seed), **kwargs)
+        y, homes, calls, orders = (np.array([t[k] for t in trials]) for k in ("y", "home", "call", "order"))
+        # last column: a day that only home 0 has, so it is empty when home 0 is left out
+        X = np.hstack([m.one_hot(orders, (1, 2, 3, 4)), (homes == 0)[:, None], m.one_hot(calls, m.CALLS)])
+        return trials, X.astype(float), y, homes
+
+    def test_newton_matches_scikit_learn_to_1e_6_in_every_fold(self):
+        for seed, base in ((1, 0.0), (2, -1.4), (3, -1.4), (4, 1.0)):
+            _, X, y, homes = self.arrays(seed, base=base)
+            exact = m.held_out(X, y, homes, lambda *a: m.sklearn_proba(*a, tol=1e-10, max_iter=10_000))
+            batched = m.held_out(np.stack([X, X[:, ::-1]]), y, homes, m.newton_proba)
+            self.assertLess(np.abs(batched - exact).max(), 1e-6)
+            default = m.held_out(X, y, homes, m.sklearn_proba)  # stops at tol 1e-4
+            self.assertLess(np.abs(default - exact).max(), 1e-3)
+
+    def test_a_left_out_home_never_reaches_its_own_model(self):
+        _, X, y, homes = self.arrays()
+        flipped = np.where(homes == 5, 1 - y, y)
+        for proba, design in ((m.sklearn_proba, X), (m.newton_proba, X[None])):
+            before, after = (m.held_out(design, v, homes, proba) for v in (y, flipped))
+            self.assertTrue(np.array_equal(before[..., homes == 5], after[..., homes == 5]))
+            self.assertFalse(np.allclose(before[..., homes != 5], after[..., homes != 5]))
+
+    def test_shuffles_stay_within_cats(self):
+        trials, *_ = self.arrays()
+        cats, calls = (np.array([t[k] for t in trials]) for k in ("cat", "call"))
+        draws = m.shuffle_within_cats(calls, cats, 50, np.random.default_rng(1))
+        for cat in np.unique(cats):
+            self.assertTrue((np.sort(draws[:, cats == cat], axis=1) == np.sort(calls[cats == cat])).all())
+        self.assertGreater(len({tuple(d) for d in draws}), 40)
+
+    def test_household_interval_redraws_whole_homes(self):
+        ci = m.household_ci(np.array([1.0, 0, 0, 0]), np.array([7, 9, 9, 9]), np.random.default_rng(1), 999)
+        self.assertEqual(ci, [0.0, 1.0])  # both draws from home 9, or both from home 7
+        self.assertEqual(m.household_ci(np.full(4, 0.5), np.array([7, 9, 9, 9]), np.random.default_rng(1), 99),
+                         [0.5, 0.5])
+
+    def test_losses_and_verdict(self):
+        self.assertTrue(np.allclose(m.log_loss(np.array([0.25, 0.25]), np.array([1.0, 0.0])),
+                                    -np.log([0.25, 0.75])))
+        self.assertEqual(m.verdict([0.01, 0.2], 0.01), "supported within scope")
+        for ci, p in (([-0.01, 0.2], 0.01), ([0.0, 0.2], 0.01), ([0.01, 0.2], 0.05)):
+            self.assertEqual(m.verdict(ci, p), "not supported")
+
+    def test_planted_call_effect_is_found_and_a_cat_effect_is_not(self):
+        planted = m.synthetic(random.Random(1), effect={"hiss": -4, "yowl": -4, "trill": 4, "purr": 4})
+        out = m.score_held_out(planted, n_perm=199, n_boot=500, chunk=100)
+        self.assertEqual(out["verdict"], "supported within scope")
+        self.assertEqual(out["primary_call_type_log_loss"]["p"], 1 / 200)
+        self.assertGreater(out["secondary_valence_log_loss"]["gain"], out["primary_call_type_log_loss"]["gain"])
+        self.assertGreater(out["secondary_call_type_brier"]["gain"], 0)
+        self.assertLess(out["largest_probability_gap_between_solvers"], 1e-3)
+        for t in planted:  # approach now depends on the cat alone
+            t["y"] = float(t["cat"].endswith("0"))
+        out = m.score_held_out(planted, n_perm=199, n_boot=500)
+        self.assertEqual(out["verdict"], "not supported")
+        self.assertLess(out["primary_call_type_log_loss"]["gain"], 0)
 
 
 if __name__ == "__main__":
