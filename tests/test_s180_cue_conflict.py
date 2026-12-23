@@ -12,6 +12,15 @@ except ModuleNotFoundError as exc:
 
 from experiments import s180_cue_conflict as f
 
+try:
+    import pandas  # noqa: F401
+
+    from experiments import s180_cue_conflict_check as chk
+except ModuleNotFoundError as exc:
+    if exc.name != "pandas":
+        raise
+    chk = None
+
 HEAD = ["ID", "test", "name1", "name2", "sound1", "sound2", "size1", "size2", "start_side", "chosen_side", "blt",
         "correct", "p_pref", "f_pref", "cl_1", "pitchm_1", "dF_1", "cl_2", "pitchm_2", "dF_2"]
 AHEAD = ["sound", "pitchm", "dF", "cl", "dog", "w"]
@@ -90,6 +99,15 @@ class Synthetic(unittest.TestCase):
         self.assertTrue(np.allclose(x, 0.5))
         rho, _, xr = D.spearman(y, np.ones(4, bool), np.array([3.0, 3.0, 3.0, 1.0]), lw, dw)
         self.assertTrue(np.allclose(xr, rho))
+
+    @unittest.skipIf(chk is None, "needs pandas")
+    def test_second_route_matches(self):
+        s = sheets(lower_of("pitchm", q=0.7))
+        a, b = run(s), chk.analyse(s, draws=200)
+        self.assertEqual(a["primary_lower_dF_in_conflict"]["value"], b["primary"]["value"])
+        self.assertEqual(a["secondaries"]["s1_heavier_when_its_pitch_higher"]["value"],
+                         b["s1_heavier_when_its_pitch_higher"]["value"])
+        self.assertEqual(a["checks"]["leave_one_dog_out"], b["leave_one_dog_out"])
 
     def test_rule_and_holm(self):
         self.assertEqual(f.verdict([0.51, 0.6]), "dF outweighs pitch")

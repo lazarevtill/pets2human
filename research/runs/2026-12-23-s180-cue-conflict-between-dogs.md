@@ -1,6 +1,12 @@
 # Run: between two different dogs, do listeners pick the lower-dF growl as "larger" when pitch points the other way?
 
-- Status: **proposed**. Plan frozen before any choice column was read.
+- Status: **inconclusive**, on the boundary. Plan frozen in `ad6b2af` before any choice column was
+  read, harness committed in `586a09d`, then scored once with no change. When dF and pitch point to
+  different growls of two dogs, listeners chose the lower-dF growl in 0.414 of dog pairs' answers
+  (0.322 to 0.503, dogs and listeners crossed). The upper end misses the "pitch outweighs dF" bar
+  by 0.003. The answer-level share, 0.412 (0.386 to 0.439), treats answers as independent. Both
+  positive controls passed. No secondary survives Holm. Self-checked by a second route: the same
+  point values. Reanalysis of one study, not a new sample. Independent check pending.
 - Species and scope: dog growls, judged by human listeners. One published online listening study
   (S180), reanalyzed. No sound is played, fetched or published. The outcome is a human size
   judgement of a growl. It says nothing about the dog's real size, intent or deception, and no
@@ -9,9 +15,9 @@
   (Opus 5.5) acts as track owner, data steward, analyst and first self-checker, in sequence. A
   separate checker agent will replay the PR.
 - Repository commit, runtime version, date, command: branch `loop-s180-cue-conflict-between-dogs`
-  from `9c9343b`; Python 3.13, numpy and scipy from the shared environment; the merged
-  standard-library workbook reader in `experiments/growl_sex_label_audit.py`; 2026-12-23. Planned
-  command under [Reproduction](#reproduction).
+  from `9c9343b`; Python 3.13.13, numpy 2.4.6, scipy 1.17.1, the merged standard-library workbook
+  reader in `experiments/growl_sex_label_audit.py`; the self-check also uses pandas 3.1.2;
+  2026-12-23. Commands under [Reproduction](#reproduction).
 - Dataset source, pinned version and permitted use: see [Source](#source). CC BY 4.0. Already S180
   in [SOURCES.md](../../SOURCES.md#source-ledger), whose row names "listener choices". No new source
   ID is needed. The IDs reserved for this test (S383 to S385) are not used.
@@ -229,16 +235,199 @@ python -m unittest tests.test_s180_cue_conflict
 Budget: under a minute of CPU. Stop condition: one scoring run. A bug fix after scoring is reported
 with both results. A short self-check by a second route follows the scoring run.
 
+Commands as run, from the repository root, with `$S180` the folder holding ESM 1 (download link
+under [Source](#source)):
+
+```
+python -I experiments/s180_cue_conflict.py $S180/265_2024_3452_MOESM1_ESM.xlsx \
+  --out research/runs/2026-12-23-s180-cue-conflict-between-dogs.json
+python -I experiments/s180_cue_conflict_check.py $S180/265_2024_3452_MOESM1_ESM.xlsx \
+  --out research/runs/2026-12-23-s180-cue-conflict-between-dogs-check.json
+python -m unittest tests.test_s180_cue_conflict
+```
+
+The first script takes about 5 seconds and 1.2 GB of memory; the second about 6 seconds. A second
+run of each gave byte-identical JSON:
+
+| Output | SHA-256 |
+| --- | --- |
+| [`2026-12-23-s180-cue-conflict-between-dogs.json`](2026-12-23-s180-cue-conflict-between-dogs.json) (planned analysis) | `60d92601691af61d13c6eed87bfcaf37431731b7c90d6391ff14591996f81188` |
+| [`2026-12-23-s180-cue-conflict-between-dogs-check.json`](2026-12-23-s180-cue-conflict-between-dogs-check.json) (self-check and one exploratory table) | `5808b5466a092315cccda044e5b530a286948f60faef435b8ac2a6e4372cf72e` |
+
+Both files hold aggregates only: counts, shares, intervals and p-values, with no dog, pair or
+listener key. The full suite (`python -m unittest discover -s tests`) passed: 494 tests, 1 skipped.
+With a bare Python 3.13.13 (no numpy, scipy or pandas), discovery skips the new module.
+
+## Results (2026-12-23)
+
+Scored once with `586a09d`. Every audit passed with zero disagreements: counts as planned (3,400
+answers, 507 pairs, 56 dogs, 269 listeners; 1,332 conflict answers in 343 pairs), `acoust` and
+`size` matches, the name-to-dog map, the `blt` mapping, and the authors' `f_pref`, `p_pref` and
+`correct` columns (all filled, none disagreeing).
+
+| Measure | Value | 95% interval |
+| --- | --- | --- |
+| **P, lower-dF growl chosen in cue conflict, mean of 343 pair shares (primary)** | **0.414** | **0.322 to 0.503** (dogs and listeners) |
+| Bootstrap p against 0.5 (not part of the rule) | 0.060 | |
+| Same P, dogs resampled only | | 0.337 to 0.493 |
+| Same P, listeners resampled only | | 0.383 to 0.440 |
+| Answer level, 549 of 1,332 (check 2) | 0.412 | 0.386 to 0.439, binomial p = 1.6 × 10⁻¹⁰ |
+| Leave-one-dog-out (check 3) | 0.402 to 0.425 | |
+| Playback-balanced P (check 4) | 0.419 | 0.329 to 0.504 |
+| Weight-balanced P (check 5) | 0.415 | 0.324 to 0.503 |
+| Pair shares | 115 pairs above 0.5, 183 below, 45 at 0.5; 1 to 21 answers per pair | |
+
+**Verdict: inconclusive.** The interval's upper end, 0.503, is above 0.5, so "pitch outweighs dF"
+is not met. The lower end, 0.322, is far below 0.5, so "dF outweighs pitch" is not met, and the
+interval is wider than 0.45 to 0.55. The result sits on the boundary: the upper end misses the bar
+by 0.003, and the second route's seed gave 0.5026. Another seed could move it by a few thousandths
+either way. The verdict follows the frozen seed.
+
+What this shows. When dF and pitch disagree between two dogs' growls, listeners chose the lower-dF
+growl in about 41% of answers, close to the 0.39 that the published marginals imply. With answers
+as units, that is far below 0.5. With dog pairs as units and dogs crossed, the interval is 3.2 times
+as wide as with listeners only, and just reaches 0.5. Resampling dogs is what widens it. The pair
+shares vary only a little more than answer noise allows (SD 0.357 against 0.320), because most
+pairs have few answers (median 3). No single dog carries the mean (leave-one-out 0.402 to 0.425).
+Playback order and the heavier dog's other cues do not move P (0.419 and 0.415). Nothing points
+toward dF outweighing pitch: the best case allowed by the interval is a tie.
+
+Forecast check: P (0.414) fell inside the forecast 0.36 to 0.45. The outcome, inconclusive, was the
+second most likely one in the forecast (about 25%); "pitch outweighs dF" (about 70%) was missed by
+0.003.
+
+### Planned controls and checks
+
+1. **Positive controls: both passed.** (a) Heavier dog, pair-equal: 0.599 (0.534 to 0.666), 3,311
+   answers, 495 pairs. (b) Lower-dF growl, pair-equal: 0.568 (0.502 to 0.635), 3,400 answers, 507
+   pairs. The pooled answer shares reproduce #99 (0.597) and #101 (0.574). So the dF, pitch and
+   weight coding recover the published directions, and the pair estimator can detect an effect of
+   that size.
+2. **Answer level.** Conflict share 0.412 (0.386 to 0.439). Over all `b` answers: lower pitch 0.643
+   (published 0.660), lower dF 0.574 (0.572), longer 0.542 (0.572), heavier dog 0.600 (0.599). The
+   identity holds: (0.6432 − 0.5744) × 3,400 = 234 = 1,332 × (1 − 2 × 0.4122).
+3. **Leave-one-dog-out:** 0.402 to 0.425.
+4. **Playback balance:** 0.419 (0.329 to 0.504). Lower-dF growl played first 0.389 (285 pairs),
+   second 0.449 (269 pairs). The second-played growl is again favoured, as in #99 and #101.
+5. **Weight balance:** 0.415 (0.324 to 0.503). Cell A, heavier dog has the lower dF: 0.439 (0.319
+   to 0.553), 193 pairs. Cell B, heavier dog has the lower pitch: 0.390 (0.268 to 0.517), 167 pairs.
+   The difference, 0.049, is the direction a weight-linked third cue would push, but it is small.
+
+### Secondaries (Holm over five p-values; they cannot change the verdict)
+
+| Secondary | Answers | Pairs | Value | 95% interval | p | Holm p |
+| --- | --- | --- | --- | --- | --- | --- |
+| (s1) Heavier dog chosen when its growl has the higher pitch | 1,137 | 280 | 0.457 | 0.358 to 0.545 | 0.29 | 0.87 |
+| (s2) Heavier dog chosen when its growl has the higher dF | 1,003 | 231 | 0.557 | 0.446 to 0.665 | 0.31 | 0.87 |
+| (s3) Lower-dF share, lower-dF growl longer minus shorter | 455 / 877 | 175 / 271 | +0.116 (0.494 − 0.379) | −0.038 to +0.286 | 0.13 | 0.52 |
+| (s4) Dose: Spearman rho, pair share vs ln(relative dF gap / relative pitch gap) | 1,332 | 343 | 0.242 | 0.004 to 0.431 | 0.048 | 0.24 |
+| (s5) Cue-balanced lower-dF share (four weight × cue cells) | 3,311 | | 0.505 | 0.444 to 0.573 | 0.77 | 0.87 |
+
+- **Size accuracy under misleading pitch is not shown.** When the heavier dog's growl had the
+  higher pitch, listeners chose the heavier dog in 0.457 (0.358 to 0.545). When its growl had the
+  higher dF, they chose it in 0.557 (0.446 to 0.665). Neither interval excludes 0.5. So the overall
+  heavier-dog control (0.599) is not shown to hold when pitch points the other way.
+- **No dF effect beyond pitch and weight.** The cue-balanced lower-dF share is 0.505 (0.444 to
+  0.573). The four cells, as lower-dF shares: both cues with weight 0.663; both against 0.527; cell A
+  0.439; cell B 0.390. Averaged over the cells, dF adds nothing measurable beyond pitch and weight.
+- **Length.** When the lower-dF growl was also the longer one, it was chosen in 0.494; when it was
+  the shorter one, in 0.379. The gap fits length adding to pitch, as in #101, but its interval
+  includes 0.
+- **Dose.** Pairs whose relative dF gap is large compared with their pitch gap chose the lower-dF
+  growl more often (rho 0.24, 0.004 to 0.431). Unadjusted p = 0.048; Holm p = 0.24. Not shown after
+  correction.
+
+### Self-check (second route, same data)
+
+[`s180_cue_conflict_check.py`](../../experiments/s180_cue_conflict_check.py) takes the outcomes
+from the authors' `f_pref`, `p_pref` and `correct` columns instead of the side mapping, weights from
+`size1`/`size2` instead of `acoust`, groups with pandas, resamples dog and listener indices in a
+separate loop, and uses seed 20261225. It gives P = 0.414 (0.323 to 0.503), the same point values for
+both controls, s1, s2, the s3 parts, s4 (rho 0.2416), the four s5 cells and leave-one-dog-out. The
+s5 mean prints 0.5049 against 0.5048 because the check averages rounded cell values. Its intervals
+differ from the planned ones by at most 0.0042, as expected from another seed. This is a replay on
+the same data by the same agent, not an independent check and not a replication.
+
+### Exploratory (decided after scoring)
+
+- **P by thirds of pairs on the s4 covariate.** After seeing s4, the self-check splits the 343 pairs
+  into thirds by the pair mean of ln(relative dF gap / relative pitch gap), with its bootstrap.
+  Pitch gap much larger (mean −2.00): 0.292 (0.163 to 0.442), 115 pairs. Similar gaps (mean −0.01):
+  0.438 (0.301 to 0.568), 114 pairs. dF gap much larger (mean +1.67): 0.513 (0.363 to 0.659), 114
+  pairs. So pitch wins clearly only when its gap is the larger one. Where the dF gap is the larger
+  one, the share is about half, not above. Not Holm-corrected; it does not change the verdict.
+- **Cue-balanced pitch and weight shares, by arithmetic on the four planned cell values.** The
+  lower-pitch share averaged over the four cells is 0.590; the heavier-dog share is 0.546. No
+  interval was computed. Against the cue-balanced lower-dF share of 0.505, this suggests pitch
+  carries more weight than dF or the dogs' other weight-linked cues in these answers.
+
+## Conclusion
+
+In the released S180 two-dog answers, when the lower-dF growl had the higher pitch, listeners
+picked it as the "larger dog" in 0.412 of answers, close to what the published marginals imply.
+With the 343 dog pairs as units and dogs and listeners crossed, the share is 0.414 (0.322 to
+0.503). Under the frozen rule this is inconclusive, by 0.003. Pitch outweighing dF is the likely
+direction, but it is not established beyond these dogs at the planned bar. dF outweighing pitch is
+not supported anywhere in the interval. Planned secondaries show no dF effect once pitch and weight
+are balanced (0.505), and no heavier-dog advantage when the heavier dog's growl has the higher
+pitch (0.457). None survives Holm. Together with #101 (0.405 within dog), listeners in this study
+did not follow the honest size cue against pitch, within or between dogs. Nothing here is about a
+dog's real size, intent or meaning; the outcome is a human size judgement.
+
+**Evidence strength:** moderate for the counting point. Dog crossing makes the interval 3.2 times as
+wide as listener resampling alone, both positive controls passed, and a second route gives the same
+point values. Weak for the direction of the primary: inconclusive, on the boundary. Weak for the
+secondaries: none survives Holm.
+
+## Limits
+
+- One study and one released subset: 3,400 of the paper's 3,724 control answers. The missing
+  answers are not identified.
+- Natural growls: pitch, dF, length and other cues co-vary between dogs. The cells are
+  stratifications, not manipulations. s5 balances pitch and weight, not length.
+- Pair shares rest on few answers (median 3, 69 pairs with one). Pair-equal weighting, frozen in the
+  plan, gives these pairs the same weight as pairs with 21 answers. This widens the interval.
+- The upper end, 0.503, is within Monte Carlo error of 0.5. The verdict follows the frozen seed.
+  It should be read as "pitch very likely outweighs dF in these answers, not shown beyond these
+  dogs", not as "no difference".
+- Bootstrap p-values are approximate. The s4 covariate uses relative gaps, changed from the task
+  text before scoring.
+- The 56 dogs are not a random sample of dogs. The 16 strangers of 2016 were not used as a unit.
+- The outcome is the final click (`chosen_side`); `first_chosen_side` was not used.
+- The ratio thirds and the cue-balanced pitch and weight shares are post hoc.
+
+## One next discriminating test
+
+Rerun this harness, with only the expected counts changed, on a second already released listener
+table of natural two-dog growl pairs that gives dog codes, dF, pitch, dog weight and each answer,
+under terms that permit reuse. If the pair-level conflict share's upper end falls below 0.5 there,
+pitch outweighs dF between dogs beyond this study. If it covers 0.5 again, the S180 answer-level
+pitch dominance is specific to these dogs. Missing input: such a table. None is in the source
+ledger. This is an existing-data requirement only: no new stimuli, playback, listening test or
+animal intervention. If no such table exists, the test stays blocked.
+
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: T-99 (listener size choice of
   growls, [PR #99](https://github.com/lazarevtill/pets2human/pull/99), with
   [PR #101](https://github.com/lazarevtill/pets2human/pull/101)). Method parent T-66
-  ([PR #66](https://github.com/lazarevtill/pets2human/pull/66)). Plan commit: this file's first
-  commit. PR: to be opened as a draft right after it.
+  ([PR #66](https://github.com/lazarevtill/pets2human/pull/66)). Same growls as
+  [#97](https://github.com/lazarevtill/pets2human/pull/97) and
+  [#52](https://github.com/lazarevtill/pets2human/pull/52). Plan commit `ad6b2af`, harness
+  `586a09d`. [PR #103](https://github.com/lazarevtill/pets2human/pull/103).
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill as owner,
-  steward, analyst and first self-checker, in sequence. The roles overlap: one agent does all four.
+  steward, analyst and first self-checker, in sequence. The roles overlap: one agent did all four.
   An independent checker agent will replay the PR.
+- Output from each role and unresolved responsibility: steward, source terms, design facts and the
+  `acoust`, `size`, name and side-mapping audits; analyst, the planned run and its JSON;
+  self-checker, the second route and its JSON. Open: the independent replay; the 324 missing control
+  answers (only the authors can supply them).
+- Independent replay or self-check; separate fresh-data replication if any: self-check by a second
+  route on the same data, identical point values. Independent replay pending. No fresh-data
+  replication.
+- Links: [LOG.md](../../LOG.md) row for PR #103, [SOURCES.md](../../SOURCES.md#use-log) use-log row
+  for PR #103, [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md) row for PR #103: no discovery
+  changed.
 - Independence: #99 tested within-dog woman versus man growls and #101 within-dog dF choice. Both
   used `b` rows only as two overall positive controls. #52 predicts weight from dF without
   listeners. This test scores `b` answers inside cue-conflict cells, with dog pairs as units. It is
