@@ -87,7 +87,7 @@ rules above are meant to leave little room for choice.
 
 ## Handoffs and track record
 
-- Track ID: new; parent contributions are the six index entries (#9, #29, #39, #40, #50, #83)
+- Track ID: T-108; parent contributions are the six index entries (#9, #29, #39, #40, #50, #83)
 - Track owner: @lazarevtill; Claude Code (Opus 5.6) acting
 - Extraction: two Claude agents, separately. Checker: a third
 - Links to log, source-use row and discovery impact: added with the result
