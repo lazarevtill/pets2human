@@ -1,0 +1,280 @@
+{
+ "source": "S180 ESM 1, sheets acoust and data",
+ "seed": 20261224,
+ "draws": 100000,
+ "boot": 10000,
+ "orientation": "encounter 2 minus encounter 1 (secondary 6: woman minus man)",
+ "counts": {
+  "dogs": 56,
+  "growls": 215,
+  "growls_encounter_1": 106,
+  "growls_encounter_2": 109,
+  "groups": {
+   "m": 15,
+   "f": 18,
+   "g": 23
+  },
+  "growls_per_encounter_pattern": {
+   "1+2": 6,
+   "2+1": 3,
+   "2+2": 47
+  },
+  "tied_values": {
+   "avoid": 0,
+   "stand_wag": 0,
+   "stress": 0,
+   "ocont": 0,
+   "dF": 0,
+   "pitchm": 0,
+   "cl": 0
+  }
+ },
+ "primary": {
+  "rho": -0.1549,
+  "p_perm": 0.2659,
+  "ci95": [
+   -0.3792,
+   0.0828
+  ],
+  "dogs": 56,
+  "boot_undefined": 0,
+  "verdict_rule": "no link of |rho| >= 0.4",
+  "ci_inside_bound": true
+ },
+ "verdict": "no link of |rho| >= 0.4",
+ "secondaries": {
+  "1_pitch_vs_avoid": {
+   "rho": -0.2206,
+   "p_perm": 0.1028,
+   "ci95": [
+    -0.452,
+    0.03
+   ],
+   "dogs": 56,
+   "boot_undefined": 0,
+   "p_holm_over_6": 0.6167
+  },
+  "2_length_vs_avoid": {
+   "rho": -0.077,
+   "p_perm": 0.5661,
+   "ci95": [
+    -0.3469,
+    0.1949
+   ],
+   "dogs": 56,
+   "boot_undefined": 0,
+   "p_holm_over_6": 1.0
+  },
+  "3_dF_vs_stress": {
+   "rho": -0.0701,
+   "p_perm": 0.6383,
+   "ci95": [
+    -0.3119,
+    0.1768
+   ],
+   "dogs": 56,
+   "boot_undefined": 0,
+   "p_holm_over_6": 1.0
+  },
+  "4_dF_vs_stand_wag": {
+   "rho": 0.0206,
+   "p_perm": 0.8836,
+   "ci95": [
+    -0.2458,
+    0.2784
+   ],
+   "dogs": 56,
+   "boot_undefined": 0,
+   "p_holm_over_6": 1.0
+  },
+  "5_dF_vs_ocont": {
+   "rho": -0.0085,
+   "p_perm": 0.9457,
+   "ci95": [
+    -0.2782,
+    0.2595
+   ],
+   "dogs": 56,
+   "boot_undefined": 0,
+   "p_holm_over_6": 1.0
+  },
+  "6_mixed_dogs_woman_minus_man": {
+   "rho": -0.1917,
+   "p_perm": 0.3755,
+   "ci95": [
+    -0.4985,
+    0.1907
+   ],
+   "dogs": 23,
+   "boot_undefined": 0,
+   "mean_woman_minus_man": {
+    "avoid": 0.1875,
+    "dF": -57.9837
+   },
+   "p_holm_over_6": 1.0
+  }
+ },
+ "controls": {
+  "1_encounter_signal": {
+   "dF": {
+    "dogs": 47,
+    "ratio": 8.9722,
+    "ci95": [
+     3.7918,
+     29.9244
+    ],
+    "rms_between_encounter_diff": 194.5822,
+    "rms_within_encounter_gap": 91.8688
+   },
+   "pitchm": {
+    "dogs": 47,
+    "ratio": 2.3924,
+    "ci95": [
+     0.8767,
+     4.5895
+    ],
+    "rms_between_encounter_diff": 27.4319,
+    "rms_within_encounter_gap": 25.0815
+   },
+   "cl": {
+    "dogs": 47,
+    "ratio": 1.4638,
+    "ci95": [
+     0.8315,
+     2.5916
+    ],
+    "rms_between_encounter_diff": 0.9509,
+    "rms_within_encounter_gap": 1.1115
+   }
+  },
+  "3_leave_one_dog_out": {
+   "rho_min": -0.1954,
+   "rho_max": -0.1125,
+   "sign_flips": 0
+  },
+  "4_two_growls_both_encounters": {
+   "rho": -0.1892,
+   "p_perm": 0.2344,
+   "ci95": [
+    -0.4297,
+    0.0783
+   ],
+   "dogs": 47,
+   "boot_undefined": 0
+  },
+  "5_order": {
+   "avoid": {
+    "all": {
+     "mean_2_minus_1": 0.2749,
+     "ci95": [
+      0.0415,
+      0.5204
+     ]
+    },
+    "m": {
+     "mean_2_minus_1": 0.3752,
+     "ci95": [
+      -0.0786,
+      0.9028
+     ]
+    },
+    "f": {
+     "mean_2_minus_1": 0.4327,
+     "ci95": [
+      0.1425,
+      0.744
+     ]
+    },
+    "g": {
+     "mean_2_minus_1": 0.086,
+     "ci95": [
+      -0.3301,
+      0.4875
+     ]
+    }
+   },
+   "dF": {
+    "all": {
+     "mean_2_minus_1": -62.0546,
+     "ci95": [
+      -112.1355,
+      -8.3207
+     ]
+    },
+    "m": {
+     "mean_2_minus_1": -80.3701,
+     "ci95": [
+      -161.7309,
+      -3.8331
+     ]
+    },
+    "f": {
+     "mean_2_minus_1": -148.5542,
+     "ci95": [
+      -237.7441,
+      -74.7384
+     ]
+    },
+    "g": {
+     "mean_2_minus_1": 17.5856,
+     "ci95": [
+      -71.9289,
+      126.1861
+     ]
+    }
+   }
+  },
+  "6_within_group_rho": {
+   "rho": -0.0772,
+   "p_perm": 0.5771,
+   "ci95": [
+    -0.3179,
+    0.1781
+   ],
+   "dogs": 56,
+   "boot_undefined": 0,
+   "per_group": {
+    "m": -0.4321,
+    "f": 0.3395,
+    "g": -0.1719
+   }
+  }
+ },
+ "column_audit": {
+  "encounters": 112,
+  "mean": {
+   "avoid": -0.1785,
+   "stand_wag": 0.1022,
+   "stress": -0.4619,
+   "ocont": -0.0179
+  },
+  "sd": {
+   "avoid": 1.0146,
+   "stand_wag": 0.9919,
+   "stress": 0.7303,
+   "ocont": 0.855
+  },
+  "pearson": {
+   "avoid~stand_wag": -0.1506,
+   "avoid~stress": -0.1659,
+   "avoid~ocont": 0.2073,
+   "stand_wag~stress": 0.2396,
+   "stand_wag~ocont": 0.0298,
+   "stress~ocont": 0.1247
+  },
+  "spearman": {
+   "avoid~stand_wag": -0.2807,
+   "avoid~stress": -0.2299,
+   "avoid~ocont": 0.1065,
+   "stand_wag~stress": 0.2696,
+   "stand_wag~ocont": 0.0351,
+   "stress~ocont": 0.1238
+  },
+  "dogs_with_equal_scores_between_encounters": {
+   "avoid": 0,
+   "stand_wag": 0,
+   "stress": 0,
+   "ocont": 0
+  }
+ }
+}
