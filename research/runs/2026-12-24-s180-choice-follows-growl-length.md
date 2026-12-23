@@ -1,6 +1,9 @@
 # Run: T-99 · do listeners pick a dog's growl at a woman as the "larger dog" when that growl is longer?
 
-- Status: **plan frozen, nothing scored**
+**Short answer: not shown.** Across 23 dogs, the share of "larger dog" answers for the growl at the woman leaned toward dogs whose growl at the woman was longer, but weakly: correlation 0.24 (−0.22 to 0.72), p = 0.29. The interval allows
+anything from a weak opposite link to a strong one. In 33 other dogs, pitch did go with the choices: the lower the growl's pitch, the more often listeners picked it (−0.55, −0.79 to −0.19).
+
+- Status: **inconclusive**, as forecast. Plan `3a9d329`, scored once at `b9e719f`. Blind check pending
 - Species and scope: dog growls judged by human listeners; one published online study (S180), reanalysed. No sound is played or fetched. Nothing here says what a dog means or intends
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.6) wrote this plan and is data steward and analyst. A separate Claude
   agent that has not seen the score will rebuild the result from this plan
@@ -71,3 +74,46 @@ One scoring pass. Comments on the PR are read before scoring.
 
 - Track T-99. Parents: [#99](https://github.com/lazarevtill/pets2human/pull/99), [#101](https://github.com/lazarevtill/pets2human/pull/101). Plan commit: the first commit of this branch
 - Log, source and discovery rows: added with the results
+
+---
+
+## Results
+
+Scored once at `b9e719f`, exit 0. [Output](2026-12-24-s180-choice-follows-growl-length.json). All planned counts matched: 2,787 answers on 23 dogs, 4,015 answers on 33 other dogs.
+
+| Correlation of a dog's share with | 23 dogs, growl at the woman | 33 other dogs, growl at the larger stranger |
+| --- | ---: | ---: |
+| **Growl length (primary: left column)** | **0.24 (−0.22 to 0.72), p = 0.29** | 0.25 (−0.15 to 0.58), p = 0.18 |
+| Mean pitch | −0.21 (−0.59 to 0.22), p = 0.34 | **−0.55 (−0.79 to −0.19), p = 0.0015, Holm 0.004** |
+| Formant spacing | 0.27 (−0.29 to 0.64), p = 0.21 | 0.17 (−0.19 to 0.49), p = 0.37 |
+
+- **Primary: inconclusive.** p is above 0.05, and the upper end is far above 0.4.
+- **Length leans the same way in both groups** (0.24 and 0.25). Neither is clear.
+- **Pitch is clear in the 33 dogs only.** It was a planned secondary. In the 23 dogs it points the same way and is weak. So pitch explains part of the spread in one group and is not shown to do so in the other.
+
+| Inside dogs: share in the two pairs with the longer growl minus the share in the other two | Dogs | Difference | p |
+| --- | ---: | ---: | ---: |
+| Growl at the woman | 19 | +0.073 (−0.002 to +0.149) | 0.084 |
+| Growl at the larger stranger | 28 | +0.041 (−0.040 to +0.130) | 0.39 |
+
+### What this adds
+
+#99 asked what makes the 23 dogs so different. Growl length is not shown to be the answer, and it is not ruled out. The clearest cue in this study remains pitch, which #101 had already found at the level of dogs: a dog's lower-pitched growl was picked
+in 0.552 of answers. The new part is that pitch also tracks *how far* a dog's share leans, in 33 dogs.
+
+This is about how people judge recorded growls. It says nothing about what the dog meant or how large it was.
+
+### Limits
+
+- 23 dogs. The plan expected to find a true correlation of 0.4 only about half the time.
+- Pitch, length and spacing go together in natural growls. Only growls altered in one cue at a time could separate them.
+- The two groups share most listeners. One study; 254 published answers are missing from the release.
+
+**One next test.** The same question on an already released listener table where one dog's growls differ in length only, or in pitch only. None is in the source ledger. Without one, S180 has little left to give on this point.
+
+### Reproduce
+
+```sh
+python -m unittest tests.test_s180_length_link
+python -I experiments/s180_length_link.py 265_2024_3452_MOESM1_ESM.xlsx
+```
