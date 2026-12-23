@@ -61,7 +61,7 @@
   These are owner reports of howling frequency; they say nothing about what a howl means.
 - One next discriminating test: the same estimator on the genotyped dogs not used here (largest
   breed ancestry 0.45 or more), after removing relatives of the 1,037 dogs, with the contrasts
-  frozen now. See [Next test](#next-test).
+  and an owner-label control frozen now. See [Next test](#next-test).
 
 ## Question
 
@@ -462,6 +462,35 @@ named a scent hound left 949 dogs. The scent-hound correlation fell from +0.090 
 +0.029 (95% interval −0.037 to +0.091). The original harness omitted owner breed text for
 privacy. This extra comparison comes from the checker and leaves the frozen analysis unchanged.
 
+## Changes after independent check (2026-12-24)
+
+The [check](https://github.com/lazarevtill/pets2human/pull/115#issuecomment-8012807791) asked for
+wording fixes only; the numbers and the verdict stand. No code, number or JSON changed. The maintainer
+made most edits in `2f565df`; the track owner's agent added the rest in the next commit.
+
+1. **Limits.** The owner-belief bullet said "The release cannot test this". That was wrong: the
+   release has owner breed fields. It now says the rival was not tested here and gives the privacy
+   reason. The frozen [Rivals](#rivals) table still says "not testable here"; it stays as frozen
+   and this note corrects it.
+2. **Evidence strength.** The hound side finding was "weak to moderate" and is now "weak". In the
+   checker's exploratory look, most of it sits in owner-named scent-hound mixes. The checker also
+   reported that the owner-label flag alone goes with Q17 at rho +0.136, and that at similar H the
+   owner-named dogs were reported to howl more (mean code 1.17 for 18 named dogs against 0.66 for
+   251 others at H 0.05 to 0.15; 1.17 for 47 against 1.00 for 56 at H 0.15 to 0.45). 35 of the 98
+   scent-hound mentions name a coonhound or foxhound, which the panel lacks. So the check cannot
+   separate owner belief from hound ancestry the panel misses. The Q17 − Q64 paired difference for
+   H also includes 0.
+3. **Pending check.** Lines that said the independent check was pending or open now cite it: the
+   header, the maintainer note, [Handoffs](#handoffs-and-track-record), and the LOG.md,
+   SOURCES.md and DISCOVERY_REVIEWS.md rows.
+4. **Next test.** An owner-label control with an exact matching rule is frozen into the
+   [proposed plan](#next-test).
+
+**Rerun on 2026-12-24 at `d3f0f15`** (same code as now). The harness and the exploratory script gave
+JSON files byte-identical to the committed ones. The self-check printed PASS with the numbers in
+[Self-check](#self-check). The 13 harness tests pass (12 at scoring; the maintainer added one for
+nonfinite kinship). `python -m unittest discover -s tests` ran 701 tests: OK, 2 skipped.
+
 ## Evidence strength
 
 Weak. The primary comparison is inconclusive. The small scent-hound association depends
@@ -475,6 +504,9 @@ For the ancient set, Siberian husky and chow chow pull in opposite directions.
   label. Nothing here says what a howl means.
 - S75 measured howl replies to played wolf howls in the lab; this measures everyday howling
   frequency. The two may not share a cause.
+- Owner belief about the breed mix was not tested here. The release has owner-reported breed
+  fields in `dogs.csv` (`breed1`, `breed2`, `owner_breed`), but the plan chose not to read them,
+  because they are owner-provided text; the harness reads only `id` and `sex` from that file.
 - The [checker’s comparison](#independent-check) cannot establish why owner labels matter.
   An owner may report more howling because they expect it, or may infer a breed from howling.
   Labels may also capture ancestry the genetic panel misses.
@@ -501,6 +533,11 @@ mostly near-purebred, so breed label and owner belief are more confounded.
 **Proposed after the independent check.** Before inspecting those answers, specify a sensitivity
 analysis excluding dogs whose owners name any of the 13 frozen breeds or any hound, husky
 or malamute. Report aggregate counts and the same contrast. This remains a proposal.
+Matching rule to freeze with it: a dog is excluded if any of its three owner breed fields
+contains, case-insensitively, one of the 13 frozen panel names or "hound", "beagle", "basset",
+"husky" or "malamute". Read the fields in memory only and count the remaining dogs before reading
+any answer. In near-purebred dogs the owner label and the ancestry go together even more than
+here, so without this control the test cannot separate ancestry from what owners believe.
 
 ## Reproduce
 
