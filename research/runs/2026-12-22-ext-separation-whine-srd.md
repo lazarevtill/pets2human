@@ -237,11 +237,10 @@ recorded outside this repository. The maintainer has not reviewed the data profi
 Code (Opus 5.6), as analyst and data steward. The plan above is unchanged.
 
 *Note added by the independent checker on 2026-12-23, after the score. The paragraph above is kept as written.*
-The owner's words, as relayed to the checker by the main session, were "do all needed investigation and research in
-automode", then "All what allowed and clear licence - allowed - dont wait for me on anything". By that account they
-were said on 2026-12-23, before the fit, in a private session, so there is no link. The instruction was general. It
-named no plan, no pull request and no model. Taking it as permission to fit this model is the agents' reading. The
-owner can confirm or overrule that reading in the PR.
+The analyst applied general authorization for clearly licensed work to this model. The checker could
+verify neither a separate approval for this specific fit nor a review of the data profile. The scope
+of the earlier authorization remains an open review question. The maintainer removed private wording
+from this note without changing the recorded decision or its timing.
 
 **This test is less blind than planned.** After the plan was frozen, [PR #91](2026-12-23-t60-nlp-whine-count.md)
 looked at the same table with the owner's answer, in-sample. The runner read that record before writing the
