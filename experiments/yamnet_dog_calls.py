@@ -322,6 +322,9 @@ def analyse(manifest, seen, draws=DRAWS):
     result["ties_named_bark"] = {k: {"clips": int((kinds == k).sum()), "equal_scores": int(((bark == growl) & (kinds == k)).sum()),
                                      "both_scores_zero": int(((bark == 0) & (growl == 0) & (kinds == k)).sum())}
                                  for k in ("bark", "growl")}
+    # Added after the score: only the evaluation part is labelled exhaustively, so an unlabelled dog is unlikely there.
+    result["exploratory_false_alarms_in_evaluation_clips"] = {
+        g: alarms([seen[i] for i in groups[g] if clips[i]["part"] == "eval"], draws) for g in ONE_EACH}
     return result
 
 

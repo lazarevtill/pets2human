@@ -1,6 +1,7 @@
 # Run: does an off-the-shelf sound tagger find and name dog barks and growls on recorders it was not trained on?
 
-- Status: proposed. Plan frozen by this commit; no clip has been scored for this question
+- Status: **supported within scope** under the frozen rule: balanced accuracy 0.911 (0.833 to 0.974) for bark against growl, from 180 uploaders of barks
+  and 26 of growls. Independent check pending. The plan below is as frozen in `230fab8`; [results](#results-2026-12-23)
 - Species and scope: dogs; sound clips that people uploaded to Freesound. Names of sounds only, nothing about why a dog calls
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.6) wrote this plan.
   A second Claude agent will be data steward and analyst, a third the checker
@@ -147,3 +148,137 @@ Of the 26 growl uploaders, 23 have a single growl clip. A cat clip can also be d
 
 **Exploratory, named now:** what the numbers at 0.05, the setting of [#110](https://github.com/lazarevtill/pets2human/pull/110), say about that run. They are the 0.05 rows of
 controls 2 and 3. No extra score is computed for it.
+
+## Results (2026-12-23)
+
+Scored once, on commit `8298df8`. All 1,471 clips decoded. Numbers: [aggregate JSON](2026-12-23-yamnet-dog-calls-fsd50k.json).
+Brackets are 95% intervals from resampling uploaders.
+
+**Supported within scope.** With each uploader counted once, YAMNet named on average 98% of an uploader's bark clips and 84% of an uploader's growl clips
+correctly. Balanced accuracy is **0.911 (0.833 to 0.974)**. The bar was 0.75. The forecast was wrong: it expected about 0.8 and "inconclusive".
+
+The growl side is thin. It rests on 26 uploaders, 23 of them with one clip, and its own interval is wide: 0.842 (0.688 to 0.962).
+
+| Clips | Number | Uploaders, bark / growl | Balanced accuracy | Barks right | Growls right |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Primary** | 331 | 180 / 26 | 0.911 (0.833 to 0.974) | 0.98 | 0.84 |
+| 4. Only clips with a score of at least 0.1 | 294 | 157 / 23 | 0.950 (0.883 to 0.997) | 0.99 | 0.91 |
+| 5. Under 2 s | 79 | 35 / 5 | 0.886 (0.653 to 1.000) | 0.97 | 0.80 |
+| 5. From 2 s | 252 | 161 / 23 | 0.915 (0.837 to 0.980) | 0.98 | 0.85 |
+| 6. Development part | 221 | 100 / 15 | 0.956 (0.877 to 0.998) | 0.98 | 0.93 |
+| 6. Evaluation part | 110 | 80 / 11 | 0.851 (0.700 to 0.988) | 0.97 | 0.73 |
+| 8. Without the largest uploaders | 311 | 179 / 25 | 0.910 (0.831 to 0.974) | 0.98 | 0.84 |
+
+Two of these rows would not clear the bar alone: clips under 2 s and the evaluation part, which has only 11 growl uploaders. The development part
+would.
+
+**Simple baseline (control 1).** The brightness of the loudest window hardly separates growls from barks: area under the curve 0.623 (0.497 to 0.745).
+YAMNet's growl score minus its bark score reaches 0.950 (0.867 to 0.996). The difference is 0.327 (0.203 to 0.458), so
+brightness alone does not do what YAMNet does.
+
+**It does not call everything "bark".** On average 16% of an uploader's growls were named bark and 2% of an uploader's barks were named growl. Three bark clips had equal scores and were named
+"bark" by the tie rule, one of them with both scores at zero. No growl clip was tied.
+
+### Finding a call (control 2)
+
+Share of clips with at least one window at or above the threshold, for any of the six dog-call classes.
+
+| Threshold | Barks found | Growls found |
+| --- | ---: | ---: |
+| 0.05 | 86% (81 to 91) | 96% (87 to 100) |
+| 0.1 | 85% (80 to 90) | 92% (80 to 100) |
+| 0.2 | 83% (78 to 88) | 87% (73 to 98) |
+| 0.3 | 82% (77 to 88) | 78% (61 to 92) |
+| 0.5 | 74% (67 to 80) | 68% (50 to 84) |
+
+### False alarms (control 3)
+
+One clip per uploader. Share of clips with an alarm:
+
+| Threshold | Other animal (300) | Cat (247) | Human voice (300) | No animal, no voice (300) |
+| --- | ---: | ---: | ---: | ---: |
+| 0.05 | 17% (12 to 21) | 32% (26 to 38) | 11% (8 to 15) | 5% (2 to 7) |
+| 0.1 | 9% (6 to 13) | 18% (13 to 23) | 7% (4 to 10) | 3% (1 to 5) |
+| 0.2 | 4% (2 to 7) | 6% (3 to 9) | 4% (2 to 6) | 2% (1 to 4) |
+| 0.3 | 3% (1 to 5) | 4% (2 to 6) | 3% (1 to 5) | 2% (0 to 3) |
+| 0.5 | 2% (1 to 4) | 2% (0 to 4) | 3% (1 to 5) | 0% (0 to 1) |
+
+Alarms per minute of sound:
+
+| Threshold | Other animal (65 min) | Cat (43 min) | Human voice (41 min) | No animal, no voice (46 min) |
+| --- | ---: | ---: | ---: | ---: |
+| 0.05 | 1.5 (1.0 to 2.1) | 3.8 (2.9 to 4.6) | 1.5 (0.9 to 2.1) | 0.5 (0.2 to 0.9) |
+| 0.1 | 0.9 (0.5 to 1.3) | 2.0 (1.3 to 2.7) | 0.8 (0.4 to 1.3) | 0.4 (0.1 to 0.6) |
+| 0.2 | 0.4 (0.2 to 0.8) | 0.6 (0.3 to 1.1) | 0.4 (0.2 to 0.7) | 0.2 (0.1 to 0.3) |
+| 0.3 | 0.4 (0.1 to 0.7) | 0.4 (0.1 to 0.7) | 0.3 (0.1 to 0.5) | 0.1 (0.0 to 0.2) |
+| 0.5 | 0.1 (0.0 to 0.2) | 0.2 (0.0 to 0.4) | 0.2 (0.1 to 0.4) | 0.0 (0.0 to 0.1) |
+
+Cat clips set off the most alarms at 0.05. At 0.5 at most 3% of clips in any group set one off, but about a quarter of bark clips and a third of growl
+clips are missed.
+
+### Howls and whines (control 7, descriptive)
+
+Howl was the top dog-call class in 24 of 27 clips with "howl" in the title (17 uploaders). Whimper (dog) was the top class in 4 of 11 clips with
+"whine" or "whimper" in the title (7 uploaders). Nobody checked these titles against the sound.
+
+## Exploratory: what this means for #110
+
+[#110](https://github.com/lazarevtill/pets2human/pull/110) counts a window as a dog call when any of the six classes reaches 0.05. In FSD50K at that setting:
+
+- **Missed calls:** a call is found in 86% (81 to 91) of bark clips and 96% (87 to 100) of growl clips. This counts clips. The share of single calls
+  found is not measured.
+- **False alarms:** 1.5 (0.9 to 2.1) per minute on human voices, 1.5 (1.0 to 2.1) on other animals, 3.8 (2.9 to 4.6) on cats and 0.5 (0.2 to 0.9) on the rest.
+- **By window:** 2.0% (1.2 to 2.9) of windows are flagged on voices and 0.8% (0.3 to 1.4) where there is neither animal nor voice. #110 chose its setting on
+  clips without an animal, where 0.5% were flagged. Voices alone give more.
+- **Size:** in the 35 videos behind its result, #110 flagged 284 of 2,971 windows, 9.6%. If they behaved like the voice clips here, about 2 of those
+  9.6 points, one in five, would be false. Home videos may be noisier than these clips, so the true share is not known. This does not say in which
+  direction #110's difference would move.
+
+**Added after the score:** FSD50K's development labels can be incomplete, so some "false alarms" there may be dogs nobody labelled. In the evaluation
+part, which was labelled exhaustively, the rates at 0.05 are 0.8 (0.4 to 1.3) per minute on voices, 1.1 (0.4 to 2.0) on other animals, 2.8 (1.8 to 3.9) on cats and
+0.9 (0.2 to 1.8) on the rest. The first three are lower than in all clips, but the intervals overlap.
+
+## Limits
+
+- **Easy cases.** Clips with both a bark and a growl (29) were left out by the plan. A sound that changes from one to the other was not tested.
+- **Shared recordings.** Freesound clips are used in YouTube videos, and YAMNet was trained on YouTube sound. Overlap cannot be checked and would help YAMNet.
+  This is the strongest rival explanation left.
+- **What a growl clip is.** Titles and sound were not checked. Acted, edited and play growls may be among the 43 clips.
+- **Whole clips.** The score is the highest window of a clip. It does not say when a call starts, or how many there are.
+- **Clean recordings.** People upload sound effects. A home microphone across the room will miss more calls and may name them worse.
+- **Uploaders, not dogs.** Nothing here is about single dogs, breeds or the reason for a call. "Growl" is the name of a sound, not of a mood.
+- **Few growlers.** 26 growl uploaders, 23 with one clip. A handful of clips decides the growl side.
+
+## Deviations
+
+- Before the score: the choices in Amendment 1, among them 11 whine clips instead of the plan's 14.
+- After the score: one exploratory table, false alarms in the evaluation part. Adding it left every earlier number unchanged.
+
+## Next discriminating test
+
+The same rule, unchanged, on barks and growls of known dogs recorded with a room microphone, each call labelled by two listeners who do not see
+the scores, counted per dog. If the interval falls below 0.75 there, clean clips or shared recordings explain the result here.
+
+## Credits and reproduction
+
+FSD50K: Eduardo Fonseca, Xavier Favory, Jordi Pons, Frederic Font and Xavier Serra, [dataset](https://doi.org/10.5281/zenodo.4060432), CC BY 4.0, and the Freesound uploaders, each under
+their own licence. They are not named here, because that would identify the clips. YAMNet: Google, Apache 2.0. No endorsement is implied. Changes: sound resampled to
+16 kHz and reduced to class scores, then to totals.
+
+```
+python -m unittest tests.test_yamnet_dog_calls -v
+python -m experiments.yamnet_dog_calls fetch FSD_DIR PRIVATE_DIR OUT_JSON
+python -m experiments.yamnet_dog_calls listen YAMNET_DIR PRIVATE_DIR
+python -m experiments.yamnet_dog_calls score PRIVATE_DIR OUT_JSON
+```
+
+Python with the packages in [`yamnet_cat_labels_requirements.txt`](../../experiments/yamnet_cat_labels_requirements.txt), and macOS `afconvert`. FSD_DIR holds the unpacked ground truth
+(MD5 `ca27382c…`) and metadata (MD5 `b9ea0c82…`) archives.
+
+## Roles in this run
+
+- Plan: Claude Code (Opus 5.6). Data steward and analyst: a second Claude agent (Opus 5.6), which wrote the harness, Amendment 1 and this section.
+- Self-check by the analyst: a second script in plain Python, reading the labels again, gives the same primary (0.9114) and the same shares found at 0.05. It uses
+  the same saved scores, so it does not check the sound or YAMNet.
+- Independent check: pending. The sound stays on the analyst's machine until then and is deleted afterwards.
+- Maintainer: @lazarevtill
