@@ -1,5 +1,6 @@
 """Checks for experiments/puppy_pheromone_heldout.py on synthetic sessions only."""
 
+import importlib.util
 import tempfile
 import unittest
 import zipfile
@@ -76,6 +77,76 @@ class Analysis(unittest.TestCase):
         self.assertEqual(r["test1_shimmer_pheromone_minus_other"]["n"], 12)
         self.assertGreater(r["test1_shimmer_pheromone_minus_other"]["p"], 0.05)
         self.assertEqual(r["counts"]["sessions_all_six_features"], 47)
+
+
+class VerdictRule(unittest.TestCase):
+    def test_frozen_rule(self):
+        for args, expected in [((0.80, [0.70, 0.90], [0.05, 0.30]), "supported"),
+                               ((0.80, [0.70, 0.90], [0.00, 0.30]), "inconclusive"),
+                               ((0.60, [0.51, 0.70], [0.01, 0.20]), "supported"),
+                               ((0.59, [0.55, 0.65], [0.05, 0.30]), "falsified"),
+                               ((0.65, [0.50, 0.80], [0.05, 0.30]), "falsified"),
+                               ((0.20, [0.10, 0.30], [-0.50, -0.10]), "falsified")]:
+            self.assertEqual(t54.verdict(*args), expected, args)
+
+
+@unittest.skipUnless(importlib.util.find_spec("sklearn"), "needs scikit-learn")
+class Primary(unittest.TestCase):
+    def test_planted_effect_is_supported(self):
+        rows = synthetic(effect=1.5)
+        rows[0]["shimmer"] = None
+        r = t54.primary(rows, permutations=20)
+        self.assertEqual(r["counts"], {"sessions": 47, "pheromone_sessions": 24, "puppies": 12,
+                                       "litters_held_out_in_turn": 4})
+        self.assertGreater(r["acoustic"]["mean_within_puppy_auc"], 0.9)
+        self.assertEqual(sum(r["acoustic"]["puppies_by_auc"].values()), 12)
+        self.assertEqual(r["verdict"], "supported")
+        self.assertEqual(r["sensitivity_day_only_all_sessions"]["sessions"], 48)
+        self.assertEqual(r["added_control_label_permutation"]["p_one_sided"], 1 / 21)
+
+    def test_no_effect_is_not_supported_and_chance_is_half(self):
+        r = t54.primary(synthetic(effect=0.0, n_puppies=16, seed=3), permutations=150)
+        self.assertNotEqual(r["verdict"], "supported")
+        null = r["added_control_label_permutation"]
+        self.assertLess(abs(null["chance_mean"] - 0.5), 4 * null["chance_sd"] / 150 ** 0.5)
+
+    def test_effect_that_day_order_also_explains_is_not_supported(self):
+        rows = synthetic(effect=1.5)
+        for r in rows:
+            r["day"] = CONDITIONS.index(r["condition"]) + 1
+        r = t54.primary(rows, permutations=2)
+        self.assertEqual(r["day_only"]["mean_within_puppy_auc"], 1.0)
+        self.assertEqual(r["verdict"], "inconclusive")
+
+    def test_held_out_labels_never_reach_their_own_scores(self):
+        rows = synthetic(effect=1.5)
+        y, puppy, litter, _ = t54.design(rows)
+        x = t54.centred_features(rows, puppy)
+        flipped = np.where(litter == 0, 1 - y, y)
+        before, after = t54.litter_out_scores(x, y, litter), t54.litter_out_scores(x, flipped, litter)
+        np.testing.assert_array_equal(before[litter == 0], after[litter == 0])
+        self.assertFalse(np.array_equal(before[litter != 0], after[litter != 0]))
+
+    def test_days_with_equal_label_counts_tie(self):
+        rows = [{"puppy": str(p), "litter": p % 4, "condition": c, "day": d + 1, **dict.fromkeys(t54.FEATURES, 0.0)}
+                for p in range(16) for d, c in enumerate(np.roll(CONDITIONS, p // 4))]
+        y, puppy, litter, days = t54.design(rows)  # each litter holds all four orders, so every day is half pheromone
+        aucs = t54.aucs_by_puppy(t54.litter_out_scores(days, y, litter), y, puppy)
+        np.testing.assert_array_equal(aucs, np.full(16, 0.5))
+
+    def test_permutation_keeps_each_puppys_class_counts(self):
+        y, puppy, _, _ = t54.design(synthetic(effect=0.0)[1:])
+        g = np.random.default_rng(0)
+        shuffled = [t54.permute_within(y, puppy, g) for _ in range(5)]
+        for s in shuffled:
+            for p in np.unique(puppy):
+                self.assertEqual(s[puppy == p].sum(), y[puppy == p].sum())
+        self.assertTrue(any(not np.array_equal(s, y) for s in shuffled))
+
+    def test_litter_bootstrap_resamples_whole_litters(self):
+        values, litter = np.array([1.0, 1.0, 1.0, 0.0]), np.array([0, 0, 0, 1])
+        self.assertEqual(t54.litter_boot_ci(values, litter, np.random.default_rng(0)), [0.0, 1.0])
+        self.assertEqual(t54.litter_boot_ci(values[:3], litter[:3], np.random.default_rng(0)), [1.0, 1.0])
 
 
 if __name__ == "__main__":

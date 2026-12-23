@@ -159,6 +159,55 @@ Forecasts: test 1 survives (p < 0.01); test 2 survives (p < 0.05); test 4 betwee
   commit and both outputs are kept. Anything chosen after seeing results is labelled exploratory.
 - Budget: seconds of CPU. No audio, no network.
 
+## Amendment, 2026-12-23 (written and pushed before the primary was scored)
+
+The plan above is unchanged. The owner's go-ahead to fit and score this frozen model was recorded
+on 2026-12-23. It permits the run; the owner did not review this design or the input profile.
+
+**This is not a blind test.** These results on the same 139 sessions were known before this
+amendment: the secondary results below, and the
+[first independent check](https://github.com/lazarevtill/pets2human/pull/54#issuecomment-7937018395),
+which reported HNR 2.2 dB higher in 34 of 35 puppies and jitter lower in 29 of 35 in pheromone
+sessions. Three of the six model features were therefore known to differ, in the same table. The
+input profile made for this step also printed the pooled correlation of each feature with the
+label. A high score is expected. The features, model, folds, metric and rule stay as frozen.
+
+Choices the plan left open, fixed here:
+
+1. **Sessions for the day-only model.** The plan can be read two ways: day is present for all 140
+   sessions, but the acoustic model can use only 139. The verdict uses the same 139 sessions for
+   both. The day-only score on all 140 is reported beside it and cannot change the verdict.
+2. **Day is not centred.** One-hot day goes through the same scaler, model and folds. Centring it
+   would only encode which day the puppy with three sessions is missing.
+3. **Ties.** Predicted probabilities are rounded to six decimals before ranking. In two folds, test
+   days 3 and 4 have the same pheromone count in training, so their day-only scores are true ties.
+   Without rounding, solver round-off could break them.
+4. **Litter bootstrap.** Draw 7 litters with replacement, keep all their puppies, take the mean over
+   those puppies. 2,000 draws, seed 20261222. It is reported and does not enter the verdict.
+5. **Order of the rule.** The falsifier is applied first: interval includes 0.5, or mean below 0.60.
+   Then "supported" if the acoustic interval is above 0.5 and the paired interval is above 0.
+   Anything else is inconclusive. Both intervals in the rule are the puppy bootstrap.
+6. **Counts.** With four sessions a puppy's AUC can only be 0, 0.25, 0.5, 0.75 or 1 (ties add eighths), so
+   the number of puppies at each value is reported.
+
+**Added control. It cannot change the verdict.** Shuffle the pheromone label among each puppy's own
+eligible sessions. This keeps two of each for 34 puppies, and one of three for the puppy with a missing
+session. Refit all seven folds and score again, 1,000 times, seed 20261222. Report the mean, spread and
+central 95% of the shuffled scores, and the share at or above the real score. Expected mean: 0.50. In
+leave-one-litter-out folds a puppy's own labels never reach the model that scores it, so centring
+should not shift chance here, as it can when a puppy's other sessions are in training. If the mean is
+more than 0.01 from 0.50, then 0.5 is the wrong reference, and the result must say so next to the verdict.
+
+This control tests the pipeline. It does not separate pheromone from room, and neither does the primary.
+
+A full-size dry run on synthetic sessions, where day was random, put the day-only model at 0.36. A
+baseline can fall below 0.5 when the held-out litter offsets the day counts of the other litters. If
+that happens on the real table, the paired difference will look larger than the acoustic model's margin
+over 0.5. The margin over 0.5 is then the stricter reading and will be stated first.
+
+The primary runs once with `--primary` on the commit that holds this amendment, the code and its
+synthetic tests, and is written to its own JSON file. The secondary JSON is not rewritten.
+
 ## Results (scored once, 2026-12-22)
 
 Output: [aggregate JSON](2026-12-22-ext-puppy-pheromone-heldout.json). Input SHA-256 matched.

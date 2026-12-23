@@ -1,10 +1,12 @@
-"""T-54: puppy-level checks of the pheromone and harness whine effects (no fitted model).
+"""T-54: puppy-level checks of the pheromone and harness whine effects, and the held-out primary.
 
     python -B -m experiments.puppy_pheromone_heldout DATABASE_XLSX [--out RESULT_JSON]
+    python -B -m experiments.puppy_pheromone_heldout DATABASE_XLSX --primary [--out RESULT_JSON]
 
 Reads the per-session table of Zenodo 19050512 (Philippe, Massenet and Reby, CC BY 4.0) and
 prints aggregate numbers only. Names, file names and dates in the table never leave memory.
-The primary leave-one-litter-out model is frozen in the run record and is not run here.
+Without --primary no model is fitted. --primary fits the frozen leave-one-litter-out model
+(needs scikit-learn) and is scored once; the plan and its amendment are in the run record.
 """
 
 import argparse
@@ -21,6 +23,7 @@ SHA256 = "2efd361b49f942568cc4bc3acd7904f3865ebc45cd17a03b098e8e52fe011d5f"
 SEED = 20261222
 FLIPS = 20_000
 BOOT = 2_000
+PERMUTATIONS = 1_000
 PHEROMONE = {"PHEROMONE", "BOTH"}
 HARNESS = {"HARNESS", "BOTH"}
 FEATURES = {"hnr": "mean_harmonics_to_noise", "jitter": "jitter_local", "shimmer": "shimmer_local",
@@ -182,16 +185,140 @@ def analyze(rows):
     }
 
 
+def design(rows):
+    """Label, puppy, litter and one-hot test day of each session."""
+    y = np.array([int(r["condition"] in PHEROMONE) for r in rows])
+    days = np.array([r["day"] for r in rows])[:, None] == np.arange(1, 5)
+    return y, np.array([r["puppy"] for r in rows]), np.array([r["litter"] for r in rows]), days.astype(float)
+
+
+def eligible(rows):
+    """Sessions with all six features, from puppies that keep at least one session of each class."""
+    full = [r for r in rows if all(r[f] is not None for f in FEATURES)]
+    classes = {}
+    for r in full:
+        classes.setdefault(r["puppy"], set()).add(r["condition"] in PHEROMONE)
+    return [r for r in full if len(classes[r["puppy"]]) == 2]
+
+
+def centred_features(rows, puppy):
+    """The six features minus each puppy's own mean over the given sessions; uses no labels."""
+    x = np.array([[r[f] for f in FEATURES] for r in rows], float)
+    for p in np.unique(puppy):
+        x[puppy == p] -= x[puppy == p].mean(0)
+    return x
+
+
+def litter_out_scores(x, y, litter):
+    """Predicted pheromone probability of each session from a model fitted on the other litters."""
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import StandardScaler
+
+    scores = np.empty(len(y))
+    for k in np.unique(litter):
+        held_out = litter == k
+        model = make_pipeline(StandardScaler(), LogisticRegression(C=1.0, solver="lbfgs", max_iter=1000))
+        model.fit(x[~held_out], y[~held_out])
+        scores[held_out] = model.predict_proba(x[held_out])[:, 1]
+    return np.round(scores, 6)  # days with equal label counts are true ties; solver round-off must not break them
+
+
+def aucs_by_puppy(scores, y, puppy):
+    """Within-puppy AUC of each puppy, in sorted puppy order."""
+    return np.array([within_auc(scores[(puppy == p) & (y == 1)], scores[(puppy == p) & (y == 0)])
+                     for p in np.unique(puppy)])
+
+
+def litter_boot_ci(values, litter, generator, draws=BOOT):
+    """Percentile 95% interval of the mean over puppies, resampling whole litters."""
+    codes = np.unique(litter, return_inverse=True)[1]
+    total, size = np.bincount(codes, values), np.bincount(codes)
+    pick = generator.integers(0, size.size, size=(draws, size.size))
+    means = total[pick].sum(1) / size[pick].sum(1)
+    return [float(np.percentile(means, 2.5)), float(np.percentile(means, 97.5))]
+
+
+def permute_within(y, puppy, generator):
+    """Labels shuffled among each puppy's own sessions, so its class counts stay the same."""
+    out = y.copy()
+    for p in np.unique(puppy):
+        out[puppy == p] = generator.permutation(y[puppy == p])
+    return out
+
+
+def verdict(mean, ci, paired_ci):
+    """The frozen rule: falsifier first, then the three conditions for support."""
+    if ci[0] <= 0.5 <= ci[1] or mean < 0.60:
+        return "falsified"
+    return "supported" if ci[0] > 0.5 and paired_ci[0] > 0 else "inconclusive"
+
+
+def primary(rows, permutations=PERMUTATIONS):
+    """Frozen primary, plus the added label-permutation control that cannot change the verdict."""
+    used = eligible(rows)
+    y, puppy, litter, days = design(used)
+    x = centred_features(used, puppy)
+    puppy_litter = litter[np.unique(puppy, return_index=True)[1]]
+
+    def summary(aucs):
+        values, counts = np.unique(aucs, return_counts=True)
+        return {"n": int(aucs.size), "mean_within_puppy_auc": float(aucs.mean()),
+                "ci95_puppy_bootstrap": boot_ci(aucs, rng()),
+                "ci95_litter_bootstrap": litter_boot_ci(aucs, puppy_litter, rng()),
+                "puppies_by_auc": {f"{v:g}": int(c) for v, c in zip(values, counts)}}
+
+    acoustic = aucs_by_puppy(litter_out_scores(x, y, litter), y, puppy)
+    day_only = aucs_by_puppy(litter_out_scores(days, y, litter), y, puppy)
+    diff = acoustic - day_only
+    paired_ci = boot_ci(diff, rng())
+    result = summary(acoustic)
+
+    every = [r for r in rows if r["puppy"] in set(puppy)]  # the other reading of the plan: day is never missing
+    y_all, puppy_all, litter_all, days_all = design(every)
+    day_all = aucs_by_puppy(litter_out_scores(days_all, y_all, litter_all), y_all, puppy_all)
+
+    generator, null = rng(), []
+    for _ in range(permutations):
+        shuffled = permute_within(y, puppy, generator)
+        null.append(aucs_by_puppy(litter_out_scores(x, shuffled, litter), shuffled, puppy).mean())
+    null = np.array(null)
+    return {
+        "counts": {"sessions": len(used), "pheromone_sessions": int(y.sum()), "puppies": int(acoustic.size),
+                   "litters_held_out_in_turn": int(np.unique(litter).size)},
+        "acoustic": result,
+        "day_only": summary(day_only),
+        "acoustic_minus_day_only": {"mean": float(diff.mean()), "ci95_puppy_bootstrap": paired_ci,
+                                    "puppies_higher_equal_lower": [int((diff > 0).sum()), int((diff == 0).sum()),
+                                                                   int((diff < 0).sum())]},
+        "verdict": verdict(result["mean_within_puppy_auc"], result["ci95_puppy_bootstrap"], paired_ci),
+        "sensitivity_day_only_all_sessions": {
+            "sessions": len(every), "mean_within_puppy_auc": float(day_all.mean()),
+            "acoustic_minus_day_only_ci95": boot_ci(acoustic - day_all, rng())},
+        "added_control_label_permutation": {
+            "permutations": permutations, "chance_mean": float(null.mean()), "chance_sd": float(null.std(ddof=1)),
+            "chance_central95": [float(np.percentile(null, 2.5)), float(np.percentile(null, 97.5))],
+            "chance_max": float(null.max()),
+            "p_one_sided": float((1 + (null >= acoustic.mean() - 1e-12).sum()) / (1 + permutations))},
+    }
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("database")
+    ap.add_argument("--primary", action="store_true", help="fit and score the frozen held-out model instead")
     ap.add_argument("--out")
     a = ap.parse_args(argv)
     digest = hashlib.sha256(open(a.database, "rb").read()).hexdigest()
     if digest != SHA256:
         raise SystemExit(f"stop: SHA-256 {digest} does not match the frozen table")
-    result = {"input_sha256": digest, "seed": SEED, "sign_flips": FLIPS, "bootstrap_draws": BOOT,
-              **analyze(sessions(read_xlsx(a.database)))}
+    rows = sessions(read_xlsx(a.database))
+    if a.primary:
+        import sklearn
+        result = {"input_sha256": digest, "seed": SEED, "bootstrap_draws": BOOT,
+                  "scikit_learn": sklearn.__version__, **primary(rows)}
+    else:
+        result = {"input_sha256": digest, "seed": SEED, "sign_flips": FLIPS, "bootstrap_draws": BOOT, **analyze(rows)}
     text = json.dumps(result, indent=2)
     if a.out:
         with open(a.out, "w") as f:
