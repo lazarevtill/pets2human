@@ -140,6 +140,57 @@ the repository owner's standing direction of 2026-12-23. The owner has not revie
 modules already on `main`. It scores D, Dc, C1 and secondary 3 before seeing any result. Agreement means the same
 verdict, and means and interval ends within 0.002 (the solver may differ in the last digits).
 
+## Amendment 1 · 2026-12-23, written before anything was fitted or scored
+
+The plan left the points below open. They are fixed here by the analyst, after reading code and synthetic tests only.
+Nothing in the plan above is changed.
+
+**All scores.** Frame labels use the frame midpoint, on the frames both microphones cover. A session whose scored frames
+are all of one kind has no AUC. It is left out of its dog's mean but stays in training. A dog with no defined session is
+left out of that analysis, and the number of dogs is printed.
+
+**C1.**
+- An event is one reviewed `calls` interval with one of the six voiced labels, of any length. A dog's events are
+  counted over all its sessions.
+- Frames in any such interval are positive. All other frames, pants included, are negative.
+- Sessions without a voiced frame stay in training as negatives.
+- All 17 dogs train the detector; only dogs with 10 or more events enter the mean.
+- "At least 0.70" is read on the mean, not on its interval.
+
+**C2.** Each session is centred with its own mean over the scored frames, in training and in testing.
+
+**Shifted labels.** The roll is `n // 2` frames of the `n` scored ones. "Near 0.5" means within 0.05. A miss is reported
+as a failed control. It cannot change the verdict, because the plan's table does not name it.
+
+**Wrong-dog collar.**
+- The partner is `d01_collar_fresh.wrong_dog`: the next dog in the ordered list recorded on another date.
+- Each session is placed on the partner's collar file at the best onset lag. That lag would be rejected as an
+  alignment, which is the point.
+- Features are computed on that stretch. The probabilities come from the collar model that left out the *partner's*
+  date, so no model scores audio it was trained on.
+- The session's own pant labels are the reference. Sessions with less than 90% of their frames inside the partner's
+  file are left out, and the number used is printed.
+
+**Secondary 2.** "The linear one" is the primary room detector. The gap to the session-centred linear detector, which
+shares the boosted model's input, is printed beside it.
+
+**Secondary 3.** The first pass is the FirstLayer `E` intervals, read as in #16. A frame scores 1 inside one and 0
+elsewhere.
+
+**Secondary 4.** Pants are clipped to the scored stretch, and the shifted copies wrap around that stretch.
+
+**Secondary 5.** No model is refitted. Dogs are removed from the average, and the table is read on that group's D and
+Dc with the full cohort's C1. The 14 dogs of #81 are recomputed with #81's rule and must leave 3 dogs, 4 sessions and 218
+pants. For the left-out dates only ranges and verdict counts are printed.
+
+**Secondary 6.** Every pant frame is kept. Only the negatives are restricted.
+
+**Secondary 7.** Frames with a midpoint at or after the end of the last `calls` interval are not scored. The models are
+the primary ones, which did train on those frames.
+
+**Command.** The fixed command is unchanged. The scoring pass adds `--keep DIR`, which saves each fold's probabilities
+in a private folder outside Git so that a crash does not cost the whole run. It does not change any number.
+
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: D01; parents
