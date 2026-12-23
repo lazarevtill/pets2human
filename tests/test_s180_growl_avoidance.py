@@ -61,6 +61,11 @@ class Estimator(unittest.TestCase):
         perm = a.resample(GROUPS, np.random.default_rng(4), 50, False)
         self.assertTrue(np.all(np.sort(perm, axis=1) == np.arange(56)))
 
+    def test_pearson_matches_numpy(self):
+        rng = np.random.default_rng(6)
+        x, y = rng.normal(size=30), rng.normal(size=30)
+        self.assertAlmostEqual(float(a.pearson(x, y, None)), float(np.corrcoef(x, y)[0, 1]))
+
     def test_holm(self):
         self.assertEqual(a.holm([0.01, 0.04, 0.03]), [0.03, 0.06, 0.06])
 

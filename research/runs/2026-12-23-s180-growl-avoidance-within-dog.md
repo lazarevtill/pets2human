@@ -1,14 +1,18 @@
 # Run: within the same dog, does the change in the authors' avoidance score go with a change in growl formant spacing?
 
-- Status: **proposed**. This commit freezes the plan. Nothing has been scored.
+- Status: **contradicted within scope, narrowly**: under the frozen rule, no within-dog link of
+  |rho| ≥ 0.4 between the change in `avoid` and the change in growl dF. The forecast said
+  "inconclusive". Plan frozen in `3166302`; harness committed in `3b098a5` before scoring; the 56
+  dogs scored once on 2026-12-23.
 - Species and scope: dogs. One published workbook (S180). All 56 dogs, each with two
   Threatening Stranger Test encounters. Reanalysis of the authors' measurements and codes; no audio.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code
   (Opus 5.5) acts as track owner's agent, data steward, analyst and first self-check. An
   independent checker agent will replay the PR afterwards.
 - Repository commit, runtime version, date, command: branch `loop-s180-growl-avoidance-within-dog`
-  from `9c9343b`; Python 3.13.13, numpy 2.4.6, scipy 1.17.1; 2026-12-23. The command is fixed in
-  [Reproduce](#reproduce) once the harness exists.
+  from `9c9343b`; Python 3.13.13, numpy 2.4.6, scipy 1.17.1 (pandas 3.1.2 for the self-check);
+  2026-12-23. `python -I experiments/s180_growl_avoidance.py WORKBOOK > RESULT.json` (see
+  [Reproduce](#reproduce)).
 - Dataset source, pinned version and permitted use: S180 ESM 1, SHA-256 pinned below. CC BY 4.0.
   Local analysis; only aggregate numbers and original code are published.
 - Creator, collection and annotation credits, source and terms links, changes and applicable
@@ -31,11 +35,25 @@
   minus encounter 1.
 - Seed, validation procedure, resource budget and stop condition: seed 20261224. 100,000
   permutations, 10,000 bootstrap draws. Seconds of CPU. Stops on any check in [Eligibility](#eligibility).
-- Results: not yet run.
-- Control outcome and plausible remaining confounds: not yet run. Planned controls in [Controls](#controls).
-- Reproduction artifacts (public, payload-free): to be added with the harness.
-- Conclusion, no stronger than the evidence: not yet run.
-- One next discriminating test: to be written after the result.
+- Results: Spearman rho **−0.155 (95% interval −0.379 to +0.083)**, permutation p = 0.27, 56
+  dogs. The interval lies inside (−0.4, 0.4), so the frozen verdict is "no link of |rho| ≥ 0.4".
+  The margin is thin: the lower end is 0.021 from the bound, and an exploratory Fisher-z interval
+  reaches −0.408. No secondary survives Holm. See [Results](#results-2026-12-23).
+- Control outcome and plausible remaining confounds: dF does change between encounters, about 9
+  times the growl-to-growl variance (3.8 to 29.9), so there is an encounter-level signal that
+  `avoid` leaves mostly unexplained. On average, encounter 2 had a higher `avoid` score (+0.27)
+  and lower dF (−62 Hz). Exploratory: dF fell about as much in dogs whose score fell as in dogs
+  whose score rose. Order, stranger and behaviour stay confounded. See [Control results](#control-results).
+- Reproduction artifacts (public, payload-free): [result JSON](2026-12-23-s180-growl-avoidance-within-dog.json),
+  [exploratory JSON](2026-12-23-s180-growl-avoidance-within-dog-explore.json),
+  [harness](../../experiments/s180_growl_avoidance.py), [self-check](../../experiments/s180_growl_avoidance_check.py),
+  [tests](../../tests/test_s180_growl_avoidance.py).
+- Conclusion, no stronger than the evidence: in these 56 dogs, the between-encounter change in the
+  authors' `avoid` component does not track the change in growl dF at |rho| ≥ 0.4. A weaker link,
+  in either direction, is not excluded. The point estimate (−0.155) has the sign the fear-to-size
+  reading predicts if a higher score means more avoidance, which the release does not say.
+- One next discriminating test: the same frozen estimator within female-owner and mixed-gender
+  households of the 2016 study. See [Next test](#next-test).
 
 ## Question
 
@@ -257,20 +275,161 @@ branches, 2026-12-23). #97 asks about stranger sex in 23 dogs. #99 and #101 stud
 choices. #52 is the between-dog weight–dF draft. This test does not touch D01, #41 or the blocked
 drafts #26, #33, #52, #54, #60 and #74.
 
+## Results (2026-12-23)
+
+Scored once with the harness at `3b098a5`. No eligibility check stopped the run.
+
+**Counts.** 56 dogs, 215 growls (106 in encounter 1, 109 in encounter 2). Groups: two men 15,
+two women 18, one of each 23. Growls per encounter: 2 and 2 for 47 dogs, 1 and 2 for 6, 2 and 1
+for 3. Every dog's four scores differ between its encounters. No difference is tied.
+
+| Test | Dogs | Spearman rho | 95% interval | Permutation p | Holm p (6) |
+| --- | --- | --- | --- | --- | --- |
+| **Primary: `D_avoid` vs `D_dF`** | 56 | **−0.155** | **−0.379 to +0.083** | 0.27 | — |
+| S1: `D_avoid` vs `D_pitch` | 56 | −0.221 | −0.452 to +0.030 | 0.10 | 0.62 |
+| S2: `D_avoid` vs `D_length` | 56 | −0.077 | −0.347 to +0.195 | 0.57 | 1.0 |
+| S3: `D_stress` vs `D_dF` | 56 | −0.070 | −0.312 to +0.177 | 0.64 | 1.0 |
+| S4: `D_stand_wag` vs `D_dF` | 56 | +0.021 | −0.246 to +0.278 | 0.88 | 1.0 |
+| S5: `D_ocont` vs `D_dF` | 56 | −0.009 | −0.278 to +0.260 | 0.95 | 1.0 |
+| S6: one-man-one-woman dogs, woman − man | 23 | −0.192 | −0.499 to +0.191 | 0.38 | 1.0 |
+
+**Verdict under the frozen rule: no link of |rho| ≥ 0.4.** p is not below 0.05, and the whole
+interval lies inside (−0.4, 0.4). The forecast ("inconclusive", |rho| under 0.25) was right on the
+size and wrong on the verdict.
+
+The margin is thin. The lower end, −0.379, is 0.021 inside the bound. The plan's reach note used a
+Fisher half-width of about 0.27; the frozen bootstrap interval was narrower (half-width 0.23). See
+the exploratory interval checks below.
+
+In S6, the 23 one-man-one-woman dogs scored +0.19 higher on `avoid` toward the woman and growled
+58.0 Hz lower in dF toward the woman (plain means; #97's order-balanced estimate was +57.3 Hz man
+minus woman).
+
+## Control results
+
+1. **Encounter-level signal.** On the 47 dogs with 2 growls in both encounters, the between-encounter
+   dF change is 8.97 times what growl-to-growl variation predicts (3.79 to 29.92). Root mean square:
+   194.6 Hz between encounters, 91.9 Hz between two growls of one encounter. So dF does change
+   between encounters, and the `avoid` change explains little of it. This ratio includes any order
+   shift. Pitch 2.39 (0.88 to 4.59) and length 1.46 (0.83 to 2.59): not shown for those.
+2. **Synthetic recovery.** The 12 tests in `tests/test_s180_growl_avoidance.py` pass: a planted
+   correlation of about 0.78 (the plan said about 0.6) over 56 dogs gives "link" with the right sign, both ways; independent
+   values over 1,500 dogs give "no link"; the loader stops on varying scores, a growl with two
+   score sets, and a trial mismatch.
+3. **Leave one dog out.** rho stays between −0.195 and −0.113. No deletion flips its sign.
+4. **Dogs with 2 growls in both encounters.** rho −0.189 (−0.430 to +0.078), p = 0.23, 47 dogs.
+   This interval crosses −0.4, so the bound does not hold in this subset.
+5. **Order.** Encounter 2 minus encounter 1:
+
+   | Group | Dogs | Mean `D_avoid` (95% interval) | Mean `D_dF`, Hz (95% interval) |
+   | --- | --- | --- | --- |
+   | All | 56 | +0.275 (+0.042 to +0.520) | −62.1 (−112.1 to −8.3) |
+   | Two men | 15 | +0.375 (−0.079 to +0.903) | −80.4 (−161.7 to −3.8) |
+   | Two women | 18 | +0.433 (+0.143 to +0.744) | −148.6 (−237.7 to −74.7) |
+   | One of each | 23 | +0.086 (−0.330 to +0.488) | +17.6 (−71.9 to +126.2) |
+
+   On average, dogs scored higher on `avoid` and growled with lower dF in their second
+   encounter. The groups with the larger score rise had the larger dF drop. That is three groups,
+   and order, stranger pairing and session are confounded with it. The same-sex dF drop repeats
+   #97's control (−118 Hz on the same dogs, test 1 to test 2).
+6. **Within-group rho.** −0.077 (−0.318 to +0.178), p = 0.58. Per group: two men −0.43 (15 dogs),
+   two women +0.34 (18), one of each −0.17 (23). The signs disagree. Part of the pooled −0.155
+   comes from the groups' different order shifts.
+
+**Column audit (no acoustics, 112 encounters).** Means: `avoid` −0.18, `stand_wag` +0.10,
+`stress` −0.46, `ocont` −0.02. SDs: 1.01, 0.99, 0.73, 0.86. Pairwise Pearson r from −0.17 to
++0.24; Spearman from −0.28 to +0.27. This fits standardized component scores computed on a larger
+or different set of encounters (the 2016 study had 64 dogs). It does not prove it, and it says
+nothing about the sign.
+
+## Exploratory checks (chosen after scoring)
+
+From `--explore`, [exploratory JSON](2026-12-23-s180-growl-avoidance-within-dog-explore.json).
+None of these changes the verdict.
+
+- **Interval method.** Fisher-z interval for rho (SE √(1.06 / 53)): −0.408 to +0.121. It crosses
+  −0.4. Unstratified dog bootstrap: −0.379 to +0.092. The bound holds under both bootstraps but not
+  under the Fisher approximation. Read the bounded null as marginal.
+- **Rank transform.** Pearson r of the raw differences: −0.162, permutation p = 0.25. Its
+  stratified bootstrap interval, −0.333 to −0.012, excludes 0 while the permutation test does not.
+  Percentile intervals for r can be too narrow with long-tailed differences. This is not evidence
+  of a link.
+- **Is the dF drop tied to the score change?** Dogs whose `avoid` score rose (35): dF change
+  −66.8 Hz (−134.4 to +6.8). Dogs whose score fell (21): −54.1 Hz (−130.3 to +25.2). dF fell
+  about as much either way. The mean drop in the second encounter is not tied to the direction of
+  the `avoid` change. That fits an order or session effect better than a behaviour effect.
+
+## Self-check
+
+A second route shares only the workbook reader: a pandas long-format join of `data` to `acoust`,
+`scipy.stats.spearmanr`, and its own permutation and bootstrap loops (seed 7, 20,000 permutations,
+4,000 draws). Every rho, mean and ratio matched to 4 decimals. Primary p 0.2665 against 0.2659;
+interval −0.376 to +0.079 against −0.379 to +0.083. Result: PASS. This is a self-check by the same
+agent, not an independent check.
+
+## Evidence strength
+
+Weak to moderate for the bounded null. One dataset of 56 dogs, a thin margin that depends on the
+interval method, and undocumented column meaning and sign. The descriptive facts are firmer: dF
+changes between encounters well beyond growl-to-growl noise, and the mean dF drop in the second
+encounter is not tied to the direction of the `avoid` change. Both reproduced by the second route.
+
+## Limits
+
+- The four columns' construction and sign are not documented in the release. The 2016 full text is
+  not open. They are named as the authors' components only.
+- "No link of |rho| ≥ 0.4" is not "no link". A rho of −0.3 lies inside the interval.
+- Behaviour, stranger and encounter order are confounded within each dog. Nothing here is causal.
+- The growls are the authors' selection of at most 2 per encounter. The scores presumably cover the
+  whole encounter; the release does not say.
+- Owner gender, the 2016 moderator, is not in the sheet.
+- These are the same 56 dogs as #52, #97, #99 and #101. This is a new question on the same data,
+  not a replication.
+- rho of differences depends on the per-dog orientation (encounter 2 minus 1). The woman − man
+  orientation in S6 gave a similar value (−0.19).
+
+## Next test
+
+Score the same frozen estimator (Spearman rho of the change in `avoid` against the change in dF,
+within-group permutation, same bound) separately in the 2016 study's female-owner and mixed-gender
+households and in male-owner households. That is where Bálint and coauthors (2016) report the
+lower formants toward men. If the behaviour carries the size change, |rho| should reach 0.4 in the
+first subgroup and not in the second. **Missing input:** per-dog owner gender (and the 8 dogs not
+in S180). Only the authors hold it; there is no released table, and this loop contacts no one.
+
 ## Reproduce
 
-To be fixed with the harness commit.
+From a clean worktree at this branch's head. Python 3.13 with numpy 2.4.6, scipy 1.17.1 and, for
+the self-check, pandas 3.1.2. About 6 seconds per command.
+
+```
+mkdir -p cache/pongracz2024
+curl -fL --retry 3 -o cache/pongracz2024/265_2024_3452_MOESM1_ESM.xlsx \
+  'https://static-content.springer.com/esm/art%3A10.1007%2Fs00265-024-03452-9/MediaObjects/265_2024_3452_MOESM1_ESM.xlsx'
+WB=cache/pongracz2024/265_2024_3452_MOESM1_ESM.xlsx   # SHA-256 6c270d82…914585, checked by the harness
+python -I experiments/s180_growl_avoidance.py "$WB" > research/runs/2026-12-23-s180-growl-avoidance-within-dog.json
+python -I experiments/s180_growl_avoidance.py "$WB" --explore > research/runs/2026-12-23-s180-growl-avoidance-within-dog-explore.json
+python -I experiments/s180_growl_avoidance_check.py "$WB" research/runs/2026-12-23-s180-growl-avoidance-within-dog.json
+python -m unittest tests.test_s180_growl_avoidance
+```
+
+Both JSON files reproduce byte for byte. SHA-256: result `580709ed…4ce2d0`, exploratory
+`ff7aba56…21ab75`.
 
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: T-97 (parent
   [#97](https://github.com/lazarevtill/pets2human/pull/97); method parents #99 and #101). Plan
-  commit: this commit. PR: opened as a draft right after it.
+  commit `3166302`; harness commit `3b098a5`, before scoring; PR
+  [#102](https://github.com/lazarevtill/pets2human/pull/102).
 - Track owner / data steward / analyst / checker: @lazarevtill accountable; Claude Code (Opus 5.5)
-  as owner's agent, data steward, analyst and first self-check. Independent checker: a separate
-  agent, after the PR is ready.
-- Output from each role and unresolved responsibility: steward, source and column audit above;
-  analyst, to follow.
-- Independent replay or self-check; separate fresh-data replication if any: to follow. No fresh
-  data exist.
-- Links to contribution log, source-use row and proposed discovery impact: added with the result.
+  as owner's agent, data steward, analyst and first self-check, all in sequence. Independent
+  checker: a separate agent, after the PR is marked ready.
+- Output from each role and unresolved responsibility: steward, the source, terms and column audit
+  above, and the loader's join checks; analyst, the result and controls; self-check, the second
+  route above. Unresolved: the meaning and sign of the four columns; the independent check.
+- Independent replay or self-check; separate fresh-data replication if any: self-check only so
+  far. No fresh data exist.
+- Links to contribution log, source-use row and proposed discovery impact: [LOG.md](../../LOG.md),
+  [SOURCES.md use log](../../SOURCES.md#use-log), [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md).
+  Proposed impact: no discovery changed.

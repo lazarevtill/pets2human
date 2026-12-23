@@ -1,6 +1,7 @@
 """T-97: within the same dog, does the change in the authors' `avoid` score go with a change in growl dF?
 
     python -I experiments/s180_growl_avoidance.py 265_2024_3452_MOESM1_ESM.xlsx > RESULT.json
+    python -I experiments/s180_growl_avoidance.py 265_2024_3452_MOESM1_ESM.xlsx --explore > EXPLORE.json
 
 S180 workbook (Pongrácz, Dobos, Zsilák, Faragó and Ferdinandy 2024, ESM 1, CC BY 4.0): sheet `acoust` for the
 growl measures, sheet `data` only for each growl's behaviour scores, dog name, trial and stranger sex. Dogs are the
@@ -253,6 +254,35 @@ def analyse(dogs):
     return res
 
 
+def pearson(x, y, groups):
+    x = x - x.mean(-1, keepdims=True)
+    y = y - y.mean(-1, keepdims=True)
+    return (x * y).sum(-1) / np.sqrt((x ** 2).sum(-1) * (y ** 2).sum(-1))
+
+
+def explore(dogs):
+    """Exploratory, chosen after scoring: how fragile is the bound on the primary interval, and does the rank
+    transform matter? Fisher-z interval for Spearman rho (SE sqrt(1.06 / (n − 3))), an unstratified dog
+    bootstrap, and Pearson r of the raw differences with the same permutation and bootstrap. Then: is the
+    encounter-2 dF drop present both in dogs whose avoid score rose and in dogs whose score fell?"""
+    D, groups = diffs(dogs), np.array([x["group"] for x in dogs])
+    r, n = float(rho(D["avoid"], D["dF"])), len(dogs)
+    half = 1.96 * np.sqrt(1.06 / (n - 3))
+    one = np.zeros(n)
+    vals = rho(D["avoid"][idx := resample(one, np.random.default_rng(SEED), BOOT, True)], D["dF"][idx])
+    rose = D["avoid"] > 0  # no ties at 0 (every dog's two scores differ)
+    split = {}
+    for name, m in (("avoid_rose", rose), ("avoid_fell", ~rose)):
+        v = D["dF"][m]
+        split[name] = {"dogs": int(m.sum()), "mean_dF_2_minus_1": float(v.mean()),
+                       "ci95": boot_ci(lambda i, v=v: v[i].mean(-1), groups[m]),
+                       "groups": {g: int(np.sum(groups[m] == g)) for g in GROUPS}}
+    return {"primary_rho": r, "dF_change_by_avoid_direction": split,
+            "fisher_z_ci95": [float(np.tanh(np.arctanh(r) - half)), float(np.tanh(np.arctanh(r) + half))],
+            "unstratified_bootstrap_ci95": [float(v) for v in np.percentile(vals, [2.5, 97.5])],
+            "pearson_raw_differences": test(D["avoid"], D["dF"], groups, stat=pearson)}
+
+
 def _round(x):
     if isinstance(x, float):
         return round(x, 4)
@@ -266,6 +296,10 @@ def _round(x):
 def main(argv):
     check_digest(argv[1])
     dogs = load(read_workbook(argv[1]))
+    if "--explore" in argv:
+        json.dump({"exploratory": "chosen after scoring", "seed": SEED, **_round(explore(dogs))}, sys.stdout, indent=1)
+        print()
+        return
     res = {"source": "S180 ESM 1, sheets acoust and data", "seed": SEED, "draws": DRAWS, "boot": BOOT,
            "orientation": "encounter 2 minus encounter 1 (secondary 6: woman minus man)", **_round(analyse(dogs))}
     json.dump(res, sys.stdout, indent=1, ensure_ascii=False)
