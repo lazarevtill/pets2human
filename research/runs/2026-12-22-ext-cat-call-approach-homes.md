@@ -446,6 +446,12 @@ the input profile or amendment. The [request for direct evidence of approval for
 remains open. The analysis used only the S79 trial tables locally for non-commercial research.
 The published results contain only aggregate numbers. No stimulus audio was used.
 
+**The instruction, as given** (added by the analyst's session). On 2026-12-23, before part A was fitted, the repository owner told the
+coordinating agent session: "do all needed investigation and research in automode", then "All what allowed and
+clear licence - allowed - dont wait for me on anything". The agent read this as approval to fit frozen plans on
+clearly licensed data and entered it in the local guard file. **The words do not name this plan or any model.** The
+session is private, so there is no link to give. The owner can confirm or overrule that reading in the PR.
+
 ## Handoffs and track record
 
 - Track: B01, recipient response. Parent: [recipient response](../../theories/current/recipient-response.md).
