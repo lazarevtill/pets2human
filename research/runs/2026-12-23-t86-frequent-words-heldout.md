@@ -1,6 +1,13 @@
 # Run: canineLexical · do the 35 most frequent dog "words" keep their best activity link inside held-out channels, over 21 split draws?
 
-- Status: **proposed; plan frozen before any count of activities for these words**
+- Status: **contradicted within scope for the 35 most frequent words; moderate**
+  ([results](#results-2026-12-23)). On all 21 split draws, the within-channel link on held-out
+  channels had an upper bound under the frozen 0.02 bar (median 0.0040, largest upper bound
+  0.0096). A small link of about 0.004 is above the shuffle null on most draws, no larger than
+  for the next most frequent words, and mostly gone with video base rates. The secondary arm, the
+  paper's Table 7 words, passes the bar (median 0.0225), but those words were picked on every
+  channel. Exploratory checks show the leak can explain it. Plan frozen in `af47645`; harness and
+  tests in `c6ed952` before scoring; scored once at `c6ed952`
 - Species and scope: dogs; the released canineLexical text annotations only (no audio, no
   video). "Words" are model-derived vocal unit strings. "Activities" are video-model predictions.
   Nothing here concerns meaning, intent or feeling
@@ -8,8 +15,12 @@
   (Opus 5.5) is track owner, data steward, analyst and first self-check, in sequence (role
   overlap). A separately started checker agent will replay the PR afterwards
 - Repository commit, runtime version, date, command: branched from `9c9343b` (origin/main) on
-  2026-12-23. Python 3.13 and numpy from the shared environment; exact versions go in the output.
-  Command fixed in the code commit, before scoring
+  2026-12-23. Scored at `c6ed952` with Python 3.13.13 and numpy 2.4.6 (418 s on a shared machine,
+  2 threads). Command in [Reproduce](#reproduce)
+- Outputs: [scored run](2026-12-23-t86-frequent-words-heldout.json), SHA-256
+  `5bc8a8495d072da40920ffbc94b9ac3cdbd4ef9317923e3bf766e83d8f7afd5f`;
+  [exploratory checks](2026-12-23-t86-frequent-words-heldout-exploratory.json), SHA-256
+  `f8d097786dfa84b398747d9a5d27bfbd17e9f9cb0bab00d915849767f599395c`. Aggregates only
 - Track: **T-86** ([PR #86](https://github.com/lazarevtill/pets2human/pull/86), plan `b61c453` on
   branch `loop-dog-lexical-channel-null`, not merged). This is #86's stated next test. Parent claim:
   Wang, Li, Zhang, Wu and Zhu (2024), [Phonetic and Lexical Discovery of Canine Vocalization](https://aclanthology.org/2024.findings-emnlp.816),
@@ -238,13 +249,187 @@ numpy only, 2 threads. Under 30 minutes in total, most of it the 4,200 permutati
 background. One scoring run. If a bug is found after scoring, the fix and both runs are reported,
 and the first verdict stays visible.
 
+## Reproduce
+
+From the repository root, with DIR holding the pinned files (fetch them from the Hugging Face
+revision above; the script checks the three data digests and stops on a mismatch):
+
+```sh
+OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 \
+  python -I experiments/lexical_frequent_words_heldout.py DIR research/runs/2026-12-23-t86-frequent-words-heldout.json
+python -m unittest tests.test_lexical_frequent_words_heldout
+```
+
+On this machine DIR was the shared read-only cache folder `canine-lexical-data/`. The run takes
+about 7 minutes, most of it the 4,200 permutations. `--reproduce-only` runs only the check
+against #86 (about 3 s).
+
+Added after the scored run (exploratory; about 20 s; aggregates only):
+
+```sh
+python -I experiments/lexical_frequent_words_heldout_explore.py DIR research/runs/2026-12-23-t86-frequent-words-heldout-exploratory.json
+```
+
+## Results (2026-12-23)
+
+Scored once at `c6ed952`. No bug was found after scoring. Before any number for the frozen word
+sets was computed, the harness recomputed #86's strongest-CS set on all 21 salts and matched
+#86's published M_S, M_pooled, M_within and M_within interval exactly on every salt.
+
+### Inputs
+
+33,778 sentences and 91,977 predicted clips. 651,930 word rows; 646,215 join an activity row;
+7,266 distinct joined words. Sentences: 15,288 in 529 YouTube channels, 14,462 in 56 accounts,
+4,028 AudioSet (excluded). These match #86. Over the 21 salts, E held 267 to 318 of the 585
+groups. The effective number of E groups (1/Σp² of joined occurrences) was 13.5 to 32.3 (median
+16.6). Every W35 and T7 word had S pairs on every salt; no word was dropped. The fewest S
+occurrences of any W35 word on any salt was 726, in at least 93 S groups.
+
+### Primary arm: the 35 most frequent words (decides)
+
+| Over the 21 draws | Min | Median | Max |
+| --- | --- | --- | --- |
+| M_S, pooled CS on S (selection value) | 0.0276 | 0.0308 | 0.0365 |
+| M_pooled, pooled CS on E | 0.0041 | 0.0071 | 0.0120 |
+| Shrinkage M_pooled / M_S | 0.13 | 0.23 | 0.44 |
+| **M_within, within-channel CS on E (primary)** | **0.0010** | **0.0040** | **0.0061** |
+| Lower bound of M_within | −0.0014 | | 0.0024 |
+| Upper bound of M_within | 0.0034 | 0.0067 | 0.0096 |
+
+On the frozen salt 20261223: M_within 0.0039 (0.0020 to 0.0066), M_pooled 0.0053 (0.0015 to
+0.0099), M_S 0.0343. Every draw is in the JSON (`draws.W35`).
+
+**Decision: contradicted within scope.** The upper bound of M_within is below 0.02 on 21 of 21
+draws (11 needed). The median is 0.0040, not 0.02. The lower bound is above 0 on 14 of 21 draws.
+The falsifier is met for a within-channel link of 0.02 or more. It is not met for any link: a
+link of about 0.004 is likely present (see B1). The plan's falsifier sentence said "a link"; the
+frozen rule tests the 0.02 bar.
+
+The best pair of a word changed often across draws. The most common pair of a word was picked on
+a median of 10 of 21 draws, and words had 3 to 10 different best pairs. Pooled CS on E was under
+half of M_S on all 21 draws.
+
+Forecast: right for the primary (contradicted; median between −0.01 and 0.01; pooled under half
+of M_S). Wrong for T7 (below).
+
+### Baselines and comparisons (planned; do not decide)
+
+| Comparison over the 21 draws | Median M_within on E (min to max) | Upper bound < 0.02 | Lower bound > 0 | Rule would say |
+| --- | --- | --- | --- | --- |
+| **W35, primary** | **0.0040 (0.0010 to 0.0061)** | **21** | **14** | **contradicted** |
+| B3, #86's strongest-CS set | 0.0081 (−0.0042 to 0.0215) | 6 | 4 | inconclusive |
+| R1, frequency counted on S only | 0.0045 (0.0024 to 0.0076) | 21 | 15 | contradicted |
+| R2, video base rates | 0.0010 (−0.0004 to 0.0022) | 21 | 3 | contradicted |
+| T7, Table 7 words (leaked) | 0.0225 (0.0077 to 0.0369) | 2 | 18 | supported |
+
+- **B1, shuffle null.** Shuffling sentence contexts inside E groups gave null means of −0.0001
+  to 0.0002, and every null 95% range lay inside −0.0032 to 0.0031. The observed W35 value was at
+  or above the null's top on most draws: p ≤ 0.05 on 19 of 21 salts (p = 0.005, the floor with 200
+  permutations, on 14). So the small link is not shuffle noise. For T7, p ≤ 0.05 on 19 of 21.
+- **B2, comparator words** (ranks 36 to 105). Mean M_within per salt 0.0025 to 0.0090 (median
+  0.0061). The share of comparator draws at or above W35 had a median of 0.82 (0.09 to 1.00). The
+  most frequent words carry no more link than the next 70.
+- **B3, #86's set.** Reproduced exactly. Under this run's 21-draw rule it is inconclusive.
+- **R1.** Counting frequency on S only changed 1 to 7 of the 35 words per salt. Same verdict.
+- **R2.** With each video's own base rate, the link fell to 0.0010; the largest upper bound was
+  0.0038. Most of the 0.004 is between videos of the same channel.
+- **T7, the paper's Table 7 words** (activity from the paper, direction picked on S). Median
+  M_within 0.0225, M_pooled 0.0604 against M_S 0.0771. The rule would say supported. The forecast
+  (under 0.02) was wrong. The authors picked these words and activities on all channels,
+  including every E half here, so this arm is not held out.
+
+### Exploratory checks (chosen after the scored run; decide nothing)
+
+Script: `experiments/lexical_frequent_words_heldout_explore.py`, which imports the scored harness
+unchanged. Output: [exploratory JSON](2026-12-23-t86-frequent-words-heldout-exploratory.json).
+
+- **X2, the paper's pick made in-sample (a leak benchmark for T7).** On all joined occurrences,
+  including AudioSet: the 200 most frequent non-noisy words, each with its best pair, and the 35
+  with the highest CS. This recovers 31 of the 35 Table 7 words, 30 with a Table 7 activity. So
+  the release and this CS reproduce the paper's pick closely. Scored on the E halves (in-sample):
+  median M_within 0.0324 (0.0163 to 0.0449), lower bound above 0 on 21 of 21. In-sample picking
+  alone gives more than T7's 0.0225.
+- **X1, the paper's pick made on S only (held out).** The same pick on S, scored on E. It picked
+  10 to 26 Table 7 words per salt, and 32 to 35 of its words had S CS above 0.07. Median M_within
+  0.0070 (−0.0053 to 0.0191); upper bound under 0.02 on 12 of 21; the rule would say contradicted.
+  Pooled CS fell from 0.114 on S to 0.021 on E (medians).
+- **X3, each word's largest E group removed** (the group with the most of that word's pairs,
+  chosen without the outcome). W35 is unchanged (median 0.0040; upper bound under 0.02 on 21).
+  T7 falls from 0.0225 to 0.0078 (−0.0005 to 0.0187); upper bound under 0.02 on 12 of 21. Most of
+  T7's held-out link sits in one group per word.
+- **A seesaw.** Word `136` with "Standing after" shows the pattern. When a few large channels fall
+  in S, its S CS is high (0.08 to 0.15) and its E CS low (−0.013 to 0.051); when they fall in E,
+  S often picks another activity, and the paper's pair shows pooled CS of 0.08 to 0.15 on E. T7 fixes the activity from all channels, so it scores the
+  favourable half every time.
+
+### Self-check
+
+The harness reproduced #86's published values for #86's set on all 21 salts, to the fourth
+decimal, from code that shares no lines with #86's. This checks the parsing, split hash,
+Algorithm 1, CS measures and bootstrap against an implementation that a separate checker replayed.
+A same-agent rerun of the scored command gave identical JSON apart from `seconds` (418.2 against
+386.6), and a rerun of the exploratory script gave a byte-identical file. This is a
+self-check by the same agent, not an independent replication.
+
+### Interpretation, evidence strength and limits
+
+In the released canineLexical data, the 35 most frequent dog "words" (all single phone units)
+carry at most a tiny activity link inside held-out channels and accounts: about 0.004, a fifth of
+the 0.02 bar and a seventeenth of the 0.07 the paper treats as a link. It is above the shuffle
+null on most draws. It is no larger than for less frequent words, and most of it is between
+videos of one channel. It holds on every split draw, unlike #86's result.
+
+The paper's own Table 7 words keep a larger link on the held-out halves, but they were chosen on
+all channels. The same pick made in-sample on this release gives more; made on half the channels
+it gives about 0.007; and removing each word's largest group cuts Table 7 to about 0.008. So this
+release does not show that the paper's top 35 links carry to channels not used to pick them. It
+does not show that they do not; it cannot test them cleanly. Nothing here is a word meaning.
+
+Evidence strength: **moderate for the primary, within this release and its model-made units and
+labels.** Frozen plan and word list, harness checked against #86 before scoring, one scoring run,
+all 21 draws with the same verdict and a wide margin, and R1, R2 and X3 agree. **Not interpretable
+for T7** as a held-out test, by design.
+
+Limits:
+
+- Activity labels are TSN predictions with top-1 accuracy 0.61, so label noise shrinks any link.
+  This tests the published pipeline's outputs, not dogs' behaviour.
+- Words are model units. All 35 in the primary are single phone clusters, so this is a test of
+  frequent phones, not of the multi-phone "words" the paper highlights.
+- The 21 draws reuse one release. They are not 21 independent samples, and they share #86's
+  salts. The effective number of E groups is 13.5 to 32.3.
+- The 0.02 bar was set by this track. A link of about 0.004 is not excluded and is likely present.
+- Video base rates (R2) also remove real links if a whole video shows one activity, so R2 is
+  conservative.
+- A channel is not a dog. One uploader may appear as a channel and an account, which would leak
+  between halves and favour transfer.
+- Table 7 lists activities without direction. Direction was picked on S for T7.
+- The video owners' permission is undocumented (T-19).
+
+### One next discriminating test
+
+Is the small residual link (about 0.004) a dog vocal unit link or the recording scene? Score the
+35 most frequent noise units (the words this run and the paper exclude as noisy) the same way on
+the same 21 salts, with the same bar and shuffle null. If noise units show a within-channel link
+as large as the vocal units', the residual is the scene (for example outdoor running against
+indoor lying), not dog vocal units. If they show none, the vocal units hold a small, real link.
+
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: T-86; parent #86 (plan
-  `b61c453`); plan commit and PR added after push
+  `b61c453`, not merged). Plan commit `af47645`; harness `c6ed952`;
+  [PR #100](https://github.com/lazarevtill/pets2human/pull/100)
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill as track
-  owner, data steward, analyst and first self-check (role overlap). Independent checker to follow
-- Output from each role and unresolved responsibility: steward: pinned files, digests, licence
-  basis and the open video-owner gap. Analyst: code, tests, scored JSON
-- Independent replay or self-check: pending
-- Links to contribution log, source-use row and proposed discovery impact: added with results
+  owner, data steward, analyst and first self-check, in sequence (role overlap). An independent
+  checker agent will replay this PR
+- Output from each role and unresolved responsibility: steward: pinned files and digests, the
+  licence basis, the open video-owner gap, and ledger row S366 (a duplicate of S310 on #86's
+  branch, for the maintainer to merge). Analyst: harness, tests, scored and exploratory JSON.
+  The paper text was extracted with pypdf 6.1.1 in a private venv outside Git; the PDF and the
+  authors' code were read from scratch copies, removed after the run
+- Independent replay or self-check: same-agent self-check above. No independent replay yet. No
+  fresh-data replication
+- Links to contribution log, source-use row and proposed discovery impact: [LOG.md](../../LOG.md),
+  [SOURCES.md use log](../../SOURCES.md#use-log), [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md).
+  Proposed impact: qualifies #86's proposed README row; no README change here, because that row
+  is on #86's unmerged branch

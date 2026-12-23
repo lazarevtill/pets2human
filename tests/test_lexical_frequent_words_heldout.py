@@ -131,5 +131,19 @@ class FrozenLists(unittest.TestCase):
         self.assertEqual(set(t.PUBLISHED_86), set(t.SALTS))
 
 
+class ExploratoryHelpers(unittest.TestCase):
+    def test_largest_group_out_and_pick_order(self):
+        from experiments import lexical_frequent_words_heldout_explore as x
+        n = np.array([[1.0, 5.0, 2.0], [4.0, 0.0, 3.0]])
+        out = x.drop_largest((n, n.copy(), n.copy(), n.copy(), n.copy()))
+        self.assertEqual(out[0].tolist(), [[1.0, 0.0, 2.0], [0.0, 0.0, 3.0]])
+        self.assertEqual(n[0, 1], 5.0)  # inputs are not changed
+        cs = np.full((4, 2, t.N_CLASSES), -0.01)
+        cs[0, 1, 2], cs[1, 0, 5], cs[2, 0, 5], cs[3, 0, 1] = 0.2, 0.3, 0.3, 0.9
+        rows, val = x.pick({"words": ["d", "c", "b", "a"]}, cs, [0, 1, 2])  # word 3 is not frequent
+        self.assertEqual(rows[0].tolist(), [2, 1, 0])  # CS first, then word string
+        self.assertEqual((rows[1].tolist(), rows[2].tolist()), ([0, 0, 1], [5, 5, 2]))
+
+
 if __name__ == "__main__":
     unittest.main()
