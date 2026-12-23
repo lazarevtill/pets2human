@@ -1,6 +1,8 @@
 # Run: T-9 · does new code, written from #29's frozen plan alone, reproduce the eight-cat other-homes meow match?
 
-- Status: **proposed** (this commit freezes the plan; nothing has been scored)
+- Status: **reproduced** under the frozen rule (#29's counts, numbers and verdict "supported within
+  scope"). Two of the three named feature checks give "cat plus home" instead. The plan below was
+  frozen at `07fab38` before any code or score; results start at [Results](#results--2026-12-23).
 - Species and scope: cats; CatMeows 1.0.2 only; the 8 cats outside the ten-cat home that #29
   scored. An independent reimplementation of [PR #29](https://github.com/lazarevtill/pets2human/pull/29)
   on the same data, not new data.
@@ -262,17 +264,138 @@ p-values from the same orders, intervals and verdict under #29's rule.
 - The agent knew the target numbers.
 - The pitch arm cannot reproduce T-9's tracker, so it is a check of the idea, not of #29's numbers.
 
+## Results · 2026-12-23
+
+Scored once at commit `7944e37` (harness, test and output committed together, #29's code and JSON
+still unopened). Runtime about 20 s, one process. Output:
+[2026-12-23-t9-other-homes-reimpl.json](2026-12-23-t9-other-homes-reimpl.json), SHA-256
+`876703bcba6697e4dec168f632acaad206a22b64398982e67e063c2f1b8a7616`.
+
+**Audit.** Every count matched #29's on the first audit run, so no code or rule changed after it:
+439 clips, 21 cats, 11 homes; 10 metric cats with 187 clips; 8 test cats in 8 homes, 213 clips,
+7 female and 1 male, clips 54, 48, 27, 27, 26, 21, 5, 5, session numbers 2, 2, 3, 3, 3, 3, 3, 4;
+3 unused cats (5, 14 and 20 clips); 47 blocks with the planned cell counts; 128 matches, 24 pairs,
+8 cats; 74 matches, 22 pairs, 8 cats in the other-situation subset. Clips last 1.09 to 4.00 s.
+WAV headers all mono 16-bit 8 kHz.
+
+**Pre-score audit.** 30,206 comparisons, none above r = 0.90 (highest 0.651). Scoring went ahead.
+
+**Primary (128 matches, 24 pairs, 8 cats).**
+
+| Arm | Accuracy | 95% interval | One-sided p | #29 published |
+| --- | --- | --- | --- | --- |
+| Vocal | 0.788 | 0.492 to 1.000 | 0.00005 | 0.788 (0.49 to 1.00) |
+| Handles | 0.443 | 0.121 to 0.766 | 0.772 | 0.443 |
+| Vocal minus handles (Δ) | 0.344 | 0.012 to 0.677 | 0.00045 | 0.344 (0.012 to 0.677) |
+
+p = max(0.00005, 0.00045) = **0.00045** (#29: 0.00025). Verdict under #29's rule: **supported
+within scope**, no wording limit. Gaps to the published values: vocal −0.0002, handles +0.0005,
+Δ +0.0004, all within tolerance. **Reproduction rule: reproduced.** The p gap is draw noise
+(A5): 9 rather than 5 of 20,000 orders reached the true Δ. Null means: vocal 0.500, handles 0.500.
+Leaving one cat out, vocal ranges 0.708 to 0.864, handles 0.342 to 0.534, Δ 0.261 to 0.413.
+Handles p = 0.77: the handles did not identify cat and home here.
+
+**Also reported (uncorrected p).**
+
+1. Other session and other situation (74 matches, 22 pairs, 8 cats): vocal 0.846 (0.629 to
+   1.000), p 0.00015; handles 0.360; Δ 0.486 (0.087 to 0.885), p 0.0001. Supported under the rule.
+2. Pitch and duration as the vocal arm (this run's own tracker): 0.813 (0.559 to 1.000), p 0.00005;
+   minus handles 0.370 (0.044 to 0.695), p 0.00055. Vocal p ≤ 0.05, so the "headset" wording limit
+   does not apply. No clip needed the all-frames fallback.
+3. Per numbered cat (pairs, vocal, handles): T01 7, 0.683, 0.504; T02 4, 1.000, 0.950; T03 7,
+   0.982, 0.436; T04 7, 0.815, 0.409; T05 7, 0.754, 0.392; T06 6, 0.696, 0.522; T07 5, 0.900, 0.333;
+   T08 5, 0.500, 0.100.
+
+**Named checks (fixed before scoring).** The vocal arm is 0.788, p 0.00005 in all four.
+
+| Check | Handles | Δ (95% interval) | p | Verdict under #29's rule |
+| --- | --- | --- | --- | --- |
+| Primary | 0.443 | 0.344 (0.012 to 0.677) | 0.00045 | supported within scope |
+| S1 handles as one joined segment | 0.458 | 0.330 (−0.019 to 0.678) | 0.0006 | inconclusive, "cat plus home" |
+| S2 duration of the vocal segment | 0.443 | 0.344 (0.012 to 0.677) | 0.00045 | supported within scope |
+| S3 power divided by 256 | 0.493 | 0.295 (−0.055 to 0.644) | 0.00245 | inconclusive, "cat plus home" |
+| S4 bias-corrected jackknife | 0.443 | 0.344 (0.016 to 0.681) | 0.00045 | supported within scope |
+
+The meow arm does not move. The handles arm does: joining the two edges, or raising the floor of
+ln(band + 1) relative to the spectrum, moves handles toward 0.5 and Δ's lower end below 0. The
+handles sit near the recorder's codec floor (C01), so the +1 in ln(band + 1) decides how much of
+their quiet bands the features keep.
+
+## Exploratory, after the output was committed
+
+Labelled exploratory: decided and done after seeing the results.
+
+- **Trace to #29's code and JSON** (plan step 4). #29's JSON and the `summary` and feature lines of
+  `experiments/cat_identity_one_household.py` were opened after `7944e37` was pushed. #29's code
+  pools the frames of the two separately mean-removed edges (this run's A1 choice) and uses the
+  unscaled squared magnitude of the integer samples (A3). It takes the duration of the vocal
+  segment (S2 here), which leaves the true-order result unchanged. Every estimate, interval,
+  leave-one-cat-out range and per-cat value in the primary and other-situation results, and the
+  audit's 30,206 comparisons, equal #29's JSON to the five decimals it reports. Only the p-values
+  differ: Δ 0.00045 against 0.00025, handles 0.772 against 0.777, from different permutation draws.
+  #29's own pitch tracker gave 0.838 and Δ 0.395 (−0.045 to 0.835); this run's tracker gives 0.813
+  and 0.370 (0.044 to 0.695). Neither triggers the headset limit.
+- **A reading of the published numbers.** The vocal interval itself starts at 0.492, below chance.
+  Δ's interval clears 0 partly because the handles score below chance (0.443, not significant).
+  With handles at exactly 0.5, the margin's lower end would be about −0.008. No new test was run.
+- **Self-check.** A second run gave a byte-identical JSON. The synthetic test passes, and the full
+  suite (`python -m unittest discover -s tests`) passes.
+
+## Conclusion, evidence and limits
+
+- **Conclusion, no stronger than the evidence:** #29's text is complete enough: new code written
+  from it alone gives #29's counts, numbers and verdict. The eight cats are matched across sessions
+  by their meows under every check (0.788, p 0.00005). Whether the meow beats the clip's own edges
+  is not robust. Under two of three named, defensible ways to summarise the edges, Δ's interval
+  reaches below 0 and #29's own rule gives "cat plus home". #29's choices are the more natural
+  reading of T-9's text, but nothing in the text explains them, and the verdict depends on them.
+- **Evidence strength:** strong for the code path (an independent rebuild matches to five
+  decimals). Moderate for the fragility of the margin over background (two pre-named checks, one
+  dataset, 8 cats). Nothing here bears on what a meow means.
+- **Limits:** same data and the same project's texts as #29; not a replication on new cats. The
+  analyst knew the headline. S1 to S3 are three of many possible choices; S3 is a less literal
+  reading of "power spectrum of integer samples". p-values are Monte Carlo. 8 cats, two with 5
+  clips; T02's handles (0.950) and T08's (0.100) pull the handles interval wide. The handles are a
+  weak background control (#32), so a margin over them is weak evidence of a voice either way.
+- **Proposed discovery impact:** qualifies the README sentence on the eight other-home cats: the
+  numbers reproduce, but the margin over surrounding audio depends on how that audio is summarised.
+- **One next discriminating test:** a floor sweep of the background arm, frozen in advance. On the
+  same 128 matches, score the handles with ln(band + c), with c set beforehand from the metric cats'
+  handle band energies (for example their 1st, 10th and 50th percentiles), and the vocal arm
+  unchanged. If Δ's lower end stays above 0 at every floor, the current wording holds. If it falls
+  below 0 where the handles carry the most identity, the README should say "cat plus home".
+
+## Reproduce
+
+From a clean worktree at this PR's head, with the archive above (SHA-256 checked by the harness):
+
+```sh
+OMP_NUM_THREADS=2 python -I experiments/t9_other_homes_reimpl.py DATASET_ZIP OUT.json --audit   # counts only
+OMP_NUM_THREADS=2 python -I experiments/t9_other_homes_reimpl.py DATASET_ZIP OUT.json           # about 20 s
+shasum -a 256 OUT.json   # 876703bcba6697e4dec168f632acaad206a22b64398982e67e063c2f1b8a7616
+python -m unittest tests.test_t9_other_homes_reimpl
+```
+
+Python 3.13.13, numpy 2.4.6, scipy 1.17.1, soundfile 0.14.0. The archive is read in place; no
+scratch copy of audio is made.
+
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: T-9 (second cohort); parent
   [PR #29](https://github.com/lazarevtill/pets2human/pull/29) (plan commit `7a4a5d7`), grandparent
-  [PR #9](https://github.com/lazarevtill/pets2human/pull/9) (plan commit `ae60694`). This plan
-  commit and the PR are added after push.
+  [PR #9](https://github.com/lazarevtill/pets2human/pull/9) (plan commit `ae60694`). Plan commit
+  `07fab38`; scored output `7944e37`;
+  [PR #96](https://github.com/lazarevtill/pets2human/pull/96).
 - Track owner / data steward / analyst / checker: @lazarevtill accountable; Claude Code (Opus 5.5)
   as track owner, data steward, analyst and first self-check, one agent; an independent checker
   agent replays afterwards.
 - Output from each role and unresolved responsibility: steward, digests, terms and name counts;
-  analyst, harness, test and output after this commit; checker pending.
+  analyst, harness, synthetic test, scored JSON and this record; self-check, byte-identical replay
+  and the post-commit trace to #29's JSON. Independent check pending.
 - Independent replay or self-check; separate fresh-data replication if any: this run is itself an
-  independent reimplementation of #29's code path on the same data. No fresh data.
-- Links to contribution log, source-use row and proposed discovery impact: added with the results.
+  independent reimplementation of #29's code path on the same data, by an agent that did not read
+  #29's code before scoring. No fresh data.
+- Links to contribution log, source-use row and proposed discovery impact:
+  [LOG.md](../../LOG.md), [SOURCES.md](../../SOURCES.md#use-log),
+  [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md); README sentence on the eight other-home cats
+  qualified.
