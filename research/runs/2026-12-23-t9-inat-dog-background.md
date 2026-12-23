@@ -371,7 +371,7 @@ remain entangled, and the strata are small.
 
 In open iNaturalist recordings of dogs, in pairwise tests, the quiet part that YAMNet did not mark as dog or voice
 matched the same recorder account across dates: pairwise accuracy 0.83 (0.70 to 0.95; chance 0.50), 11 recorders,
-median gap 299 days. This repeats #77's cat result (0.77, 20 observers) on new recorders and another species, with
+median gap 299 days. This repeats #77's cat result (0.77, 20 observers) on a different species and recording set, with
 the same frozen harness and decision rule. The match held where time drift works against it, across gaps of 180 days
 or more, and when any one recorder was left out. Shuffling background only among blocks of the same file format
 still gave p = 0.0036, but in 5 of 9 formats only one recorder took part; within formats shared by 2 or more
@@ -380,7 +380,7 @@ match is uncertain. Naming one recorder among 11 from the nearest block on anoth
 against 7% by chance. A recorder account stands in for a recorder; it is not a person, and it is not a dog.
 
 The stricter gate, the check that weakened the cat result, barely changed this one (−0.025, −0.059 to 0.000,
-7 recorders). The louder dog frames matched the recorder no better than the background (−0.19, −0.50 to +0.04,
+7 recorders). The louder dog frames had a lower point estimate. The interval includes a small gain (−0.19, −0.50 to +0.04,
 7 recorders). This is a finding about recordings and recorders, not about dogs. It says nothing about meaning,
 feelings or intent.
 
@@ -396,8 +396,8 @@ classes left the match unchanged (0.827, the checker's exploratory check); untag
 **Evidence strength: moderate within scope.** One frozen primary test with the interval well above 0.5, p at the
 floor, a self-check that reproduces it exactly, an independent check that reproduced every number, and named rival
 checks that hold. Against it: 11 recorders, just above the stop rule; checks 2, 3 and 5 rest on 4 to 7 recorders; the
-within-format match is uncertain; the gate was not checked by ear. The result shows that the recording chain persists
-across dates. It does not show that the room does.
+within-format match is uncertain; the gate was not checked by ear. The level check is consistent with similar recording conditions across dates.
+It cannot isolate device, location, recording habits or untagged sounds. Account overlap with #77 was not ruled out.
 
 **For the translator.** On web dog recordings, as on web cat recordings, recorder and animal are confounded. A dog
 identity or context test on such data (DogSpeak in [T-65](https://github.com/lazarevtill/pets2human/pull/83),
@@ -449,8 +449,7 @@ unchanged; the earlier wording is in Git history.
 
 So quiet dog sounds that YAMNet tags under these classes do not carry the match; untagged ones are still untested.
 Much of the match comes from how loud the quiet parts are. Some of it holds within a format, but that interval
-reaches chance. In the checker's words, the result shows that the recording chain persists across dates; it does not
-show that the room does.
+reaches chance. In the checker's words, the result shows that the recording chain persists across dates. That is one interpretation of the level match. The device and location remain confounded.
 
 **Rerun for this revision.** From this revision, with a fresh private output folder and the pinned packages, the main
 run took 75 s with 2 processes. Its JSON, the `--explore` JSON and the private feature files equal those of the
