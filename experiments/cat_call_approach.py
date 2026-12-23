@@ -6,9 +6,10 @@ Frozen plan: research/runs/2026-12-22-ext-cat-call-approach-homes.md.
     python -m experiments.cat_call_approach --simulate     # error rates and power on synthetic data
 
 The two CSV files come from DataverseNL doi:10.34894/EYN5Y7 V1 (CC BY-NC-ND 4.0) and stay
-outside Git. The cat-name column is never read. Part B needs the standard library only; part A
-fits logistic regressions and needs numpy and scikit-learn (experiments/c01_requirements.txt).
-Printed JSON holds aggregates only: no cat, home or name.
+outside Git. The CSV reader parses each full row. The loader discards the cat-name field
+before analysis. Part B uses only the standard library. Part A fits logistic regressions
+using NumPy and scikit-learn (experiments/c01_requirements.txt).
+The JSON reports only aggregates and excludes identifiers and names.
 """
 
 import argparse
@@ -42,7 +43,7 @@ def number(text):
 
 
 def read(path):
-    """Rows of the semicolon table, reduced to the columns this test needs (never Name)."""
+    """Parse semicolon-delimited rows and return only the analysis columns, excluding Name."""
     with open(path, newline="", encoding="utf-8-sig") as handle:
         return [{k: (row.get(k) or "").strip() for k in KEEP} for row in csv.DictReader(handle, delimiter=";")]
 
