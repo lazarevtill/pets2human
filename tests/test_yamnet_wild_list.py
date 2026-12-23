@@ -65,6 +65,33 @@ class YamnetWildList(unittest.TestCase):
         self.assertEqual(r["side_arms"]["heat"]["predictions"], {"none": 1})
         self.assertEqual(r["generic_cat_class_over_threshold"]["items"], 27)
         self.assertEqual(r["items_decided_by_a_tie"], 0)
+        self.assertEqual(r["seed"], 20261223)  # the frozen seed, not #76's default
+        rival = r["exploratory_after_check"]
+        self.assertEqual(rival["without_purr_items"]["items"], 19)
+        self.assertAlmostEqual(rival["without_purr_items"]["kappa"], 132 / 208, places=4)
+        self.assertAlmostEqual(rival["purr_other_call_none"]["kappa"], 272 / 380, places=4)
+
+    def test_commons_source_rule(self):
+        def page(licence="cc-by-sa-4.0", short="CC BY-SA 4.0", credit="Own work", cats=("Self-published work",)):
+            return {"imageinfo": [{"sha1": "a", "size": 1, "extmetadata": {
+                "License": {"value": licence}, "LicenseShortName": {"value": short}, "Credit": {"value": credit}}}],
+                "categories": [{"title": "Category:" + c} for c in cats]}
+        row, check = {"license": "CC BY-SA 4.0"}, lambda p, r=None: w.commons_status(p, r or row, "a", 1)
+        self.assertEqual(check(page()), "admitted")
+        self.assertEqual(check(page(credit="Flickr", cats=("Files from external sources with reviewed licenses",))),
+                         "admitted")
+        self.assertTrue(check(page(credit="YouTube", cats=())).startswith("excluded: not own"))
+        self.assertTrue(check(page(cats=("Self-published work", "License review needed (video)"))).startswith(
+            "excluded: open review"))
+        self.assertTrue(check(page(cats=("Files from Flickr with changed licenses",))).startswith("excluded: open"))
+        self.assertTrue(check({}).startswith("excluded: file page missing"))
+        self.assertTrue(w.commons_status(page(), row, "b", 1).startswith("excluded: bytes"))
+        self.assertTrue(check(page(), {"license": "CC0"}).startswith("excluded: page licence differs"))
+        pd, pd_row = dict(licence="pd", short="Public domain"), {"license": "Public domain"}
+        self.assertEqual(check(page(**pd, cats=("PD-self", "Self-published work")), pd_row), "admitted")
+        self.assertEqual(check(page(**pd, credit="Transferred", cats=("PD-user",)), pd_row), "admitted")
+        self.assertTrue(check(page(**pd, cats=("PD ineligible",)), pd_row).startswith("excluded: no licence"))
+        self.assertTrue(check(page(**pd, credit="x.org", cats=("PD-author",)), pd_row).startswith("excluded: not own"))
 
     def test_auroc_counts_ties_half(self):
         labels = np.array(["Hiss", "Hiss", "Meow", "Meow"])

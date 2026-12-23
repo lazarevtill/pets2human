@@ -100,10 +100,10 @@ def bootstrap(groups, a, b, stat, n=BOOT, seed=SEED):
     return ci, int(np.isnan(vals).sum())
 
 
-def summary(human, pred, groups):
+def summary(human, pred, groups, seed=SEED):
     """Kappa, accuracy, recall, confusion and the majority baseline, with observer-bootstrap intervals."""
     human, pred = np.asarray(human), np.asarray(pred)
-    k_ci, k_undef = bootstrap(groups, human, pred, kappa)
+    k_ci, k_undef = bootstrap(groups, human, pred, kappa, seed=seed)
     support = {c: int((human == c).sum()) for c in ORDER}
     present = [c for c in ORDER if support[c]]
     recall = {c: float(np.mean(pred[human == c] == c)) for c in present}
@@ -111,7 +111,7 @@ def summary(human, pred, groups):
     return {
         "items": len(human), "observers": len(set(groups)),
         "kappa": round(kappa(human, pred), 4), "kappa_ci95": k_ci, "kappa_undefined_resamples": k_undef,
-        "accuracy": round(accuracy(human, pred), 4), "accuracy_ci95": bootstrap(groups, human, pred, accuracy)[0],
+        "accuracy": round(accuracy(human, pred), 4), "accuracy_ci95": bootstrap(groups, human, pred, accuracy, seed=seed)[0],
         "coverage": round(float(np.mean(pred != "none")), 4),
         "support": support,
         "recall": {c: round(r, 4) if support[c] >= 5 else None for c, r in recall.items()},
