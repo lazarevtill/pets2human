@@ -1,6 +1,7 @@
 # Run: do the project's findings survive counting all of its tests?
 
-- Status: proposed, plan frozen before the statistics were collected
+- Status: **contradicted for one of six index entries** (#40, matching dogs by their play pants). Two more (#9 and #29,
+  matching cats) pass on their reported p-values but not on their own intervals. Three pass both ways (#39, #50, #83).
 - Species and scope: cats and dogs; the project's own published run records. No recording, table or animal is measured.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable; Claude Code (Opus 5.6) wrote the plan
 - Input: `LOG.md`, `discoveries/README.md` and `research/runs/` at `781ac5b` (main, 2026-12-23)
@@ -88,8 +89,8 @@ rules above are meant to leave little room for choice.
 ## Amendment 1 · 2026-12-23, before any adjusted value was computed
 
 Two agents filled in the tables separately. They agreed on the family decision for 88 of 89 log rows and on the deciding
-p-value for 59 of 63 tests. No number was read differently, though #78 was entered in two units. The five differences came from cases this plan had not settled. The
-rulings below were written after seeing the unadjusted values and before running any adjustment.
+p-value for 59 of 63 tests. No number was read differently, though #78 was entered in two units.
+The five differences came from cases this plan had not settled. The rulings below were written after seeing the unadjusted values and before running any adjustment.
 
 1. **Wrong side.** If a required result lies on the wrong side of its null or bar, its interval could still give a small
    two-sided p, although it speaks against the hypothesis. Such a comparison gets p = 1. That applies to 13 of the 87.
@@ -109,9 +110,86 @@ p. The sensitivity uses the interval wherever a comparison has both. Rough menta
 Settled tables: [tests](2026-12-23-findings-multiplicity-tests.csv) and
 [required comparisons](2026-12-23-findings-multiplicity-parts.csv).
 
+## Results, 2026-12-23 (one run, commit `3976249`)
+
+The family has 62 scored tests: 24 supported, 24 inconclusive, 13 contradicted and 1 under its own label. The other 27
+log rows are documentation, searches, blocked plans, file or method checks, and rebuilds on the same data.
+
+| Index entry | Largest required p | Adjusted p (decides) | Adjusted p, intervals first | Holm |
+| --- | --- | --- | --- | --- |
+| #9 ten cats in one home | 0.0005 | 0.002 | **0.08** | 0.025 |
+| #29 eight cats in other homes | 0.0005 | 0.002 | **0.09** | 0.025 |
+| #39 play sound types | under 0.0001 | under 0.0001 | under 0.0001 | under 0.0001 |
+| #40 play pants, same day | 0.048 | **0.11** | 0.04 | 1.0 |
+| #50 puppy whines | 0.002 | 0.007 | under 0.0001 | 0.09 |
+| #83 DogSpeak file range | 0.005 | 0.014 | 0.015 | 0.21 |
+
+Bold marks values above 0.05. Values are two-sided.
+
+**Verdict: contradicted for #40.** Its reported one-sided p of 0.024 becomes 0.048 two-sided. That ranks 28th of 62,
+where the correction asks for 0.023 or less. This does not show that the finding is false. It means that this evidence
+alone is about what one could expect to see somewhere among so many tests.
+
+**#9 and #29 depend on which question the p-value answers.** The reported value asks whether these particular cats'
+clips are matched better than by chance reordering. The interval asks whether the lead over the background would hold
+for other cats like them. The first passes easily. The second gives about 0.04 for each before any correction and does
+not pass after it.
+
+### Secondary results
+
+1. **Holm:** 14 of 24 supported tests pass, including #9, #29 and #39.
+2. **Supported tests:** 22 of 24 pass. #37 (meow against background in later sessions, adjusted p 0.08) fails with #40.
+   22 of the 24 have p of 0.01 or less, and 2 lie between 0.01 and 0.05.
+3. **New animals:** 4 of the 24 have a partner test on animals or recorders outside their sample, in two pairs. #9 and
+   #29 use different cats from the same dataset. #77 and #87 ask about recorders, one with cats and one with dogs. For
+   the other 20 there is none on `main`.
+4. **Reuse:** three datasets carry 38 of the 62 tests: S02 14, S01 (DogSpeak) 12 and S03 (CatMeows) 12. S02 has 17 dogs
+   in all. Its 12 reserved dogs were scored again and again, so they are not fresh for a new S02 test.
+5. **With the finished drafts** #33, #52, #54 and #74 (66 tests): the same entry fails, and 25 of 27 supported tests pass.
+   #33 matches 13 cats from outside CatMeows, which would give #9 and #29 a sample from another source. It has no
+   background control.
+6. **Approximation check:** 45 comparisons on `main` and in the drafts report both numbers. They fall on the same side
+   of 0.05 in 40.
+7. **Members set to p = 1 for lack of a number:** none, so nothing changes.
+
+### Checks of this audit's own choices (exploratory, after the result)
+
+- If one-sided values are not doubled, #40 still fails (0.06).
+- If only the 14 tests on S02 are counted, #40 still fails (0.11).
+- The interval formula is wrong for ratios, which should be compared on a log scale. This affects #10 and #83. On a log
+  scale the primary verdict is the same, and "intervals first" keeps 21 supported tests, not the 20 in the JSON.
+
+## Limits
+
+- The family is one person's reading of what counts as a test, although two agents applied it almost identically. All
+  were run by the same account and model family.
+- Exploratory and secondary comparisons are not counted. The true number of looks at the data is larger.
+- The correction assumes that tests are independent or positively linked. Many share animals.
+- Passing says nothing about confounds. Each index entry's strongest rival explanation still stands.
+- Interval-based p-values assume a roughly normal estimate. Several come from fewer than 12 animals.
+
+## One next discriminating test
+
+Score #40's frozen plan on dogs recorded on at least two different days, in any released recordings with clear terms.
+That is the one design that could both add evidence and remove its main rival, the recording day. None is in the source
+ledger now.
+
+## Reproduction
+
+```
+python -m experiments.findings_multiplicity \
+  research/runs/2026-12-23-findings-multiplicity-tests.csv \
+  research/runs/2026-12-23-findings-multiplicity-parts.csv --out OUT.json
+python -m unittest tests.test_findings_multiplicity
+```
+
+Standard library only. [Result JSON](2026-12-23-findings-multiplicity.json).
+
 ## Handoffs and track record
 
 - Track ID: T-108; parent contributions are the six index entries (#9, #29, #39, #40, #50, #83)
 - Track owner: @lazarevtill; Claude Code (Opus 5.6) acting
 - Extraction: two Claude agents, separately. Checker: a third
-- Links to log, source-use row and discovery impact: added with the result
+- Settling the differences, amendment 1, the script and this section: the plan's author, not an independent agent
+- [Log](../../LOG.md#contributions), [use log](../../SOURCES.md#use-log), [discovery review](../../DISCOVERY_REVIEWS.md);
+  [PR #108](https://github.com/lazarevtill/pets2human/pull/108)

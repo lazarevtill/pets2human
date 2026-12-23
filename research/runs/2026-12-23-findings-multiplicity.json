@@ -1,0 +1,1310 @@
+{
+ "level": 0.05,
+ "verdict": "contradicted for the entries named",
+ "primary": {
+  "family": 62,
+  "verdicts": {
+   "inconclusive": 24,
+   "supported": 24,
+   "contradicted": 13,
+   "other": 1
+  },
+  "index_entries": {
+   "#9": {
+    "p": 0.0005,
+    "p_from": "reported",
+    "bh": 0.002214285714285714,
+    "holm": 0.025
+   },
+   "#29": {
+    "p": 0.0005,
+    "p_from": "reported",
+    "bh": 0.002214285714285714,
+    "holm": 0.025
+   },
+   "#39": {
+    "p": 1.6584178041721186e-22,
+    "p_from": "approximate",
+    "bh": 2.5705475964667836e-21,
+    "holm": 9.784665044615499e-21
+   },
+   "#40": {
+    "p": 0.048,
+    "p_from": "reported",
+    "bh": 0.10628571428571429,
+    "holm": 1.0
+   },
+   "#50": {
+    "p": 0.002,
+    "p_from": "reported",
+    "bh": 0.006888888888888889,
+    "holm": 0.092
+   },
+   "#83": {
+    "p": 0.005071511176391409,
+    "p_from": "approximate",
+    "bh": 0.014292440588012155,
+    "holm": 0.20793195823204777
+   }
+  },
+  "index_entries_not_kept_bh": [
+   "#40"
+  ],
+  "supported": 24,
+  "supported_kept_bh": 22,
+  "supported_kept_holm": 14,
+  "supported_p": {
+   "0.01 or less": 22,
+   "0.01 to 0.05": 2,
+   "above 0.05": 0
+  },
+  "supported_scored_on_new_animals": [
+   "#9",
+   "#29",
+   "#77",
+   "#87"
+  ],
+  "missing_p": []
+ },
+ "without_missing": {
+  "family": 62,
+  "verdicts": {
+   "inconclusive": 24,
+   "supported": 24,
+   "contradicted": 13,
+   "other": 1
+  },
+  "index_entries": {
+   "#9": {
+    "p": 0.0005,
+    "p_from": "reported",
+    "bh": 0.002214285714285714,
+    "holm": 0.025
+   },
+   "#29": {
+    "p": 0.0005,
+    "p_from": "reported",
+    "bh": 0.002214285714285714,
+    "holm": 0.025
+   },
+   "#39": {
+    "p": 1.6584178041721186e-22,
+    "p_from": "approximate",
+    "bh": 2.5705475964667836e-21,
+    "holm": 9.784665044615499e-21
+   },
+   "#40": {
+    "p": 0.048,
+    "p_from": "reported",
+    "bh": 0.10628571428571429,
+    "holm": 1.0
+   },
+   "#50": {
+    "p": 0.002,
+    "p_from": "reported",
+    "bh": 0.006888888888888889,
+    "holm": 0.092
+   },
+   "#83": {
+    "p": 0.005071511176391409,
+    "p_from": "approximate",
+    "bh": 0.014292440588012155,
+    "holm": 0.20793195823204777
+   }
+  },
+  "index_entries_not_kept_bh": [
+   "#40"
+  ],
+  "supported": 24,
+  "supported_kept_bh": 22,
+  "supported_kept_holm": 14,
+  "supported_p": {
+   "0.01 or less": 22,
+   "0.01 to 0.05": 2,
+   "above 0.05": 0
+  },
+  "supported_scored_on_new_animals": [
+   "#9",
+   "#29",
+   "#77",
+   "#87"
+  ],
+  "missing_p": []
+ },
+ "intervals_before_reported_p": {
+  "family": 62,
+  "verdicts": {
+   "inconclusive": 24,
+   "supported": 24,
+   "contradicted": 13,
+   "other": 1
+  },
+  "index_entries": {
+   "#9": {
+    "p": 0.03786665473494687,
+    "p_from": "approximate",
+    "bh": 0.08384759262738235,
+    "holm": 1.0
+   },
+   "#29": {
+    "p": 0.04258173914506776,
+    "p_from": "approximate",
+    "bh": 0.09103682162048968,
+    "holm": 1.0
+   },
+   "#39": {
+    "p": 1.6584178041721186e-22,
+    "p_from": "approximate",
+    "bh": 1.7136983976445225e-21,
+    "holm": 9.452981483781076e-21
+   },
+   "#40": {
+    "p": 0.012685249235997302,
+    "p_from": "approximate",
+    "bh": 0.0357493387559924,
+    "holm": 0.5200952186758894
+   },
+   "#50": {
+    "p": 0.0,
+    "p_from": "approximate",
+    "bh": 0.0,
+    "holm": 0.0
+   },
+   "#83": {
+    "p": 0.005071511176391409,
+    "p_from": "approximate",
+    "bh": 0.014973032996965114,
+    "holm": 0.21300346940843917
+   }
+  },
+  "index_entries_not_kept_bh": [
+   "#9",
+   "#29"
+  ],
+  "supported": 24,
+  "supported_kept_bh": 20,
+  "supported_kept_holm": 14,
+  "supported_p": {
+   "0.01 or less": 19,
+   "0.01 to 0.05": 4,
+   "above 0.05": 1
+  },
+  "supported_scored_on_new_animals": [
+   "#9",
+   "#29",
+   "#77",
+   "#87"
+  ],
+  "missing_p": []
+ },
+ "with_finished_drafts": {
+  "family": 66,
+  "verdicts": {
+   "inconclusive": 25,
+   "supported": 27,
+   "contradicted": 13,
+   "other": 1
+  },
+  "index_entries": {
+   "#9": {
+    "p": 0.0005,
+    "p_from": "reported",
+    "bh": 0.0022,
+    "holm": 0.0265
+   },
+   "#29": {
+    "p": 0.0005,
+    "p_from": "reported",
+    "bh": 0.0022,
+    "holm": 0.0265
+   },
+   "#39": {
+    "p": 1.6584178041721186e-22,
+    "p_from": "approximate",
+    "bh": 2.7363893768839958e-21,
+    "holm": 1.0448032166284347e-20
+   },
+   "#40": {
+    "p": 0.048,
+    "p_from": "reported",
+    "bh": 0.10219354838709678,
+    "holm": 1.0
+   },
+   "#50": {
+    "p": 0.002,
+    "p_from": "reported",
+    "bh": 0.006285714285714286,
+    "holm": 0.096
+   },
+   "#83": {
+    "p": 0.005071511176391409,
+    "p_from": "approximate",
+    "bh": 0.013388789505673319,
+    "holm": 0.21300346940843917
+   }
+  },
+  "index_entries_not_kept_bh": [
+   "#40"
+  ],
+  "supported": 27,
+  "supported_kept_bh": 25,
+  "supported_kept_holm": 16,
+  "supported_p": {
+   "0.01 or less": 25,
+   "0.01 to 0.05": 2,
+   "above 0.05": 0
+  },
+  "supported_scored_on_new_animals": [
+   "#9",
+   "#29",
+   "#77",
+   "#87",
+   "#33"
+  ],
+  "missing_p": []
+ },
+ "scored_tests_per_source": {
+  "S02": 14,
+  "S03": 12,
+  "S01": 12,
+  "S180": 5,
+  "S88": 3,
+  "S68": 2,
+  "S310": 2,
+  "S30": 1,
+  "S40": 1,
+  "S51": 1,
+  "S77": 1,
+  "S166": 1,
+  "S181": 1,
+  "S79": 1,
+  "S93": 1,
+  "S121": 1,
+  "S11": 1,
+  "S120": 1,
+  "S316": 1,
+  "S160": 1
+ },
+ "approximation_check": {
+  "parts_with_both": 45,
+  "same_side_of_0.05": 40,
+  "parts": [
+   {
+    "test": "#7",
+    "part": "corrected gain at the call (points)",
+    "reported": 1.0,
+    "approximate": 0.043253892184012675
+   },
+   {
+    "test": "#8",
+    "part": "call length tau",
+    "reported": 0.51,
+    "approximate": 0.5702222987251813
+   },
+   {
+    "test": "#8",
+    "part": "time within 15 dB of peak tau",
+    "reported": 0.21,
+    "approximate": 0.34731465623927116
+   },
+   {
+    "test": "#9",
+    "part": "meow swap accuracy",
+    "reported": 0.0001,
+    "approximate": 2.058231397415254e-07
+   },
+   {
+    "test": "#9",
+    "part": "meow minus handles",
+    "reported": 0.0005,
+    "approximate": 0.03786665473494687
+   },
+   {
+    "test": "#10",
+    "part": "ratio of odds ratios",
+    "reported": 0.0019,
+    "approximate": 0.5355379804519409
+   },
+   {
+    "test": "#11",
+    "part": "rhythm AUC",
+    "reported": 0.75,
+    "approximate": 0.7899251841182231
+   },
+   {
+    "test": "#28",
+    "part": "centred meow F1 vs within-cat shuffles",
+    "reported": 0.002,
+    "approximate": 0.0017715579276359225
+   },
+   {
+    "test": "#29",
+    "part": "meow swap accuracy",
+    "reported": 0.0001,
+    "approximate": 0.026258837412223256
+   },
+   {
+    "test": "#29",
+    "part": "meow minus handles",
+    "reported": 0.0005,
+    "approximate": 0.04258173914506776
+   },
+   {
+    "test": "#30",
+    "part": "meow triplet accuracy",
+    "reported": 0.114,
+    "approximate": 0.30147362392687044
+   },
+   {
+    "test": "#30",
+    "part": "meow minus handles",
+    "reported": 0.692,
+    "approximate": 0.6866015871321498
+   },
+   {
+    "test": "#31",
+    "part": "F0 change, food minus isolation (semitones)",
+    "reported": 1.0,
+    "approximate": 0.9602237738653258
+   },
+   {
+    "test": "#32",
+    "part": "handles triplet accuracy",
+    "reported": 1.0,
+    "approximate": 0.11344025863898143
+   },
+   {
+    "test": "#35",
+    "part": "handle to gap match accuracy",
+    "reported": 0.0001,
+    "approximate": 1.6926515555033785e-206
+   },
+   {
+    "test": "#40",
+    "part": "vocal minus background accuracy",
+    "reported": 0.048,
+    "approximate": 0.012685249235997302
+   },
+   {
+    "test": "#46",
+    "part": "pant tau over session",
+    "reported": 0.7,
+    "approximate": 0.7143687423770809
+   },
+   {
+    "test": "#46",
+    "part": "pant minus voiced tau",
+    "reported": 0.27,
+    "approximate": 0.296563393089169
+   },
+   {
+    "test": "#49",
+    "part": "descriptor F1 vs shuffled labels",
+    "reported": 0.12,
+    "approximate": 0.031083665155803256
+   },
+   {
+    "test": "#50",
+    "part": "whine pairwise accuracy",
+    "reported": 0.002,
+    "approximate": 0.0
+   },
+   {
+    "test": "#57",
+    "part": "two-breed dog AUC vs shuffles",
+    "reported": 0.004,
+    "approximate": 3.1722995856758587e-09
+   },
+   {
+    "test": "#58",
+    "part": "quiet-frame F1 vs shuffles",
+    "reported": 0.01,
+    "approximate": 2.1528883919809704e-24
+   },
+   {
+    "test": "#58",
+    "part": "loud-frame guard vs shuffles",
+    "reported": 0.01,
+    "approximate": 9.026417939758033e-38
+   },
+   {
+    "test": "#62",
+    "part": "grunt minus human sound",
+    "reported": 0.25,
+    "approximate": 0.17700267342788986
+   },
+   {
+    "test": "#64",
+    "part": "whine in gaze minus control (s), Holm over three outcomes as the rule required",
+    "reported": 0.069,
+    "approximate": 0.017028724087601577
+   },
+   {
+    "test": "#71",
+    "part": "female minus male speed-up (s)",
+    "reported": 0.008,
+    "approximate": 0.002879906827920135
+   },
+   {
+    "test": "#75",
+    "part": "all-cat rebound",
+    "reported": 0.052,
+    "approximate": 0.026406755545177945
+   },
+   {
+    "test": "#77",
+    "part": "background match accuracy",
+    "reported": 0.0002,
+    "approximate": 4.189777608383308e-06
+   },
+   {
+    "test": "#82",
+    "part": "across-room accuracy",
+    "reported": 0.002,
+    "approximate": 2.186425112144556e-127
+   },
+   {
+    "test": "#83",
+    "part": "near-band accuracy (guard)",
+    "reported": 0.002,
+    "approximate": 2.4997322471815257e-47
+   },
+   {
+    "test": "#87",
+    "part": "background match accuracy",
+    "reported": 0.0002,
+    "approximate": 2.620340384006894e-07
+   },
+   {
+    "test": "#88",
+    "part": "far-pair match accuracy",
+    "reported": 0.0008,
+    "approximate": 0.0004168974498102286
+   },
+   {
+    "test": "#89",
+    "part": "loud far-band accuracy (guard)",
+    "reported": 0.002,
+    "approximate": 6.297856479976086e-23
+   },
+   {
+    "test": "#91",
+    "part": "crude odds ratio",
+    "reported": 0.154,
+    "approximate": 0.3592978815445562
+   },
+   {
+    "test": "#91",
+    "part": "odds ratio within count fifths",
+    "reported": 1.0,
+    "approximate": 0.9775821082073152
+   },
+   {
+    "test": "#93",
+    "part": "leading-frame accuracy",
+    "reported": 0.002,
+    "approximate": 4.065100655473835e-08
+   },
+   {
+    "test": "#97",
+    "part": "man minus woman formant spacing (Hz)",
+    "reported": 0.31,
+    "approximate": 0.2314330420396164
+   },
+   {
+    "test": "#99",
+    "part": "dog-level share of choices",
+    "reported": 0.4,
+    "approximate": 0.4009083865208987
+   },
+   {
+    "test": "#101",
+    "part": "dog-level lower-formant share",
+    "reported": 0.3,
+    "approximate": 0.3334077137307806
+   },
+   {
+    "test": "#102",
+    "part": "rho, avoidance change vs formant change",
+    "reported": 0.27,
+    "approximate": 0.18845898622476634
+   },
+   {
+    "test": "#103",
+    "part": "pair-level lower-formant share",
+    "reported": 0.06,
+    "approximate": 0.06252681042230478
+   },
+   {
+    "test": "#33",
+    "part": "pairwise accuracy across recordings",
+    "reported": 0.0001,
+    "approximate": 5.600731083087586e-18
+   },
+   {
+    "test": "#52",
+    "part": "held-out R2 of formant spacing",
+    "reported": 0.001,
+    "approximate": 0.018672774937351172
+   },
+   {
+    "test": "#54",
+    "part": "within-puppy AUC",
+    "reported": 0.002,
+    "approximate": 2.5290719476432843e-35
+   },
+   {
+    "test": "#74",
+    "part": "log-loss gain with homes held out",
+    "reported": 1.0,
+    "approximate": 0.09050739152937416
+   }
+  ]
+ },
+ "members": [
+  {
+   "pr": "1",
+   "tag": "",
+   "verdict": "inconclusive",
+   "index_entry": false,
+   "sources": "S03",
+   "new_animals_pr": "none",
+   "p": 1.0,
+   "p_from": "wrong side of the bar",
+   "bh": 1.0,
+   "holm": 1.0
+  },
+  {
+   "pr": "3",
+   "tag": "",
+   "verdict": "inconclusive",
+   "index_entry": false,
+   "sources": "S02",
+   "new_animals_pr": "none",
+   "p": 0.8577629518410478,
+   "p_from": "approximate",
+   "bh": 1.0,
+   "holm": 1.0
+  },
+  {
+   "pr": "6",
+   "tag": "",
+   "verdict": "supported",
+   "index_entry": false,
+   "sources": "S01",
+   "new_animals_pr": "none",
+   "p": 1.1555125577056779e-24,
+   "p_from": "approximate",
+   "bh": 3.5820889288876013e-23,
+   "holm": 7.048626602004635e-23
+  },
+  {
+   "pr": "7",
+   "tag": "",
+   "verdict": "contradicted",
+   "index_entry": false,
+   "sources": "S02",
+   "new_animals_pr": "none",
+   "p": 1.0,
+   "p_from": "wrong side of the bar",
+   "bh": 1.0,
+   "holm": 1.0
+  },
+  {
+   "pr": "8",
+   "tag": "",
+   "verdict": "contradicted",
+   "index_entry": false,
+   "sources": "S03",
+   "new_animals_pr": "51",
+   "p": 0.51,
+   "p_from": "reported",
+   "bh": 0.7528571428571429,
+   "holm": 1.0
+  },
+  {
+   "pr": "9",
+   "tag": "",
+   "verdict": "supported",
+   "index_entry": true,
+   "sources": "S03",
+   "new_animals_pr": "29",
+   "p": 0.0005,
+   "p_from": "reported",
+   "bh": 0.002214285714285714,
+   "holm": 0.025
+  },
+  {
+   "pr": "10",
+   "tag": "",
+   "verdict": "supported",
+   "index_entry": false,
+   "sources": "S30",
+   "new_animals_pr": "none",
+   "p": 0.0019,
+   "p_from": "reported",
+   "bh": 0.006888888888888889,
+   "holm": 0.0893
+  },
+  {
+   "pr": "11",
+   "tag": "",
+   "verdict": "inconclusive",
+   "index_entry": false,
+   "sources": "S02",
+   "new_animals_pr": "none",
+   "p": 0.75,
+   "p_from": "reported",
+   "bh": 1.0,
+   "holm": 1.0
+  },
+  {
+   "pr": "16",
+   "tag": "",
+   "verdict": "contradicted",
+   "index_entry": false,
+   "sources": "S02",
+   "new_animals_pr": "none",
+   "p": 1.0,
+   "p_from": "wrong side of the bar",
+   "bh": 1.0,
+   "holm": 1.0
+  },
+  {
+   "pr": "27",
+   "tag": "",
+   "verdict": "supported",
+   "index_entry": false,
+   "sources": "S02",
+   "new_animals_pr": "none",
+   "p": 0.0004615130463656132,
+   "p_from": "approximate",
+   "bh": 0.002214285714285714,
+   "holm": 0.023537165364646274
+  },
+  {
+   "pr": "28",
+   "tag": "",
+   "verdict": "supported",
+   "index_entry": false,
+   "sources": "S03",
+   "new_animals_pr": "none",
+   "p": 0.002,
+   "p_from": "reported",
+   "bh": 0.006888888888888889,
+   "holm": 0.092
+  },
+  {
+   "pr": "29",
+   "tag": "",
+   "verdict": "supported",
+   "index_entry": true,
+   "sources": "S03",
+   "new_animals_pr": "9",
+   "p": 0.0005,
+   "p_from": "reported",
+   "bh": 0.002214285714285714,
+   "holm": 0.025
+  },
+  {
+   "pr": "30",
+   "tag": "",
+   "verdict": "inconclusive",
+   "index_entry": false,
+   "sources": "S03",
+   "new_animals_pr": "none",
+   "p": 0.692,
+   "p_from": "reported",
+   "bh": 0.9644444444444444,
+   "holm": 1.0
+  },
+  {
+   "pr": "31",
+   "tag": "",
+   "verdict": "inconclusive",
+   "index_entry": false,
+   "sources": "S03",
+   "new_animals_pr": "none",
+   "p": 1.0,
+   "p_from": "reported",
+   "bh": 1.0,
+   "holm": 1.0
+  },
+  {
+   "pr": "32",
+   "tag": "",
+   "verdict": "contradicted",
+   "index_entry": false,
+   "sources": "S03",
+   "new_animals_pr": "none",
+   "p": 1.0,
+   "p_from": "reported",
+   "bh": 1.0,
+   "holm": 1.0
+  },
+  {
+   "pr": "34",
+   "tag": "",
+   "verdict": "inconclusive",
+   "index_entry": false,
+   "sources": "S03",
+   "new_animals_pr": "none",
+   "p": 0.03259216430731067,
+   "p_from": "approximate",
+   "bh": 0.07771977642512545,
+   "holm": 1.0
+  },
+  {
+   "pr": "35",
+   "tag": "",
+   "verdict": "supported",
+   "index_entry": false,
+   "sources": "S03",
+   "new_animals_pr": "none",
+   "p": 0.0001,
+   "p_from": "reported",
+   "bh": 0.000688888888888889,
+   "holm": 0.0054
+  },
+  {
+   "pr": "37",
+   "tag": "",
+   "verdict": "supported",
+   "index_entry": false,
+   "sources": "S03",
+   "new_animals_pr": "none",
+   "p": 0.03645295924835178,
+   "p_from": "approximate",
+   "bh": 0.08370679531103001,
+   "holm": 1.0
+  },
+  {
+   "pr": "38",
+   "tag": "",
+   "verdict": "inconclusive",
+   "index_entry": false,
+   "sources": "S03",
+   "new_animals_pr": "none",
+   "p": 1.0,
+   "p_from": "wrong side of the bar",
+   "bh": 1.0,
+   "holm": 1.0
+  },
+  {
+   "pr": "39",
+   "tag": "",
+   "verdict": "supported",
+   "index_entry": true,
+   "sources": "S02",
+   "new_animals_pr": "none",
+   "p": 1.6584178041721186e-22,
+   "p_from": "approximate",
+   "bh": 2.5705475964667836e-21,
+   "holm": 9.784665044615499e-21
+  },
+  {
+   "pr": "40",
+   "tag": "",
+   "verdict": "supported",
+   "index_entry": true,
+   "sources": "S02",
+   "new_animals_pr": "none",
+   "p": 0.048,
+   "p_from": "reported",
+   "bh": 0.10628571428571429,
+   "holm": 1.0
+  },
+  {
+   "pr": "41",
+   "tag": "",
+   "verdict": "inconclusive",
+   "index_entry": false,
+   "sources": "S02",
+   "new_animals_pr": "81",
+   "p": 0.12252961483091991,
+   "p_from": "approximate",
+   "bh": 0.22343635645638335,
+   "holm": 1.0
+  },
+  {
+   "pr": "42",
+   "tag": "",
+   "verdict": "inconclusive",
+   "index_entry": false,
+   "sources": "S02",
+   "new_animals_pr": "none",
+   "p": 0.026931077643407218,
+   "p_from": "approximate",
+   "bh": 0.0667890725556499,
+   "holm": 1.0
+  },
+  {
+   "pr": "43",
+   "tag": "",
+   "verdict": "supported",
+   "index_entry": false,
+   "sources": "S02",
+   "new_animals_pr": "none",
+   "p": 5.792798515761e-07,
+   "p_from": "approximate",
+   "bh": 5.9858917996197005e-06,
+   "holm": 3.30189515398377e-05
+  },
+  {
+   "pr": "44",
+   "tag": "",
+   "verdict": "inconclusive",
+   "index_entry": false,
+   "sources": "S02",
+   "new_animals_pr": "none",
+   "p": 2.1403825612134633e-05,
+   "p_from": "approximate",
+   "bh": 0.0001658796484940434,
+   "holm": 0.0011772104086674048
+  },
+  {
+   "pr": "45",
+   "tag": "",
+   "verdict": "inconclusive",
+   "index_entry": false,
+   "sources": "S02",
+   "new_animals_pr": "none",
+   "p": 0.06384006897587927,
+   "p_from": "approximate",
+   "bh": 0.12768013795175853,
+   "holm": 1.0
+  },
+  {
+   "pr": "46",
+   "tag": "",
+   "verdict": "inconclusive",
+   "index_entry": false,
+   "sources": "S02",
+   "new_animals_pr": "none",
+   "p": 0.7,
+   "p_from": "reported",
+   "bh": 0.9644444444444444,
+   "holm": 1.0
+  },
+  {
+   "pr": "49",
+   "tag": "",
+   "verdict": "contradicted",
+   "index_entry": false,
+   "sources": "S01",
+   "new_animals_pr": "none",
+   "p": 1.0,
+   "p_from": "wrong side of the bar",
+   "bh": 1.0,
+   "holm": 1.0
+  },
+  {
+   "pr": "50",
+   "tag": "",
+   "verdict": "supported",
+   "index_entry": true,
+   "sources": "S68",
+   "new_animals_pr": "none",
+   "p": 0.002,
+   "p_from": "reported",
+   "bh": 0.006888888888888889,
+   "holm": 0.092
+  },
+  {
+   "pr": "51",
+   "tag": "",
+   "verdict": "inconclusive",
+   "index_entry": false,
+   "sources": "S40",
+   "new_animals_pr": "8",
+   "p": 0.12031888084094587,
+   "p_from": "approximate",
+   "bh": 0.22343635645638335,
+   "holm": 1.0
+  },
+  {
+   "pr": "56",
+   "tag": "",
+   "verdict": "supported",
+   "index_entry": false,
+   "sources": "S01",
+   "new_animals_pr": "none",
+   "p": 7.804335589613178e-186,
+   "p_from": "approximate",
+   "bh": 4.83868806556017e-184,
+   "holm": 4.83868806556017e-184
+  },
+  {
+   "pr": "57",
+   "tag": "",
+   "verdict": "contradicted",
+   "index_entry": false,
+   "sources": "S01",
+   "new_animals_pr": "none",
+   "p": 0.004,
+   "p_from": "reported",
+   "bh": 0.01180952380952381,
+   "holm": 0.17294650423246488
+  },
+  {
+   "pr": "58",
+   "tag": "",
+   "verdict": "supported",
+   "index_entry": false,
+   "sources": "S01",
+   "new_animals_pr": "none",
+   "p": 0.01,
+   "p_from": "reported",
+   "bh": 0.025833333333333333,
+   "holm": 0.39
+  },
+  {
+   "pr": "59",
+   "tag": "",
+   "verdict": "inconclusive",
+   "index_entry": false,
+   "sources": "S01",
+   "new_animals_pr": "none",
+   "p": 1.0,
+   "p_from": "wrong side of the bar",
+   "bh": 1.0,
+   "holm": 1.0
+  },
+  {
+   "pr": "62",
+   "tag": "",
+   "verdict": "inconclusive",
+   "index_entry": false,
+   "sources": "S51",
+   "new_animals_pr": "none",
+   "p": 0.25,
+   "p_from": "reported",
+   "bh": 0.44285714285714284,
+   "holm": 1.0
+  },
+  {
+   "pr": "64",
+   "tag": "",
+   "verdict": "inconclusive",
+   "index_entry": false,
+   "sources": "S77",
+   "new_animals_pr": "none",
+   "p": 0.069,
+   "p_from": "reported",
+   "bh": 0.13368750000000001,
+   "holm": 1.0
+  },
+  {
+   "pr": "65",
+   "tag": "",
+   "verdict": "inconclusive",
+   "index_entry": false,
+   "sources": "S01",
+   "new_animals_pr": "none",
+   "p": 0.35890855393363974,
+   "p_from": "approximate",
+   "bh": 0.5563082585971416,
+   "holm": 1.0
+  },
+  {
+   "pr": "66",
+   "tag": "",
+   "verdict": "supported",
+   "index_entry": false,
+   "sources": "S166",
+   "new_animals_pr": "none",
+   "p": 3.059286642578553e-07,
+   "p_from": "approximate",
+   "bh": 3.793515436797406e-06,
+   "holm": 1.774386252695561e-05
+  },
+  {
+   "pr": "68",
+   "tag": "",
+   "verdict": "supported",
+   "index_entry": false,
+   "sources": "S01",
+   "new_animals_pr": "none",
+   "p": 0.004,
+   "p_from": "reported",
+   "bh": 0.01180952380952381,
+   "holm": 0.17294650423246488
+  },
+  {
+   "pr": "71",
+   "tag": "",
+   "verdict": "supported",
+   "index_entry": false,
+   "sources": "S181",
+   "new_animals_pr": "none",
+   "p": 0.008,
+   "p_from": "reported",
+   "bh": 0.021565217391304348,
+   "holm": 0.32
+  },
+  {
+   "pr": "72",
+   "tag": "",
+   "verdict": "supported",
+   "index_entry": false,
+   "sources": "S79",
+   "new_animals_pr": "none",
+   "p": 4.860855296197958e-23,
+   "p_from": "approximate",
+   "bh": 1.0045767612142447e-21,
+   "holm": 2.916513177718775e-21
+  },
+  {
+   "pr": "75",
+   "tag": "",
+   "verdict": "inconclusive",
+   "index_entry": false,
+   "sources": "S93",
+   "new_animals_pr": "none",
+   "p": 0.052,
+   "p_from": "reported",
+   "bh": 0.11117241379310344,
+   "holm": 1.0
+  },
+  {
+   "pr": "76",
+   "tag": "",
+   "verdict": "supported",
+   "index_entry": false,
+   "sources": "S121",
+   "new_animals_pr": "none",
+   "p": 1.7748805046679536e-06,
+   "p_from": "approximate",
+   "bh": 1.5720370184201874e-05,
+   "holm": 9.93933082614054e-05
+  },
+  {
+   "pr": "77",
+   "tag": "",
+   "verdict": "supported",
+   "index_entry": false,
+   "sources": "S88",
+   "new_animals_pr": "87",
+   "p": 0.0002,
+   "p_from": "reported",
+   "bh": 0.0011272727272727274,
+   "holm": 0.0106
+  },
+  {
+   "pr": "78",
+   "tag": "",
+   "verdict": "contradicted",
+   "index_entry": false,
+   "sources": "S11;S88",
+   "new_animals_pr": "none",
+   "p": 1.0,
+   "p_from": "wrong side of the bar",
+   "bh": 1.0,
+   "holm": 1.0
+  },
+  {
+   "pr": "81",
+   "tag": "",
+   "verdict": "contradicted",
+   "index_entry": false,
+   "sources": "S02",
+   "new_animals_pr": "41",
+   "p": 0.2867775653135315,
+   "p_from": "approximate",
+   "bh": 0.48054619052537706,
+   "holm": 1.0
+  },
+  {
+   "pr": "82",
+   "tag": "",
+   "verdict": "supported",
+   "index_entry": false,
+   "sources": "S68",
+   "new_animals_pr": "none",
+   "p": 0.003930602368919656,
+   "p_from": "approximate",
+   "bh": 0.01180952380952381,
+   "holm": 0.17294650423246488
+  },
+  {
+   "pr": "83",
+   "tag": "",
+   "verdict": "supported",
+   "index_entry": true,
+   "sources": "S01",
+   "new_animals_pr": "none",
+   "p": 0.005071511176391409,
+   "p_from": "approximate",
+   "bh": 0.014292440588012155,
+   "holm": 0.20793195823204777
+  },
+  {
+   "pr": "85",
+   "tag": "",
+   "verdict": "contradicted",
+   "index_entry": false,
+   "sources": "S120",
+   "new_animals_pr": "none",
+   "p": 1.0,
+   "p_from": "wrong side of the bar",
+   "bh": 1.0,
+   "holm": 1.0
+  },
+  {
+   "pr": "86",
+   "tag": "",
+   "verdict": "contradicted",
+   "index_entry": false,
+   "sources": "S310",
+   "new_animals_pr": "none",
+   "p": 1.0,
+   "p_from": "wrong side of the bar",
+   "bh": 1.0,
+   "holm": 1.0
+  },
+  {
+   "pr": "87",
+   "tag": "",
+   "verdict": "supported",
+   "index_entry": false,
+   "sources": "S316",
+   "new_animals_pr": "77",
+   "p": 0.0002,
+   "p_from": "reported",
+   "bh": 0.0011272727272727274,
+   "holm": 0.0106
+  },
+  {
+   "pr": "88",
+   "tag": "",
+   "verdict": "supported",
+   "index_entry": false,
+   "sources": "S88",
+   "new_animals_pr": "none",
+   "p": 0.0008,
+   "p_from": "reported",
+   "bh": 0.003306666666666667,
+   "holm": 0.038400000000000004
+  },
+  {
+   "pr": "89",
+   "tag": "",
+   "verdict": "inconclusive",
+   "index_entry": false,
+   "sources": "S01",
+   "new_animals_pr": "none",
+   "p": 0.5464575174996509,
+   "p_from": "approximate",
+   "bh": 0.7879154903483339,
+   "holm": 1.0
+  },
+  {
+   "pr": "91",
+   "tag": "",
+   "verdict": "other",
+   "index_entry": false,
+   "sources": "S160",
+   "new_animals_pr": "none",
+   "p": 1.0,
+   "p_from": "reported",
+   "bh": 1.0,
+   "holm": 1.0
+  },
+  {
+   "pr": "93",
+   "tag": "",
+   "verdict": "inconclusive",
+   "index_entry": false,
+   "sources": "S01",
+   "new_animals_pr": "none",
+   "p": 1.0,
+   "p_from": "wrong side of the bar",
+   "bh": 1.0,
+   "holm": 1.0
+  },
+  {
+   "pr": "95",
+   "tag": "",
+   "verdict": "contradicted",
+   "index_entry": false,
+   "sources": "S01",
+   "new_animals_pr": "none",
+   "p": 1.0,
+   "p_from": "wrong side of the bar",
+   "bh": 1.0,
+   "holm": 1.0
+  },
+  {
+   "pr": "97",
+   "tag": "",
+   "verdict": "inconclusive",
+   "index_entry": false,
+   "sources": "S180",
+   "new_animals_pr": "none",
+   "p": 0.31,
+   "p_from": "reported",
+   "bh": 0.4928205128205128,
+   "holm": 1.0
+  },
+  {
+   "pr": "99",
+   "tag": "",
+   "verdict": "inconclusive",
+   "index_entry": false,
+   "sources": "S180",
+   "new_animals_pr": "none",
+   "p": 0.4,
+   "p_from": "reported",
+   "bh": 0.6048780487804878,
+   "holm": 1.0
+  },
+  {
+   "pr": "100",
+   "tag": "",
+   "verdict": "contradicted",
+   "index_entry": false,
+   "sources": "S310",
+   "new_animals_pr": "none",
+   "p": 1.0,
+   "p_from": "wrong side of the bar",
+   "bh": 1.0,
+   "holm": 1.0
+  },
+  {
+   "pr": "101",
+   "tag": "",
+   "verdict": "inconclusive",
+   "index_entry": false,
+   "sources": "S180",
+   "new_animals_pr": "none",
+   "p": 0.3,
+   "p_from": "reported",
+   "bh": 0.4894736842105263,
+   "holm": 1.0
+  },
+  {
+   "pr": "102",
+   "tag": "",
+   "verdict": "contradicted",
+   "index_entry": false,
+   "sources": "S180",
+   "new_animals_pr": "none",
+   "p": 0.27,
+   "p_from": "reported",
+   "bh": 0.4650000000000001,
+   "holm": 1.0
+  },
+  {
+   "pr": "103",
+   "tag": "",
+   "verdict": "inconclusive",
+   "index_entry": false,
+   "sources": "S180",
+   "new_animals_pr": "none",
+   "p": 0.06,
+   "p_from": "reported",
+   "bh": 0.12399999999999999,
+   "holm": 1.0
+  }
+ ]
+}
