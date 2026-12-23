@@ -211,7 +211,6 @@ neither switched off nor worked around. No model was fitted, and no held-out pre
 ### Input
 
 - 96 trials; 95 eligible. One hiss trial was excluded because its order is 5, outside 1 to 4.
-  It was not approached.
 - 24 cats in 13 homes: two homes with 4 cats, five with 2, six with 1. 23 cats have all four calls.
 - Raw table agreement: the frozen check counts 71 trials as different. All 71 are trials where the
   processed table has 120 and the raw table has `NA` for `Appr_lat`. Both mean "did not approach".
@@ -257,8 +256,8 @@ Overall 25 of 95 trials (26%). By order position: 9, 4, 6 and 6 of about 24. By 
 
 ### Challenges (exploratory, after scoring)
 
-- *Does the excluded trial matter?* It is a non-approached hiss. Including it would only move
-  hiss from 5 of 23 to 5 of 24.
+- *Does the excluded trial matter?* No. It is a hiss. Whatever its outcome, including it would move
+  hiss from 5 of 23 to 5 or 6 of 24.
 - *Do the cats who left the view drive the null?* No. Keeping only the 72 trials with under 60 s
   out of sight gives the same answer (p = 0.75).
 - *Is the null a coding artefact?* The raw and processed tables agree on every approach decision.
@@ -427,9 +426,10 @@ heard, neither in-sample nor in left-out homes.
 
 **Evidence strength:** weak, and null.
 
-**One next discriminating test.** Run this same scorer, unchanged, on another existing open study in
+**One next discriminating test.** Apply the same frozen comparison to another existing open study in
 which more cats in more homes heard labelled cat calls and approach was recorded. The source ledger holds
-none today. More analysis of these 24 cats cannot settle it. No new playback should be done for it.
+none today. The loader accepts only this file's digest, so a new study needs its own loader and plan.
+More analysis of these 24 cats cannot settle it. No new playback should be done for it.
 
 Reproduce: `python -m experiments.cat_call_approach PROCESSED/data_auditory.csv --held-out`, after
 installing `experiments/c01_requirements.txt`. It takes under a minute of processor time.
