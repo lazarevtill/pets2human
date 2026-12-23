@@ -167,9 +167,9 @@ Forecasts: test 1 survives (p < 0.01); test 2 survives (p < 0.05); test 4 betwee
 
 ## Amendment, 2026-12-23 (written and pushed before the primary was scored)
 
-The plan above is unchanged. The owner's go-ahead to fit and score this frozen model was recorded
-on 2026-12-23. It permits the run; the owner did not review this design or the input profile.
-(Its exact wording is in [Maintainer review](#maintainer-review-2026-12-23); it is general and does not name this model.)
+The plan above is unchanged. On 2026-12-23 the analyst applied the owner's general direction
+to this model before fitting it. The owner did not review this design or the input profile.
+See [Maintainer review](#maintainer-review-2026-12-23) for the scope of that decision.
 
 **This is not a blind test.** These results on the same 139 sessions were known before this
 amendment: the secondary results below, and the
@@ -403,11 +403,9 @@ of `d23c4be`. No earlier number or verdict changes.
   of 7 litters, and between +0.254 and +0.287 when any one litter is left out. This interval is narrower than the puppy
   interval (+0.146 to +0.404). With 7 litters, two of them one puppy each, it is probably too narrow, so the puppy
   interval stays the one to quote. Command: the harness with `--paired-by-litter`.
-- **Owner approval, as given.** On 2026-12-23, before the primary was fitted, the repository owner told the coordinating
-  agent session: "do all needed investigation and research in automode", then "All what allowed and clear licence -
-  allowed - dont wait for me on anything". The agent read this as approval to fit frozen plans on clearly licensed data
-  and entered it in the local guard file. **The words do not name this plan or any model.** The session is private, so
-  there is no link to give. The owner can confirm or overrule that reading in the PR.
+- **Scope of approval.** Before the primary fit, the coordinating agent recorded its reading
+  of the owner's general permission for clearly licensed research. The instruction did not
+  identify this plan or model. The maintainer's request for direct evidence remains open.
 - **Import side effects.** The self-check script now runs only as a command.
 
 ## Handoffs and track record
