@@ -1,0 +1,162 @@
+{
+ "route": "authors' f_pref, p_pref and correct columns; size1/size2 weights; pandas; index bootstrap",
+ "counts": {
+  "answers": 3400,
+  "pairs": 507,
+  "conflict_answers": 1332,
+  "conflict_pairs": 343,
+  "unequal_weight": 3311
+ },
+ "primary": {
+  "answers": 1332,
+  "pairs": 343,
+  "value": 0.414,
+  "ci": [
+   0.3226,
+   0.5026
+  ]
+ },
+ "answer_level_conflict_share": 0.4122,
+ "control_a_heavier": {
+  "answers": 3311,
+  "pairs": 495,
+  "value": 0.5993,
+  "ci": [
+   0.5322,
+   0.6674
+  ]
+ },
+ "control_b_lower_dF": {
+  "answers": 3400,
+  "pairs": 507,
+  "value": 0.5684,
+  "ci": [
+   0.5008,
+   0.635
+  ]
+ },
+ "s1_heavier_when_its_pitch_higher": {
+  "answers": 1137,
+  "pairs": 280,
+  "value": 0.4571,
+  "ci": [
+   0.3561,
+   0.5449
+  ]
+ },
+ "s2_heavier_when_its_dF_higher": {
+  "answers": 1003,
+  "pairs": 231,
+  "value": 0.5571,
+  "ci": [
+   0.4428,
+   0.6688
+  ]
+ },
+ "s3_parts_longer_shorter": [
+  {
+   "answers": 455,
+   "pairs": 175,
+   "value": 0.4943,
+   "ci": [
+    0.3649,
+    0.6257
+   ]
+  },
+  {
+   "answers": 877,
+   "pairs": 271,
+   "value": 0.3786,
+   "ci": [
+    0.2691,
+    0.4832
+   ]
+  }
+ ],
+ "s4_rho": 0.2416,
+ "s5_cue_balanced": {
+  "value": 0.5049,
+  "ci": [
+   0.4436,
+   0.5726
+  ],
+  "cells": [
+   {
+    "answers": 1593,
+    "pairs": 346,
+    "value": 0.663,
+    "ci": [
+     0.5867,
+     0.755
+    ]
+   },
+   {
+    "answers": 422,
+    "pairs": 141,
+    "value": 0.5272,
+    "ci": [
+     0.3876,
+     0.6816
+    ]
+   },
+   {
+    "answers": 715,
+    "pairs": 193,
+    "value": 0.439,
+    "ci": [
+     0.3176,
+     0.5525
+    ]
+   },
+   {
+    "answers": 581,
+    "pairs": 167,
+    "value": 0.3902,
+    "ci": [
+     0.2684,
+     0.5158
+    ]
+   }
+  ]
+ },
+ "leave_one_dog_out": [
+  0.4017,
+  0.4254
+ ],
+ "exploratory_primary_by_ratio_third": [
+  {
+   "answers": 380,
+   "pairs": 115,
+   "value": 0.2922,
+   "ci": [
+    0.1631,
+    0.442
+   ],
+   "mean_ln_ratio": -2.002
+  },
+  {
+   "answers": 509,
+   "pairs": 114,
+   "value": 0.4376,
+   "ci": [
+    0.3005,
+    0.5682
+   ],
+   "mean_ln_ratio": -0.005
+  },
+  {
+   "answers": 443,
+   "pairs": 114,
+   "value": 0.5134,
+   "ci": [
+    0.3625,
+    0.6589
+   ],
+   "mean_ln_ratio": 1.672
+  }
+ ],
+ "settings": {
+  "seed": 20261225,
+  "draws": 10000
+ }
+}
