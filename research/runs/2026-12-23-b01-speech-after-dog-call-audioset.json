@@ -1,0 +1,540 @@
+{
+ "mode": "score",
+ "file": "audioset_train_strong.tsv",
+ "sha256": "29e4646c847c0285cde744cf884843de1fbb647fc24762eb2b244628d276c92b",
+ "clips": 103463,
+ "counts": {
+  "dog": {
+   "clips_with_the_sound": 2119,
+   "bouts": 4674,
+   "eligible_bouts_after": 2583,
+   "eligible_bouts_before": 2711,
+   "clips_eligible_either": 1776,
+   "of_which_with_speech": 844,
+   "clips_with_a_bout_eligible_both": 1024,
+   "of_which_with_speech_": 439
+  },
+  "bird": {
+   "clips_with_the_sound": 7584,
+   "bouts": 15958,
+   "eligible_bouts_after": 8819,
+   "eligible_bouts_before": 9368,
+   "clips_eligible_either": 6239,
+   "of_which_with_speech": 2418,
+   "clips_with_a_bout_eligible_both": 3395,
+   "of_which_with_speech_": 1138
+  },
+  "loud": {
+   "clips_with_the_sound": 4487,
+   "bouts": 5951,
+   "eligible_bouts_after": 2686,
+   "eligible_bouts_before": 2860,
+   "clips_eligible_either": 2986,
+   "of_which_with_speech": 1109,
+   "clips_with_a_bout_eligible_both": 1233,
+   "of_which_with_speech_": 426
+  }
+ },
+ "primary": {
+  "dog": {
+   "clips_after": 1441,
+   "clips_before": 1574,
+   "F": 0.2563,
+   "B": 0.2407,
+   "I": {
+    "value": 0.0315,
+    "ci": [
+     -0.0116,
+     0.0738
+    ]
+   }
+  },
+  "bird": {
+   "clips_after": 4864,
+   "clips_before": 5429,
+   "F": 0.193,
+   "B": 0.1701,
+   "I": {
+    "value": 0.063,
+    "ci": [
+     0.0333,
+     0.093
+    ]
+   }
+  },
+  "D": {
+   "value": -0.0316,
+   "ci": [
+    -0.0842,
+    0.0192
+   ]
+  },
+  "verdict": "contradicted"
+ },
+ "control_swapped_speech": {
+  "dog": {
+   "swaps": 1000,
+   "real_I": 0.0315,
+   "null_mean": 0.0191,
+   "null_95": [
+    -0.0327,
+    0.0716
+   ],
+   "share_of_null_at_or_above_real": 0.31
+  },
+  "bird": {
+   "swaps": 1000,
+   "real_I": 0.063,
+   "null_mean": 0.0275,
+   "null_95": [
+    -0.0051,
+    0.0584
+   ],
+   "share_of_null_at_or_above_real": 0.015
+  }
+ },
+ "secondary": {
+  "1_call_type": {
+   "bark": {
+    "clips_after": 1020,
+    "clips_before": 1075,
+    "F": 0.2804,
+    "B": 0.2498,
+    "I": {
+     "value": 0.0577,
+     "ci": [
+      0.007,
+      0.1081
+     ]
+    }
+   },
+   "yip": {
+    "clips_after": 94,
+    "clips_before": 116,
+    "F": 0.164,
+    "B": 0.2457,
+    "I": {
+     "value": -0.1994,
+     "ci": [
+      -0.4048,
+      -0.0132
+     ]
+    }
+   },
+   "howl": {
+    "clips_after": 75,
+    "clips_before": 82,
+    "F": 0.1533,
+    "B": 0.1768,
+    "I": {
+     "value": -0.0712,
+     "ci": [
+      -0.4065,
+      0.2394
+     ]
+    }
+   },
+   "growl": {
+    "clips_after": 132,
+    "clips_before": 153,
+    "F": 0.226,
+    "B": 0.2222,
+    "I": {
+     "value": 0.0085,
+     "ci": [
+      -0.1723,
+      0.1844
+     ]
+    }
+   },
+   "whimper": {
+    "clips_after": 92,
+    "clips_before": 116,
+    "F": 0.2237,
+    "B": 0.2414,
+    "I": {
+     "value": -0.0379,
+     "ci": [
+      -0.2219,
+      0.1363
+     ]
+    }
+   },
+   "growl_or_whimper": {
+    "clips_after": 224,
+    "clips_before": 268,
+    "F": 0.2251,
+    "B": 0.2307,
+    "I": {
+     "value": -0.0124,
+     "ci": [
+      -0.1419,
+      0.1125
+     ]
+    }
+   },
+   "growl_or_whimper_minus_bark": {
+    "value": -0.0701,
+    "ci": [
+     -0.2062,
+     0.0626
+    ]
+   }
+  },
+  "2_loud_bystanders": {
+   "dog": {
+    "clips_after": 1441,
+    "clips_before": 1574,
+    "F": 0.2563,
+    "B": 0.2407,
+    "I": {
+     "value": 0.0315,
+     "ci": [
+      -0.0116,
+      0.0738
+     ]
+    }
+   },
+   "loud": {
+    "clips_after": 2116,
+    "clips_before": 2307,
+    "F": 0.18,
+    "B": 0.1736,
+    "I": {
+     "value": 0.018,
+     "ci": [
+      -0.0343,
+      0.0709
+     ]
+    }
+   },
+   "D": {
+    "value": 0.0134,
+    "ci": [
+     -0.0551,
+     0.0829
+    ]
+   }
+  },
+  "3_laughter": {
+   "dog": {
+    "clips_after": 1642,
+    "clips_before": 1808,
+    "F": 0.0547,
+    "B": 0.0377,
+    "I": {
+     "value": 0.184,
+     "ci": [
+      0.0832,
+      0.2855
+     ]
+    }
+   },
+   "bird": {
+    "clips_after": 5517,
+    "clips_before": 6142,
+    "F": 0.0194,
+    "B": 0.0147,
+    "I": {
+     "value": 0.1374,
+     "ci": [
+      0.0357,
+      0.2366
+     ]
+    }
+   },
+   "D": {
+    "value": 0.0466,
+    "ci": [
+     -0.1004,
+     0.1895
+    ]
+   }
+  },
+  "4_window_1s": {
+   "dog": {
+    "clips_after": 1545,
+    "clips_before": 1659,
+    "F": 0.1869,
+    "B": 0.1705,
+    "I": {
+     "value": 0.0457,
+     "ci": [
+      -0.0075,
+      0.0955
+     ]
+    }
+   },
+   "bird": {
+    "clips_after": 5256,
+    "clips_before": 5725,
+    "F": 0.1394,
+    "B": 0.1221,
+    "I": {
+     "value": 0.0662,
+     "ci": [
+      0.0316,
+      0.1015
+     ]
+    }
+   },
+   "D": {
+    "value": -0.0205,
+    "ci": [
+     -0.085,
+     0.0388
+    ]
+   }
+  },
+  "4_window_3s": {
+   "dog": {
+    "clips_after": 1330,
+    "clips_before": 1464,
+    "F": 0.3094,
+    "B": 0.278,
+    "I": {
+     "value": 0.0534,
+     "ci": [
+      0.0129,
+      0.0944
+     ]
+    }
+   },
+   "bird": {
+    "clips_after": 4509,
+    "clips_before": 5085,
+    "F": 0.2337,
+    "B": 0.2058,
+    "I": {
+     "value": 0.0635,
+     "ci": [
+      0.0375,
+      0.0908
+     ]
+    }
+   },
+   "D": {
+    "value": -0.0101,
+    "ci": [
+     -0.058,
+     0.0393
+    ]
+   }
+  },
+  "4_window_2s_without_first_0.2s": {
+   "dog": {
+    "clips_after": 1441,
+    "clips_before": 1574,
+    "F": 0.2112,
+    "B": 0.2002,
+    "I": {
+     "value": 0.0268,
+     "ci": [
+      -0.0249,
+      0.0786
+     ]
+    }
+   },
+   "bird": {
+    "clips_after": 4864,
+    "clips_before": 5429,
+    "F": 0.1591,
+    "B": 0.1417,
+    "I": {
+     "value": 0.0578,
+     "ci": [
+      0.0229,
+      0.0922
+     ]
+    }
+   },
+   "D": {
+    "value": -0.031,
+    "ci": [
+     -0.0939,
+     0.0313
+    ]
+   }
+  },
+  "5_same_bouts": {
+   "dog": {
+    "clips_after": 1024,
+    "clips_before": 1024,
+    "F": 0.22,
+    "B": 0.2196,
+    "I": {
+     "value": 0.0009,
+     "ci": [
+      -0.0563,
+      0.0581
+     ]
+    }
+   },
+   "bird": {
+    "clips_after": 3395,
+    "clips_before": 3395,
+    "F": 0.169,
+    "B": 0.1495,
+    "I": {
+     "value": 0.0612,
+     "ci": [
+      0.0229,
+      0.1008
+     ]
+    }
+   },
+   "D": {
+    "value": -0.0603,
+    "ci": [
+     -0.1303,
+     0.0093
+    ]
+   }
+  },
+  "6_whole_clips": {
+   "dog": {
+    "clips_after": 1178,
+    "clips_before": 1302,
+    "F": 0.268,
+    "B": 0.2382,
+    "I": {
+     "value": 0.059,
+     "ci": [
+      0.0137,
+      0.104
+     ]
+    }
+   },
+   "bird": {
+    "clips_after": 3932,
+    "clips_before": 4434,
+    "F": 0.2005,
+    "B": 0.1801,
+    "I": {
+     "value": 0.0536,
+     "ci": [
+      0.0226,
+      0.0847
+     ]
+    }
+   },
+   "D": {
+    "value": 0.0054,
+    "ci": [
+     -0.0492,
+     0.0596
+    ]
+   }
+  },
+  "7_unedited": {
+   "dog": {
+    "clips_after": 1240,
+    "clips_before": 1365,
+    "F": 0.2645,
+    "B": 0.2481,
+    "I": {
+     "value": 0.0321,
+     "ci": [
+      -0.0126,
+      0.0759
+     ]
+    }
+   },
+   "bird": {
+    "clips_after": 4294,
+    "clips_before": 4842,
+    "F": 0.1939,
+    "B": 0.1689,
+    "I": {
+     "value": 0.0688,
+     "ci": [
+      0.0383,
+      0.0994
+     ]
+    }
+   },
+   "D": {
+    "value": -0.0368,
+    "ci": [
+     -0.0909,
+     0.0175
+    ]
+   }
+  },
+  "8_time_profile_0.25s_bins": {
+   "dog": {
+    "clips_after": 1330,
+    "clips_before": 1464,
+    "speech_starts_after": [
+     0.0708,
+     0.0486,
+     0.0427,
+     0.0256,
+     0.0234,
+     0.0214,
+     0.0222,
+     0.0307,
+     0.0289,
+     0.0291,
+     0.0298,
+     0.0273
+    ],
+    "speech_ends_before": [
+     0.0713,
+     0.0417,
+     0.0271,
+     0.0267,
+     0.0233,
+     0.0278,
+     0.024,
+     0.0318,
+     0.0215,
+     0.0216,
+     0.0311,
+     0.0206
+    ]
+   },
+   "bird": {
+    "clips_after": 4509,
+    "clips_before": 5085,
+    "speech_starts_after": [
+     0.0535,
+     0.0381,
+     0.0275,
+     0.0231,
+     0.0196,
+     0.0171,
+     0.0172,
+     0.0192,
+     0.0224,
+     0.0176,
+     0.0229,
+     0.0201
+    ],
+    "speech_ends_before": [
+     0.0461,
+     0.0334,
+     0.0176,
+     0.0213,
+     0.0166,
+     0.0184,
+     0.017,
+     0.0176,
+     0.0179,
+     0.0152,
+     0.0214,
+     0.0175
+    ]
+   }
+  }
+ },
+ "settings": {
+  "seed": 20261223,
+  "draws": 10000,
+  "swaps": 1000
+ },
+ "environment": {
+  "python": "3.13.13",
+  "numpy": "2.3.5"
+ }
+}
