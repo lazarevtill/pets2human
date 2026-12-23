@@ -138,6 +138,7 @@ class ExploratoryHelpers(unittest.TestCase):
         out = x.drop_largest((n, n.copy(), n.copy(), n.copy(), n.copy()))
         self.assertEqual(out[0].tolist(), [[1.0, 0.0, 2.0], [0.0, 0.0, 3.0]])
         self.assertEqual(n[0, 1], 5.0)  # inputs are not changed
+        self.assertEqual(x.swap_halves(np.array([0, 1, -1])).tolist(), [1, 0, -1])
         cs = np.full((4, 2, t.N_CLASSES), -0.01)
         cs[0, 1, 2], cs[1, 0, 5], cs[2, 0, 5], cs[3, 0, 1] = 0.2, 0.3, 0.3, 0.9
         rows, val = x.pick({"words": ["d", "c", "b", "a"]}, cs, [0, 1, 2])  # word 3 is not frequent

@@ -152,6 +152,21 @@
    "median_m_s": 0.0771,
    "draws_pooled_under_half_of_s": 17,
    "verdict": "contradicted within scope"
+  },
+  "X4_W35_on_S_insample": {
+   "draws": 21,
+   "median_m_within_e": 0.0148,
+   "min_m_within_e": 0.0132,
+   "max_m_within_e": 0.0195,
+   "draws_lower_above_0": 21,
+   "draws_upper_below_bar": 17,
+   "draws_short_of_support": 0,
+   "median_upper": 0.018,
+   "max_upper": 0.0236,
+   "median_m_pooled_e": 0.0308,
+   "median_m_s": 0.0308,
+   "draws_pooled_under_half_of_s": 0,
+   "verdict": "contradicted within scope"
   }
  },
  "draws": {
@@ -1420,6 +1435,323 @@
     "ci_pooled": [
      0.0074,
      0.0413
+    ]
+   }
+  },
+  "X4_W35_on_S_insample": {
+   "20261223": {
+    "evaluable": 35,
+    "m_s": 0.0343,
+    "m_pooled_e": 0.0343,
+    "m_within_e": 0.0177,
+    "shrinkage_pooled_over_s": 1.0,
+    "ci_within": [
+     0.0115,
+     0.022
+    ],
+    "ci_pooled": [
+     0.0193,
+     0.0424
+    ]
+   },
+   "1": {
+    "evaluable": 35,
+    "m_s": 0.0323,
+    "m_pooled_e": 0.0323,
+    "m_within_e": 0.0151,
+    "shrinkage_pooled_over_s": 1.0,
+    "ci_within": [
+     0.0096,
+     0.0178
+    ],
+    "ci_pooled": [
+     0.0185,
+     0.0369
+    ]
+   },
+   "2": {
+    "evaluable": 35,
+    "m_s": 0.0283,
+    "m_pooled_e": 0.0283,
+    "m_within_e": 0.0141,
+    "shrinkage_pooled_over_s": 1.0,
+    "ci_within": [
+     0.009,
+     0.0162
+    ],
+    "ci_pooled": [
+     0.0152,
+     0.0322
+    ]
+   },
+   "3": {
+    "evaluable": 35,
+    "m_s": 0.0276,
+    "m_pooled_e": 0.0276,
+    "m_within_e": 0.0146,
+    "shrinkage_pooled_over_s": 1.0,
+    "ci_within": [
+     0.0106,
+     0.0178
+    ],
+    "ci_pooled": [
+     0.0169,
+     0.0326
+    ]
+   },
+   "4": {
+    "evaluable": 35,
+    "m_s": 0.0304,
+    "m_pooled_e": 0.0304,
+    "m_within_e": 0.0153,
+    "shrinkage_pooled_over_s": 1.0,
+    "ci_within": [
+     0.0085,
+     0.02
+    ],
+    "ci_pooled": [
+     0.0139,
+     0.0388
+    ]
+   },
+   "5": {
+    "evaluable": 35,
+    "m_s": 0.0365,
+    "m_pooled_e": 0.0365,
+    "m_within_e": 0.0146,
+    "shrinkage_pooled_over_s": 1.0,
+    "ci_within": [
+     0.0081,
+     0.0182
+    ],
+    "ci_pooled": [
+     0.0187,
+     0.0419
+    ]
+   },
+   "6": {
+    "evaluable": 35,
+    "m_s": 0.0332,
+    "m_pooled_e": 0.0332,
+    "m_within_e": 0.0174,
+    "shrinkage_pooled_over_s": 1.0,
+    "ci_within": [
+     0.0133,
+     0.0203
+    ],
+    "ci_pooled": [
+     0.0244,
+     0.0361
+    ]
+   },
+   "7": {
+    "evaluable": 35,
+    "m_s": 0.0279,
+    "m_pooled_e": 0.0279,
+    "m_within_e": 0.0167,
+    "shrinkage_pooled_over_s": 1.0,
+    "ci_within": [
+     0.0103,
+     0.0203
+    ],
+    "ci_pooled": [
+     0.0158,
+     0.0326
+    ]
+   },
+   "8": {
+    "evaluable": 35,
+    "m_s": 0.0296,
+    "m_pooled_e": 0.0296,
+    "m_within_e": 0.0148,
+    "shrinkage_pooled_over_s": 1.0,
+    "ci_within": [
+     0.0118,
+     0.0179
+    ],
+    "ci_pooled": [
+     0.0183,
+     0.0362
+    ]
+   },
+   "9": {
+    "evaluable": 35,
+    "m_s": 0.0358,
+    "m_pooled_e": 0.0358,
+    "m_within_e": 0.014,
+    "shrinkage_pooled_over_s": 1.0,
+    "ci_within": [
+     0.0067,
+     0.0183
+    ],
+    "ci_pooled": [
+     0.0143,
+     0.0425
+    ]
+   },
+   "10": {
+    "evaluable": 35,
+    "m_s": 0.0312,
+    "m_pooled_e": 0.0312,
+    "m_within_e": 0.0149,
+    "shrinkage_pooled_over_s": 1.0,
+    "ci_within": [
+     0.0094,
+     0.0174
+    ],
+    "ci_pooled": [
+     0.0182,
+     0.035
+    ]
+   },
+   "11": {
+    "evaluable": 35,
+    "m_s": 0.032,
+    "m_pooled_e": 0.032,
+    "m_within_e": 0.0159,
+    "shrinkage_pooled_over_s": 1.0,
+    "ci_within": [
+     0.0114,
+     0.0199
+    ],
+    "ci_pooled": [
+     0.0216,
+     0.0388
+    ]
+   },
+   "12": {
+    "evaluable": 35,
+    "m_s": 0.03,
+    "m_pooled_e": 0.03,
+    "m_within_e": 0.0143,
+    "shrinkage_pooled_over_s": 1.0,
+    "ci_within": [
+     0.008,
+     0.0188
+    ],
+    "ci_pooled": [
+     0.0153,
+     0.0364
+    ]
+   },
+   "13": {
+    "evaluable": 35,
+    "m_s": 0.0308,
+    "m_pooled_e": 0.0308,
+    "m_within_e": 0.0138,
+    "shrinkage_pooled_over_s": 1.0,
+    "ci_within": [
+     0.009,
+     0.0165
+    ],
+    "ci_pooled": [
+     0.0186,
+     0.0351
+    ]
+   },
+   "14": {
+    "evaluable": 35,
+    "m_s": 0.0328,
+    "m_pooled_e": 0.0328,
+    "m_within_e": 0.0138,
+    "shrinkage_pooled_over_s": 1.0,
+    "ci_within": [
+     0.0093,
+     0.0164
+    ],
+    "ci_pooled": [
+     0.0173,
+     0.0383
+    ]
+   },
+   "15": {
+    "evaluable": 35,
+    "m_s": 0.0295,
+    "m_pooled_e": 0.0295,
+    "m_within_e": 0.0153,
+    "shrinkage_pooled_over_s": 1.0,
+    "ci_within": [
+     0.0096,
+     0.019
+    ],
+    "ci_pooled": [
+     0.0138,
+     0.0375
+    ]
+   },
+   "16": {
+    "evaluable": 35,
+    "m_s": 0.0294,
+    "m_pooled_e": 0.0294,
+    "m_within_e": 0.0132,
+    "shrinkage_pooled_over_s": 1.0,
+    "ci_within": [
+     0.0101,
+     0.0153
+    ],
+    "ci_pooled": [
+     0.021,
+     0.0324
+    ]
+   },
+   "17": {
+    "evaluable": 35,
+    "m_s": 0.0298,
+    "m_pooled_e": 0.0298,
+    "m_within_e": 0.014,
+    "shrinkage_pooled_over_s": 1.0,
+    "ci_within": [
+     0.0094,
+     0.0168
+    ],
+    "ci_pooled": [
+     0.0188,
+     0.0341
+    ]
+   },
+   "18": {
+    "evaluable": 35,
+    "m_s": 0.0348,
+    "m_pooled_e": 0.0348,
+    "m_within_e": 0.0195,
+    "shrinkage_pooled_over_s": 1.0,
+    "ci_within": [
+     0.0138,
+     0.0236
+    ],
+    "ci_pooled": [
+     0.02,
+     0.043
+    ]
+   },
+   "19": {
+    "evaluable": 35,
+    "m_s": 0.0307,
+    "m_pooled_e": 0.0307,
+    "m_within_e": 0.0146,
+    "shrinkage_pooled_over_s": 1.0,
+    "ci_within": [
+     0.0095,
+     0.018
+    ],
+    "ci_pooled": [
+     0.0163,
+     0.038
+    ]
+   },
+   "20": {
+    "evaluable": 35,
+    "m_s": 0.0318,
+    "m_pooled_e": 0.0318,
+    "m_within_e": 0.0153,
+    "shrinkage_pooled_over_s": 1.0,
+    "ci_within": [
+     0.0105,
+     0.0177
+    ],
+    "ci_pooled": [
+     0.0189,
+     0.0363
     ]
    }
   }

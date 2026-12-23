@@ -8,6 +8,8 @@ X2, in-sample paper-like pick (leak benchmark for Table 7): the same pick made o
     occurrences (every channel, account and AudioSet sentence, as the paper's corpus); scored on E.
 X3, largest group out: for each word, its E group with the most pairs of that word is removed
     (chosen on pair counts, not on the outcome); W35 and Table 7 rescored.
+X4, in-sample ceiling (added after the independent check of PR #100): the S-picked W35 pairs
+    scored within-channel on S itself, the half used to pick them.
 The scored harness is imported unchanged. Aggregate output only.
 """
 
@@ -39,6 +41,11 @@ def drop_largest(cells):
     return n, a, b, ga, gt
 
 
+def swap_halves(sh):
+    """S becomes E and E becomes S; sentences in neither half stay out."""
+    return np.where(sh >= 0, 1 - sh, -1)
+
+
 def main(folder, out):
     d = t.load(folder)
     pairs = t.make_pairs(d, np.arange(len(d["occ_word"])))
@@ -58,7 +65,7 @@ def main(folder, out):
     t7 = np.array(list(t7_ids))
     t7_allowed = [t.class_ids(d, v) for v in t.T7.values()]
     runs = {k: [] for k in ("X1_heldout_paper_pick", "X2_insample_paper_pick", "X3_W35_largest_group_out",
-                            "X3_T7_largest_group_out")}
+                            "X3_T7_largest_group_out", "X4_W35_on_S_insample")}
     x1_overlap, x1_above = [], []
     for salt in t.SALTS:
         sh, sg, n_s, n_e = t.split(d, salt)
@@ -73,6 +80,9 @@ def main(folder, out):
             rows, val, _ = t.rows_for(cs, words, allowed)
             runs[f"X3_{name}_largest_group_out"].append(
                 t.score(drop_largest(t.e_cells(d, pairs, sh, sg, n_e, rows)), val))
+            if name == "W35":
+                runs["X4_W35_on_S_insample"].append(
+                    t.score(t.e_cells(d, pairs, swap_halves(sh), sg, n_s, rows), val))
         print("salt", salt, json.dumps({k: t.public(v[-1]) for k, v in runs.items()}), flush=True)
     res = {
         "exploratory": True,

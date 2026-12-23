@@ -7,20 +7,28 @@
   for the next most frequent words, and mostly gone with video base rates. The secondary arm, the
   paper's Table 7 words, passes the bar (median 0.0225), but those words were picked on every
   channel. Exploratory checks show the leak can explain it. Plan frozen in `af47645`; harness and
-  tests in `c6ed952` before scoring; scored once at `c6ed952`
+  tests in `c6ed952` before scoring; scored once at `c6ed952`. Qualified after the
+  [independent check](https://github.com/lazarevtill/pets2human/pull/100#issuecomment-7986851778): the same pairs stay under the bar even on the
+  selection half where they were picked (about 0.015, exploratory X4). So the rule does not
+  separate a transfer failure from the absence of a 0.02 link anywhere. The link does shrink, from
+  about 0.015 on the selection half to about 0.004 on held-out channels
+  ([changes](#changes-after-independent-check-2026-12-23))
 - Species and scope: dogs; the released canineLexical text annotations only (no audio, no
   video). "Words" are model-derived vocal unit strings. "Activities" are video-model predictions.
   Nothing here concerns meaning, intent or feeling
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code
   (Opus 5.5) is track owner, data steward, analyst and first self-check, in sequence (role
-  overlap). A separately started checker agent will replay the PR afterwards
+  overlap). A separately started checker agent replayed the PR at `a33b443`
+  ([independent check](https://github.com/lazarevtill/pets2human/pull/100#issuecomment-7986851778))
 - Repository commit, runtime version, date, command: branched from `9c9343b` (origin/main) on
   2026-12-23. Scored at `c6ed952` with Python 3.13.13 and numpy 2.4.6 (418 s on a shared machine,
   2 threads). Command in [Reproduce](#reproduce)
 - Outputs: [scored run](2026-12-23-t86-frequent-words-heldout.json), SHA-256
   `5bc8a8495d072da40920ffbc94b9ac3cdbd4ef9317923e3bf766e83d8f7afd5f`;
   [exploratory checks](2026-12-23-t86-frequent-words-heldout-exploratory.json), SHA-256
-  `f8d097786dfa84b398747d9a5d27bfbd17e9f9cb0bab00d915849767f599395c`. Aggregates only
+  `27a48a0dc9a63f6caf24a8d55625dc92049854e863879a3ec73a3696eb428a40`
+  (was `f8d097786dfa84b398747d9a5d27bfbd17e9f9cb0bab00d915849767f599395c` before X4 was added;
+  X1 to X3 are unchanged). Aggregates only
 - Track: **T-86** ([PR #86](https://github.com/lazarevtill/pets2human/pull/86), plan `b61c453` on
   branch `loop-dog-lexical-channel-null`, not merged). This is #86's stated next test. Parent claim:
   Wang, Li, Zhang, Wu and Zhu (2024), [Phonetic and Lexical Discovery of Canine Vocalization](https://aclanthology.org/2024.findings-emnlp.816),
@@ -264,7 +272,8 @@ On this machine DIR was the shared read-only cache folder `canine-lexical-data/`
 about 7 minutes, most of it the 4,200 permutations. `--reproduce-only` runs only the check
 against #86 (about 3 s).
 
-Added after the scored run (exploratory; about 20 s; aggregates only):
+Added after the scored run (exploratory; about 20 s; aggregates only; X4 added after the
+independent check):
 
 ```sh
 python -I experiments/lexical_frequent_words_heldout_explore.py DIR research/runs/2026-12-23-t86-frequent-words-heldout-exploratory.json
@@ -327,7 +336,7 @@ of M_S). Wrong for T7 (below).
   or above the null's top on most draws: p ≤ 0.05 on 19 of 21 salts (p = 0.005, the floor with 200
   permutations, on 14). So the small link is not shuffle noise. For T7, p ≤ 0.05 on 19 of 21.
 - **B2, comparator words** (ranks 36 to 105). Mean M_within per salt 0.0025 to 0.0090 (median
-  0.0061). The share of comparator draws at or above W35 had a median of 0.82 (0.09 to 1.00). The
+  0.0061). The share of comparator draws at or above W35 had a median of 0.89 (0.09 to 1.00). The
   most frequent words carry no more link than the next 70.
 - **B3, #86's set.** Reproduced exactly. Under this run's 21-draw rule it is inconclusive.
 - **R1.** Counting frequency on S only changed 1 to 7 of the 35 words per salt. Same verdict.
@@ -361,6 +370,13 @@ unchanged. Output: [exploratory JSON](2026-12-23-t86-frequent-words-heldout-expl
   in S, its S CS is high (0.08 to 0.15) and its E CS low (−0.013 to 0.051); when they fall in E,
   S often picks another activity, and the paper's pair shows pooled CS of 0.08 to 0.15 on E. T7 fixes the activity from all channels, so it scores the
   favourable half every time.
+- **X4, in-sample ceiling** (added after the [independent check](https://github.com/lazarevtill/pets2human/pull/100#issuecomment-7986851778), which
+  ran it first with its own script). The same S-picked W35 pairs scored within-channel on S, the
+  half used to pick them. Median M_within 0.0148 (0.0132 to 0.0195). The lower bound is above 0 on
+  21 of 21 draws. The upper bound is under 0.02 on 17 of 21 (largest 0.0236); the rule would say
+  contradicted even in-sample. On the frozen salt: 0.0177 (0.0115 to 0.0220). Per draw, the E value
+  is a median of 0.26 times the S value. So these words do not reach 0.02 even where they were
+  picked, and the link shrinks on held-out channels.
 
 ### Self-check
 
@@ -369,7 +385,9 @@ decimal, from code that shares no lines with #86's. This checks the parsing, spl
 Algorithm 1, CS measures and bootstrap against an implementation that a separate checker replayed.
 A same-agent rerun of the scored command gave identical JSON apart from `seconds` (418.2 against
 386.6), and a rerun of the exploratory script gave a byte-identical file. This is a
-self-check by the same agent, not an independent replication.
+self-check by the same agent, not an independent replication. The
+[independent check](https://github.com/lazarevtill/pets2human/pull/100#issuecomment-7986851778) is reported in
+[Changes after independent check](#changes-after-independent-check-2026-12-23).
 
 ### Interpretation, evidence strength and limits
 
@@ -379,6 +397,12 @@ the 0.02 bar and a seventeenth of the 0.07 the paper treats as a link. It is abo
 null on most draws. It is no larger than for less frequent words, and most of it is between
 videos of one channel. It holds on every split draw, unlike #86's result.
 
+This is not a pure transfer failure. On the selection half, the same pairs have a within-channel
+CS of about 0.015, also under the bar (X4, exploratory). So frequent single phones carry at most a
+small within-channel link anywhere in this release. On held-out channels it falls further, to
+about 0.004. The frozen rule tests a 0.02 link on held-out channels; it cannot tell "the link does
+not carry to new channels" from "there is no within-channel link of 0.02 to carry".
+
 The paper's own Table 7 words keep a larger link on the held-out halves, but they were chosen on
 all channels. The same pick made in-sample on this release gives more; made on half the channels
 it gives about 0.007; and removing each word's largest group cuts Table 7 to about 0.008. So this
@@ -386,9 +410,12 @@ release does not show that the paper's top 35 links carry to channels not used t
 does not show that they do not; it cannot test them cleanly. Nothing here is a word meaning.
 
 Evidence strength: **moderate for the primary, within this release and its model-made units and
-labels.** Frozen plan and word list, harness checked against #86 before scoring, one scoring run,
-all 21 draws with the same verdict and a wide margin, and R1, R2 and X3 agree. **Not interpretable
-for T7** as a held-out test, by design.
+labels**, as a test of "a within-channel link of 0.02 or more on held-out channels". Frozen plan
+and word list, harness checked against #86 before scoring, one scoring run, all 21 draws with the
+same verdict, R1, R2 and X3 agree, and an independent check reproduced the scored and exploratory
+outputs. The margin to the bar is wide on held-out channels (largest upper bound 0.0096), but
+the bar is out of reach in-sample too (X4), so the margin is **weak evidence of a transfer
+failure as such**. **Not interpretable for T7** as a held-out test, by design.
 
 Limits:
 
@@ -399,6 +426,9 @@ Limits:
 - The 21 draws reuse one release. They are not 21 independent samples, and they share #86's
   salts. The effective number of E groups is 13.5 to 32.3.
 - The 0.02 bar was set by this track. A link of about 0.004 is not excluded and is likely present.
+- The 0.02 bar is out of reach even in-sample: the same pairs score about 0.015 on the selection
+  half (X4, exploratory). The verdict therefore says these units have no 0.02 link on held-out
+  channels, not that a larger in-sample link failed to transfer.
 - Video base rates (R2) also remove real links if a whole video shows one activity, so R2 is
   conservative.
 - A channel is not a dog. One uploader may appear as a channel and an account, which would leak
@@ -414,21 +444,58 @@ the same 21 salts, with the same bar and shuffle null. If noise units show a wit
 as large as the vocal units', the residual is the scene (for example outdoor running against
 indoor lying), not dog vocal units. If they show none, the vocal units hold a small, real link.
 
+## Changes after independent check (2026-12-23)
+
+A separately started checker agent replayed head `a33b443`
+([independent check](https://github.com/lazarevtill/pets2human/pull/100#issuecomment-7986851778)). It reproduced the scored JSON (identical apart from
+`seconds`), the exploratory JSON (byte-identical), #86's values on all 21 salts, and the verdict.
+It found no leak and no tuning on E. Its decision was "fix needed", for text only. The frozen
+plan, the word sets, the scored harness, the scored JSON and the verdict are unchanged.
+
+1. **B2 share was misquoted.** This record said the share of comparator draws at or above W35 had
+   a median of 0.82. The JSON gives 0.89; 0.822 is the 10th of 21 sorted values. Corrected in the
+   B2 bullet. The conclusion does not change.
+2. **The bar is out of reach in-sample (major).** The check scored the S-picked W35 pairs
+   within-channel on S itself and got a median of 0.0148 (0.0132 to 0.0195), with the upper bound
+   under 0.02 on 16 of 21 draws. So "contradicted" cannot tell non-transfer from no 0.02 link at
+   all, and the PR title, "a wide margin" and the LOG and DISCOVERY rows read as a pure transfer
+   failure. Fix: X4 was added to the exploratory script (a few lines; the scored harness is
+   untouched), so the number now comes from committed code. It gives the same median and range.
+   It counts 17 of 21 upper bounds under 0.02, not 16: on salt 4 the bound is 0.019986, under
+   0.02 unrounded (as the frozen rule counts) but 0.0200 when rounded. The status, interpretation,
+   evidence strength, limits, PR title and body, and the LOG and DISCOVERY_REVIEWS rows now say
+   that the link is about 0.015 on S, also under the bar, and shrinks to about 0.004 on E. X4 is
+   exploratory and decides nothing.
+3. **"Independent replay pending"** in this record, LOG.md and DISCOVERY_REVIEWS.md now points
+   to the check.
+
+The check also ran leave-word-out base rates with its own script (not committed): each word's own
+pairs removed from its group's base rate. Median 0.0041, upper bound under 0.02 on 21 of 21. A
+word's pairs are about 1.5% of its group's pairs, so self-inclusion does not explain the result.
+
+Reruns at the revised head: the scored command gave JSON identical to the committed file apart
+from `seconds` (354.4 s). The exploratory script gave X1 to X3 identical to the earlier
+file, plus X4. `python -m unittest discover -s tests` passes (501 tests, 1 skipped); the 13 tests of this run pass.
+
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: T-86; parent #86 (plan
   `b61c453`, not merged). Plan commit `af47645`; harness `c6ed952`;
   [PR #100](https://github.com/lazarevtill/pets2human/pull/100)
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill as track
-  owner, data steward, analyst and first self-check, in sequence (role overlap). An independent
-  checker agent will replay this PR
+  owner, data steward, analyst and first self-check, in sequence (role overlap). A separately
+  started checker agent replayed this PR at `a33b443` ([independent check](https://github.com/lazarevtill/pets2human/pull/100#issuecomment-7986851778))
 - Output from each role and unresolved responsibility: steward: pinned files and digests, the
   licence basis, the open video-owner gap, and ledger row S366 (a duplicate of S310 on #86's
   branch, for the maintainer to merge). Analyst: harness, tests, scored and exploratory JSON.
   The paper text was extracted with pypdf 6.1.1 in a private venv outside Git; the PDF and the
   authors' code were read from scratch copies, removed after the run
-- Independent replay or self-check: same-agent self-check above. No independent replay yet. No
-  fresh-data replication
+- Independent replay or self-check: same-agent self-check above, then the
+  [independent check](https://github.com/lazarevtill/pets2human/pull/100#issuecomment-7986851778) of `a33b443`: scored JSON identical apart from
+  `seconds`, exploratory JSON byte-identical, #86 reproduced on all 21 salts, verdict reproduced.
+  Decision "fix needed" (text only); fixed as listed in
+  [Changes after independent check](#changes-after-independent-check-2026-12-23). No fresh-data
+  replication
 - Links to contribution log, source-use row and proposed discovery impact: [LOG.md](../../LOG.md),
   [SOURCES.md use log](../../SOURCES.md#use-log), [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md).
   Proposed impact: qualifies #86's proposed README row; no README change here, because that row
