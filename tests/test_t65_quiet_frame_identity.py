@@ -4,6 +4,7 @@ import unittest
 
 from experiments import t65_quiet_frame_identity as q
 from experiments import t6_residual_frames as t58
+from experiments import t65_quiet_frame_identity_explore as x
 
 np = q.np
 
@@ -67,6 +68,11 @@ class SwapTest(unittest.TestCase):
         pairs = [share[a, b] for a, b in itertools.combinations(drawn, 2) if a != b]
         self.assertAlmostEqual(q.weighted(share, w), np.mean(pairs))
         self.assertAlmostEqual(q.weighted(share, np.ones(4)), share[np.triu_indices(4, 1)].mean())
+        full = ~np.eye(4, dtype=bool)
+        self.assertAlmostEqual(x.masked(share, w, full), q.weighted(share, w))
+        one = np.zeros((4, 4), bool)
+        one[0, 3] = one[3, 0] = True
+        self.assertAlmostEqual(x.masked(share, w, one), share[0, 3])
         self.assertTrue(np.allclose(q.weighted(share, np.array([w, np.ones(4)])),
                                     [q.weighted(share, w), q.weighted(share, np.ones(4))]))
 

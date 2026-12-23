@@ -1,7 +1,14 @@
 # Run: DogSpeak · do quiet non-bark frames carry dog identity across the file range as well as bark frames do?
 
-- Status: **proposed**. Plan frozen in this commit, before any cepstrum, distance or score was
-  computed for this question
+- Status: **inconclusive** under the frozen rule ([results](#results-2026-12-23)). Quiet frames kept
+  0.852 of the bark frames' far-band score above chance (0.691 to 1.029). The lower end missed the 0.8
+  bar; the upper end is far above the 0.5 falsifier. Plan frozen in `b03ff40` before any cepstrum,
+  distance or score was computed; harness and tests in `cc17f52`; one bug fixed in `f82fdec` before any
+  score ([note](#bug-fix-after-the-first-run-before-any-score)); scored once
+- Outputs: [scored run](2026-12-23-t65-quiet-frame-identity.json), SHA-256
+  `baab7c564e034e8eb111e751e983f6f9ed188190319e7dc3b506717e5218bcdf`;
+  [exploratory run](2026-12-23-t65-quiet-frame-identity-exploratory.json), SHA-256
+  `ddc61553951b32b927d9f96e66f7170bb8c9e2a4092f2362981c2499b19b189c`
 - Species and scope: dogs; DogSpeak (S01) only; the release dogs with at least 500 clips, on the
   2,880 clips that [PR #83](https://github.com/lazarevtill/pets2human/pull/83) fetched. "Dog" is the
   release's dog ID, which is one web channel. Nothing here concerns situation, meaning or feeling
@@ -248,11 +255,194 @@ pre-freeze count, and the breeds of the eligible dogs (30 dB: 9 shiba inu, 6 hus
 2 chihuahua, 2 German shepherd). The fix counts dog IDs, and a test now checks it. Nothing else
 changed. The scoring run follows this commit.
 
+## Results, 2026-12-23
+
+Scored once at `f82fdec`: one process, 17 s wall clock, with the planned command. Python 3.13.13,
+numpy 2.4.6 and scikit-learn 1.10.0 (imported by the origin/main modules, never called). Output:
+[`2026-12-23-t65-quiet-frame-identity.json`](2026-12-23-t65-quiet-frame-identity.json). Intervals
+are 95% percentile intervals from 10,000 resamples of dogs, with clips fixed.
+
+**Inputs and admission.** The rebuilt 2,880 candidates equal the cached files, and every file
+matched its published digest. The digest of the sorted (file, SHA-256) list is
+`911d8d301b8c08e68b72dd12d83c8eef3038dd0238d16b84747b5a8e9060f0a0`, the value #83 recorded.
+Drops by first reason over all candidates: 1,218 had fewer than 10 quiet frames, 180 fewer than 10
+loud frames, 100 were shorter than 0.2 s, 4 were PCM copies and 3 were unreadable. (The pre-freeze
+count of 268 short of loud frames also counted clips already short of quiet frames.) **22 dogs and
+1,041 clips** remain; 10 dogs were dropped. Each dog has 8 to 20 clips per band (median 16). Breeds:
+9 shiba inu, 6 husky, 3 pitbull, 2 chihuahua, 2 German shepherd.
+
+**Verdict under the frozen rule: inconclusive.** Q_F is 0.852 (0.691 to 1.029). The lower end is
+below the 0.8 bar. The upper end is far above the 0.5 falsifier. The loud arm's far-band score is
+above chance (lower end 0.766), so the guard does not apply.
+
+| 22 dogs, 231 dog pairs; chance 0.5 | Quiet frames (no bark) | Loud frames (bark) |
+| --- | --- | --- |
+| acc_N, near band | 0.786 (0.713 to 0.851) | 0.869 (0.792 to 0.931) |
+| acc_F, far band | 0.787 (0.718 to 0.855) | 0.837 (0.766 to 0.900) |
+| Far over near, (acc_F − 0.5) / (acc_N − 0.5) | 1.002 (0.800 to 1.257) | 0.911 (0.766 to 1.078) |
+| Quiet share of the loud score above chance | Q_N 0.775 (0.626 to 0.924) | **Q_F 0.852 (0.691 to 1.029)** |
+
+The forecast had the verdict right but the share too low: it expected quiet 0.75, loud 0.85 and
+Q_F about 0.7.
+
+### Named checks, as planned; none changes the verdict
+
+1. **Per arm and band:** in the table. The quiet arm keeps its whole score from the near to the far
+   band. The bark arm loses a little.
+2. **Far over near:** quiet 1.002 (0.800 to 1.257), loud 0.911 (0.766 to 1.078). The quiet arm does
+   not fade more than the bark arm, so there is no sign that the residual's match is local to
+   neighbouring files.
+3. **Label-shuffle null, 1,000 permutations of whole test bands.** Quiet: near null mean 0.500
+   (95% range 0.426 to 0.579), far 0.501 (0.420 to 0.583). Loud: near 0.500 (0.395 to 0.606), far
+   0.500 (0.402 to 0.591). All four observed scores lie above every permutation, p = 0.001.
+4. **Frames per admitted clip:** quiet 10 to 1,279 (median 36), loud 10 to 947 (median 28). The
+   quiet frames sit a median 38.7 dB below the clip's peak.
+5. **40 dB gate (at least 4 clips per band):** 20 dogs, 548 clips (4 to 20 per band, median 8.5);
+   quiet frames a median 46.4 dB below the peak. Quiet acc_N 0.793 (0.723 to 0.859), acc_F 0.740
+   (0.641 to 0.830). Loud acc_N 0.862 (0.780 to 0.928), acc_F 0.822 (0.727 to 0.905). Q_F 0.746
+   (0.459 to 1.095). The stricter gate lowers the quiet far-band score a little, on a smaller and
+   different set of clips. The interval is too wide to separate bark leak from noise.
+
+### Robustness items, as planned
+
+6. **Level kept (40 values per arm):** quiet acc_F 0.795 (0.727 to 0.861), loud 0.839 (0.768 to
+   0.903), Q_F 0.869 (0.709 to 1.053).
+7. **Fixed count, the first 8 clips per band:** quiet acc_F 0.760 (0.676 to 0.841), loud 0.807
+   (0.728 to 0.880), Q_F 0.847 (0.634 to 1.092); Q_N 0.715 (0.501 to 0.924). Fewer clips lower both
+   arms, but the share holds.
+8. **Whole-clip bridge on the same clips:** acc_N 0.888 (0.826 to 0.939), acc_F 0.873 (0.811 to
+   0.927), far over near 0.961 (0.861 to 1.072). This is close to #83's 0.876, 0.862 and 0.963 on all
+   1,920 of its clips, so the 22 eligible dogs behave like #83's 32.
+9. **Per dog, far band, mean over partners:** quiet median 0.777 (0.640 to 0.936), loud median 0.818
+   (0.705 to 0.984). 17 of 22 dogs score lower with quiet frames than with bark frames.
+10. **Admission:** above.
+
+### Exploratory, chosen after the scores were seen
+
+Output: [`2026-12-23-t65-quiet-frame-identity-exploratory.json`](2026-12-23-t65-quiet-frame-identity-exploratory.json),
+code: [`t65_quiet_frame_identity_explore.py`](../../experiments/t65_quiet_frame_identity_explore.py).
+Same clips, resample weights and null seed. These do not change the verdict.
+
+- **Cross-arm swap.** Do quiet and bark frames carry the same cue or two different ones? Reference
+  centroids from one arm, test clips from the other, each arm z-scored on its own. Bark reference,
+  quiet test: near 0.735 (0.670 to 0.795), far 0.741 (0.681 to 0.803). Quiet reference, bark test:
+  near 0.782 (0.693 to 0.862), far 0.744 (0.668 to 0.821). Null p = 0.001 for all four. So a far
+  clip's quiet frames pick out its own dog's bark-frame centroid three times in four. Much of the cue
+  is shared by both kinds of frame. That fits a recording chain that colours bark and residual
+  alike, or bark energy leaking into the quiet frames. It does not fit two separate cues.
+- **Same-breed pairs only (56 pairs).** Quiet acc_N 0.694 (0.594 to 0.813), acc_F 0.693 (0.615 to
+  0.787). Loud acc_N 0.781 (0.657 to 0.905), acc_F 0.742 (0.656 to 0.835). Q_F 0.795 (0.524 to
+  1.131). Breed alone does not explain the quiet match.
+
+### Self-check, second route by the same agent
+
+A scratch script, not committed, redid the run another way. It rebuilt the bands with integer
+rank bounds, decoded with soundfile instead of `wave`, computed frame levels and both masks in
+plain loops from #58's plan text, and scored with the literal four-distance rule in loops. It used
+#58's cepstra. Same result: candidates equal the cache; 22 dogs, 1,041 clips; quiet 0.7863 and
+0.7869, loud 0.8694 and 0.8367, Q_F 0.8520. At 40 dB: 20 dogs, 548 clips, Q_F 0.7460.
+
+### Reading, no stronger than the evidence
+
+In these 22 DogSpeak dogs, with #58's frames and features and no trained model, the quiet residual
+of a far-band clip matched its own dog in 79% of pairwise tests. The bark frames matched in 84%.
+The quiet frames hold no bark at the peak: they sit a median 39 dB below it and at least 5 frame
+steps (50 ms) from any frame within 20 dB of it. Their
+match does not fade between the near and the far band. The quiet share of the bark score above
+chance is 0.85, but its interval (0.69 to 1.03) misses the 0.8 bar. So the frozen rule says
+inconclusive.
+
+The interval rules out the voice-only reading's prediction (a share below 0.5). The null shows the
+residual is not dog-neutral. Exploratory: quiet and bark frames share much of one cue.
+
+*Interpretation, not tested here:* #83's "identity transfers across the file range" should not be
+read as a stable vocal cue. Most of what matches a DogSpeak dog across a thousand files is also in
+audio with no bark. That may be the recording chain, the denoiser's residue or low-level dog sound.
+This run does not tell them apart.
+
+For a translator: DogSpeak dog IDs are not clean labels of a voice. A model trained on them can learn
+an uploader's recording chain. None of this concerns situation, meaning or intent, and nothing here
+is a translation.
+
+**Evidence strength:** inconclusive for the primary share. Moderate, within scope, for the named
+check that quiet frames alone match dogs across the file range far above chance. Plan, harness, bug
+fix and the single scoring run were committed in order. A second route by the same agent matched
+every primary number. One dataset, 22 of 32 dogs, 9 of them shiba inu. The independent check is
+pending.
+
+### Limits
+
+- Eligibility kept 22 of 32 dogs and 1,041 of 2,880 candidates. Clips with 10 quiet frames are
+  longer, so the admitted clips are not a random subset of #83's.
+- Quiet frames can hold low-level dog sound: bark tails beyond 50 ms, breathing, distant barks. The
+  40 dB check is too wide to rule this out.
+- Loud frames carry the channel's colouring too. Q_F compares two mixtures, not voice against
+  channel.
+- One dog is one channel. Voice, room, microphone, phone, codec and denoiser are not separable.
+- Reference centroids use 8 to 20 clips, fewer than #83's 20.
+- File bands are a proxy for source videos. Video IDs are not published.
+- The intervals resample dogs, with clips fixed. Variation from drawing other clips is left out.
+- The run used the shared environment's numpy 2.4.6 and scikit-learn 1.10.0, not T-6's pins.
+- The cross-arm and same-breed checks were chosen after the scores. The self-check was done by the
+  same agent.
+
+### One next discriminating test
+
+Split each clip's quiet frames into those **before the first** near-peak frame and those **after
+the last** one, with a bar frozen in advance, and run the same far-band swap test on each. A bark's
+reverberation tail can reach only the trailing frames. If leading frames match as well as trailing
+ones, leak from the bark is not what carries the match, and the channel or denoiser reading gains.
+If trailing frames clearly beat leading ones, bark tails carry it.
+
+### Reproduce
+
+From the repository root, with DIR a folder outside Git holding `metadata.csv`, `listing.csv` and
+the 2,880 `clips/` of #83's bands. Here DIR was the shared cache `S01/`, filled once by #83's
+`python -m experiments.dogspeak_file_bands fetch DIR` (on #83's branch). The code checks the
+metadata and listing digests, rebuilds the candidates and checks every clip, so any route to the
+same files works.
+
+```sh
+python -m pip install -r experiments/dogspeak_requirements.txt   # numpy; scikit-learn is imported, not called
+python -I -c "import sys; sys.path.insert(0, '.'); from experiments.t65_quiet_frame_identity import main; main()" \
+  DIR > research/runs/2026-12-23-t65-quiet-frame-identity.json
+python -I -c "import sys; sys.path.insert(0, '.'); from experiments.t65_quiet_frame_identity_explore import main; main()" \
+  DIR > research/runs/2026-12-23-t65-quiet-frame-identity-exploratory.json
+python -m unittest tests.test_t65_quiet_frame_identity   # synthetic; most tests skip without numpy
+```
+
+Both JSON files should match the SHA-256 values at the top.
+
+### Sources and permission
+
+[DogSpeak](https://huggingface.co/datasets/ArlingtonCL2/DogSpeak_Dataset) (S01) by Lekhak, Wang,
+Dang and Zhu, revision `34c9047`, described in their [paper](https://doi.org/10.1145/3746027.3758298)
+(S12, cited for the dataset only), under
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Basis: the owner's
+[S01 reuse decision](../../SOURCES.md#s01-dogspeak-reuse) for local, non-commercial analysis.
+Subset: `metadata.csv` (pinned SHA-256), the file listing of the 33 folders of the 32 dogs with at
+least 500 clips, and the 2,880 clips of #83's bands, read from the local cache. Actions: decoded,
+cut into frames and reduced in memory to cepstral summaries of quiet and loud frames; compared by
+distance to band centroids. No model was fitted. Published: counts, scores, intervals and original
+code. Not published: audio, file names, file numbers, dog IDs, features or per-clip values. Nothing
+adapted from the dataset is shared. **Open gap:** the published sources do not document permission
+from the YouTube and TikTok video owners. No new source ID; S320 to S322 stay unused.
+
 ## Handoffs and track record
 
-- Track ID, parent and plan commit: T-65, parent T-6; next test named by PR #83; plan commit is this
-  commit
+- Track: T-65 ([PR #65](https://github.com/lazarevtill/pets2human/pull/65)); parent T-6
+  ([PR #6](https://github.com/lazarevtill/pets2human/pull/6)); next test named by
+  [PR #83](https://github.com/lazarevtill/pets2human/pull/83); this PR
+  [#89](https://github.com/lazarevtill/pets2human/pull/89); plan commit `b03ff40`; harness commit
+  `cc17f52`; bug fix `f82fdec`
 - Track owner, data steward, analyst and first self-check: Claude Code (Opus 5.5) for
-  @lazarevtill, who is accountable. The roles overlap, because one agent holds all of them
-- Independent checker: a separately started agent, after the results commit
-- Records: LOG.md, SOURCES.md and DISCOVERY_REVIEWS.md rows follow with the results
+  @lazarevtill, who is accountable. The roles overlap, because one agent held all of them. As data
+  steward it checked the S01 conditions, the metadata and listing digests and every clip's published
+  digest, and kept identifiers out of Git and the JSON. As analyst it wrote the harness and tests,
+  scored once and ran the exploratory step. As first self-check it redid the run by a second route
+- Independent checker: a separately started agent, after the results commit. It should replay the
+  same data; that shows reproducibility, not a new sample
+- Records: [LOG.md](../../LOG.md), [SOURCES.md](../../SOURCES.md#use-log) (S01, S12) and
+  [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md), each for PR #89. No README discoveries change:
+  #83's DogSpeak paragraph is not on main yet, and the primary is inconclusive. The maintainer decides
+  whether to qualify #83's wording with this result
