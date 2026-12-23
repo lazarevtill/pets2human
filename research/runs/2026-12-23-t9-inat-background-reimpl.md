@@ -3,7 +3,8 @@
 ## Frozen plan · 2026-12-23
 
 - Status: **supported within scope: reproduced** (plan frozen in `d6f5d09`; harness `dfc41f9`; scored once, result
-  committed in `4223a31` before #77's code or JSON was opened)
+  committed in `4223a31` before #77's code or JSON was opened; an independent check on 2026-12-23 reproduced it, see
+  [Changes after independent check](#changes-after-independent-check--2026-12-23))
 - Species and scope: cats; the S88 iNaturalist cat recordings that #77 used. A second, independent build of
   #77's computation on the same recordings. Not a replication on new cats. No claim about meaning, affect or intent.
 - Contributor GitHub handle and agent's role: @lazarevtill is the accountable owner. Claude Code (Opus 5.5), one
@@ -244,8 +245,8 @@ processes (YAMNet and features 0.8 minutes). Output: [2026-12-23-t9-inat-backgro
 code or JSON was opened.
 
 **Who was scored.** 419 files, 4 exact copies, 2 undecodable, 413 recordings. Scored cohort: 224 recordings of 36
-observers. Metric: 189 recordings; 75 set the background scaling and 83 the vocal scaling. Near copies: 1,428 pairs
-of recordings compared, 27 flagged, 17 recordings dropped. 124 cohort recordings had at least 2.0 s of background.
+observers. Metric: 189 recordings; 75 set the background scaling and 83 the vocal scaling (#77: 84). Near copies: 1,428
+pairs of recordings compared, 27 flagged, 17 recordings dropped (#77: 16). 124 cohort recordings had at least 2.0 s of background.
 Scored: 20 observers, 86 blocks, 110 recordings. Blocks per observer: 15, 14, 9, 6, 5, 4, 4, 3, 3, 3 and ten
 with 2.
 
@@ -273,7 +274,9 @@ with 2.
 | 3 Blocks with both arms: cat frames | 11, 55, 4,290 | **0.653 (0.683)** | 0.396 to 0.853 | **0.057 (0.026)** |
 | 4 Cosine AUC | 20 | 0.719 (0.719) | 0.620 to 0.810 | – |
 
-Every check count matches #77. Only the cat-frame arm of check 3 moved by more than 0.002.
+In every check, the observer, pair and match counts equal #77's. Two other counts differ, both shown above: 83 vocal
+metric recordings (#77: 84) and 17 near copies dropped (#77: 16). Only the cat-frame arm of check 3 moved by more
+than 0.002.
 
 **Sensitivity to my readings** (fixed in the plan; A only):
 
@@ -346,11 +349,43 @@ were not compared across variants; they also depend on D6.
 - Limits: same recordings, same YAMNet model, same accountable handle and the same agent family as #77. So this is a
   replay by new code, not a replication. My readings were fixed before seeing the code but after knowing the
   published numbers. Both codes follow one plan text, so an error in the plan would not show. 20 observers.
-- One next discriminating test: a gate-strictness series on one fixed observer set. Score the background arm at
-  YAMNet thresholds 0.1, 0.05, 0.02 and 0.01, all on the observers that keep 2 or more blocks at 0.01, with this
-  harness. If accuracy stays near 0.77 as the gate tightens, leaked quiet cat sound is unlikely to carry the match.
-  If it falls toward 0.5, it does. #77's checker's stricter gate (0.602 on 10 observers) mixed a stricter gate with a
-  smaller sample, so it cannot separate the two.
+- One next discriminating test (revised on 2026-12-23 after the independent check; the first version could not run,
+  see below): compare YAMNet thresholds 0.1 and 0.05 on one fixed set, the 13 observers that keep 2 or more
+  background blocks at 0.05. Fix one scaling for both gates and a 10-observer stop rule before scoring. If accuracy
+  at 0.05 stays near that at 0.1, leaked quiet cat sound is less likely to carry the match. If it falls toward 0.5,
+  it is more likely. Unlike #77's checker's stricter gate (0.602 on 10 observers), this keeps the sample fixed.
+  Stricter gates cannot run on these recordings: 5 observers keep 2 or more blocks at 0.02 and 2 at 0.01. The
+  checker's exploratory try of this comparison is already known, so on these recordings the test is not blind, and at
+  13 observers it may stay inconclusive.
+
+## Changes after independent check · 2026-12-23
+
+A separate checker agent of loop cycle 4 checked head `8d37139`
+([comment](https://github.com/lazarevtill/pets2human/pull/92#issuecomment-7982120934)). From a clean worktree it
+reproduced the primary result (0.7704, 0.651 to 0.884, p = 0.0001, 20 observers), every count and check, both JSON
+files and every digest. It found no leakage, no miscounted groups and no tuning on scored groups. Decision: fix
+needed, text only. Nothing in the plan, harness, scored numbers or verdict changed. Its three findings:
+
+1. **The next test could not run.** The record proposed scoring thresholds 0.1, 0.05, 0.02 and 0.01 "on the
+   observers that keep 2 or more blocks at 0.01". The checker counted observers that keep 2 or more background
+   blocks: 20 at 0.1, 13 at 0.05, 5 at 0.02 and 2 at 0.01; a ±1 s guard band around flagged windows keeps 7. So the
+   fixed set at 0.01 is one observer pair, below the 10-observer stop rule. I recounted with this harness's decode,
+   gate, frame and near-copy functions (counts only, no accuracy computed; a scratch script, not committed) and got
+   the same five numbers. The next test above now compares 0.1 with 0.05 on the 13 observers kept at 0.05, as the
+   checker suggested. The checker's exploratory try of it, after seeing the data: 0.750 at 0.1 against 0.632 at 0.05
+   with each gate's own whitener, and 0.782 against 0.753 with identity scaling, intervals about 0.42 to 0.95. So the
+   scaling choice matters, and the next plan must fix it in advance. These numbers and counts are already inspected
+   for any such plan on these recordings.
+2. **Wording.** "Every check count matches #77" was too broad. The observer, pair and match counts of every check do
+   equal #77's, but the vocal-arm metric count (83 against 84) and the near copies dropped (17 against 16) differ.
+   The results now say so, and "Who was scored" shows #77's counts beside them, as the plan promised.
+3. **Check status.** The status line, the handoff section, LOG.md and DISCOVERY_REVIEWS.md no longer say the
+   independent check is pending; they cite it.
+
+Rerun after these changes: the primary harness gave JSON identical to the committed file apart from the two runtime
+fields. `python -m unittest discover -s tests` passes with the shared venv (501 tests, 2 skipped) and with a bare
+Python 3.13 (477 tests). The exploratory script was not rerun; no code changed, and the checker's rerun matched its
+committed JSON.
 
 ## Reproduction
 
@@ -372,15 +407,15 @@ OMP_NUM_THREADS=2 nice -n 10 env/bin/python -I experiments/inat_background_reimp
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: T-9 (web-recording background). Parent: PR #77,
-  merged, plan `32f8975`. This test: plan `d6f5d09`, harness `dfc41f9`, primary result `4223a31`, draft
+  merged, plan `32f8975`. This test: plan `d6f5d09`, harness `dfc41f9`, primary result `4223a31`,
   [PR #92](https://github.com/lazarevtill/pets2human/pull/92).
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5), one agent of loop cycle 4, in the owner,
   steward, analyst and first self-check roles, for @lazarevtill. The rebuild is independent of #77's code, not of
-  its agent family. Independent checker: a separate agent, after the PR is ready.
+  its agent family. Independent checker: a separate agent of loop cycle 4, on 2026-12-23, at head `8d37139`.
 - Output from each role and unresolved responsibility: steward, the digests and terms above; analyst, the harness,
   tests and both JSON files; self-check, the extraction-only count match, the synthetic tests and the exploratory
-  diff. Unresolved: the independent replay.
-- Independent replay or self-check; separate fresh-data replication if any: self-check only so far. No fresh-data
-  replication.
+  diff; checker, a clean-worktree replay and the three text fixes above. Unresolved: none for this test.
+- Independent replay or self-check; separate fresh-data replication if any: an independent replay on 2026-12-23
+  reproduced every number. No fresh-data replication.
 - Links to contribution log, source-use row and proposed discovery impact: [log](../../LOG.md),
   [sources](../../SOURCES.md), [discovery review](../../DISCOVERY_REVIEWS.md).
