@@ -102,3 +102,48 @@ Seed 20261223. About 1,800 clips, under 2 GB, an hour of CPU at two threads. One
 
 - New track. Related: D01 (finding vocal events), T-76 (cat call names), T-110 (uses this detector)
 - Plan commit: the first commit of this branch. Log, source and discovery rows: added with the work
+
+## Amendment 1 (2026-12-23, before any score)
+
+Written and pushed after the sound was fetched and before YAMNet heard any of it. The text above is unchanged. The code is
+[`experiments/yamnet_dog_calls.py`](../../experiments/yamnet_dog_calls.py), pushed in `8d5835a` before the download.
+
+### What was fetched
+
+All 1,471 drawn clips match the CRC-32 list of the official archive. None was left out for its licence: every clip of FSD50K 1.0 carries one
+of the four listed ones. The clips come from 1,184 uploaders and last 247 minutes. The plan guessed 1,800 clips.
+
+| Group | Clips that fit (uploaders) | Clips used (uploaders) | Minutes | Under 2 s | From the development part |
+| --- | --- | --- | --- | --- | --- |
+| Bark | 507 (180) | 288 (180) | 47.5 | 62 | 189 |
+| Growl | 43 (26) | 43 (26) | 6.2 | 17 | 32 |
+| Other animal | 3,376 (1,251) | 300 (300) | 64.8 | 39 | 198 |
+| Cat | 422 (247) | 247 (247) | 43.1 | 57 | 133 |
+| Human voice | 5,507 (1,393) | 300 (300) | 41.2 | 63 | 148 |
+| No animal, no voice | 41,333 (6,135) | 300 (300) | 46.2 | 60 | 207 |
+| Howl in the title | 27 (17) | 27 (17) | 4.3 | 2 | 25 |
+| Whine or whimper in the title | 11 (7) | 11 (7) | 1.7 | 1 | 10 |
+
+Licences of the clips used: CC0 1.0 710, CC BY 3.0 486, CC BY-NC 3.0 210, CC Sampling+ 1.0 65. Three uploaders have both barks and growls.
+Of the 26 growl uploaders, 23 have a single growl clip. A cat clip can also be drawn as "other animal", so the two groups overlap.
+
+### What the plan left open
+
+1. **Draws.** Each group has its own generator, started at the seed. Uploaders are sorted by name and clips by number. The 300 uploaders are drawn first, then
+   one clip of each. The licence filter comes before the draw.
+2. **Howls and whines.** A title counts if one of its words starts with "howl", or with "whin" or "whimp", and no word starts with the other or with
+   "bark", "growl", "yelp" or "yip". This gives the plan's 27 howl clips from 17 uploaders, but 11 whine clips from 7 uploaders, not 14 from 9. How
+   the plan reached 14 is not recorded. Winning means a score strictly above all five other classes.
+3. **Ties.** YAMNet's scores come in steps of 1/256, so exact ties can occur. By the plan's rule a tie is named "bark", also when both scores are zero.
+   The number of ties is reported.
+4. **Balanced accuracy in subsets** uses only the uploaders that still have a clip there. Bootstrap draws with no uploader of one kind are left out.
+5. **Loudest window:** the largest mean square. **Centroid:** magnitude spectra of 32 ms Hann frames, summed over that window. A lower centroid counts as more
+   growl-like, fixed now. Silent clips have no centroid and leave both sides of control 1.
+6. **False alarms.** An alarm is an unbroken run of windows at or above the threshold. Alarms per minute = all alarms in the group divided by all
+   minutes of sound. The share of windows flagged is added, because #110 counts windows. Intervals resample uploaders.
+7. **"Finding a call"** is averaged like the primary: within the uploader first, then over uploaders.
+8. **Control 8** leaves out the barks of the uploader with the most bark clips before the cap (227), and the growls of the one with the most growl clips (10).
+9. **"Usable sound"** means the file decodes to at least one sample.
+
+**Exploratory, named now:** what the numbers at 0.05, the setting of [#110](https://github.com/lazarevtill/pets2human/pull/110), say about that run. They are the 0.05 rows of
+controls 2 and 3. No extra score is computed for it.
