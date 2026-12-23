@@ -1,7 +1,8 @@
 # Run: does an independent reimplementation reproduce the T-40 play-pant identity score without the original code?
 
 Current status: **supported within scope: reproduced** ([results](#results-scored-once-on-2026-12-23)).
-The plan below is kept as frozen in `cca84af`.
+The plan below is kept as frozen in `cca84af`. An [independent check](https://github.com/lazarevtill/pets2human/pull/90#issuecomment-7979495732) reproduced the run;
+text fixes after it are listed in [Changes after independent check](#changes-after-independent-check-on-2026-12-23).
 
 ## Frozen plan · 2026-12-23
 
@@ -310,7 +311,7 @@ number changes.
   as in T-40. Background alone nearly identifies dogs (0.58, p 0.055). Recording day stays a
   plausible confound: the only 4 same-date pairs, from 2 dates, score 0.534 against 0.708 for
   different-date pairs. This rebuild cannot test that; it reuses the same recordings.
-- Conclusion, no stronger than the evidence: T-40's numbers are not an artefact of its code. A
+- Conclusion, no stronger than the evidence: a coding error in T-40's script is unlikely. A
   second implementation written from the plan text alone gives the same result within 0.0005, and
   the remaining gap comes from two documented readings. The scientific claim is unchanged: in these
   ten dogs, later-session pants match the dog's own first-session profile more often than
@@ -320,11 +321,14 @@ number changes.
   biological evidence. Not blind to the headline.
 - Limits: same recordings, same accountable handle and the same agent family as T-40, so this is a
   replay by new code, not a replication. 10 dogs; 4 same-date pairs. My readings were fixed before
-  seeing the code but after knowing the published numbers.
+  seeing the code but after knowing the published numbers. Both codes follow the same plan text, so
+  an error shared with the plan would not show. The checker's exploratory pre-onset window (below)
+  leaves unannotated sound near the pant open as a source of the identity signal.
 - One next discriminating test: run this harness, unchanged, on new permitted play recordings in
   which each dog is recorded on two or more days and each day has two or more dogs. The decisive
   number is vocal minus background on same-day pairs scored across days. If it stays above 0, a
-  dog-specific pant survives the recording day; if it falls to 0, T-40's lead is the day.
+  dog-specific pant survives the recording day; if it falls to 0, T-40's lead is the day. Add the
+  unannotated 0.5 s before each pant as a third arm, so sound near the pant is controlled.
 
 ### Reproduction
 
@@ -342,6 +346,44 @@ OMP_NUM_THREADS=2 env/bin/python -I experiments/t40_pant_identity_reimpl_explore
 
 `primary.json` should equal the committed JSON apart from `runtime.seconds`.
 
+## Changes after independent check on 2026-12-23
+
+A separate checker agent replayed head `d9dfbe5`
+([check](https://github.com/lazarevtill/pets2human/pull/90#issuecomment-7979495732)). It wrote down
+its own numbers first, got JSON identical to the committed files and passed the full suite. It
+found no problem with the numbers, the verdict or the process. It asked for three text fixes and
+reported one exploratory rival. Earlier sections changed only in the status line, Interpretation
+(conclusion, limits, next test) and Handoffs. No number, script, test or JSON changed.
+
+1. **SOURCES.md use row was inaccurate.** It said the 23 sessions of the 10 eligible dogs were
+   decoded and cut into 800 pant and 800 background windows. The harness decodes all 30 sessions
+   and summarises all 1,260 pants of at least 0.2 s plus 1,260 paired background windows. 800 of
+   each enter the score (JSON `sessions_read` 30, `pants_at_least_0_2_s_all_sessions` 1260). The row
+   now says this. The use stays within CC BY 4.0.
+2. **Overclaim.** The PR body, README and DISCOVERY_REVIEWS.md said the rebuild "rules out a coding
+   error". Both codes follow the same plan text and come from the same agent family, so an error
+   shared with the plan would not show. They now say it "makes a coding error in T-40's script
+   unlikely". The same change was made in [Interpretation](#interpretation), which said "T-40's
+   numbers are not an artefact of its code", and in the proposed discovery impact, which said
+   "independently reimplemented". The frozen plan sentence "A match removes implementation error as
+   an explanation" stays as written; read it with this limit.
+3. **"Independent check pending"** in LOG.md, DISCOVERY_REVIEWS.md, the run record and the PR body
+   now links to the check.
+4. **Exploratory rival, the checker's own analysis** (not rerun by me; numbers from the check). Where
+   the 0.5 s right before a pant has no annotation (246 events, 6 dogs), that window matched dogs at
+   0.631, between background 0.554 and pants 0.730. Pant minus pre-onset was 0.098 (−0.064 to
+   0.229). The subset is too small to decide. So unannotated sound near a pant may carry part of
+   the identity signal. This fits T-40's existing "other loud dog-specific sound" limit. It is now
+   in the limits, and the next test adds this window as a third arm. The checker's other rivals did
+   not explain the lead: length-matched background Δ 0.123 (0.037 to 0.215), unit-RMS windows Δ
+   0.114 (0.029 to 0.200), and single cues (pant duration, window length, window level) 0.530 to
+   0.551, all below background. The verdict stands.
+
+Rerun after the fixes, from `d9dfbe5` code (shared venv, same versions as above): the primary
+script gave JSON equal to the committed file apart from `runtime.seconds`. The exploratory script
+gave a byte-identical file (SHA-256 `8e408155…`). `python -m unittest discover -s tests`: 496 tests,
+OK, 1 skipped.
+
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: T-40. Parent: PR #40, plan
@@ -349,16 +391,16 @@ OMP_NUM_THREADS=2 env/bin/python -I experiments/t40_pant_identity_reimpl_explore
   [PR #90](https://github.com/lazarevtill/pets2human/pull/90).
 - Track owner / data steward / analyst / checker: track owner, data steward, analyst and first
   self-check are one agent, Claude Code (Opus 5.5) in loop cycle 3. Accountable handle
-  @lazarevtill. The independent checker is a separate agent, pending.
+  @lazarevtill. The independent checker was a separate agent ([check](https://github.com/lazarevtill/pets2human/pull/90#issuecomment-7979495732)).
 - Output from each role and unresolved responsibility: steward: source pinned, licence checked,
   four MD5s matched, eligibility recounted from WAV headers and annotations before the plan.
-  Analyst: harness, synthetic tests, one primary score, R1 and R2, the exploratory diff. Unresolved:
-  the independent checker's replay.
-- Independent replay or self-check; separate fresh-data replication if any: self-check only so far.
-  The pre-plan recount (separate scratch code) and the harness gave the same counts; the
+  Analyst: harness, synthetic tests, one primary score, R1 and R2, the exploratory diff. Checker:
+  replay, process and privacy review, exploratory rival checks. Unresolved: maintainer review.
+- Independent replay or self-check; separate fresh-data replication if any: the [independent
+  check](https://github.com/lazarevtill/pets2human/pull/90#issuecomment-7979495732) reran the PR's commands to identical JSON and passed the suite. The pre-plan recount (separate scratch code) and the harness gave the same counts; the
   exploratory run recomputed the primary reading through a second code path and matched. No
   fresh-data replication.
 - Links to contribution log, source-use row and proposed discovery impact: [LOG.md](../../LOG.md),
   [SOURCES.md use log](../../SOURCES.md#use-log), [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md).
-  Proposed impact: the README T-40 finding is qualified (now independently reimplemented); no
+  Proposed impact: the README T-40 finding is qualified (now reimplemented from its plan text); no
   number changes.
