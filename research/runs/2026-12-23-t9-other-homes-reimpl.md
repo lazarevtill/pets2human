@@ -1,8 +1,8 @@
 # Run: T-9 · does new code, written from #29's frozen plan alone, reproduce the eight-cat other-homes meow match?
 
 - Status: **reproduced** under the frozen rule (#29's counts, numbers and verdict "supported within
-  scope"). Both edge-summary checks (S1, S3) give "cat plus home" instead, by small margins; the
-  edges never beat chance. The plan below was frozen at `07fab38` before any code or score; results
+  scope"). Both edge-summary checks (S1, S3) give "cat plus home" instead, by small margins. No
+  edge-only score significantly exceeded chance. The plan below was frozen at `07fab38` before any code or score; results
   start at [Results](#results--2026-12-23). Wording fixed after the independent check, numbers
   unchanged (see [Changes after independent check](#changes-after-independent-check-2026-12-23)).
 - Species and scope: cats; CatMeows 1.0.2 only; the 8 cats outside the ten-cat home that #29
@@ -295,7 +295,7 @@ within scope**, no wording limit. Gaps to the published values: vocal −0.0002,
 Δ +0.0004, all within tolerance. **Reproduction rule: reproduced.** The p gap is draw noise
 (A5): 9 rather than 5 of 20,000 orders reached the true Δ. Null means: vocal 0.500, handles 0.500.
 Leaving one cat out, vocal ranges 0.708 to 0.864, handles 0.342 to 0.534, Δ 0.261 to 0.413.
-Handles p = 0.77: the handles did not identify cat and home here.
+The handles alone did not significantly exceed chance (p = 0.77). Their interval includes 0.766.
 
 **Also reported (uncorrected p).**
 
@@ -349,14 +349,14 @@ Labelled exploratory: decided and done after seeing the results.
 
 - **Conclusion, no stronger than the evidence:** #29's text is complete enough: new code written
   from it alone gives #29's counts, numbers and verdict. The eight cats are matched across sessions
-  by their meows under every check (0.788, p 0.00005). The meow's margin over the clip's own edges
-  is narrow. The verdict holds under the most literal reading of T-9's text ("subtract each
+  by their meows under every check (0.788, p 0.00005). The lower confidence bound for Δ
+  is only 0.012. The verdict holds under the most literal reading of T-9's text ("subtract each
   segment's mean", "power spectrum of integer samples"), which is also what #29's code does. It
   fails by small margins under the two less literal edge summaries tested: edges joined into one
   segment (S1, Δ's lower end −0.019) and power divided by 256 (S3, −0.055). #29's rule then says
-  "cat plus home". That label comes from a wide eight-cat t interval. It is not evidence that home
-  sound identifies the cats: the edges never beat chance in any version (handles p 0.53 to 0.77),
-  every leave-one-cat-out Δ stays at 0.19 or above, and Δ's p stays at 0.0025 or below.
+  "cat plus home". That label follows from a wide eight-cat t interval. Every leave-one-cat-out
+  Δ stays at 0.19 or above and Δ's p stays at 0.0025 or below. No edge-only score significantly
+  exceeded chance (p 0.53 to 0.77). These results neither establish nor exclude home cues.
 - **Evidence strength:** strong for the code path (an independent rebuild matches to five
   decimals). Moderate for the fragility of the margin over background (two pre-named checks, one
   dataset, 8 cats). Nothing here bears on what a meow means.
@@ -367,9 +367,8 @@ Labelled exploratory: decided and done after seeing the results.
   clips; T02's handles (0.950) and T08's (0.100) pull the handles interval wide. The handles are a
   weak background control (#32), so a margin over them is weak evidence of a voice either way.
 - **Proposed discovery impact:** qualifies the README sentence on the eight other-home cats: the
-  numbers reproduce, but the margin over surrounding audio is narrow and fails under two less
-  literal summaries of the edges. The edges never beat chance, so this is not evidence that home
-  sound identifies the cats.
+  numbers reproduce, but the lower bound of the lead over surrounding audio is near zero and
+  changes sign under two less literal summaries of the edges. Home cues remain possible.
 - **One next discriminating test:** a floor sweep of the background arm, frozen in advance. On the
   same 128 matches, score the handles with ln(band + c), with c set beforehand from the metric cats'
   handle band energies (for example their 1st, 10th and 50th percentiles), and the vocal arm
@@ -431,7 +430,7 @@ rerun and gave the same JSON hash, and the unit test and the full suite pass.
    choices. The record admitted the less literal reading only for S3. The conclusion and limits now
    say: the verdict holds under the most literal reading and fails by small margins (−0.019 and
    −0.055) under two less literal ones.
-4. **What "cat plus home" means here.** In every version the edges never beat chance (handles p 0.53
+4. **What "cat plus home" means here.** No edge-only score significantly exceeded chance (p 0.53
    to 0.77), every leave-one-cat-out Δ stays at 0.19 or above, and Δ's p stays at 0.0025 or below.
    So "cat plus home" is the rule's label for a wide eight-cat t interval. It is not evidence that
    home sound identifies the cats. The Results, the conclusion, the README, LOG and DISCOVERY_REVIEWS
