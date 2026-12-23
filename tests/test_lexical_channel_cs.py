@@ -1,7 +1,12 @@
 import random
 import unittest
 
-import numpy as np
+try:
+    import numpy as np
+except ModuleNotFoundError as exc:
+    if exc.name != "numpy":
+        raise
+    raise unittest.SkipTest("requires numpy for the canineLexical study") from exc
 
 from experiments import lexical_channel_cs as t
 from experiments import lexical_channel_cs_after_check as ac
