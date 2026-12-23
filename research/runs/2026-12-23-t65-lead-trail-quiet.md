@@ -1,7 +1,15 @@
 # Run: DogSpeak · do quiet frames before a clip's first bark match its dog across the file range as well as quiet frames after its last bark?
 
-- Status: **proposed**, plan frozen in this commit before any extra clip was fetched and before any
-  cepstrum, centroid, distance or score was computed for this question
+- Status: **inconclusive** under the frozen rule, sub-case "unresolved" ([results](#results-2026-12-23)).
+  Far band, 17 dogs: quiet frames before the first bark matched their dog in 0.689 of pairwise tests
+  (0.619 to 0.754), frames after the last bark in 0.758 (0.670 to 0.831). D = +0.069 (−0.006 to
+  +0.138). Plan frozen in `23f5f21` before any extra clip was fetched and before any cepstrum,
+  distance or score; harness and tests in `7a32aa2`; scored once. Self-checked by a second route.
+  An independent check is pending
+- Outputs: [scored run](2026-12-23-t65-lead-trail-quiet.json), SHA-256
+  `7647abac40eed8bf871d7db0180fec5cf95d9984e267fa9e03b091c9805fd88a`;
+  [exploratory run](2026-12-23-t65-lead-trail-quiet-exploratory.json), SHA-256
+  `32f8b37336df401c90dafcc70d193c79c44ceb28bf872f2672b3a8e7d4eb6307`
 - Species and scope: dogs; DogSpeak (S01) only; the release dogs with at least 500 clips, in
   #83's file bands. "Dog" is the release's dog ID, which is one web channel. Nothing here concerns
   situation, meaning or feeling
@@ -260,19 +268,267 @@ published, so file bands are a proxy for recordings, not a split by video.
 ## Fetch, stop rule and budget
 
 Fetch positions 31 to 120 of each band (6,871 files, about 340 MB) into one new cache folder, with
-`curl -fL`, retries and at most 4 connections, in the background. dog_7's files live in two release
-folders; the fetch tries the first and then the second. Any file that cannot be fetched or does not
+`curl -fL`, retries and at most 4 connections, in the background. One dog's files live in two release
+folders; the fetch tries the first and then the second. (Wording changed after the plan commit only to drop
+that dog's ID; nothing else in the plan changed.) Any file that cannot be fetched or does not
 match its published digest stops the run; the record will say so. Then score once, one process, a
 few minutes. If the run crashes, only bugs are fixed and the run is repeated; the record will say
 so. Anything decided after the scores are seen is labelled exploratory.
 
+## Fetch, 2026-12-23
+
+After the plan commit, positions 31 to 120 were fetched into a new cache folder, `S01-bands-120/`,
+with `curl -fL`, retries and 4 connections, in about 20 minutes. All 6,871 files arrived. 90 of
+the split dog's files were not in its first release folder and came from the second, as planned. Every file
+matched its published digest in `listing.csv` (6,869 SHA-256, 2 Git blob SHA-1): 351,447,788 bytes;
+SHA-256 of the sorted (file, SHA-256) list
+`743c5cea00ad235f6fa4ba1d1dceeb45c658db139971cd1b1710f15fa63ff73e`. The folder was made read-only and
+added to the cache manifest. The scoring step repeats every check.
+
+## Implementation notes, before scoring
+
+Fixed in the harness commit `7a32aa2`, before any cepstrum, distance or score was computed on real
+data:
+
+- Code: [`experiments/t65_lead_trail_quiet.py`](../../experiments/t65_lead_trail_quiet.py), synthetic
+  tests in [`tests/test_t65_lead_trail_quiet.py`](../../tests/test_t65_lead_trail_quiet.py). It
+  imports only origin/main modules: T-6's `sample` and constants, and #58's `frame_levels`, `masks`,
+  `cepstra` and its constants.
+- The `count` step is the one that made the pre-freeze table. Rerun at the harness commit, it gives
+  the same table.
+- "Unreadable" means the `wave` module cannot open the bytes as mono 16-bit 16 kHz. Drops are counted
+  over all 9,751 candidates, by the first failing reason, in the order unreadable, too short, silent,
+  PCM copy.
+- The swap rule is computed as (t_i − t_j)·(R_i − R_j) > 0. A tie is a difference of the two sides
+  below 1e-9. A test checks this against the literal four-distance rule.
+- Items 2, 4, 7, 8 and 9 are scored only if at least 10 dogs pass their own admission. Item 2's
+  clips are z-scored over R, N and F together.
+- Synthetic tests: bands follow file rank, skip excluded files and keep the seeded order; the
+  published-digest check; drop reasons; the leading, trailing and interior split; the swap rule
+  against the literal rule with a tie; pair weights against an explicit dog resample; the verdict
+  bars; a planted hum under the whole clip is found on both sides ("channel reading"); a planted
+  tone after the bark only is found on the trailing side only ("tail-leak reading"); too few dogs
+  block before any score.
+
+## Results, 2026-12-23
+
+Scored once at `7a32aa2`: one process, 10 s wall clock, with the planned command. Python 3.13.13,
+numpy 2.4.6 and scikit-learn 1.10.0 (imported by the origin/main modules, never called). Output:
+[`2026-12-23-t65-lead-trail-quiet.json`](2026-12-23-t65-lead-trail-quiet.json). Intervals are 95%
+percentile intervals from 2,000 paired resamples of dogs, with clips fixed.
+
+**Inputs and admission.** The rebuilt positions 1 to 30 equal #83's 2,880 cached files, and their
+sorted digest is #83's `911d8d30…f0a0`. Positions 31 to 120 equal the 6,871 fetched files. Every
+file matched its published digest. Drops by first reason over all 9,751 candidates: 380 shorter than
+0.2 s, 13 PCM copies, 5 unreadable; 9,353 usable. **17 dogs and 574 clips** pass the primary
+admission (8 to 20 clips per band, median 20); 15 dogs were dropped. Breeds: 7 shiba inu, 5 husky,
+3 pitbull, 1 chihuahua, 1 German shepherd. The pre-freeze projection of about 20 dogs was a little
+high.
+
+**Verdict under the frozen rule: inconclusive, sub-case "unresolved".** D is +0.069 (−0.006 to
++0.138). The upper end is above the 0.05 bar of the channel reading. The lower end is just below 0,
+so neither the tail-leak reading nor the "mixed" sub-case applies. Leading frames match far above
+chance (lower end 0.619).
+
+| 17 dogs, 136 dog pairs; far band; chance 0.5 | Leading (before the first near-peak frame) | Trailing (after the last) |
+| --- | --- | --- |
+| acc_F | 0.689 (0.619 to 0.754) | 0.758 (0.670 to 0.831) |
+| Null: mean, 95% range, p (1,000 band shuffles) | 0.501 (0.421 to 0.579), p = 0.001 | 0.500 (0.407 to 0.593), p = 0.001 |
+| Per dog, median (range) | 0.679 (0.569 to 0.837) | 0.750 (0.613 to 0.910) |
+| **D = trailing − leading** | | **+0.069 (−0.006 to +0.138)** |
+
+The forecast had the verdict and the leading score right (0.68). It put the trailing score (0.72)
+and D (+0.03) too low.
+
+### Named checks, as planned; none changes the verdict
+
+1. **Per arm:** in the table. Both arms lie above every band shuffle.
+2. **Near band:** all 17 dogs also had 8 eligible near-band clips (914 clips in R, N and F). Near
+   band: leading 0.685 (0.623 to 0.742), trailing 0.788 (0.716 to 0.847), **D_N +0.103 (+0.046 to
+   +0.162)**; all 17 dogs score higher with trailing frames. Far band in this set: D_F +0.068
+   (−0.010 to +0.140).
+3. **Unequalised** (all frames on each side, same clips): leading 0.682 (0.608 to 0.755), trailing
+   0.761 (0.662 to 0.848), D +0.079 (−0.013 to +0.173).
+4. **40 dB gate** (at least 4 clips per band): 12 dogs, 273 clips (4 to 20 per band, median 7).
+   Leading 0.524 (0.421 to 0.618), trailing 0.749 (0.588 to 0.859), D +0.225 (+0.078 to +0.343). At
+   this gate the leading frames do not match their dog above chance, and all 12 dogs score higher
+   with trailing frames.
+5. **Frames (no score):** per admitted clip, 3 to 186 leading quiet frames (median 5), 3 to 306
+   trailing (median 12), m 3 to 58 (median 4). The selected leading frames sit a median 42.1 dB
+   below the peak, the trailing ones 34.4 dB. Per clip, the trailing frames are a median **8.1 dB
+   louder**; 478 of 574 clips have louder trailing frames. Mean distance from the near-peak run:
+   leading 7.0 frame steps, trailing 10.0 (medians). So the trailing frames are louder although they
+   sit farther from the bark.
+6. **Composition of #89's quiet arm (no score):** the rebuild of #89's admission gives 22 dogs and
+   1,041 clips, as #89 reported. Of its 69,471 quiet frames, 9.0% are leading, 66.1% interior and
+   24.9% trailing. So 91% of #89's quiet frames came after the first near-peak frame.
+
+### Robustness items, as planned
+
+7. **Gap 10:** only 2 dogs pass. Not scored.
+8. **m ≥ 5:** only 5 dogs pass. Not scored.
+9. **Fresh clips only** (positions 31 to 120, never scored by #83 or #89): 10 dogs, 314 clips.
+   Leading 0.697 (0.574 to 0.804), trailing 0.834 (0.733 to 0.909), D +0.138 (+0.055 to +0.234);
+   all 10 dogs score higher with trailing frames.
+10. **Means only** (19 values per arm): leading 0.720 (0.651 to 0.780), trailing 0.812 (0.713 to
+    0.887), D +0.092 (+0.010 to +0.162). The SDs of three-frame summaries do not drive D.
+11. **Cross-arm:** leading test clips against trailing centroids 0.602 (0.533 to 0.672); trailing
+    test clips against leading centroids 0.615 (0.534 to 0.690). Both are above chance but far below
+    the same-arm scores. The two sides share only a small part of their cue.
+12. **Per dog, far band:** in the table; 14 of 17 dogs score higher with trailing frames; median
+    per-dog D +0.063.
+13. **Admission:** above.
+
+Every scored leading against trailing comparison has D above 0. Its interval excludes 0 in the near band, the 40 dB gate,
+the fresh clips and the means-only check, but not in the primary or the unequalised check. These
+checks share dogs and reference centroids, so they are not independent confirmations.
+
+### Exploratory, chosen after the scores were seen
+
+Output: [`2026-12-23-t65-lead-trail-quiet-exploratory.json`](2026-12-23-t65-lead-trail-quiet-exploratory.json),
+code: [`t65_lead_trail_quiet_explore.py`](../../experiments/t65_lead_trail_quiet_explore.py). Same 17
+dogs, 574 clips and resample weights. These do not change the verdict.
+
+Does the trailing advantage follow the louder frames nearest the bark? Each side keeps m frames, but
+chosen differently:
+
+| Frames kept per side | Leading | Trailing | D | Level gap, trailing minus leading |
+| --- | --- | --- | --- | --- |
+| Nearest the bark (the primary, reproduced) | 0.689 | 0.758 | +0.069 (−0.006 to +0.138) | 8.1 dB |
+| Farthest from the bark | 0.657 (0.580 to 0.731) | 0.738 (0.653 to 0.822) | +0.081 (−0.003 to +0.165) | 3.3 dB |
+| Quietest | 0.675 (0.601 to 0.748) | 0.742 (0.660 to 0.825) | +0.068 (−0.009 to +0.143) | 3.4 dB |
+
+Cutting the level gap from 8 dB to about 3 dB leaves D where it was. So the extra trailing match does
+not seem to sit only in the loudest frames just after the bark. This is weak: with a median of 12
+trailing frames, the farthest frames are often still close to the bark.
+
+### Self-check, second route by the same agent
+
+A scratch script, not committed, redid the primary another way. It rebuilt the bands with integer
+rank bounds, decoded with soundfile instead of `wave`, computed frame levels and masks in plain loops
+from #58's plan text, applied the literal four-distance rule in loops, and summed the resample
+weights pair by pair. It used #58's cepstra and the same seed. Same result: 17 dogs, 574 clips;
+leading 0.6892 (0.6187 to 0.7540), trailing 0.7578 (0.6703 to 0.8311), D interval −0.0057 to
++0.1381.
+
+### Reading, no stronger than the evidence
+
+In these 17 DogSpeak dogs, quiet frames **before** a far-band clip's first bark matched the clip's
+own dog in 69% of pairwise tests (chance 50%). That cue sits where this clip's bark tail cannot
+reach. So #89's quiet-frame match is not only bark tails. Some dog- or channel-specific sound is
+there before the bark.
+
+Quiet frames **after** the last bark matched better, 76%. The frozen interval for the difference
+just includes 0, so the rule says inconclusive. Every scored check points the same way, and four of
+them exclude 0. The trailing frames are also about 8 dB louder. At the stricter 40 dB gate, leading
+frames no longer matched (0.52) while trailing frames did (0.75).
+
+*Interpretation, not tested here:* both rivals carry part of the quiet-frame match. A pre-bark part
+fits the recording chain or the denoiser, or sound such as breathing. A trailing surplus fits sound
+that lingers after a bark, or a difference between clip starts and clip ends. This run does not
+tell those two apart. Exploratory: the surplus stays when the louder trailing frames are left out.
+
+Context for #89: 91% of #89's quiet frames came after the first bark. So #89's quiet arm was mostly
+the part where tails can reach.
+
+For a translator: DogSpeak dog IDs are one channel each. Quiet frames before any bark still tell
+dogs apart, so a DogSpeak feature needs a channel control. None of this concerns situation, meaning
+or intent, and nothing here is a translation.
+
+**Evidence strength:** inconclusive for the primary D. Moderate, within scope, that pre-bark quiet
+frames alone match far-band dogs above chance (0.619 lower end, every band shuffle beaten, same in
+the near band and on fresh clips, but not at the 40 dB gate). Weak for a trailing surplus: one sign
+across all checks, but the primary interval touches 0 and the checks share dogs. Plan, harness and
+the single scoring run were committed in order. A second route by the same agent matched every
+primary number. One dataset, 17 of 32 dogs, 7 of them shiba inu. No independent check yet.
+
+### Limits
+
+- Clips with quiet frames on both sides are a selected minority: 574 admitted of 9,353 usable.
+  17 of 32 dogs pass; 7 are shiba inu.
+- Most summaries rest on 3 to 5 frames per side (median m 4). The means-only check agrees, but the
+  features are noisy.
+- Distance is matched by rank, not time. The trailing frames sit farther from the bark (10 against 7
+  frame steps) and are louder.
+- Leading frames are not pure channel. They can hold breathing, distant sound or the tail of an
+  earlier bark that the detector cut off.
+- Leading frames sit at clip starts and trailing frames at clip ends. A difference in how the
+  detector or the denoiser treats the two edges is not tested.
+- The primary's candidates include positions 1 to 30, which #83 and #89 scored before. The
+  fresh-clip check agrees in direction, on 10 dogs.
+- The fetch depth (120) and the frame bar (m ≥ 3) were chosen from the label-free count on positions
+  1 to 30, before any score. The scout's suggested bar (5) admitted too few dogs.
+- The gap-10 and m ≥ 5 checks had too few dogs to score. The 40 dB check rests on 4 to 20 clips per
+  band.
+- The intervals resample dogs, with clips fixed. Variation from drawing other clips is left out.
+- The run used the shared environment's numpy 2.4.6 and scikit-learn 1.10.0, not T-6's pins.
+- The exploratory picks were chosen after the scores. The self-check was done by the same agent.
+
+### One next discriminating test
+
+Separate a lingering tail from a clip-edge effect. Freeze a time bar, for example trailing quiet
+frames at least 300 ms after the last near-peak frame, where a room tail should have died away. Pick
+leading frames at the same level as those trailing frames. Count eligible clips label-free first. If
+these late trailing frames still beat level-matched leading frames, the surplus is a clip-end
+effect, not a tail. If the surplus disappears, sound lingering after the bark carries it.
+
+### Reproduce
+
+From the repository root, with DIR the shared cache's `S01/` (`metadata.csv`, `listing.csv` and #83's
+2,880 `clips/`) and EXTRA a folder whose `clips/` holds positions 31 to 120. Any route to the same
+files works, because the code checks the metadata digest, rebuilds the candidates and checks every
+clip against its published digest. The fetch list comes from the `list` step and stays outside Git.
+
+```sh
+python -m pip install -r experiments/dogspeak_requirements.txt   # numpy; scikit-learn is imported, not called
+python -I -c "import sys; sys.path.insert(0, '.'); from experiments.t65_lead_trail_quiet import main; main()" \
+  list DIR > /private/fetch_list.tsv       # 'name<TAB>release folder(s)', 6,871 lines; one dog has two folders
+# fetch each file from
+#   https://huggingface.co/datasets/ArlingtonCL2/DogSpeak_Dataset/resolve/34c9047dcff6744700ce772d6acb313884ba8b14/dogspeak_released/<folder>/<name>
+# into EXTRA/clips/, trying the listed folders in order
+python -I -c "import sys; sys.path.insert(0, '.'); from experiments.t65_lead_trail_quiet import main; main()" \
+  count DIR                                 # the pre-freeze table
+python -I -c "import sys; sys.path.insert(0, '.'); from experiments.t65_lead_trail_quiet import main; main()" \
+  score DIR EXTRA > research/runs/2026-12-23-t65-lead-trail-quiet.json
+python -I -c "import sys; sys.path.insert(0, '.'); from experiments.t65_lead_trail_quiet_explore import main; main()" \
+  DIR EXTRA > research/runs/2026-12-23-t65-lead-trail-quiet-exploratory.json
+python -m unittest tests.test_t65_lead_trail_quiet   # synthetic; most tests skip without numpy
+```
+
+On this machine: DIR = the shared cache's `S01/`, EXTRA = its `S01-bands-120/`. Both JSON files should
+match the SHA-256 values at the top.
+
+### Sources and permission
+
+[DogSpeak](https://huggingface.co/datasets/ArlingtonCL2/DogSpeak_Dataset) (S01) by Lekhak, Wang,
+Dang and Zhu, revision `34c9047`, described in their [paper](https://doi.org/10.1145/3746027.3758298)
+(S12, cited for the dataset only), under
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Basis: the owner's
+[S01 reuse decision](../../SOURCES.md#s01-dogspeak-reuse) for local, non-commercial analysis.
+Subset: `metadata.csv` (pinned SHA-256), the file listing of the 33 folders of the 32 dogs with at
+least 500 clips, #83's 2,880 clips, and 6,871 more clips from the same bands (positions 31 to 120),
+fetched once into the local cache. Actions: decoded, cut into frames and reduced in memory to
+cepstral summaries of leading and trailing quiet frames; compared by distance to band centroids. No
+model was fitted. Published: counts, scores, intervals and original code. Not published: audio, file
+names, file numbers, dog IDs, features or per-clip values. Nothing adapted from the dataset is
+shared. **Open gap:** the published sources do not document permission from the YouTube and TikTok
+video owners. No new source ID; S336 to S338 stay unused.
+
 ## Handoffs and track record
 
-- Track ID, parent contribution, exact plan commit, and verified PR: T-65; next test of #89; plan
-  commit is this commit; PR to follow
-- Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill holds the
-  track owner, data steward, analyst and first self-check roles. A separately started checker agent
-  replays the PR afterwards
-- Output from each role and unresolved responsibility: to follow
-- Independent replay or self-check; separate fresh-data replication if any: to follow
-- Links to contribution log, source-use row and proposed discovery impact: to follow
+- Track: T-65 ([PR #65](https://github.com/lazarevtill/pets2human/pull/65)); parent T-6
+  ([PR #6](https://github.com/lazarevtill/pets2human/pull/6)); next test named by
+  [PR #89](https://github.com/lazarevtill/pets2human/pull/89); this PR
+  [#93](https://github.com/lazarevtill/pets2human/pull/93); plan commit `23f5f21`; harness commit
+  `7a32aa2`
+- Track owner, data steward, analyst and first self-check: Claude Code (Opus 5.5) for
+  @lazarevtill, who is accountable. The roles overlap, because one agent held all of them. As data
+  steward it checked the S01 conditions, fetched the extra clips into a new read-only cache folder,
+  checked every clip's published digest, and kept identifiers out of Git and the JSON. As analyst it
+  wrote the harness and tests, scored once and ran the exploratory step. As first self-check it redid
+  the primary by a second route
+- Independent checker: pending. A separately started agent replays this PR. It should rebuild the
+  candidates, check the digests, rerun both JSON files and test its own strongest rival
+- Records: [LOG.md](../../LOG.md), [SOURCES.md](../../SOURCES.md#use-log) (S01, S12) and
+  [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md), each for PR #93. No README discoveries change:
+  #83's and #89's DogSpeak readings are not on main, and the primary is inconclusive

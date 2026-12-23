@@ -72,6 +72,16 @@ class FrameTest(unittest.TestCase):
         a, b = t.nearest(np.array([1, 2, 3]), np.array([], int))
         self.assertEqual((len(a), len(b)), (0, 0))
 
+    def test_exploratory_picks_take_the_far_ends_or_the_quietest_frames(self):
+        from experiments import t65_lead_trail_quiet_explore as e
+        level = -np.arange(20.0)
+        lead, trail = np.array([0, 1, 2, 3]), np.array([10, 11, 12, 13, 14, 15])
+        self.assertEqual([s.tolist() for s in e.pick(lead, trail, level, "nearest")], [[0, 1, 2, 3], [10, 11, 12, 13]])
+        self.assertEqual([s.tolist() for s in e.pick(lead, trail, level, "farthest")], [[0, 1, 2, 3], [12, 13, 14, 15]])
+        level[1], level[2] = -50, -40
+        lead, trail = np.array([0, 1, 2, 3, 4]), np.array([10, 11, 12])
+        self.assertEqual([s.tolist() for s in e.pick(lead, trail, level, "quietest")], [[1, 2, 4], [10, 11, 12]])
+
 
 @unittest.skipIf(np is None, "needs experiments/dogspeak_requirements.txt")
 class ScoreTest(unittest.TestCase):
