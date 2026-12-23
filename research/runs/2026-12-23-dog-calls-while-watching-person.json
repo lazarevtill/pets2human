@@ -69,5 +69,145 @@
    "inconclusive": 0.005,
    "supported within scope": 0.995
   }
+ },
+ "primary": {
+  "videos": 47,
+  "D": 0.0041,
+  "ci95": [
+   -0.0286,
+   0.0386
+  ],
+  "p": 0.8123,
+  "m": 0.1424,
+  "verdict": "contradicted: no increase of that size"
+ },
+ "secondary": {
+  "1_speech": {
+   "speech_difference": {
+    "videos": 47,
+    "D": -0.0718,
+    "ci95": [
+     -0.1277,
+     -0.0156
+    ],
+    "p": 0.0148
+   },
+   "speech_difference_all_videos_with_speech": {
+    "videos": 96,
+    "D": -0.0332,
+    "ci95": [
+     -0.0749,
+     0.0088
+    ],
+    "p": 0.1175
+   },
+   "calls_without_speech_windows": {
+    "videos": 44,
+    "D": -0.0183,
+    "ci95": [
+     -0.069,
+     0.0406
+    ],
+    "p": 0.5654,
+    "m": 0.2165,
+    "table_would_say": "contradicted: no increase of that size"
+   }
+  },
+  "2_nearness": {
+   "box_area_difference": {
+    "videos": 47,
+    "D": -0.0088,
+    "ci95": [
+     -0.0337,
+     0.0151
+    ],
+    "p": 0.3157
+   },
+   "calls_matched_on_box_area": {
+    "videos": 47,
+    "D": 0.0119,
+    "ci95": [
+     -0.0251,
+     0.0517
+    ],
+    "p": 0.5294,
+    "m": 0.1424,
+    "table_would_say": "contradicted: no increase of that size"
+   }
+  },
+  "3_direction": {
+   "videos": 44,
+   "before": 0.1733,
+   "after": 0.1757,
+   "after_minus_before": 0.0024,
+   "ci95": [
+    -0.0568,
+    0.0615
+   ]
+  },
+  "4_loudness_db": {
+   "all_windows": {
+    "videos": 47,
+    "D": -0.4307,
+    "ci95": [
+     -1.5887,
+     0.7314
+    ],
+    "p": 0.4748
+   },
+   "windows_without_a_call": {
+    "videos": 45,
+    "D": -0.4375,
+    "ci95": [
+     -1.7378,
+     0.8592
+    ],
+    "p": 0.5235
+   }
+  },
+  "5_rate_ratio": {
+   "calls_inside": 189,
+   "expected_inside": 181.8208,
+   "ratio": 1.0395,
+   "ci95": [
+    0.9366,
+    1.1867
+   ]
+  },
+  "6_other_thresholds": {
+   "0.1": {
+    "videos": 33,
+    "D": 0.0222,
+    "ci95": [
+     -0.0186,
+     0.0668
+    ],
+    "p": 0.237,
+    "m": 0.1431,
+    "table_would_say": "inconclusive"
+   },
+   "bark_class_only": {
+    "videos": 35,
+    "D": 0.0195,
+    "ci95": [
+     -0.02,
+     0.0642
+    ],
+    "p": 0.319,
+    "m": 0.1072,
+    "table_would_say": "inconclusive"
+   }
+  },
+  "7_one_video_per_upload_group": {
+   "videos": 45,
+   "D": 0.0071,
+   "ci95": [
+    -0.0273,
+    0.0418
+   ],
+   "p": 0.6849,
+   "m": 0.1466,
+   "table_would_say": "contradicted: no increase of that size"
+  }
  }
 }
