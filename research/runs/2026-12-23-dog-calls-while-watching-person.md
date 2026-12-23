@@ -338,6 +338,44 @@ What it tried beyond the plan is exploratory:
 All 100 videos were scored once, on `833c354`, before the licence check: D = +0.004 (−0.029 to +0.039), 47 videos, same verdict.
 It is given so that readers know what had been seen. No claim rests on it.
 
+## Rights note (2026-12-23, after the independent check)
+
+The maintainer asked for a private record that ties each copy to its original, with creator, licence and version, and for a second
+agent to check it. Both are done. A Claude agent that had not worked on this run checked the record. It is not a lawyer, and neither is the
+author of this note. **The maintainer decides whether the reading below is accepted.** Until then the PR stays a draft.
+
+**What the private record holds.** For each of the 71 videos: VidOR's ID, the Flickr item page, the creator and their page, the licence with its
+version and link, and the date of the look-up. VidOR
+[documents](https://xdshang.github.io/docs/vidor.html) its ID as the video's ID in YFCC100M, and that collection
+[uses the Flickr ID](https://cacm.acm.org/research/yfcc100m). All 71 item pages carry the same number. The checker looked up 15 again and got
+the same answers. For each of the 450 FSD50K clips: page, title, uploader and licence, all equal to the official release's own table.
+
+| FSD50K clips, licence and version | All 450 | Without an animal label | Bark or Growling |
+| --- | ---: | ---: | ---: |
+| CC0 1.0 | 205 | 136 | 69 |
+| CC BY 3.0 | 154 | 105 | 49 |
+| CC BY-NC 3.0 | 66 | 39 | 27 |
+| CC Sampling+ 1.0 | 25 | 20 | 5 |
+
+**Correction to Amendment 2.** It gave the wrong reason for using the 36 videos with a "no derivatives" licence. Version 2.0 does not allow making
+a derivative work even in private, so "nothing is shared" is no defence. The use rests on something else: these licences allow copying and the changes
+"technically necessary to exercise the rights in other media and formats", and 16 kHz mono sound is such a change of format. Sampling+ allows
+non-commercial copying, and the same reading is needed for its 25 clips. Without its 20 clips that carry no animal label, at most 0.64% of windows would be flagged at
+0.05, so the threshold would be the same. Row 8 above gives the result without the 36 videos.
+
+**Non-commercial terms.** This is unpaid research in a public repository, and only totals are published. **Credit.** The licences ask for credit when
+a copy is distributed or shown. None is. Creators are credited together through S411 to S413 and one by one in the private record, because naming
+them here would identify the videos.
+
+**The guard was too loose.** It accepted any text that began with "CC ". It now accepts six exact licence names, and a test covers it. The same 71 videos pass.
+
+**Uploaders are now known.** The 71 videos come from 58 people, one of whom made 12. The 35 videos with calls come from 31, one of whom made four. Drawing
+over uploaders instead of videos gives D = +0.010 (−0.020 to +0.040), the same verdict. This is exploratory and uses the saved scores.
+
+**Not shown.** The copies were not compared byte for byte with Flickr's files. The licences are those stated on 2026-12-23. A licence does not show that an
+uploader owned everything in a video, and it does not cover the privacy of the people filmed. The first fetch also copied the 29
+videos that were later excluded, and nothing here undoes that.
+
 ## What is left
 
 **Strongest rival explanation: a real rise diluted by the measures.** Two things push D toward 0.
@@ -351,8 +389,8 @@ Other limits:
 
 - Annotators may have heard the calls. That would be expected to push D up, so it is unlikely to explain a flat result.
 - They were paid per relation found, and nothing read reports how well two annotators agree on a spell.
-- Uploaders are unknown. If several videos share a dog, the interval is too narrow. The upload-group check covers only
-  videos with close IDs.
+- Several videos may share a dog. Drawing over uploaders ([rights note](#rights-note-2026-12-23-after-the-independent-check)) covers that only if one dog
+  has one uploader.
 - One annotated dog per video, chosen by uploaders and by the VidOR team. A dog out of view may have called.
 - The simulated power assumed the same ratio in every video.
 
@@ -382,6 +420,7 @@ python -m experiments.dog_watch_calls threshold FSD50K.ground_truth YAMNET PRIVA
 python -m experiments.dog_watch_calls listen YAMNET PRIVATE
 python -m experiments.dog_watch_calls count PRIVATE $OUT
 python -m experiments.dog_watch_calls score PRIVATE $OUT
+python -m experiments.dog_watch_calls uploaders PRIVATE $OUT   # needs the private admission record
 ```
 
 ## Track record

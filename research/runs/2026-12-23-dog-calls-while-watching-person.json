@@ -231,5 +231,18 @@
    "m": 0.1109,
    "table_would_say": "contradicted: no increase of that size"
   }
+ },
+ "exploratory_uploaders": {
+  "licensed_videos": 71,
+  "their_uploaders": 58,
+  "most_videos_by_one": 12,
+  "videos_with_calls": 35,
+  "uploaders_with_calls": 31,
+  "most_videos_with_calls_by_one": 4,
+  "D": 0.0099,
+  "ci95_over_uploaders": [
+   -0.0202,
+   0.0401
+  ]
  }
 }

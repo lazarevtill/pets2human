@@ -7,6 +7,7 @@
     python -m experiments.dog_watch_calls listen YAMNET_DIR PRIVATE_DIR
     python -m experiments.dog_watch_calls count PRIVATE_DIR OUT_JSON
     python -m experiments.dog_watch_calls score PRIVATE_DIR OUT_JSON
+    python -m experiments.dog_watch_calls uploaders PRIVATE_DIR OUT_JSON   # exploratory; needs the private admission record
 
 TRAIN_ZIP and VAL_ZIP are the VidOR annotation archives, FSD_DIR holds the unpacked FSD50K ground truth, YAMNET_DIR
 yamnet.tflite. PRIVATE_DIR gets everything tied to single videos and never leaves the machine; OUT_JSON gets aggregates.
@@ -27,7 +28,7 @@ import urllib.request
 import wave
 import zipfile
 import zlib
-from collections import Counter
+from collections import Counter, defaultdict
 from functools import lru_cache
 from pathlib import Path
 from statistics import NormalDist
@@ -361,11 +362,14 @@ def licences(private, out):
     return result
 
 
+ACCEPTED = {f"CC BY{x} 2.0" for x in ("", "-SA", "-NC", "-NC-SA", "-ND", "-NC-ND")}
+
+
 def load_tracks(private):
-    """Only videos with a public Creative Commons licence; fails if licences were not checked."""
+    """Only videos with one of the accepted Creative Commons licences; fails if licences were not checked."""
     licence = json.loads((Path(private) / "licences.json").read_text())
     return [{**t, **{k: np.array(t[k]) for k in ("usable", "watch", "area")}, "licence": licence[t["id"]]}
-            for t in json.loads((Path(private) / "tracks.json").read_text()) if licence[t["id"]].startswith("CC ")]
+            for t in json.loads((Path(private) / "tracks.json").read_text()) if licence[t["id"]] in ACCEPTED]
 
 
 def fetch(private):
@@ -595,8 +599,31 @@ def score(private, out):
     return result
 
 
+def uploaders(private, out):
+    """Exploratory: the primary with its interval drawn over uploaders. PRIVATE_DIR/admission.json maps each video ID to its `author_url`."""
+    out = Path(out)
+    result, admission = json.loads(out.read_text()), json.loads((Path(private) / "admission.json").read_text())
+    thr, videos = result["threshold"]["threshold"], load_windows(private)
+    d, by = [], defaultdict(list)
+    for v in with_calls(videos, thr):
+        call, inside = v["call"][v["counts"]] >= thr, v["inside"][v["counts"]]
+        d.append(call[inside].mean() - call[~inside].mean())
+        by[admission[str(v["id"])]["author_url"]].append(d[-1])
+    assert abs(np.mean(d) - result["primary"]["D"]) < 1e-4
+    s = np.array([[sum(x), len(x)] for x in by.values()])
+    s = s[np.random.default_rng(SEED).integers(len(s), size=(DRAWS, len(s)))].sum(1)
+    everyone = Counter(admission[str(v["id"])]["author_url"] for v in videos)
+    result["exploratory_uploaders"] = {
+        "licensed_videos": len(videos), "their_uploaders": len(everyone), "most_videos_by_one": max(everyone.values()),
+        "videos_with_calls": len(d), "uploaders_with_calls": len(by), "most_videos_with_calls_by_one": max(map(len, by.values())),
+        "D": round(float(np.mean(d)), 4), "ci95_over_uploaders": [round(float(x), 4) for x in np.quantile(s[:, 0] / s[:, 1], [.025, .975])]}
+    out.write_text(json.dumps(result, indent=1) + "\n")
+    return result["exploratory_uploaders"]
+
+
 if __name__ == "__main__":
-    todo = {"tracks": make_tracks, "licences": licences, "fetch": fetch, "threshold": set_threshold, "listen": listen, "count": count, "score": score}
+    todo = {"tracks": make_tracks, "licences": licences, "fetch": fetch, "threshold": set_threshold, "listen": listen, "count": count, "score": score,
+            "uploaders": uploaders}
     if len(sys.argv) < 3 or sys.argv[1] not in todo:
         sys.exit(__doc__)
     print(json.dumps(todo[sys.argv[1]](*sys.argv[2:]), indent=1))

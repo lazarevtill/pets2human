@@ -191,10 +191,11 @@ class Files(unittest.TestCase):
             s[:, 7] = -40
             scores[str(i * 10_000_000)] = s[::-1] if flip else s
         folder.mkdir()
-        (folder / "tracks.json").write_text(json.dumps(tracks + [{**tracks[0], "id": "7"}, {**tracks[0], "id": "8"}]))
+        (folder / "tracks.json").write_text(json.dumps(tracks + [{**tracks[0], "id": k} for k in "789"]))
         (folder / "licences.json").write_text(json.dumps(
-            {**{k: "CC BY-ND 2.0" if k == "0" else "CC BY 2.0" for k in scores}, "7": "All Rights Reserved", "8": "not found"}))
-        scores["7"] = scores["8"] = scores["0"]
+            {**{k: "CC BY-ND 2.0" if k == "0" else "CC BY 2.0" for k in scores}, "7": "All Rights Reserved", "8": "not found", "9": "CC UNKNOWN 9.9"}))
+        (folder / "admission.json").write_text(json.dumps({k: {"author_url": str(int(k) // 20_000_000)} for k in scores}))
+        scores["7"] = scores["8"] = scores["9"] = scores["0"]
         (folder / "fetch.json").write_text(json.dumps({k: {"delays": {"vide": 0, "soun": 0}} for k in scores}))
         np.savez(folder / "scores.npz", **scores)
         (folder / "out.json").write_text(json.dumps({"threshold": {"threshold": .5}}))
@@ -217,7 +218,10 @@ class Files(unittest.TestCase):
                 self.assertGreater(done["secondary"]["5_rate_ratio"]["ratio"], 1.5)
                 self.assertEqual(done["secondary"]["1_speech"]["speech_difference"]["D"], 0)
                 self.assertEqual(done["secondary"]["7_one_video_per_upload_group"]["videos"], 20)
-                # The two videos without a Creative Commons licence have calls, and appear nowhere.
+                people = t.uploaders(*a)
+                self.assertEqual([people[k] for k in ("their_uploaders", "uploaders_with_calls", "most_videos_by_one")], [10, 10, 2])
+                self.assertLess(people["ci95_over_uploaders"][0], people["D"])
+                # The three videos without an accepted licence have calls, and appear nowhere.
                 self.assertEqual(counted["count"]["videos_with_sound_and_both_kinds_of_window"], 20)
                 self.assertEqual(done["secondary"]["8_without_no_derivatives_licences"]["videos"], 19)
         finally:
@@ -229,7 +233,7 @@ class Files(unittest.TestCase):
             with tempfile.TemporaryDirectory() as d:
                 folder, _ = self.private(Path(d) / "a")
                 (folder / "sound").mkdir()
-                for name in ("0", "7", "8"):  # 7 and 8 have no Creative Commons licence
+                for name in ("0", "7", "8", "9"):  # only 0 has an accepted licence
                     with wave.open(str(folder / "sound" / f"{name}.wav"), "wb") as w:
                         w.setnchannels(1), w.setsampwidth(2), w.setframerate(t.SR)
                         w.writeframes(bytes(4 * t.SR))
