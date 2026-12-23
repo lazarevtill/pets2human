@@ -9,7 +9,7 @@
 FSD_DIR holds the unpacked FSD50K.ground_truth and FSD50K.metadata (S412), WILD_CSV is S11's wild_labels.csv (only its
 Freesound IDs and licence column are read), YAMNET_DIR yamnet.tflite (S65). PRIVATE_DIR gets the clips, the draw and
 everything tied to one clip or uploader, and never leaves the machine. OUT_JSON gets aggregates only. `select` uses
-labels and metadata alone; `fetch` downloads the drawn clips and keeps a clip only if its CRC-32 matches the official
+labels and metadata alone. Only the pinned CC0 and BY draw is enabled. `fetch` downloads the drawn clips and keeps a clip only if its CRC-32 matches the official
 archive; `listen` runs the tagger and prints no score; `score` applies #76's frozen rule once.
 `explore` adds checks chosen after the score was seen.
 Needs macOS afconvert and experiments/yamnet_cat_labels_requirements.txt.
@@ -45,7 +45,7 @@ RIP = re.compile(r"\b(youtube|tv|television|films?|movies?|rip|ripped|recorded f
 CALLS = {"Meow", "Purr", "Hiss", "Growling"}  # the cat call classes in the FSD50K vocabulary
 PP_MID = {"Meow": "/m/07qrkrw", "Purr": "/m/02yds9"}
 # arm: (call kinds, licences); every arm also drops S11 IDs and rip-regex hits, then draws at most CAP clips per uploader
-ARMS = {"primary": ({"Meow", "Purr"}, PRIMARY), "with_nc_and_sampling_plus": ({"Meow", "Purr"}, set(FAMILY)),
+ARMS = {"primary": ({"Meow", "Purr"}, PRIMARY),
         "meow_and_purr": ({"Meow+Purr"}, PRIMARY), "hiss_only": ({"Hiss"}, PRIMARY), "no_call_label": ({"none"}, PRIMARY)}
 # Fetch method from PR #112 (experiments/yamnet_dog_calls.py on branch yamnet-dog-calls-fsd50k, 0a42d81), which credits #110.
 MIRROR = "https://huggingface.co/datasets/Fhrozen/FSD50k/resolve/ccf1acaff12f3f4a4c10052dddafbb6d22152c9b/clips/"
@@ -73,7 +73,8 @@ def draw(ids, who, per=CAP, seed=SEED):
 def s11_ids(wild_csv):
     """Freesound sound ID to the licence S11's list records; the list must be the pinned release."""
     path = Path(wild_csv)
-    assert sha256(path.read_bytes()).hexdigest() == S11_SHA256, "S11 list differs from the pinned release"
+    if sha256(path.read_bytes()).hexdigest() != S11_SHA256:
+        raise ValueError("S11 list differs from the pinned release")
     with open(path, newline="", encoding="utf-8") as f:
         return {m.group(1): r["license"].strip() for r in csv.DictReader(f)
                 if (m := re.search(r"freesound\.org/.*/sounds/(\d+)", r["page"]))}
@@ -94,6 +95,25 @@ def load(fsd):
                                      "title": m["title"], "rip": bool(RIP.search(" ".join([m["title"], m["description"], *m["tags"]]))),
                                      "pp": 1.0 in rating and .5 not in rating}  # predominant, never rated PNP
     return clips
+
+
+# Recounted from the pinned release metadata and S11 exclusions. Includes all four
+# retained draws and their clip metadata. The earlier mixed-licence draw is on hold.
+DRAW_SHA256 = "fb7c1b0170b261e4ec88f7af0e7bc3150bed0c3dbca5f94e6db58e425aef6b2c"
+
+
+def check_draw(manifest):
+    if any(c.get("licence") not in PRIMARY for c in manifest["clips"].values()):
+        raise ValueError("Only CC0 and CC BY clips are eligible")
+    raw = json.dumps(manifest, sort_keys=True, separators=(",", ":")).encode()
+    if sha256(raw).hexdigest() != DRAW_SHA256:
+        raise ValueError("Draw differs from the pinned selection. Check the inputs and use a fresh private folder.")
+
+
+def checked_manifest(private):
+    manifest = json.loads((private / "manifest.json").read_text())
+    check_draw(manifest)
+    return manifest
 
 
 def select(fsd, wild_csv, private, out):
@@ -121,9 +141,10 @@ def select(fsd, wild_csv, private, out):
              "licence_pairs_s11_vs_fsd50k": dict(Counter(f"{s11[i]} | {FAMILY[clips[i]['licence']]}" for i in inside)),
              "family_matches": sum(family.get(re.sub(r" \d\.\d$", "", s11[i])) == FAMILY[clips[i]["licence"]] for i in inside)}
     ids = sorted({i for v in arms.values() for i in v}, key=int)
-    (private / "manifest.json").write_text(json.dumps(
-        {"arms": arms, "s11_uploaders": sorted({who[i] for i in inside}),
-         "clips": {i: {k: clips[i][k] for k in ("kind", "who", "part", "licence", "pp")} for i in ids}}))
+    manifest = {"arms": arms, "s11_uploaders": sorted({who[i] for i in inside}),
+                "clips": {i: {k: clips[i][k] for k in ("kind", "who", "part", "licence", "pp")} for i in ids}}
+    check_draw(manifest)
+    (private / "manifest.json").write_text(json.dumps(manifest))
     with open(private / "credits.tsv", "w", newline="") as f:  # attribution kept privately: ID, uploader, licence, title
         csv.writer(f, delimiter="\t").writerows([("fsd50k_id", "uploader", "licence", "title"),
                                                  *((i, who[i], clips[i]["licence"], clips[i]["title"]) for i in ids)])
@@ -168,8 +189,8 @@ def patiently(call, tries=6):
 def fetch(private, out):
     """Download each drawn clip from the mirror; keep it only if its CRC-32 matches the official Zenodo archive."""
     private = Path(private)
+    manifest = checked_manifest(private)
     (private / "clips").mkdir(exist_ok=True)
-    manifest = json.loads((private / "manifest.json").read_text())
     clips = manifest["clips"]
     crcs = {part: listed_crcs(patiently(lambda: tail(OFFICIAL.format(part)))) for part in ("dev", "eval")}
 
@@ -184,19 +205,23 @@ def fetch(private, out):
             if zlib.crc32(data) != crcs[part].get(i):
                 return None
             path.write_bytes(data)
-        assert zlib.crc32(path.read_bytes()) == crcs[part][i], "stored clip damaged"
+        data = path.read_bytes()
+        if zlib.crc32(data) != crcs[part].get(i):
+            raise ValueError("Stored clip differs from the release")
         with wave.open(str(path)) as w:
-            return w.getnframes() / w.getframerate()
+            return w.getnframes() / w.getframerate(), sha256(data).hexdigest()
 
     ids = sorted(clips, key=int)
     with ThreadPoolExecutor(4) as workers:
-        seconds = dict(zip(ids, workers.map(get, ids)))
-    good = sorted((i for i in ids if seconds[i] is not None), key=int)
+        verified = {i: pair for i, pair in zip(ids, workers.map(get, ids)) if pair is not None}
+    good = sorted(verified, key=int)
+    seconds = {i: pair[0] for i, pair in verified.items()}
+    (private / "verified.json").write_text(json.dumps({i: pair[1] for i, pair in verified.items()}))
     (private / "fetched.json").write_text(json.dumps({i: seconds[i] for i in good}))
     result = json.loads(Path(out).read_text())
     result["fetch"] = {"clips_drawn": len(ids), "clips_matching_the_official_crc": len(good),
                        "minutes": round(sum(seconds[i] for i in good) / 60, 1),
-                       "by_arm": {a: {"drawn": len(v), "usable": sum(seconds[i] is not None for i in v)}
+                       "by_arm": {a: {"drawn": len(v), "usable": sum(i in seconds for i in v)}
                                   for a, v in manifest["arms"].items()}}
     Path(out).write_text(json.dumps(result, indent=1) + "\n")
     return result["fetch"]
@@ -204,11 +229,20 @@ def fetch(private, out):
 
 def listen(yamnet, private):
     """Window scores of Meow, Purr, Hiss, Caterwaul and Cat for every usable clip, kept private. Prints counts only."""
-    private, net = Path(private), t76.Yamnet(yamnet)
+    private = Path(private)
+    manifest = checked_manifest(private)
+    fetched = json.loads((private / "fetched.json").read_text())
+    verified = json.loads((private / "verified.json").read_text())
+    if fetched.keys() != verified.keys() or not fetched.keys() <= manifest["clips"].keys():
+        raise ValueError("Fetched clips do not match the verified draw")
     seen, failed = {}, 0
-    for i in json.loads((private / "fetched.json").read_text()):
+    net = t76.Yamnet(yamnet)
+    for i in fetched:
+        path = private / "clips" / f"{i}.wav"
+        if sha256(path.read_bytes()).hexdigest() != verified[i]:
+            raise ValueError("Stored clip changed after verification")
         try:
-            seen[i] = net(t76.decode(private / "clips" / f"{i}.wav", private)).astype(float).tolist()
+            seen[i] = net(t76.decode(path, private)).astype(float).tolist()
         except (subprocess.CalledProcessError, ValueError, AssertionError, wave.Error):
             failed += 1
     (private / "scores.json").write_text(json.dumps(seen))
@@ -297,9 +331,6 @@ def analyse(manifest, seen, fetched):
     robust["evaluation_part"] = part([clips[i]["part"] == "eval" for i in ids])
     robust["predominant_label_only"] = part([clips[i]["pp"] for i in ids])
     robust["s11_uploaders_excluded"] = part([g not in manifest["s11_uploaders"] for g in groups])
-    nc = [i for i in arms["with_nc_and_sampling_plus"] if i in seen]
-    robust["with_nc_and_sampling_plus"] = summary([clips[i]["kind"] for i in nc], names(nc, seen),
-                                                  [clips[i]["who"] for i in nc])
     ties = 0
     for i in ids:
         s = np.asarray(seen[i])[:, :4]
@@ -316,7 +347,7 @@ def analyse(manifest, seen, fetched):
 def score(private, out):
     private, out = Path(private), Path(out)
     load_json = lambda n: json.loads((private / n).read_text())  # noqa: E731
-    result = json.loads(out.read_text()) | analyse(load_json("manifest.json"), load_json("scores.json"),
+    result = json.loads(out.read_text()) | analyse(checked_manifest(private), load_json("scores.json"),
                                                    load_json("fetched.json"))
     out.write_text(json.dumps(result, indent=1) + "\n")
     return {k: result[k] for k in ("primary", "verdict") if k in result}
@@ -338,7 +369,8 @@ def explore(fsd, private, out):
     """Ties decided the other way; and, for clips with no Meow-or-Purr listener label, whether their own text
     (title, description, tags) names a call with #76's word patterns: a missing label or a tagger error."""
     private, out = Path(private), Path(out)
-    manifest, seen = (json.loads((private / n).read_text()) for n in ("manifest.json", "scores.json"))
+    manifest = checked_manifest(private)
+    seen = json.loads((private / "scores.json").read_text())
     clips, arms = manifest["clips"], manifest["arms"]
     ids = [i for i in arms["primary"] if i in seen]
     flipped = summary([clips[i]["kind"] for i in ids], np.array([flip_ties(seen[i]) for i in ids]),

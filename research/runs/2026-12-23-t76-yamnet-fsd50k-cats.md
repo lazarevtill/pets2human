@@ -1,7 +1,11 @@
 # Run: do YAMNet's Meow and Purr classes agree with FSD50K's listener-checked cat labels?
 
-- Status: **supported within scope.** Kappa **0.733 (95% interval 0.645 to 0.823)** on 227 FSD50K clips from 160 uploaders (147 Meow, 80 Purr), against 0 for the majority baseline. All 11 named robustness checks keep kappa between 0.63 and 0.89, every lower bound above 0.54. **Specificity is not shown:** YAMNet also named Meow or Purr on 32 of 44 cat clips with no call label and on 3 of 8 hiss clips. Plan frozen in `aadfb52`, code in `abfb325`, scored once. [Results](#results-scored-once-2026-12-23)
-- The plan below is unchanged from `aadfb52`. Only this status line, the results and the handoffs were added after the score.
+> **On hold for source review and independent replay.** The primary draw used 115 CC0 and 112 CC BY clips.
+> The separate historical sensitivity included 48 BY-NC and 14 Sampling+ clips. Its source basis remains
+> unresolved. The frozen plan and historical estimates below record the attempt. They do not authorize reuse.
+
+- Original statistical verdict: **supported within scope.** Kappa **0.733 (95% interval 0.645 to 0.823)** on 227 FSD50K clips from 160 uploaders (147 Meow, 80 Purr), against 0 for the majority baseline. All 11 named robustness checks keep kappa between 0.63 and 0.89, every lower bound above 0.54. **Specificity is not shown:** YAMNet also named Meow or Purr on 32 of 44 cat clips with no call label and on 3 of 8 hiss clips. Plan frozen in `aadfb52`, code in `abfb325`, scored once. [Results](#results-scored-once-2026-12-23)
+- The plan below is unchanged from `aadfb52`. The source hold and reproduction safeguards were added after scoring.
 - Species and scope: domestic cats. Sound-event labels only: which call a clip holds. Freesound clips in FSD50K 1.0 whose labels human listeners checked. No situation, recipient behaviour or intent. Nothing here says what a call means.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.5) acts as track owner, data steward, analyst and first self-checker, in sequence. An independent checker agent replays the PR afterwards.
 - Repository commit, runtime version, date, command: branch `loop-t76-yamnet-fsd50k-cats` from `781ac5b`. Python 3.13.13 in an own venv with [the T-76 pins](../../experiments/yamnet_cat_labels_requirements.txt) (ai-edge-litert 2.5.0, numpy 2.4.6) and macOS `afconvert`. 2026-12-23. Commands (script added in the next commit):
@@ -176,7 +180,7 @@ Run on code `abfb325`. Aggregates in [the JSON](2026-12-23-t76-yamnet-fsd50k-cat
 - **Majority baseline:** kappa 0, accuracy 0.648. YAMNet's accuracy is 0.21 higher and its kappa interval is far from 0.
 - **Uploader as unit:** one clip per uploader gives 0.783. Many clips from one uploader do not drive the result.
 - **Label strength and part:** PP-only labels and the exhaustively labelled evaluation part give the same kappa.
-- **Licence arm:** adding NC and Sampling+ clips gives the same kappa.
+- **Historical licence arm, on hold.** Its kappa was 0.723 versus 0.733 for the primary draw.
 - **Overlap with #109:** S11 IDs and S11 uploaders removed; kappa unchanged.
 - **Remaining confounds:**
   - FSD50K's candidate labels came partly from uploader tags mapped to the AudioSet ontology, then listeners checked them. YAMNet was trained on AudioSet with the same class definitions. Agreement on the ontology's own terms is expected to be higher than on free text (#76, #109).
@@ -207,6 +211,18 @@ Run on code `abfb325`. Aggregates in [the JSON](2026-12-23-t76-yamnet-fsd50k-cat
 
 ## Reproduction
 
+**Maintainer check, 2026-12-23.** Using NumPy 2.4.6 and the pinned S412 ground truth, metadata and S11 list,
+the maintainer independently reproduced the selection from metadata only. The four retained draws have
+227 primary and 67 descriptive clips. Their canonical manifest digest covers group membership, uploaders,
+parts, licences and predominant labels. The historical fifth draw brought in another 67 clips, including
+five CC0 or BY clips outside the primary draw. It is disabled pending review. The text screen can miss
+copied material. A recorded licence and a matching checksum alone cannot establish creator rights.
+
+Use a new private folder. For the metadata check, run only the setup and `select` steps below. The remaining
+steps require clearance for the exact copies. The harness checks the draw before acquisition and decoding,
+checks the official CRC at fetch, and checks the local file digest again before decoding. It rejects the
+old mixed manifest. Do not repeat the historical acquisition. No sound was used for the maintainer check.
+
 From a clean worktree at this PR's head, with the S412 metadata zips unpacked into `FSD_DIR` (digests above), S11's list at `WILD_CSV`, S65 in `YAMNET_DIR` and a private folder `PRIVATE_DIR`:
 
 ```
@@ -219,7 +235,7 @@ venv/bin/python -m experiments.yamnet_fsd50k_cats explore FSD_DIR PRIVATE_DIR OU
 python -I experiments/yamnet_fsd50k_cats_check.py PRIVATE_DIR   # needs numpy and scikit-learn
 ```
 
-The loop's cache paths: `FSD_DIR` from `work/cache/fsd50k-meta/`, `WILD_CSV` = `work/cache/S11/wild_labels.csv`, `YAMNET_DIR` = `work/cache/S65/`. `select` is deterministic and must reproduce the draw counts above. The fetch needs about 271 MB. YAMNet took about 7 minutes on two threads.
+The loop's cache paths: `FSD_DIR` from `work/cache/fsd50k-meta/`, `WILD_CSV` = `work/cache/S11/wild_labels.csv`, `YAMNET_DIR` = `work/cache/S65/`. `select` is deterministic and must reproduce the draw counts above. The original 361-clip fetch needed about 271 MB. YAMNet took about 7 minutes on two threads.
 
 ## Deviations from the plan
 

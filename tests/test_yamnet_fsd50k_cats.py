@@ -1,4 +1,8 @@
 import io
+import json
+import tempfile
+from pathlib import Path
+from unittest import mock
 import unittest
 import zipfile
 import zlib
@@ -12,6 +16,39 @@ except ModuleNotFoundError:
 
 @unittest.skipIf(np is None, "needs numpy")
 class YamnetFsd50kCats(unittest.TestCase):
+    def test_reject_unapproved_or_changed_draw_before_use(self):
+        self.assertTrue(all(terms == f.PRIMARY for _, terms in f.ARMS.values()))
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(f, "tail") as tail, \
+                mock.patch.object(f.t76, "Yamnet") as net:
+            p = Path(tmp)
+            for licence in (f.NC, f.SAMPLING, None, f.BY):
+                draw = {"clips": {"1": {"licence": licence}}, "arms": {"primary": ["1"]}}
+                (p / "manifest.json").write_text(json.dumps(draw))
+                for call in (lambda: f.fetch(p, p / "out"), lambda: f.listen("model", p)):
+                    with self.assertRaisesRegex(ValueError, "CC0|pinned selection"):
+                        call()
+            tail.assert_not_called()
+            net.assert_not_called()
+
+    def test_listen_rejects_stale_selection_and_changed_bytes(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(f.t76, "Yamnet"), \
+                mock.patch.object(f.t76, "decode") as decode:
+            p = Path(tmp)
+            (p / "clips").mkdir()
+            draw = {"clips": {"1": {"licence": f.CC0}}, "arms": {"primary": ["1"]}}
+            (p / "manifest.json").write_text(json.dumps(draw))
+            digest = f.sha256(json.dumps(draw, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+            with mock.patch.object(f, "DRAW_SHA256", digest):
+                (p / "verified.json").write_text(json.dumps({"1": f.sha256(b"before").hexdigest()}))
+                (p / "fetched.json").write_text(json.dumps({"2": 1.0}))
+                with self.assertRaisesRegex(ValueError, "verified draw"):
+                    f.listen("model", p)
+                (p / "fetched.json").write_text(json.dumps({"1": 1.0}))
+                (p / "clips/1.wav").write_bytes(b"after")
+                with self.assertRaisesRegex(ValueError, "changed"):
+                    f.listen("model", p)
+            decode.assert_not_called()
+
     def test_kind_keeps_cat_clips_without_dog_or_bark(self):
         self.assertEqual(f.kind({"Cat", "Meow", "Animal"}), "Meow")
         self.assertEqual(f.kind({"Cat", "Purr", "Meow"}), "Meow+Purr")
