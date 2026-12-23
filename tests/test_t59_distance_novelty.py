@@ -6,6 +6,7 @@ try:
     import numpy as np
 
     from experiments import t59_distance_novelty as t
+    from experiments import t59_distance_novelty_explore as e
     if t.np is None:
         t = None
 except ImportError:
@@ -91,6 +92,18 @@ class DistanceNoveltyTest(unittest.TestCase):
         self.assertLess(abs(out["primary_distance_auroc"]["auroc"] - 0.5), 0.15)
         self.assertLess(abs(out["single_clips"]["auroc"]["auroc"] - 0.5), 0.15)
         self.assertNotEqual(out["verdict"], "supported within scope")
+
+    def test_second_route_and_jackknife_agree_with_the_harness(self):
+        centres = [[4, 4], [4, -4], [0, 0], [-4, 4], [-4, -4]]
+        x, breed, sex = synthetic(centres, seed=2)
+        out, grid = t.run(x, breed, sex, self.names, boot=50), t.cells(breed, sex)
+        second = e.second_route(x, breed, grid, self.names)
+        self.assertAlmostEqual(second["pooled"], out["primary_distance_auroc"]["auroc"], places=4)
+        self.assertEqual(second["per_round"]["c"], out["per_round"]["c"]["auroc"])
+        w = t.dog_weights(breed, 50)
+        left = e.rounds_and_jackknife(x, breed, grid, self.names, w)["pooled_with_one_round_left_out"]
+        self.assertEqual(len(left), 5)
+        self.assertEqual(e.profile_distances(x, breed, grid[0][2], grid[0][3]).shape, (len(grid[0][3]),))
 
     def test_run_stops_when_rounds_differ_from_59(self):
         with self.assertRaises(SystemExit):

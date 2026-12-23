@@ -1,6 +1,14 @@
 # Run: DogSpeak · does a no-fit feature distance flag dogs of a breed left out?
 
-- Status: **proposed**. Plan frozen in this commit, before any distance or score was computed
+- Status: **contradicted within scope**, scored once ([results](#results-2026-12-23)). Pooled
+  dog AUROC 0.535 (0.525 to 0.547); the upper end is below the 0.6 bar and the control contains
+  0.5. Plan frozen in `058d01d` before any feature, distance or score was computed on the clips;
+  harness and tests in `938bae1`, before scoring. Self-checked by a second route. Independent
+  check: pending
+- Outputs: [scored run](2026-12-23-t59-distance-novelty.json), SHA-256
+  `052ced71aae45796070d87dc559937843bf133953d3fd2bcfe27446f0dc3d3a6` (only `seconds` should change
+  on a rerun); [exploratory run](2026-12-23-t59-distance-novelty-exploratory.json), SHA-256
+  `d7d029ddb7d8b7ca65af41439a5894377970ffb67f3d2e333249fde37cf481ce`
 - Species and scope: dogs; DogSpeak (S01) only; the 2,520 clips and 126 dogs of
   [T-6](2026-12-21-dogspeak-split-inflation.md), in the rounds and dog folds of
   [T-59](2026-12-22-h3-dogspeak-unseen-breed.md). Breed is the release's metadata, used as a
@@ -200,18 +208,182 @@ Download about 15 to 25 minutes with 4 parallel curls. One scoring run, under 5 
 anything. A crash before any score is printed may be fixed and rerun, and the fix recorded.
 Nothing is changed after scores are seen; anything decided later is labelled exploratory.
 
+## Results, 2026-12-23
+
+**Contradicted within scope under the frozen rule. With one breed left out of the reference set,
+the standardized distance to the nearest trained-breed centroid separated the left-out breed's
+dogs from unheard dogs of trained breeds with pooled AUROC 0.535 (95% interval 0.525 to 0.547).**
+The upper end is below 0.6. The pseudo-novel control, 0.520 (0.458 to 0.581), contains 0.5, so
+the run is valid. The point value is below #59's classifier confidence AUROC (0.561, 0.519 to
+0.602) on the same dogs and cells; the two scores were not compared dog by dog.
+
+Scored once at harness commit `938bae1`, in 2 s of computing (3 s wall clock), one process,
+`nice -n 10`, 2 threads. Python 3.13.13, numpy 2.4.6, scipy 1.17.1. The count check passed
+before any feature was computed: per-round novel / known dogs equal #59's, and every dog is novel
+in 5 cells and known in 4. The digest check of the 3,344 candidates passed. The training guard
+flagged nothing; no estimator was called.
+
+| Measure (pooled over 25 cells; 95% interval, dogs resampled within breed) | Value |
+| --- | --- |
+| **Primary:** distance AUROC, left-out breed against unheard dogs of trained breeds | **0.535 (0.525–0.547)** |
+| Pseudo-novel control, half of each held-out fold against the other half | 0.520 (0.458–0.581), contains 0.5 |
+| Nearest reference dog instead of breed centroid | 0.537 (0.526–0.551); control 0.524 (0.462–0.585) |
+| Single clips instead of dog means | 0.516 (0.513–0.520); control 0.517 (0.486–0.550) |
+| Breed shift: a dog's score with its breed left out, minus with it in the reference | +0.126 (+0.094 to +0.160) |
+| #59's confidence AUROC, same dogs and cells, unpaired reference | 0.561 (0.519–0.602) |
+
+**Per round** (left-out breed; dogs novel / known; mean dog distance novel / known, in reference
+z-units; AUROC with interval; nearest-dog AUROC; #59's confidence AUROC, unpaired):
+
+| Left out | Dogs | Mean distance | AUROC (95% interval) | Nearest dog | #59 confidence |
+| --- | --- | --- | --- | --- | --- |
+| Chihuahua | 20 / 106 | 5.57 / 5.78 | 0.503 (0.396–0.610) | 0.458 | 0.555 |
+| German shepherd | 26 / 100 | 5.45 / 5.71 | 0.486 (0.384–0.587) | 0.511 | 0.622 |
+| Husky | 24 / 102 | 6.73 / 5.85 | 0.683 (0.549–0.806) | 0.683 | 0.565 |
+| Pitbull | 25 / 101 | 5.23 / 5.72 | 0.332 (0.206–0.469) | 0.357 | 0.621 |
+| Shiba inu | 31 / 95 | 6.34 / 5.74 | 0.653 (0.538–0.761) | 0.652 | 0.457 |
+
+Breed shift by breed (point values): husky +0.594, shiba inu +0.188, chihuahua +0.059, German
+shepherd −0.054, pitbull −0.157. The shift compares different rounds, whose reference sets and
+z-scales differ, so it mixes the effect of removing the breed's own centroid with a change of scale.
+
+**What the numbers say.** Distance flagged two breeds and missed or reversed on the others. Husky
+and shiba inu dogs sat further from the trained breeds than unheard dogs of trained breeds did
+(round AUROCs 0.68 and 0.65, intervals above 0.5). Chihuahua and German shepherd dogs did not.
+Pitbull dogs sat *closer* to the nearest trained centroid than unheard dogs of trained breeds did
+(0.33, interval below 0.5). Averaged over the five rounds, the score stays well short of the 0.6 bar. A
+single clip carries almost no such signal (0.516, at the control's level).
+
+**Self-checks.** Inside the run, the pooled AUROC with unit weights equalled the pair-weighted
+Mann–Whitney U over the 25 cells. The pair-weighted mean of the five per-round AUROCs (12,638
+pairs) gives 0.5351, the published primary. A second route (below) reproduced every AUROC. All
+by the same agent on the same clips; no replication on other dogs.
+
+**Synthetic validation (separate from the animal evidence).**
+[`tests/test_t59_distance_novelty.py`](../../tests/test_t59_distance_novelty.py) checks the cell
+layout, the draws against #59's draw lines copied verbatim, a distance by hand, the clip-pair
+shares, a planted breed between four others (round AUROC above 0.9, control containing 0.5),
+five identical breeds (primary near 0.5), the stop on count mismatch, and the second route.
+
+## Exploratory checks, decided after the scored run
+
+None of these changes the verdict. Code:
+[`experiments/t59_distance_novelty_explore.py`](../../experiments/t59_distance_novelty_explore.py),
+written after the scored run was seen.
+
+1. **Second route.** Distances recomputed with scipy's `cdist` and AUROCs with Mann–Whitney U,
+   not the harness's distance or pair code: pooled 0.5351 and all five per-round AUROCs equal.
+2. **Why the dog interval is narrow.** In the 10,000 resamples, the round AUROCs are mostly
+   negatively correlated (−0.34 to +0.01). A dog far from every centroid raises its own breed's
+   round and lowers the rounds in which it is known. So the pooled SD is 0.006, against 0.05 to
+   0.07 per round. The interval holds the five breeds fixed. It says how precisely these five
+   breeds were measured, not how a new breed would fare. With one round left out, the pooled
+   AUROC is 0.499 to 0.586 (without husky 0.500, shiba inu 0.499, chihuahua 0.542, German
+   shepherd 0.548, pitbull 0.586). No four-breed panel reaches 0.6.
+3. **Where the left-out breed sits.** Distance from the left-out breed's centroid to the nearest
+   trained centroid, against the trained centroids' mean distance to their nearest other (reference
+   z-units, mean over the round's cells): husky 2.39 against 1.28, shiba inu 1.60 against 1.49,
+   chihuahua 1.44 against 1.49, German shepherd 0.97 against 1.71, pitbull 0.95 against 1.73. The
+   round AUROCs fall in the same order. A breed that sits close to a trained breed is not flagged.
+   Clips sit 5 to 7 units from the nearest centroid, while centroids sit 1 to 2.4 units apart, so
+   one clip's spread is far larger than the gaps between breeds. Five rounds; descriptive only.
+4. **Rival (e), clip duration.** Without the log-duration feature: 0.532 (0.523–0.543), control
+   0.523 (0.461–0.584); every round within 0.01 of the primary. Duration does not drive it.
+5. **Dog profile.** Distance from the dog's mean z-vector, instead of the mean of its clip
+   distances: 0.556 (0.535–0.581), control 0.502 (0.440–0.564). Per round: chihuahua 0.631,
+   German shepherd 0.453, husky 0.666, pitbull 0.488, shiba inu 0.561. Also below 0.6.
+6. **Against #59's confidence, unpaired.** The two scores rank the five rounds almost in reverse
+   (Spearman −0.6). Confidence did best on German shepherd and pitbull, where distance did worst;
+   distance did best on husky and shiba inu, where confidence was at or below its median. This
+   compares published round values on the same cells; it is not a paired test.
+
+## Problems and deviations
+
+- The stated deviation in the plan: standardized Euclidean distance, not Mahalanobis distance.
+- `runtests.sh` was not used; the full suite ran with the shared Python by absolute path.
+- No other deviation: one scoring run, no crash, nothing changed after scores were seen.
+
+## Limits
+
+- Five breeds, all from one dataset; each unseen category is a whole breed. The dog interval
+  holds the breeds fixed (exploratory check 2), so it understates the uncertainty for a new breed.
+- One dog is one channel (T-6). Distance may flag recording style as much as barks; nothing here
+  separates them.
+- T-6's 41 summary features only, z-scored per feature, without correlations (rival d). A full
+  covariance, other features or learned embeddings may behave differently.
+- Reference sets stay fixed in the intervals. Scores are dog means; single clips were weaker.
+- Some labels are wrong (T-6 release audit). Breed is metadata: nothing here concerns situation,
+  meaning or feeling.
+
+**Evidence strength.** Moderate for the stated scope: a frozen rule, a valid control, the same
+dogs and cells as #59, and a second route that reproduces every number. Weak beyond it: five
+breeds, one dataset, one feature set, one agent.
+
+**What it means for the translator goal.** On these features, an "I have not heard this kind of
+dog" guard built on distance to known groups would catch only populations that sit outside every
+known group (here husky and shiba inu). It would miss one that sits near a known group (pitbull,
+German shepherd), and it does almost nothing for a single clip. Neither distance nor #59's
+confidence reached the 0.6 bar on average. Abstention for a translator should not rest on either
+score alone.
+
+**Next discriminating test.** On the same cells and dogs, pair #59's confidence with this distance
+dog by dog, and score a frozen, untuned combination (the mean of the two scores' within-cell
+ranks) with #59's rule. If its lower bound reaches 0.6 while neither score alone does, the two
+scores carry complementary novelty, as exploratory check 6 suggests. If it stays below 0.6, these
+features carry little breed novelty for either score. This needs #59's 50 logistic regressions to
+be refitted, which the training guard blocks until the owner approves its gates.
+
+## Reproduce
+
+```sh
+# DIR: a folder with T-6's pinned metadata.csv and the 3,344 candidate clips in clips/
+python -m experiments.dogspeak_split_audit fetch DIR    # if the clips are not already present
+python -I experiments/t59_distance_novelty.py DIR > research/runs/2026-12-23-t59-distance-novelty.json
+python -I experiments/t59_distance_novelty_explore.py DIR > research/runs/2026-12-23-t59-distance-novelty-exploratory.json
+python -m unittest tests.test_t59_distance_novelty      # synthetic checks only
+```
+
+In this loop, DIR was the shared cache folder `S01-t6-sample/`. Both scripts check T-6's pinned
+metadata and candidate digests before reading audio and stop unless the per-round counts equal
+#59's. They need numpy and scipy ([these packages](../../experiments/dogspeak_requirements.txt));
+scikit-learn is imported but never called. Each takes a few seconds.
+
+## Sources and permission
+
+S01, the DogSpeak release by Lekhak, Wang, Dang and Zhu
+([dataset](https://huggingface.co/datasets/ArlingtonCL2/DogSpeak_Dataset), revision `34c9047`),
+described in their ACM Multimedia 2025 [paper](https://doi.org/10.1145/3746027.3758298) (S12),
+licensed [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Subset: the 2,520
+clips of 126 dogs that T-6's admission rule keeps from its 3,344 candidates. Actions: local
+reading, reduction to T-6's 41 summary numbers per clip, and means, SDs and distances computed
+locally for non-commercial research. No model was trained. Basis: the
+[S01 reuse decision](../../SOURCES.md#s01-dogspeak-reuse), whose conditions this run meets.
+Published: original code, synthetic tests, and aggregate AUROCs, counts, mean distances and
+intervals, with breed names. Not published: audio, features, distances per dog or clip, file
+names or dog IDs. Changed: clips reduced to summary features; nothing from the release is
+redistributed. **Gap:** the clips were cut from other people's YouTube and TikTok videos, and the
+published sources do not document permission from the video owners. This gap stays open. No
+other external material was used. Reserved IDs S343 to S345 stay unused.
+
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: T-59, parent T-6 and
-  [#59](https://github.com/lazarevtill/pets2human/pull/59); plan commit: this commit; PR: to be
-  opened as a draft right after this commit is pushed
+  [#59](https://github.com/lazarevtill/pets2human/pull/59); plan commit `058d01d`, harness
+  `938bae1`; [PR #95](https://github.com/lazarevtill/pets2human/pull/95)
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill as
   track owner, data steward, analyst and first self-check; an independent checker agent replays
-  the PR afterwards
+  the PR afterwards (pending)
+- Output from each role and unresolved responsibility: the steward fetched and digest-checked the
+  3,344 candidates into a new read-only cache folder, recounted eligibility and checked the S01
+  basis; the analyst wrote the harness, tests, exploratory script and this record and scored
+  once; the self-check is the in-run U equality, the per-round recount and the second route.
+  Open: the independent check, and the owner's decision on the training guard for the next test
+- Independent replay or self-check: self-check only so far, by the same agent on the same clips.
+  No replication on other dogs
 - Independence: #59 used confidence from 50 fitted logistic regressions; this run uses the same
   dogs and folds by design, as #59's next test asks, and no fitted classifier. #56 and the T-6
   refits also rely on fitted classifiers. The loop's DogSpeak runs (#83, #89, #93) ask about dog
   identity across file order on the 32 dogs with 500+ clips. No open, merged or closed PR or
   remote branch asks about distance-based novelty
 - Links: [log](../../LOG.md), [sources](../../SOURCES.md) S01 and S12,
-  [discovery review](../../DISCOVERY_REVIEWS.md)
+  [discovery review](../../DISCOVERY_REVIEWS.md) (methods result; no new finding about dogs)
