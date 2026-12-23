@@ -170,6 +170,10 @@ moment.
 `M1`; its independent check is still open. It compared the session files with the raw room files for three dogs only, so this run does not claim to know
 which raw file each session came from.
 
+**Update after #111's independent check, still before any score.** All 30 session files are exact cuts of raw files: 27 of the shotgun `M2`, and three, from
+two dogs, of `M3`. `M3` is released as a ceiling microphone but may be the one on the dog. So those two dogs may have been recorded by a different kind of microphone. The plan keeps all 17 dogs. If
+it is approved, the result without these two dogs is reported next to it, as a description.
+
 **Saved steps.** The harness can save features and fold scores in a private folder. Each file now carries a SHA-256 over the data, the model file's
 pinned hash, the settings, the package versions, the harness itself and the fold. A file that does not match is refused. Files hold arrays only.
 
