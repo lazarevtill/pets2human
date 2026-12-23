@@ -1,11 +1,12 @@
 # Run: D01 · do the collar and room files of S02 hold different recordings, and does #81 stand without those that do not?
 
-> **Result: in 16 of 17 dogs, the file that S02 releases as the dog's collar microphone (`M1`) is the recorder's own stereo mix of the other released tracks:**
-> `M2` + 1.4125 × `M3`, exact down to 16-bit rounding. So #41 and #81 compared the shotgun microphone with a mix that contains it. That was **not a clean test of a
-> collar microphone**. Which microphone `M3` is remains open. The readme calls it the ceiling cardioid, but its input, its fixed clipping level and its bumps fit the
+> **The release does not establish an isolated collar channel.** For 14 of 17 dogs, both comparison tracks are
+> available. The checker reports that `M1` typically matches `M2` + 1.4125 × `M3` to rounding precision.
+> Two more dogs have only `M3` beside `M1`. The remaining dog has only `M2`. None of those three cases
+> permits a direct two-track reconstruction. The collar interpretation of #41 and #81 remains withdrawn. Which microphone `M3` is remains open. The readme calls it the ceiling cardioid, but its input, its fixed clipping level and its bumps fit the
 > clip-on microphone on the dog better. [Results](#results-2026-12-23) · [Independent check](#independent-check-2026-12-23).
 
-- Status: **the mix is confirmed by an independent check. #81's verdict holds without the three dogs with copied sessions, but it answers a different question than
+- Status: **the independent check supports a mix where both inputs are available. #81's verdict holds without the three dogs with copied sessions, but it answers a different question than
   its title.** An earlier version of this record said that `M1` holds no collar microphone. The check showed that this went too far. Plan frozen in `7087665`
 - Species and scope: dogs; S02 only; a file check and a recomputation of two merged runs. No new claim about animals
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.6) wrote this plan and is data
@@ -123,7 +124,7 @@ from a moving dog reaches two microphones with a changing delay. A constant one 
 
 The six all come from the session with 0.067. So the copies are neither silence nor clipping.
 
-**The test.** For all 17 dogs, `M1` was compared with the raw shotgun file (`M2`) and the raw cardioid file (`M3`), sample by sample, above 300 Hz. In each 2 s piece the best
+**The test.** For each dog, `M1` was compared with the available raw tracks (`M2`, `M3` or both), sample by sample, above 300 Hz. In each 2 s piece the best
 gains were fitted, and the level of what they leave was measured. This rule was written after seeing the shifts above, and the cut at −85 dB after seeing one dog.
 
 | | 16 dogs | One dog |
@@ -135,8 +136,8 @@ gains were fitted, and the level of what they leave was measured. This rule was 
 | Pieces with anything above −85 dB | 62 of 5,304 | 191 of 191 |
 
 - **Of the 62 pieces,** 45 clip and 13 are the first piece of a file. Four were unexplained at first. The independent check traced such stretches to overloads, see below.
-- **In the one dog,** `M1` is the shotgun plus a second microphone. Its cardioid file is not in the release, so the second microphone has no file of its own. It has the same channel balance and ceiling as `M3` in the other dogs.
-- **The copies** are the stretches in which only one of the two tracks was in the mix.
+- **In the one dog,** the available shotgun track leaves a substantial residual in `M1`. Its `M3` file is missing. The residual has the same channel balance and ceiling as `M3` in the other dogs, but its source is uncertain.
+- **The copies** are consistent with stretches in which a single track dominates.
 
 **What this is, most likely.** The [recorder's manual](https://zoomcorp.com/manuals/h4essential-en) says that at 48 kHz it saves each track and also "a stereo mix of all tracks". `M1` is a
 stereo 48 kHz file. The release's readme calls `M1` the "Clip-on wireless microphone", and the [paper](https://doi.org/10.1038/s41597-026-09095-x) says
@@ -147,20 +148,28 @@ maintainer's decision.
 
 | Run | Uses `M1`? | Consequence |
 | --- | --- | --- |
-| [#41](2026-12-22-d01-collar-mic-pants.md), [#81](2026-12-23-d01-collar-fresh-dogs.md) | yes | Correct as arithmetic. They compare the shotgun with a mix of the shotgun and `M3`. If `M3` is the clip-on, that is a diluted collar test; if not, it is none. Both records now open with a correction |
+| [#41](2026-12-22-d01-collar-mic-pants.md), [#81](2026-12-23-d01-collar-fresh-dogs.md) | yes | Correct as arithmetic. They compare session files with the released `M1` files. Neither run isolates the contribution of `M3` or establishes microphone placement. Both records now open with a correction |
 | [#104](https://github.com/lazarevtill/pets2human/pull/104) (draft) | yes | Same consequence for a learned detector |
 | [#13](https://github.com/lazarevtill/pets2human/pull/13), [#21](https://github.com/lazarevtill/pets2human/pull/21), [#25](https://github.com/lazarevtill/pets2human/pull/25), [#3](2026-12-21-d01-pant-boundaries.md), [#39](2026-12-22-s02-sound-type-vs-background.md), [#40](2026-12-22-s02-pant-identity-sessions.md), [#42](2026-12-22-d01-relabel-intermediate.md), [#43](2026-12-22-s02-event-split-inflation.md), [#44](2026-12-22-d01-learned-frame-detector.md), [#45](https://github.com/lazarevtill/pets2human/pull/45), [#61](https://github.com/lazarevtill/pets2human/pull/61), [#90](https://github.com/lazarevtill/pets2human/pull/90), [#105](https://github.com/lazarevtill/pets2human/pull/105) | no, session files only | Not affected by the `M1` fault. Not a full check of where their sound came from: for two dogs (three sessions) the session files are cuts of `M3`, so their microphone label is in doubt too |
 
-What #81 still shows: adding `M3` to the shotgun did not make D01's energy rule clearly better, and labelled pants hardly stand out from the
-second beside them in either file.
+In #81 the energy rule scored 0.025 higher on the released `M1` files than on the session files
+(interval −0.019 to +0.073). Those 14 fresh dogs were selected by prior testing history. They need
+not be the same 14 dogs with both raw inputs. Labelled pants hardly stand out from the adjacent
+second in either file.
 
 ## Independent check (2026-12-23)
+
+**Scope of the check.** The table below records the checker's report. The inventory above gives
+14 pairs, two additional `M3` files and one additional `M2` file (31 files in all). The report groups the
+14 paired and two single-input fits together. The latter can test agreement with the available track only.
+The low residuals describe typical pieces. The overload exceptions preclude a claim of equality everywhere.
+The reported gain of 1.4125 is approximately +3 dB. Physical microphone placement remains unresolved.
 
 A separate Claude agent fetched all 31 raw `M2` and `M3` files itself, matched their size and CRC-32 to the archive, and wrote its own code. It deleted the sound afterwards.
 
 | Question | Its answer |
 | --- | --- |
-| Is `M1` a fixed mix? | Yes, in all 16 dogs, in both channels and over the full band, with nothing fitted: `M1` = `M2` + 1.4125 × `M3`. That gain is exactly +3 dB. Typical remainder −92.0 to −92.6 dB |
+| Is `M1` a fixed mix? | The checker reported a typical remainder of −92.0 to −92.6 dB for 16 dogs using fixed gains in both channels over the full band. The two-input formula can be checked only in the 14 dogs with both tracks |
 | Could something be hidden in it? | The remainder does not change with loudness and shows nothing in any band |
 | Could `M2` or `M3` be made from `M1`? | No. In two dogs `M1` clips where the other two do not |
 | What are the stretches that do not fit? | In nine dogs every one lies next to an overload; the longest other stretch is 0.3 s. In the one dog looked at closely, the 16-bit export had turned the gain down around overloads |

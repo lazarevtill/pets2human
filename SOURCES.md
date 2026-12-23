@@ -274,8 +274,8 @@ by dog and recording date. No fitting, video use, source-file redistribution
 or release of identifying fields. The source retains its own license.
 
 **Known fault in the release (found 2026-12-23, [audit](research/runs/2026-12-23-d01-same-recording-audit.md)).** The readme calls the raw `M1` files the clip-on wireless
-microphone. In 16 of 17 dogs they are the recorder's mix of `M2` and `M3`. Do not use `M1` as a separate recording. The label of `M3` (cardioid) is also in doubt, and with it the
-microphone of the three session files marked G. For one dog no `M3` file is released, and its `M1` holds the shotgun plus a second microphone. One session file is its raw file at twice
+microphone. Both comparison tracks exist for 14 dogs, with typical levels consistent with a mix. Two more dogs have only `M3` for comparison. Do not use `M1` as a separate recording. The label of `M3` (cardioid) is also in doubt, and with it the
+microphone of the three session files marked G. For one dog no `M3` file is released, so the full mix cannot be verified. One session file is its raw file at twice
 the level. The authors have not been asked.
 
 [B01 play sessions](research/runs/2026-12-21-b01-play-human-response.md) used files 04 and 05 only: annotated

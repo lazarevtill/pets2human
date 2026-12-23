@@ -25,8 +25,8 @@ improved overlap with labelled pant time by 0.116 over broadband energy after th
 leaves the accuracy of individual breath boundaries open.
 
 **Microphone.** Whether a microphone on the dog helps has not been cleanly tested here. Two runs ([#41](../../research/runs/2026-12-22-d01-collar-mic-pants.md),
-[#81](../../research/runs/2026-12-23-d01-collar-fresh-dogs.md)) thought they had, but the release's "collar" files hold a
-[mix of the shotgun and a second track that may be the collar microphone](../../research/runs/2026-12-23-d01-same-recording-audit.md). What #81 does show is that
-adding that second track raised the energy rule's pant-time score by only 0.025 on 14 dogs (interval −0.019 to 0.073). It also found that, in 2–8 kHz energy, labelled
+[#81](../../research/runs/2026-12-23-d01-collar-fresh-dogs.md)) compared session files with the released `M1` files.
+The [file audit](../../research/runs/2026-12-23-d01-same-recording-audit.md) found evidence of a mix in 14 dogs with both comparison tracks.
+The #81 cohort was chosen separately. For its 14 dogs, the energy rule's pant-time score was 0.025 higher on `M1` (interval −0.019 to 0.073). It also found that, in 2–8 kHz energy, labelled
 pants barely differ from the second beside them in either file, while voiced sounds did stand out in an exploratory check on 8 dogs. Against these
 labels, short-term loudness is therefore a poor cue for pants; the placement of the pant labels was not ruled out as the cause.
