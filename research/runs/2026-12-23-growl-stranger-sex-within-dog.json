@@ -1,0 +1,263 @@
+{
+ "source": "S180 ESM 1, sheet acoust",
+ "seed": 20261223,
+ "estimand": "man minus woman (A minus B), Hz or s",
+ "counts": {
+  "dogs": 56,
+  "growls": 215,
+  "mixed": 23,
+  "man_first": 11,
+  "same_sex": 33,
+  "same_sex_large_first": 19,
+  "mixed_same_size_class": 16
+ },
+ "printed_means_check": {
+  "dF": {
+   "sheet": 1113.4997,
+   "paper": 1113.5
+  },
+  "pitchm": {
+   "sheet": 122.258,
+   "paper": 122.26
+  },
+  "cl": {
+   "sheet": 1.454,
+   "paper": 1.45
+  }
+ },
+ "margin": {
+  "dF": 60.6235,
+  "pitchm": 8.58,
+  "cl": 0.2003
+ },
+ "primary_and_secondary": {
+  "dF": {
+   "estimate": 57.3275,
+   "ci95": [
+    -28.5726,
+    159.0905
+   ],
+   "p_exact": 0.3103,
+   "splits": 1352078,
+   "dogs": 23,
+   "a_first": 11,
+   "mean_diff_a_first": 42.2344,
+   "mean_diff_b_first": 72.4206,
+   "dogs_negative": 8,
+   "p_signflip_within_order": 0.275,
+   "verdict_rule": "inconclusive",
+   "ci_inside_margin": false,
+   "p_holm_over_3": 0.9309
+  },
+  "pitchm": {
+   "estimate": 3.9293,
+   "ci95": [
+    -6.2252,
+    16.2899
+   ],
+   "p_exact": 0.624,
+   "splits": 1352078,
+   "dogs": 23,
+   "a_first": 11,
+   "mean_diff_a_first": -1.4563,
+   "mean_diff_b_first": 9.315,
+   "dogs_negative": 10,
+   "p_signflip_within_order": 0.6118,
+   "verdict_rule": "inconclusive",
+   "ci_inside_margin": false,
+   "p_holm_over_3": 1.0
+  },
+  "cl": {
+   "estimate": 0.0937,
+   "ci95": [
+    -0.3253,
+    0.5334
+   ],
+   "p_exact": 0.6806,
+   "splits": 1352078,
+   "dogs": 23,
+   "a_first": 11,
+   "mean_diff_a_first": 0.4037,
+   "mean_diff_b_first": -0.2163,
+   "dogs_negative": 13,
+   "p_signflip_within_order": 0.699,
+   "verdict_rule": "inconclusive",
+   "ci_inside_margin": false,
+   "p_holm_over_3": 1.0
+  }
+ },
+ "controls": {
+  "dF": {
+   "1_order_same_sex": {
+    "mean_test2_minus_test1": -117.5614,
+    "ci95": [
+     -179.274,
+     -62.7758
+    ],
+    "p_signflip": 0.0002
+   },
+   "1_order_mixed": {
+    "estimate": 15.0931,
+    "ci95": [
+     -71.2371,
+     114.2264
+    ]
+   },
+   "2_stature_large_minus_small_same_sex": {
+    "estimate": -43.1442,
+    "ci95": [
+     -106.0494,
+     12.7959
+    ],
+    "p_perm_within_group": 0.1628
+   },
+   "3_leave_one_dog_out": [
+    21.4007,
+    73.777
+   ],
+   "4_one_growl_per_test": {
+    "estimate": 49.6854,
+    "ci95": [
+     -37.4164,
+     152.7084
+    ],
+    "p_exact": 0.3923,
+    "splits": 1352078,
+    "dogs": 23,
+    "a_first": 11,
+    "mean_diff_a_first": 42.1588,
+    "mean_diff_b_first": 57.212,
+    "dogs_negative": 9
+   },
+   "5_same_size_class": {
+    "estimate": 45.378,
+    "ci95": [
+     -63.3499,
+     185.0658
+    ],
+    "p_exact": 0.6469,
+    "splits": 12870,
+    "dogs": 16,
+    "a_first": 8,
+    "mean_diff_a_first": 60.98,
+    "mean_diff_b_first": 29.776,
+    "dogs_negative": 7
+   }
+  },
+  "pitchm": {
+   "1_order_same_sex": {
+    "mean_test2_minus_test1": -1.5551,
+    "ci95": [
+     -10.2602,
+     6.71
+    ],
+    "p_signflip": 0.7319
+   },
+   "1_order_mixed": {
+    "estimate": 5.3856,
+    "ci95": [
+     -4.9188,
+     17.777
+    ]
+   },
+   "2_stature_large_minus_small_same_sex": {
+    "estimate": -3.5578,
+    "ci95": [
+     -11.881,
+     4.9823
+    ],
+    "p_perm_within_group": 0.4486
+   },
+   "3_leave_one_dog_out": [
+    -1.0342,
+    6.7941
+   ],
+   "4_one_growl_per_test": {
+    "estimate": 4.7263,
+    "ci95": [
+     -9.7464,
+     21.3377
+    ],
+    "p_exact": 0.6505,
+    "splits": 1352078,
+    "dogs": 23,
+    "a_first": 11,
+    "mean_diff_a_first": -3.7198,
+    "mean_diff_b_first": 13.1724,
+    "dogs_negative": 11
+   },
+   "5_same_size_class": {
+    "estimate": -4.3052,
+    "ci95": [
+     -13.0205,
+     2.9893
+    ],
+    "p_exact": 0.4081,
+    "splits": 12870,
+    "dogs": 16,
+    "a_first": 8,
+    "mean_diff_a_first": -6.0654,
+    "mean_diff_b_first": -2.5449,
+    "dogs_negative": 9
+   }
+  },
+  "cl": {
+   "1_order_same_sex": {
+    "mean_test2_minus_test1": -0.3175,
+    "ci95": [
+     -0.5963,
+     -0.0333
+    ],
+    "p_signflip": 0.0369
+   },
+   "1_order_mixed": {
+    "estimate": -0.31,
+    "ci95": [
+     -0.7563,
+     0.1134
+    ]
+   },
+   "2_stature_large_minus_small_same_sex": {
+    "estimate": -0.0519,
+    "ci95": [
+     -0.3372,
+     0.223
+    ],
+    "p_perm_within_group": 0.73
+   },
+   "3_leave_one_dog_out": [
+    -0.0206,
+    0.1758
+   ],
+   "4_one_growl_per_test": {
+    "estimate": -0.3511,
+    "ci95": [
+     -0.8953,
+     0.206
+    ],
+    "p_exact": 0.2459,
+    "splits": 1352078,
+    "dogs": 23,
+    "a_first": 11,
+    "mean_diff_a_first": -0.2398,
+    "mean_diff_b_first": -0.4625,
+    "dogs_negative": 16
+   },
+   "5_same_size_class": {
+    "estimate": -0.0088,
+    "ci95": [
+     -0.4743,
+     0.4738
+    ],
+    "p_exact": 0.9726,
+    "splits": 12870,
+    "dogs": 16,
+    "a_first": 8,
+    "mean_diff_a_first": 0.2613,
+    "mean_diff_b_first": -0.2788,
+    "dogs_negative": 9
+   }
+  }
+ },
+ "verdict": "inconclusive"
+}
