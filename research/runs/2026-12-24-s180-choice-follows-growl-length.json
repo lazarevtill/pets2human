@@ -1,0 +1,102 @@
+{
+ "verdict": "inconclusive",
+ "counts": {
+  "mixed": {
+   "answers": 2787,
+   "dogs": 23,
+   "first": 12
+  },
+  "same_sex": {
+   "answers": 4015,
+   "dogs": 33
+  }
+ },
+ "woman_growl_23_dogs": {
+  "dogs": 23,
+  "recorded_first": 12,
+  "pairs": 84,
+  "links": {
+   "cl": {
+    "rho": 0.23617,
+    "ci95": [
+     -0.21635,
+     0.717
+    ],
+    "p": 0.2851,
+    "p_holm": 0.63566
+   },
+   "pitchm": {
+    "rho": -0.2085,
+    "ci95": [
+     -0.58967,
+     0.22362
+    ],
+    "p": 0.34446,
+    "p_holm": 0.63566
+   },
+   "dF": {
+    "rho": 0.27273,
+    "ci95": [
+     -0.28759,
+     0.6407
+    ],
+    "p": 0.21189,
+    "p_holm": 0.63566
+   }
+  },
+  "longer_pairs_minus_shorter": {
+   "dogs": 19,
+   "mean": 0.07268,
+   "ci95": [
+    -0.00241,
+    0.14917
+   ],
+   "p_sign_flip": 0.08446,
+   "dogs_above_zero": 12
+  }
+ },
+ "larger_stranger_growl_33_other_dogs": {
+  "dogs": 33,
+  "recorded_first": 19,
+  "pairs": 122,
+  "links": {
+   "cl": {
+    "rho": 0.2477,
+    "ci95": [
+     -0.14685,
+     0.57992
+    ],
+    "p": 0.17509,
+    "p_holm": 0.35018
+   },
+   "pitchm": {
+    "rho": -0.54521,
+    "ci95": [
+     -0.78958,
+     -0.19123
+    ],
+    "p": 0.00147,
+    "p_holm": 0.00441
+   },
+   "dF": {
+    "rho": 0.16513,
+    "ci95": [
+     -0.18743,
+     0.48844
+    ],
+    "p": 0.36913,
+    "p_holm": 0.36913
+   }
+  },
+  "longer_pairs_minus_shorter": {
+   "dogs": 28,
+   "mean": 0.04097,
+   "ci95": [
+    -0.04004,
+    0.13042
+   ],
+   "p_sign_flip": 0.38968,
+   "dogs_above_zero": 17
+  }
+ }
+}
