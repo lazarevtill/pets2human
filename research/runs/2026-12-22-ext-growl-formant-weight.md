@@ -3,8 +3,8 @@
 - Status: **supported within scope** (a positive control; the answer was partly foreseeable).
   The plan was frozen in `f2f7919`. The analyst committed the harness locally in `4762a04`
   before scoring and pushed it with the result in `34c55c4`. The reserved dogs were scored
-  once. A separate agent replayed the analysis and refitted the models. **Process gap:** the fit ran before the owner had
-  approved it; approval came afterwards, see [Training guard](#training-guard).
+  once. A separate agent replayed the analysis and refitted the models. **Process gap.** The original fit ran
+  without approval. See [Training guard](#training-guard) for the scope of the later self-check.
 - Species and scope: dogs. One published table of 215 growls from 56 dogs, recorded in one lab
   setup (a threatening stranger approaches). Reanalysis of measured values; no audio.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code
@@ -277,14 +277,18 @@ this fits the ridge model gaining little over dF alone.
 This machine runs a local ml-pipeline guard. It blocks model training until the user approves
 gates in a pipeline file. The guard did not flag this harness: it solves least squares directly in
 numpy, with no library model object, and it ran before the agent knew the guard existed.
-Afterwards the guard blocked a scikit-learn self-check of the same numbers. The agent did not
-switch the guard off or work around it. It ran no further model fits; only the correlations above,
-which fit no model. This hold applies to this run. [PR #43](https://github.com/lazarevtill/pets2human/pull/43) subsequently completed its own analysis.
+Afterwards the guard blocked a scikit-learn self-check of the same numbers. The agent left
+the guard in place and reported only the additional correlations at that stage. [PR #43](https://github.com/lazarevtill/pets2human/pull/43) subsequently completed its own analysis.
 
-**Closed on 2026-12-23.** The repository owner gave a standing approval for model fitting on data with
-a clear licence. It came the day after this fit and does not change that order: the result above was
-produced without approval. The owner has not reviewed its figures or a data profile. After the
-approval, the blocked self-check was run with scikit-learn 1.7.2, refitting every model once per
+**Scope of the later instruction.** On 2026-12-23 the owner directed agents to continue work
+permitted by law and the applicable licence. The [analyst’s account of that instruction](https://github.com/lazarevtill/pets2human/blob/cbf607172ceca20543ce4fef3de84ef5b8bdf19f27214681c8aa2989c9d165ac/research/runs/2026-12-22-ext-growl-formant-weight.md#training-guard)
+records the basis for the later local self-check of the published S180 measurements. The
+[maintainer review](https://github.com/lazarevtill/pets2human/pull/52#issuecomment-7999064808)
+asks for a separate decision on the original fit. That fit ran without the required approval on
+2026-12-22. The later instruction does not authorize it retroactively. The owner has not reviewed
+the figures or a data profile. Acceptance of this historical result remains open.
+
+The later self-check used scikit-learn 1.7.2 to refit every model once per
 held-out dog. It gave the same held-out R² and rho as the harness to four decimals for all four
 models (dF 0.2992 and 0.4893; pitch 0.2876 and 0.4270; length −0.0599 and −0.9790; ridge 0.3454 and
 0.5439).
@@ -348,8 +352,8 @@ The output should match the [result JSON](2026-12-22-ext-growl-formant-weight.js
   one is not. The workbook matched every printed summary.
 - Independent check: a second Claude agent, not blind (it had this PR), checked head `34c55c4` on
   2026-12-22 ([comment](https://github.com/lazarevtill/pets2human/pull/52#issuecomment-7937223586)): pass. Byte-identical replay, and its own reader and refit matched.
-- Library self-check with scikit-learn on 2026-12-23 by Claude Code (Opus 5.6), after the owner's
-  approval: all four models match.
+- Library self-check with scikit-learn on 2026-12-23 by Claude Code (Opus 5.6), under the later
+  instruction: all four models match.
 - Open: no human check and no new dogs.
 - Records: [log](../../LOG.md), [sources](../../SOURCES.md) S180,
   [discovery review](../../DISCOVERY_REVIEWS.md).

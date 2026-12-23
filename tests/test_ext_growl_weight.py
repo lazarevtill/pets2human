@@ -6,7 +6,9 @@ from pathlib import Path
 try:
     import numpy as np
     from experiments import ext_growl_weight as e
-except ImportError:  # needs experiments/ext_growl_weight_requirements.txt
+except ModuleNotFoundError as exc:
+    if exc.name not in {"numpy", "scipy"}:
+        raise
     e = None
 
 WB = ('<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '
