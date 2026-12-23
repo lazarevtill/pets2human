@@ -6,11 +6,11 @@
   crosses 0. Plan frozen in `0d04e7e`; harness committed in `09a7cfc` before scoring; the 1,037
   kept dogs scored once on 2026-12-23.
 - Species and scope: dogs. One public owner-survey and genotyping release (Darwin's Ark,
-  Morrill and coauthors 2022). Genotyped dogs with no breed ancestry above 45%. Owner reports of
+  Morrill and coauthors 2022). Genotyped dogs with every breed fraction below 45%. Owner reports of
   how often the dog howls. No audio, no recordings, no new animal data.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code
   (Opus 5.5) acts as the track owner's agent, data steward, analyst and first self-check. An
-  independent checker agent will replay the PR afterwards.
+  independent checker agent replayed the analysis at `d3f0f15` and reported a [sensitivity check](#independent-check).
 - Repository commit, runtime version, date, command: branch `loop-t53-darwins-ark-howl-ancestry`
   from `781ac5b`; Python 3.13.13, numpy 2.4.6, scipy 1.17.1 (pandas 3.1.2 for the self-check);
   2026-12-23. `python -I experiments/darwins_ark_howl_ancestry.py DarwinsArk.zip > RESULT.json`
@@ -54,7 +54,8 @@
   [tests](../../tests/test_darwins_ark_howl_ancestry.py).
 - Conclusion, no stronger than the evidence: in 1,037 highly admixed Darwin's Ark dogs after pruning pairs with KING kinship ≥ 0.177,
   owner-reported howling did not rise clearly with ancestry from the frozen ancient set, and rose a
-  little with scent-hound ancestry. The data do not support S75's wolf-likeness account as the
+  little with scent-hound ancestry. The [independent check](#independent-check) found much of
+  that association among dogs whose owners named a scent hound. The data do not support S75's wolf-likeness account as the
   better account of which mixed dogs howl. They do not formally contradict it either: the
   difference interval reaches +0.025, and the ancient link without chow chow is small but positive.
   These are owner reports of howling frequency; they say nothing about what a howl means.
@@ -342,8 +343,8 @@ Scored once with the harness at `09a7cfc`. No eligibility check stopped the run.
 Pruning pairs with KING kinship ≥ 0.177 cannot exclude more distant relatives or shared owners.
 The original parser counted a synthetic NaN as coverage and retained both dogs. The revised harness
 and self-check reject nonfinite kinship before pruning. This is a validation change only. The maintainer
-used synthetic inputs and did not inspect the release rows or rescore the study. Whether the original
-data contain any such values remains to be checked in the independent replay.
+used synthetic inputs and did not inspect the release rows or rescore the study. The [independent checker](#independent-check)
+reported finite kinship values in all 2,197,656 rows.
 
 **Counts.** 1,071 admixed dogs; 1,044 answered Q17 (27 did not). All 1,044 appear in the kinship
 file. 8 related pairs (KING ≥ 0.177); 7 dogs dropped; **1,037 kept**. No Q17 answer had a missing
@@ -448,13 +449,25 @@ estimates matched to 1e-9. Intervals: rho_A −0.033 to +0.087, rho_H +0.025 to 
 reproduced the result JSON byte for byte. This is a self-check by the same agent, not an
 independent check.
 
+## Independent check
+
+On 2026-12-23 a separate agent replayed the analysis on the same release. The
+[checker’s report](https://github.com/lazarevtill/pets2human/pull/115#issuecomment-8012807791)
+records byte-for-byte matches for both JSON results at `d3f0f15`. A separate implementation
+also recovered the 1,037 dogs, both correlations and the inconclusive verdict.
+
+**Exploratory check after scoring.** The checker used the owner-reported breed fields in
+`dogs.csv` in memory and reported aggregates only. Excluding the 88 dogs whose owners
+named a scent hound left 949 dogs. The scent-hound correlation fell from +0.090 to
++0.029 (95% interval −0.037 to +0.091). The original harness omitted owner breed text for
+privacy. This extra comparison comes from the checker and leaves the frozen analysis unchanged.
+
 ## Evidence strength
 
-Weak. For the primary question the result is inconclusive. For the side finding (a small link
-between scent-hound ancestry and reported howling) it is weak to moderate: one release, owner
-reports, rho about 0.09, robust to the relatives step and not carried by one hound breed, and in the
-same direction as the authors' own model. The ancient-set result rests on one breed (siberian husky)
-pulling up and another (chow chow) pulling down.
+Weak. The primary comparison is inconclusive. The small scent-hound association depends
+substantially on dogs whose owners named a scent hound. The paired difference between
+howling and the circling control also spans zero for hound ancestry (+0.071, −0.017 to +0.161).
+For the ancient set, Siberian husky and chow chow pull in opposite directions.
 
 ## Limits
 
@@ -462,8 +475,9 @@ pulling up and another (chow chow) pulling down.
   label. Nothing here says what a howl means.
 - S75 measured howl replies to played wolf howls in the lab; this measures everyday howling
   frequency. The two may not share a cause.
-- Owners may know or guess their dog's breed mix. An owner who thinks the dog is part beagle or
-  husky may report more howling. The release cannot test this.
+- The [checker’s comparison](#independent-check) cannot establish why owner labels matter.
+  An owner may report more howling because they expect it, or may infer a breed from howling.
+  Labels may also capture ancestry the genetic panel misses.
 - Ancestry is inferred against a 101-breed panel with a 1% floor. Coonhounds and foxhounds are not in
   the panel and may be called as beagle, bloodhound or basset hound; village-dog or Asian ancestry may
   be called as chow chow or shar pei. Either would blur both sets.
@@ -482,8 +496,11 @@ before reading their answers: (1) Spearman rho of Q17 with siberian husky + alas
 ancestry against rho with beagle + bloodhound + basset hound ancestry, and their difference; (2) the
 ancient set without chow chow against the hound set. A hound-over-northern-spitz difference that
 excludes 0 there would contradict the wolf-likeness account for everyday howling. Those dogs are
-mostly near-purebred, so breed label and owner belief are more confounded. That is a limit to state
-in that plan.
+mostly near-purebred, so breed label and owner belief are more confounded.
+
+**Proposed after the independent check.** Before inspecting those answers, specify a sensitivity
+analysis excluding dogs whose owners name any of the 13 frozen breeds or any hound, husky
+or malamute. Report aggregate counts and the same contrast. This remains a proposal.
 
 ## Reproduce
 
@@ -509,13 +526,14 @@ seed, Python 3.13.13, numpy 2.4.6, scipy 1.17.1). The self-check needs pandas 3.
   [PR #115](https://github.com/lazarevtill/pets2human/pull/115).
 - Track owner / data steward / analyst / checker: @lazarevtill accountable. Claude Code (Opus 5.5)
   is the track owner's agent, data steward, analyst and first self-check (role overlap stated). An
-  independent checker agent replays afterwards.
+  independent checker agent completed the [replay](#independent-check) on the same release.
 - Output from each role and unresolved responsibility: steward: S414 pinned (archive and member
-  digests), CC0 basis recorded, privacy rule kept (only `id` and `sex` read from `dogs.csv`; no dog
-  ID, kinship pair or per-dog row in any output). Analyst: one scoring run at `09a7cfc`, then the
-  exploratory script and the self-check. Checker: open.
+  digests), CC0 basis recorded, the original harness used only `id` and `sex` from `dogs.csv`.
+  The checker also examined owner breed labels in memory. No dog ID, kinship pair, owner text
+  or per-dog row is published. Analyst: one scoring run at `09a7cfc`, then the
+  exploratory script and the self-check. The checker confirmed the primary result and qualified the side finding.
 - Independent replay or self-check; separate fresh-data replication if any: self-check PASS (second
-  route, same data). No fresh-data replication; the [next test](#next-test) is one.
+  route, same data). The separate replay used the same dogs. Fresh-data replication remains open.
 - Links to contribution log, source-use row and proposed discovery impact:
   [LOG.md](../../LOG.md#contributions), [SOURCES.md use log](../../SOURCES.md#use-log) and
   [S414](../../SOURCES.md#source-ledger), [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md):
