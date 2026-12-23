@@ -1,9 +1,10 @@
 # Run: do YAMNet's Meow and Purr classes fire on other cat calls?
 
-- Status: **falsifier met: Meow and Purr are not shown specific to meows and purrs.** Primary 2 of 6 unmapped ethogram excerpts named Meow (bar: more than 1), secondary 4 of 9 non-purr stimuli named Meow or Purr (bar: more than 2). The primary sits on its bar: one of its two names comes from an exact tie. Plan frozen in `fe88c68`, code in `52439d1`, scored once. [Results](#results-scored-once-2026-12-23)
+- Status: **falsifier met on the primary alone; weak. Meow and Purr are not shown specific to meows and purrs.** Meow was named on 2 of 6 unmapped ethogram excerpts (bar: more than 1). One of the two names comes from an exact tie, and at threshold 0.2 the count is 0 of 6. **The secondary S79 arm is blocked**: there is no documented basis for using its audio. Its results are withdrawn. Plan frozen in `fe88c68`, code in `52439d1`, scored once; S79 arm removed in `6ee7b76` after the [independent check](https://github.com/lazarevtill/pets2human/pull/85#issuecomment-7977447329). [Results](#results-scored-once-2026-12-23) · [Changes after independent check](#changes-after-independent-check-2026-12-23)
+- The [original results with the S79 arm](https://github.com/lazarevtill/pets2human/blob/015f3faa4cce9b84852090fa639cbd742ceca87371a12eadf92732452878c12c/research/runs/2026-12-23-t76-yamnet-cat-specificity.md#results-scored-once-2026-12-23) remain in history. Their S79 numbers are withdrawn and must not be cited unless the owner records a basis for that audio.
 - Species and scope: domestic cats. Sound-event labels from an open tagger only. Two sets of short expert-labelled excerpts: six ethogram videos (S120) and twelve published playback stimuli (S79 supplement 12).
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.5) acts as track owner, data steward, analyst and first self-checker, in sequence. An independent checker agent replays the PR afterwards.
-- Repository commit, runtime version, date, command: branch `loop-t76-yamnet-cat-specificity` from `9c9343b`; Python 3.13.13 in an own venv with [the T-76 pins](../../experiments/yamnet_cat_labels_requirements.txt) (ai-edge-litert 2.5.0, numpy 2.4.6) and macOS `afconvert`; 2026-12-23. Command: `python -m experiments.yamnet_cat_specificity KAPPEL_MAPPED_DIR KAPPEL_UNMAPPED_DIR S79_ZIP YAMNET_DIR SCRATCH_DIR OUT_JSON` ([script](../../experiments/yamnet_cat_specificity.py), written after the plan commit).
+- Repository commit, runtime version, date, command: branch `loop-t76-yamnet-cat-specificity` from `9c9343b`; Python 3.13.13 in an own venv with [the T-76 pins](../../experiments/yamnet_cat_labels_requirements.txt) (ai-edge-litert 2.5.0, numpy 2.4.6) and macOS `afconvert`; 2026-12-23. Command: `python -m experiments.yamnet_cat_specificity KAPPEL_MAPPED_DIR KAPPEL_UNMAPPED_DIR S79_ZIP YAMNET_DIR SCRATCH_DIR OUT_JSON` (S79_ZIP is `-` since the S79 arm was blocked) ([script](../../experiments/yamnet_cat_specificity.py), written after the plan commit).
 
 ## Question
 
@@ -95,7 +96,10 @@ Robustness checks are reported beside the primary result and do not change the v
 
 ## Results (scored once, 2026-12-23)
 
-The script ran once at commit `52439d1`, in about 3 s. No file failed to decode. Aggregate output: [JSON](2026-12-23-t76-yamnet-cat-specificity.json), SHA-256 `bc1c00c634613251bfa060695585f8faa89d487102eb523a476bd0f0947fcbc9`.
+The script ran once at commit `52439d1`, in about 3 s. No file failed to decode.
+That run also decoded and scored the S79 stimuli. **Those results are withdrawn** (see [Changes after independent check](#changes-after-independent-check-2026-12-23)).
+After the check, the script was rerun at `6ee7b76` with the S79 arm left out. The rerun is a replay, not a new score: C0 and every primary item are identical to the first run.
+Aggregate output: [JSON](2026-12-23-t76-yamnet-cat-specificity.json), SHA-256 `0ff06d369a41fddc22a8cf4fdf911e90d069931ba1d8a04a0cb632a3d4471f85`.
 
 ### Control C0: the pipeline reproduces #76
 
@@ -114,64 +118,82 @@ All six mapped Kappel videos gave #76's published named class, qualifying window
 
 **Meow or Purr was named on 2 of 6. The bar was more than 1, so the falsifier is met.** YAMNet heard a cat (generic Cat above 0.1) on 3 of 6, so the result is not "uninformative" under the plan's rule.
 On all three excerpts where it heard a cat, it named a call class: Meow twice and Caterwaul once (with Meow a close second).
+Purr was not named on any of the six. The failure rests on Meow.
 The forecast (1 or 2 of 6, Meow on a tonal call) held: Meow fired on the trill and on the chatter.
 
-### Secondary: S79 playback stimuli
+### Secondary: S79 playback stimuli (blocked)
 
-| Type | Named Meow | Named Purr | Named other | none | Generic Cat above 0.1 |
-| --- | --- | --- | --- | --- | --- |
-| hiss (3) | 0 | 0 | 0 | 3 | 0 |
-| trill (3) | 0 | **1** | 0 | 2 | 1 |
-| yowl (3) | **3** | 0 | 0 | 0 | 3 |
-| purr (3, target) | 0 | **3** | 0 | 0 | 3 |
+- **Blocked. There is no documented basis for decoding and scoring these stimuli.** The paper says they came from internet material, YouTube videos and caregivers. It records no permission from their makers.
+- The plan cited #84 as the basis. But #84's narrow audio use of the same files still waits for the owner's decision, so it gives no basis here. The maintainer asked on this PR to keep this arm blocked.
+- The stimuli were still decoded and scored once, in the run above. Those numbers are withdrawn. They are not in the JSON, the verdict, the gate or any rate. They remain in the [history at `015f3fa`](https://github.com/lazarevtill/pets2human/blob/015f3faa4cce9b84852090fa639cbd742ceca87371a12eadf92732452878c12c/research/runs/2026-12-23-t76-yamnet-cat-specificity.md#secondary-s79-playback-stimuli) and must not be cited.
+- **Missing input:** the owner's documented decision on this exact use: decode the 12 supplement-12 MP3s locally, score them with YAMNet once, and publish per-stimulus class names and counts only. If the owner records a basis, the arm can be restored from `015f3fa` as already scored. It must not be rescored.
 
-- **Non-purr stimuli named Meow or Purr: 4 of 9. The bar was more than 2, so this also counts against specificity.**
-- All three yowls were named Meow (Meow mean 0.69, 0.35, 0.26; Caterwaul 0.23, 0.26, 0.08). One trill was named Purr with a mean of 0.74.
-- **Sensitivity:** all 3 purrs were named Purr (mean 0.63 to 0.93).
-- Hiss stayed silent again. YAMNet heard the three hisses as Sigh, Gasp, Wheeze, Breathing and Snort.
+### Gate
 
-### Pooled and gate
-
-- **Meow or Purr named on 6 of 15 non-target items, 0.40 (exact 95% interval 0.16 to 0.68).**
-- **Q23 gate: blocked.** Both frozen bars failed.
+- **Q23 gate: blocked.** The plan blocks Q23 if either bar fails. The primary bar failed, so the blocked secondary cannot change the gate.
+- The planned pooled rate over 15 items needs the secondary, so it is not reported. Six items allow no statistics (as the plan says), so no interval is given for 2 of 6.
 
 ### Robustness checks named in the plan
 
-| Check | Primary (of 6) | Secondary (of 9) | Purrs named Purr (of 3) |
-| --- | --- | --- | --- |
-| Frozen rule (threshold 0.1, mean) | **2** | **4** | 3 |
-| R1: threshold 0.05 | 2 | 4 | 3 |
-| R1: threshold 0.2 | **0** | 4 | 3 |
-| R2: window vote | 2 | 4 | 3 |
-| Tie sent to the other class | **1** | 4 | 3 |
+| Check | Primary (of 6) |
+| --- | --- |
+| Frozen rule (threshold 0.1, mean) | **2** |
+| R1: threshold 0.05 | 2 |
+| R1: threshold 0.2 | **0** |
+| R2: window vote | 2 |
+| Tie sent to the other class | **1** |
 
-- **R1 and the tie rule:** the primary is fragile. At threshold 0.2 no unmapped excerpt is named Meow or Purr. The trill's name comes from one window where Meow and Caterwaul both score 51/256. Sent the other way, the count is 1 of 6, inside the bar. The secondary gives 4 of 9 under every check.
-- **R3, does YAMNet hear a cat?** Generic Cat passed 0.1 on 7 of the 15 non-target items. On those 7 it named Meow 5 times, Purr once and Caterwaul once. It never answered "none" when it heard a cat.
+- **R1 and the tie rule:** the primary is fragile. At threshold 0.2 no unmapped excerpt is named Meow or Purr. The trill's name comes from one window where Meow and Caterwaul both score 51/256. Sent the other way, the count is 1 of 6, inside the bar.
+- Both false Meow names are weak: the trill's Meow mean is 0.199 and the chatter's 0.129. #76's two true meows scored 0.56 and 0.67.
+- **R3, does YAMNet hear a cat?** Generic Cat passed 0.1 on 3 of the 6. On those 3 it named Meow twice and Caterwaul once. It never answered "none" when it heard a cat.
 - **R4, what else it hears.** The chirp and growl videos are heard mainly as Speech (mean 0.54 and 0.46). They may hold human voices; YAMNet heard no cat there, so these two "none" results say little about specificity.
-- **R5, how concentrated the false names are.** Kappel trill: 1 qualifying window of 6. Kappel chatter: 2 of 19, both topped by Meow. A short meow inside these longer videos could explain them; this cannot be settled without listening. The S79 yowls are short playback stimuli of 2 windows each: Meow topped 2 of 2, 1 of 2 and 2 of 2 windows. S79 trill 3: Purr topped its one qualifying window (of 2).
+- **R5, how concentrated the false names are.** Kappel trill: 1 qualifying window of 6. Kappel chatter: 2 of 19, both topped by Meow. A short meow inside these longer videos could explain them; this cannot be settled without listening.
+- Hiss was not named on any of the six under any check (thresholds 0.05, 0.1 and 0.2, window vote).
 
 ### Exploratory (chosen after seeing the results)
 
-- **Meow and Purr across all expert items so far.** Counting #76's published expert table (7 items) and the 18 items here: Meow was named on 8 expert items. Two were meows (Kappel meow, BEH 3829). Six were other calls: Kappel copulatory cry, trill, chatter and the three S79 yowls. Purr was named on 6 items: 4 purrs (Kappel purr, S79 purrs) and 2 others (Kappel yowl by a tie, one S79 trill). These sets are not samples of real recordings, so these are not precision estimates.
-- **Caterwaul-type calls.** Of the five expert yowls and cries (Kappel yowl and copulatory cry, three S79 yowls), Meow was named on 4 and Purr on 1 (a tie). Caterwaul won none. In YAMNet's output, these calls look like meows.
+- **Meow and Purr across the expert items with a settled basis.** Counting #76's published expert table (7 items) and the 6 primary items here: Meow was named on 5 items. Two were meows (Kappel meow, BEH 3829). Three were other calls: the Kappel copulatory cry, trill and chatter. Purr was named on 2 items: the Kappel purr and the Kappel yowl (by a tie). Caterwaul won only the yawn. These sets are not samples of real recordings, so these are not precision estimates.
 
 ### First self-check (not independent)
 
-- A second route on the saved raw window scores, written without importing the analysis code, gave the same named class for all 18 items, the same counts (2 of 6, 4 of 9, 3 of 3) and the same pooled interval (scipy's exact interval, 0.1634 to 0.6771). It also flagged the trill tie.
-- A second full run from a fresh scratch folder gave byte-identical JSON. This is a determinism check on the same data, not a new score.
+- Before the check, a second route on the saved raw window scores, written without importing the analysis code, gave the same named class for every item, including 2 of 6 on the primary. It also flagged the trill tie. A second full run gave byte-identical JSON. Both covered the withdrawn S79 arm too.
+- After the S79 arm was removed, two runs from fresh scratch folders gave byte-identical JSON (SHA-256 above). C0 and all six primary items equal the first run's.
 - I wrote both routes, so this checks arithmetic and determinism only.
+
+### Independent check (2026-12-23)
+
+A separate agent checked head `015f3fa` ([comment](https://github.com/lazarevtill/pets2human/pull/85#issuecomment-7977447329)). It did not write the PR. It is a replay on the same data, not a new sample.
+
+- In a fresh worktree with its own venv, every input digest matched and the command gave byte-identical JSON.
+- Its own second route, which imports no PR code and does its own decoding, windowing and model calls, gave the same named class, qualifying windows and window count for every item. The trill tie reproduced.
+- Its exploratory checks, not in the plan: in the qualifying windows of the trill and chatter, Speech was at most 0.04 and generic Cat 0.20 to 0.50, so speech does not drive the false Meow names. A grid shifted by half a hop kept the primary at 2 of 6, and the trill was no longer a tie (Meow 0.096, Caterwaul 0.076). Some names that rest on one window moved: the Kappel yowl (C0) went from Purr to Caterwaul and the growl from none to Caterwaul.
+- It found no code or arithmetic error and no tuning. Its decision was **fix needed**, because the S79 arm had no settled basis. The changes below follow it.
+
+## Changes after independent check (2026-12-23)
+
+The frozen plan above is unchanged, including the data steward's original S79 judgement. This section supersedes that judgement. The scoring rule, C0 and every primary number are unchanged.
+
+1. **The S79 arm is blocked and its results are withdrawn (major).** The steward step judged the article's CC BY 4.0 licence a clear enough basis and cited #84. That was wrong: #84 says this audio use still waits for the owner's decision, and the licence of the article does not settle the third-party recordings inside it. The maintainer's preflight comment asked at 02:50:59 UTC to keep S79 decoding and scoring blocked. The scoring run had used the S79 stimuli already. The results commit `015f3fa` came 33 s after the comment and did not answer it. Now: the script takes `-` for S79_ZIP and then does not read the stimuli (`6ee7b76`). The analysis was rerun that way. The S79 numbers are out of the JSON, the headline, the title, the pooled rate and the gate reasoning. The PR body, LOG.md, DISCOVERY_REVIEWS.md and the SOURCES.md use-log row were updated in place.
+2. **Evidence strength lowered to weak (major).** "Moderate for the gate decision" rested on the S79 arm. On S120 alone the evidence is weak: one of the two names comes from an exact tie, and threshold 0.2 gives 0 of 6. The falsifier is still met and Q23 stays blocked. The title, the LOG row and the DISCOVERY_REVIEWS row say the same.
+3. **Hiss wording (minor).** "Hiss never fired" held only at the frozen threshold 0.1. At R1's 0.05 it did not hold for the S79 hisses. That sentence was about the withdrawn arm and is gone. The one remaining Hiss statement covers the six primary excerpts only, where Hiss was not named under any check.
+4. **S79 ledger row (minor).** The arm is not restored. Still, the S79 ledger row now names supplement 12 and its third-party gap, so a later use does not repeat this mistake. This PR's use-log row names the supplement-12 audio, says it was decoded and scored once without a settled basis, and says the results are withdrawn.
+5. **Check status (minor).** LOG.md, DISCOVERY_REVIEWS.md, this record and the PR body now cite the independent check instead of "pending".
+
+Rerun for this revision: two runs with S79_ZIP `-` gave byte-identical JSON (SHA-256 `0ff06d36…71f85`). The scratch was deleted. `tests.test_yamnet_cat_specificity` gained a test for the blocked arm. The full suite passed (493 tests, 1 skipped, shared venv), and the two YAMNet modules passed in the pinned venv (10 tests).
 
 ## Evidence strength
 
-**Weak for the primary alone, moderate for the gate decision.** The primary meets its falsifier by the smallest margin. One of its two names rests on an exact tie in a single window, and at threshold 0.2 it would pass.
-The secondary fails its bar under every named check, and 6 of the 7 non-target items where YAMNet heard a cat were named Meow or Purr.
-So the claim "Meow and Purr are not shown specific" is solid enough to keep Q23 blocked. The rate itself (0.40) is very uncertain (0.16 to 0.68) and comes from 15 short expert items.
+**Weak.** On S120 alone, the primary meets its falsifier by the smallest margin.
+One of its two names rests on an exact tie in a single window: sent the other way, the count is 1 of 6, inside the bar. At threshold 0.2 it is 0 of 6. Both false Meow names score 0.2 or less.
+In the checker's exploratory half-hop grid shift the count stayed 2 of 6 and the trill was no longer a tie, so the count does not hang on the window grid.
+The claim "Meow and Purr are not shown specific" is enough to keep Q23 blocked, because the frozen gate opens only if both bars pass. It does not show that Meow is unspecific in general: two weak Meow names on non-meow excerpts could also be short meows inside the videos.
+Independently checked: an identical rerun and a separate second route matched. The S79 arm adds no evidence here.
 
 ## Limits
 
-- 18 items from two sources. No listening labels were made. The Kappel videos are longer than one call and may hold other calls or human voices.
-- Three of the four secondary failures are yowls. Yowls are long, meow-like calls, so the line between them and meows is soft. Some listeners might call them meows too. The authors' label is used as the truth here.
-- The S79 stimuli come from internet videos and caregivers. Whether two stimuli of one type share a cat is unknown. Their makers' permission is not documented.
+- 6 items from one source, plus 6 control items. No listening labels were made. The Kappel videos are longer than one call and may hold other calls or human voices.
+- The S79 arm is blocked, so the planned second source is missing. This run has no yowl, hiss or purr items of its own.
+- Purr was not named on any primary item, so this run says almost nothing about Purr's specificity.
 - Scores come in steps of 1/256, so exact ties happen. The frozen tie rule favours Meow and Purr, which come first in #76's class order.
 - This does not estimate how often YAMNet mislabels calls in real recordings. That depends on how common non-meow calls are there.
 - YAMNet's training data (AudioSet) may include similar recordings. Overlap was not checked.
@@ -180,32 +202,34 @@ So the claim "Meow and Purr are not shown specific" is solid enough to keep Q23 
 
 ## What follows for Q23
 
-- **Meow and Purr are not cleared** as automatic call-type labels on open recordings that may hold other calls. A Meow name means "a cat call that may be a meow, yowl, trill or chatter".
-- Purr found every purr it was given here and in #76, but also fired on one trill. Purr may still serve as a purr detector where trills are rare; that needs its own test.
+- **Meow and Purr are not cleared** as automatic call-type labels on open recordings that may hold other calls. A Meow name here may also mean a trill or a chatter.
+- The failure rests on Meow. Whether Purr can serve as a purr detector needs its own test on a second source with a settled basis.
 - Q23 can still use YAMNet's generic Cat class as a gate for "a cat is audible", then label call types by people.
 
 ## One next discriminating test
 
-**Is Meow's naming of yowls a labelling boundary or a tagger fault?** Have two people, blind to YAMNet's output and to the source labels, label each call in these 18 items and in the six mapped Kappel videos as meow, yowl, trill, purr or other.
-If the listeners call the S79 yowls meows, the secondary failure is a boundary problem; if they agree with the authors, Meow is not specific to meows. This needs two listeners and the owner's approval to share the files with them, as for [#25](https://github.com/lazarevtill/pets2human/pull/25).
+**Are the Meow names on the Kappel trill and chatter short meows inside the videos, or tagger errors?** Have two people, blind to YAMNet's output, mark any meow in the 12 Kappel videos, including the qualifying windows of the trill and chatter.
+If they hear a meow there, rival 1 holds and the primary failure is a labelling problem; if not, Meow fired on non-meow calls. The S120 videos are CC BY 4.0, so they can be shared with credit. This needs two listeners and the owner's approval to recruit them, as for [#25](https://github.com/lazarevtill/pets2human/pull/25). The S79 stimuli can join only if the owner records a basis for them.
 
 ## Reproduction
 
 ```sh
 uv venv --python 3.13 venv && uv pip install --python venv/bin/python -r experiments/yamnet_cat_labels_requirements.txt
-venv/bin/python -m experiments.yamnet_cat_specificity KAPPEL_MAPPED_DIR KAPPEL_UNMAPPED_DIR S79_ZIP YAMNET_DIR SCRATCH_DIR research/runs/2026-12-23-t76-yamnet-cat-specificity.json
+venv/bin/python -m experiments.yamnet_cat_specificity KAPPEL_MAPPED_DIR KAPPEL_UNMAPPED_DIR - YAMNET_DIR SCRATCH_DIR research/runs/2026-12-23-t76-yamnet-cat-specificity.json
 python -m unittest tests.test_yamnet_cat_specificity tests.test_yamnet_cat_labels
 ```
 
-- Needs macOS (`afconvert`). The script checks the MD5 of all 12 Kappel videos, the SHA-256 of the S79 zip and of its 12 members, the SHA-256 of `yamnet.tflite`, and the order of the label list.
-- KAPPEL_MAPPED_DIR holds the six videos #76 scored; KAPPEL_UNMAPPED_DIR the six listed above. Both come from [Zenodo 8404046](https://doi.org/10.5281/zenodo.8404046). S79_ZIP is PeerJ supplement 12. YAMNET_DIR holds `yamnet.tflite` and `yamnet_label_list.txt`.
-- The JSON is deterministic: a second run gave identical bytes.
-- The private scratch (raw window scores) was deleted after this record was written.
+- Needs macOS (`afconvert`). The script checks the MD5 of all 12 Kappel videos, the SHA-256 of `yamnet.tflite`, and the order of the label list.
+- KAPPEL_MAPPED_DIR holds the six videos #76 scored; KAPPEL_UNMAPPED_DIR the six listed above. Both come from [Zenodo 8404046](https://doi.org/10.5281/zenodo.8404046). YAMNET_DIR holds `yamnet.tflite` and `yamnet_label_list.txt`.
+- The `-` leaves the blocked S79 arm out. Do not pass the S79 zip unless the owner has recorded a basis for it.
+- The JSON is deterministic: two runs gave identical bytes.
+- The private scratch (raw window scores) was deleted after each run.
 
 ## Handoffs and track record
 
-- Track ID: **T-76**, [PR #85](https://github.com/lazarevtill/pets2human/pull/85); parent [PR #76](https://github.com/lazarevtill/pets2human/pull/76) (#76's stated next test; gates Q23). Plan commit `fe88c68`; scoring code `52439d1`, written after the plan and before any scoring.
-- Track owner, data steward, analyst and first self-checker: Claude Code (Opus 5.5) for @lazarevtill, in sequence. The steward step checked the Zenodo licence, fetched the six videos, verified every digest and repeated #84's S79 disclosure. The analyst step wrote and ran the script once. The self-check was the second route and the determinism rerun above. Independent checker: a separate agent, after the PR is ready.
-- Unresolved: no listening labels exist for these items (next test).
-- Independence: [#84](https://github.com/lazarevtill/pets2human/pull/84) uses the same S79 stimuli for gaze against call length and fits nothing. This test scores call labels only and does not read the gaze tables.
-- Records: [LOG.md](../../LOG.md), [SOURCES.md](../../SOURCES.md) use-log row, [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md). Proposed discovery impact: none; this checks a tool, not cats.
+- Track ID: **T-76**, [PR #85](https://github.com/lazarevtill/pets2human/pull/85); parent [PR #76](https://github.com/lazarevtill/pets2human/pull/76) (#76's stated next test; gates Q23). Plan commit `fe88c68`; scoring code `52439d1`, written after the plan and before any scoring; results `015f3fa`; S79 arm removed in `6ee7b76`.
+- Track owner, data steward, analyst and first self-checker: Claude Code (Opus 5.5) for @lazarevtill, in sequence. The steward step checked the Zenodo licence, fetched the six videos and verified every digest. Its S79 judgement was wrong and is withdrawn (change 1). The analyst step wrote and ran the script once. The self-check was the second route and the determinism reruns above.
+- Independent checker: a separate agent, [check of `015f3fa`](https://github.com/lazarevtill/pets2human/pull/85#issuecomment-7977447329), decision fix needed. The fixes are in [Changes after independent check](#changes-after-independent-check-2026-12-23).
+- Unresolved: the S79 arm waits for the owner's decision on the supplement-12 audio. No listening labels exist for these items (next test).
+- Independence: [#84](https://github.com/lazarevtill/pets2human/pull/84) uses the same S79 stimuli for gaze against call length. This test no longer uses them.
+- Records: [LOG.md](../../LOG.md), [SOURCES.md](../../SOURCES.md) use-log row and S79 ledger note, [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md). Proposed discovery impact: none; this checks a tool, not cats.

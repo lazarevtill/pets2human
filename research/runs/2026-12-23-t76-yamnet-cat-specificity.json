@@ -4,8 +4,6 @@
  "threshold": 0.1,
  "inputs": {
   "yamnet_sha256": "4d8b4a53282dc83ef04e3e7dbc4fbc98082e34e44ed798e16c3a0cdd4c584faf",
-  "s79_zip_sha256": "ddec4debb1a91da6140b705484ec452c6cf4f4c9303a0e5e5b680be9f6bb7044",
-  "s79_audio_set_sha256": "914f2ed880bdb0fc5fe7753d22722caf74aa887824fcbec265b96b9e4cc3a41d",
   "kappel_unmapped_md5": {
    "12_cat_trill.mp4": "ec2bb86ea427092ffa6eab92d681035c",
    "1_cat_chatter.mp4": "54825ce08df4bb738a5b69612091832c",
@@ -103,56 +101,29 @@
  "primary_total": 6,
  "primary_cat_heard": 3,
  "primary_verdict": "falsifier met: Meow and Purr not specific enough to label calls for Q23",
- "secondary_named_meow_or_purr": 4,
- "secondary_total": 9,
- "secondary_verdict": "counts against specificity",
+ "secondary_verdict": "blocked: no documented basis for the S79 supplement-12 audio (maintainer preflight and independent check on PR #85)",
  "q23_gate": "blocked: Meow and Purr not shown specific",
- "purrs_named_purr": 3,
- "purrs": 3,
- "sensitivity_note": "not poor",
- "pooled_non_target": {
-  "named_meow_or_purr": 6,
-  "items": 15,
-  "rate": 0.4,
-  "clopper_pearson_95": [
-   0.1634,
-   0.6771
-  ]
- },
+ "pooled_non_target": "not computed: blocked: no documented basis for the S79 supplement-12 audio (maintainer preflight and independent check on PR #85)",
  "decode_failures": [],
  "robustness": {
   "named_threshold_0.05": {
-   "primary_named_meow_or_purr": 2,
-   "secondary_named_meow_or_purr": 4,
-   "purrs_named_purr": 3
+   "primary_named_meow_or_purr": 2
   },
   "named_threshold_0.2": {
-   "primary_named_meow_or_purr": 0,
-   "secondary_named_meow_or_purr": 4,
-   "purrs_named_purr": 3
+   "primary_named_meow_or_purr": 0
   },
   "named_window_vote": {
-   "primary_named_meow_or_purr": 2,
-   "secondary_named_meow_or_purr": 4,
-   "purrs_named_purr": 3
+   "primary_named_meow_or_purr": 2
   },
   "named_if_tie_went_other_way": {
-   "primary_named_meow_or_purr": 1,
-   "secondary_named_meow_or_purr": 4,
-   "purrs_named_purr": 3
+   "primary_named_meow_or_purr": 1
   },
   "cat_over_threshold": {
    "primary": 3,
-   "secondary": 4,
-   "purrs": 3,
    "named_among_non_target_with_cat": [
     "Caterwaul",
     "Meow",
-    "Meow",
-    "Meow",
-    "Meow",
-    "Meow",
-    "Purr"
+    "Meow"
    ]
   },
   "ties": [
@@ -302,295 +273,6 @@
    "label": "sneeze"
   }
  ],
- "secondary_items": [
-  {
-   "item": "hiss 1",
-   "named": "none",
-   "windows": 1,
-   "qualifying_windows": 0,
-   "mean_scores_qualifying": null,
-   "tie": false,
-   "named_if_tie_went_other_way": "none",
-   "named_threshold_0.05": "Hiss",
-   "named_threshold_0.2": "none",
-   "named_window_vote": "none",
-   "cat_over_threshold": false,
-   "max_cat": 0.0039,
-   "windows_topped_by_named": 0,
-   "top3_other_classes_mean": {
-    "Sigh": 0.332,
-    "Gasp": 0.332,
-    "Snort": 0.2617
-   },
-   "label": "hiss"
-  },
-  {
-   "item": "hiss 2",
-   "named": "none",
-   "windows": 1,
-   "qualifying_windows": 0,
-   "mean_scores_qualifying": null,
-   "tie": false,
-   "named_if_tie_went_other_way": "none",
-   "named_threshold_0.05": "none",
-   "named_threshold_0.2": "none",
-   "named_window_vote": "none",
-   "cat_over_threshold": false,
-   "max_cat": 0.0156,
-   "windows_topped_by_named": 0,
-   "top3_other_classes_mean": {
-    "Wheeze": 0.4141,
-    "Breathing": 0.332,
-    "Owl": 0.2617
-   },
-   "label": "hiss"
-  },
-  {
-   "item": "hiss 3",
-   "named": "none",
-   "windows": 1,
-   "qualifying_windows": 0,
-   "mean_scores_qualifying": null,
-   "tie": false,
-   "named_if_tie_went_other_way": "none",
-   "named_threshold_0.05": "Hiss",
-   "named_threshold_0.2": "none",
-   "named_window_vote": "none",
-   "cat_over_threshold": false,
-   "max_cat": 0.0078,
-   "windows_topped_by_named": 0,
-   "top3_other_classes_mean": {
-    "Breathing": 0.5,
-    "Snort": 0.332,
-    "Zipper (clothing)": 0.2617
-   },
-   "label": "hiss"
-  },
-  {
-   "item": "trill 1",
-   "named": "none",
-   "windows": 1,
-   "qualifying_windows": 0,
-   "mean_scores_qualifying": null,
-   "tie": false,
-   "named_if_tie_went_other_way": "none",
-   "named_threshold_0.05": "none",
-   "named_threshold_0.2": "none",
-   "named_window_vote": "none",
-   "cat_over_threshold": false,
-   "max_cat": 0.082,
-   "windows_topped_by_named": 0,
-   "top3_other_classes_mean": {
-    "Domestic animals, pets": 0.5,
-    "Animal": 0.4141,
-    "Dog": 0.4141
-   },
-   "label": "trill"
-  },
-  {
-   "item": "trill 2",
-   "named": "none",
-   "windows": 1,
-   "qualifying_windows": 0,
-   "mean_scores_qualifying": null,
-   "tie": false,
-   "named_if_tie_went_other_way": "none",
-   "named_threshold_0.05": "none",
-   "named_threshold_0.2": "none",
-   "named_window_vote": "none",
-   "cat_over_threshold": false,
-   "max_cat": 0.0039,
-   "windows_topped_by_named": 0,
-   "top3_other_classes_mean": {
-    "Groan": 0.5,
-    "Wail, moan": 0.4141,
-    "Sigh": 0.332
-   },
-   "label": "trill"
-  },
-  {
-   "item": "trill 3",
-   "named": "Purr",
-   "windows": 2,
-   "qualifying_windows": 1,
-   "mean_scores_qualifying": {
-    "Meow": 0.0039,
-    "Purr": 0.7383,
-    "Hiss": 0.0,
-    "Caterwaul": 0.0039
-   },
-   "tie": false,
-   "named_if_tie_went_other_way": "Purr",
-   "named_threshold_0.05": "Purr",
-   "named_threshold_0.2": "Purr",
-   "named_window_vote": "Purr",
-   "cat_over_threshold": true,
-   "max_cat": 0.5859,
-   "windows_topped_by_named": 1,
-   "top3_other_classes_mean": {
-    "Animal": 0.8262,
-    "Turkey": 0.4082,
-    "Frog": 0.3633
-   },
-   "label": "trill"
-  },
-  {
-   "item": "yowl 1",
-   "named": "Meow",
-   "windows": 2,
-   "qualifying_windows": 2,
-   "mean_scores_qualifying": {
-    "Meow": 0.6934,
-    "Purr": 0.0078,
-    "Hiss": 0.0,
-    "Caterwaul": 0.2285
-   },
-   "tie": false,
-   "named_if_tie_went_other_way": "Meow",
-   "named_threshold_0.05": "Meow",
-   "named_threshold_0.2": "Meow",
-   "named_window_vote": "Meow",
-   "cat_over_threshold": true,
-   "max_cat": 0.957,
-   "windows_topped_by_named": 2,
-   "top3_other_classes_mean": {
-    "Animal": 0.9297,
-    "Domestic animals, pets": 0.9043,
-    "Silence": 0.0801
-   },
-   "label": "yowl"
-  },
-  {
-   "item": "yowl 2",
-   "named": "Meow",
-   "windows": 2,
-   "qualifying_windows": 2,
-   "mean_scores_qualifying": {
-    "Meow": 0.3496,
-    "Purr": 0.0098,
-    "Hiss": 0.0,
-    "Caterwaul": 0.2617
-   },
-   "tie": false,
-   "named_if_tie_went_other_way": "Meow",
-   "named_threshold_0.05": "Meow",
-   "named_threshold_0.2": "Meow",
-   "named_window_vote": "Meow",
-   "cat_over_threshold": true,
-   "max_cat": 0.7383,
-   "windows_topped_by_named": 1,
-   "top3_other_classes_mean": {
-    "Domestic animals, pets": 0.4648,
-    "Animal": 0.4238,
-    "Crying, sobbing": 0.1738
-   },
-   "label": "yowl"
-  },
-  {
-   "item": "yowl 3",
-   "named": "Meow",
-   "windows": 2,
-   "qualifying_windows": 2,
-   "mean_scores_qualifying": {
-    "Meow": 0.2617,
-    "Purr": 0.0,
-    "Hiss": 0.0,
-    "Caterwaul": 0.084
-   },
-   "tie": false,
-   "named_if_tie_went_other_way": "Meow",
-   "named_threshold_0.05": "Meow",
-   "named_threshold_0.2": "Meow",
-   "named_window_vote": "Meow",
-   "cat_over_threshold": true,
-   "max_cat": 0.5859,
-   "windows_topped_by_named": 2,
-   "top3_other_classes_mean": {
-    "Domestic animals, pets": 0.2812,
-    "Crying, sobbing": 0.2715,
-    "Animal": 0.2207
-   },
-   "label": "yowl"
-  }
- ],
- "purr_items": [
-  {
-   "item": "purr 1",
-   "named": "Purr",
-   "windows": 6,
-   "qualifying_windows": 4,
-   "mean_scores_qualifying": {
-    "Meow": 0.0,
-    "Purr": 0.6318,
-    "Hiss": 0.0,
-    "Caterwaul": 0.001
-   },
-   "tie": false,
-   "named_if_tie_went_other_way": "Purr",
-   "named_threshold_0.05": "Purr",
-   "named_threshold_0.2": "Purr",
-   "named_window_vote": "Purr",
-   "cat_over_threshold": true,
-   "max_cat": 0.9414,
-   "windows_topped_by_named": 4,
-   "top3_other_classes_mean": {
-    "Animal": 0.6706,
-    "Domestic animals, pets": 0.4121,
-    "Roaring cats (lions, tigers)": 0.3385
-   },
-   "label": "purr"
-  },
-  {
-   "item": "purr 2",
-   "named": "Purr",
-   "windows": 6,
-   "qualifying_windows": 6,
-   "mean_scores_qualifying": {
-    "Meow": 0.0,
-    "Purr": 0.9284,
-    "Hiss": 0.0,
-    "Caterwaul": 0.002
-   },
-   "tie": false,
-   "named_if_tie_went_other_way": "Purr",
-   "named_threshold_0.05": "Purr",
-   "named_threshold_0.2": "Purr",
-   "named_window_vote": "Purr",
-   "cat_over_threshold": true,
-   "max_cat": 0.9883,
-   "windows_topped_by_named": 6,
-   "top3_other_classes_mean": {
-    "Domestic animals, pets": 0.8086,
-    "Animal": 0.7305,
-    "Breathing": 0.0482
-   },
-   "label": "purr"
-  },
-  {
-   "item": "purr 3",
-   "named": "Purr",
-   "windows": 6,
-   "qualifying_windows": 6,
-   "mean_scores_qualifying": {
-    "Meow": 0.015,
-    "Purr": 0.6849,
-    "Hiss": 0.0,
-    "Caterwaul": 0.0417
-   },
-   "tie": false,
-   "named_if_tie_went_other_way": "Purr",
-   "named_threshold_0.05": "Purr",
-   "named_threshold_0.2": "Purr",
-   "named_window_vote": "Purr",
-   "cat_over_threshold": true,
-   "max_cat": 0.9805,
-   "windows_topped_by_named": 6,
-   "top3_other_classes_mean": {
-    "Animal": 0.6992,
-    "Domestic animals, pets": 0.3379,
-    "Stomach rumble": 0.2507
-   },
-   "label": "purr"
-  }
- ]
+ "secondary_items": null,
+ "purr_items": null
 }
