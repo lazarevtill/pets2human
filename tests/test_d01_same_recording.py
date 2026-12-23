@@ -71,9 +71,13 @@ class SameRecording(unittest.TestCase):
         self.assertEqual(d.same_pieces(self.x, y).tolist(), [False, False, True, True, True])
 
     def test_microphone_letter(self):
-        self.assertEqual([d.microphone(n) for n in ("a/P-05-S-P_2.wav", "P-05-G-P_1.wav")], ["S", "G"])
+        self.assertEqual([d.microphone(n) for n in ("a/P-99-S-P_2.wav", "P-99-G-P_1.wav")], ["S", "G"])
         with self.assertRaises(ValueError):
-            d.microphone("P-05.wav")
+            d.microphone("P-99.wav")
+
+    def test_only_ranges_over_sessions_are_published(self):
+        rows = [dict(microphone="M2", session_is_raw_room=1.0), dict(microphone="M3", session_is_raw_room=0.9)]
+        self.assertEqual(d.ranges(rows), dict(sessions=2, microphones=["M2", "M3"], session_is_raw_room=[0.9, 1.0]))
 
     def test_recompute_drops_only_the_affected_dogs(self):
         def dog(collar_hits):

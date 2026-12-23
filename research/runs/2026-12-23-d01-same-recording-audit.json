@@ -8,44 +8,7 @@
   "affected_dogs": 3,
   "fully_same_dogs": 2
  },
- "raw": [
-  {
-   "microphone": "M2",
-   "session_is_raw_room": 1.0,
-   "session_is_collar_channel_1": 0.0,
-   "session_is_collar_channel_2": 0.0
-  },
-  {
-   "microphone": "M2",
-   "session_is_raw_room": 1.0,
-   "session_is_collar_channel_1": 0.067,
-   "session_is_collar_channel_2": 0.09
-  },
-  {
-   "microphone": "M2",
-   "session_is_raw_room": 0.997,
-   "session_is_collar_channel_1": 0.593,
-   "session_is_collar_channel_2": 0.593
-  },
-  {
-   "microphone": "M3",
-   "session_is_raw_room": 1.0,
-   "session_is_collar_channel_1": 0.969,
-   "session_is_collar_channel_2": 0.969
-  },
-  {
-   "microphone": "M3",
-   "session_is_raw_room": 0.989,
-   "session_is_collar_channel_1": 0.963,
-   "session_is_collar_channel_2": 0.963
-  },
-  {
-   "microphone": "M3",
-   "session_is_raw_room": 0.985,
-   "session_is_collar_channel_1": 0.959,
-   "session_is_collar_channel_2": 0.959
-  }
- ],
+ "raw": {"sessions": 6, "microphones": ["M2", "M3"], "session_is_raw_room": [0.985, 1.0], "session_is_collar_channel_1": [0.0, 0.969], "session_is_collar_channel_2": [0.0, 0.969]},
  "rescore": {
   "affected_among_fresh": 2,
   "affected_among_seen": 1,

@@ -4,7 +4,7 @@ Run from the repository root with D01's inputs in INPUTS and the collar files of
 
   python -m experiments.d01_same_recording scan INPUTS M1DIR PRIVATE OUT.json      # sound only, no labels
   python -m experiments.d01_same_recording evidence INPUTS M1DIR PRIVATE OUT.json  # copy, clipping, silence or two microphones?
-  python -m experiments.d01_same_recording mix INPUTS M1DIR PRIVATE OUT.json       # is the collar file a mix of both raw room files?
+  python -m experiments.d01_same_recording mix INPUTS M1DIR PRIVATE OUT.json       # is the collar file a mix of both other raw files?
   python -m experiments.d01_same_recording raw INPUTS M1DIR PRIVATE OUT.json       # fetches the affected dogs' raw room files
   python -m experiments.d01_same_recording rescore INPUTS M1DIR PRIVATE OUT.json   # #81's scorer, unchanged
 
@@ -215,11 +215,17 @@ def raw(inputs, m1dir, private):
                 pairs = {k: overlap(v, room) for k, v in files.items()}
                 out.append(dict(microphone=mic, **{f"session_is_{k}": None if p is None else round(float(same_pieces(*p).mean()), 3)
                                                    for k, p in pairs.items()}))
-    return out
+    return ranges(out)
+
+
+def ranges(rows):
+    """Lowest and highest share over the sessions, so that no single session is published."""
+    return dict(sessions=len(rows), microphones=sorted({r["microphone"] for r in rows}),
+                **{k: [min(r[k] for r in rows), max(r[k] for r in rows)] for k in rows[0] if k != "microphone"})
 
 
 def microphone(wav):
-    """The S (shotgun) or G (cardioid) in a session name such as P-05-S-P_2.wav."""
+    """The S (shotgun) or G (cardioid) in a session name such as P-99-S-P_2.wav."""
     found = re.findall(r"-([SG])-", Path(wav).stem)
     if len(found) != 1:
         raise ValueError("No single microphone letter in the session name")
