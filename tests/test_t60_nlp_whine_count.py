@@ -38,6 +38,18 @@ class NlpWhineCount(unittest.TestCase):
         y = rng.random(36) < 0.5 + 0.3 * x
         self.assertAlmostEqual(t.permutation_p(y, x, s), t.exact_p(y, x, s), delta=0.015)
 
+    def test_a_stratum_without_nlp_carries_no_information(self):
+        # E5: dogs with no f0 whine form a count-0 stratum in which no dog can have NLP
+        rng = np.random.default_rng(2)
+        s = np.repeat([1, 2], 15)
+        x = rng.random(30) < 0.7
+        y = rng.random(30) < 0.5
+        y0, x0, s0 = np.array([0] * 9 + [1], bool), np.zeros(10, bool), np.zeros(10, int)
+        ya, xa, sa = np.r_[y, y0], np.r_[x, x0], np.r_[s, s0]
+        self.assertEqual(t.mh_or(ya, xa, sa), t.mh_or(y, x, s))
+        self.assertAlmostEqual(t.exact_p(ya, xa, sa), t.exact_p(y, x, s))
+        self.assertGreater(t.mh_or(ya, xa, np.zeros_like(sa))[0], t.mh_or(y, x, np.zeros_like(s))[0])
+
     def test_count_only_link_vanishes_within_strata(self):
         # NLP and the report both follow count; within a count level they are independent by construction
         y, x, s = [], [], []

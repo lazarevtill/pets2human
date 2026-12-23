@@ -4,7 +4,10 @@ E1: Mantel-Haenszel OR of NLP occurrence by the owner's report within neuter str
 non-model analogue of the paper's NLP ~ SRP + neutered estimate. E2: the frozen count-explains rule
 read against that neuter-adjusted baseline instead of the crude one. E3: second route for the crude
 one-sided Fisher p (hypergeometric tail). E4: E1 and the count x neuter MH on the paper's likely model
-sample, eligible dogs with sex, neuter, age and trauma all known (quintile edges recomputed on it).
+sample, eligible dogs with sex, neuter, age and trauma all known (quintile edges recomputed on it). That
+label was wrong: E4 leaves out the dogs that whined without f0 whines, which the paper's model apparently
+kept. E5, added after the independent check: the wider sample of all dogs with an owner answer and a
+coded NLP flag, including those with no f0 whine (count 0, flag 0 by construction).
 No model is fitted; aggregates only.
 
 Usage: python -I experiments/t60_nlp_whine_count_explore.py MOESM2_PATH --out OUT.json
@@ -21,6 +24,43 @@ from scipy import stats
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # own folder; -I drops it
 import t60_nlp_whine_count as t  # noqa: E402
+
+
+def wider(raw, eligible_counts):
+    """E5: every dog with an owner answer and a coded NLP flag, so whiners with no f0 whine enter at count 0."""
+    srd, nlp = t.code(raw["SRD"], t.YES_NO), pd.to_numeric(raw["NLP occurrence"])
+    w = raw[srd.notna() & nlp.isin([0, 1])]
+    y, x = (srd[w.index] == 1).to_numpy(), (nlp[w.index] == 1).to_numpy()
+    count, f0 = pd.to_numeric(w["number of f0 whines"]).to_numpy(), (pd.to_numeric(w["f0 whines"]) == 1).to_numpy()
+    if np.isnan(count).any() or not np.array_equal(count == 0, ~f0):
+        raise ValueError("expected count 0 exactly for the dogs without f0 whines")
+    zero = count == 0
+    edges = t.strata(eligible_counts, t.QUINTILES)[1]  # the frozen edges of the 117 dogs
+    s = np.where(zero, 0, 1 + np.searchsorted(edges, count, side="left"))
+    neut = t.code(w["neut"], t.YES_NO).to_numpy()
+    k = ~np.isnan(neut)
+    full = w[["sex", "neut", "age", "trauma"]].notna().all(axis=1).to_numpy()
+
+    def drop(r):
+        return {key: v for key, v in r.items() if key != "tables_abcd"}
+
+    any_f0 = t.tables(y, ~zero, np.zeros(len(y), dtype=int))[0]
+    return {
+        "dogs": len(w), "srd_yes": int(y.sum()), "nlp_no": int((~x).sum()),
+        "zero_f0_dogs": {"dogs": int(zero.sum()), "srd_yes": int((y & zero).sum()), "nlp_yes": int((x & zero).sum()),
+                         "whining_yes": int((w["whining"].to_numpy()[zero] == "yes").sum()),
+                         "g0_whines_1": int((pd.to_numeric(w["g0 whines"]).to_numpy()[zero] == 1).sum())},
+        "crude": t.crude(y, x),
+        "neuter_only": {"dogs": int(k.sum()), **drop(t.stratified(y[k], x[k], neut[k].astype(int)))},
+        "report_by_any_f0_whine": {"table_abcd": any_f0, "or": t.mh_or(y, ~zero, np.zeros(len(y), dtype=int))[0],
+                                   "fisher_p_greater": float(stats.fisher_exact(
+                                       [any_f0[:2], any_f0[2:]], alternative="greater")[1])},
+        "zero_plus_frozen_quintiles": {"dogs": len(w), **drop(t.stratified(y, x, s))},
+        "zero_plus_quintiles_x_neuter": {"dogs": int(k.sum()),
+                                         **drop(t.stratified(y[k], x[k], s[k] * 2 + neut[k].astype(int)))},
+        "complete_demographics": {"dogs": int(full.sum()), "zero_f0_dogs": int((full & zero).sum()),
+                                  "crude": t.crude(y[full], x[full]),
+                                  "neuter_only": drop(t.stratified(y[full], x[full], neut[full].astype(int)))}}
 
 
 def main(argv=None):
@@ -59,6 +99,7 @@ def main(argv=None):
         "dogs": len(c), "srd_yes": int(yc.sum()), "nlp_no": int((~xc).sum()), "quintile_edges": edges.tolist(),
         "crude": t.crude(yc, xc), "neuter_only": {k: v for k, v in neut_only.items() if k != "tables_abcd"},
         "quintile_x_neuter": {k: v for k, v in count_neut.items() if k != "tables_abcd"}}
+    out["E5_with_zero_f0_dogs"] = wider(raw, d["count"].to_numpy())
     with open(a.out, "w") as f:
         json.dump(out, f, indent=1)
         f.write("\n")

@@ -1,14 +1,18 @@
 # Run: does the link between non-linear phenomena in whines and owner-reported separation problems survive holding the number of whines fixed?
 
-- Status: **inconclusive: the published link was not reproduced here**, so the frozen "count explains"
-  falsifier could not apply. Crude OR 2.05 (0.87 to 5.36), one-sided Fisher p = 0.077, 117 dogs. Within
-  whine-count quintiles, MH OR 1.02 (0.34 to 3.13), p = 0.62. Plan frozen in `fa22b70`, code in `cbcb540`,
-  scored once ([results](#results--2026-12-23)).
+- Status: **Not reproduced here**, the frozen label (the plan's "Inconclusive" is a separate row). It covers
+  only the frozen sample, 117 dogs with at least one f0 whine: crude OR 2.05 (0.87 to 5.36), one-sided Fisher
+  p = 0.077. So the frozen "count explains" falsifier could not apply. Within whine-count quintiles, MH OR 1.02
+  (0.34 to 3.13), p = 0.62. Exploratory, after the independent check: with the 16 dogs that whined but made no
+  f0 whine (count 0, so no NLP by construction; 15 of them reported "No"), the crude OR is 3.26 (p = 0.0023, 133 dogs),
+  close to the published 3.24. Holding count fixed, they add nothing (still 1.02). Plan frozen in `fa22b70`,
+  code in `cbcb540`, scored once ([results](#results--2026-12-23)),
+  [independently checked](#changes-after-independent-check-2026-12-23).
 - Species and scope: dogs. One published lab separation test of 167 family dogs, reanalysed from its
   public per-dog table. No audio. No model is fitted. This project plays no sounds and runs no animal test.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.5)
-  acts as track owner, data steward, analyst and first self-checker. A separate checker agent replays
-  the PR afterwards.
+  acts as track owner, data steward, analyst and first self-checker. A separate checker agent replayed
+  head `b54a5da` ([comment](https://github.com/lazarevtill/pets2human/pull/91#issuecomment-7980773713)).
 - Repository commit, runtime version, date, command: branch `loop-t60-nlp-whine-count` from `9c9343b`.
   Python 3.13; packages to be pinned in `experiments/t60_nlp_whine_count_requirements.txt`. 2026-12-23.
   Command, fixed now: `python -I experiments/t60_nlp_whine_count.py MOESM2_PATH --out research/runs/2026-12-23-t60-nlp-whine-count.json`
@@ -236,20 +240,47 @@ No bootstrap draw was undefined in any check.
 
 Not part of the frozen plan and not verdict-changing. Output:
 [`2026-12-23-t60-nlp-whine-count-exploratory.json`](2026-12-23-t60-nlp-whine-count-exploratory.json), SHA-256
-`e95e1a0f83a3b812fd410cebef3f43189c2b42acfce6f8c7a21ba7c7ec388eb5`, from
-`experiments/t60_nlp_whine_count_explore.py`. Reason: the paper's estimate was adjusted for neuter status
-by a fitted model, and my frozen baseline was not. Could the adjustment, not the count, explain why the
-link did not reproduce?
+`91de72b0c3a0948c36a5d30c1c27dae9520411f101bcce21c672244f8f3afdb0` since E5 was added (E1 to E4 alone gave
+`e95e1a0f…8eb5`; their values are unchanged), from `experiments/t60_nlp_whine_count_explore.py`. Reason: the
+paper's estimate was adjusted for neuter status by a fitted model, and my frozen baseline was not. Could the
+adjustment, not the count, explain why the link did not reproduce?
 
 | Check | Dogs | Result |
 | --- | --- | --- |
 | E1. Neuter strata only (non-model analogue of SRP + neutered) | 112 | MH OR 1.92 (0.85 to 5.21), p = 0.10 |
 | E2. The "count explains" rule against E1 as the baseline | 112 | Not applicable: E1's p = 0.10 > 0.05. The count × neuter OR (0.84) is below 1, so none of E1's excess remains |
 | E3. Crude Fisher p by a hypergeometric tail, second route | 117 | 0.0769, same as the frozen value |
-| E4. Dogs with sex, neuter, age and trauma all known (the paper's likely model sample) | 104 (48 yes, 29 without NLP) | Crude 1.95 (0.80 to 5.14), Fisher p = 0.10; neuter strata 1.99 (0.83 to 5.32), p = 0.096; count × neuter quintiles 0.80 (0.26 to 2.72), p = 0.72 |
+| E4. Eligible dogs with sex, neuter, age and trauma all known. Not the paper's model sample, which apparently keeps the 16 dogs without f0 whines (E5) | 104 (48 yes, 29 without NLP) | Crude 1.95 (0.80 to 5.14), Fisher p = 0.10; neuter strata 1.99 (0.83 to 5.32), p = 0.096; count × neuter quintiles 0.80 (0.26 to 2.72), p = 0.72 |
 
-No non-model route here recovers the published OR 3.24 (p = 0.005). The neuter adjustment moves the crude
-OR little. Within count strata, with or without neuter, the OR is near 1 on every sample tried.
+Among dogs with at least one f0 whine, the neuter adjustment moves the crude OR little. Within count strata,
+with or without neuter, the OR is near 1 on every sample tried. E5 below shows where the published 3.24 comes
+from.
+
+### Exploratory, added after the independent check
+
+Not part of the frozen plan and not verdict-changing. The checker found this and chose it after seeing the
+results; I added it to the exploratory script (key `E5_with_zero_f0_dogs`) and it gave the checker's numbers.
+The table codes `NLP occurrence` for every dog that whined, not only for dogs with f0 whines. 16 dogs with an
+owner answer whined (`whining` yes, `g0 whines` 1) but made no f0 whine (`number of f0 whines` 0). NLP is only
+marked in f0 whines, so all 16 have NLP occurrence 0 and NLP ratio 0 by construction. 15 of the 16 were reported
+"No". E5 adds them to the 117, with count 0.
+
+| Check | Dogs | Result |
+| --- | --- | --- |
+| E5a. Crude, all dogs with an owner answer and a coded flag | 133 (55 yes, 46 without NLP) | OR 3.26 (1.54 to 8.18), Fisher p = 0.0023; table 44/11/43/35 |
+| E5b. Neuter strata only | 128 | MH OR 3.17 (1.51 to 8.11), p = 0.0037 (exact 0.0034) |
+| E5c. E5b with sex, neuter, age and trauma all known | 120 (all 16 zero-f0 dogs kept) | Crude 3.17 (1.47 to 8.29), Fisher p = 0.0038; neuter strata 3.32 (1.49 to 8.54), p = 0.0026 |
+| E5d. Owner report against making any f0 whine | 133 | 54 of 55 yes-dogs against 63 of 78 no-dogs; OR 12.9, Fisher p = 0.0014 |
+| E5e. Count 0 as its own stratum, plus the frozen quintiles | 133 | MH OR 1.02 (0.35 to 3.20), p = 0.61 (exact 0.612, the primary's value) |
+| E5f. E5e × neuter | 128 | MH OR 0.84 (0.26 to 2.58), p = 0.72 (exact 0.724, the value of check 3) |
+
+The published OR is 3.24 (p = 0.005, two-sided Wald, from the SRP + neutered model). The paper does not state
+the model's N. Still, the coding and the close match strongly suggest that the published estimate includes these
+16 dogs. If so, much of the published link rests on dogs that made no f0 whine and so could not show NLP. That is
+the plan's count rival at its extreme. A count-0 stratum has no NLP, so it carries no information: E5e and E5f
+give exactly the frozen within-strata estimates and exact p values (the bootstrap and permutation draws differ
+only because the extra stratum shifts the random stream). The frozen verdict above covers the 117 dogs only; E5 is
+labelled exploratory.
 
 ### Self-check
 
@@ -260,29 +291,40 @@ denominator 0.923 + 0.409 + 0.818 + 0.663, ratio 1.017 (the 28 to 54 stratum has
 carries no information; the top stratum got the 0.5 correction). Unit tests on synthetic data check tied
 strata, the estimator and its correction, the exact against the permutation p, a count-only link that
 vanishes within strata, the eligibility order and the decision rule. This is a self-check by the same agent,
-not an independent replay.
+not an independent replay. The independent check came later; see
+[Changes after independent check](#changes-after-independent-check-2026-12-23).
 
 ## Conclusion
 
-In this table, the owner-report link to NLP occurrence is weaker than published. Without the paper's model,
-it does not reach p ≤ 0.05 (crude OR 2.05, p = 0.077; neuter-adjusted 1.92, p = 0.10). So the frozen verdict is
-"not reproduced here", and the falsifier for the paper's reading was not formally tested. Descriptively,
-nearly all of the crude difference sits between whine-count levels: within count quintiles the OR is 1.02,
-and the per-whine NLP ratio shows no difference among dogs with 10 or more whines. Dogs reported as having
-problems whined more in the lab (median 25 against 15 f0 whines, p = 0.038). Within strata, the interval
-(0.34 to 3.13) is too wide to rule out an odds ratio near the published 3.2. This says nothing about what a
-whine means or what a dog feels.
+Among the 117 dogs with at least one f0 whine, the owner-report link to NLP occurrence does not reach p ≤ 0.05
+without a model (crude OR 2.05, p = 0.077; neuter strata 1.92, p = 0.10). So the frozen verdict is "not reproduced
+here" for that sample, and the falsifier for the paper's reading was not formally tested. This is not a failed
+reproduction of the paper. Exploratory, after the independent check: with the 16 dogs that whined but made no f0
+whine, and so could not show NLP, a plain 2×2 gives 3.26 (p = 0.0023, 133 dogs), and neuter strata give 3.17
+(p = 0.0034, 128 dogs). That is close to the published 3.24, so the published estimate likely includes those dogs.
+
+Descriptively, nearly all of the link sits between whine-count levels. Dogs reported as having problems more
+often made any f0 whine (54 of 55 against 63 of 78) and made more of them (median 25 against 15, p = 0.038).
+Within count strata, with count 0 as its own stratum or not, the OR is 1.02, and the per-whine NLP ratio shows no
+difference among dogs with 10 or more whines. This strengthens the count reading, but does not establish it: the
+within-strata interval (0.34 to 3.13) is too wide to rule out an odds ratio near the published 3.2. This says
+nothing about what a whine means or what a dog feels.
 
 ## Evidence strength
 
 Weak. One published table, reanalysed; not a replication on new dogs. 117 dogs, of which only 30 lack NLP,
-mostly in the lowest count stratum. The frozen verdict rests on a crude p near the 0.05 threshold (0.077).
+mostly in the lowest count stratum. The frozen verdict rests on a crude p near the 0.05 threshold (0.077). The
+match to the published 3.24 (E5) is exploratory, found after seeing the results, and the paper does not state its
+model N. Independently checked: a separate agent's own script, written from the plan text, matched every primary
+number, and both scripts gave the committed bytes.
 
 ## Limits
 
 - The frozen baseline is unadjusted. The paper's 3.24 comes from a fitted logistic model after backward
-  selection. Fitting that model was not allowed in this run. The gap between 3.24 and the non-model analogues
-  here (1.92 to 1.99) is unexplained: model form, sample or coding could differ.
+  selection. Fitting that model was not allowed in this run. The gap between 3.24 and the non-model analogues on
+  dogs with f0 whines (1.92 to 1.99) is mostly a sample difference: with the 16 dogs without f0 whines, the
+  non-model analogues give 3.17 to 3.32 (E5). Model form could still differ, and the paper's N is not stated.
+- E5 is exploratory. It was chosen after the results were seen and it adds dogs outside the frozen eligibility.
 - Quintiles hold count only roughly. The lowest stratum spans 1 to 4 whines, where NLP rises fast with count.
   Deciles gave a similar answer (1.10).
 - The owner's answer is a report, collected with the visit. The dogs were not assigned to anything.
@@ -292,11 +334,13 @@ mostly in the lowest count stratum. The frozen verdict rests on a crude p near t
 
 ## One next discriminating test
 
-Refit the published Table S4 model (NLP occurrence ~ SRP + neutered) on this table, then add log(number of f0
-whines), with a runner allowed to fit models; this can share #60's scoring run. If the table gives SRP ≈ 1.17
-and the count term drops it below half, the count explanation holds for the paper's own model. If the table
-does not give about 1.17, the published table and the published model differ, and that gap is the next
-audit.
+Refit the published Table S4 model (NLP occurrence ~ SRP + neutered) on the 128 dogs with an owner answer, a
+coded flag and known neuter status, including the 16 without f0 whines. Then set those 16 apart: add an
+indicator for "no f0 whine" and log(1 + number of f0 whines). This needs a runner allowed to fit models and can
+share #60's scoring run. If the first fit gives SRP ≈ 1.17, the published sample is identified. If the count terms
+then drop SRP below half of that, the published link is a whine-count effect, carried largely by dogs that could
+not show NLP. If SRP stays near 1.17 with the count terms, the link survives the count. If the first fit does not
+give about 1.17, the published table and model differ, and auditing that gap comes next.
 
 ## Reproduction
 
@@ -312,7 +356,48 @@ uv pip install --python /tmp/t60v/bin/python -r experiments/t60_nlp_whine_count_
 /tmp/t60v/bin/python -m unittest tests.test_t60_nlp_whine_count
 ```
 
-The two outputs should match the SHA-256 values above. Each run takes a few seconds.
+The two outputs should match the SHA-256 values above (`51744c39…5035dc` and `91de72b0…afdb0`). Each run takes a
+few seconds.
+
+## Changes after independent check (2026-12-23)
+
+A separate checker agent replayed head `b54a5da` in a fresh worktree with its own venv
+([comment](https://github.com/lazarevtill/pets2human/pull/91#issuecomment-7980773713)). Both scripts gave the
+committed bytes and all tests passed. Before reading the code or results, it wrote its own script from the frozen
+plan text; that matched every primary number (117 dogs, OR 2.047, Fisher p 0.0769, the quintile edges, MH OR 1.017,
+exact p 0.612). It found the order of commits, the code and the applied verdict as frozen. Its decision was "fix
+needed": the numbers are right, one interpretation claim was wrong. The frozen plan, the frozen code, the scores
+and the verdict are unchanged. No reserved group was used for tuning, and nothing was re-scored. The earlier wording
+is in Git history.
+
+1. **Major: the published OR is recovered without a model.** The table codes NLP occurrence for all whining dogs.
+   16 dogs with an owner answer made only g0 whines, so their flag is 0 by construction; 15 were reported "No".
+   With them, a plain 2×2 gives 3.26 (p = 0.0023, 133 dogs), and neuter strata give 3.17 (p = 0.0034, 128 dogs).
+   - Added as labelled exploratory check E5 ([above](#exploratory-added-after-the-independent-check)), with two
+     more rows: the report against making any f0 whine, and count 0 as its own stratum.
+   - Withdrawn: "No non-model route here recovers the published OR 3.24 (p = 0.005)" (results, PR body, LOG row)
+     and "The gap between 3.24 and the non-model analogues here (1.92 to 1.99) is unexplained" (Limits).
+   - Scoped: "the owner-report link to NLP occurrence is weaker than published" and "not reproduced here" (status
+     line, Conclusion, PR title, LOG and DISCOVERY_REVIEWS rows) read as a failed reproduction of the paper. Each
+     place now says the frozen verdict covers only the 117 dogs with at least one f0 whine, and gives the 133-dog
+     result as exploratory.
+   - Next test revised: refit first on the 128 to 133 dog sample, then set apart the dogs with no f0 whine.
+2. **Minor: E4's label.** It was called "the paper's likely model sample", but it leaves out the 16 dogs without f0
+   whines. The label now says so, and E5c gives the complete-demographics version with them (120 dogs, 3.32).
+3. **Minor: the status line.** It said "inconclusive: the published link was not reproduced here", but the frozen
+   table lists "Not reproduced here" and "Inconclusive" as separate verdicts. It now uses the frozen label alone.
+4. **Records that said the check was pending.** The header, Self-check, Evidence strength, Handoffs, LOG row,
+   DISCOVERY_REVIEWS row and PR body now cite this check.
+
+Code changed after the check: `experiments/t60_nlp_whine_count_explore.py` gained the E5 block (`wider`), which
+reuses the tested functions and checks that count is 0 exactly for the dogs without f0 whines. A new unit test
+checks that a stratum in which no dog has NLP leaves the MH OR and the exact p unchanged. The frozen script was not
+changed.
+
+**Rerun for this revision.** The frozen script gave `51744c39…5035dc` again, byte-identical to the committed
+output. The exploratory script gave `91de72b0…afdb0` twice, and its E1 to E4 blocks equal the earlier output.
+`python -m unittest tests.test_t60_nlp_whine_count`: 7 tests OK. `python -m unittest discover -s tests` in the
+shared venv: 495 tests OK, 1 skipped.
 
 ## Handoffs and track record
 
@@ -320,13 +405,16 @@ The two outputs should match the SHA-256 values above. Each run takes a few seco
   [#60](https://github.com/lazarevtill/pets2human/pull/60). Plan commit `fa22b70`, code commit `cbcb540`,
   [PR #91](https://github.com/lazarevtill/pets2human/pull/91).
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill was track owner,
-  data steward, analyst and first self-checker. The roles overlap in one agent. The independent checker is a
-  separate agent that replays the PR afterwards.
+  data steward, analyst and first self-checker. The roles overlap in one agent. The independent checker was a
+  separate agent; it replayed head `b54a5da`.
 - Output from each role and unresolved responsibility: steward, licence re-read on 2026-12-23, input
   digests and source row S333; analyst, the frozen run, the secondary checks and the labelled exploratory
-  checks; self-check, as above. Unresolved: the published model refit, which needs a runner allowed to fit
-  models.
-- Independent replay or self-check: self-check only so far. No fresh-data replication.
+  checks; self-check, as above; E5 after the independent check. Unresolved: the published model refit on the
+  128-dog sample, with the dogs without f0 whines set apart, which needs a runner allowed to fit models.
+- Independent replay or self-check: independent check by a separate agent of head `b54a5da`
+  ([comment](https://github.com/lazarevtill/pets2human/pull/91#issuecomment-7980773713)). Its own script from the
+  plan text matched every primary number. Decision: fix needed, for wording and one exploratory row; addressed in
+  [Changes after independent check](#changes-after-independent-check-2026-12-23). No fresh-data replication.
 - Links to contribution log, source-use row and proposed discovery impact: [LOG.md](../../LOG.md),
   [SOURCES.md](../../SOURCES.md) (S333, use-log row for PR #91) and
   [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md). No README discovery changed: the README does not
