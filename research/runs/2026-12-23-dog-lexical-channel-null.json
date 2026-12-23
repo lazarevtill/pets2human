@@ -1,0 +1,710 @@
+{
+ "test": "T-86",
+ "revision": "5ed2fb99fa8caf3f88bea519fec8435aeff22537",
+ "inputs_sha256": {
+  "words/word_occurrences.csv.gz": "40f5b7b1b32dbfa1a591ac9db3eb906aedd7ee92fae8bfaa05f9df2e5a1b2d4a",
+  "activity/train_activity.jsonlines": "167368250a4851a01524eeafca529ec8c5274c3dc11f904e656817334d84748a",
+  "words/train_audio.dat": "722db9d9f0a3d23c6340e222b43c22eebf869561bc98937e9e72693ce0ba3ec2"
+ },
+ "seed": 20261223,
+ "python": "3.13.13",
+ "numpy": "2.4.6",
+ "counts": {
+  "sentences": 33778,
+  "clips_kept": 91977,
+  "clips_dropped_end_le_start": 0,
+  "word_occurrence_rows": 651930,
+  "occurrences_joined": 646215,
+  "occurrences_without_activity_row": 5715,
+  "distinct_words_joined": 7266,
+  "sentences_with_words": 31054,
+  "train_audio_lines": 31294,
+  "train_audio_in_activity": 31054,
+  "train_audio_with_words": 31054
+ },
+ "class_labels": {
+  "10": "Playing with human",
+  "7": "No dog",
+  "9": "Sniffing",
+  "11": "Playing with a toy",
+  "4": "Eating",
+  "6": "Running",
+  "3": "Laying down",
+  "1": "Walking",
+  "0": "Standing",
+  "2": "Sitting",
+  "8": "Taking a shower",
+  "15": "begging for food",
+  "14": "Swimming",
+  "5": "Sleeping"
+ },
+ "parse": {
+  "sentences_by_kind": {
+   "channel": 15288,
+   "audioset": 4028,
+   "account": 14462
+  },
+  "groups_by_kind": {
+   "channel": 529,
+   "audioset": 3213,
+   "account": 56
+  },
+  "video_field_agrees": {
+   "channel": "15288/15288",
+   "audioset": "4028/4028",
+   "account": "0/14462"
+  }
+ },
+ "primary": {
+  "groups_s": 269,
+  "groups_e": 316,
+  "strata_e": 316,
+  "occurrences_s": 223364,
+  "occurrences_e": 340832,
+  "sentences_s": 11153,
+  "sentences_e": 18597,
+  "eligible_words": 221,
+  "noisy_words": 123,
+  "evaluable_pairs": 35,
+  "m_s": 0.1472,
+  "m_pooled_e": 0.0125,
+  "m_within_e": 0.0021,
+  "r": 0.1706,
+  "bootstrap": {
+   "m_within": [
+    -0.0088,
+    0.0104
+   ],
+   "m_pooled": [
+    -0.004,
+    0.0212
+   ],
+   "r": null,
+   "draws_with_m_pooled_le_0": 158
+  },
+  "verdict_rule_applied": "contradicted within scope"
+ },
+ "primary_words": [
+  {
+   "word": "7-42-22",
+   "activity": "No dog",
+   "direction": "activity after word",
+   "cs_s": 0.2369,
+   "occurrences_s": 147,
+   "groups_s": 31,
+   "pairs_e": 300,
+   "groups_e_with_pairs": 39,
+   "pooled_cs_e": 0.0216,
+   "within_cs_e": 0.0064
+  },
+  {
+   "word": "90-57-92",
+   "activity": "Sitting",
+   "direction": "activity after word",
+   "cs_s": 0.2287,
+   "occurrences_s": 119,
+   "groups_s": 19,
+   "pairs_e": 76,
+   "groups_e_with_pairs": 17,
+   "pooled_cs_e": 0.0032,
+   "within_cs_e": -0.0094
+  },
+  {
+   "word": "59-124-11",
+   "activity": "Walking",
+   "direction": "activity before word",
+   "cs_s": 0.2089,
+   "occurrences_s": 45,
+   "groups_s": 13,
+   "pairs_e": 546,
+   "groups_e_with_pairs": 17,
+   "pooled_cs_e": 0.0048,
+   "within_cs_e": -0.0193
+  },
+  {
+   "word": "41-67",
+   "activity": "begging for food",
+   "direction": "activity before word",
+   "cs_s": 0.2033,
+   "occurrences_s": 110,
+   "groups_s": 22,
+   "pairs_e": 125,
+   "groups_e_with_pairs": 24,
+   "pooled_cs_e": -0.0006,
+   "within_cs_e": -0.0003
+  },
+  {
+   "word": "11-94",
+   "activity": "begging for food",
+   "direction": "activity after word",
+   "cs_s": 0.1947,
+   "occurrences_s": 57,
+   "groups_s": 11,
+   "pairs_e": 40,
+   "groups_e_with_pairs": 5,
+   "pooled_cs_e": -0.0006,
+   "within_cs_e": -0.0001
+  },
+  {
+   "word": "96-19-96",
+   "activity": "Standing",
+   "direction": "activity before word",
+   "cs_s": 0.183,
+   "occurrences_s": 35,
+   "groups_s": 7,
+   "pairs_e": 15,
+   "groups_e_with_pairs": 6,
+   "pooled_cs_e": -0.0847,
+   "within_cs_e": -0.0217
+  },
+  {
+   "word": "113-59-83-9-48",
+   "activity": "No dog",
+   "direction": "activity before word",
+   "cs_s": 0.1752,
+   "occurrences_s": 88,
+   "groups_s": 14,
+   "pairs_e": 92,
+   "groups_e_with_pairs": 27,
+   "pooled_cs_e": 0.0522,
+   "within_cs_e": 0.0132
+  },
+  {
+   "word": "19-96",
+   "activity": "Laying down",
+   "direction": "activity after word",
+   "cs_s": 0.1723,
+   "occurrences_s": 49,
+   "groups_s": 9,
+   "pairs_e": 22,
+   "groups_e_with_pairs": 8,
+   "pooled_cs_e": -0.0701,
+   "within_cs_e": -0.0313
+  },
+  {
+   "word": "36",
+   "activity": "begging for food",
+   "direction": "activity before word",
+   "cs_s": 0.1716,
+   "occurrences_s": 269,
+   "groups_s": 36,
+   "pairs_e": 470,
+   "groups_e_with_pairs": 64,
+   "pooled_cs_e": -0.0006,
+   "within_cs_e": -0.0013
+  },
+  {
+   "word": "113-59-83-48",
+   "activity": "No dog",
+   "direction": "activity after word",
+   "cs_s": 0.1684,
+   "occurrences_s": 54,
+   "groups_s": 16,
+   "pairs_e": 125,
+   "groups_e_with_pairs": 21,
+   "pooled_cs_e": 0.0269,
+   "within_cs_e": -0.0215
+  },
+  {
+   "word": "92-36",
+   "activity": "Sitting",
+   "direction": "activity before word",
+   "cs_s": 0.1656,
+   "occurrences_s": 269,
+   "groups_s": 39,
+   "pairs_e": 328,
+   "groups_e_with_pairs": 59,
+   "pooled_cs_e": 0.0197,
+   "within_cs_e": -0.0096
+  },
+  {
+   "word": "128",
+   "activity": "begging for food",
+   "direction": "activity after word",
+   "cs_s": 0.1541,
+   "occurrences_s": 222,
+   "groups_s": 37,
+   "pairs_e": 222,
+   "groups_e_with_pairs": 46,
+   "pooled_cs_e": -0.0006,
+   "within_cs_e": -0.0008
+  },
+  {
+   "word": "12-36",
+   "activity": "Sitting",
+   "direction": "activity after word",
+   "cs_s": 0.1503,
+   "occurrences_s": 164,
+   "groups_s": 34,
+   "pairs_e": 255,
+   "groups_e_with_pairs": 38,
+   "pooled_cs_e": 0.0119,
+   "within_cs_e": -0.0195
+  },
+  {
+   "word": "74-70",
+   "activity": "No dog",
+   "direction": "activity after word",
+   "cs_s": 0.1481,
+   "occurrences_s": 34,
+   "groups_s": 18,
+   "pairs_e": 50,
+   "groups_e_with_pairs": 16,
+   "pooled_cs_e": 0.0349,
+   "within_cs_e": 0.0305
+  },
+  {
+   "word": "131-4-131",
+   "activity": "Laying down",
+   "direction": "activity after word",
+   "cs_s": 0.1471,
+   "occurrences_s": 218,
+   "groups_s": 32,
+   "pairs_e": 620,
+   "groups_e_with_pairs": 47,
+   "pooled_cs_e": -0.0175,
+   "within_cs_e": -0.018
+  },
+  {
+   "word": "67",
+   "activity": "begging for food",
+   "direction": "activity after word",
+   "cs_s": 0.1392,
+   "occurrences_s": 223,
+   "groups_s": 45,
+   "pairs_e": 610,
+   "groups_e_with_pairs": 64,
+   "pooled_cs_e": -0.0006,
+   "within_cs_e": -0.0002
+  },
+  {
+   "word": "124-11",
+   "activity": "Walking",
+   "direction": "activity before word",
+   "cs_s": 0.1369,
+   "occurrences_s": 56,
+   "groups_s": 16,
+   "pairs_e": 279,
+   "groups_e_with_pairs": 22,
+   "pooled_cs_e": 0.0295,
+   "within_cs_e": 0.0092
+  },
+  {
+   "word": "61-70",
+   "activity": "begging for food",
+   "direction": "activity after word",
+   "cs_s": 0.1361,
+   "occurrences_s": 462,
+   "groups_s": 53,
+   "pairs_e": 548,
+   "groups_e_with_pairs": 66,
+   "pooled_cs_e": 0.0013,
+   "within_cs_e": 0.0013
+  },
+  {
+   "word": "57",
+   "activity": "begging for food",
+   "direction": "activity before word",
+   "cs_s": 0.1327,
+   "occurrences_s": 980,
+   "groups_s": 85,
+   "pairs_e": 1881,
+   "groups_e_with_pairs": 119,
+   "pooled_cs_e": 0.0021,
+   "within_cs_e": 0.0018
+  },
+  {
+   "word": "116-46-3",
+   "activity": "No dog",
+   "direction": "activity after word",
+   "cs_s": 0.1319,
+   "occurrences_s": 113,
+   "groups_s": 35,
+   "pairs_e": 519,
+   "groups_e_with_pairs": 44,
+   "pooled_cs_e": 0.0006,
+   "within_cs_e": 0.0225
+  },
+  {
+   "word": "17-77",
+   "activity": "Standing",
+   "direction": "activity before word",
+   "cs_s": 0.1268,
+   "occurrences_s": 210,
+   "groups_s": 36,
+   "pairs_e": 424,
+   "groups_e_with_pairs": 50,
+   "pooled_cs_e": -0.0122,
+   "within_cs_e": 0.0303
+  },
+  {
+   "word": "5-70",
+   "activity": "Sitting",
+   "direction": "activity before word",
+   "cs_s": 0.126,
+   "occurrences_s": 126,
+   "groups_s": 32,
+   "pairs_e": 133,
+   "groups_e_with_pairs": 37,
+   "pooled_cs_e": 0.0231,
+   "within_cs_e": 0.0247
+  },
+  {
+   "word": "113-4-59",
+   "activity": "begging for food",
+   "direction": "activity before word",
+   "cs_s": 0.1236,
+   "occurrences_s": 104,
+   "groups_s": 33,
+   "pairs_e": 214,
+   "groups_e_with_pairs": 44,
+   "pooled_cs_e": -0.0006,
+   "within_cs_e": -0.0003
+  },
+  {
+   "word": "11-88",
+   "activity": "Standing",
+   "direction": "activity before word",
+   "cs_s": 0.1235,
+   "occurrences_s": 68,
+   "groups_s": 23,
+   "pairs_e": 119,
+   "groups_e_with_pairs": 33,
+   "pooled_cs_e": 0.0167,
+   "within_cs_e": 0.005
+  },
+  {
+   "word": "57-92",
+   "activity": "begging for food",
+   "direction": "activity after word",
+   "cs_s": 0.1228,
+   "occurrences_s": 288,
+   "groups_s": 54,
+   "pairs_e": 455,
+   "groups_e_with_pairs": 59,
+   "pooled_cs_e": -0.0006,
+   "within_cs_e": -0.0005
+  },
+  {
+   "word": "3-51-22",
+   "activity": "Laying down",
+   "direction": "activity after word",
+   "cs_s": 0.1216,
+   "occurrences_s": 55,
+   "groups_s": 21,
+   "pairs_e": 207,
+   "groups_e_with_pairs": 36,
+   "pooled_cs_e": -0.0064,
+   "within_cs_e": -0.0093
+  },
+  {
+   "word": "95-127",
+   "activity": "Playing with human",
+   "direction": "activity after word",
+   "cs_s": 0.1206,
+   "occurrences_s": 107,
+   "groups_s": 40,
+   "pairs_e": 276,
+   "groups_e_with_pairs": 45,
+   "pooled_cs_e": 0.0003,
+   "within_cs_e": -0.007
+  },
+  {
+   "word": "46-3",
+   "activity": "Laying down",
+   "direction": "activity before word",
+   "cs_s": 0.1146,
+   "occurrences_s": 249,
+   "groups_s": 58,
+   "pairs_e": 850,
+   "groups_e_with_pairs": 70,
+   "pooled_cs_e": 0.0723,
+   "within_cs_e": 0.0417
+  },
+  {
+   "word": "4-59-43",
+   "activity": "No dog",
+   "direction": "activity before word",
+   "cs_s": 0.1139,
+   "occurrences_s": 57,
+   "groups_s": 23,
+   "pairs_e": 123,
+   "groups_e_with_pairs": 41,
+   "pooled_cs_e": -0.0703,
+   "within_cs_e": -0.0608
+  },
+  {
+   "word": "84-4-84",
+   "activity": "Laying down",
+   "direction": "activity after word",
+   "cs_s": 0.1136,
+   "occurrences_s": 108,
+   "groups_s": 32,
+   "pairs_e": 255,
+   "groups_e_with_pairs": 37,
+   "pooled_cs_e": 0.0115,
+   "within_cs_e": -0.0309
+  },
+  {
+   "word": "61-123",
+   "activity": "begging for food",
+   "direction": "activity before word",
+   "cs_s": 0.1133,
+   "occurrences_s": 184,
+   "groups_s": 45,
+   "pairs_e": 315,
+   "groups_e_with_pairs": 46,
+   "pooled_cs_e": 0.0026,
+   "within_cs_e": 0.0028
+  },
+  {
+   "word": "74-130-11",
+   "activity": "Standing",
+   "direction": "activity before word",
+   "cs_s": 0.112,
+   "occurrences_s": 38,
+   "groups_s": 10,
+   "pairs_e": 225,
+   "groups_e_with_pairs": 11,
+   "pooled_cs_e": 0.2042,
+   "within_cs_e": 0.0879
+  },
+  {
+   "word": "18-135",
+   "activity": "Running",
+   "direction": "activity before word",
+   "cs_s": 0.1117,
+   "occurrences_s": 44,
+   "groups_s": 21,
+   "pairs_e": 150,
+   "groups_e_with_pairs": 22,
+   "pooled_cs_e": -0.0098,
+   "within_cs_e": -0.0011
+  },
+  {
+   "word": "91-131",
+   "activity": "Standing",
+   "direction": "activity before word",
+   "cs_s": 0.1113,
+   "occurrences_s": 66,
+   "groups_s": 25,
+   "pairs_e": 496,
+   "groups_e_with_pairs": 27,
+   "pooled_cs_e": 0.1127,
+   "within_cs_e": 0.0383
+  },
+  {
+   "word": "81-4-81",
+   "activity": "Sitting",
+   "direction": "activity after word",
+   "cs_s": 0.1113,
+   "occurrences_s": 230,
+   "groups_s": 39,
+   "pairs_e": 369,
+   "groups_e_with_pairs": 41,
+   "pooled_cs_e": 0.0621,
+   "within_cs_e": 0.0224
+  }
+ ],
+ "permutation": {
+  "permutations": 1000,
+  "null_mean": 0.0002,
+  "null_95": [
+   -0.0092,
+   0.0098
+  ],
+  "p_one_sided": 0.3497
+ },
+ "controls": {
+  "C1_comparator_words": {
+   "draws": 1000,
+   "mean_m_within_e": -0.0,
+   "range_95": [
+    -0.0077,
+    0.0077
+   ],
+   "share_of_draws_at_or_above_primary": 0.292
+  },
+  "C2_video_base_rates": {
+   "groups_s": 269,
+   "groups_e": 316,
+   "strata_e": 6564,
+   "occurrences_s": 223364,
+   "occurrences_e": 340832,
+   "sentences_s": 11153,
+   "sentences_e": 18597,
+   "eligible_words": 221,
+   "noisy_words": 123,
+   "evaluable_pairs": 35,
+   "m_s": 0.1472,
+   "m_pooled_e": 0.0125,
+   "m_within_e": 0.0007,
+   "r": 0.0536,
+   "bootstrap": {
+    "m_within": [
+     -0.0065,
+     0.0038
+    ],
+    "m_pooled": [
+     -0.004,
+     0.0212
+    ],
+    "r": null,
+    "draws_with_m_pooled_le_0": 158
+   },
+   "verdict_rule_applied": "contradicted within scope",
+   "selected_words_shared_with_primary": 35
+  },
+  "C3_audioset_singletons": {
+   "groups_s": 1929,
+   "groups_e": 1869,
+   "strata_e": 1869,
+   "occurrences_s": 264369,
+   "occurrences_e": 381846,
+   "sentences_s": 13240,
+   "sentences_e": 20538,
+   "eligible_words": 226,
+   "noisy_words": 123,
+   "evaluable_pairs": 35,
+   "m_s": 0.1371,
+   "m_pooled_e": 0.0126,
+   "m_within_e": -0.0026,
+   "r": -0.2038,
+   "bootstrap": {
+    "m_within": [
+     -0.0099,
+     0.0078
+    ],
+    "m_pooled": [
+     0.0022,
+     0.0244
+    ],
+    "r": null,
+    "draws_with_m_pooled_le_0": 14
+   },
+   "verdict_rule_applied": "contradicted within scope",
+   "selected_words_shared_with_primary": 31
+  },
+  "C4_no_dog_removed": {
+   "groups_s": 269,
+   "groups_e": 316,
+   "strata_e": 316,
+   "occurrences_s": 223364,
+   "occurrences_e": 340832,
+   "sentences_s": 11153,
+   "sentences_e": 18597,
+   "eligible_words": 221,
+   "noisy_words": 123,
+   "evaluable_pairs": 35,
+   "m_s": 0.1688,
+   "m_pooled_e": 0.0071,
+   "m_within_e": 0.0051,
+   "r": 0.7174,
+   "bootstrap": {
+    "m_within": [
+     -0.0088,
+     0.0175
+    ],
+    "m_pooled": [
+     -0.0168,
+     0.0256
+    ],
+    "r": null,
+    "draws_with_m_pooled_le_0": 598
+   },
+   "verdict_rule_applied": "contradicted within scope",
+   "selected_words_shared_with_primary": 30
+  },
+  "C5_halves_swapped": {
+   "groups_s": 316,
+   "groups_e": 269,
+   "strata_e": 269,
+   "occurrences_s": 340832,
+   "occurrences_e": 223364,
+   "sentences_s": 18597,
+   "sentences_e": 11153,
+   "eligible_words": 229,
+   "noisy_words": 123,
+   "evaluable_pairs": 35,
+   "m_s": 0.1316,
+   "m_pooled_e": 0.0222,
+   "m_within_e": 0.0008,
+   "r": 0.0368,
+   "bootstrap": {
+    "m_within": [
+     -0.0157,
+     0.0308
+    ],
+    "m_pooled": [
+     -0.0048,
+     0.0583
+    ],
+    "r": null,
+    "draws_with_m_pooled_le_0": 105
+   },
+   "verdict_rule_applied": "inconclusive",
+   "selected_words_shared_with_primary": 8
+  },
+  "C6_sentence_positions": {
+   "groups_s": 269,
+   "groups_e": 316,
+   "strata_e": 316,
+   "occurrences_s": 223364,
+   "occurrences_e": 340832,
+   "sentences_s": 11153,
+   "sentences_e": 18597,
+   "eligible_words": 221,
+   "noisy_words": 123,
+   "evaluable_pairs": 35,
+   "m_s": 0.1513,
+   "m_pooled_e": 0.0202,
+   "m_within_e": 0.008,
+   "r": 0.3963,
+   "bootstrap": {
+    "m_within": [
+     -0.0114,
+     0.0403
+    ],
+    "m_pooled": [
+     0.0009,
+     0.0528
+    ],
+    "r": null,
+    "draws_with_m_pooled_le_0": 40
+   },
+   "verdict_rule_applied": "inconclusive",
+   "selected_words_shared_with_primary": 23
+  },
+  "C7_leave_word_out": {
+   "groups_s": 269,
+   "groups_e": 316,
+   "strata_e": 316,
+   "occurrences_s": 223364,
+   "occurrences_e": 340832,
+   "sentences_s": 11153,
+   "sentences_e": 18597,
+   "eligible_words": 221,
+   "noisy_words": 123,
+   "evaluable_pairs": 35,
+   "m_s": 0.1472,
+   "m_pooled_e": 0.0125,
+   "m_within_e": 0.0022,
+   "r": 0.1718,
+   "bootstrap": {
+    "m_within": [
+     -0.0089,
+     0.0104
+    ],
+    "m_pooled": [
+     -0.004,
+     0.0212
+    ],
+    "r": null,
+    "draws_with_m_pooled_le_0": 158
+   },
+   "verdict_rule_applied": "contradicted within scope",
+   "selected_words_shared_with_primary": 35
+  }
+ },
+ "seconds": 260.8
+}

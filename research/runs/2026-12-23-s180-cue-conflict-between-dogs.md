@@ -282,8 +282,8 @@ answers, 507 pairs, 56 dogs, 269 listeners; 1,332 conflict answers in 343 pairs)
 **Verdict: inconclusive.** The interval's upper end, 0.503, is above 0.5, so "pitch outweighs dF"
 is not met. The lower end, 0.322, is far below 0.5, so "dF outweighs pitch" is not met, and the
 interval is wider than 0.45 to 0.55. The result sits on the boundary: the upper end misses the bar
-by 0.003, and the second route's seed gave 0.5026. The verdict follows the frozen seed. It does not
-depend on the seed: over 30 other seeds the upper end stayed above 0.5 (corrected after the
+by 0.003, and the second route's seed gave 0.5026. The verdict follows the frozen seed. Over 30 other seeds
+the upper end stayed above 0.5 (corrected after the
 independent check; see [Changes](#changes-after-independent-check-2026-12-23)).
 
 What this shows. When dF and pitch disagree between two dogs' growls, listeners chose the lower-dF
@@ -292,8 +292,8 @@ as units, that is far below 0.5. With dog pairs as units and dogs crossed, the i
 as wide as with listeners only, and just reaches 0.5. Resampling dogs is what widens it. The pair
 shares vary only a little more than answer noise allows (SD 0.357 against 0.320), because most
 pairs have few answers (median 3). No single dog carries the mean (leave-one-out 0.402 to 0.425).
-Playback order and the heavier dog's other cues do not move P (0.419 and 0.415). Nothing points
-toward dF outweighing pitch: the best case allowed by the interval is a tie.
+Balancing playback order or weight direction separately barely moves P (0.419 and 0.415).
+The upper limit of 0.5033 allows a slight preference for lower dF as well as a tie.
 
 Forecast check: P (0.414) fell inside the forecast 0.36 to 0.45. The outcome, inconclusive, was the
 second most likely one in the forecast (about 25%); "pitch outweighs dF" (about 70%) was missed by
@@ -303,16 +303,19 @@ second most likely one in the forecast (about 25%); "pitch outweighs dF" (about 
 
 1. **Positive controls: both passed.** (a) Heavier dog, pair-equal: 0.599 (0.534 to 0.666), 3,311
    answers, 495 pairs. (b) Lower-dF growl, pair-equal: 0.568 (0.502 to 0.635), 3,400 answers, 507
-   pairs. The pooled answer shares reproduce #99 (0.597) and #101 (0.574). So the dF, pitch and
-   weight coding recover the published directions. Control (b) passes only narrowly: its lower end
+   pairs. Across all 3,400 answers the share choosing the study-designated larger dog
+   reproduces #99 (0.597, including 89 tied weights). The pooled lower-dF share reproduces
+   #101 (0.574). The controls recover the published directions. Control (b) passes only narrowly: its lower end
    is 0.5017 here and 0.5008 in the self-check. Over 30 other seeds it was at or below 0.5 in 6
    (checker). So under the plan's rule about one seed in five would have graded it weak. "Passed"
    stands, because the frozen seed governs. The pair estimator only just detects an effect of the
    published dF size. (Corrected after the independent check. The text said "and the pair estimator
    can detect an effect of that size".)
 2. **Answer level.** Conflict share 0.412 (0.386 to 0.439). Over all `b` answers: lower pitch 0.643
-   (published 0.660), lower dF 0.574 (0.572), longer 0.542 (0.572), heavier dog 0.600 (0.599). The
-   identity holds: (0.6432 − 0.5744) × 3,400 = 234 = 1,332 × (1 − 2 × 0.4122).
+   (published 0.660), lower dF 0.574 (0.572), longer 0.542 (0.572). Among the 3,311 answers
+   with unequal recorded weights, 0.600 chose the heavier dog. The conflict-count identity
+   holds before rounding. The difference in total lower-pitch and lower-dF choices is
+   2,187 − 1,953 = 234 = 1,332 − 2 × 549.
 3. **Leave-one-dog-out:** 0.402 to 0.425.
 4. **Playback balance:** 0.419 (0.329 to 0.504). Lower-dF growl played first 0.389 (285 pairs),
    second 0.449 (269 pairs). The second-played growl is again favoured, as in #99 and #101.
@@ -363,8 +366,8 @@ the same data by the same agent, not an independent check and not a replication.
   into thirds by the pair mean of ln(relative dF gap / relative pitch gap), with its bootstrap.
   Pitch gap much larger (mean −2.00): 0.292 (0.163 to 0.442), 115 pairs. Similar gaps (mean −0.01):
   0.438 (0.301 to 0.568), 114 pairs. dF gap much larger (mean +1.67): 0.513 (0.363 to 0.659), 114
-  pairs. So pitch wins clearly only when its gap is the larger one. Where the dF gap is the larger
-  one, the share is about half, not above. Not Holm-corrected; it does not change the verdict.
+  pairs. Only the first third has an interval wholly below 0.5. The intervals overlap,
+  and the split does not isolate the effect of either cue. Not Holm-corrected; it does not change the verdict.
 - **Cue-balanced pitch and weight shares, by arithmetic on the four planned cell values.** The
   lower-pitch share averaged over the four cells is 0.590; the heavier-dog share is 0.546. No
   interval was computed. Against the cue-balanced lower-dF share of 0.505, this suggests pitch
@@ -376,18 +379,20 @@ In the released S180 two-dog answers, when the lower-dF growl had the higher pit
 picked it as the "larger dog" in 0.412 of answers, close to what the published marginals imply.
 With the 343 dog pairs as units and dogs and listeners crossed, the share is 0.414 (0.322 to
 0.503). Under the frozen rule this is inconclusive, by 0.003. The estimate points toward pitch, but
-that is not shown with dogs crossed. dF outweighing pitch is not supported anywhere in the interval.
+the planned interval crosses 0.5 and allows a small preference for lower dF. Changing the
+weighting changes the conclusion at that threshold (see [Limits](#limits)).
 Planned secondaries do not show a dF effect once pitch and weight are balanced (0.505, 0.444 to
 0.573, which still includes 0.568), nor a heavier-dog advantage when the heavier dog's growl has
 the higher pitch (0.457). None survives Holm. Together with #101 (0.405 within dog), listeners in
-this study were not shown to follow the honest size cue against pitch, within or between dogs.
+this study showed no clear preference for lower dF when it conflicted with lower pitch.
+The recorded growls cannot isolate the effect of either cue.
 Nothing here is about a dog's real size, intent or meaning; the outcome is a human size judgement.
 
 **Evidence strength:** moderate for the counting point. Dog crossing makes the interval 3.2 times as
 wide as listener resampling alone, both positive controls passed at the frozen seed, and a second
 route and an independent check give the same point values. The grade is at its lower edge: control
 (b) passed only narrowly and would have been graded weak at about one seed in five. Weak for the
-direction of the primary: inconclusive, on the boundary, with little power. Weak for the
+direction of the primary given its sensitivity to weighting. Weak for the
 secondaries: none survives Holm.
 
 ## Limits
@@ -395,7 +400,9 @@ secondaries: none survives Holm.
 - One study and one released subset: 3,400 of the paper's 3,724 control answers. The missing
   answers are not identified.
 - Natural growls: pitch, dF, length and other cues co-vary between dogs. The cells are
-  stratifications, not manipulations. s5 balances pitch and weight, not length.
+  observational strata. The model argument in the frozen plan for s5 requires equal and
+  opposite pitch and weight terms across matched cells. Averaging the four observed shares
+  balances cue directions only. Gap sizes, length, dogs and listeners can differ across cells.
 - Pair shares rest on few answers (median 3, 69 pairs with one). Pair-equal weighting, frozen in the
   plan, gives these pairs the same weight as pairs with 21 answers. This widens the interval. The
   verdict comes from this weighting: weighting answers instead, with dogs and listeners crossed,
@@ -404,11 +411,12 @@ secondaries: none survives Holm.
   bootstrap it ranged from 0.5007 to 0.5054 (SD 0.0013) and was never below 0.5; 100,000 draws give
   0.5028 (checker). So the inconclusive verdict is stable across seeds. Read it as "points toward
   pitch; not shown with dogs crossed", not as "no difference".
-- Low power. Control (b), the overall lower-dF share of the published size (0.568), only just
+- Limited precision. Control (b), the overall lower-dF share of the published size (0.568), only just
   clears 0.5 with this pair-equal, dog-crossed estimator (lower end 0.5017; at or below 0.5 in 6 of
-  30 other seeds). An effect of that size in the 343 conflict pairs would barely be detected.
+  30 other seeds). This is not a power calculation for the 343 conflict pairs.
 - Bootstrap p-values are approximate. The s4 covariate uses relative gaps, changed from the task
-  text before scoring.
+  text before scoring. Its pair means are fixed when listeners are resampled, so its interval
+  does not propagate variation in which growl pairs contribute to those means.
 - The 56 dogs are not a random sample of dogs. The 16 strangers of 2016 were not used as a unit.
 - The outcome is the final click (`chosen_side`); `first_chosen_side` was not used.
 - The ratio thirds and the cue-balanced pitch and weight shares are post hoc.

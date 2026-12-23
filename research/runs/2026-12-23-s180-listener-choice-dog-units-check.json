@@ -1,0 +1,48 @@
+{
+ "self_check": {
+  "route": "iterparse reader, outcome from g_ch, pandas groupby, brute-force sign enumeration, second bootstrap code with seed 20261224",
+  "answers": 2787,
+  "dogs": 23,
+  "listeners": 274,
+  "P": 0.5273,
+  "P_by_stratum": {
+   "woman first": 0.5716,
+   "man first": 0.483
+  },
+  "answer_level_share": 0.5292,
+  "p_sign_flip_brute_force": 0.4044177532196045,
+  "ci_two_way_other_seed": [
+   0.4647,
+   0.591
+  ],
+  "heavier_dog_share": 0.5974,
+  "heavier_dog_answers": 3400
+ },
+ "exploratory": {
+  "per_dog_share_sd": 0.155,
+  "per_dog_binomial_sd": 0.0435,
+  "dogs_needed_for_lower_bound_above_half_at_observed_P": {
+   "50%": 124,
+   "80%": 253
+  },
+  "recording_order_split": {
+   "woman_first_minus_man_first": 0.0886,
+   "p_exact_over_splits": 0.1757,
+   "splits": 1352078
+  },
+  "dogs_above_half": {
+   "woman first": 10,
+   "man first": 7,
+   "of": {
+    "woman first": 12,
+    "man first": 11
+   }
+  },
+  "sign_test_two_sided_p": 0.0347,
+  "median_dog_share": {
+   "all": 0.5522,
+   "woman first": 0.5733,
+   "man first": 0.5282
+  }
+ }
+}
