@@ -1,11 +1,11 @@
 # Run: do dogs call more while they are looking at a person?
 
-- Status: **contradicted under the frozen rule, narrowly: no rise of 1.5 times or more, within scope. Retrospective, and not
-  robust to the detector setting.** Detected calls filled 1.0 percentage point more of the watching time than of the other
-  time (−2.1 to +4.4), in 35 videos. With a stricter threshold, or barks alone, the same table says inconclusive. A separate
-  agent rebuilt it from the plan and got the same difference and verdict. The videos were first fetched and scored after a rights hold that had not been read. This result
-  uses only videos with a public Creative Commons licence
-  ([Amendment 2](#amendment-2-2026-12-23-after-the-first-score-before-the-recomputation)). Plan frozen in `9a6cd22` before any sound was fetched.
+- Status: **on hold for source review; no claim is made.** What can be read now is a
+  [retrospective subset](#bounded-reading-videos-without-a-no-derivatives-licence-2026-12-23): 17 videos with a detected call, none under a
+  "no derivatives" licence. There, detected calls filled 2.3 percentage points *less* of the watching time (−5.0 to +0.3).
+  The [35-video result](#results-on-the-71-licensed-videos-retrospective-2026-12-23), +1.0 points (−2.1 to +4.4), "contradicted" under the frozen rule, is kept as
+  history: 18 of its videos carry a "no derivatives" licence, and whether that allows this use is open. All videos were first fetched and scored after a rights
+  hold that had not been read. Plan frozen in `9a6cd22` before any sound was fetched
 - Species and scope: dogs in user-uploaded home videos that show exactly one dog. Observable events only: a detected dog
   call, and a spell that annotators marked as "dog watch person". Nothing here says why a dog calls or what it wants.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.6) wrote this plan.
@@ -376,6 +376,31 @@ over uploaders instead of videos gives D = +0.010 (−0.020 to +0.040), the same
 uploader owned everything in a video, and it does not cover the privacy of the people filmed. The first fetch also copied the 29
 videos that were later excluded, and nothing here undoes that.
 
+## Bounded reading: videos without a "no derivatives" licence (2026-12-23)
+
+After reading the rights note, the maintainer asked that unsettled sources stay out of any endorsed claim. This section says what is left. Nothing was
+fetched, scored or fitted for it. It is row 8 of the [secondary table](#secondary-and-controls).
+
+| Licence of the video (2.0) | Eligible videos |
+| --- | ---: |
+| CC BY | 8 |
+| CC BY-SA | 2 |
+| CC BY-NC | 9 |
+| CC BY-NC-SA | 16 |
+| **Total without "no derivatives"** | **35** |
+
+| Measure | Videos with a call | Difference | 95% interval | p |
+| --- | ---: | ---: | ---: | ---: |
+| Share of time with a detected call, watching minus not watching | 17 | −0.023 | −0.050 to +0.003 | 0.39 |
+
+- **What it says:** in these 17 videos the interval lies below the line for a rise of 1.5 times (+0.044). No drop is shown either, because the
+  interval includes 0.
+- **What it is not:** a planned result. The subset was added after the first score of all 100 videos was known. 17 videos is just above the plan's
+  stop limit of 15. All limits below apply.
+- **Still open for this subset too.** (1) The licences are those stated on 2026-12-23, not when the videos were collected. (2) The archive copies were not
+  compared with Flickr's files. (3) The 0.05 call threshold was set on 450 FSD50K clips, of which 66 are BY-NC and 25 Sampling+. Without the
+  Sampling+ clips the threshold would be the same; without the BY-NC clips it was not worked out.
+
 ## What is left
 
 **Strongest rival explanation: a real rise diluted by the measures.** Two things push D toward 0.
@@ -394,7 +419,7 @@ Other limits:
 - One annotated dog per video, chosen by uploaders and by the VidOR team. A dog out of view may have called.
 - The simulated power assumed the same ratio in every video.
 
-**Conclusion.** In 35 home videos with one dog and a person in view, the frozen rule narrowly excludes a rate of detected calls 1.5 times
+**Conclusion, historical, on hold with the sources of the 35 videos.** In 35 home videos with one dog and a person in view, the frozen rule narrowly excludes a rate of detected calls 1.5 times
 as high during annotated watching as outside it, at the planned threshold only. Annotated watching is therefore not shown to be a usable sign, on its
 own, of which calls are directed at a person. That does not show that dogs never direct calls at people.
 
