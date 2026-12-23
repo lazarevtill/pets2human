@@ -2,7 +2,7 @@
 
 - Status: **contradicted within scope for the 35 most frequent words; moderate**
   ([results](#results-2026-12-23)). On all 21 split draws, the within-channel link on held-out
-  channels had an upper bound under the frozen 0.02 bar (median 0.0040, largest upper bound
+  channels had an upper bound under the frozen 0.02 bar (median estimate 0.0040, largest upper bound
   0.0096). A small link of about 0.004 is above the shuffle null on most draws, no larger than
   for the next most frequent words, and mostly gone with video base rates. The secondary arm, the
   paper's Table 7 words, passes the bar (median 0.0225), but those words were picked on every
@@ -30,7 +30,7 @@
   (was `f8d097786dfa84b398747d9a5d27bfbd17e9f9cb0bab00d915849767f599395c` before X4 was added;
   X1 to X3 are unchanged). Aggregates only
 - Track: **T-86** ([PR #86](https://github.com/lazarevtill/pets2human/pull/86), plan `b61c453` on
-  branch `loop-dog-lexical-channel-null`, not merged). This is #86's stated next test. Parent claim:
+  branch `loop-dog-lexical-channel-null`, open at planning). This is #86's stated next test. Parent claim:
   Wang, Li, Zhang, Wu and Zhu (2024), [Phonetic and Lexical Discovery of Canine Vocalization](https://aclanthology.org/2024.findings-emnlp.816),
   Findings of EMNLP 2024
 
@@ -90,8 +90,7 @@ The script checks the three data digests and stops on a mismatch.
 **Licence basis.** The card states [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Use:
 local, non-commercial research analysis with credit. The paper is CC BY 4.0. The authors' code
 ([UTA-ACL2/canineLexical](https://github.com/UTA-ACL2/canineLexical), MIT, commit
-`65f3c75745679f68673baf88fe510c0b8fcdea7e`) is read, not run. This is source S310 on #86's
-branch, not yet merged. If S310 is still unmerged at PR time, a ledger row goes under this test's
+`65f3c75745679f68673baf88fe510c0b8fcdea7e`) is read, not run. At planning, #86 had proposed S310 for this source. If S310 is still unmerged at PR time, a ledger row goes under this test's
 reserved ID S366 with a note for the maintainer. **Open gap** (as in #86): the sentences come from
 YouTube and AudioSet videos, and no permission from the video owners is documented (T-19: "not
 met"). Metadata-only use under the card licence, following S52 and S84. No channel, account,
@@ -381,7 +380,7 @@ unchanged. Output: [exploratory JSON](2026-12-23-t86-frequent-words-heldout-expl
 ### Self-check
 
 The harness reproduced #86's published values for #86's set on all 21 salts, to the fourth
-decimal, from code that shares no lines with #86's. This checks the parsing, split hash,
+decimal, with a separate implementation based on #86's plan and code. This checks the parsing, split hash,
 Algorithm 1, CS measures and bootstrap against an implementation that a separate checker replayed.
 A same-agent rerun of the scored command gave identical JSON apart from `seconds` (418.2 against
 386.6), and a rerun of the exploratory script gave a byte-identical file. This is a
@@ -398,8 +397,7 @@ null on most draws. It is no larger than for less frequent words, and most of it
 videos of one channel. It holds on every split draw, unlike #86's result.
 
 This is not a pure transfer failure. On the selection half, the same pairs have a within-channel
-CS of about 0.015, also under the bar (X4, exploratory). So frequent single phones carry at most a
-small within-channel link anywhere in this release. On held-out channels it falls further, to
+CS of about 0.015, also under the bar (X4, exploratory). These in-sample estimates describe the tested pairs and splits. On held-out channels it falls further, to
 about 0.004. The frozen rule tests a 0.02 link on held-out channels; it cannot tell "the link does
 not carry to new channels" from "there is no within-channel link of 0.02 to carry".
 
@@ -414,20 +412,20 @@ labels**, as a test of "a within-channel link of 0.02 or more on held-out channe
 and word list, harness checked against #86 before scoring, one scoring run, all 21 draws with the
 same verdict, R1, R2 and X3 agree, and an independent check reproduced the scored and exploratory
 outputs. The margin to the bar is wide on held-out channels (largest upper bound 0.0096), but
-the bar is out of reach in-sample too (X4), so the margin is **weak evidence of a transfer
+the in-sample median is below the bar too (X4), so the margin is **weak evidence of a transfer
 failure as such**. **Not interpretable for T7** as a held-out test, by design.
 
 Limits:
 
-- Activity labels are TSN predictions with top-1 accuracy 0.61, so label noise shrinks any link.
+- Activity labels are TSN predictions with top-1 accuracy 0.61, and prediction errors may distort the observed association.
   This tests the published pipeline's outputs, not dogs' behaviour.
 - Words are model units. All 35 in the primary are single phone clusters, so this is a test of
   frequent phones, not of the multi-phone "words" the paper highlights.
 - The 21 draws reuse one release. They are not 21 independent samples, and they share #86's
   salts. The effective number of E groups is 13.5 to 32.3.
 - The 0.02 bar was set by this track. A link of about 0.004 is not excluded and is likely present.
-- The 0.02 bar is out of reach even in-sample: the same pairs score about 0.015 on the selection
-  half (X4, exploratory). The verdict therefore says these units have no 0.02 link on held-out
+- The same pairs score about 0.015 on the selection half (X4, exploratory).
+  Four of 21 in-sample intervals include 0.02. The verdict therefore says these units have no 0.02 link on held-out
   channels, not that a larger in-sample link failed to transfer.
 - Video base rates (R2) also remove real links if a whole video shows one activity, so R2 is
   conservative.
@@ -455,7 +453,7 @@ plan, the word sets, the scored harness, the scored JSON and the verdict are unc
 1. **B2 share was misquoted.** This record said the share of comparator draws at or above W35 had
    a median of 0.82. The JSON gives 0.89; 0.822 is the 10th of 21 sorted values. Corrected in the
    B2 bullet. The conclusion does not change.
-2. **The bar is out of reach in-sample (major).** The check scored the S-picked W35 pairs
+2. **In-sample estimates also fall below the bar (major).** The check scored the S-picked W35 pairs
    within-channel on S itself and got a median of 0.0148 (0.0132 to 0.0195), with the upper bound
    under 0.02 on 16 of 21 draws. So "contradicted" cannot tell non-transfer from no 0.02 link at
    all, and the PR title, "a wide margin" and the LOG and DISCOVERY rows read as a pure transfer
@@ -480,14 +478,13 @@ file, plus X4. `python -m unittest discover -s tests` passes (501 tests, 1 skipp
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: T-86; parent #86 (plan
-  `b61c453`, not merged). Plan commit `af47645`; harness `c6ed952`;
+  `b61c453`, open at planning). Plan commit `af47645`; harness `c6ed952`;
   [PR #100](https://github.com/lazarevtill/pets2human/pull/100)
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill as track
   owner, data steward, analyst and first self-check, in sequence (role overlap). A separately
   started checker agent replayed this PR at `a33b443` ([independent check](https://github.com/lazarevtill/pets2human/pull/100#issuecomment-7986851778))
 - Output from each role and unresolved responsibility: steward: pinned files and digests, the
-  licence basis, the open video-owner gap, and ledger row S366 (a duplicate of S310 on #86's
-  branch, for the maintainer to merge). Analyst: harness, tests, scored and exploratory JSON.
+  licence basis, the open video-owner gap, and shared source S310 (provisional ID S366 in this plan). Analyst: harness, tests, scored and exploratory JSON.
   The paper text was extracted with pypdf 6.1.1 in a private venv outside Git; the PDF and the
   authors' code were read from scratch copies, removed after the run
 - Independent replay or self-check: same-agent self-check above, then the
@@ -498,5 +495,4 @@ file, plus X4. `python -m unittest discover -s tests` passes (501 tests, 1 skipp
   replication
 - Links to contribution log, source-use row and proposed discovery impact: [LOG.md](../../LOG.md),
   [SOURCES.md use log](../../SOURCES.md#use-log), [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md).
-  Proposed impact: qualifies #86's proposed README row; no README change here, because that row
-  is on #86's unmerged branch
+  Discovery impact: qualifies #86's README row. The source ledger retains S310 for both uses.

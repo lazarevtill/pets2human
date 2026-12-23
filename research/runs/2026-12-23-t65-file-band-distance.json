@@ -1,0 +1,137 @@
+{
+ "dogs": 32,
+ "clips": 1920,
+ "candidates": 2880,
+ "candidate_bytes": 143965020,
+ "candidate_list_sha256": "911d8d301b8c08e68b72dd12d83c8eef3038dd0238d16b84747b5a8e9060f0a0",
+ "dropped_among_candidates": {
+  "too_short": 100,
+  "repeated_pcm": 4,
+  "unreadable": 3
+ },
+ "features": 40,
+ "verdict": "identity transfers across distant parts of a channel",
+ "primary": {
+  "acc_N": 0.8755,
+  "acc_N_ci95": [
+   0.8178,
+   0.9204
+  ],
+  "acc_F": 0.8617,
+  "acc_F_ci95": [
+   0.8137,
+   0.9015
+  ],
+  "ratio": 0.9632,
+  "ratio_ci95": [
+   0.8642,
+   1.0922
+  ]
+ },
+ "control_1_within_dog_distance": {
+  "mean_log_dF_over_dN": 0.1131,
+  "ci95": [
+   0.0261,
+   0.195
+  ],
+  "dogs_with_dF_above_dN": 23
+ },
+ "control_2_duration_only": {
+  "acc_N": 0.5786,
+  "acc_N_ci95": [
+   0.522,
+   0.6359
+  ],
+  "acc_F": 0.6119,
+  "acc_F_ci95": [
+   0.5497,
+   0.6737
+  ],
+  "ratio": 1.4227,
+  "ratio_ci95": [
+   0.9891,
+   2.77
+  ]
+ },
+ "control_3_band_centroids": {
+  "acc_N": 0.9698,
+  "acc_N_ci95": [
+   0.9059,
+   1.0
+  ],
+  "acc_F": 0.9919,
+  "acc_F_ci95": [
+   0.9709,
+   1.0
+  ],
+  "ratio": 1.0472,
+  "ratio_ci95": [
+   0.9627,
+   1.2113
+  ]
+ },
+ "control_4_label_shuffle_null": {
+  "acc_N": {
+   "null_mean": 0.4999,
+   "null_range95": [
+    0.4202,
+    0.5751
+   ],
+   "p": 0.001
+  },
+  "acc_F": {
+   "null_mean": 0.4987,
+   "null_range95": [
+    0.4186,
+    0.5755
+   ],
+   "p": 0.001
+  }
+ },
+ "item_5_all_41_features": {
+  "acc_N": 0.8813,
+  "acc_N_ci95": [
+   0.8247,
+   0.9243
+  ],
+  "acc_F": 0.8677,
+  "acc_F_ci95": [
+   0.8219,
+   0.9053
+  ],
+  "ratio": 0.9642,
+  "ratio_ci95": [
+   0.8688,
+   1.0895
+  ]
+ },
+ "item_6_release_files_between_band_median_ranks": {
+  "R_to_N": {
+   "min": 56.5,
+   "median": 119.5,
+   "max": 1244.0
+  },
+  "R_to_F": {
+   "min": 475.0,
+   "median": 1063.0,
+   "max": 10956.5
+  }
+ },
+ "item_7_per_dog_mean_swap_accuracy": {
+  "near": {
+   "min": 0.589,
+   "median": 0.8849,
+   "max": 0.971
+  },
+  "far": {
+   "min": 0.7279,
+   "median": 0.8725,
+   "max": 0.9726
+  },
+  "dogs_lower_in_far": 22
+ },
+ "runtime": {
+  "python": "3.13.13",
+  "numpy": "2.4.6"
+ }
+}

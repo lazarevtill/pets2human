@@ -1,7 +1,12 @@
 """Invented counts only; no network and no canineLexical data."""
 import unittest
 
-import numpy as np
+try:
+    import numpy as np
+except ModuleNotFoundError as exc:
+    if exc.name != "numpy":
+        raise
+    raise unittest.SkipTest("requires numpy for the canineLexical study") from exc
 
 from experiments import lexical_frequent_words_heldout as t
 
