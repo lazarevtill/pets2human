@@ -4,15 +4,17 @@
   read, harness committed in `dced49d`, then scored once with no change. Dog-level share of choosing
   the lower-dF growl 0.481 (0.442 to 0.519), sign-flip p = 0.30. The answer-level share, 0.483 (0.471
   to 0.495), reproduces the paper's reversal. Both positive controls passed. Self-checked by a second
-  route with identical numbers. Reanalysis of one study, not a new sample. An independent check is
-  pending.
+  route: the same point values, intervals within 0.0017 (another seed). Reanalysis of one study, not
+  a new sample. [Independently checked](https://github.com/lazarevtill/pets2human/pull/101#issuecomment-7988045027) at `afec5e0`: pass, every number
+  replayed. Wording, limits, one exploratory table and a test guard were added after that check; see
+  [Changes after independent check](#changes-after-independent-check-2026-12-23).
 - Species and scope: dog growls, judged by human listeners. One published online listening study
   (S180), reanalyzed. No sound is played, fetched or published. The outcome is a human size
   judgement of a growl. It says nothing about the dog's real size, intent or deception, and no
   meaning is translated.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code
-  (Opus 5.5) acts as track owner, data steward, analyst and first self-checker, in sequence. An
-  independent checker agent replays the PR afterwards.
+  (Opus 5.5) acts as track owner, data steward, analyst and first self-checker, in sequence. A
+  separate checker agent replayed the PR at `afec5e0` ([pass](https://github.com/lazarevtill/pets2human/pull/101#issuecomment-7988045027)).
 - Repository commit, runtime version, date, command: branch `loop-s180-formant-choice-within-dog`
   from `9c9343b`; Python 3.13.13, numpy 2.4.6, scipy 1.17.1, the merged standard-library workbook
   reader in `experiments/growl_sex_label_audit.py`; the self-check also uses pandas 3.1.2;
@@ -259,11 +261,13 @@ run of each gave byte-identical JSON:
 | Output | SHA-256 |
 | --- | --- |
 | [`2026-12-23-s180-formant-choice-within-dog.json`](2026-12-23-s180-formant-choice-within-dog.json) (planned analysis) | `6caf948145cddcf46e65f10f9ace176aec407f8b24e889f5672f1a033ce46dff` |
-| [`2026-12-23-s180-formant-choice-within-dog-check.json`](2026-12-23-s180-formant-choice-within-dog-check.json) (self-check and one exploratory check) | `f92e1d14e826c172d006754f0ea27c74ebf66055c3bceda3ed8be46cda939700` |
+| [`2026-12-23-s180-formant-choice-within-dog-check.json`](2026-12-23-s180-formant-choice-within-dog-check.json) (self-check and two exploratory checks) | `b462630ef1f93b60048fa5401a9c39032d9a4ca853cc5d1adbeec3a2d2be756e` (was `f92e1d14e826c172d006754f0ea27c74ebf66055c3bceda3ed8be46cda939700` at `afec5e0`, before the pitch-by-length cells were added) |
 
 Both files hold aggregates only: counts, shares, intervals, p-values and the sorted per-dog shares
 without any dog key. The full suite (`python -m unittest discover -s tests`) passed: 496 tests, 1
-skipped. The new test module passed under `PYTHONHASHSEED` 0, 1, 2, 3 and 7.
+skipped at `afec5e0`; 497 tests, 1 skipped after the changes below. The new test module passed under
+`PYTHONHASHSEED` 0, 1, 2, 3 and 7. With a bare Python 3.13.13 (no numpy, scipy or pandas), discovery
+skips the module and the full suite passes (465 tests, 263 skipped).
 
 ## Results (2026-12-23)
 
@@ -326,14 +330,16 @@ fell inside 0.45 to 0.49. The outcome, inconclusive, was the forecast's most lik
 | (f1) Lower-dF growl chosen, 23 man-and-woman dogs | 2,787 | 23 | 0.454 | 0.389 to 0.517 | 0.16 | 0.78 |
 | (f2) Lower-dF growl chosen, 33 same-sex dogs | 4,015 | 33 | 0.500 | 0.455 to 0.546 | 0.995 | 1.0 |
 
-- **Pitch is a within-dog size cue at dog level.** Listeners chose the lower-pitch growl of the same
+- **Listeners chose the lower-pitch growl as larger, at dog level.** Listeners chose the lower-pitch growl of the same
   dog in 0.552 (0.514 to 0.589), Holm p = 0.025. That is smaller than the published answer-level
   0.585 (Table S7), but it holds with dogs as units. Length (0.533) does not reach that bar.
-- **The cue split points to pitch.** When the lower-dF growl had the higher pitch, listeners chose it
+- **The cue split points to pitch, and length lines up with it.** When the lower-dF growl had the higher pitch, listeners chose it
   in 0.405 (0.345 to 0.467), Holm p = 0.022. When both cues pointed to the same growl, they chose it in
   0.530 (0.480 to 0.579), which is not below 0.5. So the planned reading is: the answer-level dF
   reversal is not shown once pitch agrees with dF. It fits listeners following pitch in pairs where
-  pitch and dF disagree.
+  pitch and dF disagree. An exploratory split added after the independent check (below) shows that
+  length also lines up against dF, so "pitch and length" describes the split better than pitch
+  alone.
 - **No dose relation.** Dogs with larger dF gaps did not lean further either way (rho 0.025, p =
   0.85). By thirds of dogs (mean gaps 21, 88 and 341 Hz), the shares were 0.459, 0.490 and 0.496.
   A dF-driven reversal would be expected to grow with the gap; it does not.
@@ -353,8 +359,8 @@ from the authors' `f_pref`, `p_pref` and `correct` columns instead of the side m
 pandas, resamples listener and dog indices in a separate bootstrap loop, and uses seed 20261224. It
 gives P = 0.4813, per-dog SD 0.1341, 23 dogs above and 31 below 0.5, answer share 0.4825, sign-flip
 p = 0.302, heavier-dog 0.5974, between-dog lower-dF 0.5744, and the same values for (a), (c1), (c2),
-(f1) and (f2). Its intervals differ from the planned ones by at most 0.0017, as expected from another
-seed and resampler. This is a replay on the same data by the same agent, not an independent check
+(f1) and (f2). The point values are identical. Its intervals differ from the planned ones by at most
+0.0017, as expected from another seed and resampler. This is a replay on the same data by the same agent, not an independent check
 and not a replication.
 
 ### Exploratory (decided after scoring)
@@ -364,6 +370,22 @@ and not a replication.
   those dogs, the lower-dF growl was chosen 0.140 more often when it also had the lower pitch. So a
   small reversal beyond pitch is neither shown nor excluded. This was chosen after seeing the data
   and does not change the verdict. It is in the self-check JSON.
+- **Pitch-by-length cells.** Added on 2026-12-23 after the independent check, which found this split
+  in its own code. Lower-dF share by the pitch and length of the lower-dF growl, dog-level P with the
+  self-check's two-way bootstrap (seed 20261224) and sign-flip p, not Holm-corrected:
+
+  | The lower-dF growl is | Answers | Dogs | P | 95% interval | p |
+  | --- | --- | --- | --- | --- | --- |
+  | lower-pitch and longer | 1,924 | 32 | 0.565 | 0.502 to 0.628 | 0.022 |
+  | lower-pitch and shorter | 1,888 | 35 | 0.516 | 0.447 to 0.584 | 0.62 |
+  | higher-pitch and longer | 1,020 | 23 | 0.437 | 0.338 to 0.537 | 0.19 |
+  | higher-pitch and shorter | 1,970 | 31 | 0.398 | 0.326 to 0.469 | 0.005 |
+
+  The share follows pitch first (about +0.12) and length second (about +0.04). The lower-dF growl is
+  the shorter one in 3,858 of 6,802 answers, so length, like pitch, lines up against dF in these
+  natural growls. A separate dF effect would move all four cells the same way. The cells lie on both
+  sides of 0.5, so such an effect is neither shown nor excluded. The checker's numbers match.
+  Decided after scoring; it does not change the verdict.
 
 ## Conclusion
 
@@ -372,13 +394,15 @@ in 0.483 of answers, close to the paper's 0.470 reversal. With the 56 dogs as un
 0.481, and the 95% interval (0.442 to 0.519) includes 0.5. So neither the size-cue direction nor the
 paper's reversal is shown to hold beyond these dogs' growl pairs. Within the same dog, the lower-pitch
 growl was chosen as larger at dog level (0.552, Holm p = 0.025), and the lower-dF growl was chosen
-less only when it had the higher pitch. For the paper's "deception" reading this means: the third
+less only when it had the higher pitch. Exploratory: it was chosen least when it was also the shorter
+growl, so pitch and length, not pitch alone, line up against dF. For the paper's "deception" reading this means: the third
 link, that within-dog dF changes move listeners' size judgements, is not shown in either direction
 with dogs as units. Nothing here is about a dog's real size, intent or meaning; the outcome is a
 human size judgement.
 
 **Evidence strength:** moderate for the counting point. Dog-level uncertainty is 3.2 times the
-listener-level one, both positive controls passed, and a second route gives the same numbers. Weak
+listener-level one, both positive controls passed, a second route gives the same point values, and
+an independent check replayed every number. Weak
 about the effect itself: inconclusive. Moderate for the pitch secondary as a description of these
 listeners and dogs (Holm-corrected, planned); it is not a replication.
 
@@ -387,7 +411,8 @@ listeners and dogs (Holm-corrected, planned); it is not a replication.
 - One study and one released subset: 6,802 of 7,442 published test answers. The missing listeners
   are not identified.
 - Natural growls: pitch, length and dF co-vary within dog. The cue split (c1, c2) is a
-  stratification, not a manipulation. Only resynthesized growls with pitch fixed can separate them.
+  stratification, not a manipulation. Only resynthesized growls with pitch and length fixed can
+  separate them.
 - The 56 dogs are not a random sample of dogs. The 16 strangers of 2016 were not used as a unit.
 - The sign-flip test assumes each dog's share is symmetric around 0.5 under the null. The bootstrap
   does not need that and agrees.
@@ -395,17 +420,47 @@ listeners and dogs (Holm-corrected, planned); it is not a replication.
 - The dose test changed from within-dog tertiles to a between-dog rank correlation before scoring,
   because only 2 dogs had answers in both extreme tertiles. Between dogs, the gap is confounded with
   whatever else makes a dog's two tests differ.
-- The pitch-balanced share is post hoc.
+- The pitch-balanced share and the pitch-by-length cells are post hoc.
+- The narrow-band arm of "contradicted" (whole interval inside 0.466 to 0.534) was close to out of
+  reach: with the observed per-dog SD of 0.134 over 56 dogs, the interval is about 0.077 wide, wider
+  than the 0.068 band. The reverse arm and "supported" were reachable, so the test could still fail.
 
 ## One next discriminating test
 
-Score listener choices on growls of the same dog in which only formant spacing differs and pitch and
-length are fixed (resynthesized pairs), with dogs as units and
+Reanalyse existing, already published listener answers on growls of the same dog in which only
+formant spacing differs and pitch and length are fixed (resynthesized pairs), with dogs as units and
 the same estimator. If listeners then pick the lower-dF version above 0.5 at dog level, the S180
-answer-level reversal is a pitch confound of natural growls. If they do not, within-dog dF is not a
-size cue for these listeners. Missing input: a released, licensed table of such listener answers with
-dog codes. No such table is in the source ledger. Collecting one would be new human listening, not an
-animal intervention, and is outside this loop.
+answer-level reversal is a pitch and length confound of natural growls. If they do not, within-dog dF
+is not a size cue for these listeners. Missing input: a released table of such listener answers with
+dog codes, under terms that permit this reuse. No such table is in the source ledger. This is an
+existing-data requirement only: no new stimuli, playback, listening test or animal intervention. If
+no such table exists, the test stays blocked.
+
+## Changes after independent check (2026-12-23)
+
+The plan, the harness and every planned number are unchanged. The primary JSON reran byte-identical
+(`6caf9481…6dff`). Inputs: the [maintainer check](https://github.com/lazarevtill/pets2human/pull/101#issuecomment-7987951134) and the
+[independent check](https://github.com/lazarevtill/pets2human/pull/101#issuecomment-7988045027) of `afec5e0`, which passed and listed four optional
+points.
+
+- Maintainer, blocking: the test module imported numpy and the scipy-dependent harness
+  unconditionally, so collection failed on a bare Python. It now skips with "needs numpy and scipy",
+  as in #99, and the new pandas test skips without pandas. Rerun with and without the dependencies
+  (see [Reproduction](#reproduction)).
+- Maintainer: the next test is now stated as an existing-data requirement only, with no new stimuli,
+  playback or listening test.
+- Checker 1: the heading "Pitch is a within-dog size cue at dog level" now reads "Listeners chose the
+  lower-pitch growl as larger, at dog level". The text under it is unchanged.
+- Checker 2: the status line said the self-check gave "identical numbers". It now says the point
+  values are identical and the intervals differ by up to 0.0017.
+- Checker 3: Limits now say the narrow-band arm of "contradicted" was close to out of reach.
+- Checker 4: the self-check script gained an exploratory pitch-by-length split
+  (`cue_cells`, with a synthetic test), reported under Exploratory. Its numbers match the checker's.
+  The cue-split text and the conclusion now say "pitch and length". The check JSON only gained this
+  key; its digest changed from `f92e1d14…9700` to `b462630e…756e`.
+- Records that said the independent check was pending now cite it: this record, the LOG.md and
+  DISCOVERY_REVIEWS.md rows, and the PR body. The SOURCES.md row is unchanged: the input subset is
+  the same (`cl_1` and `cl_2` are acoustic columns it already names).
 
 ## Handoffs and track record
 
@@ -416,14 +471,16 @@ animal intervention, and is outside this loop.
   [#52](https://github.com/lazarevtill/pets2human/pull/52). Plan commit `2bd1030`, harness `dced49d`.
   [PR #101](https://github.com/lazarevtill/pets2human/pull/101).
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill as owner,
-  steward, analyst and first self-checker, in sequence. The roles overlap: one agent did all four. An
-  independent checker agent replays later.
+  steward, analyst and first self-checker, in sequence. The roles overlap: one agent did all four. A
+  separate checker agent replayed `afec5e0` and passed it.
 - Output from each role and unresolved responsibility: steward, source terms, design facts and the
   `acoust` and side-mapping audits above; analyst, the planned run and its JSON; self-checker, the
-  second route and its JSON. Open: the independent replay, and the missing 640 test answers (only the
-  authors can supply them).
+  second route and its JSON; independent checker, the [check comment](https://github.com/lazarevtill/pets2human/pull/101#issuecomment-7988045027).
+  Open: the missing 640 test answers (only the authors can supply them).
 - Independent replay or self-check; separate fresh-data replication if any: self-check by a second
-  route on the same data, identical numbers. Independent replay pending. No fresh-data replication.
+  route on the same data, identical point values. [Independent replay](https://github.com/lazarevtill/pets2human/pull/101#issuecomment-7988045027) at
+  `afec5e0`: pass, both JSON files byte-identical, 56 dogs and every planned number reproduced with
+  its own code. No fresh-data replication.
 - Links: [LOG.md](../../LOG.md) row for PR #101, [SOURCES.md](../../SOURCES.md#use-log) use-log row
   for PR #101, [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md) row for PR #101: no discovery
   changed.

@@ -3,9 +3,24 @@
 import json
 import unittest
 
-import numpy as np
+try:
+    import numpy as np
+    import scipy  # noqa: F401
+except ModuleNotFoundError as exc:
+    if exc.name not in {"numpy", "scipy"}:
+        raise
+    raise unittest.SkipTest("needs numpy and scipy") from exc
 
 from experiments import s180_formant_choice as f
+
+try:
+    import pandas as pd
+
+    from experiments import s180_formant_choice_check as chk
+except ModuleNotFoundError as exc:
+    if exc.name != "pandas":
+        raise
+    pd = None
 
 HEAD = ["ID", "start_side", "sound1", "sound2", "chosen_side", "name1", "trial1", "s_gender1", "name2", "trial2",
         "s_gender2", "test", "blt", "correct", "t_ch", "p_pref", "f_pref", "cl_1", "pitchm_1", "dF_1", "cl_2",
@@ -116,6 +131,19 @@ class Synthetic(unittest.TestCase):
         self.assertAlmostEqual(rho, 1.0)
         self.assertLess(p, 0.01)
 
+    @unittest.skipIf(pd is None, "needs pandas")
+    def test_check_pitch_and_length_cells(self):
+        # One dog per cell, two answers each; y = 1 means the lower-dF growl was chosen. In dog d the
+        # lower-dF growl is growl 2, so the cell must be read from growl 2's pitch and length.
+        t = pd.DataFrame({"ID": [1, 2] * 4, "name1": ["a", "a", "b", "b", "c", "c", "d", "d"],
+                          "dF_1": [900.0] * 6 + [1000.0] * 2, "dF_2": [1000.0] * 6 + [900.0] * 2,
+                          "pitchm_1": [200.0] * 4 + [300.0] * 2 + [200.0] * 2, "pitchm_2": [250.0] * 8,
+                          "cl_1": [2.0, 2.0, 1.0, 1.0, 2.0, 2.0, 2.0, 2.0],
+                          "cl_2": [1.0, 1.0, 2.0, 2.0, 1.0, 1.0, 1.0, 1.0]})
+        out = chk.cue_cells(t, pd.Series([1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]), draws=20)
+        got = {k: (v["value"], v["dogs"], v["answers"]) for k, v in out.items()}
+        self.assertEqual(got, {"lower_pitch_longer": (1.0, 1, 2), "lower_pitch_shorter": (0.5, 1, 2),
+                               "higher_pitch_longer": (0.0, 1, 2), "higher_pitch_shorter": (0.5, 1, 2)})
 
 if __name__ == "__main__":
     unittest.main()

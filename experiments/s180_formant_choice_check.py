@@ -1,4 +1,4 @@
-"""Self-check of s180_formant_choice.py by a second route, plus one exploratory check (T-99).
+"""Self-check of s180_formant_choice.py by a second route, plus two exploratory checks (T-99).
 
     python -I experiments/s180_formant_choice_check.py 265_2024_3452_MOESM1_ESM.xlsx --out OUT.json
 
@@ -20,7 +20,7 @@ from experiments.growl_sex_label_audit import check_digest, read_workbook  # noq
 
 SEED = 20261224
 COLS = ["ID", "test", "name1", "name2", "f_pref", "p_pref", "correct", "pitchm_1", "pitchm_2", "dF_1", "dF_2",
-        "s_gender1", "s_gender2"]
+        "s_gender1", "s_gender2", "cl_1", "cl_2"]
 
 
 def frame(path):
@@ -61,6 +61,17 @@ def summary(df, y, draws):
             "p": flip_p(p.values)}
 
 
+def cue_cells(t, y, draws):
+    """Exploratory: dog-level lower-dF share split by whether the lower-dF growl also has the lower pitch
+    and whether it is the longer growl (pitch and length are assumed unequal, as audited)."""
+    low = t["dF_1"] < t["dF_2"]
+    lower_pitch = (t["pitchm_1"] < t["pitchm_2"]) == low
+    longer = (t["cl_1"] > t["cl_2"]) == low
+    return {f"{'lower' if p else 'higher'}_pitch_{'longer' if g else 'shorter'}":
+            summary(t[m], y[m], draws) for p in (True, False) for g in (True, False)
+            for m in [(lower_pitch == p) & (longer == g)]}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("workbook")
@@ -97,6 +108,9 @@ def main(argv=None):
     out["exploratory_pitch_balanced_lower_dF"] = {
         "dogs": len(bal), "value": round(float(bal.mean()), 4), "p": flip_p(bal.values),
         "dog_mean_difference_agree_minus_conflict": round(float((cell[True] - cell[False]).mean()), 4)}
+    # Exploratory, added after the independent check (2026-12-23), which found length also lines up
+    # against dF: the same lower-dF share in the four pitch-by-length cells of the lower-dF growl.
+    out["exploratory_pitch_and_length_cells"] = cue_cells(t, y, a.draws)
     text = json.dumps(out, indent=1) + "\n"
     if a.out:
         Path(a.out).write_text(text)
