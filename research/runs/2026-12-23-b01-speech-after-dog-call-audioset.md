@@ -270,8 +270,8 @@ The checker wrote its own scorer from the plan and the amendments' text, and sco
 `F`, `B`, `I`, `D` and intervals for the main comparison, and the same clip counts. Its secondary numbers agree within
 0.001, and their interval ends within 0.004. It used 200 clip swaps instead of 1,000. Before it had Amendment 1, it had scored only the
 evaluation file (`D` = 0.101, −0.026 to 0.230). The verdict stays "contradicted" with two other rules for boundary ties,
-with bouts pooled instead of averaged by clip, with only the bouts usable in both directions, and without clips that carry
-AudioSet's wild-canid label.
+with bouts pooled instead of averaged by clip, with only the bouts usable in both directions, and without birdsong clips
+that also carry the label `/m/01z5f` (Canidae).
 
 What it tried beyond the plan is exploratory:
 
