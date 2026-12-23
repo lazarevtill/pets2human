@@ -319,8 +319,10 @@ The contributor's agent then recomputed the subset, see the next paragraph.
 
 **Recomputed on 2026-12-23 from the stored scores.** The contributor's agent used the harness's own `naming` function on
 the per-clip scores saved in the original run, joined to each clip's licence by its release ID. No recording was opened or
-scored again. The counts equal the table above. The figures match the checker's to the third decimal, except for one
-interval end (0.995 here, 0.994 there).
+scored again. The counts equal the table above. Both subset point estimates match the checker's at three decimals.
+For CC0 and CC BY, the upper limit was 0.995 in the replay and 0.994 in the check. Excluding only Sampling+
+gave 0.828 to 0.974 in the replay and 0.832 to 0.973 in the check. The cause of these differences is unresolved.
+The rows that include NC or Sampling+ clips remain historical pending source review.
 
 | Clips kept | Clips | Bark / growl uploaders | Balanced accuracy | Barks named right | Growls named right |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -328,8 +330,13 @@ interval end (0.995 here, 0.994 there).
 | All but Sampling+ | 320 | 171 / 25 | 0.908 (0.828 to 0.974) | 0.980 (0.957 to 0.997) | 0.836 (0.679 to 0.962) |
 | All (original) | 331 | 180 / 26 | 0.911 (0.833 to 0.974) | 0.981 (0.959 to 0.997) | 0.842 (0.688 to 0.962) |
 
-The subset scores higher because 3 of the 5 missed growl clips are among the 6 excluded ones. With so few growl clips
-that can be chance. `PRIVATE` is the harness's private folder; `credits.json` maps clip IDs to licence links.
+The CC0 and CC BY filter excluded six growl clips, including three of the five missed growls. Those clip counts
+alone cannot explain the size of the change in balanced accuracy, which weights uploaders equally within each label.
+
+The replay below requires the original private `manifest.json` and `scores.json`. The harness does not write
+`credits.json`, the separate mapping used here. With the release metadata from the count check above, the same
+licence field is available as `clips[i]["licence"]` in place of `credits[i]["license"]`. In that case load only
+`manifest` and `seen` from `PRIVATE`. Keep the inputs and clip identifiers private.
 
 ```python
 import json
