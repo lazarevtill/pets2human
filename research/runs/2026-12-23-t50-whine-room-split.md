@@ -302,7 +302,7 @@ acc(B) 0.9273 and delta −0.0138. This is a replay on the same data by the same
 - **Uncertainty.** p is at its floor of 0.001. The puppy bootstrap treats puppies as independent; the litter
   bootstrap is a little wider and gives the same verdict.
 
-**Evidence strength:** moderate to strong for the bounded claim. One planned decision on one table, all planned
+**Evidence strength:** moderate for the bounded claim (lowered from "moderate to strong" after the independent check). One planned decision on one table, all planned
 controls agree, and a separate recount matches. The equivalence margin (0.05) is wide relative to some
 per-feature hints (E1), and room is confounded with pheromone. It is not a replication.
 
@@ -333,6 +333,15 @@ from the repository root. The loader refuses any file whose SHA-256 differs.
 `python -m unittest discover -s tests` passed on 2026-12-23: 468 tests (266 skipped) with a bare Python 3,
 492 tests (1 skipped) with the loop's shared venv (numpy, scipy, scikit-learn, pandas, soundfile).
 
+## Changes after independent check (2026-12-23)
+
+The [independent check](https://github.com/lazarevtill/pets2human/pull/82#issuecomment-7975988395) of `396c30c` passed. It was a same-data replay by a separate agent: byte-identical
+outputs and its own recount of A, B and D, not a new sample. Its own exploratory test found no puppy-specific
+room shift above noise (room contrast 0.92 of the room × harness reference, 0.69 to 1.22), and injected shifts
+showed the 0.05 margin catches a per-puppy room shift of SD 0.5 but not 0.25. Following its two minor notes,
+the README now says the within-room comparison changed the harness, and the evidence strength is lowered to
+moderate. The plan, code, numbers and verdict are unchanged.
+
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: T-50; parent T-50 ([PR #50](https://github.com/lazarevtill/pets2human/pull/50));
@@ -342,8 +351,9 @@ from the repository root. The loader refuses any file whose SHA-256 differs.
   agent replays the PR afterwards
 - Output from each role and unresolved responsibility: steward, terms, digest, the preprint's room statement and
   the structure-only audit; analyst, the scored output and exploratory checks; self-checker, the plain-Python
-  recount. Open: independent replay by another agent; maintainer review
-- Independent replay or self-check: self-check only (same agent, separate code, same data). No fresh-data replication
+  recount; a separate checker agent, the [independent check](https://github.com/lazarevtill/pets2human/pull/82#issuecomment-7975988395) (pass). Open: maintainer review
+- Independent replay or self-check: self-check (same agent, separate code, same data) and an [independent check](https://github.com/lazarevtill/pets2human/pull/82#issuecomment-7975988395)
+  by a separate agent: a same-data replay with its own recount, not a new sample. No fresh-data replication
 - Links: [LOG.md](../../LOG.md#contributions), [SOURCES.md](../../SOURCES.md#use-log) (S68),
   [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md); proposed discovery impact: adds a room control to
   "Matching puppies across days"
