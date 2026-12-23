@@ -124,7 +124,10 @@ def difference(vectors, near, far, order, rng):
     draws = harness.resampled(*arms[0], m) - harness.resampled(*arms[1], m)
     ones = np.ones((1, len(seen)))
     estimate = harness.resampled(*arms[0], ones)[0] - harness.resampled(*arms[1], ones)[0]
-    return {"observers": len(seen), "estimate": float(estimate), "ci95": np.nanpercentile(draws, [2.5, 97.5]).tolist()}
+    # no more estimable than either arm (swap_test's 5 observer pairs); added after the independent check of #88
+    ok = all(len(np.unique(r[:, :2], axis=0)) >= 5 for r in (near, far))
+    return {"estimable": ok, "observers": len(seen), "estimate": float(estimate),
+            "ci95": np.nanpercentile(draws, [2.5, 97.5]).tolist()}
 
 
 def arms(vectors, rows, far, near, order, rng):
@@ -211,14 +214,18 @@ def run(cache, yamnet_dir, out_dir, workers=2):
         with Pool(workers, initializer=harness._load, initargs=(str(yamnet_dir),)) as pool:
             level_file.write_text(json.dumps(pool.map(measure_level, [cache / r["sound_file"] for r in rows],
                                                       chunksize=2)))
-    level = {int(r["sound_id"]): m.get("level") for r, m in zip(rows, json.loads(level_file.read_text()))}
+    measured = json.loads(level_file.read_text())
+    level = {int(r["sound_id"]): m.get("level") for r, m in zip(rows, measured)}
+    decodable = {int(r["sound_id"]) for r, m in zip(rows, measured) if "error" not in m}
     records, metric, copies = explore.load(cache, out_dir)
     for r in records + metric:
         r["level"] = None if level.get(r["id"]) is None else np.array([level[r["id"]]])
     kept = [r for r in records if r["id"] not in copies]
     out = {"plan": PLAN, "seed": harness.SEED,
            "all_pairs_77_unchanged": {k: full[k] for k in ("admitted", "background_arm", "primary_background")},
-           "place_eligible_sounds": len(where), **score_place(kept, metric, where)}
+           "place_eligible_sounds": len(where), "of_distinct_files": len(rows),  # 415; includes the 2 undecodable
+           "place_eligible_decodable": len(where.keys() & decodable), "of_decodable": len(decodable),
+           **score_place(kept, metric, where)}
     return harness.tidy(out)
 
 

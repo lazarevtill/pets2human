@@ -102,6 +102,16 @@ class Scoring(unittest.TestCase):
         self.assertGreater(out["checks"]["level_only"]["far"]["estimate"], .85)  # level planted per observer
         self.assertFalse(any(k.startswith("_") for k in out["primary_far"]))
 
+    def test_difference_not_estimable_with_a_thin_arm(self):
+        records, metric, where = synthetic(np.random.default_rng(3), "observer")
+        keys, vectors = harness.blocks(records, "background", place.whitener(
+            np.array([m["background"] for m in metric]), np.zeros(len(metric))))
+        rng = np.random.default_rng(1)
+        order, rows = harness.shuffles(len(keys), rng), harness.matchings(keys)
+        thin = rows[np.isin(rows[:, :2], [0, 1, 2]).all(1)]  # 3 observers: 3 observer pairs
+        self.assertTrue(place.difference(vectors, rows, rows, order, rng)["estimable"])
+        self.assertFalse(place.difference(vectors, rows, thin, order, rng)["estimable"])
+
     def test_stop_rule(self):
         records, metric, where = synthetic(np.random.default_rng(4), "observer", observers=9)
         out = place.score_place(records, metric, where)

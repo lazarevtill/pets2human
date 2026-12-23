@@ -1,11 +1,12 @@
 # Run: does quiet background match the cat recorder across dates recorded at distant places?
 
 - Status: **supported within scope** (plan frozen in `eb4d070`; harness committed in `0309919` and scored once from
-  it; exploratory checks added after scoring, labelled as such)
+  it; exploratory checks added after scoring, labelled as such; independent check of `dff033c` passed, with text
+  fixes, see [Changes after independent check](#changes-after-independent-check-2026-12-23))
 - Species and scope: cats; iNaturalist sound recordings of domestic cats (S88) from observers who uploaded sounds on
   2 or more dates at known places
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.5) acts as track
-  owner's agent, data steward, analyst and first self-check; an independent checker agent replays the PR afterwards
+  owner's agent, data steward, analyst and first self-check; a separate checker agent replayed head `dff033c`
 - Repository commit, runtime version, date, command: plan written on `9c9343b` (origin/main), 2026-12-23. Python 3.13
   with the packages pinned in [the harness requirements](../../experiments/inat_background_recorder_requirements.txt).
   Command, from the repository root: `python -m experiments.inat_cat_place CACHE_DIR YAMNET_DIR OUT_DIR`
@@ -244,7 +245,9 @@ This test says nothing about meaning, feelings or intent.
 
 Everything above this heading is the frozen plan of `eb4d070`. Only the status line, the template fields that
 point to the sections below and the handoff section at the end have changed. The harness was committed in `0309919`
-before scoring and scored once from it. Nothing was rerun or changed after scoring.
+before scoring and scored once from it. Nothing was rerun or changed after scoring until the independent check.
+After it, the run was repeated with two reporting changes and no number changed; see
+[Changes after independent check](#changes-after-independent-check-2026-12-23).
 
 **Verdict under the frozen rule: supported within scope.** Quiet background matched the same observer across dates
 even when the two dates were recorded more than 1 km apart: 0.807 (0.600 to 0.941), p = 0.0004. The room is not
@@ -258,7 +261,7 @@ p = 0.0001.
 
 | Stage | Count |
 | --- | --- |
-| Sounds from place-eligible observations (all 413 admitted files) | 271 |
+| Sounds from place-eligible observations, of the 415 distinct files (of the 413 decodable) | 271 (269) |
 | Blocks of the 20 scored observers | 86 |
 | Blocks with a place (every background recording placed, spread at most 0.2 km) | 57 |
 | Date pairs of one observer: far (> 1 km), near (≤ 0.2 km), neither | 60, 85, 143 |
@@ -273,7 +276,7 @@ near ones: median 491 days (10% to 90%: 54 to 982) against 237 (17 to 609).
 | --- | --- | --- | --- | --- |
 | **Primary and secondary**, chance 0.50 | far 10, 45; near 8, 28 | **0.807** (0.600 to 0.941), p 0.0004 | 0.881 (0.729 to 1.000), p 0.0002 | +0.074 (−0.155 to +0.324), 14 observers |
 | 1. Both date pairs 30 to 730 days apart | far 8, 28; near 4, 6 | 0.726 (0.462 to 0.911), p 0.005 | 0.817 (0.500 to 1.000), p 0.002 | +0.091 (−0.246 to +0.457), 9 observers |
-| 2. Same codec and rate in all four blocks | far 5, 4; near 6, 5 | not estimable (4 pairs; 0.85) | 0.933 (0.667 to 1.000), p 0.003 | +0.083 (−0.333 to +0.600) |
+| 2. Same codec and rate in all four blocks | far 5, 4; near 6, 5 | not estimable (4 pairs; 0.85) | 0.933 (0.667 to 1.000), p 0.003 | not estimable (far arm 4 pairs; +0.083) |
 | 3. Level of the quiet frames only | as primary | 0.770 (0.572 to 0.906), p 0.0002 | 0.697 (0.396 to 0.937), p 0.036 | −0.072 (−0.402 to +0.253) |
 
 - **Check 1.** With both date gaps kept between 30 and 730 days, the far estimate fell from 0.807 to 0.726 and its
@@ -282,9 +285,10 @@ near ones: median 491 days (10% to 90%: 54 to 982) against 237 (17 to 609).
 - **Check 2.** Too few far comparisons kept one format in all four blocks. This check cannot say whether a format
   change goes with a move.
 - **Check 3.** The level of the quiet frames alone, which #77's 25 features leave out, matched the observer on far
-  pairs at 0.770. It did no better on near pairs. A quiet-frame level that follows the account across places points
-  to the recording chain: phone gain, app processing or how the person holds the phone. Because it follows the
-  account across places, it is not a property of one room.
+  pairs at 0.770. It did no better on near pairs. A quiet-frame level that follows the account across places is
+  consistent with the recording chain (phone gain, app processing), the person's habits (how they hold the phone,
+  the kind of place they record in) or quiet cat sound below the YAMNet gate, such as purring. This check cannot
+  separate them. Because it follows the account across places, it is not a property of one room.
 
 ### Exploratory, chosen after seeing the result
 
@@ -317,7 +321,7 @@ observer account across dates also when the two dates were recorded more than 1 
 (0.600 to 0.941; chance 0.50), 10 observers, p = 0.0004. So #77's match does not need the same room or place. It
 follows the account: its phone, its app and upload chain, the person's way of recording, or quiet sound of the same
 cat. This test cannot separate these. The plain level of the quiet frames alone matched far pairs at 0.770, which
-fits the recording chain.
+is consistent with the recording chain, the person's habits or quiet cat sound.
 
 Whether the place adds to the match is open. Near pairs matched at 0.881, and near minus far was +0.07 (−0.16 to
 +0.32); on the 4 observers with both, +0.17 (−0.12 to +0.52). This is a finding about recordings and recorders,
@@ -325,7 +329,9 @@ not about cats. It says nothing about meaning, feelings or intent.
 
 **Strongest surviving confounds.** (1) Quiet cat sound or its echo, from the same cat recorded at both places; #77's
 checker found a stricter gate weakened the all-pairs match (0.602 on 10 observers). (2) Coordinates come from the
-uploader; a wrong or default location could make a same-place pair look far. (3) The far result rests on exactly 10
+uploader; a wrong or default location could make a same-place pair look far. The independent checker's stricter far
+arms (beyond 1 km plus both accuracies, or over 10 km) still matched, so loose coordinates do not explain the
+result; a wrong location still could. (3) The far result rests on exactly 10
 observers, and the date-gap band (check 1) left an interval that reaches below 0.5.
 
 **Evidence strength: moderate for the frozen primary, weak for "place adds nothing".** One frozen primary test, with
@@ -345,6 +351,46 @@ voice at most 0.05 in a frame's own YAMNet window and at most 0.1 in the windows
 harness gate thinned to the same frame count, as #87's named check 5 did for dogs. If the far match holds, leftover
 cat sound is unlikely to carry it across places; if it falls to 0.5, the cat or its echo does.
 
+## Changes after independent check (2026-12-23)
+
+A separate checker agent replayed head `dff033c` in its own worktree and venv. It read only the frozen plan and the
+reproduction command first. Every value in the JSON matched its rerun, including the exploratory section. It
+confirmed the plan commit came before the harness and the result. Decision: pass
+([comment](https://github.com/lazarevtill/pets2human/pull/88#issuecomment-7979730558)). None of its findings touched
+the reserved groups, the verdict or a number. This section lists what changed. The frozen plan above is unchanged.
+
+1. **Denominator.** The table said "all 413 admitted files" and the SOURCES row "271 of 413 admitted sounds". The 271
+   place-eligible sounds are out of the 415 distinct files and include the 2 undecodable ones: 269 of the 413
+   decodable files are place-eligible. The table and the SOURCES row now say so. The code now also prints both
+   denominators (`of_distinct_files` 415, `place_eligible_decodable` 269, `of_decodable` 413).
+2. **Check 3 wording.** It said the far match of the quiet-frame level "points to the recording chain: phone gain,
+   app processing or how the person holds the phone". That left out soft cat sound below the YAMNet gate, such as
+   purring, and the kind of place the person records in. It now says the level is consistent with the recording
+   chain, the person's habits or quiet cat sound. The Conclusion and the DISCOVERY_REVIEWS row changed the same way.
+3. **Check 2 near minus far.** The table gave +0.083 (−0.333 to +0.600) as a number, but its far arm has only 4
+   observer pairs and is not estimable. It is now marked not estimable. The cause was in the code: `difference` had
+   no estimable flag. It now has one: false if either arm has fewer than 5 observer pairs, the same rule as the
+   harness's swap test. It still draws the same bootstraps, so the random stream and every later number are
+   unchanged. A new synthetic test covers it.
+4. **Checker note (the checker's own exploratory script, not in this PR).** Positional accuracy up to 1 km is
+   allowed and far starts at 1 km, so two "far" points could be one home with loose coordinates. Of the 60 far date
+   pairs, 32 lie 1 to 3 km apart, 3 lie 3 to 10 km, 15 lie 10 to 100 km and 10 lie over 100 km. With the same
+   shuffles, two stricter far arms still matched:
+   - more than 1 km plus both blocks' accuracies, with accuracy present for every recording: 0.802 (0.591 to
+     0.942), p = 0.0004, 10 observers, 47 far date pairs;
+   - over 10 km apart: 0.855 (0.605 to 1.000), p = 0.001, 7 observers.
+
+   Loose coordinates do not explain the far match. A wrong or default location still could. Quiet cat sound, the
+   person, and the phone or app chain stay open. These arms were chosen after the result and cannot change the
+   verdict.
+5. **Records.** The status line, the role line, the Results note, the handoffs, LOG and DISCOVERY_REVIEWS rows and
+   the PR body said the independent check was pending. They now cite it.
+
+**Rerun.** From this revision, in the pinned harness venv, into a fresh private folder: the unchanged #77 harness
+gave 0.7696 again, and every number of the place run and the exploratory script equals the `0309919` run. The only
+JSON changes are the new denominator fields and the `estimable` flags on near minus far (false only for check 2).
+`python -m unittest tests.test_inat_cat_place tests.test_inat_background_recorder` passes.
+
 ## Handoffs and track record
 
 - Track ID: T-9 (README "Web recordings" finding; named next test of merged #77). Plan commit `eb4d070`; harness
@@ -352,7 +398,10 @@ cat sound is unlikely to carry it across places; if it falls to 0.5, the cat or 
 - Track owner's agent, data steward, analyst and first self-check: Claude Code (Opus 5.5), one agent in all four
   roles, for @lazarevtill. It froze the plan, checked the terms, digests and observation fields, wrote the harness
   and tests, scored once, ran the exploratory checks and the loop recount, and wrote the records.
-- Independent checker: not yet. A separate checker agent replays the PR afterwards.
+- Independent checker: a separate checker agent, in its own worktree and venv, replayed head `dff033c` from the
+  frozen plan and the reproduction command and got identical numbers. Decision: pass, with three text fixes and one
+  suggested note ([comment](https://github.com/lazarevtill/pets2human/pull/88#issuecomment-7979730558)). All four
+  were applied; see [Changes after independent check](#changes-after-independent-check-2026-12-23).
 - Unresolved: no human listened to the frames; the uploader's coordinates were not checked against anything.
 - Reproduction, from the repository root of this branch, in a venv with
   [the harness requirements](../../experiments/inat_background_recorder_requirements.txt):

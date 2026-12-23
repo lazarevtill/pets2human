@@ -1,5 +1,6 @@
 {
  "scored_once_from": "0309919",
+ "rerun_after_independent_check": "2026-12-23: reporting changes only (denominators; estimable flag on near minus far). Every number equals the 0309919 run. See the run record.",
  "plan": "research/runs/2026-12-23-t9-inat-cat-place.md",
  "seed": 20261222,
  "all_pairs_77_unchanged": {
@@ -30,6 +31,9 @@
   }
  },
  "place_eligible_sounds": 271,
+ "of_distinct_files": 415,
+ "place_eligible_decodable": 269,
+ "of_decodable": 413,
  "place_arms": {
   "blocks": 86,
   "observers": 20,
@@ -85,6 +89,7 @@
   ]
  },
  "near_minus_far": {
+  "estimable": true,
   "observers": 14,
   "estimate": 0.0743,
   "ci95": [
@@ -120,6 +125,7 @@
     ]
    },
    "near_minus_far": {
+    "estimable": true,
     "observers": 9,
     "estimate": 0.0906,
     "ci95": [
@@ -154,6 +160,7 @@
     ]
    },
    "near_minus_far": {
+    "estimable": false,
     "observers": 10,
     "estimate": 0.0833,
     "ci95": [
@@ -188,6 +195,7 @@
     ]
    },
    "near_minus_far": {
+    "estimable": true,
     "observers": 14,
     "estimate": -0.0722,
     "ci95": [
@@ -226,6 +234,7 @@
     ]
    },
    "near_minus_far": {
+    "estimable": true,
     "observers": 4,
     "estimate": 0.1661,
     "ci95": [
