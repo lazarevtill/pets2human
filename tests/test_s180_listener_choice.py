@@ -135,5 +135,15 @@ class EndToEnd(unittest.TestCase):
             s.analyse(sheets(mixed(lambda d, l: True)))
 
 
+class SelfCheckRoute(unittest.TestCase):
+    def test_brute_force_sign_flip_matches_meet_in_the_middle(self):
+        try:
+            from experiments import s180_listener_choice_check as c
+        except ModuleNotFoundError as exc:
+            self.skipTest(f"needs {exc.name}")
+        x = np.random.default_rng(1).normal(0.05, 0.1, 13)
+        self.assertAlmostEqual(c.brute_sign_flip(x), s.sign_flip_p(x))
+
+
 if __name__ == "__main__":
     unittest.main()

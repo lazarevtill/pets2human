@@ -1,6 +1,9 @@
 # Run: do listeners pick a dog's growl at a woman as the "larger dog" when dogs, not answers, are the unit?
 
-- Status: **proposed**. Plan frozen in this commit, before any choice was counted.
+- Status: **inconclusive**, as forecast. Plan frozen in `76273ae`, harness committed in `d810ce0`,
+  Amendment 1 (mapping check, no share read) in `dc79d15`, then scored once. Dog-level share 0.527
+  (0.463 to 0.589), exact p = 0.40. The positive control passed. Self-checked by a second route;
+  an independent checker agent replays afterwards. Reanalysis of one study, not a new sample.
 - Species and scope: dog growls, judged by human listeners. One published online listening study
   (S180), reanalyzed. No sound is played, fetched or published. This checks how a published claim
   was counted. It says nothing about what a dog means or intends.
@@ -9,7 +12,7 @@
   independent checker agent replays the PR afterwards.
 - Repository commit, runtime version, date, command: branch `loop-s180-listener-choice-dog-units`
   from `9c9343b`; Python 3.13.13, numpy 2.4.6, scipy 1.17.1, standard library zip and XML readers;
-  2026-12-23. The command is fixed under [Reproduction](#reproduction).
+  the self-check also uses pandas 3.1.2; 2026-12-23. Commands under [Reproduction](#reproduction).
 - Dataset source, pinned version and permitted use: see [Source](#source). CC BY 4.0. Already
   S180 in [SOURCES.md](../../SOURCES.md#source-ledger), whose row names "listener choices". No new
   source ID is needed. The IDs reserved for this test (S363 to S365) are not used.
@@ -204,6 +207,8 @@ Anything else is labelled exploratory.
 
 ## Reproduction
 
+Planned command (frozen with the plan):
+
 ```
 python -I experiments/s180_listener_choice.py \
   /path/to/265_2024_3452_MOESM1_ESM.xlsx \
@@ -212,6 +217,27 @@ python -I experiments/s180_listener_choice.py \
 
 Budget: seconds of CPU. Stop condition: one scoring run. A bug fix after scoring is reported with
 both results.
+
+Commands as run, from the repository root, with `$S180` the folder holding ESM 1 (download link
+under [Source](#source)):
+
+```
+python -I experiments/s180_listener_choice.py $S180/265_2024_3452_MOESM1_ESM.xlsx \
+  --out research/runs/2026-12-23-s180-listener-choice-dog-units.json
+python -I experiments/s180_listener_choice_check.py $S180/265_2024_3452_MOESM1_ESM.xlsx \
+  --out research/runs/2026-12-23-s180-listener-choice-dog-units-check.json
+python -m unittest tests.test_s180_listener_choice
+```
+
+Each script takes about 4 seconds and 1 GB of memory. A second run of each gave byte-identical JSON:
+
+| Output | SHA-256 |
+| --- | --- |
+| [`2026-12-23-s180-listener-choice-dog-units.json`](2026-12-23-s180-listener-choice-dog-units.json) (planned analysis) | `039d029c081f57b3ec2fbb2d425408b3b310462f3488b4909650afc4c5d25c21` |
+| [`2026-12-23-s180-listener-choice-dog-units-check.json`](2026-12-23-s180-listener-choice-dog-units-check.json) (self-check and exploratory) | `f8255cd9febd4bd6dce8c679a5c91520fb8fadfa38ca22e75129bae869309649` |
+
+Both files hold aggregates only: counts, shares, intervals and the sorted per-dog shares without
+any dog key.
 
 ## Amendment 1 (2026-12-23, before any share was read)
 
@@ -233,17 +259,155 @@ filled. The harness stops if any filled cell disagrees, if `g_ch` is empty on an
 3,400 `b` rows and agreed on all of them). Nothing else changes. This amendment and the code change
 are committed before the scoring run.
 
-## Results
+## Results (2026-12-23)
 
-Not yet scored.
+Scored once with `dc79d15`. All mapping checks passed with zero disagreements. The eligible set
+matched the plan: 2,787 answers, 23 dogs (12 woman-first, 11 man-first), 274 listeners, 81 to 142
+answers per dog.
+
+| Measure | Value | 95% interval |
+| --- | --- | --- |
+| **P, dog level, strata weighted equally (primary)** | **0.527** | **0.463 to 0.589** (dogs and listeners) |
+| Exact sign-flip p over 2^23 patterns | 0.40 | |
+| Same P, dogs resampled only | | 0.468 to 0.584 |
+| Same P, listeners resampled only | | 0.510 to 0.544 |
+| Answer level, 1,475 of 2,787 (check 3) | 0.529 | 0.511 to 0.548, binomial p = 0.002 |
+| Woman-first dogs (12) | 0.572 | |
+| Man-first dogs (11) | 0.483 | |
+| Leave-one-dog-out (check 4) | 0.513 to 0.542 | |
+| Per-dog shares | 0.21 to 0.89; 17 dogs above 0.5, 6 below | |
+
+**Verdict: inconclusive**, as forecast. Not supported: p = 0.40 and the lower end, 0.463, is below
+0.5. Not contradicted: the interval is 0.126 wide, much wider than the 0.466 to 0.534 band, and its
+upper end allows an effect larger than the published one.
+
+What this shows. The released answers reproduce the published direction and size when answers or
+listeners are the unit (0.529, against 0.534 published). That interval excludes 0.5, as does the
+listener-only one. The dogs differ much more than chance allows: the per-dog shares have a standard
+deviation of 0.155, against 0.044 expected from answer noise alone. Once dogs are resampled, the
+interval is 3.6 times as wide and includes 0.5. Leaving out any one dog moves P only between 0.513
+and 0.542, so no single dog carries the mean; the spread among dogs does. The paper's p < 0.001
+shows that listeners answered consistently about these 23 dogs' growls. It does not show that the
+preference holds for dogs' growls in general.
+
+### Planned controls and checks
+
+1. **Positive control, dog size: passed.** Choosing the heavier dog in 3,400 two-dog answers (56
+   dogs, 269 listeners): 0.597 (0.531 to 0.665) with the multiway dog and listener bootstrap; 0.581
+   to 0.614 at the answer level. Published: about 0.599. No draw lost all pairs. So dogs as units
+   can still show an effect of this size. The method is not simply too weak.
+2. **Larger-stranger growl (33 same-sex dogs, 4,015 answers):** P = 0.516 (0.465 to 0.571); exact
+   sign-flip p = 0.53 (computed by the shared code, not planned for this control). Answer level
+   0.514 (0.499 to 0.530), binomial p = 0.072. Inconclusive. Direction: the released sheet leans
+   *toward* the larger stranger's growl, as the paper's text says. ESM 2 Table S10 labels OR 0.948
+   as "choosing the growl evoked by the larger stranger", which would be 0.487. Its inverse, 1/0.948,
+   gives 0.513, close to the 0.514 here. So the table's label or coding is likely inverted. This
+   reading rests on `s_size` 1 being the larger stranger (design facts above).
+3. **Answer level: reproduces.** 0.529 here, 0.534 published. The released sheet lacks 254 of the
+   3,041 published answers and 25 of 299 listeners. The share missing is the same in every subset:
+
+   | Subset | Released answers | Paper answers | Released listeners | Paper listeners |
+   | --- | --- | --- | --- | --- |
+   | All | 10,202 | 11,166 | 284 | 311 |
+   | Two dogs (control) | 3,400 | 3,724 | 269 | 296 |
+   | Same dog (test) | 6,802 | 7,442 | 283 | 310 |
+   | Same-sex strangers | 4,015 | 4,401 | 278 | 305 |
+   | Man and woman | 2,787 | 3,041 | 274 | 299 |
+
+   That fits about 27 listeners' answers missing from the released sheet. Their effect on P is unknown.
+4. **Leave-one-dog-out:** 0.513 to 0.542. No single dog carries the mean.
+5. **Side and playback order:** the woman growl was played first in 50.8% of answers and was on the
+   left in 48.4%. Listeners chose the second-played growl in 55.9% (published overall OR 1.163, about
+   0.538) and the right side in 48.2%. Playback order matters: the woman growl was chosen 0.477
+   (0.409 to 0.546; 1,415 answers) when played first, 0.580 (0.503 to 0.657; 1,372 answers) when
+   played second. It is balanced, so it does not make the pooled effect, but it adds noise.
+6. **Listener set:** with only the 259 listeners in `subject final` (2,674 answers): 0.530 (0.464 to
+   0.595). Same conclusion.
+
+### Self-check (second route, same data)
+
+[`s180_listener_choice_check.py`](../../experiments/s180_listener_choice_check.py) uses its own
+streaming sheet reader, takes the outcome from the authors' `g_ch` instead of the side mapping, groups
+with pandas, enumerates all 2^23 sign patterns directly, and runs separate bootstrap code with
+seed 20261224. It gives P = 0.5273, strata 0.5716 and 0.4830, answer share 0.5292, sign-flip p =
+0.4044 and heavier-dog share 0.5974, all identical. Its interval, 0.465 to 0.591, differs from the
+planned one by under 0.003, as expected from another seed. This is a replay on the same data by the
+same agent, not an independent check and not a replication.
+
+### Exploratory (decided after scoring)
+
+- **Recording order across dogs.** Woman-first minus man-first dog means: 0.089, exact p = 0.18
+  over all 1,352,078 splits of the 23 dogs. This fits the paper's preference for the first-recorded
+  growl (Table S6), but the dogs cannot show it apart from dog differences. The equal stratum
+  weights in P remove it either way.
+- **Direction count (post hoc).** I looked at this after seeing 17 of 23 per-dog shares above 0.5.
+  Above half: 10 of 12 woman-first dogs and 7 of 11 man-first dogs. Two-sided sign test p = 0.035.
+  Median dog share 0.552 (woman-first 0.573, man-first 0.528). Most dogs lean slightly toward the
+  woman-directed growl. Five dogs lean strongly the other way (0.21 to 0.36). The planned mean-based
+  test counts how far those five dogs lean; the sign count ignores it. This was chosen after seeing
+  the data and does not change the verdict. It is a hypothesis for new dogs, not a result.
+- **Dogs needed.** At the observed P = 0.527 and per-dog SD 0.155, a lower bound above 0.5 needs
+  about 124 man-and-woman dogs for a 50% chance and 253 for 80% (normal approximation, listener term
+  ignored). The paper's design had 23.
+
+## Conclusion
+
+In the released S180 answers, listeners chose a dog's growl at a woman as from the "larger dog" in
+0.529 of answers, close to the published 0.534. With the 23 dogs as units the share is 0.527, and the
+95% interval (0.463 to 0.589) includes 0.5. The woman-growl preference is not shown to hold beyond
+these 23 dogs, and it is not ruled out either. The published claim of "functionally deceptive"
+growls toward women rests on answers that are not independent across dogs. Nothing here is about a
+dog's intent, real size or meaning; the outcome is a human size judgement.
+
+**Evidence strength:** moderate for the counting point. Dog-level uncertainty is 3.6 times the
+listener-level one, the positive control passed, and the numbers replay exactly by a second route.
+Weak about the effect itself: inconclusive.
+
+## Limits
+
+- One study and one released subset: 2,787 of 3,041 published answers. The missing listeners are
+  not identified.
+- 23 dogs. At the observed spread, "supported" needs over 100 such dogs; "contradicted" is out of
+  reach at this n.
+- Only 8 women and 8 men served as strangers in 2016. Stranger identity was not used as a unit. A
+  stranger-level effect could pass for a sex effect, and adding strangers as a unit would only widen
+  the interval.
+- Owner gender moderated growl acoustics in the 2016 study. It is not used here. The `data` sheet
+  has a column named `ownergender`; its values were not read, and its meaning is not documented.
+- The sign-flip test assumes each dog's share is symmetric around 0.5 under the null. A
+  recording-order effect makes it conservative. The bootstrap does not need that assumption and
+  agrees.
+- The outcome is the final click (`chosen_side`). Listeners could change their answer;
+  `first_chosen_side` was not used.
+- The direction-count result is post hoc.
+
+## One next discriminating test
+
+Across the 23 man-and-woman dogs, does each dog's woman-growl share follow its woman − man
+difference in growl length (sheet `acoust`, `cl`)? The paper reports that length difference drove
+choices toward the woman's growl. If the dog spread follows the length difference, listeners track
+a length cue that varies by dog, not stranger sex as such. If it does not, the spread needs another
+explanation. Freeze a Spearman rank correlation with an exact permutation over dogs, and pitch and
+dF as secondary cues, before reading `acoust` against these shares. No model is needed.
 
 ## Handoffs and track record
 
-- Track ID, parent contribution, exact plan commit, and verified PR: NEW track until GitHub assigns
-  the PR number. Method parent T-66 ([PR #66](https://github.com/lazarevtill/pets2human/pull/66)).
-  Same growls as [PR #97](https://github.com/lazarevtill/pets2human/pull/97) (production, sheet
-  `acoust`) and [PR #52](https://github.com/lazarevtill/pets2human/pull/52); different question.
+- Track ID, parent contribution, exact plan commit, and verified PR: T-99 (opened as NEW; GitHub
+  assigned [PR #99](https://github.com/lazarevtill/pets2human/pull/99)). Plan commit `76273ae`,
+  harness `d810ce0`, Amendment 1 `dc79d15`. Method parent T-66
+  ([PR #66](https://github.com/lazarevtill/pets2human/pull/66)). Same growls as
+  [PR #97](https://github.com/lazarevtill/pets2human/pull/97) (production, sheet `acoust`) and
+  [PR #52](https://github.com/lazarevtill/pets2human/pull/52); different question.
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill in the
-  first three roles and as first self-checker. An independent checker agent replays afterwards.
+  first three roles and as first self-checker. The roles overlap: one agent did all four in sequence.
+  An independent checker agent replays afterwards.
+- Output from each role and unresolved responsibility: steward, source terms, design facts, code
+  meanings and the gap audit above; analyst, the planned run and its JSON; self-checker, the second
+  route and its JSON. Open: the independent replay; the 25 missing listeners (only the authors can
+  supply them).
+- Independent replay or self-check; separate fresh-data replication if any: self-check by a second
+  route on the same data, identical numbers. No fresh-data replication.
 - Independence: no PR or branch analyses S180 listener choices (checked 2026-12-23 with
-  `gh pr list --state all --limit 300` and `git ls-remote --heads origin`).
+  `gh pr list --state all --limit 300` and `git ls-remote --heads origin`, before the plan commit).
+- Links: [LOG.md](../../LOG.md) T-99 rows, [SOURCES.md](../../SOURCES.md#use-log) use-log row for
+  PR #99, [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md) row for PR #99: no discovery changed.
