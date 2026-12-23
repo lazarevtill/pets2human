@@ -7,15 +7,13 @@ from experiments/yamnet_cat_labels.py. KAPPEL_MAPPED_DIR holds the six videos #7
 KAPPEL_UNMAPPED_DIR the other six (primary), S79_ZIP PeerJ 10.7717/peerj.21292 supplement 12 (secondary),
 YAMNET_DIR yamnet.tflite and yamnet_label_list.txt. Decoded audio is deleted at once; raw window scores go to
 SCRATCH_DIR (private). OUT_JSON gets class names, counts and scores per item only. Needs macOS afconvert.
-Pass "-" as S79_ZIP while the S79 arm is blocked: its stimuli are then not read, decoded or scored.
+S79_ZIP must be "-". This revision cannot decode or score supplement 12.
 """
-import hashlib
 import json
 import math
 import subprocess
 import sys
 import wave
-import zipfile
 from pathlib import Path
 
 import numpy as np
@@ -29,9 +27,6 @@ UNMAPPED = {"12_cat_trill.mp4": ("trill", "ec2bb86ea427092ffa6eab92d681035c"),
             "4_cat_growl.mp4": ("growl", "284bc8a0ccbeb048c6dbe361dfa93e8d"),
             "6_cat_yawn.mp4": ("yawn", "0e455d545cdf7656af47c1a408474602"),
             "10_cat_sneeze.mp4": ("sneeze", "ed034f70ca5e9e16bca5bd265ad6e44c")}
-S79_ZIP_SHA256 = "ddec4debb1a91da6140b705484ec452c6cf4f4c9303a0e5e5b680be9f6bb7044"
-S79_SET_SHA256 = "914f2ed880bdb0fc5fe7753d22722caf74aa887824fcbec265b96b9e4cc3a41d"  # sorted member digests, joined
-S79_NAMES = [f"{t}{i}.mp3" for t in ("Hiss", "Purr", "Trill", "Yowl") for i in (1, 2, 3)]
 # (named class, qualifying windows, windows) published by #76 for the six mapped videos
 C0_EXPECTED = {"8_cat_meow.mp4": ("Meow", 3, 7), "9_cat_purr.mp4": ("Purr", 7, 31), "5_cat_hiss.mp4": ("none", 0, 6),
                "11_cat_spit.mp4": ("none", 0, 6), "7_cat_yowl.mp4": ("Purr", 1, 8),
@@ -138,23 +133,10 @@ def robustness(primary, secondary, purrs):
     return out
 
 
-def s79_members(path, scratch):
-    """Write the 12 supplement MP3s to scratch under fixed names after checking both digests."""
-    assert digest(path) == S79_ZIP_SHA256, "S79 zip digest differs"
-    with zipfile.ZipFile(path) as z:
-        assert sorted(z.namelist()) == sorted(S79_NAMES), "S79 zip members differ"
-        data = {n: z.read(n) for n in S79_NAMES}
-    joined = "".join(sorted(hashlib.sha256(b).hexdigest() for b in data.values()))
-    assert hashlib.sha256(joined.encode()).hexdigest() == S79_SET_SHA256, "S79 audio set digest differs"
-    out = Path(scratch) / "s79"
-    out.mkdir(exist_ok=True)
-    for n, b in data.items():
-        (out / n).write_bytes(b)
-    return {n: out / n for n in S79_NAMES}
-
-
 def run(args):
     mapped, unmapped, s79, yamnet, scratch = map(Path, args[:5])
+    if str(s79) != "-":
+        raise ValueError(S79_BLOCKED)
     scratch.mkdir(parents=True, exist_ok=True)
     for name, (_, md5) in EXPERT.items():
         assert digest(mapped / name, "md5") == md5, f"{name} digest differs"
@@ -179,37 +161,19 @@ def run(args):
         c0.append({"file": name, "expected": list(expected), "observed": list(observed)})
     c0_pass = all(r["expected"] == r["observed"] for r in c0)
     primary = [dict(scored(label, unmapped / n), label=label) for n, (label, _) in UNMAPPED.items()]
-    blocked, rows, secondary, purrs = str(s79) == "-", [], None, None
-    if not blocked:
-        files = s79_members(s79, scratch)
-        try:
-            rows = [dict(scored(f"{n[:-5].lower()} {n[-5]}", p), label=n[:-5].lower()) for n, p in files.items()]
-        finally:
-            for p in files.values():
-                p.unlink(missing_ok=True)
-        secondary = [r for r in rows if r["label"] != "purr"]
-        purrs = [r for r in rows if r["label"] == "purr"]
-    v = verdicts(primary, secondary, purrs)
-    inputs = {"yamnet_sha256": digest(yamnet / "yamnet.tflite")}
-    if not blocked:
-        inputs.update(s79_zip_sha256=S79_ZIP_SHA256, s79_audio_set_sha256=S79_SET_SHA256)
-    inputs["kappel_unmapped_md5"] = {n: m for n, (_, m) in UNMAPPED.items()}
-    if blocked:
-        pooled = "not computed: " + S79_BLOCKED
-    else:
-        k = v["primary_named_meow_or_purr"] + v["secondary_named_meow_or_purr"]
-        n = len(primary) + len(secondary)
-        pooled = {"named_meow_or_purr": k, "items": n, "rate": round(k / n, 4), "clopper_pearson_95": clopper_pearson(k, n)}
+    v = verdicts(primary, None, None)
+    inputs = {"yamnet_sha256": digest(yamnet / "yamnet.tflite"),
+              "kappel_unmapped_md5": {n: m for n, (_, m) in UNMAPPED.items()}}
     result = {
         "test": "T-76 specificity", "plan_commit": PLAN_COMMIT, "threshold": THR,
         "inputs": inputs,
         "control_C0_replay_of_76": {"pass": c0_pass, "items": c0},
         "interpretable": c0_pass,
         **v,
-        "pooled_non_target": pooled,
-        "decode_failures": [r["item"] for r in primary + rows if r["named"] == FAILED],
-        "robustness": robustness(primary, secondary, purrs),
-        "primary_items": primary, "secondary_items": secondary, "purr_items": purrs,
+        "pooled_non_target": "not computed: " + S79_BLOCKED,
+        "decode_failures": [r["item"] for r in primary if r["named"] == FAILED],
+        "robustness": robustness(primary, None, None),
+        "primary_items": primary, "secondary_items": None, "purr_items": None,
     }
     (scratch / "raw_scores_private.json").write_text(json.dumps({key: s.tolist() for key, s in raw.items()}))
     return result

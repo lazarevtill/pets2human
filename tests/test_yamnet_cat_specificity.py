@@ -62,6 +62,10 @@ class YamnetCatSpecificity(unittest.TestCase):
         r = y.robustness(primary, secondary, purrs)
         self.assertEqual(r["cat_over_threshold"]["primary"], 5)
 
+    def test_stimulus_path_stops_before_any_input(self):
+        with self.assertRaisesRegex(ValueError, "no documented basis"):
+            y.run(["missing", "missing", "stimuli.zip", "missing", "missing"])
+
     def test_blocked_secondary_arm(self):
         row = lambda named: {"item": "x", "named": named, "named_window_vote": named, "cat_over_threshold": True,
                              "tie": False}

@@ -221,7 +221,7 @@ python -m unittest tests.test_yamnet_cat_specificity tests.test_yamnet_cat_label
 
 - Needs macOS (`afconvert`). The script checks the MD5 of all 12 Kappel videos, the SHA-256 of `yamnet.tflite`, and the order of the label list.
 - KAPPEL_MAPPED_DIR holds the six videos #76 scored; KAPPEL_UNMAPPED_DIR the six listed above. Both come from [Zenodo 8404046](https://doi.org/10.5281/zenodo.8404046). YAMNET_DIR holds `yamnet.tflite` and `yamnet_label_list.txt`.
-- The `-` leaves the blocked S79 arm out. Do not pass the S79 zip unless the owner has recorded a basis for it.
+- At integration the harness was restricted to the Kappel arm. The S79 argument must be `-`. Any other path stops before opening inputs. A future restoration needs a documented basis for the exact use. The Kappel scoring rule is unchanged.
 - The JSON is deterministic: two runs gave identical bytes.
 - The private scratch (raw window scores) was deleted after each run.
 
