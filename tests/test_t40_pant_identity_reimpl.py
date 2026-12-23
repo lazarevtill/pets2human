@@ -79,6 +79,11 @@ class PantIdentityReimpl(unittest.TestCase):
         self.assertLess(abs(out["primary"]["background"]["value"] - 0.5), 0.2)
         self.assertEqual(out["counts"]["same_date_pairs"], 1)
         self.assertEqual(out["check4_without_stereo_dog"]["pairs"], 3)
+        from experiments import t40_pant_identity_reimpl_explore as x
+        with unittest.mock.patch.multiple(x.r, NBOOT=200, NPERM=200):
+            v = x.variant(events, first, "periodic", False)
+        self.assertEqual(round(v["vocal"]["value"], 4), out["primary"]["vocal"]["value"])
+        self.assertEqual(round(v["delta"]["p_one_sided"], 5), out["primary"]["delta"]["p_one_sided"])
 
     def test_decision_rule(self):
         p = lambda v, d, lo: {"vocal": {"value": v}, "delta": {"value": d, "interval_95": [lo, 0.2],

@@ -1,5 +1,8 @@
 # Run: does an independent reimplementation reproduce the T-40 play-pant identity score without the original code?
 
+Current status: **supported within scope: reproduced** ([results](#results-scored-once-on-2026-12-23)).
+The plan below is kept as frozen in `cca84af`.
+
 ## Frozen plan · 2026-12-23
 
 - Status: **proposed** (frozen plan; nothing scored)
@@ -234,14 +237,128 @@ Found while writing the harness, fixed in the harness commit, before any real-da
 A synthetic end-to-end test (planted identity on 4 fake dogs) ran before scoring. No real-data
 score had been computed when these were fixed.
 
+## Results, scored once on 2026-12-23
+
+Scored once from harness commit `c2e60a8` (script SHA-256
+`b078acbc3b2ec9c9ffd14e814ae152b72639337956ae4f6c4c8504762d9e2a53`, unchanged since), 30 s on two
+threads. Output: [2026-12-23-t40-pant-identity-reimpl.json](2026-12-23-t40-pant-identity-reimpl.json)
+(SHA-256 `25c87be706db6e58ac403d22c2410de73ea89b35c0df80913229b7042c15b422`), committed in `72425e5`
+before T-40's code or JSON was opened.
+
+**Counts.** 30 sessions read; 10 eligible dogs, 23 sessions, 45 pairs, 7 dates, 4 same-date pairs,
+1 stereo dog. 287 session-1 events and 513 test events (12 to 108 per dog). No event dropped; no
+0.3 s background; 403 distinct background windows. All as planned.
+
+**Primary** (10,000 dog draws, 10,000 profile permutations, seed 20261221):
+
+| Arm | Pairwise accuracy | 95% dog interval | One-sided p | T-40 published |
+| --- | --- | --- | --- | --- |
+| Vocal | 0.6928 | 0.6191 to 0.7760 | 0.0001 | 0.693 (0.619 to 0.776) |
+| Background | 0.5823 | 0.4710 to 0.6873 | 0.055 | 0.582 |
+| Δ = vocal − background | 0.1105 | 0.0250 to 0.1993 | 0.0225 | 0.110 (0.026 to 0.199) |
+
+**Decision (frozen rule): reproduced.** |V − 0.693| = 0.0002 ≤ 0.02; |Δ − 0.110| = 0.0005 ≤ 0.03;
+the Δ interval's lower end is 0.025 > 0. The forecast (both within 0.01) was met. T-40's own rule
+applied to these numbers gives the same verdict as T-40: supported within scope (same day), with
+same-date vocal 0.534 just above 0.5.
+
+**T-40's frozen checks, recomputed** (cannot change the verdict):
+
+| Check | Pairs | Vocal | Background | Δ |
+| --- | --- | --- | --- | --- |
+| 1 Same-date pairs | 4 | 0.534 | 0.442 | 0.092 |
+| 2 Different-date pairs | 41 | 0.708 | 0.596 | 0.112 |
+| 3 No human overlap (474 of 513 test events kept) | 45 | 0.706 | – | – |
+| 4 Without the stereo-microphone dog | 36 | 0.659 | 0.536 | 0.123 |
+| 5 1-of-10 naming, balanced accuracy (chance 0.10) | – | 0.307 | 0.170 | – |
+
+**Robustness checks named in the plan:**
+
+- R1 largest group: removing one dog's pairs at a time keeps vocal at 0.659 to 0.714 and Δ at
+  0.090 to 0.130. Without the dog with the most test events: vocal 0.705, Δ 0.110.
+- R2 reading sensitivity: a symmetric Hann window gives vocal 0.6929, background 0.5825, Δ 0.1105.
+  A bootstrap over distinct drawn dogs gives a narrower Δ interval, 0.034 to 0.178. Neither
+  changes the decision.
+
+### Exploratory, after scoring: diff against T-40's code
+
+After `72425e5` I read `experiments/s02_pant_identity.py` and T-40's JSON. The two codes agree on
+every rule I listed, with two differences:
+
+1. **Window shape.** T-40 uses a symmetric Hann window (`numpy.hanning`); A7 chose a periodic one.
+   This moves the point estimates by at most 0.0002.
+2. **Permutation draws.** T-40 draws all permutations at once as `argsort` of `rng.random`, with the
+   identity as row 0; A11 called `rng.permutation` 10,000 times. Same p formula, different draws.
+   This moves the background p from 0.052 to 0.055 and the Δ p from 0.024 to 0.022.
+
+The bootstrap draws were already identical (same generator, same call, same dog order). Smaller
+readings that gave the same counts here: T-40 treats any `Human` text as human (A15 required the
+`noise` tier), uses Python `round` for sample indices, and defines the odd microphone from the
+`Microphone` column, not `Channels`. With both choices switched to T-40's
+(`experiments/t40_pant_identity_reimpl_explore.py`, output
+[exploratory JSON](2026-12-23-t40-pant-identity-reimpl-exploratory.json), SHA-256
+`8e4081555e8f6150cf6d181386f8a854b3db5f3870aae22da78a012df2817faa`), this code gives every published
+primary number to 5 decimals: vocal 0.69293 (0.61902 to 0.77632), background 0.58246 (0.47120 to
+0.68732, p 0.05219), Δ 0.11048 (0.02554 to 0.19908, p 0.024). The checks also match T-40's JSON to
+the precision shown above. One wording slip in T-40's plan: it calls the `S`/`G` file-name letter a
+"partner letter"; the readme says it codes the microphone. Its check 4 used the metadata, so no
+number changes.
+
+### Interpretation
+
+- Control outcome and plausible remaining confounds: the background arm and the frozen checks behave
+  as in T-40. Background alone nearly identifies dogs (0.58, p 0.055). Recording day stays a
+  plausible confound: the only 4 same-date pairs, from 2 dates, score 0.534 against 0.708 for
+  different-date pairs. This rebuild cannot test that; it reuses the same recordings.
+- Conclusion, no stronger than the evidence: T-40's numbers are not an artefact of its code. A
+  second implementation written from the plan text alone gives the same result within 0.0005, and
+  the remaining gap comes from two documented readings. The scientific claim is unchanged: in these
+  ten dogs, later-session pants match the dog's own first-session profile more often than
+  same-session background does, within one day, with a weak day control. Nothing here says what a
+  pant means.
+- Evidence strength: strong for computational reproducibility on the same data; adds no new
+  biological evidence. Not blind to the headline.
+- Limits: same recordings, same accountable handle and the same agent family as T-40, so this is a
+  replay by new code, not a replication. 10 dogs; 4 same-date pairs. My readings were fixed before
+  seeing the code but after knowing the published numbers.
+- One next discriminating test: run this harness, unchanged, on new permitted play recordings in
+  which each dog is recorded on two or more days and each day has two or more dogs. The decisive
+  number is vocal minus background on same-day pairs scored across days. If it stays above 0, a
+  dog-specific pant survives the recording day; if it falls to 0, T-40's lead is the day.
+
+### Reproduction
+
+From a clean worktree at this PR's head, with S02 files 03, 04 and 05 from the Zenodo record in a
+private folder `$D` outside Git (MD5 above):
+
+```sh
+python3.13 -m venv env && env/bin/pip install numpy==2.4.6 scipy==1.17.1 soundfile==0.14.0
+env/bin/python -m unittest tests.test_t40_pant_identity_reimpl -v
+OMP_NUM_THREADS=2 env/bin/python -I experiments/t40_pant_identity_reimpl.py \
+  "$D/03 Play session recordings.zip" "$D/04 Annotations.zip" "$D/05 Metadata.csv" --out primary.json
+OMP_NUM_THREADS=2 env/bin/python -I experiments/t40_pant_identity_reimpl_explore.py \
+  "$D/03 Play session recordings.zip" "$D/04 Annotations.zip" "$D/05 Metadata.csv" --out explore.json
+```
+
+`primary.json` should equal the committed JSON apart from `runtime.seconds`.
+
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: T-40. Parent: PR #40, plan
-  `876be69`. This plan commit and the draft PR are added once they exist.
+  `876be69`. This test: plan `cca84af`, harness `c2e60a8`, primary result `72425e5`, draft
+  [PR #90](https://github.com/lazarevtill/pets2human/pull/90).
 - Track owner / data steward / analyst / checker: track owner, data steward, analyst and first
   self-check are one agent, Claude Code (Opus 5.5) in loop cycle 3. Accountable handle
   @lazarevtill. The independent checker is a separate agent, pending.
-- Output from each role and unresolved responsibility: steward: source pinned, digests checked,
-  eligibility recounted. Analyst and checker: pending.
-- Independent replay or self-check; separate fresh-data replication if any: pending; none.
-- Links to contribution log, source-use row and proposed discovery impact: added with the result.
+- Output from each role and unresolved responsibility: steward: source pinned, licence checked,
+  four MD5s matched, eligibility recounted from WAV headers and annotations before the plan.
+  Analyst: harness, synthetic tests, one primary score, R1 and R2, the exploratory diff. Unresolved:
+  the independent checker's replay.
+- Independent replay or self-check; separate fresh-data replication if any: self-check only so far.
+  The pre-plan recount (separate scratch code) and the harness gave the same counts; the
+  exploratory run recomputed the primary reading through a second code path and matched. No
+  fresh-data replication.
+- Links to contribution log, source-use row and proposed discovery impact: [LOG.md](../../LOG.md),
+  [SOURCES.md use log](../../SOURCES.md#use-log), [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md).
+  Proposed impact: the README T-40 finding is qualified (now independently reimplemented); no
+  number changes.
