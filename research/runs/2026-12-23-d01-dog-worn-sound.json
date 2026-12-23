@@ -66,13 +66,14 @@
    ]
   },
   "human_sound_against_voiced_within_3_db_in_the_room": {
-   "dogs": 5,
-   "dates": 4,
-   "w_db": -3.16,
+   "dogs": 4,
+   "dates": 3,
+   "w_db": -1.9,
    "ci95": [
-    -6.288,
-    -0.636
-   ]
+    -3.7,
+    -0.2
+   ],
+   "note": "Corrected after the independent check. Values transcribed to one decimal place from the run record at 0c021a3. One dog with fewer than five voiced sounds was excluded."
   },
   "level_above_own_background_db": {
    "voiced": {

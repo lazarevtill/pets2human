@@ -12,8 +12,10 @@ are too few to conclude anything about where the microphone was. As planned, the
 - Dataset source, pinned version and permitted use: S02, Cuaya et al., [Zenodo 23806945](https://doi.org/10.5281/zenodo.23806945), release of 2026-10-30,
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); caregivers consented to public sharing. Local analysis with credit; only totals are published
 
-> **Update after #111's independent check, 2026-12-23.** The plan below calls `M1` a mix of the two *room* microphones. The mix is confirmed, but its second part, `M3`, may
-> itself be the microphone on the dog. "Room mix" below means that mix. Cohort, scores and verdict do not change.
+> **Update after #111's independent check, 2026-12-23.** The plan below calls `M1` a mix of the two *room* microphones. The [file audit](https://github.com/lazarevtill/pets2human/pull/111)
+> found evidence of a mix in the 14 dogs with both comparison tracks. Three dogs lack one of those tracks.
+> "Room mix" below refers to the released `M1` file. The physical source of `M3` remains uncertain.
+> Cohort, scores and verdict do not change.
 
 ## Question
 
@@ -142,7 +144,11 @@ coverage rule, so it also keeps the dog that left.
 | At least 6 dB above the background in both recordings | 4, 3 | −4.1 dB (−8.4 to −0.1) |
 | Human sounds against dog sounds equally loud in the room (±3 dB) | 4, 3 | −1.9 dB (−3.7 to −0.2) |
 
-The last row first read −3.2 dB (−6.3 to −0.6) for 5 dogs, because it let in a dog with fewer than 5 voiced sounds. The independent check found this.
+The independent check found that the last row included one dog with fewer than five voiced sounds.
+The [superseded output](https://github.com/lazarevtill/pets2human/blob/0c021a374ed1eea944c0916f7a53bbf3a398dd517a179ae907f5926e471605fb/research/runs/2026-12-23-d01-dog-worn-sound.json)
+gave −3.16 dB (−6.288 to −0.636) for five dogs on four dates. The aggregate JSON now follows the
+corrected table above, at its published precision of one decimal place. This was a transcription
+from the independent check. The maintainer used no recordings. Step 1 and the stop decision are unchanged.
 
 **The dog's voice also stands out less in the video.** It is 26 dB above the background in the room and 19 dB in the video (5 dogs). Human sounds: 15 and 11 dB (7 dogs). A microphone on the
 dog should do better than the room, unless its own rubbing noise fills the gaps.
