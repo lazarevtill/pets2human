@@ -30,12 +30,12 @@ def row(listener, dog, g1, g2, t1, z1, z2, pick_first, start="left", dog2=None, 
             float(side == blt), None, None, None]
 
 
-def sheets(rows):
-    sounds = {(r[2], r[3]) for r in rows}
-    weight = {}
-    for a, b in sounds:
-        weight.setdefault(a, 10.0 + len(weight))
-        weight.setdefault(b, 10.0 + len(weight))
+WEIGHTS = {"s0-1": 10.0, "s1-1": 20.0}  # acoust weights of the two-dog sounds: s1 is the heavier dog
+
+
+def sheets(rows, weights=WEIGHTS):
+    # Explicit map: weights given in set order depended on PYTHONHASHSEED and could flip the heavier dog.
+    weight = {k: weights.get(k, 15.0) for k in sorted({x for r in rows for x in (r[2], r[3])})}
     return {"data": [HEAD] + rows, "acoust": [["sound", "w"]] + [[k, v] for k, v in weight.items()],
             "subject final": [["#"]] + [[x] for x in sorted({r[0] for r in rows})][:-1]}
 
@@ -56,10 +56,9 @@ def mixed(choose_woman):
             out.append(row(float(listener), d, 2.0, 2.0, 1, 1.0, 2.0, True))
         for d in ("s1", "s3"):  # listeners pick the smaller stranger's growl
             out.append(row(float(listener), d, 1.0, 1.0, 1, 2.0, 1.0, True))
-    weights = {"s0-1": 10.0, "s1-1": 20.0}
     for listener in range(5):
         out.append(row(float(listener), "s0", None, None, None, None, None, listener < 4, dog2="s1",
-                       w=(weights["s0-1"], weights["s1-1"])))
+                       w=(WEIGHTS["s0-1"], WEIGHTS["s1-1"])))
     return out
 
 
@@ -129,6 +128,11 @@ class EndToEnd(unittest.TestCase):
         rows[0][-1] = None
         with self.assertRaises(ValueError):
             s.analyse(sheets(rows), expect=EXPECT)
+
+    def test_heavier_side_mismatch_stops(self):
+        reversed_weights = {"s0-1": WEIGHTS["s1-1"], "s1-1": WEIGHTS["s0-1"]}
+        with self.assertRaises(ValueError):
+            s.analyse(sheets(mixed(lambda d, l: True), weights=reversed_weights), expect=EXPECT)
 
     def test_eligible_set_is_frozen(self):
         with self.assertRaises(ValueError):

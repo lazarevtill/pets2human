@@ -2,8 +2,10 @@
 
 - Status: **inconclusive**, as forecast. Plan frozen in `76273ae`, harness committed in `d810ce0`,
   Amendment 1 (mapping check, no share read) in `dc79d15`, then scored once. Dog-level share 0.527
-  (0.463 to 0.589), exact p = 0.40. The positive control passed. Self-checked by a second route;
-  an independent checker agent replays afterwards. Reanalysis of one study, not a new sample.
+  (0.463 to 0.589), exact p = 0.40. The positive control passed. Self-checked by a second route
+  and [independently checked](https://github.com/lazarevtill/pets2human/pull/99#issuecomment-7986405205): every number replayed. A flaky
+  test fixture, a next-test procedure and one sentence were fixed after that check
+  ([changes](#changes-after-independent-check-2026-12-23)). Reanalysis of one study, not a new sample.
 - Species and scope: dog growls, judged by human listeners. One published online listening study
   (S180), reanalyzed. No sound is played, fetched or published. This checks how a published claim
   was counted. It says nothing about what a dog means or intends.
@@ -294,8 +296,9 @@ preference holds for dogs' growls in general.
 
 1. **Positive control, dog size: passed.** Choosing the heavier dog in 3,400 two-dog answers (56
    dogs, 269 listeners): 0.597 (0.531 to 0.665) with the multiway dog and listener bootstrap; 0.581
-   to 0.614 at the answer level. Published: about 0.599. No draw lost all pairs. So dogs as units
-   can still show an effect of this size. The method is not simply too weak.
+   to 0.614 at the answer level. Published: about 0.599. No draw lost all pairs. So the dog-level
+   estimator can detect an effect of about 0.1 across 56 dogs. That does not show it has power for
+   a 0.034 effect across 23 dogs (see [Limits](#limits)).
 2. **Larger-stranger growl (33 same-sex dogs, 4,015 answers):** P = 0.516 (0.465 to 0.571); exact
    sign-flip p = 0.53 (computed by the shared code, not planned for this control). Answer level
    0.514 (0.499 to 0.530), binomial p = 0.072. Inconclusive. Direction: the released sheet leans
@@ -387,8 +390,44 @@ Across the 23 man-and-woman dogs, does each dog's woman-growl share follow its w
 difference in growl length (sheet `acoust`, `cl`)? The paper reports that length difference drove
 choices toward the woman's growl. If the dog spread follows the length difference, listeners track
 a length cue that varies by dog, not stranger sex as such. If it does not, the spread needs another
-explanation. Freeze a Spearman rank correlation with an exact permutation over dogs, and pitch and
-dF as secondary cues, before reading `acoust` against these shares. No model is needed.
+explanation. Freeze a Spearman rank correlation, and pitch and dF as secondary cues, before reading
+`acoust` against these shares. Test it with a Monte Carlo permutation: shuffle the shares across dogs
+within the two recording-order strata, 100,000 draws with a fixed seed, p = (1 + hits) / (1 + draws).
+Full enumeration would need 23! orderings, which is not feasible. No model is needed.
+
+## Changes after independent check (2026-12-23)
+
+An independent checker agent replayed `0ed18db` ([check](https://github.com/lazarevtill/pets2human/pull/99#issuecomment-7986405205)). It
+got byte-identical JSON from both scripts and matched every number with its own reader and code. Its
+decision was "fix needed" for the points below; the first two were also raised in an earlier
+[review comment](https://github.com/lazarevtill/pets2human/pull/99#issuecomment-7986235604). The frozen plan, the scoring code, the
+results and the verdict did not change.
+
+1. **Flaky synthetic test (major).** `sheets()` in
+   [`tests/test_s180_listener_choice.py`](../../tests/test_s180_listener_choice.py) gave each sound
+   its `acoust` weight in the iteration order of a set. That order depends on `PYTHONHASHSEED`. But
+   `mixed()` set the heavier side of the two-dog rows from fixed weights (`s0-1` 10, `s1-1` 20). In the
+   check, for 9 of 20 seeds the fixture contradicted itself, and two end-to-end tests stopped at
+   `blt_vs_acoust_weight`. So the earlier claim that the full suite passes was not reliable. One
+   earlier full-suite run had shown 2 errors that I did not trace and called probably flaky under
+   load; this bug most likely caused them. Fix: one explicit weight map (`WEIGHTS`) used by both
+   helpers. A new test reverses the map and expects the run to stop, so the mapping check stays
+   strict. After the fix, the test module passed under `PYTHONHASHSEED` 0 to 19 (20 of 20); the old
+   fixture still fails under seed 2. The full suite passed under seeds 0 and 2: 499 tests, 1 skipped.
+2. **Next test procedure.** The next test asked for an "exact permutation over dogs". For 23 dogs
+   that means 23! orderings. It now names a fixed-seed Monte Carlo permutation with 100,000 draws.
+3. **Wording.** Planned control 1 said "So dogs as units can still show an effect of this size. The
+   method is not simply too weak." That overstated it. The control shows the estimator can detect
+   about 0.1 across 56 dogs, not that it has power for 0.034 across 23 dogs. The sentence now says
+   so.
+4. **Records.** The status line, the handoffs below, LOG.md and DISCOVERY_REVIEWS.md now cite the
+   independent check instead of "pending". The SOURCES.md row is unchanged: no new data was read.
+
+Rerun after the fix: both scripts gave the same SHA-256 as under [Reproduction](#reproduction).
+The checker's own exploratory checks, for the record: averaging each dog's share over the two
+playback orders leaves P at 0.529 and the per-dog SD at 0.155, so playback order does not explain
+the dog spread; on same-sex rows, `s_size` code 1 is the heavier stranger on 93% of rows and the
+taller on 97%, which supports the reading of Table S10 above.
 
 ## Handoffs and track record
 
@@ -400,13 +439,14 @@ dF as secondary cues, before reading `acoust` against these shares. No model is 
   [PR #52](https://github.com/lazarevtill/pets2human/pull/52); different question.
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill in the
   first three roles and as first self-checker. The roles overlap: one agent did all four in sequence.
-  An independent checker agent replays afterwards.
+  A separate checker agent replayed the PR ([check](https://github.com/lazarevtill/pets2human/pull/99#issuecomment-7986405205)).
 - Output from each role and unresolved responsibility: steward, source terms, design facts, code
   meanings and the gap audit above; analyst, the planned run and its JSON; self-checker, the second
-  route and its JSON. Open: the independent replay; the 25 missing listeners (only the authors can
-  supply them).
+  route and its JSON. Open: the 25 missing listeners (only the authors can supply them).
 - Independent replay or self-check; separate fresh-data replication if any: self-check by a second
-  route on the same data, identical numbers. No fresh-data replication.
+  route on the same data, identical numbers. Independent replay by a separate checker agent at
+  `0ed18db`: byte-identical JSON and matching numbers by its own code; fixes in
+  [Changes after independent check](#changes-after-independent-check-2026-12-23). No fresh-data replication.
 - Independence: no PR or branch analyses S180 listener choices (checked 2026-12-23 with
   `gh pr list --state all --limit 300` and `git ls-remote --heads origin`, before the plan commit).
 - Links: [LOG.md](../../LOG.md) T-99 rows, [SOURCES.md](../../SOURCES.md#use-log) use-log row for
