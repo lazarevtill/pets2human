@@ -1,15 +1,19 @@
 # Run: can whine summaries pick out a puppy's pheromone sessions when that puppy is unseen?
 
-- Status: **primary blocked, not scored** (needs the user's model-fitting approval). **Secondary
+- Status: **primary supported within scope, as a pheromone-or-room result.** For puppies from
+  litters the model had not seen, it ranked the pheromone-room session above the same puppy's other
+  session in 89% of pairs, averaged over puppies (within-puppy AUC 0.886, 0.821 to 0.943; test day
+  alone 0.607). The test was not blind: the secondary results on the same sessions were already known. **Secondary
   supported within scope:** with one value per puppy, shimmer is 1.56 points lower with
   pheromone (−1.97 to −1.16; 34 of 35 puppies). The harness f0 drop holds on average but in only
-  22 of 35 puppies. Room and pheromone are confounded. Plan frozen in `3c8e9ad`; the no-fit
-  analyses were scored once.
+  22 of 35 puppies. Room and pheromone are fully confounded. Plan frozen in `3c8e9ad`; the no-fit
+  analyses were scored once on 2026-12-22, the primary once on 2026-12-23 at `4633570`.
 - Species and scope: dogs; 35 Beagle puppies, about 8 weeks old, from one breeding facility;
   one context (10 minutes alone in a crate after separation from mother and littermates).
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code
   (Opus 5.5) acts as track owner, data steward, analyst and first checker. An independent
-  checker agent reviews the PR afterwards.
+  checker agent reviews the PR afterwards. Claude Code (Opus 5.6) was analyst and data steward
+  for the primary on 2026-12-23.
 - Date: 2026-12-22. Runtime: Python 3.13, NumPy 2.4; SciPy 1.17 for the self-check only (shared
   project venv). No new packages.
 - Track: T-54 ([PR #54](https://github.com/lazarevtill/pets2human/pull/54)), opened as new.
@@ -208,11 +212,51 @@ over 0.5. The margin over 0.5 is then the stricter reading and will be stated fi
 The primary runs once with `--primary` on the commit that holds this amendment, the code and its
 synthetic tests, and is written to its own JSON file. The secondary JSON is not rewritten.
 
-## Results (scored once, 2026-12-22)
+## Primary results (scored once, 2026-12-23, commit `4633570`)
+
+Output: [primary JSON](2026-12-22-ext-puppy-pheromone-heldout-primary.json). Input SHA-256 matched.
+139 sessions, 35 puppies, 7 folds with one litter held out in each. Python 3.13, NumPy 2.3.5,
+scikit-learn 1.7.2. No convergence warning.
+
+| Model | Mean within-puppy AUC | 95% puppy bootstrap | 95% litter bootstrap |
+| --- | --- | --- | --- |
+| **Six acoustic features** | **0.886** | **0.821 to 0.943** | 0.842 to 0.947 |
+| Test day only, same sessions | 0.607 | 0.500 to 0.718 | 0.579 to 0.658 |
+| **Acoustic minus day-only, paired** | **+0.279** | **+0.146 to +0.404** | not planned |
+
+**Verdict under the frozen rule: supported.** The mean is at least 0.60, its interval lies above 0.5,
+and the paired interval lies above 0. The falsifier was not met.
+
+Number of puppies at each within-puppy AUC:
+
+| AUC | 0 | 0.25 | 0.375 | 0.5 | 0.625 | 0.75 | 1 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Six acoustic features | 0 | 0 | 0 | 5 | 0 | 6 | 24 |
+| Test day only | 4 | 4 | 2 | 6 | 4 | 4 | 11 |
+
+All pairs were ordered correctly in 24 of 35 puppies. In 5 puppies the order was no better than
+chance. The acoustic model scored higher than day-only in 23 puppies, equal in 8 and lower in 4.
+
+| Check | Result | Reading |
+| --- | --- | --- |
+| Day-only on all 140 sessions (amendment, item 1) | 0.593; paired interval +0.164 to +0.418 | The other reading of the plan gives the same outcome |
+| **Added control:** labels shuffled within puppy, full refit, 1,000 times | mean 0.500, SD 0.073, central 95% 0.357 to 0.636, highest 0.714; none reached 0.886, p = 0.001 (the floor, 1/1,001) | The pipeline's own chance level is 0.5, as expected before scoring. Centring did not shift it |
+| Self-check: separate parser, own Newton fit, no scikit-learn or harness code (local script, not committed) | 0.886, 0.607 and +0.279, with the same puppy counts | Same author and same data; not an independent replay |
+
+What this measures: whether whine summaries order one puppy's sessions by condition, given a model
+from other litters. **It is a pheromone-or-room result.** Both pheromone conditions were recorded in one
+room and both others in another. A model that only learned the sound of the room would score the same way.
+
+The proposal forecast 0.55 to 0.65. The score is far above that. After the secondary results it was
+expected. Ordering by lower shimmer alone gave 0.893 in test 4 below, so the six-feature model shows no
+gain over that one measure. This comparison is descriptive: test 4 took its direction from the paper.
+
+## Secondary results (scored once, 2026-12-22)
 
 Output: [aggregate JSON](2026-12-22-ext-puppy-pheromone-heldout.json). Input SHA-256 matched.
+On 2026-12-23 the updated script reproduced this file byte for byte.
 
-**Primary: not scored.** No model was fitted. See the run condition above.
+The primary was not scored on this date.
 
 Counts: 140 sessions, 139 with all six features (one BOTH session has no acoustic values);
 35 puppies, all eligible; 7 litters of 7, 7, 7, 6, 6, 1 and 1 puppies.
@@ -256,7 +300,7 @@ The floor of 0.00005 is 1/20,001, the smallest p that 20,000 flips can give.
   not track pheromone: lower bound Wilcoxon p = 0.72, upper bound p = 0.15. So the shimmer drop
   is not explained by different pitch windows.
 
-### Forecasts
+### Forecasts (written 2026-12-22, before the primary was scored)
 
 Test 1 survived, as forecast. Test 2 survived, as forecast. Test 4 (0.89) came out above the
 forecast range of 0.65 to 0.85. Shimmer alone orders 89% of within-puppy pairs in the published
@@ -271,10 +315,13 @@ In this table, sessions with pheromone had lower shimmer than the same puppy's o
 model, on day order or on one litter. The harness lowered mean f0 on average, but in only 22 of
 35 puppies.
 
+A model fitted on the other litters also ordered an unseen puppy's sessions: the pheromone session
+scored higher in 89% of a puppy's pairs on average (82% to 94%), against 61% for test day alone. So the
+shift in the recordings is regular enough to carry over to new litters in this study.
+
 This is a reanalysis of the table the authors analyzed, not a replication. Pheromone and room
-are confounded, so it does not show that the pheromone caused the shift. It does not show that
-a model can pick out pheromone sessions in an unseen puppy: the primary was not scored. It says
-nothing about arousal or what a whine means.
+are confounded, so it does not show that the pheromone caused the shift, or that the model detects
+pheromone. It may detect the room. It says nothing about arousal or what a whine means.
 
 ## Evidence strength
 
@@ -282,11 +329,22 @@ nothing about arousal or what a whine means.
   litters, robust to day order). Same data as the paper.
 - Pheromone as the cause: weak; the room confound cannot be removed with these data.
 - Harness lowering f0: moderate on the mean, weak on consistency across puppies.
-- Held-out detection (primary): none yet.
+- Held-out ordering of sessions, pheromone-or-room (primary): moderate, inside this study only.
+  It holds across litters and is far above the shuffled-label scores. It was not blind, and it comes
+  from one facility and one pair of rooms.
+- Held-out detection of the pheromone itself: none.
 
 ## Limits
 
-- Room and pheromone are fully confounded by design.
+- Room and pheromone are fully confounded by design. This applies to the primary as much as to
+  every secondary number.
+- The primary was not blind. Shimmer, HNR and jitter were already known to differ in these sessions.
+- The model compares a puppy's sessions with that puppy's own mean, so it needs the puppy's other
+  sessions. It cannot label a single recording of a new puppy.
+- Both bootstraps hold the predictions fixed, so they leave out the uncertainty from refitting.
+  With 7 litters, two of one puppy, the litter interval is rough and may be too narrow.
+- The first independent check found that every edited audio file name carries a condition code, so
+  the acoustic measurement may not have been blind to condition.
 - Same 35 puppies the authors analyzed; one facility, one breed, 7 litters (two of one puppy).
   The study was funded by the maker of the tested products.
 - The session values were measured by the authors. Whether the acoustic analysis was blind to
@@ -300,20 +358,21 @@ Separate room from pheromone. The authors' session recordings (not public; avail
 them on request) include the gaps between whines. If background noise or reverberation differs
 between the two rooms, and the shimmer drop shrinks when sessions are matched on it, the drop is
 a room effect. If the rooms match and the drop stays, pheromone remains the better explanation.
-This needs the maintainer to ask the authors; this run contacted no one. Separately, the frozen
-primary can be scored once when the user records the ml-pipeline gate approval.
+This needs the maintainer to ask the authors; this run contacted no one. The same test now decides
+how to read the primary: score the frozen model again on sessions matched on background level.
 
 ## Reproduction
 
 ```
 python -B -m experiments.puppy_pheromone_heldout PATH/TO/database.xlsx --out research/runs/2026-12-22-ext-puppy-pheromone-heldout.json
+python -B -m experiments.puppy_pheromone_heldout PATH/TO/database.xlsx --primary --out research/runs/2026-12-22-ext-puppy-pheromone-heldout-primary.json
 python -B -m experiments.puppy_pheromone_heldout_check PATH/TO/database.xlsx
 python -B -m unittest tests.test_puppy_pheromone_heldout
 ```
 
 Get `database.xlsx` from [Zenodo 19050512](https://doi.org/10.5281/zenodo.19050512) and check the
-SHA-256 above; the script refuses any other file. Runs in about a second with NumPy only (the
-check also needs SciPy).
+SHA-256 above; the script refuses any other file. The secondary runs in about a second with NumPy
+only (the check also needs SciPy). `--primary` needs scikit-learn and about a minute of CPU time.
 
 ## Deviations from the plan
 
@@ -322,6 +381,14 @@ check also needs SciPy).
 - Bootstrap intervals for tests 1 and 2 were added after the plan commit and before scoring.
 - The self-check, the f0 sign test and the pitch-window check were added after scoring. They are
   labelled exploratory and change no planned verdict.
+- Primary: the plan's open choices were fixed in the 2026-12-23 amendment, pushed in `4633570` before
+  scoring. No deviation from the frozen model, folds, metric or rule. The scoring run started from
+  that commit, and its output was not regenerated.
+- Primary: the shuffled-label control and the 140-session day-only score were added in the same
+  amendment. The self-check was added after scoring. None can change the verdict.
+- Wording correction, 2026-12-23, from the first independent check: the exploratory pitch-window
+  line above says the drop "is not explained by different pitch windows". A non-significant test
+  cannot show that. Read it as: this gives no sign that pitch windows explain the drop.
 
 ## Handoffs and track record
 
@@ -333,9 +400,11 @@ check also needs SciPy).
   owner, steward, analyst and first checker. An independent checker agent reviews afterwards.
 - Output from each role and unresolved responsibility: steward checked the digest, terms and
   table structure, and kept names, file names and dates out of Git; analyst ran the no-fit tests
-  once; first checker recounted tests 1 and 2 with separate code. Unresolved: the primary model
-  fit needs the user's ml-pipeline gate approval (Gates A, B and C, or matching overrides) in this
-  worktree, or the user scores it.
-- Independent replay or self-check: self-check only, by the same agent. No new puppies.
+  once; first checker recounted tests 1 and 2 with separate code. On 2026-12-23 the analyst added
+  the primary to the harness, pushed it, scored it once and recounted it with separate code.
+  Unresolved: an independent check of the primary.
+- Independent replay or self-check: the secondary passed an
+  [independent check](https://github.com/lazarevtill/pets2human/pull/54#issuecomment-7937018395) on
+  the same data. The primary has a self-check only. No new puppies.
 - Links to contribution log, source-use row and proposed discovery impact: [LOG.md](../../LOG.md),
   [SOURCES.md](../../SOURCES.md) (S68), [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md).
