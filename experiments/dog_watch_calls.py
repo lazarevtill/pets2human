@@ -1,6 +1,7 @@
 """In home videos, do dogs call more while they are marked as watching a person?
 
     python -m experiments.dog_watch_calls tracks TRAIN_ZIP VAL_ZIP PRIVATE_DIR
+    python -m experiments.dog_watch_calls licences PRIVATE_DIR OUT_JSON
     python -m experiments.dog_watch_calls fetch PRIVATE_DIR
     python -m experiments.dog_watch_calls threshold FSD_DIR YAMNET_DIR PRIVATE_DIR OUT_JSON
     python -m experiments.dog_watch_calls listen YAMNET_DIR PRIVATE_DIR
@@ -9,7 +10,8 @@
 
 TRAIN_ZIP and VAL_ZIP are the VidOR annotation archives, FSD_DIR holds the unpacked FSD50K ground truth, YAMNET_DIR
 yamnet.tflite. PRIVATE_DIR gets everything tied to single videos and never leaves the machine; OUT_JSON gets aggregates.
-`count` applies the go-or-stop rule and simulates power without relating any call to any watching spell; only `score`
+`licences` asks Flickr's public oEmbed service for the licence of each video; every later step uses only videos with a
+Creative Commons licence there. `threshold` keeps what is already in OUT_JSON. `count` applies the go-or-stop rule and simulates power without relating any call to any watching spell; only `score`
 does that. Needs macOS afconvert and experiments/yamnet_cat_labels_requirements.txt.
 """
 import csv
@@ -18,10 +20,14 @@ import json
 import struct
 import subprocess
 import sys
+import time
+import urllib.error
+import urllib.parse
 import urllib.request
 import wave
 import zipfile
 import zlib
+from collections import Counter
 from functools import lru_cache
 from pathlib import Path
 from statistics import NormalDist
@@ -311,9 +317,50 @@ def make_tracks(train, val, private):
             "minutes_outside": round(sum((sum(t["usable"]) - sum(t["watch"])) / t["fps"] for t in kept) / 60, 1)}
 
 
+def short_link(photo):
+    """Flickr's short link for a numeric ID; VidOR keeps the Flickr IDs of its videos."""
+    digits, n, out = "123456789abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ", int(photo), ""
+    while n:
+        n, r = divmod(n, 58)
+        out = digits[r] + out
+    return "https://flic.kr/p/" + out
+
+
+def public_licence(photo):
+    """What Flickr states publicly, without a login: a licence name, "none shown" or "not found"."""
+    url = "https://www.flickr.com/services/oembed/?format=json&url=" + urllib.parse.quote(short_link(photo), safe="")
+    for wait in (5, 10, 20, None):
+        try:
+            return json.load(urllib.request.urlopen(url, timeout=60)).get("license") or "none shown"
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return "not found"
+            if wait is None:
+                raise
+            time.sleep(wait)
+
+
+def licences(private, out):
+    """Write each video's public licence to PRIVATE_DIR and the counts to OUT_JSON."""
+    private, out = Path(private), Path(out)
+    path = private / "licences.json"
+    found = json.loads(path.read_text()) if path.exists() else {}
+    for t in json.loads((private / "tracks.json").read_text()):
+        if t["id"] not in found:
+            found[t["id"]] = public_licence(t["id"])
+            path.write_text(json.dumps(found))
+            time.sleep(.5)
+    result = json.loads(out.read_text()) if out.exists() else {}
+    result["licences"] = dict(sorted(Counter(found.values()).items()))
+    out.write_text(json.dumps(result, indent=1) + "\n")
+    return result
+
+
 def load_tracks(private):
-    return [{**t, **{k: np.array(t[k]) for k in ("usable", "watch", "area")}}
-            for t in json.loads((Path(private) / "tracks.json").read_text())]
+    """Only videos with a public Creative Commons licence; fails if licences were not checked."""
+    licence = json.loads((Path(private) / "licences.json").read_text())
+    return [{**t, **{k: np.array(t[k]) for k in ("usable", "watch", "area")}, "licence": licence[t["id"]]}
+            for t in json.loads((Path(private) / "tracks.json").read_text()) if licence[t["id"]].startswith("CC ")]
 
 
 def fetch(private):
@@ -369,7 +416,8 @@ def set_threshold(fsd, yamnet, private, out):
         seen[name] = net(decode(path, private), ROWS[1:]).max(1)
     windows_plain = np.concatenate([seen[k] for k in plain])
     flagged = {t: float((windows_plain >= t).mean()) for t in THRESHOLDS}
-    result = {"seed": SEED, "threshold": {"plain_clips": len(plain), "plain_windows": len(windows_plain), "bark_or_growling_clips": len(dogs),
+    result = json.loads(Path(out).read_text()) if Path(out).exists() else {}
+    result |= {"seed": SEED, "threshold": {"plain_clips": len(plain), "plain_windows": len(windows_plain), "bark_or_growling_clips": len(dogs),
               "clips_checked_against_official_crc": len(seen),
               "share_of_plain_windows_flagged": {str(t): round(v, 4) for t, v in flagged.items()},
               "share_of_clips_with_a_flag": {k: {str(t): round(float(np.mean([seen[c].max() >= t for c in group])), 4)
@@ -409,7 +457,7 @@ def load_windows(private):
         shift = d.get("soun", 0) - d.get("vide", 0)
         counts, inside, area = label_windows(t, len(s))
         if inside.any() and (counts & ~inside).any():
-            out.append({"id": int(t["id"]), "counts": counts, "inside": inside, "area": area, "speech": s[:, 0],
+            out.append({"id": int(t["id"]), "licence": t["licence"], "counts": counts, "inside": inside, "area": area, "speech": s[:, 0],
                         "classes": s[:, 1:7], "call": s[:, 1:7].max(1), "db": s[:, 7], "shift": shift,
                         "sound_seconds": len(s) * HOP / SR, "picture_seconds": len(t["usable"]) / t["fps"],
                         "onsets": np.flatnonzero(t["watch"][1:] & ~t["watch"][:-1]) / t["fps"] + 1 / t["fps"]})
@@ -531,7 +579,8 @@ def score(private, out):
         "5_rate_ratio": rate_ratio(heard, thr),
         "6_other_thresholds": {**{str(t): call_test(videos, t) for t in THRESHOLDS[max(i - 1, 0):i + 2] if t != thr},
                                "bark_class_only": call_test(videos, thr, lambda v: v["classes"][:, 0])},
-        "7_one_video_per_upload_group": call_test(one_per_upload(heard), thr)}
+        "7_one_video_per_upload_group": call_test(one_per_upload(heard), thr),
+        "8_without_no_derivatives_licences": call_test([v for v in heard if "ND" not in v["licence"]], thr)}
     if len(sides) > 1:
         before, after = np.array(sides).T
         result["secondary"]["3_direction"].update(before=float(before.mean()), after=float(after.mean()),
@@ -542,7 +591,7 @@ def score(private, out):
 
 
 if __name__ == "__main__":
-    todo = {"tracks": make_tracks, "fetch": fetch, "threshold": set_threshold, "listen": listen, "count": count, "score": score}
+    todo = {"tracks": make_tracks, "licences": licences, "fetch": fetch, "threshold": set_threshold, "listen": listen, "count": count, "score": score}
     if len(sys.argv) < 3 or sys.argv[1] not in todo:
         sys.exit(__doc__)
     print(json.dumps(todo[sys.argv[1]](*sys.argv[2:]), indent=1))

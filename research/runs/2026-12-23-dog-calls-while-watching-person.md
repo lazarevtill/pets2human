@@ -309,3 +309,52 @@ python -m experiments.dog_watch_calls score PRIVATE $OUT
 - The 100 video files were deleted once their sound was extracted. The sound and the FSD50K clips stay on the local
   machine until the check is done, then they are deleted.
 - Records: [log](../../LOG.md), [sources](../../SOURCES.md) (S411 to S413, S65), [discovery review](../../DISCOVERY_REVIEWS.md).
+
+---
+
+## Amendment 2 (2026-12-23, after the first score, before the recomputation)
+
+**What went wrong.** At 18:51 CET the maintainer asked for this test to stay a plan until each video's licence was
+established, or to be limited to videos with independently verified public terms. The videos were fetched from 18:56 and
+scored at 19:23. Nobody on this track had read the comment. The fault is the agents', not the maintainer's or the data's.
+
+**What was done.** VidOR keeps the Flickr ID of each video. Flickr's public
+[oEmbed service](https://www.flickr.com/services/oembed/) states the licence of a public item without a login. All 100
+eligible videos were looked up on 2026-12-23. The YFCC100M table was not used.
+
+| Public licence today | Videos |
+| --- | ---: |
+| CC BY 2.0 | 8 |
+| CC BY-SA 2.0 | 2 |
+| CC BY-NC 2.0 | 9 |
+| CC BY-NC-SA 2.0 | 16 |
+| CC BY-ND 2.0 | 16 |
+| CC BY-NC-ND 2.0 | 20 |
+| **Creative Commons, together** | **71** |
+| All Rights Reserved | 4 |
+| Item page answers, but shows no licence | 9 |
+| Not found | 16 |
+
+**Rule.** Only the 71 videos with a public Creative Commons licence are used. The other 29 are out, whatever they were
+published under before. Their sound and scores have been deleted. The rule looks at the licence and at nothing else. The harness
+now enforces it: without a licence check no later step reads any video.
+
+**What stays the same.** Eligibility, threshold 0.05, windows, primary, table, seed and secondary analyses. One analysis is
+added, which cannot change the verdict: the primary without the "no derivatives" licences (36 of the 71). Nothing
+derived from a video is shared, only totals, so those licences are not thought to forbid this use. The extra analysis shows what the
+result would be if the maintainer reads them more strictly.
+
+**Go or stop, recounted: go.** 35 of the 71 videos have a call window (2,971 usable windows, 284 with a call; nine videos have
+only one). m = 0.124, so the "contradicted" line is 0.050. Simulated power is lower than before:
+
+| True rate inside / outside | Supported | Inconclusive | Contradicted |
+| ---: | ---: | ---: | ---: |
+| 1 | 4% | 38% | 59% |
+| 1.5 | 52% | 43% | 5% |
+| 2 | 92% | 8% | 0% |
+
+**Status of the new number.** It is not a fresh test. The result for all 100 videos was known when this was written, and most
+of the same videos are used again. The new number replaces the first as this run's result, and it is labelled retrospective.
+The first score stays in the history of this branch at `a87e262` and is not used for any claim.
+
+**Forecast:** close to the first difference with a wider interval, so probably inconclusive.

@@ -184,7 +184,10 @@ class Files(unittest.TestCase):
             s[:, 7] = -40
             scores[str(i * 10_000_000)] = s[::-1] if flip else s
         folder.mkdir()
-        (folder / "tracks.json").write_text(json.dumps(tracks))
+        (folder / "tracks.json").write_text(json.dumps(tracks + [{**tracks[0], "id": "7"}, {**tracks[0], "id": "8"}]))
+        (folder / "licences.json").write_text(json.dumps(
+            {**{k: "CC BY-ND 2.0" if k == "0" else "CC BY 2.0" for k in scores}, "7": "All Rights Reserved", "8": "not found"}))
+        scores["7"] = scores["8"] = scores["0"]
         (folder / "fetch.json").write_text(json.dumps({k: {"delays": {"vide": 0, "soun": 0}} for k in scores}))
         np.savez(folder / "scores.npz", **scores)
         (folder / "out.json").write_text(json.dumps({"threshold": {"threshold": .5}}))
@@ -207,8 +210,20 @@ class Files(unittest.TestCase):
                 self.assertGreater(done["secondary"]["5_rate_ratio"]["ratio"], 1.5)
                 self.assertEqual(done["secondary"]["1_speech"]["speech_difference"]["D"], 0)
                 self.assertEqual(done["secondary"]["7_one_video_per_upload_group"]["videos"], 20)
+                # The two videos without a Creative Commons licence have calls, and appear nowhere.
+                self.assertEqual(counted["count"]["videos_with_sound_and_both_kinds_of_window"], 20)
+                self.assertEqual(done["secondary"]["8_without_no_derivatives_licences"]["videos"], 19)
         finally:
             t.power = full
+
+    def test_no_track_is_read_before_licences_are_checked(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "tracks.json").write_text("[]")
+            with self.assertRaises(FileNotFoundError):
+                t.load_tracks(d)
+
+    def test_short_link_counts_in_base_58(self):
+        self.assertEqual([t.short_link(n)[18:] for n in (1, 57, 58, 58 * 58 + 9)], ["2", "Z", "21", "21a"])
 
     def test_score_refuses_after_a_stop(self):
         with tempfile.TemporaryDirectory() as d:
