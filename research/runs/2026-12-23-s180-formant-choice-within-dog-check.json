@@ -1,0 +1,119 @@
+{
+ "route": "authors' f_pref/p_pref/correct columns, pandas groupby, index bootstrap, seed 20261224",
+ "primary": {
+  "answers": 6802,
+  "dogs": 56,
+  "value": 0.4813,
+  "ci": [
+   0.4428,
+   0.5202
+  ],
+  "p": 0.30229
+ },
+ "answer_share": 0.4825,
+ "per_dog_sd": 0.1341,
+ "dogs_above_below_half": [
+  23,
+  31
+ ],
+ "control_a_heavier_dog_pooled": 0.5974,
+ "control_b_lower_dF_between_pooled": 0.5744,
+ "a_lower_pitch": {
+  "answers": 6802,
+  "dogs": 56,
+  "value": 0.5515,
+  "ci": [
+   0.5135,
+   0.5892
+  ],
+  "p": 0.00361
+ },
+ "c1_conflict": {
+  "answers": 2990,
+  "dogs": 41,
+  "value": 0.4052,
+  "ci": [
+   0.3439,
+   0.4672
+  ],
+  "p": 0.0026
+ },
+ "c2_agreement": {
+  "answers": 3812,
+  "dogs": 47,
+  "value": 0.5301,
+  "ci": [
+   0.4804,
+   0.5793
+  ],
+  "p": 0.17826
+ },
+ "f1_mixed": {
+  "answers": 2787,
+  "dogs": 23,
+  "value": 0.4544,
+  "ci": [
+   0.3893,
+   0.5182
+  ],
+  "p": 0.15674
+ },
+ "f2_same_sex": {
+  "answers": 4015,
+  "dogs": 33,
+  "value": 0.5001,
+  "ci": [
+   0.4531,
+   0.5469
+  ],
+  "p": 0.99546
+ },
+ "exploratory_pitch_balanced_lower_dF": {
+  "dogs": 32,
+  "value": 0.4679,
+  "p": 0.17692,
+  "dog_mean_difference_agree_minus_conflict": 0.1397
+ },
+ "exploratory_pitch_and_length_cells": {
+  "lower_pitch_longer": {
+   "answers": 1924,
+   "dogs": 32,
+   "value": 0.5645,
+   "ci": [
+    0.5019,
+    0.6278
+   ],
+   "p": 0.02205
+  },
+  "lower_pitch_shorter": {
+   "answers": 1888,
+   "dogs": 35,
+   "value": 0.5156,
+   "ci": [
+    0.4469,
+    0.5844
+   ],
+   "p": 0.61512
+  },
+  "higher_pitch_longer": {
+   "answers": 1020,
+   "dogs": 23,
+   "value": 0.4369,
+   "ci": [
+    0.3375,
+    0.5366
+   ],
+   "p": 0.19075
+  },
+  "higher_pitch_shorter": {
+   "answers": 1970,
+   "dogs": 31,
+   "value": 0.3978,
+   "ci": [
+    0.3259,
+    0.4688
+   ],
+   "p": 0.00541
+  }
+ }
+}

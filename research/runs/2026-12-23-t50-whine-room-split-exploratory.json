@@ -1,0 +1,134 @@
+{
+ "note": "exploratory, chosen after the primary result; cannot change the verdict",
+ "E1_single_feature": {
+  "average_dur_wh": {
+   "acc_A": 0.7933,
+   "acc_B": 0.7734,
+   "delta": -0.0199,
+   "delta_ci95": [
+    -0.0782,
+    0.0344
+   ]
+  },
+  "mean_pitch_vr": {
+   "acc_A": 0.7163,
+   "acc_B": 0.7232,
+   "delta": 0.0069,
+   "delta_ci95": [
+    -0.0389,
+    0.0491
+   ]
+  },
+  "std_deviation_vr": {
+   "acc_A": 0.7587,
+   "acc_B": 0.699,
+   "delta": -0.0597,
+   "delta_ci95": [
+    -0.1274,
+    0.0055
+   ]
+  },
+  "jitter_local": {
+   "acc_A": 0.6514,
+   "acc_B": 0.6453,
+   "delta": -0.0061,
+   "delta_ci95": [
+    -0.0692,
+    0.0526
+   ]
+  },
+  "shimmer_local": {
+   "acc_A": 0.6453,
+   "acc_B": 0.673,
+   "delta": 0.0277,
+   "delta_ci95": [
+    -0.0443,
+    0.0981
+   ]
+  },
+  "mean_harmonics_to_noise": {
+   "acc_A": 0.6202,
+   "acc_B": 0.6713,
+   "delta": 0.051,
+   "delta_ci95": [
+    -0.0069,
+    0.1128
+   ]
+  },
+  "entropy_mean": {
+   "acc_A": 0.7612,
+   "acc_B": 0.7388,
+   "delta": -0.0225,
+   "delta_ci95": [
+    -0.0918,
+    0.0386
+   ]
+  },
+  "prop_wh_nlp": {
+   "acc_A": 0.6825,
+   "acc_B": 0.6869,
+   "delta": 0.0043,
+   "delta_ci95": [
+    -0.0676,
+    0.082
+   ]
+  },
+  "mean_intensity_dB": {
+   "acc_A": 0.7249,
+   "acc_B": 0.7803,
+   "delta": 0.0554,
+   "delta_ci95": [
+    -0.0124,
+    0.1421
+   ]
+  }
+ },
+ "E2_leave_one_litter_out": {
+  "per_litter": [
+   {
+    "litter_size": 7,
+    "acc_A": 0.9383,
+    "delta": -0.0069
+   },
+   {
+    "litter_size": 7,
+    "acc_A": 0.9246,
+    "delta": -0.0096
+   },
+   {
+    "litter_size": 7,
+    "acc_A": 0.9547,
+    "delta": -0.0151
+   },
+   {
+    "litter_size": 6,
+    "acc_A": 0.9375,
+    "delta": -0.0306
+   },
+   {
+    "litter_size": 6,
+    "acc_A": 0.9433,
+    "delta": -0.0074
+   },
+   {
+    "litter_size": 1,
+    "acc_A": 0.9421,
+    "delta": -0.0129
+   },
+   {
+    "litter_size": 1,
+    "acc_A": 0.9385,
+    "delta": -0.0156
+   }
+  ],
+  "delta_range": [
+   -0.0306,
+   -0.0069
+  ],
+  "acc_A_range": [
+   0.9246,
+   0.9547
+  ],
+  "note": "normalisation kept from all rows; only the scored puppy pairs change"
+ }
+}

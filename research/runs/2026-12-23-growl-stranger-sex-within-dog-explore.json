@@ -1,0 +1,43 @@
+{
+ "exploratory": "chosen after scoring",
+ "seed": 20261223,
+ "m": {
+  "dogs": 15,
+  "order_shift_dF": -91.749,
+  "ci95": [
+   -172.3609,
+   -14.6212
+  ]
+ },
+ "f": {
+  "dogs": 18,
+  "order_shift_dF": -151.818,
+  "ci95": [
+   -247.1058,
+   -76.0537
+  ]
+ },
+ "mixed": {
+  "dogs": 23,
+  "order_shift_dF": 15.0931,
+  "ci95": [
+   -71.2371,
+   114.2264
+  ]
+ },
+ "same_sex": {
+  "dogs": 33,
+  "order_shift_dF": -124.0984,
+  "ci95": [
+   -185.8989,
+   -68.7932
+  ]
+ },
+ "mixed_minus_same_sex": {
+  "estimate": 139.1915,
+  "ci95": [
+   35.8576,
+   257.1196
+  ]
+ }
+}

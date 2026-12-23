@@ -1,0 +1,51 @@
+{
+ "exploratory": "chosen after scoring",
+ "seed": 20261224,
+ "primary_rho": -0.1549,
+ "dF_change_by_avoid_direction": {
+  "avoid_rose": {
+   "dogs": 35,
+   "mean_dF_2_minus_1": -66.8321,
+   "ci95": [
+    -134.3868,
+    6.8089
+   ],
+   "groups": {
+    "m": 8,
+    "f": 12,
+    "g": 15
+   }
+  },
+  "avoid_fell": {
+   "dogs": 21,
+   "mean_dF_2_minus_1": -54.0922,
+   "ci95": [
+    -130.3428,
+    25.2139
+   ],
+   "groups": {
+    "m": 7,
+    "f": 6,
+    "g": 8
+   }
+  }
+ },
+ "fisher_z_ci95": [
+  -0.4081,
+  0.1205
+ ],
+ "unstratified_bootstrap_ci95": [
+  -0.3785,
+  0.0923
+ ],
+ "pearson_raw_differences": {
+  "rho": -0.1617,
+  "p_perm": 0.2475,
+  "ci95": [
+   -0.3326,
+   -0.0116
+  ],
+  "dogs": 56,
+  "boot_undefined": 0
+ }
+}
