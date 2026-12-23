@@ -49,17 +49,18 @@ def exact_p(rows):
 def main(data_dir):
     aud = load(Path(data_dir) / "data_auditory.csv")
     vis = load(Path(data_dir) / "data_visual.csv")
-    meow = aud.pivot(index=["Subject", "Household"], columns="Stim_category", values="Meow")[TYPES].astype(int)
-    purr = aud.pivot(index=["Subject", "Household"], columns="Stim_category", values="Purr")[TYPES].astype(int)
+    # presence: value above 0 (amendment 1)
+    meow = (aud.pivot(index=["Subject", "Household"], columns="Stim_category", values="Meow")[TYPES].astype(int) > 0).astype(int)
+    purr = (aud.pivot(index=["Subject", "Household"], columns="Stim_category", values="Purr")[TYPES].astype(int) > 0).astype(int)
     delta = (meow[["hiss", "yowl"]].mean(axis=1) - meow[["trill", "purr"]].mean(axis=1)).mean()
     vis = vis[vis["Stim_category"].isin(["arch", "crouch", "approach", "roll"])]
-    vis_cat = vis.assign(Meow=vis["Meow"].astype(float)).groupby(["Subject", "Household"])["Meow"].mean()
+    vis_cat = vis.assign(Meow=(vis["Meow"].astype(float) > 0).astype(float)).groupby(["Subject", "Household"])["Meow"].mean()
     a = (meow.mean(axis=1) - vis_cat.reindex(meow.index)).dropna()
     return {"cats": len(meow), "homes": int(meow.index.get_level_values("Household").nunique()),
             "meow_cats_by_type": meow.sum().to_dict(), "purr_cats_by_type": purr.sum().to_dict(),
-            "delta_neg_minus_pos": round(float(delta), 4), "exact_p": round(exact_p(meow.values.tolist()), 6),
+            "delta_neg_minus_pos": round(float(delta), 4), "exact_p": float(f"{exact_p(meow.values.tolist()):.6g}"),
             "a_mean_auditory_minus_visual": round(float(a.mean()), 4), "a_cats": len(a),
-            "visual_trials_with_purr": [int(vis["Purr"].astype(int).sum()), len(vis)]}
+            "visual_trials_with_purr": [int((vis["Purr"].astype(int) > 0).sum()), len(vis)]}
 
 
 if __name__ == "__main__":

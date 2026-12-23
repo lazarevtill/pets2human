@@ -55,15 +55,21 @@ def count(text):
     return int(value)
 
 
-def binary(text):
+def presence(text):
+    """1 if the cat made the sound at least once (value above 0), else 0; empty or NA -> None (amendment 1)."""
     value = count(text)
-    if value not in (None, 0, 1):
-        raise ValueError(f"not a 1-0 code: {text!r}")
-    return value
+    return None if value is None else int(value > 0)
+
+
+def value_tally(rows, column):
+    """How many cells are above 1, and the distinct values, for one processed column."""
+    values = [count(r[column]) for r in rows]
+    return {"cells_above_1": sum(v is not None and v > 1 for v in values),
+            "distinct_values": sorted({v for v in values if v is not None})}
 
 
 def auditory_cats(rows):
-    """Eligible cats: one trial per call type with Meow coded 0/1 (Purr may be missing). Returns (cats, n_left_out)."""
+    """Eligible cats: one trial per call type with Meow coded (Purr may be missing). Returns (cats, n_left_out)."""
     by_cat = {}
     for row in rows:
         category = row["Stim_category"].lower()
@@ -75,8 +81,8 @@ def auditory_cats(rows):
     cats, left_out = [], 0
     for (cat, home), trials in sorted(by_cat.items()):
         kinds = [t["Stim_category"].lower() for t in trials]
-        meow = [binary(t["Meow"]) for t in trials]
-        purr = [binary(t["Purr"]) for t in trials]
+        meow = [presence(t["Meow"]) for t in trials]
+        purr = [presence(t["Purr"]) for t in trials]
         if sorted(kinds) != sorted(TYPES) or None in meow:
             left_out += 1
             continue
@@ -211,22 +217,22 @@ def visual_by_cat(rows, cats, column):
     for row in rows:
         if row["Stim_category"].lower() not in POSTURES or (row["Subject"], row["Household"]) not in wanted:
             continue
-        value = binary(row[column])
+        value = presence(row[column])
         if value is not None:
             out.setdefault((row["Subject"], row["Household"]), []).append(value)
     return out
 
 
 def raw_agreement(processed, raw):
-    """Processed 0/1 against raw count > 0 for the same cat and stimulus category."""
+    """Processed presence against raw count > 0, and exact equality, for the same cat and stimulus category."""
     lookup = {}
     for row in raw:
         lookup.setdefault((row["Subject"], row["Stim_category"].lower()), []).append(row)
     out = {}
     for column in ("Meow", "Purr"):
-        matched = mismatched = unmatched = above_one = 0
+        matched = mismatched = unmatched = above_one = equal = 0
         for row in processed:
-            p = binary(row[column])
+            p = presence(row[column])
             hits = lookup.get((row["Subject"], row["Stim_category"].lower()), [])
             if p is None:
                 continue
@@ -237,8 +243,9 @@ def raw_agreement(processed, raw):
             matched += 1
             mismatched += int(p != (r > 0))
             above_one += int(r > 1)
+            equal += int(count(row[column]) == r)
         out[column] = {"matched_trials": matched, "mismatches": mismatched, "unmatched": unmatched,
-                       "raw_count_above_1": above_one}
+                       "raw_count_above_1": above_one, "processed_equals_raw_count": equal}
     return out
 
 
@@ -357,8 +364,17 @@ def main(data_dir):
         "cat_days_auditory": len(aud_days), "cat_days_visual": len(vis_days),
         "cat_days_with_both": len(aud_days & vis_days)}
 
-    # (d) raw against processed
+    # (d) raw against processed, and amendment 1 tallies and sensitivity line
     out["d_raw_vs_processed"] = {"auditory": raw_agreement(aud, raw_aud), "visual": raw_agreement(vis, raw_vis)}
+    out["amendment_1_value_tally"] = {f"{name}_{column}": value_tally(rows, column)
+                                      for name, rows in (("auditory", aud), ("visual", vis)) for column in ("Meow", "Purr")}
+    raw_meow = np.array([[presence(raw_lookup.get((c["cat"], t), {}).get("Meow", "")) or 0 for t in TYPES] for c in cats])
+    raw_primary = type_test(raw_meow, full)
+    raw_diffs = valence_diffs(raw_meow, full)
+    out["amendment_1_raw_presence_sensitivity"] = {
+        "trials_differing_from_processed": int((raw_meow != meow).sum()),
+        "meow_cats_by_type": dict(zip(TYPES, raw_primary["counts"])), "exact_p": sig(raw_primary["p"]),
+        "delta_neg_minus_pos": round(float(raw_diffs.mean()), 4), "delta_ci95_home_bootstrap": home_bootstrap(raw_diffs, homes)}
 
     # (e) one recording left out
     ps, deltas = [], []

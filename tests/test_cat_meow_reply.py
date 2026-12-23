@@ -49,8 +49,8 @@ def write_tables(folder, meow_rate, seed=3, cats=12, homes=6):
         for i, t in enumerate(m.TYPES):
             meow, purr = int(rng.random() < meow_rate[t]), int(t == "purr" and rng.random() < 0.6)
             cells = [str(c), f"Name{c}", str(c % homes), m.VALENCE[t], t, f"{t}{c % 3 + 1}", str(i + 1), str(1 + i // 2)]
-            aud.append(";".join(cells + [str(meow), str(purr)]))
-            raw_aud.append(";".join(cells + ["0", "0", "0", str(2 * purr), str(meow)]))
+            aud.append(";".join(cells + [str(meow * (1 + c % 3)), str(purr)]))
+            raw_aud.append(";".join(cells + ["0", "0", "0", str(2 * purr), str(meow * (1 + c % 3))]))
         for i, t in enumerate(m.POSTURES):
             meow = int(rng.random() < 0.05)
             cells = [str(c), f"Name{c}", str(c % homes), "neg", t, f"{t}1", str(i + 1), str(1 + i // 2)]
@@ -118,9 +118,11 @@ class CatMeowReply(unittest.TestCase):
             self.assertNotIn("Secret", rows[0].values())
             with self.assertRaises(ValueError):
                 m.read_rows(path, "0" * 64)
-        with self.assertRaises(ValueError):
-            m.binary("2")
-        self.assertIsNone(m.binary("NA"))
+        self.assertEqual((m.presence("0"), m.presence("1"), m.presence("4")), (0, 1, 1))
+        for bad in ("-1", "1,5", "x"):
+            with self.assertRaises(ValueError):
+                m.presence(bad)
+        self.assertIsNone(m.presence("NA"))
 
     def test_eligibility_needs_meow_but_not_purr(self):
         def trial(cat, t, meow, purr):
@@ -145,6 +147,9 @@ class CatMeowReply(unittest.TestCase):
         self.assertEqual(out["d_raw_vs_processed"]["auditory"]["Purr"]["raw_count_above_1"],
                          out["b_purr_leakage"]["purr_cats_by_type"]["purr"])
         self.assertNotIn("Name", str(out))
+        self.assertGreater(out["amendment_1_value_tally"]["auditory_Meow"]["cells_above_1"], 0)
+        self.assertEqual(out["amendment_1_raw_presence_sensitivity"]["trials_differing_from_processed"], 0)
+        self.assertEqual(out["amendment_1_raw_presence_sensitivity"]["exact_p"], out["primary"]["exact_p"])
 
     def test_main_stop_rule_with_too_few_meows(self):
         with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(m.SHA256, {k: None for k in m.SHA256}):
