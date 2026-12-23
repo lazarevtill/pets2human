@@ -1,9 +1,11 @@
 # Run: do dogs call more while they are looking at a person?
 
-- Status: **contradicted under the frozen rule: no rise of 1.5 times or more, within scope. Not robust to the detector
-  setting.** Detected calls filled 0.4 percentage points more of the watching time than of the other time (−2.9 to +3.9),
-  in 47 videos. With a stricter threshold, or barks alone, the same table says inconclusive. Scored once, not yet
-  checked independently. Plan frozen in `9a6cd22` before any sound was fetched.
+- Status: **contradicted under the frozen rule, narrowly: no rise of 1.5 times or more, within scope. Retrospective, and not
+  robust to the detector setting.** Detected calls filled 1.0 percentage point more of the watching time than of the other
+  time (−2.1 to +4.4), in 35 videos. With a stricter threshold, or barks alone, the same table says inconclusive. Not yet
+  checked independently. The videos were first fetched and scored after a rights hold that had not been read. This result
+  uses only videos with a public Creative Commons licence
+  ([Amendment 2](#amendment-2-2026-12-23-after-the-first-score-before-the-recomputation)). Plan frozen in `9a6cd22` before any sound was fetched.
 - Species and scope: dogs in user-uploaded home videos that show exactly one dog. Observable events only: a detected dog
   call, and a spell that annotators marked as "dog watch person". Nothing here says why a dog calls or what it wants.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.6) wrote this plan.
@@ -199,119 +201,6 @@ paid one point per clip viewed and eight per relation found. So the labels canno
 
 ---
 
-## Results (scored once, 2026-12-23)
-
-Scored on pushed commit `833c354`. Numbers: [aggregate JSON](2026-12-23-dog-calls-while-watching-person.json).
-
-**What was measured:** a sound that YAMNet scores as a dog call, and a spell that annotators marked as "dog watch person".
-Nobody listened to the sound, and nothing here says what a call is for.
-
-### Primary
-
-| Videos | Call share inside − outside (D) | 95% interval | p | Line for "contradicted" (0.4 m) | Verdict |
-| ---: | ---: | ---: | ---: | ---: | --- |
-| 47 | **+0.004** | −0.029 to +0.039 | 0.81 | 0.057 | **Contradicted: no increase of that size** |
-
-Dogs were not heard calling clearly more while marked as watching a person. The mean call share over all usable time was
-14.2%. The interval still allows a rise of up to 27% of that share, or roughly 1.3 times the rate outside. So a rise of 1.5 times is
-ruled out under this rule, and a small one is not. The plan forecast "inconclusive"; more videos held a call than expected.
-
-### Secondary and controls
-
-None of these can change the verdict. They are not corrected for their number.
-
-| Check | Videos | Difference inside − outside | 95% interval | p | The same table would say |
-| --- | ---: | ---: | ---: | ---: | --- |
-| 1. Speech, videos with calls | 47 | −0.072 | −0.128 to −0.016 | 0.015 | |
-| 1. Speech, all videos with speech | 96 | −0.033 | −0.075 to +0.009 | 0.12 | |
-| 1. Calls, windows with speech left out | 44 | −0.018 | −0.069 to +0.041 | 0.57 | Contradicted (line 0.087) |
-| 2. Dog's box, share of the picture | 47 | −0.009 | −0.034 to +0.015 | 0.32 | |
-| 2. Calls, matched on box size | 47 | +0.012 | −0.025 to +0.052 | 0.53 | Contradicted (line 0.057) |
-| 3. Calls, first 2 s of a spell − 2 s before | 44 | +0.002 | −0.057 to +0.062 | | |
-| 4. Loudness, dB | 47 | −0.43 | −1.59 to +0.73 | 0.47 | |
-| 4. Loudness without call windows, dB | 45 | −0.44 | −1.74 to +0.86 | 0.52 | |
-| 6. **Calls at threshold 0.1** | 33 | +0.022 | −0.019 to +0.067 | 0.24 | **Inconclusive** (line 0.057) |
-| 6. **Bark class alone** | 35 | +0.020 | −0.020 to +0.064 | 0.32 | **Inconclusive** (line 0.043) |
-| 7. One video per upload group | 45 | +0.007 | −0.027 to +0.042 | 0.68 | Contradicted (line 0.059) |
-
-- **Rate ratio (5):** 189 call windows inside against 182 expected from each video's overall rate, 1.04 times
-  (0.94 to 1.19). This compares inside with the whole video, so it understates inside against outside.
-- **Speech** was detected less often during watching, not more. The planned worry, that dogs look up at whoever is
-  talking and call at the same moment, does not show here.
-- **The two checks in bold undercut the verdict.** Stricter detection keeps fewer videos and leaves room for a rise of
-  1.5 times. The verdict holds for the threshold fixed in advance, not for every reasonable detector.
-
-### Exploratory (chosen after the score)
-
-- Of the 467 call windows, 153 (33%) score between 0.05 and 0.1. These weak detections separate the primary from the
-  stricter check.
-- YAMNet scores Speech at 0.5 or more in 4% of call windows and in 44% of the other usable windows (all 100 videos).
-  Talking may hide calls. Speech was rarer inside, so this would more likely hide calls outside than inside.
-- Per video, D is above 0 in 18, below 0 in 28 and 0 in one.
-
-### Self-check, not independent
-
-The analyst rebuilt the primary by a second route: straight from the annotation files, on a 1 ms grid, with plain loops.
-It gave the same D, m, 47 videos, 3,945 windows and 189 + 278 calls, and with another seed an interval of −0.029 to
-+0.037. It reused the saved YAMNet scores, so it does not test the detector.
-
-## What is left
-
-**Strongest rival explanation: a real rise diluted by the measures.** Two things push D toward 0.
-
-1. Looks at the person filming are not marked, because that person is not in view. They count as "outside".
-2. Some flagged windows may not be the dog. On FSD50K 0.5% of windows without an animal label were flagged, but home
-   videos hold other sounds, and no person has checked the flags. The stricter threshold gives a larger D, as dilution
-   would, but its interval is wide and also includes 0.
-
-Other limits:
-
-- Annotators may have heard the calls. That would be expected to push D up, so it is unlikely to explain a flat result.
-- They were paid per relation found, and nothing read reports how well two annotators agree on a spell.
-- Uploaders are unknown. If several videos share a dog, the interval is too narrow. The upload-group check covers only
-  videos with close IDs.
-- One annotated dog per video, chosen by uploaders and by the VidOR team. A dog out of view may have called.
-- The simulated power assumed the same ratio in every video.
-
-**Conclusion.** In 47 home videos with one dog and a person in view, sounds detected as dog calls were not 1.5 times as
-frequent during annotated watching as outside it. Annotated watching is therefore not shown to be a usable sign, on its
-own, of which calls are directed at a person. That does not show that dogs never direct calls at people.
-
-## One next discriminating test
-
-Take the same 47 videos. One person, hearing sound only, marks the dog's calls. Two others, seeing the picture only,
-mark each look at a person, **including looks into the camera**. Freeze the same D and table. A D above the line would mean
-the dilution above hid a rise. A D near 0 would leave little room for it.
-
-## Reproduction
-
-Python 3.13.13, `ai-edge-litert` 2.5.0, NumPy 2.4.6 ([requirements](../../experiments/yamnet_cat_labels_requirements.txt)),
-macOS `afconvert`, two threads. `yamnet.tflite` SHA-256 `4d8b4a53…`. VidOR annotation archives SHA-256 `3c4024df…`
-(training) and `65a06594…` (validation). FSD50K ground truth MD5 `ca27382c…`.
-
-```sh
-python -m unittest tests.test_dog_watch_calls
-OUT=research/runs/2026-12-23-dog-calls-while-watching-person.json
-python -m experiments.dog_watch_calls tracks training-annotation.zip validation-annotation.zip PRIVATE
-python -m experiments.dog_watch_calls fetch PRIVATE
-python -m experiments.dog_watch_calls threshold FSD50K.ground_truth YAMNET PRIVATE $OUT
-python -m experiments.dog_watch_calls listen YAMNET PRIVATE
-python -m experiments.dog_watch_calls count PRIVATE $OUT
-python -m experiments.dog_watch_calls score PRIVATE $OUT
-```
-
-## Track record
-
-- Track T-110, [PR #110](https://github.com/lazarevtill/pets2human/pull/110). Plan `9a6cd22`, harness `46d0fdf` and
-  `6ddddb0`, Amendment 1 and scored code `833c354`.
-- Accountable: @lazarevtill. Plan: Claude Code (Opus 5.6). Data steward and analyst: a second Claude agent (Opus 5.6), one agent in
-  both roles. Checker: a third agent, still to come.
-- The 100 video files were deleted once their sound was extracted. The sound and the FSD50K clips stay on the local
-  machine until the check is done, then they are deleted.
-- Records: [log](../../LOG.md), [sources](../../SOURCES.md) (S411 to S413, S65), [discovery review](../../DISCOVERY_REVIEWS.md).
-
----
-
 ## Amendment 2 (2026-12-23, after the first score, before the recomputation)
 
 **What went wrong.** At 18:51 CET the maintainer asked for this test to stay a plan until each video's licence was
@@ -358,3 +247,124 @@ of the same videos are used again. The new number replaces the first as this run
 The first score stays in the history of this branch at `a87e262` and is not used for any claim.
 
 **Forecast:** close to the first difference with a wider interval, so probably inconclusive.
+
+---
+
+## Results on the 71 licensed videos (retrospective, 2026-12-23)
+
+Computed once, on pushed commit `2b2b523`. Numbers: [aggregate JSON](2026-12-23-dog-calls-while-watching-person.json).
+
+**What was measured:** a sound that YAMNet scores as a dog call, and a spell that annotators marked as "dog watch person".
+Nobody listened to the sound, and nothing here says what a call is for.
+
+### Primary
+
+| Videos | Call share inside − outside (D) | 95% interval | p | Line for "contradicted" (0.4 m) | Verdict |
+| ---: | ---: | ---: | ---: | ---: | --- |
+| 35 | **+0.010** | −0.021 to +0.044 | 0.61 | 0.050 | **Contradicted: no increase of that size** |
+
+Dogs were not heard calling clearly more while marked as watching a person. The mean call share over all usable time was
+12.4%. The upper end is close to the line, and it still allows a rate about 1.4 times as high inside as outside. So this rule
+excludes a rise of 1.5 times, narrowly, and not a smaller one. The simulation gave this verdict in only 5% of cases when a rise
+of 1.5 times was real. The forecast in Amendment 2 was "probably inconclusive".
+
+### Secondary and controls
+
+None of these can change the verdict. They are not corrected for their number.
+
+| Check | Videos | Difference inside − outside | 95% interval | p | The same table would say |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 1. Speech, videos with calls | 35 | −0.083 | −0.144 to −0.026 | 0.015 | |
+| 1. Speech, all videos with speech | 67 | −0.049 | −0.097 to −0.001 | 0.074 | |
+| 1. Calls, windows with speech left out | 32 | +0.004 | −0.056 to +0.075 | 0.91 | Contradicted (line 0.080) |
+| 2. Dog's box, share of the picture | 35 | −0.011 | −0.044 to +0.019 | 0.28 | |
+| 2. Calls, matched on box size | 35 | +0.010 | −0.024 to +0.042 | 0.65 | Contradicted (line 0.050) |
+| 3. Calls, first 2 s of a spell − 2 s before | 32 | −0.006 | −0.065 to +0.050 | | |
+| 4. Loudness, dB | 35 | −0.26 | −1.56 to +1.13 | 0.72 | |
+| 4. Loudness without call windows, dB | 34 | −0.33 | −1.76 to +1.11 | 0.67 | |
+| 6. **Calls at threshold 0.1** | 24 | +0.023 | −0.022 to +0.069 | 0.30 | **Inconclusive** (line 0.050) |
+| 6. **Bark class alone** | 25 | +0.023 | −0.018 to +0.071 | 0.32 | **Inconclusive** (line 0.042) |
+| 7. One video per upload group | 33 | +0.014 | −0.020 to +0.050 | 0.48 | Contradicted (line 0.052) |
+| 8. Without "no derivatives" licences | 17 | −0.023 | −0.050 to +0.003 | 0.39 | Contradicted (line 0.044) |
+
+- **Rate ratio (5):** 129 call windows inside against 117 expected from each video's overall rate, 1.10 times
+  (0.96 to 1.28). This compares inside with the whole video, so it understates inside against outside.
+- **Speech** was detected less often during watching, not more. The planned worry, that dogs look up at whoever is
+  talking and call at the same moment, does not show here.
+- **The two checks in bold undercut the verdict.** Stricter detection keeps fewer videos and leaves room for a rise of
+  1.5 times. The verdict holds for the threshold fixed in advance, not for every reasonable detector.
+
+### Exploratory (chosen after the first score)
+
+- Of the 284 call windows, 98 (35%) score between 0.05 and 0.1. These weak detections separate the primary from the
+  stricter check.
+- YAMNet scores Speech at 0.5 or more in 6% of call windows and in 49% of the other usable windows (all 71 videos).
+  Talking may hide calls. Speech was rarer inside, so this would more likely hide calls outside than inside.
+- Per video, D is above 0 in 14, below 0 in 20 and 0 in one.
+
+### Self-check, not independent
+
+A second route rebuilds the primary straight from the annotation files, on a 1 ms grid, with plain loops. It gives
+the same D, m, 35 videos, 2,971 windows and 129 + 155 calls, and with another seed an interval of −0.022 to +0.045. It
+reuses the saved YAMNet scores, so it does not test the detector.
+
+### The first score
+
+All 100 videos were scored once, on `833c354`, before the licence check: D = +0.004 (−0.029 to +0.039), 47 videos, same verdict.
+It is given so that readers know what had been seen. No claim rests on it.
+
+## What is left
+
+**Strongest rival explanation: a real rise diluted by the measures.** Two things push D toward 0.
+
+1. Looks at the person filming are not marked, because that person is not in view. They count as "outside".
+2. Some flagged windows may not be the dog. On FSD50K 0.5% of windows without an animal label were flagged, but home
+   videos hold other sounds, and no person has checked the flags. The stricter threshold gives a larger D, as dilution
+   would, but its interval is wide and also includes 0.
+
+Other limits:
+
+- Annotators may have heard the calls. That would be expected to push D up, so it is unlikely to explain a flat result.
+- They were paid per relation found, and nothing read reports how well two annotators agree on a spell.
+- Uploaders are unknown. If several videos share a dog, the interval is too narrow. The upload-group check covers only
+  videos with close IDs.
+- One annotated dog per video, chosen by uploaders and by the VidOR team. A dog out of view may have called.
+- The simulated power assumed the same ratio in every video.
+
+**Conclusion.** In 35 home videos with one dog and a person in view, sounds detected as dog calls were not 1.5 times as
+frequent during annotated watching as outside it. Annotated watching is therefore not shown to be a usable sign, on its
+own, of which calls are directed at a person. That does not show that dogs never direct calls at people.
+
+## One next discriminating test
+
+Take the same 35 videos. One person, hearing sound only, marks the dog's calls. Two others, seeing the picture only,
+mark each look at a person, **including looks into the camera**. Freeze the same D and table. A D above the line would mean
+the dilution above hid a rise. A D near 0 would leave little room for it.
+
+## Reproduction
+
+Python 3.13.13, `ai-edge-litert` 2.5.0, NumPy 2.4.6 ([requirements](../../experiments/yamnet_cat_labels_requirements.txt)),
+macOS `afconvert`, two threads. `yamnet.tflite` SHA-256 `4d8b4a53…`. VidOR annotation archives SHA-256 `3c4024df…`
+(training) and `65a06594…` (validation). FSD50K ground truth MD5 `ca27382c…`.
+
+```sh
+python -m unittest tests.test_dog_watch_calls
+OUT=research/runs/2026-12-23-dog-calls-while-watching-person.json
+python -m experiments.dog_watch_calls tracks training-annotation.zip validation-annotation.zip PRIVATE
+python -m experiments.dog_watch_calls licences PRIVATE $OUT
+python -m experiments.dog_watch_calls fetch PRIVATE
+python -m experiments.dog_watch_calls threshold FSD50K.ground_truth YAMNET PRIVATE $OUT
+python -m experiments.dog_watch_calls listen YAMNET PRIVATE
+python -m experiments.dog_watch_calls count PRIVATE $OUT
+python -m experiments.dog_watch_calls score PRIVATE $OUT
+```
+
+## Track record
+
+- Track T-110, [PR #110](https://github.com/lazarevtill/pets2human/pull/110). Plan `9a6cd22`, harness `46d0fdf` and
+  `6ddddb0`, Amendment 1 and first score `833c354`, Amendment 2 and the code of this result `2b2b523`.
+- Accountable: @lazarevtill. Plan: Claude Code (Opus 5.6). Data steward and analyst: a second Claude agent (Opus 5.6), one agent in
+  both roles. Checker: a third agent, still to come.
+- The 100 video files were deleted once their sound was extracted. The sound of the 29 videos without a public licence was
+  deleted on 2026-12-23. The other sound and the FSD50K clips stay on the local machine until the check is done.
+- Records: [log](../../LOG.md), [sources](../../SOURCES.md) (S411 to S413, S65), [discovery review](../../DISCOVERY_REVIEWS.md).

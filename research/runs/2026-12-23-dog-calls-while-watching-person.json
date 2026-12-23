@@ -80,5 +80,156 @@
    "inconclusive": 0.08,
    "supported within scope": 0.92
   }
+ },
+ "primary": {
+  "videos": 35,
+  "D": 0.0099,
+  "ci95": [
+   -0.0212,
+   0.0436
+  ],
+  "p": 0.6126,
+  "m": 0.1242,
+  "verdict": "contradicted: no increase of that size"
+ },
+ "secondary": {
+  "1_speech": {
+   "speech_difference": {
+    "videos": 35,
+    "D": -0.083,
+    "ci95": [
+     -0.1439,
+     -0.0258
+    ],
+    "p": 0.0147
+   },
+   "speech_difference_all_videos_with_speech": {
+    "videos": 67,
+    "D": -0.0486,
+    "ci95": [
+     -0.0968,
+     -0.0005
+    ],
+    "p": 0.0738
+   },
+   "calls_without_speech_windows": {
+    "videos": 32,
+    "D": 0.0043,
+    "ci95": [
+     -0.0564,
+     0.0747
+    ],
+    "p": 0.9065,
+    "m": 0.2008,
+    "table_would_say": "contradicted: no increase of that size"
+   }
+  },
+  "2_nearness": {
+   "box_area_difference": {
+    "videos": 35,
+    "D": -0.011,
+    "ci95": [
+     -0.0436,
+     0.019
+    ],
+    "p": 0.2782
+   },
+   "calls_matched_on_box_area": {
+    "videos": 35,
+    "D": 0.0095,
+    "ci95": [
+     -0.0236,
+     0.0423
+    ],
+    "p": 0.6526,
+    "m": 0.1242,
+    "table_would_say": "contradicted: no increase of that size"
+   }
+  },
+  "3_direction": {
+   "videos": 32,
+   "before": 0.1682,
+   "after": 0.162,
+   "after_minus_before": -0.0061,
+   "ci95": [
+    -0.0652,
+    0.05
+   ]
+  },
+  "4_loudness_db": {
+   "all_windows": {
+    "videos": 35,
+    "D": -0.2624,
+    "ci95": [
+     -1.5597,
+     1.1321
+    ],
+    "p": 0.719
+   },
+   "windows_without_a_call": {
+    "videos": 34,
+    "D": -0.3284,
+    "ci95": [
+     -1.7591,
+     1.11
+    ],
+    "p": 0.6724
+   }
+  },
+  "5_rate_ratio": {
+   "calls_inside": 129,
+   "expected_inside": 117.4946,
+   "ratio": 1.0979,
+   "ci95": [
+    0.9596,
+    1.2829
+   ]
+  },
+  "6_other_thresholds": {
+   "0.1": {
+    "videos": 24,
+    "D": 0.0225,
+    "ci95": [
+     -0.0216,
+     0.0693
+    ],
+    "p": 0.3015,
+    "m": 0.124,
+    "table_would_say": "inconclusive"
+   },
+   "bark_class_only": {
+    "videos": 25,
+    "D": 0.0233,
+    "ci95": [
+     -0.0179,
+     0.0713
+    ],
+    "p": 0.3179,
+    "m": 0.1046,
+    "table_would_say": "inconclusive"
+   }
+  },
+  "7_one_video_per_upload_group": {
+   "videos": 33,
+   "D": 0.0143,
+   "ci95": [
+    -0.02,
+    0.0497
+   ],
+   "p": 0.4773,
+   "m": 0.1289,
+   "table_would_say": "contradicted: no increase of that size"
+  },
+  "8_without_no_derivatives_licences": {
+   "videos": 17,
+   "D": -0.0232,
+   "ci95": [
+    -0.0502,
+    0.003
+   ],
+   "p": 0.385,
+   "m": 0.1109,
+   "table_would_say": "contradicted: no increase of that size"
+  }
  }
 }
