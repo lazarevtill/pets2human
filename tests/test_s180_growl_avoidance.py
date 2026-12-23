@@ -39,6 +39,16 @@ class Estimator(unittest.TestCase):
             self.assertEqual(a.verdict(r["p_perm"], r["ci95"]), "link")
             self.assertEqual(np.sign(r["rho"]), sign)
 
+    def test_planned_strength_of_about_0_6_is_recovered_with_its_sign(self):
+        # Added after the independent check: the frozen plan named about 0.6; the test above plants about 0.78.
+        rng = np.random.default_rng(5)
+        x = rng.normal(size=56)
+        for sign in (1, -1):
+            y = sign * x + (4 / 3) * rng.normal(size=56)  # population correlation 0.6
+            r = a.test(x, y, GROUPS, draws=2000, boot=1000)
+            self.assertEqual(a.verdict(r["p_perm"], r["ci95"]), "link")
+            self.assertEqual(np.sign(r["rho"]), sign)
+
     def test_independent_values_on_many_dogs_bound_the_link(self):
         rng = np.random.default_rng(2)
         groups = np.repeat(["m", "f", "g"], 500)

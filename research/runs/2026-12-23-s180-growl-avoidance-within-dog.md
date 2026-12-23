@@ -7,8 +7,9 @@
 - Species and scope: dogs. One published workbook (S180). All 56 dogs, each with two
   Threatening Stranger Test encounters. Reanalysis of the authors' measurements and codes; no audio.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code
-  (Opus 5.5) acts as track owner's agent, data steward, analyst and first self-check. An
-  independent checker agent will replay the PR afterwards.
+  (Opus 5.5) acts as track owner's agent, data steward, analyst and first self-check. A separate
+  checker agent replayed the PR at `a359772` and passed it ([check](https://github.com/lazarevtill/pets2human/pull/102#issuecomment-7989364325)); see
+  [Changes after independent check](#changes-after-independent-check-2026-12-23).
 - Repository commit, runtime version, date, command: branch `loop-s180-growl-avoidance-within-dog`
   from `9c9343b`; Python 3.13.13, numpy 2.4.6, scipy 1.17.1 (pandas 3.1.2 for the self-check);
   2026-12-23. `python -I experiments/s180_growl_avoidance.py WORKBOOK > RESULT.json` (see
@@ -315,7 +316,9 @@ minus woman).
 2. **Synthetic recovery.** The 12 tests in `tests/test_s180_growl_avoidance.py` pass: a planted
    correlation of about 0.78 (the plan said about 0.6) over 56 dogs gives "link" with the right sign, both ways; independent
    values over 1,500 dogs give "no link"; the loader stops on varying scores, a growl with two
-   score sets, and a trial mismatch.
+   score sets, and a trial mismatch. After the independent check, a 13th test plants the planned
+   0.6 and also gives "link" with the right sign, both ways (see
+   [Changes after independent check](#changes-after-independent-check-2026-12-23)).
 3. **Leave one dog out.** rho stays between −0.195 and −0.113. No deletion flips its sign.
 4. **Dogs with 2 growls in both encounters.** rho −0.189 (−0.430 to +0.078), p = 0.23, 47 dogs.
    This interval crosses −0.4, so the bound does not hold in this subset.
@@ -365,14 +368,17 @@ A second route shares only the workbook reader: a pandas long-format join of `da
 `scipy.stats.spearmanr`, and its own permutation and bootstrap loops (seed 7, 20,000 permutations,
 4,000 draws). Every rho, mean and ratio matched to 4 decimals. Primary p 0.2665 against 0.2659;
 interval −0.376 to +0.079 against −0.379 to +0.083. Result: PASS. This is a self-check by the same
-agent, not an independent check.
+agent, not an independent check. The independent check is described under
+[Changes after independent check](#changes-after-independent-check-2026-12-23).
 
 ## Evidence strength
 
 Weak to moderate for the bounded null. One dataset of 56 dogs, a thin margin that depends on the
 interval method, and undocumented column meaning and sign. The descriptive facts are firmer: dF
 changes between encounters well beyond growl-to-growl noise, and the mean dF drop in the second
-encounter is not tied to the direction of the `avoid` change. Both reproduced by the second route.
+encounter is not tied to the direction of the `avoid` change. Both reproduced by the second route
+and by an independent check with its own code. That check also found that the frozen interval rule
+holds its level at a true rho of −0.4 (2.55% against a nominal 2.5%).
 
 ## Limits
 
@@ -416,6 +422,49 @@ python -m unittest tests.test_s180_growl_avoidance
 Both JSON files reproduce byte for byte. SHA-256: result `580709ed…4ce2d0`, exploratory
 `ff7aba56…21ab75`.
 
+## Changes after independent check (2026-12-23)
+
+The plan, harness, results and verdict above are unchanged. This section records the check and
+what changed after it.
+
+**The check.** A separate checker agent replayed the PR at `a359772` and posted its decision:
+[pass](https://github.com/lazarevtill/pets2human/pull/102#issuecomment-7989364325). It reran all four commands from a clean worktree and got both JSON files byte
+for byte. With its own xlsx reader, join, permutation and bootstrap (seed 99) it got rho −0.1549,
+p 0.2665 and interval −0.375 to +0.082: the same verdict. Every number in this record, the PR,
+LOG.md and DISCOVERY_REVIEWS.md matched. Its rival checks (its numbers, not rerun here):
+
+- At a true rho of −0.4, simulated with the observed marginals, a Gaussian copula, the 15/18/23
+  layout and the harness's own stratified bootstrap, the interval fell inside (−0.4, 0.4) in 2.55%
+  of 2,000 datasets, against a nominal 2.5%. At −0.45 it was 0.35%. The frozen rule holds its
+  level. The bounded null stays marginal.
+- Growl-to-growl noise in dF does not hide a link. The reliability of `D_dF` is about 0.90;
+  corrected for it, rho would be about −0.163.
+- The exploratory rose-versus-fell split is not group mix. Within groups, rose minus fell is
+  −13.7 Hz, against −12.7 Hz raw.
+
+**Findings and changes.** All three findings were minor.
+
+1. *Synthetic recovery strength.* Control 2 of the frozen plan names a planted rank correlation of
+   about 0.6. The pre-scoring test in `3b098a5` used noise 0.8, a population correlation of about
+   0.78. That test stays as it was. A new test,
+   `test_planned_strength_of_about_0_6_is_recovered_with_its_sign`, uses noise 4/3 (population
+   correlation 0.6), seed 5 (the first seed tried), 56 dogs in the 15/18/23 layout. Sample
+   Spearman rho was +0.66 and −0.59. Both gave "link" with the right sign. The harness did not
+   change, so the result cannot change.
+2. *Wording on the fear-to-size reading.* The DISCOVERY_REVIEWS row said the result "qualifies
+   the fear-to-size reading". Bálint and coauthors (2016) used the stranger as the threat proxy,
+   not the `avoid` component, and the sign of `avoid` is undocumented. The row now says this test
+   does not test that reading directly. It shows only that the authors' `avoid` score does not
+   track the between-encounter dF change at |rho| ≥ 0.4. The frozen "Why it matters" sentence in
+   [Question](#question) stays as written; read it in this narrow sense.
+3. *"Independent check pending".* The status lines in this record, the LOG.md and
+   DISCOVERY_REVIEWS.md rows and the PR body now cite the check.
+
+**Rerun after the changes.** All four reproduction commands ran again. Both JSON files are byte
+for byte the same (result `580709ed…4ce2d0`, exploratory `ff7aba56…21ab75`). This is a replay, not a
+new score. The self-check printed PASS. The 13 tests in `tests/test_s180_growl_avoidance.py` pass.
+The full suite passes: 501 tests, 1 skipped.
+
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: T-97 (parent
@@ -424,12 +473,15 @@ Both JSON files reproduce byte for byte. SHA-256: result `580709ed…4ce2d0`, ex
   [#102](https://github.com/lazarevtill/pets2human/pull/102).
 - Track owner / data steward / analyst / checker: @lazarevtill accountable; Claude Code (Opus 5.5)
   as owner's agent, data steward, analyst and first self-check, all in sequence. Independent
-  checker: a separate agent, after the PR is marked ready.
+  checker: a separate agent, after the PR was marked ready; decision pass at `a359772`
+  ([check](https://github.com/lazarevtill/pets2human/pull/102#issuecomment-7989364325)).
 - Output from each role and unresolved responsibility: steward, the source, terms and column audit
   above, and the loader's join checks; analyst, the result and controls; self-check, the second
-  route above. Unresolved: the meaning and sign of the four columns; the independent check.
-- Independent replay or self-check; separate fresh-data replication if any: self-check only so
-  far. No fresh data exist.
+  route above; independent checker, the replay and rival checks summarized under
+  [Changes after independent check](#changes-after-independent-check-2026-12-23). Unresolved: the
+  meaning and sign of the four columns.
+- Independent replay or self-check; separate fresh-data replication if any: self-check, then an
+  independent replay that passed. No fresh data exist.
 - Links to contribution log, source-use row and proposed discovery impact: [LOG.md](../../LOG.md),
   [SOURCES.md use log](../../SOURCES.md#use-log), [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md).
   Proposed impact: no discovery changed.
