@@ -24,7 +24,9 @@ try:
     import numpy as np
     from scipy.stats import t as student
     from sklearn.discriminant_analysis import LinearDiscriminantAnalysis
-except ImportError:  # the offline CI has no third-party packages
+except ModuleNotFoundError as exc:  # the offline CI has no third-party packages
+    if exc.name.split(".")[0] not in {"numpy", "scipy", "sklearn"}:
+        raise
     np = None
 
 SEED, ORDERS, DRAWS, CHUNK = 20261221, 20_000, 10_000, 2_000
