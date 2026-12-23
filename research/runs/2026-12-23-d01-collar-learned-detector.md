@@ -2,8 +2,8 @@
 
 **Not answered: the "collar" file is a mix, not a clean collar recording.** After the score was read,
 [#111](https://github.com/lazarevtill/pets2human/pull/111) found that S02's `M1` files, released as the collar microphone,
-are the recorder's own stereo mix of the shotgun microphone (`M2`) and a second track (`M3`). An independent check confirmed
-the mix. `M3` is released as a ceiling microphone but may itself be the one on the dog. So this run compared a room
+match a mix of the shotgun microphone (`M2`) and a second track (`M3`) in the 14 dogs that have both files. An independent
+check found the same. `M3` is released as a ceiling microphone but may itself be the one on the dog. So this run compared a room
 recording with a mix that contains the room microphone. The plan below is kept as it was frozen; see
 [Note 1](#note-1--2026-12-23-written-after-the-score-was-read) and [Note 2](#note-2--2026-12-23-after-111s-independent-check).
 
@@ -229,8 +229,9 @@ this plan nor a model. The owner can confirm or overrule this in the PR.
 
 Note 1 is kept as written, but two of its statements were too strong.
 
-- **Confirmed:** `M1` = `M2` + 1.4125 × `M3` in 16 of 17 dogs, in both channels and over the full band. The one dog without
-  an `M3` file has the shotgun plus a second microphone in `M1`.
+- **Confirmed for the 14 dogs with both files:** `M1` typically matches `M2` + 1.4125 × `M3` to rounding precision, in both
+  channels and over the full band. Two more dogs have only `M3` to compare and one has only `M2`, so the formula cannot be
+  tested there.
 - **Corrected:** Note 1 calls both parts room microphones. That holds for `M2`. The recorder's tags, the level at which
   `M3` clips and the sounds it favours fit a clip-on microphone on the dog better than a ceiling microphone. This is
   strong but indirect, and only the authors can settle it.
