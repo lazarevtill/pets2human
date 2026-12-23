@@ -40,11 +40,11 @@
   dogs. The interval lies inside (−0.4, 0.4), so the frozen verdict is "no link of |rho| ≥ 0.4".
   The margin is thin: the lower end is 0.021 from the bound, and an exploratory Fisher-z interval
   reaches −0.408. No secondary survives Holm. See [Results](#results-2026-12-23).
-- Control outcome and plausible remaining confounds: dF does change between encounters, about 9
-  times the growl-to-growl variance (3.8 to 29.9), so there is an encounter-level signal that
-  `avoid` leaves mostly unexplained. On average, encounter 2 had a higher `avoid` score (+0.27)
-  and lower dF (−62 Hz). Exploratory: dF fell about as much in dogs whose score fell as in dogs
-  whose score rose. Order, stranger and behaviour stay confounded. See [Control results](#control-results).
+- Control outcome and plausible remaining confounds: for the 47 dogs with two growls per encounter,
+  the mean squared difference in encounter-average dF was 8.97 times the estimated
+  within-encounter variance (3.8 to 29.9). On average, encounter 2 had a higher `avoid` score (+0.27)
+  and lower dF (−62 Hz). Exploratory: both subgroup means were negative, with both
+  intervals spanning zero. Order, stranger and behaviour stay confounded. See [Control results](#control-results).
 - Reproduction artifacts (public, payload-free): [result JSON](2026-12-23-s180-growl-avoidance-within-dog.json),
   [exploratory JSON](2026-12-23-s180-growl-avoidance-within-dog-explore.json),
   [harness](../../experiments/s180_growl_avoidance.py), [self-check](../../experiments/s180_growl_avoidance_check.py),
@@ -110,11 +110,12 @@ outside Git. Dog names, dog codes, sound file names and listener records are nev
 
 ## Inputs
 
-- Sheet `data` (10,202 rows; each row names two growls). Columns read: `sound1`, `sound2`,
+- Sheet `data` (10,202 rows; each row names two growls). Columns used: `sound1`, `sound2`,
   `name1`, `name2`, `trial1`, `trial2`, `s_gender1`, `s_gender2`, `avoid_1`, `avoid_2`,
   `stand_wag_1`, `stand_wag_2`, `stress_1`, `stress_2`, `ocont_1`, `ocont_2`. Used only to give
-  each growl its behaviour scores and to cross-check its dog, encounter and stranger sex. No
-  listener choice or listener column is read.
+  each growl its behaviour scores and to cross-check its dog, encounter and stranger sex. The
+  shared reader parses the workbook locally, including listener columns. Neither route
+  analyzes listener choices or listener attributes.
 - Sheet `acoust` (215 growls): `sound`, `pitchm`, `dF`, `cl`, `dog`, both `g`, `t`.
 - Join key: the growl's sound name. It never leaves memory.
 
@@ -309,9 +310,10 @@ minus woman).
 ## Control results
 
 1. **Encounter-level signal.** On the 47 dogs with 2 growls in both encounters, the between-encounter
-   dF change is 8.97 times what growl-to-growl variation predicts (3.79 to 29.92). Root mean square:
-   194.6 Hz between encounters, 91.9 Hz between two growls of one encounter. So dF does change
-   between encounters, and the `avoid` change explains little of it. This ratio includes any order
+   mean squared change in encounter-average dF is 8.97 times the estimated within-encounter
+   variance (3.79 to 29.92). Root mean square differences are 194.6 Hz between encounter means
+   and 91.9 Hz between two growls of one encounter. The ratio is 194.6² / (91.9² / 2) before
+   rounding. This ratio includes any order
    shift. Pitch 2.39 (0.88 to 4.59) and length 1.46 (0.83 to 2.59): not shown for those.
 2. **Synthetic recovery.** The 12 tests in `tests/test_s180_growl_avoidance.py` pass: a planted
    correlation of about 0.78 (the plan said about 0.6) over 56 dogs gives "link" with the right sign, both ways; independent
@@ -358,9 +360,9 @@ None of these changes the verdict.
   Percentile intervals for r can be too narrow with long-tailed differences. This is not evidence
   of a link.
 - **Is the dF drop tied to the score change?** Dogs whose `avoid` score rose (35): dF change
-  −66.8 Hz (−134.4 to +6.8). Dogs whose score fell (21): −54.1 Hz (−130.3 to +25.2). dF fell
-  about as much either way. The mean drop in the second encounter is not tied to the direction of
-  the `avoid` change. That fits an order or session effect better than a behaviour effect.
+  −66.8 Hz (−134.4 to +6.8). Dogs whose score fell (21): −54.1 Hz (−130.3 to +25.2). Both means
+  are negative. Both intervals include zero, and no equivalence test compared the groups.
+  An order effect and an association with the score both remain possible.
 
 ## Self-check
 
@@ -374,11 +376,10 @@ agent, not an independent check. The independent check is described under
 ## Evidence strength
 
 Weak to moderate for the bounded null. One dataset of 56 dogs, a thin margin that depends on the
-interval method, and undocumented column meaning and sign. The descriptive facts are firmer: dF
-changes between encounters well beyond growl-to-growl noise, and the mean dF drop in the second
-encounter is not tied to the direction of the `avoid` change. Both reproduced by the second route
-and by an independent check with its own code. That check also found that the frozen interval rule
-holds its level at a true rho of −0.4 (2.55% against a nominal 2.5%).
+interval method, and undocumented column meaning and sign. The second route checked the primary
+estimate and dF variance ratio. The exploratory subgroup means are descriptive. The independent
+check also simulated data at rho −0.4. Under its assumptions the frozen interval rule excluded
+that boundary in 2.55% of simulations (nominal 2.5%).
 
 ## Limits
 
@@ -388,7 +389,8 @@ holds its level at a true rho of −0.4 (2.55% against a nominal 2.5%).
 - Behaviour, stranger and encounter order are confounded within each dog. Nothing here is causal.
 - The growls are the authors' selection of at most 2 per encounter. The scores presumably cover the
   whole encounter; the release does not say.
-- Owner gender, the 2016 moderator, is not in the sheet.
+- The release lacks a documented owner gender per dog. The `ownergender` header in
+  `data` has no documented linkage to either dog in a two-dog trial.
 - These are the same 56 dogs as #52, #97, #99 and #101. This is a new question on the same data,
   not a replication.
 - rho of differences depends on the per-dog orientation (encounter 2 minus 1). The woman − man

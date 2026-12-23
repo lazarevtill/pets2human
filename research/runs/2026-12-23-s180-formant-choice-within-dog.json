@@ -1,0 +1,381 @@
+{
+ "plan": "research/runs/2026-12-23-s180-formant-choice-within-dog.md",
+ "counts": {
+  "answers": 6802,
+  "dogs": 56,
+  "listeners": 283,
+  "b_answers": 3400,
+  "b_dogs": 56,
+  "mixed_dogs": 23,
+  "same_sex_dogs": 33,
+  "both_test_dogs": 18
+ },
+ "audit": {
+  "acoust_dF": 0,
+  "acoust_pitchm": 0,
+  "acoust_cl": 0,
+  "acoust_trial": 0,
+  "t_two_dogs": 0,
+  "blt_vs_acoust_weight": 0,
+  "dF_tie_or_missing": 0,
+  "f_pref_empty": 0,
+  "f_pref_disagree": 0,
+  "p_pref_empty": 0,
+  "p_pref_disagree": 0,
+  "t_ch_empty": 0,
+  "t_ch_disagree": 0,
+  "correct_empty": 0,
+  "correct_disagree": 0,
+  "chosen_side_invalid": 0
+ },
+ "primary_lower_dF_within_dog": {
+  "answers": 6802,
+  "dogs": 56,
+  "listeners": 283,
+  "value": 0.4813,
+  "ci": [
+   0.4424,
+   0.5188
+  ],
+  "p": 0.30118,
+  "ci_dogs_only": [
+   0.4462,
+   0.5151
+  ],
+  "ci_listeners_only": [
+   0.4691,
+   0.4933
+  ],
+  "verdict": "inconclusive"
+ },
+ "per_dog": {
+  "sorted_shares": [
+   0.112,
+   0.208,
+   0.218,
+   0.237,
+   0.254,
+   0.315,
+   0.34,
+   0.345,
+   0.359,
+   0.362,
+   0.366,
+   0.38,
+   0.398,
+   0.4,
+   0.42,
+   0.424,
+   0.424,
+   0.431,
+   0.432,
+   0.446,
+   0.45,
+   0.453,
+   0.465,
+   0.466,
+   0.468,
+   0.473,
+   0.48,
+   0.484,
+   0.488,
+   0.494,
+   0.496,
+   0.5,
+   0.5,
+   0.504,
+   0.508,
+   0.515,
+   0.527,
+   0.548,
+   0.549,
+   0.553,
+   0.577,
+   0.579,
+   0.582,
+   0.583,
+   0.583,
+   0.608,
+   0.611,
+   0.612,
+   0.612,
+   0.638,
+   0.655,
+   0.656,
+   0.69,
+   0.698,
+   0.718,
+   0.759
+  ],
+  "above_half": 23,
+  "below_half": 31,
+  "sd": 0.1341,
+  "sd_expected_from_answer_noise": 0.0459,
+  "answers_min_max": [
+   79,
+   149
+  ]
+ },
+ "checks": {
+  "control_a_heavier_dog": {
+   "answers": 3400,
+   "dogs": 56,
+   "listeners": 269,
+   "value": 0.5974,
+   "ci": [
+    0.5298,
+    0.6625
+   ],
+   "passes": true,
+   "draws_without_pairs": 0
+  },
+  "control_b_lower_dF_between_dogs": {
+   "answers": 3400,
+   "dogs": 56,
+   "listeners": 269,
+   "value": 0.5744,
+   "ci": [
+    0.5081,
+    0.6415
+   ],
+   "passes": true,
+   "draws_without_pairs": 0
+  },
+  "answer_level": {
+   "chose_lower_dF": 3282,
+   "answers": 6802,
+   "share": 0.4825,
+   "ci_exact": [
+    0.4706,
+    0.4945
+   ],
+   "binomial_p": 0.00405
+  },
+  "leave_one_dog_out": [
+   0.4763,
+   0.488
+  ],
+  "playback_balanced": {
+   "answers": 6802,
+   "dogs": 56,
+   "listeners": 283,
+   "value": 0.4817,
+   "ci": [
+    0.4425,
+    0.5193
+   ]
+  }
+ },
+ "secondaries": {
+  "a_lower_pitch": {
+   "answers": 6802,
+   "dogs": 56,
+   "listeners": 283,
+   "value": 0.5515,
+   "ci": [
+    0.5143,
+    0.5892
+   ],
+   "p": 0.00359,
+   "p_holm": 0.02513
+  },
+  "b_longer": {
+   "answers": 6802,
+   "dogs": 56,
+   "listeners": 283,
+   "value": 0.5331,
+   "ci": [
+    0.4922,
+    0.5745
+   ],
+   "p": 0.0888,
+   "p_holm": 0.5328
+  },
+  "c1_conflict": {
+   "answers": 2990,
+   "dogs": 41,
+   "listeners": 268,
+   "value": 0.4052,
+   "ci": [
+    0.3445,
+    0.4674
+   ],
+   "p": 0.00249,
+   "p_holm": 0.02241
+  },
+  "c2_agreement": {
+   "answers": 3812,
+   "dogs": 47,
+   "listeners": 274,
+   "value": 0.5301,
+   "ci": [
+    0.4796,
+    0.5792
+   ],
+   "p": 0.17676,
+   "p_holm": 0.78455
+  },
+  "d_gap_dose": {
+   "dogs": 56,
+   "spearman_rho": 0.0254,
+   "p": 0.85222,
+   "mean_gap_hz_by_third": [
+    20.9,
+    87.6,
+    341.4
+   ],
+   "share_by_third": [
+    0.4594,
+    0.4898,
+    0.4955
+   ],
+   "p_holm": 1.0
+  },
+  "e1_recording_order": {
+   "answers": 2343,
+   "dogs": 18,
+   "listeners": 272,
+   "value": 0.0212,
+   "ci": [
+    -0.129,
+    0.1615
+   ],
+   "p": 0.76578,
+   "p_holm": 1.0
+  },
+  "e2_playback_order": {
+   "answers": 6802,
+   "dogs": 56,
+   "listeners": 283,
+   "value": 0.0762,
+   "ci": [
+    0.015,
+    0.1367
+   ],
+   "p": 0.00272,
+   "p_holm": 0.02241
+  },
+  "f1_mixed_dogs": {
+   "answers": 2787,
+   "dogs": 23,
+   "listeners": 274,
+   "value": 0.4544,
+   "ci": [
+    0.3893,
+    0.5172
+   ],
+   "p": 0.15691,
+   "p_holm": 0.78455
+  },
+  "f2_same_sex_dogs": {
+   "answers": 4015,
+   "dogs": 33,
+   "listeners": 278,
+   "value": 0.5001,
+   "ci": [
+    0.4548,
+    0.5463
+   ],
+   "p": 0.99528,
+   "p_holm": 1.0
+  },
+  "e_strata_lower_dF_from_test1": {
+   "answers": 2177,
+   "dogs": 27,
+   "listeners": 272,
+   "value": 0.4879,
+   "ci": [
+    0.4261,
+    0.5484
+   ]
+  },
+  "e_strata_lower_dF_from_test2": {
+   "answers": 4625,
+   "dogs": 47,
+   "listeners": 278,
+   "value": 0.4664,
+   "ci": [
+    0.4147,
+    0.517
+   ]
+  },
+  "e_strata_lower_dF_played_first": {
+   "answers": 3410,
+   "dogs": 56,
+   "listeners": 274,
+   "value": 0.4436,
+   "ci": [
+    0.3927,
+    0.4951
+   ]
+  },
+  "e_strata_lower_dF_played_second": {
+   "answers": 3392,
+   "dogs": 56,
+   "listeners": 271,
+   "value": 0.5198,
+   "ci": [
+    0.4718,
+    0.5667
+   ]
+  }
+ },
+ "published": {
+  "lower_dF_within_dog": {
+   "odds_ratio": 0.888,
+   "ci": [
+    0.847,
+    0.93
+   ],
+   "answers": 7442,
+   "table": "S9"
+  },
+  "lower_pitch_within_dog": {
+   "odds_ratio": 1.407,
+   "ci": [
+    1.331,
+    1.489
+   ],
+   "answers": 7282,
+   "table": "S7"
+  },
+  "longer_within_dog": {
+   "odds_ratio": 1.115,
+   "ci": [
+    1.066,
+    1.167
+   ],
+   "answers": 7442,
+   "table": "S8"
+  },
+  "lower_dF_between_dogs": {
+   "odds_ratio": 1.336,
+   "ci": [
+    1.252,
+    1.426
+   ],
+   "answers": 3724,
+   "table": "S4"
+  },
+  "heavier_dog": {
+   "odds_ratio": 1.496,
+   "ci": [
+    1.397,
+    1.602
+   ],
+   "answers": 3724,
+   "table": "S1"
+  }
+ },
+ "settings": {
+  "seed": 20261223,
+  "draws": 10000,
+  "flips": 100000,
+  "margin": 0.034
+ },
+ "environment": {
+  "python": "3.13.13",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1"
+ }
+}

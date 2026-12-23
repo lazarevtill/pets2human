@@ -1,8 +1,12 @@
 import unittest
 
-import numpy as np
-
-from experiments import s180_growl_avoidance as a
+try:
+    import numpy as np
+    from experiments import s180_growl_avoidance as a
+except ModuleNotFoundError as exc:
+    if exc.name not in ("numpy", "scipy"):
+        raise
+    raise unittest.SkipTest("requires numpy and scipy for the growl avoidance study") from exc
 
 GROUPS = np.array(["m"] * 15 + ["f"] * 18 + ["g"] * 23)
 
