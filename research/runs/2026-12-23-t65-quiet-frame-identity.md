@@ -214,6 +214,31 @@ Score once, one process, a few minutes. If the run crashes, only bugs are fixed 
 repeated; the record will say so. Anything decided after the scores are seen is labelled
 exploratory.
 
+## Implementation notes, before scoring
+
+Fixed in the harness commit, before any cepstrum, distance or score was computed:
+
+- Code: [`experiments/t65_quiet_frame_identity.py`](../../experiments/t65_quiet_frame_identity.py),
+  synthetic tests in [`tests/test_t65_quiet_frame_identity.py`](../../tests/test_t65_quiet_frame_identity.py).
+  It imports only origin/main modules: T-6's `metadata`, `sample`, `read` and `features`, and #58's
+  `frame_levels`, `masks` and `arm_features`.
+- The code rebuilds the 2,880 candidates and stops unless they equal the cached file set. Each clip is
+  checked against `listing.csv`: SHA-256 for LFS files, Git blob SHA-1 for the rest.
+- "Unreadable" means the `wave` module cannot open the file as mono 16-bit 16 kHz.
+- Drops are counted over all 2,880 candidates, by the first failing reason, in the order unreadable,
+  too short, silent, PCM copy, fewer than 10 quiet frames, fewer than 10 loud frames.
+- A tie is |2 (t_i − t_j)·(R_i − R_j)| < 1e-9, which is the difference of the two sides of the
+  distance rule. A test checks the rearranged rule against the literal one.
+- The null permutes whole test bands for the quiet and loud arms only, as planned.
+- Items 6 to 9 use the primary's dogs and the same 10,000 resample weights. Item 7 z-scores over its
+  own clips. Item 5 uses its own dogs and a new generator with the same seed. The rule is printed for
+  items 6 and 7 for reference only; the verdict comes from the primary alone.
+- Synthetic tests: bands follow file rank and skip excluded files; the published-digest check; the
+  verdict bars; the swap rule against the literal distance rule with a tie; pair weights against an
+  explicit dog resample; a planted voice cue is found by the loud arm only; a planted channel cue is
+  found by the quiet arm (and also by the loud arm, because the floor colours the loud frames' mel bands
+  away from the tone); admission drop reasons and the per-band minimum.
+
 ## Handoffs and track record
 
 - Track ID, parent and plan commit: T-65, parent T-6; next test named by PR #83; plan commit is this
