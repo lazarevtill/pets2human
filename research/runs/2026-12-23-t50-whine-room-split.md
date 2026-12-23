@@ -237,14 +237,14 @@ Comparisons in brackets. The per-puppy gap counts are those in the plan audit.
 
 What the controls show:
 
-- The two strata had almost the same day gaps, and standardising on gap left delta at −0.013. Day gap does not
-  explain the null delta.
+- The two strata had almost the same day gaps, and standardising on gap left delta at −0.013. Day-gap adjustment
+  changed the estimated difference by less than a percentage point.
 - The match does fall with day gap in both strata, from about 0.96 for pairs one day apart to about 0.79 for
   pairs three days apart (42 comparisons). Gap 3 always means days 1 and 4, so this may be a first-day or
   last-day effect rather than drift. It is descriptive only; no test was planned for it.
 - Rows that differ in both room-or-pheromone and harness matched best (0.946), although their day gaps were
   longer. Adding a room-or-pheromone change to a harness change cost nothing visible (B − D −0.018).
-- The behaviour arm is also flat across rooms, at a lower level.
+- Behavioural summaries gave lower scores. Their delta interval spans losses and gains above five points.
 - With litters resampled, the verdict is the same.
 
 ### Self-check
@@ -283,11 +283,11 @@ acc(B) 0.9273 and delta −0.0138. This is a replay on the same data by the same
 ## Interpretation and limits
 
 - **What is shown.** In this table, a puppy's 10-minute whine summary matched the same puppy as well between
-  the two recording rooms as between two sessions in one room. A room-or-pheromone change cost no more than a
-  harness change: the interval excludes a loss across rooms of more than 2.8 points beyond the harness change,
+  the two recording rooms as between two sessions in one room. The interval excludes an additional loss across rooms
+  greater than 2.8 percentage points relative to changing harness,
   and the match across rooms could be up to 5.9 points better. Rows that differed in both factors matched no
   worse than rows that differed in harness only (B − D −0.018, upper end +0.019), although their day gaps were
-  longer. So a room-specific profile per puppy carries little of T-50's match, if any.
+  longer. The result does not require keeping each puppy in the same room.
 - **What is not shown.** There is no pair with neither factor changed, so the cost of one change against no
   change cannot be measured. Room and pheromone cannot be separated. The rooms were "identically configured", so a
   null delta is what a well-matched pair of rooms would give; a different pair of rooms might not. The
@@ -297,8 +297,8 @@ acc(B) 0.9273 and delta −0.0138. This is a replay on the same data by the same
 - **Same data as T-50.** This is a new split of the table T-50 scored, by the same agent role, not a replication.
 - **Unblinded measurement.** The authors measured each recording knowing the puppy and condition; that
   limit from T-50 still applies.
-- **Day gap.** The match falls with day gap. The strata were balanced on it, so it does not bias delta, but it
-  suggests part of the profile is short-lived. That was not planned as a test here.
+- **Day gap.** The match falls with day gap. Gap adjustment barely moved delta. The largest gap also
+  compares the first and last days, so drift and endpoint effects remain confounded. That was not planned as a test here.
 - **Uncertainty.** p is at its floor of 0.001. The puppy bootstrap treats puppies as independent; the litter
   bootstrap is a little wider and gives the same verdict.
 
