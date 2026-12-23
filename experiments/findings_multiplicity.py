@@ -107,6 +107,7 @@ def audit(tests, parts):
         "verdict": "supported" if not summary(members)["index_entries_not_kept_bh"] else "contradicted for the entries named",
         "primary": summary(members),
         "without_missing": summary(score([dict(m) for m in members if not m["p_from"].startswith("missing")])),
+        "without_p_of_1": summary(score([dict(m) for m in members if m["p"] < 1])),
         "intervals_before_reported_p": summary(score(family(tests, parts, prefer_interval=True))),
         "with_finished_drafts": summary(score(family(tests, parts, wanted=("1", "draft")))),
         "scored_tests_per_source": dict(Counter(s.strip() for m in members for s in m["sources"].split(";") if s.strip()).most_common()),

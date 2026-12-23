@@ -131,6 +131,70 @@
   ],
   "missing_p": []
  },
+ "without_p_of_1": {
+  "family": 47,
+  "verdicts": {
+   "inconclusive": 19,
+   "supported": 24,
+   "contradicted": 4
+  },
+  "index_entries": {
+   "#9": {
+    "p": 0.0005,
+    "p_from": "reported",
+    "bh": 0.0016785714285714286,
+    "holm": 0.0175
+   },
+   "#29": {
+    "p": 0.0005,
+    "p_from": "reported",
+    "bh": 0.0016785714285714286,
+    "holm": 0.0175
+   },
+   "#39": {
+    "p": 1.6584178041721186e-22,
+    "p_from": "approximate",
+    "bh": 1.9486409199022394e-21,
+    "holm": 7.297038338357322e-21
+   },
+   "#40": {
+    "p": 0.048,
+    "p_from": "reported",
+    "bh": 0.08057142857142859,
+    "holm": 0.96
+   },
+   "#50": {
+    "p": 0.002,
+    "p_from": "reported",
+    "bh": 0.005222222222222222,
+    "holm": 0.062
+   },
+   "#83": {
+    "p": 0.005071511176391409,
+    "p_from": "approximate",
+    "bh": 0.010834592058654375,
+    "holm": 0.13185929058617663
+   }
+  },
+  "index_entries_not_kept_bh": [
+   "#40"
+  ],
+  "supported": 24,
+  "supported_kept_bh": 22,
+  "supported_kept_holm": 14,
+  "supported_p": {
+   "0.01 or less": 22,
+   "0.01 to 0.05": 2,
+   "above 0.05": 0
+  },
+  "supported_scored_on_new_animals": [
+   "#9",
+   "#29",
+   "#77",
+   "#87"
+  ],
+  "missing_p": []
+ },
  "intervals_before_reported_p": {
   "family": 62,
   "verdicts": {

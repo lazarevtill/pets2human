@@ -58,6 +58,8 @@ class FindingsMultiplicity(unittest.TestCase):
         self.assertEqual(r["primary"]["family"], 11)
         self.assertEqual(r["primary"]["index_entries_not_kept_bh"], ["#1"])
         self.assertEqual(r["verdict"], "contradicted for the entries named")
+        with_blank = m.audit(tests + [row("50")], parts)  # a member without a number gets p = 1
+        self.assertEqual((with_blank["primary"]["family"], with_blank["without_p_of_1"]["family"]), (12, 11))
         self.assertEqual(m.audit(tests[:1], parts[:1])["verdict"], "supported")
 
 

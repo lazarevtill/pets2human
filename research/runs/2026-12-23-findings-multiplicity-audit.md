@@ -1,7 +1,8 @@
 # Run: do the project's findings survive counting all of its tests?
 
-- Status: **contradicted for one of six index entries** (#40, matching dogs by their play pants). Two more (#9 and #29,
-  matching cats) pass on their reported p-values but not on their own intervals. Three pass both ways (#39, #50, #83).
+- Status: **contradicted for one of six index entries under the frozen rule**, which uses reported p-values: #40, matching
+  dogs by their play pants (0.11). The rule is close to arbitrary here. Read by intervals instead, #40 passes (0.04) and
+  #9 and #29, matching cats, do not (0.08, 0.09). Three entries pass both ways (#39, #50, #83).
 - Species and scope: cats and dogs; the project's own published run records. No recording, table or animal is measured.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable; Claude Code (Opus 5.6) wrote the plan
 - Input: `LOG.md`, `discoveries/README.md` and `research/runs/` at `781ac5b` (main, 2026-12-23)
@@ -90,7 +91,8 @@ rules above are meant to leave little room for choice.
 
 Two agents filled in the tables separately. They agreed on the family decision for 88 of 89 log rows and on the deciding
 p-value for 59 of 63 tests. No number was read differently, though #78 was entered in two units.
-The five differences came from cases this plan had not settled. The rulings below were written after seeing the unadjusted values and before running any adjustment.
+The five differences came from cases this plan had not settled. The rulings below were
+written after seeing the unadjusted values and before running any adjustment.
 
 1. **Wrong side.** If a required result lies on the wrong side of its null or bar, its interval could still give a small
    two-sided p, although it speaks against the hypothesis. Such a comparison gets p = 1. That applies to 13 of the 87.
@@ -126,38 +128,61 @@ log rows are documentation, searches, blocked plans, file or method checks, and 
 
 Bold marks values above 0.05. Values are two-sided.
 
-**Verdict: contradicted for #40.** Its reported one-sided p of 0.024 becomes 0.048 two-sided. That ranks 28th of 62,
-where the correction asks for 0.023 or less. This does not show that the finding is false. It means that this evidence
-alone is about what one could expect to see somewhere among so many tests.
+**Verdict under the frozen rule: contradicted for #40.** Its reported one-sided p of 0.024 becomes 0.048 two-sided. That
+ranks 28th of 62, where the correction asks for 0.023 or less. Accepting every result down to #40 would allow up to about
+11% false ones; the limit is 5%. This does not show that the finding is false. Its own record calls the interval across
+dogs "the better-founded evidence", and on that interval #40 passes (0.04).
 
-**#9 and #29 depend on which question the p-value answers.** The reported value asks whether these particular cats'
-clips are matched better than by chance reordering. The interval asks whether the lead over the background would hold
-for other cats like them. The first passes easily. The second gives about 0.04 for each before any correction and does
-not pass after it.
+**So #9, #29 and #40 each pass on one of their two numbers and fail on the other.** The deciding reported p for #9 and
+#29 shuffles cats among whole blocks of clips. It asks whether the meow's lead over the background would arise if neither
+carried any cue to the cat. The interval asks whether the lead would hold for other cats like these. It gives about 0.04
+for each before correction. The frozen rules of #29 and #40 required both the p-value and an interval above 0; #9's rule
+used the p-value alone. All three rest on 8 to 10 animals.
+
+**What to take from this:** only #39, #50 and #83 are robust to counting all tests. The other three need new animals.
 
 ### Secondary results
 
 1. **Holm:** 14 of 24 supported tests pass, including #9, #29 and #39.
 2. **Supported tests:** 22 of 24 pass. #37 (meow against background in later sessions, adjusted p 0.08) fails with #40.
+   Its interval is lopsided (0.045 to 0.268), which the formula handles badly. From the side nearer zero, its p is about
+   0.002 and it passes.
    22 of the 24 have p of 0.01 or less, and 2 lie between 0.01 and 0.05.
-3. **New animals:** 4 of the 24 have a partner test on animals or recorders outside their sample, in two pairs. #9 and
-   #29 use different cats from the same dataset. #77 and #87 ask about recorders, one with cats and one with dogs. For
-   the other 20 there is none on `main`.
+3. **New animals:** 6 of the 24 have a partner test on animals or recorders outside their sample, in three loose pairs.
+   #9 and #29 use different cats from the same dataset. #6 and #43 ask whether random splits flatter a score, on different
+   dogs and labels. #77 and #87 ask about recorders, one with cats and one with dogs. For the other 18 we found none on
+   `main`. No pair repeats the same measurement on a new source.
 4. **Reuse:** three datasets carry 38 of the 62 tests: S02 14, S01 (DogSpeak) 12 and S03 (CatMeows) 12. S02 has 17 dogs
-   in all. Its 12 reserved dogs were scored again and again, so they are not fresh for a new S02 test.
+   in all. Its 12 reserved dogs were scored again and again, so they are not fresh for a new S02 test. The planned count of
+   overlapping held-out animals was not made test by test. From the tables, only #41 with #81 (S02) and #9 with #29 (S03)
+   are pairs without shared animals.
 5. **With the finished drafts** #33, #52, #54 and #74 (66 tests): the same entry fails, and 25 of 27 supported tests pass.
    #33 matches 13 cats from outside CatMeows, which would give #9 and #29 a sample from another source. It has no
    background control.
 6. **Approximation check:** 45 comparisons on `main` and in the drafts report both numbers. They fall on the same side
    of 0.05 in 40.
-7. **Members set to p = 1 for lack of a number:** none, so nothing changes.
+7. **Without the 15 members that got p = 1:** #40 still fails (0.08), and the other five pass. The first run reported
+   "none" here, because the code dropped only members without any number. Fixed after the independent check.
 
 ### Checks of this audit's own choices (exploratory, after the result)
 
 - If one-sided values are not doubled, #40 still fails (0.06).
-- If only the 14 tests on S02 are counted, #40 still fails (0.11).
+- If only the 14 tests on S02 are counted, #40 still fails (0.11). If only dog tests are counted, it fails (0.12).
+- #40 passes if intervals are used (0.04), or if only the ten tests of matching animals count and p is one-sided (0.04).
+- #9's record also gives a stricter shuffle by cat and day, with p up to 0.055. On that value #9 fails (0.21).
+- #39, #50 and #83 passed in every version tried.
 - The interval formula is wrong for ratios, which should be compared on a log scale. This affects #10 and #83. On a log
   scale the primary verdict is the same, and "intervals first" keeps 21 supported tests, not the 20 in the JSON.
+
+## Corrections after the independent check, 2026-12-23
+
+Amendment 1 is left as written, except that its lines were re-wrapped after it was pushed. Two of its lists are
+incomplete. No verdict changes.
+
+- **Point conditions** (ruling 2) also exist in #6, #34, #42, #43, #44, #56, #76 and #81. #34, #42 and #44 failed theirs and
+  still carry small p-values here. If those three are set to p = 1, #40 is at 0.12.
+- **Wrong side** (ruling 1) also applies to the first comparison of #7 and to #31, #32 and #46. That makes 17, not 13. Their
+  reported p-values were used, and no index entry changes.
 
 ## Limits
 
@@ -191,5 +216,10 @@ Standard library only. [Result JSON](2026-12-23-findings-multiplicity.json).
 - Track owner: @lazarevtill; Claude Code (Opus 5.6) acting
 - Extraction: two Claude agents, separately. Checker: a third
 - Settling the differences, amendment 1, the script and this section: the plan's author, not an independent agent
+- **Independent check, 2026-12-23: pass with fixes.** A third Claude agent recomputed every adjusted value from the tables and
+  the plan before opening the results, and all matched. It checked about 34 family members and 5 left-out rows against
+  their records. It found that the first wording reported #40's failing number without its passing one, and it corrected
+  the explanation of the p-values, the partner tests and secondary 7. Not checked: the other rows, the draft records
+  (#33, #52, #54, #74), and the raw data behind any p-value
 - [Log](../../LOG.md#contributions), [use log](../../SOURCES.md#use-log), [discovery review](../../DISCOVERY_REVIEWS.md);
   [PR #108](https://github.com/lazarevtill/pets2human/pull/108)
