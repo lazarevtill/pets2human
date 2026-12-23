@@ -315,7 +315,33 @@ Average correctness within each uploader and label, then average over uploaders 
 label and take the mean of those two rates. Under the plan, the percentile interval resamples
 uploaders together across labels for 10,000 draws. The published aggregate JSON cannot
 reconstruct the subset score or interval. The maintainer verified the denominators only.
-The checker's exact subset code and item-level correspondence have not been independently verified.
+The contributor's agent then recomputed the subset, see the next paragraph.
+
+**Recomputed on 2026-12-23 from the stored scores.** The contributor's agent used the harness's own `naming` function on
+the per-clip scores saved in the original run, joined to each clip's licence by its release ID. No recording was opened or
+scored again. The counts equal the table above. The figures match the checker's to the third decimal, except for one
+interval end (0.995 here, 0.994 there).
+
+| Clips kept | Clips | Bark / growl uploaders | Balanced accuracy | Barks named right | Growls named right |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| CC0 and CC BY | 259 | 142 / 20 | 0.960 (0.901 to 0.995) | 0.975 (0.948 to 0.997) | 0.945 (0.829 to 1.000) |
+| All but Sampling+ | 320 | 171 / 25 | 0.908 (0.828 to 0.974) | 0.980 (0.957 to 0.997) | 0.836 (0.679 to 0.962) |
+| All (original) | 331 | 180 / 26 | 0.911 (0.833 to 0.974) | 0.981 (0.959 to 0.997) | 0.842 (0.688 to 0.962) |
+
+The subset scores higher because 3 of the 5 missed growl clips are among the 6 excluded ones. With so few growl clips
+that can be chance. `PRIVATE` is the harness's private folder; `credits.json` maps clip IDs to licence links.
+
+```python
+import json
+import numpy as np
+from experiments import yamnet_dog_calls as y
+
+manifest, seen, credits = (json.load(open(f"PRIVATE/{n}.json")) for n in ("manifest", "scores", "credits"))
+ids = [(g, i) for g in ("bark", "growl") for i in manifest["groups"][g]
+       if i in seen and y.LICENCES[credits[i]["license"]] in {"CC0 1.0", "CC BY 3.0"}]
+top = np.array([np.max(seen[i]["scores"], 0) for _, i in ids])
+print(y.naming(top, np.array([g for g, _ in ids]), np.array([manifest["clips"][i]["who"] for _, i in ids])))
+```
 
 ## Limits
 
