@@ -213,6 +213,26 @@ python -I experiments/s180_listener_choice.py \
 Budget: seconds of CPU. Stop condition: one scoring run. A bug fix after scoring is reported with
 both results.
 
+## Amendment 1 (2026-12-23, before any share was read)
+
+The harness from `d810ce0` stopped at the mapping checks, as the plan requires, and printed no
+share. It reported 4,015 `g_ch` and 2,787 `s_ch` mismatches. Those equal the same-sex and the
+mixed row counts. A diagnostic that printed only agreement counts, never a share of choices, showed:
+
+| Column | Mixed rows (2,787) | Same-sex rows (4,015) |
+| --- | --- | --- |
+| `g_ch` | 2,787 agree | 4,015 empty |
+| `s_ch` | 2,787 empty | 4,015 agree |
+| `t_ch` | 2,787 agree | 4,015 agree |
+
+So the authors filled `g_ch` only where the strangers differ in sex and `s_ch` only where they share
+it. No filled cell disagrees with the derived choice. The plan's wording ("equals `s_ch` on every
+`t` row") did not allow for empty cells. Change: each authors' code is compared only where it is
+filled. The harness stops if any filled cell disagrees, if `g_ch` is empty on any mixed row, or if
+`s_ch` is empty on any same-sex row. `t_ch` and `correct` stay as planned (`correct` is filled on all
+3,400 `b` rows and agreed on all of them). Nothing else changes. This amendment and the code change
+are committed before the scoring run.
+
 ## Results
 
 Not yet scored.

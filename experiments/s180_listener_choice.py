@@ -50,10 +50,14 @@ def audit_mapping(rows, weight):
     t = [r for r in rows if r["test"] == "t"]
     b = [r for r in rows if r["test"] == "b"]
     unequal = [r for r in b if weight[r["sound1"]] != weight[r["sound2"]]]
+    mixed = [r["s_gender1"] != r["s_gender2"] for r in t]
+    # Amendment 1: the authors fill g_ch only on mixed rows and s_ch only on same-sex rows
     return {
-        "g_ch": sum(r["g_ch"] != r[f"s_gender{chosen(r)}"] for r in t),
+        "g_ch": sum(r["g_ch"] is not None and r["g_ch"] != r[f"s_gender{chosen(r)}"] for r in t),
+        "g_ch_empty_on_mixed": sum(r["g_ch"] is None for r, m in zip(t, mixed) if m),
         "t_ch": sum(r["t_ch"] != r[f"trial{chosen(r)}"] for r in t),
-        "s_ch": sum(r["s_ch"] != r[f"s_size{chosen(r)}"] for r in t),
+        "s_ch": sum(r["s_ch"] is not None and r["s_ch"] != r[f"s_size{chosen(r)}"] for r in t),
+        "s_ch_empty_on_same_sex": sum(r["s_ch"] is None for r, m in zip(t, mixed) if not m),
         "correct": sum(r["correct"] != float(r["chosen_side"] == r["blt"]) for r in b if r["correct"] is not None),
         "blt_vs_acoust_weight": sum((r["blt"] == r["start_side"]) != (weight[r["sound1"]] > weight[r["sound2"]])
                                     for r in unequal),
@@ -252,7 +256,8 @@ def analyse(sheets, expect=EXPECT):
     if any(r["name1"] != r["name2"] for r in t):
         raise ValueError("a same-dog row has two dogs")
     mapping = audit_mapping(rows, weight)
-    if any(mapping[k] for k in ("g_ch", "t_ch", "s_ch", "correct", "blt_vs_acoust_weight")):
+    if any(mapping[k] for k in ("g_ch", "g_ch_empty_on_mixed", "t_ch", "s_ch", "s_ch_empty_on_same_sex",
+                                 "correct", "blt_vs_acoust_weight")):
         raise ValueError(f"choice mapping fails the frozen checks: {mapping}")
 
     mixed = [r for r in t if r["s_gender1"] != r["s_gender2"]]

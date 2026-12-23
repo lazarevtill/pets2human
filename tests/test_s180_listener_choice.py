@@ -22,8 +22,8 @@ def row(listener, dog, g1, g2, t1, z1, z2, pick_first, start="left", dog2=None, 
     c = 1 if pick_first else 2
     if dog2 is None:
         g, t, z = (g1, g2)[c - 1], (t1, 3 - t1)[c - 1], (z1, z2)[c - 1]
-        return [listener, start, f"{dog}-{t1}", f"{dog}-{3 - t1}", side, dog, t1, z1, g1,
-                dog, 3 - t1, z2, g2, "t", None, None, t, z, g]
+        return [listener, start, f"{dog}-{t1}", f"{dog}-{3 - t1}", side, dog, t1, z1, g1,  # as the authors:
+                dog, 3 - t1, z2, g2, "t", None, None, t, z if g1 == g2 else None, g if g1 != g2 else None]
     heavier_first = w[0] > w[1]
     blt = start if heavier_first else other
     return [listener, start, f"{dog}-1", f"{dog2}-1", side, dog, 1, 1, 1, dog2, 1, 1, 1, "b", blt,
@@ -121,6 +121,12 @@ class EndToEnd(unittest.TestCase):
     def test_mapping_mismatch_stops(self):
         rows = mixed(lambda d, l: True)
         rows[0][-1] = 3.0 - rows[0][-1]  # flip g_ch on one answer
+        with self.assertRaises(ValueError):
+            s.analyse(sheets(rows), expect=EXPECT)
+
+    def test_empty_g_ch_on_a_mixed_row_stops(self):
+        rows = mixed(lambda d, l: True)
+        rows[0][-1] = None
         with self.assertRaises(ValueError):
             s.analyse(sheets(rows), expect=EXPECT)
 
