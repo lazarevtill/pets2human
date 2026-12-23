@@ -1,0 +1,154 @@
+{
+ "test": "T-9 independent rebuild of #77",
+ "plan": "research/runs/2026-12-23-t9-inat-background-reimpl.md",
+ "seed": 20261222,
+ "counts": {
+  "files": 419,
+  "exact_copies": 4,
+  "undecodable": 2,
+  "decode_errors": {
+   "InvalidDataError": 2
+  },
+  "recordings": 413,
+  "cohort_recordings": 224,
+  "cohort_observers": 36,
+  "metric_recordings": 189,
+  "extraction_minutes": 0.8
+ },
+ "near_copies": {
+  "pairs_compared": 1428,
+  "pairs_flagged": 27,
+  "dropped": 17
+ },
+ "background_arm": {
+  "metric_recordings": 75,
+  "eligible_cohort_recordings": 124,
+  "scored_observers": 20,
+  "scored_blocks": 86,
+  "scored_recordings": 110,
+  "blocks_per_observer": [
+   15,
+   14,
+   9,
+   6,
+   5,
+   4,
+   4,
+   3,
+   3,
+   3,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ]
+ },
+ "primary": {
+  "A": 0.7704061588648056,
+  "ci": [
+   0.6507864447785248,
+   0.8836739409510244
+  ],
+  "p": 0.0001,
+  "observers": 20,
+  "observer_pairs": 190,
+  "matches": 30954,
+  "bootstrap_draws_skipped": 0,
+  "orders": 10000
+ },
+ "decision": {
+  "published": 0.77,
+  "difference": 0.0004061588648055503,
+  "rule_77_supported": true,
+  "verdict": "reproduced"
+ },
+ "check1_discordant": {
+  "observer_pairs": 87,
+  "matches": 8316,
+  "observers": 20,
+  "A": 0.7954647920825286,
+  "ci": [
+   0.6616271716627028,
+   0.9062792958233056
+  ],
+  "p": 0.0001
+ },
+ "check2_same_format": {
+  "observer_pairs": 22,
+  "matches": 972,
+  "observers": 16,
+  "A": 0.885989010989011,
+  "ci": [
+   0.7076001891984864,
+   0.9967320261437908
+  ],
+  "p": 0.0001
+ },
+ "check3_vocal_arm": {
+  "metric_recordings_vocal": 83,
+  "vocal_scored_observers": 16,
+  "observers": 11,
+  "vocal": {
+   "A": 0.6532680546966262,
+   "ci": [
+    0.395947568914187,
+    0.8530970891758063
+   ],
+   "observer_pairs": 55,
+   "matches": 4290,
+   "p": 0.0566
+  },
+  "background": {
+   "A": 0.7157792207792207,
+   "ci": [
+    0.5719660064880653,
+    0.86640873015873
+   ],
+   "observer_pairs": 55,
+   "matches": 4290,
+   "p": 0.0117
+  }
+ },
+ "check4_cosine_auc": {
+  "observers": 20,
+  "auc": 0.7191831848033969,
+  "ci": [
+   0.620126935948708,
+   0.8101681045365914
+  ]
+ },
+ "sensitivity": {
+  "s1_leave_one_observer_out": {
+   "min": 0.7490164326839347,
+   "max": 0.8086266405397567
+  },
+  "s2_mel_linear_triangles": {
+   "A": 0.7719508202741284,
+   "observers": 20
+  },
+  "s3_near_copies_after_eligibility": {
+   "A": 0.7704061588648056,
+   "observers": 20,
+   "dropped": 3
+  },
+  "s4_same_format_pcm_merged": {
+   "A": 0.8366516995549252,
+   "observer_pairs": 31,
+   "matches": 1007
+  }
+ },
+ "runtime_minutes": 1.7,
+ "versions": {
+  "python": "3.13.13",
+  "numpy": "2.5.5",
+  "av": "19.1.0",
+  "ffmpeg": "9.1",
+  "ai_edge_litert": "2.5.0"
+ }
+}
