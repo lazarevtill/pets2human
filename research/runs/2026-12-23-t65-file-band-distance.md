@@ -1,9 +1,10 @@
 # Run: DogSpeak · does dog identity fade with file-order distance? Near and far bands, no trained model
 
 - Status: **identity transfers across distant parts of a channel**, under the frozen rule
-  ([results](#results-2026-12-23)). The locality reading is contradicted within scope. Plan frozen in
-  `ba8aab6` before any clip was fetched; harness and tests committed in `dba1cc8` before any feature
-  or score was computed; scored once
+  ([results](#results-2026-12-23)). The locality reading is contradicted within scope at band scale
+  (near clips about 120 files from the reference, far clips about 1,000); locality at the scale of one
+  source video is barely tested. Plan frozen in `ba8aab6` before any clip was fetched; harness and
+  tests committed in `dba1cc8` before any feature or score was computed; scored once
 - Species and scope: dogs; DogSpeak (S01) only; the release dogs with at least 500 clips. "Dog" is
   the release's dog ID, which is one channel. Nothing here concerns situation, meaning or feeling
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code
@@ -11,7 +12,9 @@
   checker agent replays the PR afterwards
 - Date: 2026-12-23. Python 3.13.13, numpy 2.4.6 (the scoring needs numpy only; the self-check also
   used soundfile)
-- Command: `python -I -c "import sys; sys.path.insert(0, '.'); from experiments.dogspeak_file_bands import main; main()" score DIR`
+- Command as planned in `ba8aab6` (after the code commit): `python -I -m experiments.dogspeak_file_bands score DIR` from the
+  repository root, where DIR holds `metadata.csv` and `clips/` outside Git
+- Command as run (replaces the planned one; same module, see the implementation notes): `python -I -c "import sys; sys.path.insert(0, '.'); from experiments.dogspeak_file_bands import main; main()" score DIR`
   from the repository root, where DIR holds `metadata.csv`, `listing.csv` and `clips/` outside Git
   (see [Reproduce](#reproduce))
 - Track: T-65 ([PR #65](https://github.com/lazarevtill/pets2human/pull/65)); parent T-6
@@ -287,7 +290,8 @@ None of this concerns situation, meaning or intent, and nothing here is a transl
 
 **Evidence strength:** moderate, within scope. The plan, the code and the single scoring run were
 committed in order. A second route by the same agent reproduced the admission counts and both
-accuracies. One dataset, 32 dogs, 13 of them shiba inu. The channel confound is unresolved.
+accuracies, and an [independent same-data replay](https://github.com/lazarevtill/pets2human/pull/83#issuecomment-7976170005) matched every number. One dataset, 32 dogs,
+13 of them shiba inu. The channel confound is unresolved.
 
 ### Limits
 
@@ -300,8 +304,8 @@ accuracies. One dataset, 32 dogs, 13 of them shiba inu. The channel confound is 
 - The intervals resample dogs, with clips fixed. Variation from drawing other clips is left out.
 - Near-copies that are not exact PCM copies are not removed. Re-uploads far apart in file order
   would raise acc_F.
-- The self-check was done by the same agent. The checker's replay will be on the same data, which
-  shows reproducibility, not a new sample.
+- The self-check was done by the same agent. The [independent check](https://github.com/lazarevtill/pets2human/pull/83#issuecomment-7976170005) replayed the same data,
+  which shows reproducibility, not a new sample.
 
 ### One next discriminating test
 
@@ -345,6 +349,17 @@ scores, intervals and original code. Not published: audio, file names, file numb
 features or per-clip values. Nothing adapted from the dataset is shared. **Open gap:** the
 published sources do not document permission from the YouTube and TikTok video owners.
 
+## Changes after independent check (2026-12-23)
+
+The [independent check](https://github.com/lazarevtill/pets2human/pull/83#issuecomment-7976170005) of `22e4a6a` passed: byte-identical outputs and a second route that matched
+every number. It replayed the same data, so it shows reproducibility, not a new sample. Its exploratory
+checks found no near-copy leakage, no trend of loss with file distance, and only 78 of the 640 near clips
+within 20 files of a reference clip. Following its wording notes: the status line and PR body now say the
+locality reading is contradicted at band scale only; the planned command is kept next to the one that ran;
+the README says far clips measure farther from the reference in these features, not that they sound
+different; and the LOG, DISCOVERY_REVIEWS and discoveries rows cite the check. The plan, code, numbers and
+verdict are unchanged.
+
 ## Handoffs and track record
 
 - Track: T-65 ([PR #65](https://github.com/lazarevtill/pets2human/pull/65)); parent T-6
@@ -360,7 +375,8 @@ published sources do not document permission from the YouTube and TikTok video o
   with soundfile instead of `wave`, and acc_N and acc_F recomputed with the literal four-distance
   rule in plain loops. Same result: 32 dogs, 100 too short, 4 PCM copies, 3 empty, acc_N 0.8755,
   acc_F 0.8617. The exploratory step also reproduced both accuracies and their intervals
-- Independent checker: a separately started agent, after this commit. Not yet done
+- Independent checker: a separately started agent, [check of `22e4a6a`](https://github.com/lazarevtill/pets2human/pull/83#issuecomment-7976170005): pass. A same-data
+  replay with its own second route; it reproduces, it does not add a sample
 - Records: [LOG.md](../../LOG.md), [SOURCES.md](../../SOURCES.md#use-log) (S01, S12),
   [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md), a proposed
   [discoveries](../../discoveries/README.md) row and a short README discoveries paragraph, each for
