@@ -1,6 +1,8 @@
 # Run: does a puppy's whine profile match across the two recording rooms as well as within one room?
 
-- Status: **proposed** (plan frozen in this commit; nothing scored)
+- Status: **supported within scope**: the match held across the two rooms (0.941) as well as within one room
+  (0.927); delta −0.014 (−0.059 to +0.028). Plan frozen in `1f3d29f`, code in `5368732`, scored once.
+  Room and pheromone stay confounded.
 - Species and scope: dogs; 35 eight-week-old Beagle puppies from 7 litters in one published table (S68).
   One 10-minute separation recording per puppy per day, four consecutive days, one condition per day.
   Per-recording summaries only. No audio.
@@ -182,3 +184,166 @@ Exploratory checks, if any, are chosen after the result and labelled as such.
 
 Seconds on two threads. One scoring run on the reserved data. If the code fails, it is fixed and rerun with
 no change to this plan; the fix is recorded.
+
+## Results (2026-12-23, scored once)
+
+The plan text above is unchanged except the status line. One scoring run with the code in `5368732`;
+about 30 seconds on a shared machine. 139 rows, 35 puppies, 7 litters. Output:
+[JSON](2026-12-23-t50-whine-room-split.json), SHA-256
+`5b8feba705fb2006c2f69d032a50b014cae41c19d7a5d0587a50c32853e5b8f8`.
+
+### Primary
+
+| Stratum | Pairwise accuracy | 95% interval (puppies) | p (cell shuffle) | Comparisons |
+| --- | --- | --- | --- | --- |
+| **A, room differs, harness the same** | **0.941** | **0.900 to 0.972** | **0.001** | 1,156 |
+| B, room the same, harness differs | 0.927 | 0.875 to 0.972 | 0.001 | 1,156 |
+| **delta = B − A** | **−0.014** | **−0.059 to +0.028** | | |
+
+- Null mean for A: 0.499. p = 0.001 is the floor for 1,000 draws.
+- **Verdict under the frozen rule: supported within scope.** The falsifier is not met: the delta interval's
+  lower end (−0.059) is not above 0. acc(A) has p = 0.001 and a lower bound of 0.900, and the delta interval's
+  upper end (+0.028) is below 0.05.
+- The forecast (acc(A) about 0.95, delta about +0.01) was close for acc(A); delta came out slightly negative.
+
+### Baseline and planned controls
+
+| Check | Result |
+| --- | --- |
+| Behaviour arm (whine count, total time, latency) | A 0.708 (0.604 to 0.807), p = 0.001; B 0.699 (0.602 to 0.795); delta −0.009 (−0.095 to +0.074) |
+| C1 gap-standardised delta | −0.013 (−0.058 to +0.030) |
+| R1 litter bootstrap (7 litters) | acc(A) 0.888 to 0.971; delta −0.059 to +0.036. Same verdict |
+| S2 both factors differ (D) | 0.946 (0.913 to 0.971), p = 0.001. B − D −0.018 (−0.060 to +0.019); A − D −0.004 (−0.039 to +0.025) |
+
+**C1 accuracy by pair day-gap class** (mean of the two puppies' |day difference|):
+
+| Gap class | 1 | 1.5 | 2 | 2.5 | 3 |
+| --- | --- | --- | --- | --- | --- |
+| A, room differs | 0.978 (361) | 0.964 (390) | 0.891 (284) | 0.900 (100) | 0.762 (21) |
+| B, harness differs | 0.948 (343) | 0.952 (398) | 0.885 (288) | 0.906 (106) | 0.810 (21) |
+
+Comparisons in brackets. The per-puppy gap counts are those in the plan audit.
+
+**S1 each condition pair alone:**
+
+| Condition pair | Stratum | Accuracy | 95% interval |
+| --- | --- | --- | --- |
+| CONTROL, PHEROMONE | A | 0.935 | 0.865 to 0.979 |
+| HARNESS, BOTH | A | 0.948 | 0.888 to 0.989 |
+| CONTROL, HARNESS | B | 0.919 | 0.833 to 0.984 |
+| PHEROMONE, BOTH | B | 0.936 | 0.874 to 0.983 |
+| CONTROL, BOTH | D | 0.941 | 0.896 to 0.977 |
+| HARNESS, PHEROMONE | D | 0.950 | 0.903 to 0.984 |
+
+What the controls show:
+
+- The two strata had almost the same day gaps, and standardising on gap left delta at −0.013. Day gap does not
+  explain the null delta.
+- The match does fall with day gap in both strata, from about 0.96 for pairs one day apart to about 0.79 for
+  pairs three days apart (42 comparisons). Gap 3 always means days 1 and 4, so this may be a first-day or
+  last-day effect rather than drift. It is descriptive only; no test was planned for it.
+- Rows that differ in both room-or-pheromone and harness matched best (0.946), although their day gaps were
+  longer. Adding a room-or-pheromone change to a harness change cost nothing visible (B − D −0.018).
+- The behaviour arm is also flat across rooms, at a lower level.
+- With litters resampled, the verdict is the same.
+
+### Self-check
+
+`python -m experiments.puppy_whine_room_split_check DATABASE_XLSX` recounts acc(A), acc(B) and delta in plain
+Python. It shares no code with the analysis (its own reader, normalisation and the dot-product rule
+(a_i − a_j)·(b_i − b_j) > 0). It gave the same 139 rows, 1,156 comparisons per stratum, acc(A) 0.9412,
+acc(B) 0.9273 and delta −0.0138. This is a replay on the same data by the same agent, not an independent check.
+
+### Exploratory checks (chosen after the result; they cannot change the verdict)
+
+`python -m experiments.puppy_whine_room_split_exploratory DATABASE_XLSX`, seed `[20261223, 2]`.
+[JSON](2026-12-23-t50-whine-room-split-exploratory.json), SHA-256
+`296fdb598fd2f50ec29c9a01a8548d9d72c6aa646b952e5891dc99c6260fbf3d`.
+
+- **E1 Each feature alone**, plus mean intensity (not in the primary arm). Delta = B − A, puppy bootstrap:
+
+  | Feature | A | B | delta (95% interval) |
+  | --- | --- | --- | --- |
+  | mean whine duration | 0.793 | 0.773 | −0.020 (−0.078 to +0.034) |
+  | mean f0 | 0.716 | 0.723 | +0.007 (−0.039 to +0.049) |
+  | f0 SD | 0.759 | 0.699 | −0.060 (−0.127 to +0.006) |
+  | jitter | 0.651 | 0.645 | −0.006 (−0.069 to +0.053) |
+  | shimmer | 0.645 | 0.673 | +0.028 (−0.044 to +0.098) |
+  | HNR | 0.620 | 0.671 | +0.051 (−0.007 to +0.113) |
+  | entropy | 0.761 | 0.739 | −0.023 (−0.092 to +0.039) |
+  | NLP share | 0.683 | 0.687 | +0.004 (−0.068 to +0.082) |
+  | mean intensity | 0.725 | 0.780 | +0.055 (−0.012 to +0.142) |
+
+  No interval excludes 0, and nine features were looked at without correction. HNR and intensity, the two
+  measures most open to room noise and level, lean toward a loss across rooms; f0 SD leans the other way.
+  This is a hint for a planned test, not a finding.
+- **E2 Leave one litter out.** Delta ranged from −0.031 to −0.007 and acc(A) from 0.925 to 0.955 over the
+  seven omissions. No single litter carries the result.
+
+## Interpretation and limits
+
+- **What is shown.** In this table, a puppy's 10-minute whine summary matched the same puppy as well between
+  the two recording rooms as between two sessions in one room. A room-or-pheromone change cost no more than a
+  harness change: the interval excludes a loss across rooms of more than 2.8 points beyond the harness change,
+  and the match across rooms could be up to 5.9 points better. Rows that differed in both factors matched no
+  worse than rows that differed in harness only (B − D −0.018, upper end +0.019), although their day gaps were
+  longer. So a room-specific profile per puppy carries little of T-50's match, if any.
+- **What is not shown.** There is no pair with neither factor changed, so the cost of one change against no
+  change cannot be measured. Room and pheromone cannot be separated. The rooms were "identically configured", so a
+  null delta is what a well-matched pair of rooms would give; a different pair of rooms might not. The
+  microphone sat about 20 cm from the puppy in a crate in both rooms, so a puppy-specific placement or crate
+  habit is not tested. Nothing about single whines, weeks or other ages. Nothing about meaning; identity is not
+  translation.
+- **Same data as T-50.** This is a new split of the table T-50 scored, by the same agent role, not a replication.
+- **Unblinded measurement.** The authors measured each recording knowing the puppy and condition; that
+  limit from T-50 still applies.
+- **Day gap.** The match falls with day gap. The strata were balanced on it, so it does not bias delta, but it
+  suggests part of the profile is short-lived. That was not planned as a test here.
+- **Uncertainty.** p is at its floor of 0.001. The puppy bootstrap treats puppies as independent; the litter
+  bootstrap is a little wider and gives the same verdict.
+
+**Evidence strength:** moderate to strong for the bounded claim. One planned decision on one table, all planned
+controls agree, and a separate recount matches. The equivalence margin (0.05) is wide relative to some
+per-feature hints (E1), and room is confounded with pheromone. It is not a replication.
+
+## One next discriminating test
+
+Does the match fall with time between recordings? The descriptive day-gap trend here (about 0.96 at one day,
+0.79 at three) points there. The S22 whine supplement (Massenet et al. 2025, CC BY 4.0 on figshare; 32 Beagle
+puppies at 1, 3, 6 and 9 weeks) could test it with a plan frozen before scoring, if its rows carry puppy
+identity: match each puppy across ages with age effects removed, and test whether accuracy falls with the age
+gap. A steep fall would make the profile a short-lived state; a flat high match would make it a lasting voice.
+Separating room from pheromone in S68 itself needs the authors' session recordings, which are not public.
+
+## Reproduction
+
+```sh
+uv venv --python 3.13 venv && uv pip install --python venv/bin/python -r experiments/puppy_whine_identity_requirements.txt
+# database.xlsx from https://doi.org/10.5281/zenodo.19050512 (SHA-256 2efd361b…e52fe011d5f), kept outside Git
+venv/bin/python -m experiments.puppy_whine_room_split database.xlsx              # primary, about 30 s
+venv/bin/python -m experiments.puppy_whine_room_split_check database.xlsx        # self-check recount
+venv/bin/python -m experiments.puppy_whine_room_split_exploratory database.xlsx  # exploratory
+venv/bin/python -m unittest tests.test_puppy_whine_room_split
+```
+
+In this loop the file was read from the shared read-only cache, and Python ran isolated:
+`venv/bin/python -I -c "import runpy, sys; sys.path.insert(0, '.'); sys.argv = ['x', sys.argv[1]]; runpy.run_module('experiments.puppy_whine_room_split', run_name='__main__')" /path/to/cache/zenodo-19050512/database.xlsx`,
+from the repository root. The loader refuses any file whose SHA-256 differs.
+
+`python -m unittest discover -s tests` passed on 2026-12-23: 468 tests (266 skipped) with a bare Python 3,
+492 tests (1 skipped) with the loop's shared venv (numpy, scipy, scikit-learn, pandas, soundfile).
+
+## Handoffs and track record
+
+- Track ID, parent contribution, exact plan commit, and verified PR: T-50; parent T-50 ([PR #50](https://github.com/lazarevtill/pets2human/pull/50));
+  plan `1f3d29f`; code `5368732`; [PR #82](https://github.com/lazarevtill/pets2human/pull/82)
+- Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill acted as track owner,
+  data steward, analyst and first self-checker. Role overlap: all four by one agent. An independent checker
+  agent replays the PR afterwards
+- Output from each role and unresolved responsibility: steward, terms, digest, the preprint's room statement and
+  the structure-only audit; analyst, the scored output and exploratory checks; self-checker, the plain-Python
+  recount. Open: independent replay by another agent; maintainer review
+- Independent replay or self-check: self-check only (same agent, separate code, same data). No fresh-data replication
+- Links: [LOG.md](../../LOG.md#contributions), [SOURCES.md](../../SOURCES.md#use-log) (S68),
+  [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md); proposed discovery impact: adds a room control to
+  "Matching puppies across days"
