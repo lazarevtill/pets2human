@@ -1,10 +1,18 @@
 # Run: is a dog's panting easier to find from its collar microphone, on the 14 dogs not scored before?
 
-- Status: **proposed** (plan only; nothing downloaded or scored yet)
+**Short answer: not with this energy rule.** On 14 dogs whose collar audio had not been scored, moving D01's rule
+from the room microphone to the collar changed the chance-corrected pant-time score by +0.025 (95% interval −0.019
+to +0.073), below the planned 0.10. The interval of the ten reserved dogs alone does reach past 0.10, so the
+verdict leans on the full cohort. The likelier problem is the measure: labelled pants are hardly louder than the
+second beside them on either microphone, while barks and growls clearly are.
+
+- Status: **contradicted within scope** (plan frozen in `e4d4fb1`, scored once at `7ed1a79`, rebuilt blind by a
+  second agent with the same numbers)
 - Species and scope: dogs; S02 only; young dogs playing with their caregiver in one laboratory
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.6) is track
   owner, data steward and analyst; a separate Claude agent is the blind checker (see the plan)
-- Repository base `9c9343b`, date 2026-12-23
+- Repository base `9c9343b`, date 2026-12-23. Python 3.13.13, NumPy 2.2.6, SciPy 1.15.3, SoundFile 0.13.1.
+  [Aggregate output](2026-12-23-d01-collar-fresh-dogs.json)
 - Dataset source, pinned version and permitted use: S02, Cuaya et al., [Zenodo 23806945](https://doi.org/10.5281/zenodo.23806945),
   release of 2026-10-30, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); the readme reports caregiver
   consent for public sharing and reuse. Local, non-commercial analysis with credit; only aggregates published
@@ -140,3 +148,152 @@ are published.
 own scorer and may import only the modules already on main. It reports the cohort, the primary and (d) before
 seeing mine. Agreement means the same cohort, the same verdicts, and means and interval ends within 0.001. This
 would be an independent implementation on the same data, not a replication on new dogs.
+
+## Results · 2026-12-23
+
+### Alignment: all 30 sessions placed, both checks passed
+
+| Check | Result |
+| --- | ---: |
+| Sessions accepted | 30 of 30 |
+| Peak ratio, lowest and median (2 needed) | 4.41 and 16.6 |
+| Lowest coverage (90% needed) | 98.1% |
+| Sessions accepted against another dog's collar file | 0 of 30, highest ratio 1.40 |
+| Sessions whose two halves land within 40 ms of the whole | 30 of 30 |
+
+No fresh dog was dropped: 14 dogs, 26 sessions, 1,076 reviewed pants, 8 recording dates (the plan said at most 11).
+The recomputed #41 rule returned its 3 dogs, 4 sessions and 218 pants.
+
+### Primary: pant-time score on the 14 fresh dogs
+
+| Microphone | Mean dog F1 | Mean dog F1, shifted | Mean score | Frames TP / FP / FN |
+| --- | ---: | ---: | ---: | --- |
+| Room | 0.234 | 0.267 | −0.049 | 22,065 / 40,267 / 102,999 |
+| Collar | 0.253 | 0.270 | −0.025 | 24,038 / 38,256 / 101,026 |
+
+**Collar minus room: +0.025 (−0.019 to +0.073)**, collar higher for 10 of 14 dogs, one date left out +0.012 to
++0.040. The upper end is below 0.10, so the frozen verdict is **contradicted**. Both mean scores are below zero: on
+either microphone the loudest fifth of the frames was, on average, no better at finding pant time than the same
+frames shifted by half a session.
+
+**How firm this is.** The verdict depends on who is counted.
+
+| Cohort | Dogs, dates | Collar minus room | The same table would say |
+| --- | --- | --- | --- |
+| **Fresh dogs (primary)** | 14, 8 | +0.025 (−0.019 to +0.073) | contradicted |
+| Without frames near human sounds | 14, 8 | +0.034 (−0.015 to +0.098) | contradicted, barely |
+| Reserved dogs only | 10, 5 | +0.046 (+0.011 to +0.112) | inconclusive |
+| All aligned dogs, with the 3 seen | 17, 11 | +0.023 (−0.013 to +0.060) | contradicted |
+
+One of the four explored dogs has the lowest difference, −0.169. The reserved dogs alone suggest a small collar gain
+and do not rule out 0.10. The planned cohort was all 14, so the verdict stays, but a gain near 0.10 is unlikely
+rather than excluded. The scale is also compressed: the rule marks 20% of frames while pants fill 45%, so a rule
+that marked only pant frames would score about 0.47, not 1 (a rough calculation from the averages, made after
+scoring). The 0.10 bar is about a fifth of what this rule could reach.
+
+### Secondary analyses
+
+- **(d) Local contrast: no useful collar gain.** Over 1,030 pants the AUC was 0.542 (0.525 to 0.559) in the room and
+  0.555 (0.537 to 0.574) on the collar, difference +0.013 (+0.005 to +0.021), collar higher for 11 of 14 dogs. The
+  gain is above zero but far below the planned 0.05.
+- **(b) Single breaths: not recoverable** by this method. On average 6.2% (2.4% to 10.2%) of pant windows passed on
+  the collar and 4.2% (2.0% to 5.9%) in the room, over 13 dogs. By construction, 5% of windows without a dog sound
+  pass. Without windows near human sounds: 5.0% and 4.5%, 8 dogs.
+- **(a) Boundaries at 100 ms:** 20 of 1,076 pants matched on the collar and 19 in the room, mean dog F1 0.005 for both.
+
+### Challenge, exploratory and added after scoring
+
+**Can the local contrast see anything?** An AUC near 0.55 could mean the measure is blind, or that the labels sit at
+the wrong time. The same code was run on the reviewer's Growl, Grunt, Bark/yelp, Whine, Moan and Cough/woof
+intervals of all 17 dogs. Eight dogs have at least ten of these and ten pants.
+
+| Same 8 dogs, 6 dates | Events | Room AUC | Collar AUC |
+| --- | ---: | ---: | ---: |
+| Voiced sounds | 372 | 0.801 (0.776 to 0.830) | 0.819 (0.791 to 0.845) |
+| Pants | 769 | 0.527 (0.499 to 0.559) | 0.544 (0.525 to 0.568) |
+
+So the measure and the timing work on both microphones, and pants are what fails to stand out. Two explanations were
+not separated: a labelled pant is a bout with quiet gaps between breaths, or pants are masked by movement and play
+on either microphone.
+
+### Checks
+
+- **Blind reimplementation, same data.** A separate Claude agent wrote its [scorer](../../experiments/d01_collar_fresh_check/blind_check.py)
+  from the plan. It started before any result existed, was shown none, and scored once. It returned the same cohort, alignment counts, primary, local
+  contrast and reserved-only figures to all six published decimals. It imported D01's admission, decoder and
+  detector and #41's onset function, filter, dog order and checksum helpers, so an error in those would be shared.
+  It tried two other readings of the shift control and an equal weight per date: every full-cohort verdict stayed.
+  It also raised the reserved-only caveat and the compressed scale above. This is not a replication on new dogs.
+- **Parent unchanged.** `session_parts` in #41's script gained one optional argument. Its `score` command still gives
+  #41's published SHA-256, `b62fc39d…1920d`.
+- **Replay.** `score` was run again at the final code and gave the same SHA-256 as the scored run.
+- **Order of events.** Plan `e4d4fb1`, then the first code commit, then the download, then one scoring pass. Three small
+  commits came before scoring: a shorter route to #41's cohort, a corrected test signal, and a network timeout after
+  one download hung. None changes a planned setting, and nothing had been scored.
+- Scoring took 1 min 51 s and the control 3 min 9 s on CPU.
+
+### What this means for D01
+
+A dog-worn microphone does not rescue a detector that looks for loud frames, over the whole session or, by the local
+contrast, within a second. Beside their own surroundings, barks and growls stand out in energy and pants hardly do. That is evidence about this rule and these labels, not proof
+that the collar signal is no better for a detector that uses spectral shape. The scores for the energy rule on
+collar audio are now spent for all 17 dogs.
+
+**Next discriminating test.** Run [PR #44](2026-12-22-d01-learned-frame-detector.md)'s frozen spectral frame detector
+on collar and room audio of the same dogs, with its date folds and this alignment. If the collar gains nothing
+there either, D01 can stop considering microphones and turn to the pant labels.
+
+### Reproduce
+
+From the repository root. Check the release terms before fetching. Keep everything outside Git.
+
+```sh
+set -eu
+work=$(mktemp -d)
+base=https://zenodo.org/api/records/23806945/files
+for name in 07%20Readme.txt 05%20Metadata.csv 04%20Annotations.zip 03%20Play%20session%20recordings.zip
+do
+  curl -fsSL "$base/$name/content" -o "$work/${name%%\%*}"
+done
+python3.13 -m venv "$work/env"
+"$work/env/bin/python" -m pip install -r experiments/d01/requirements.txt
+"$work/env/bin/python" -m unittest tests.test_d01_collar_fresh tests.test_d01_collar_mic
+"$work/env/bin/python" -m experiments.d01_collar_fresh fetch "$work" "$work/m1"   # ~962 MB; rerun to resume
+"$work/env/bin/python" -m experiments.d01_collar_fresh score "$work" "$work/m1" > "$work/result.json"
+"$work/env/bin/python" -m experiments.d01_collar_fresh control "$work" "$work/m1" > "$work/control.json"
+"$work/env/bin/python" experiments/d01_collar_fresh_check/blind_check.py score "$work" "$work/m1" > "$work/check.json"
+shasum -a 256 "$work/result.json"
+rm -r "$work/m1" "$work/03"
+```
+
+Expected SHA-256 of `result.json`: `f86be8bd8108451551e23c80edcc30053057e3f423d24ae4beaf0fe68586384c`. The public
+[JSON](2026-12-23-d01-collar-fresh-dogs.json) holds it under `scored_once`, with the control and most of the blind
+check's output beside it.
+
+### Sources and permission
+
+S02: Laura V. Cuaya, Paula Pérez-Fraga, Raúl Hernández-Pérez, Louisa Pillwax, Ines Waldecker, Csenge Reisinger,
+Tamás Faragó, Sasha Winkler, Ludwig Huber and Claus Lamm, *Dog play pant*, [Zenodo 23806945](https://doi.org/10.5281/zenodo.23806945)
+(2026-10-30), with the [data paper](https://doi.org/10.1038/s41597-026-09095-x). The record states
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and the readme reports caregiver consent to public sharing
+and reuse, which covers this analysis and its summaries with credit and a notice of changes. **Used:** files 03, 04
+(SecondLayer), 05 and 07, checked by MD5, and the 17 `M1` collar files of file 02, fetched by range requests and checked by CRC-32.
+**Changes:** collar channel aligned to the session audio, both reduced to frame energies, autocorrelations and the
+aggregates above. **Published:** code and aggregates only. **Deleted:** the collar copies, after the checks.
+**Gap:** the MD5 of the 43 GB file 02 was not checked.
+
+## Handoffs and track record
+
+- Track ID, parent contribution, exact plan commit, and verified PR: D01, parents
+  [#41](https://github.com/lazarevtill/pets2human/pull/41), [#3](https://github.com/lazarevtill/pets2human/pull/3) and
+  [#16](https://github.com/lazarevtill/pets2human/pull/16); plan `e4d4fb149c6454b31458bb73e0db86b5c8d4deee08326d139e28638ca32485f7`;
+  [PR #81](https://github.com/lazarevtill/pets2human/pull/81)
+- Track owner / data steward / analyst / checker: Claude Code (Opus 5.6) for @lazarevtill filled the first three roles in
+  sequence; a separate Claude agent was the blind checker
+- Output from each role and unresolved responsibility: the steward checked terms, MD5s and CRC-32s; the analyst
+  scored once and added the exploratory control; the checker returned its script, output and the caveats above.
+  Open: no human check, no new dogs, and labels made from the room microphone only
+- Independent replay or self-check; separate fresh-data replication if any: independent blind implementation on the
+  same data by an agent of the same model family; no replication on new dogs
+- Links: [contribution log](../../LOG.md#contributions), [source use](../../SOURCES.md#use-log), proposed discovery
+  impact [no change](../../DISCOVERY_REVIEWS.md)

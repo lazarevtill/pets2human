@@ -4,6 +4,7 @@ Run from the repository root with D01's inputs (files 03, 04, 05, 07) in INPUTS:
 
   python -m experiments.d01_collar_fresh fetch INPUTS M1DIR   # a new private folder; rerun resumes
   python -m experiments.d01_collar_fresh score INPUTS M1DIR > result.json
+  python -m experiments.d01_collar_fresh control INPUTS M1DIR   # exploratory, after scoring
 
 The plan is research/runs/2026-12-23-d01-collar-fresh-dogs.md. Output holds aggregates only.
 """
@@ -33,6 +34,7 @@ FLANK = 1_000_000                           # microseconds beside a pant in the 
 MIN_FRAMES, MIN_PANTS = 5, 10
 HALF_TOLERANCE = 2                          # frames
 MAX_WRONG = 1
+VOICED = {"Growl", "Grunt", "Bark/yelp", "Whine", "Moan", "Cough/woof"}  # exploratory control only
 
 
 def ordered_dogs(rows):
@@ -55,11 +57,11 @@ def fetch(inputs, out):
         print(f"verified {i}/{len(order)}", file=sys.stderr)
 
 
-def dog_sounds(table):
-    """Every interval on the calls tier, whatever its label."""
+def dog_sounds(table, labels=None):
+    """Intervals on the calls tier: every label, or only the given ones."""
     rows = csv.DictReader(io.StringIO(table.decode("utf-8-sig")), delimiter="\t")
     return [tuple(int(Decimal(r[k]) * 1_000_000) for k in ("tmin", "tmax"))
-            for r in rows if r["tier"] == "calls"]
+            for r in rows if r["tier"] == "calls" and (labels is None or r["text"].strip() in labels)]
 
 
 def wrong_dog(order, day_of):
@@ -203,16 +205,45 @@ def score(inputs, m1dir):
     return dict(admission=report, alignment=checks, **result)
 
 
+def control(inputs, m1dir):
+    """Exploratory, added after scoring: can the local contrast see a dog sound at all? All 17 dogs."""
+    splits, _ = audit(inputs)
+    sessions = defaultdict(list)
+    for s in (s for group in splits.values() for s in group):
+        sessions[s.dog].append(s)
+    rows, days = dict(pant=[], voiced=[]), []
+    with zipfile.ZipFile(inputs / "03") as audio, zipfile.ZipFile(inputs / "04") as tables:
+        labels = members(tables, ".Table")
+        for dog in ordered_dogs(cm.read_rows(inputs)):
+            collar = sf.read(m1dir / f"P-{dog:02d}-M1.wav", dtype="float32", always_2d=True)[0][:, 0]
+            found = dict(pant=[], voiced=[])
+            for s in sessions[dog]:
+                room, table = decode(audio, s.wav), tables.read(labels[Path(s.wav).stem])
+                lag = cm.align(cm.onset(cm.rms(collar, FRAME)), cm.onset(cm.rms(room, FRAME)))[0]
+                for name, events in (("pant", s.pants), ("voiced", dog_sounds(table, VOICED))):
+                    found[name].append(local_contrast(room, collar, lag, events, dog_sounds(table)))
+            days.append(sessions[dog][0].day)
+            for name in rows:
+                rows[name].append(np.concatenate(found[name]))
+    both = [i for i in range(len(days)) if all(len(rows[name][i]) >= MIN_PANTS for name in rows)]
+    out = {name: contrast_summary([rows[name][i] for i in both], [days[i] for i in both]) for name in rows}
+    for block in out.values():
+        block["events"] = block.pop("pants")
+        del block["verdict"]
+    return out
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("fetch", "score"))
+    parser.add_argument("command", choices=("fetch", "score", "control"))
     parser.add_argument("inputs", type=Path, help="directory with D01 files 03, 04, 05, 07")
     parser.add_argument("m1dir", type=Path, help="private folder for the collar WAVs")
     args = parser.parse_args()
     if args.command == "fetch":
         fetch(args.inputs, args.m1dir)
     else:
-        print(json.dumps(cm.rounded(score(args.inputs, args.m1dir)), indent=1, allow_nan=False))
+        run = score if args.command == "score" else control
+        print(json.dumps(cm.rounded(run(args.inputs, args.m1dir)), indent=1, allow_nan=False))
 
 
 if __name__ == "__main__":

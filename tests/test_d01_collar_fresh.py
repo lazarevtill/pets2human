@@ -20,6 +20,7 @@ class CollarFresh(unittest.TestCase):
     def test_only_the_calls_tier_counts_as_dog_sound(self):
         table = "tier\ttmin\ttext\ttmax\ncalls\t1\tPant\t2.5\nnoise\t3\tHuman\t4\ncalls\t5\tBark\t5.1\n"
         self.assertEqual(cf.dog_sounds(table.encode()), [(1_000_000, 2_500_000), (5_000_000, 5_100_000)])
+        self.assertEqual(cf.dog_sounds(table.encode(), {"Bark"}), [(5_000_000, 5_100_000)])
 
     def test_wrong_dog_comes_from_another_date(self):
         self.assertEqual(cf.wrong_dog([4, 7, 9], {4: "a", 7: "a", 9: "b"}), {4: 9, 7: 9, 9: 4})
