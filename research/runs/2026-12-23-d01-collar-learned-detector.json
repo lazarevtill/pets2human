@@ -1,0 +1,669 @@
+{
+ "admission": {
+  "sessions": 30,
+  "windows": 7361,
+  "max_cross_session_r": 0.981755
+ },
+ "data": {
+  "dogs": 17,
+  "dates": 11,
+  "sessions": 30,
+  "frames": 373732,
+  "features_per_microphone": 80,
+  "coverage_min": 0.98133,
+  "non_finite_features": 0,
+  "reviewed_pants": 1294,
+  "voiced_events": 465,
+  "frame_shares": {
+   "pant": 0.470669,
+   "voiced": 0.036125,
+   "first": 0.399615,
+   "pant_or_quiet": 0.787511,
+   "annotated": 0.969363
+  },
+  "sessions_with_one_class": {
+   "pant": 0,
+   "voiced": 6
+  },
+  "wrong_dog_sessions": 24
+ },
+ "verdict": "inconclusive",
+ "primary": {
+  "dogs": 17,
+  "dates": 11,
+  "collar": {
+   "mean": 0.618216,
+   "ci95": [
+    0.573799,
+    0.666597
+   ],
+   "one_date_out": [
+    0.607106,
+    0.631561
+   ]
+  },
+  "room": {
+   "mean": 0.591064,
+   "ci95": [
+    0.563874,
+    0.623758
+   ],
+   "one_date_out": [
+    0.58294,
+    0.598886
+   ]
+  },
+  "difference": {
+   "mean": 0.027152,
+   "ci95": [
+    -2.7e-05,
+    0.051432
+   ],
+   "one_date_out": [
+    0.020759,
+    0.034752
+   ],
+   "dogs_tied": 0,
+   "dogs_higher": 12
+  }
+ },
+ "centred": {
+  "dogs": 17,
+  "dates": 11,
+  "collar": {
+   "mean": 0.622072,
+   "ci95": [
+    0.588511,
+    0.660102
+   ],
+   "one_date_out": [
+    0.612843,
+    0.630111
+   ]
+  },
+  "room": {
+   "mean": 0.614485,
+   "ci95": [
+    0.588394,
+    0.642782
+   ],
+   "one_date_out": [
+    0.608539,
+    0.624992
+   ]
+  },
+  "difference": {
+   "mean": 0.007587,
+   "ci95": [
+    -0.017576,
+    0.031333
+   ],
+   "one_date_out": [
+    0.001087,
+    0.014302
+   ],
+   "dogs_tied": 0,
+   "dogs_higher": 8
+  }
+ },
+ "voiced_control": {
+  "dogs": 9,
+  "dates": 7,
+  "collar": {
+   "mean": 0.91383,
+   "ci95": [
+    0.884216,
+    0.93687
+   ],
+   "one_date_out": [
+    0.904804,
+    0.924578
+   ]
+  },
+  "room": {
+   "mean": 0.923507,
+   "ci95": [
+    0.903561,
+    0.942388
+   ],
+   "one_date_out": [
+    0.914811,
+    0.928563
+   ]
+  },
+  "difference": {
+   "mean": -0.009677,
+   "ci95": [
+    -0.026762,
+    0.005983
+   ],
+   "one_date_out": [
+    -0.014805,
+    -0.003985
+   ],
+   "dogs_tied": 0,
+   "dogs_higher": 3
+  },
+  "events": 448,
+  "passed": true
+ },
+ "controls": {
+  "shifted_labels": {
+   "room": {
+    "dogs": 17,
+    "mean": 0.504819,
+    "ci95": [
+     0.489566,
+     0.517559
+    ],
+    "one_date_out": [
+     0.501443,
+     0.509132
+    ]
+   },
+   "collar": {
+    "dogs": 17,
+    "mean": 0.494169,
+    "ci95": [
+     0.478892,
+     0.506465
+    ],
+    "one_date_out": [
+     0.490238,
+     0.497265
+    ]
+   }
+  },
+  "wrong_dog_collar": {
+   "sessions": 24,
+   "dogs": 14,
+   "mean": 0.511906,
+   "ci95": [
+    0.503111,
+    0.522306
+   ],
+   "one_date_out": [
+    0.50839,
+    0.513891
+   ]
+  }
+ },
+ "secondary": {
+  "both_minus_room": {
+   "dogs": 17,
+   "dates": 11,
+   "both": {
+    "mean": 0.635614,
+    "ci95": [
+     0.599426,
+     0.675735
+    ],
+    "one_date_out": [
+     0.623286,
+     0.645487
+    ]
+   },
+   "room": {
+    "mean": 0.591064,
+    "ci95": [
+     0.563874,
+     0.623758
+    ],
+    "one_date_out": [
+     0.58294,
+     0.598886
+    ]
+   },
+   "difference": {
+    "mean": 0.04455,
+    "ci95": [
+     0.018158,
+     0.065335
+    ],
+    "one_date_out": [
+     0.040347,
+     0.050883
+    ],
+    "dogs_tied": 0,
+    "dogs_higher": 13
+   }
+  },
+  "boosted": {
+   "dogs": 17,
+   "dates": 11,
+   "collar": {
+    "mean": 0.67748,
+    "ci95": [
+     0.650878,
+     0.703614
+    ],
+    "one_date_out": [
+     0.670695,
+     0.681883
+    ]
+   },
+   "room": {
+    "mean": 0.677928,
+    "ci95": [
+     0.653786,
+     0.700353
+    ],
+    "one_date_out": [
+     0.672973,
+     0.683884
+    ]
+   },
+   "difference": {
+    "mean": -0.000448,
+    "ci95": [
+     -0.018627,
+     0.014216
+    ],
+    "one_date_out": [
+     -0.003511,
+     0.004802
+    ],
+    "dogs_tied": 0,
+    "dogs_higher": 11
+   },
+   "room_minus_linear_room": 0.086865,
+   "room_minus_centred_linear_room": 0.063444,
+   "linear_was_a_limit": true
+  },
+  "first_annotation_pass": {
+   "dogs": 17,
+   "mean": 0.784114,
+   "ci95": [
+    0.745029,
+    0.822105
+   ],
+   "one_date_out": [
+    0.77448,
+    0.79418
+   ]
+  },
+  "top_fifth_pant_time": {
+   "dogs": 17,
+   "dates": 11,
+   "collar": {
+    "mean": 0.064383,
+    "ci95": [
+     0.008992,
+     0.111635
+    ],
+    "one_date_out": [
+     0.052342,
+     0.078985
+    ]
+   },
+   "room": {
+    "mean": 0.058534,
+    "ci95": [
+     0.023408,
+     0.093554
+    ],
+    "one_date_out": [
+     0.048722,
+     0.072518
+    ]
+   },
+   "difference": {
+    "mean": 0.005849,
+    "ci95": [
+     -0.032389,
+     0.030452
+    ],
+    "one_date_out": [
+     -0.004076,
+     0.01573
+    ],
+    "dogs_tied": 0,
+    "dogs_higher": 13
+   }
+  },
+  "cohorts": {
+   "reserved": {
+    "dogs": 12,
+    "dates": 7,
+    "collar": {
+     "mean": 0.592701,
+     "ci95": [
+      0.538919,
+      0.626616
+     ],
+     "one_date_out": [
+      0.576329,
+      0.607615
+     ]
+    },
+    "room": {
+     "mean": 0.575097,
+     "ci95": [
+      0.54525,
+      0.596991
+     ],
+     "one_date_out": [
+      0.567728,
+      0.583638
+     ]
+    },
+    "difference": {
+     "mean": 0.017603,
+     "ci95": [
+      -0.020493,
+      0.041778
+     ],
+     "one_date_out": [
+      0.006318,
+      0.02779
+     ],
+     "dogs_tied": 0,
+     "dogs_higher": 8
+    },
+    "centred_difference": {
+     "mean": -0.000972,
+     "ci95": [
+      -0.034379,
+      0.017532
+     ],
+     "one_date_out": [
+      -0.011071,
+      0.008016
+     ],
+     "dogs_tied": 0,
+     "dogs_higher": 5
+    },
+    "table_would_say": "contradicted"
+   },
+   "fresh": {
+    "dogs": 14,
+    "dates": 8,
+    "collar": {
+     "mean": 0.614002,
+     "ci95": [
+      0.56594,
+      0.662991
+     ],
+     "one_date_out": [
+      0.600004,
+      0.629981
+     ]
+    },
+    "room": {
+     "mean": 0.588009,
+     "ci95": [
+      0.556279,
+      0.625317
+     ],
+     "one_date_out": [
+      0.577775,
+      0.597278
+     ]
+    },
+    "difference": {
+     "mean": 0.025994,
+     "ci95": [
+      0.005263,
+      0.043031
+     ],
+     "one_date_out": [
+      0.019048,
+      0.032703
+     ],
+     "dogs_tied": 0,
+     "dogs_higher": 10
+    },
+    "centred_difference": {
+     "mean": 0.008405,
+     "ci95": [
+      -0.011484,
+      0.027487
+     ],
+     "one_date_out": [
+      0.002485,
+      0.012427
+     ],
+     "dogs_tied": 0,
+     "dogs_higher": 7
+    },
+    "table_would_say": "contradicted"
+   },
+   "one_date_out": {
+    "mean": [
+     0.020759,
+     0.034752
+    ],
+    "lower": [
+     -0.007103,
+     0.014134
+    ],
+    "upper": [
+     0.041145,
+     0.057072
+    ],
+    "table_would_say": {
+     "inconclusive": 8,
+     "contradicted": 3
+    }
+   }
+  },
+  "pant_against_quiet": {
+   "dogs": 17,
+   "dates": 11,
+   "collar": {
+    "mean": 0.642687,
+    "ci95": [
+     0.601576,
+     0.68731
+    ],
+    "one_date_out": [
+     0.632176,
+     0.655276
+    ]
+   },
+   "room": {
+    "mean": 0.603667,
+    "ci95": [
+     0.574664,
+     0.637545
+    ],
+    "one_date_out": [
+     0.593984,
+     0.610064
+    ]
+   },
+   "difference": {
+    "mean": 0.03902,
+    "ci95": [
+     0.018349,
+     0.060649
+    ],
+    "one_date_out": [
+     0.03197,
+     0.045666
+    ],
+    "dogs_tied": 0,
+    "dogs_higher": 14
+   }
+  },
+  "before_annotation_end": {
+   "dogs": 17,
+   "dates": 11,
+   "collar": {
+    "mean": 0.617521,
+    "ci95": [
+     0.57367,
+     0.666586
+    ],
+    "one_date_out": [
+     0.606318,
+     0.631025
+    ]
+   },
+   "room": {
+    "mean": 0.59078,
+    "ci95": [
+     0.563593,
+     0.623479
+    ],
+    "one_date_out": [
+     0.582657,
+     0.598849
+    ]
+   },
+   "difference": {
+    "mean": 0.026741,
+    "ci95": [
+     0.000429,
+     0.05132
+    ],
+    "one_date_out": [
+     0.020105,
+     0.034315
+    ],
+    "dogs_tied": 0,
+    "dogs_higher": 12
+   }
+  }
+ },
+ "fits_min_max_over_folds": {
+  "pant_room": {
+   "training_frames": [
+    317982,
+    354832
+   ],
+   "positive_share": [
+    0.447259,
+    0.499799
+   ],
+   "lbfgs_iterations": [
+    148,
+    186
+   ],
+   "convergence_warnings": [
+    0,
+    0
+   ]
+  },
+  "pant_collar": {
+   "training_frames": [
+    317982,
+    354832
+   ],
+   "positive_share": [
+    0.447259,
+    0.499799
+   ],
+   "lbfgs_iterations": [
+    132,
+    186
+   ],
+   "convergence_warnings": [
+    0,
+    0
+   ]
+  },
+  "centred_room": {
+   "training_frames": [
+    317982,
+    354832
+   ],
+   "positive_share": [
+    0.447259,
+    0.499799
+   ],
+   "lbfgs_iterations": [
+    118,
+    161
+   ],
+   "convergence_warnings": [
+    0,
+    0
+   ]
+  },
+  "centred_collar": {
+   "training_frames": [
+    317982,
+    354832
+   ],
+   "positive_share": [
+    0.447259,
+    0.499799
+   ],
+   "lbfgs_iterations": [
+    122,
+    164
+   ],
+   "convergence_warnings": [
+    0,
+    0
+   ]
+  },
+  "voiced_room": {
+   "training_frames": [
+    317982,
+    354832
+   ],
+   "positive_share": [
+    0.020853,
+    0.040726
+   ],
+   "lbfgs_iterations": [
+    113,
+    181
+   ],
+   "convergence_warnings": [
+    0,
+    0
+   ]
+  },
+  "voiced_collar": {
+   "training_frames": [
+    317982,
+    354832
+   ],
+   "positive_share": [
+    0.020853,
+    0.040726
+   ],
+   "lbfgs_iterations": [
+    127,
+    228
+   ],
+   "convergence_warnings": [
+    0,
+    0
+   ]
+  },
+  "pant_both": {
+   "training_frames": [
+    317982,
+    354832
+   ],
+   "positive_share": [
+    0.447259,
+    0.499799
+   ],
+   "lbfgs_iterations": [
+    272,
+    362
+   ],
+   "convergence_warnings": [
+    0,
+    0
+   ]
+  },
+  "boosted_room": {
+   "training_frames": [
+    317982,
+    354832
+   ]
+  },
+  "boosted_collar": {
+   "training_frames": [
+    317982,
+    354832
+   ]
+  }
+ }
+}
