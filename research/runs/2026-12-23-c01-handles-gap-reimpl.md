@@ -270,6 +270,10 @@ accuracy differs from #35's published 0.985 by −0.0002, so it is not numerical
   sorted private code). Within a home: 1.000 and 0.725. Each matches one of #35's homes to five
   decimals, with the same recordings, clips and pieces (#35 numbers homes by amount of data).
 - p = 0.00005 is 1/20,001, the smallest value 20,000 shuffles can give.
+- As in [#35](2026-12-22-c01-handles-vs-gap-background.md), even the same-home p-values use
+  gap shuffles across all homes. They cannot establish discrimination within homes. At the
+  0.5 s margin only two homes contribute to that comparison, with just 3! × 3! = 36 possible
+  assignments if home is held fixed.
 
 **Checks named in this plan (cannot change the verdict)**
 
