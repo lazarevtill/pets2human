@@ -306,6 +306,24 @@ Added on 2026-12-23, before any experiment code, fit or score. The plan, amendme
   fitted models are not redistributed. The decision is held in this PR's row of the
   [use log](../../SOURCES.md#use-log).
 
+### Training approval and code, still before any score
+
+- **Training approval.** The maintainer approved proceeding with this frozen plan on 2026-12-23, before any fit.
+  The gate file in this worktree first held older wording that the training guard does not accept, so the runner
+  stopped before fitting. The coordinating session then recorded the new approval there, and the guard reads it
+  as approved. The maintainer has not reviewed figures or a data profile for this study.
+- **Code.** [`experiments/cat_identity_s40.py`](../../experiments/cat_identity_s40.py) and
+  [its synthetic tests](../../tests/test_cat_identity_s40.py) are committed before the workbook's measurements
+  are fitted or scored. The tests compare the fast matching code with a plain loop over the plan's definition.
+  They also check that a planted cat pattern is found, that pure noise is not, and that a failed parsing check
+  stops the run. The only classifiers fitted so far used synthetic calls.
+- **Details the plan left open, fixed here:**
+  - S is divided by its degrees of freedom. This affects only the 1e-9 tie rule.
+  - S1 also takes S from all other cats, including those with one token. Those cats never move in its shuffles.
+  - The two discriminant-analysis checks use the raw measurements. This classifier does not depend on their scale.
+  - S2b takes its leave-one-clip-out comparator from the same predictions as S2, limited to its 10 cats.
+  - Pinned packages are in [`c01_requirements.txt`](../../experiments/c01_requirements.txt).
+
 ## Handoffs and track record
 
 - Track ID: T-9 (independent sample). Parent: [PR #9](https://github.com/lazarevtill/pets2human/pull/9). Plan
