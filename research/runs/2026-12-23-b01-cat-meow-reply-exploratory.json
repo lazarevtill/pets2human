@@ -1,0 +1,50 @@
+{
+  "exploratory": true,
+  "decided_after_scoring": true,
+  "X1_day2_minus_day1": {
+    "cats": 24,
+    "homes": 13,
+    "day1_trials_with_meow": [
+      18,
+      90
+    ],
+    "day2_trials_with_meow": [
+      23,
+      95
+    ],
+    "mean_day2_minus_day1": 0.0403,
+    "ci95_home_bootstrap": [
+      -0.0357,
+      0.125
+    ],
+    "exact_home_sign_flip_p_two_sided": 0.46875
+  },
+  "X2_sound_vs_picture_meowers": {
+    "cats": 24,
+    "sound_yes_picture_yes_no": [
+      9,
+      1
+    ],
+    "sound_no_picture_yes_no": [
+      5,
+      9
+    ],
+    "odds_ratio": 16.2,
+    "fisher_p_two_sided": 0.012878
+  },
+  "X3_picture_type_within_cat": {
+    "cats": 24,
+    "meow_cats_by_posture": {
+      "arch": 7,
+      "crouch": 5,
+      "approach": 5,
+      "roll": 6
+    },
+    "exact_p": 0.936456,
+    "delta_neg_minus_pos": 0.0208,
+    "delta_ci95_home_bootstrap": [
+      -0.1,
+      0.1087
+    ]
+  }
+}
