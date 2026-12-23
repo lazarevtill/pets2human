@@ -90,6 +90,19 @@ class YamnetFsd50kCats(unittest.TestCase):
             z.writestr("FSD50K.dev_audio/notes.txt", b"x")
         self.assertEqual(f.listed_crcs(buf.getvalue()[-200:]), {"12": zlib.crc32(b"abc")})
 
+    def test_central_directory_reads_no_file_data(self):
+        for limit in (zipfile.ZIP_FILECOUNT_LIMIT, 1):  # 1 forces ZIP64 end records, as in the FSD50K archives
+            buf = io.BytesIO()
+            with mock.patch.object(zipfile, "ZIP_FILECOUNT_LIMIT", limit), zipfile.ZipFile(buf, "w") as z:
+                z.writestr("FSD50K.dev_audio/12.wav", b"a" * 5000)
+                z.writestr("FSD50K.dev_audio/34.wav", b"b" * 7)
+            data, asked = buf.getvalue(), []
+            with mock.patch.object(f, "tail", lambda url, n: asked.append(n) or data[-n:]):
+                cd = f.central_directory("url")
+            self.assertTrue(cd.startswith(b"PK\1\2"))
+            self.assertLess(asked[-1], 300)
+            self.assertEqual(f.listed_crcs(cd, 24), {"12": 5000, "34": 7})
+
 
 if __name__ == "__main__":
     unittest.main()

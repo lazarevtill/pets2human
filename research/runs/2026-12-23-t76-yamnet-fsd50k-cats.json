@@ -928,5 +928,67 @@
     "development_part": 43
    }
   }
+ },
+ "after_independent_check": {
+  "note": "Added after the independent check of 2026-12-23; exploratory; cannot change the verdict. No audio fetched. robustness.with_nc_and_sampling_plus and the matching eligibility and fetch entries are historical and on hold: that arm was disabled in 22d2b3f.",
+  "central_directory_sha256": {
+   "dev": "1b1dcd46a76c61025d6f0acaa612732fa89af3734b9c3e1570258d7c6a1c0986",
+   "eval": "56945c2008dcc299768823b29771503fbcd5323eb8ca0666acc765d030b75c22"
+  },
+  "primary_seconds_from_sizes": 2016.9,
+  "median_seconds": {
+   "pooled": 6.11,
+   "Meow": 2.15,
+   "Purr": 13.98
+  },
+  "length_rule": {
+   "kappa": 0.4266,
+   "kappa_ci95": [
+    0.2937,
+    0.5484
+   ],
+   "accuracy": 0.7137,
+   "support": {
+    "Meow": 147,
+    "Purr": 80
+   },
+   "recall": {
+    "Meow": 0.6667,
+    "Purr": 0.8
+   }
+  },
+  "third_cuts_seconds": [
+   2.12,
+   12.12
+  ],
+  "thirds": [
+   {
+    "clips": 76,
+    "uploaders": 46,
+    "support": {
+     "Meow": 72,
+     "Purr": 4
+    },
+    "length_rule_kappa": 0.0
+   },
+   {
+    "clips": 75,
+    "uploaders": 62,
+    "support": {
+     "Meow": 48,
+     "Purr": 27
+    },
+    "length_rule_kappa": 0.0899
+   },
+   {
+    "clips": 76,
+    "uploaders": 64,
+    "support": {
+     "Meow": 27,
+     "Purr": 49
+    },
+    "length_rule_kappa": 0.0
+   }
+  ]
  }
 }

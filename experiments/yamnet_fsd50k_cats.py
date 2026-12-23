@@ -5,13 +5,15 @@
     python -m experiments.yamnet_fsd50k_cats listen YAMNET_DIR PRIVATE_DIR
     python -m experiments.yamnet_fsd50k_cats score PRIVATE_DIR OUT_JSON
     python -m experiments.yamnet_fsd50k_cats explore FSD_DIR PRIVATE_DIR OUT_JSON
+    python -m experiments.yamnet_fsd50k_cats length PRIVATE_DIR OUT_JSON
 
 FSD_DIR holds the unpacked FSD50K.ground_truth and FSD50K.metadata (S412), WILD_CSV is S11's wild_labels.csv (only its
 Freesound IDs and licence column are read), YAMNET_DIR yamnet.tflite (S65). PRIVATE_DIR gets the clips, the draw and
 everything tied to one clip or uploader, and never leaves the machine. OUT_JSON gets aggregates only. `select` uses
 labels and metadata alone. Only the pinned CC0 and BY draw is enabled. `fetch` downloads the drawn clips and keeps a clip only if its CRC-32 matches the official
 archive; `listen` runs the tagger and prints no score; `score` applies #76's frozen rule once.
-`explore` adds checks chosen after the score was seen.
+`explore` adds checks chosen after the score was seen. `length`, added after the independent check, scores clip length
+alone as a rival namer; it reads clip sizes from the official archive's central directory and fetches no audio.
 Needs macOS afconvert and experiments/yamnet_cat_labels_requirements.txt.
 """
 import csv
@@ -163,11 +165,12 @@ def tail(url, n=1 << 23):
         return r.read()
 
 
-def listed_crcs(b):
-    """File stem to CRC-32 from the central directory at the end of the last part of a split ZIP."""
+def listed_crcs(b, field=16):
+    """File stem to CRC-32 from the central directory at the end of the last part of a split ZIP.
+    field=24 gives the uncompressed size instead."""
     out, at = {}, b.index(b"PK\1\2")
     while b[at:at + 4] == b"PK\1\2":
-        crc, (name, extra, note) = struct.unpack_from("<I", b, at + 16)[0], struct.unpack_from("<HHH", b, at + 28)
+        crc, (name, extra, note) = struct.unpack_from("<I", b, at + field)[0], struct.unpack_from("<HHH", b, at + 28)
         path = b[at + 46:at + 46 + name].decode()
         if path.endswith(".wav"):
             out[Path(path).stem] = crc
@@ -398,9 +401,61 @@ def explore(fsd, private, out):
     return result["exploratory"]
 
 
+# --- after the independent check: clip length alone as a rival namer; no audio ---
+
+def central_directory(url):
+    """A ZIP's central directory and end records alone, by two HTTP range reads, so no file data is fetched."""
+    end = patiently(lambda: tail(url, 1 << 16))
+    at = end.rindex(b"PK\5\6")
+    if end[at - 20:at - 16] == b"PK\6\7":  # ZIP64 end records sit between the directory and the classic one
+        at = end.rindex(b"PK\6\6", 0, at - 20)
+        size = struct.unpack_from("<Q", end, at + 40)[0]
+    else:
+        size = struct.unpack_from("<I", end, at + 12)[0]
+    if size > 1 << 26:
+        raise ValueError("Central directory larger than expected")
+    b = patiently(lambda: tail(url, size + len(end) - at))
+    if b[:4] != b"PK\1\2":
+        raise ValueError("Range did not start at the central directory")
+    return b
+
+
+def length(private, out):
+    """The checker's rival: name Purr when a primary clip is longer than the pooled median, else Meow. Also the
+    length thirds. Seconds = (bytes - 44) / 88,200: FSD50K clips are 16-bit 44.1 kHz mono WAV with a 44-byte header."""
+    private, out = Path(private), Path(out)
+    manifest = checked_manifest(private)
+    clips, ids = manifest["clips"], manifest["arms"]["primary"]
+    directory = {part: central_directory(OFFICIAL.format(part)) for part in ("dev", "eval")}
+    size = {part: listed_crcs(b, 24) for part, b in directory.items()}
+    secs = np.array([(size[clips[i]["part"]][i] - 44) / 88200 for i in ids])
+    human, groups = np.array([clips[i]["kind"] for i in ids]), np.array([clips[i]["who"] for i in ids])
+    rule = np.where(secs > np.median(secs), "Purr", "Meow")
+    cuts = np.quantile(secs, [1 / 3, 2 / 3])
+    third = np.digitize(secs, cuts)
+    keys = ("kappa", "kappa_ci95", "accuracy", "recall", "support")
+    result = json.loads(out.read_text())
+    result["after_independent_check"] = {
+        "note": "Added after the independent check of 2026-12-23; exploratory; cannot change the verdict. "
+                "No audio fetched. robustness.with_nc_and_sampling_plus and the matching eligibility and fetch "
+                "entries are historical and on hold: that arm was disabled in 22d2b3f.",
+        "central_directory_sha256": {p: sha256(b).hexdigest() for p, b in directory.items()},
+        "primary_seconds_from_sizes": round(float(secs.sum()), 1),
+        "median_seconds": {"pooled": round(float(np.median(secs)), 2),
+                           **{c: round(float(np.median(secs[human == c])), 2) for c in ("Meow", "Purr")}},
+        "length_rule": {k: v for k, v in summary(human, rule, groups).items() if k in keys},
+        "third_cuts_seconds": [round(float(c), 2) for c in cuts],
+        "thirds": [{"clips": int((third == t).sum()), "uploaders": len(set(groups[third == t])),
+                    "support": {c: int(((third == t) & (human == c)).sum()) for c in ("Meow", "Purr")},
+                    "length_rule_kappa": None if np.isnan(k := t76.kappa(human[third == t], rule[third == t]))
+                    else round(k, 4)} for t in range(3)]}
+    out.write_text(json.dumps(result, indent=1) + "\n")
+    return result["after_independent_check"]
+
+
 if __name__ == "__main__":
     step = {"select": (select, 4), "fetch": (fetch, 2), "listen": (listen, 2), "score": (score, 2),
-            "explore": (explore, 3)}.get(
+            "explore": (explore, 3), "length": (length, 2)}.get(
         sys.argv[1] if len(sys.argv) > 1 else "")
     if not step or len(sys.argv) != step[1] + 2:
         sys.exit(__doc__)
