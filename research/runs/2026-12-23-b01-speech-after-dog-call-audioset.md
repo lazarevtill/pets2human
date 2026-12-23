@@ -1,7 +1,8 @@
 # Run: B01 · in web videos, do people start talking after a dog calls?
 
 - Status: **contradicted within scope** under the frozen rule. Speech did not follow dog calls more than the mirror and the
-  birdsong baseline explain: `D` = −0.032 (95% interval −0.084 to +0.019). Scored once. A blind check is pending
+  birdsong baseline explain: `D` = −0.032 (95% interval −0.084 to +0.019). Scored once. A blind
+  second scorer got the same numbers
 - Species and scope: dogs as callers, people as recipients; 10 s excerpts of public web videos
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.6) wrote this plan
   as track owner's agent. A second Claude agent is data steward and analyst, a third the checker
@@ -263,6 +264,26 @@ all look like this. All bins are in the JSON.
 `D` = +0.102 (−0.024 to +0.230), dog lean +0.071 (−0.038 to +0.183), bird lean −0.032 (−0.097 to +0.034); 176 and 163 dog
 clips. The training file gave the opposite sign, inside the rehearsal's wide interval. No rule was changed because of it.
 
+### Blind check (a separate agent, before it saw this code or these results)
+
+The checker wrote its own scorer from the plan and the amendments' text, and scored the training file once. It got the same
+`F`, `B`, `I`, `D` and intervals for the main comparison, and the same clip counts. Its secondary numbers agree within
+0.001, and their interval ends within 0.004. It used 200 clip swaps instead of 1,000. Before it had Amendment 1, it had scored only the
+evaluation file (`D` = 0.101, −0.026 to 0.230). The verdict stays "contradicted" with two other rules for boundary ties,
+with bouts pooled instead of averaged by clip, with only the bouts usable in both directions, and without clips that carry
+AudioSet's wild-canid label.
+
+What it tried beyond the plan is exploratory:
+
+- **The method can see replies.** After a telephone rings, speech gives a lean of 0.317 (0.206 to 0.426). Nobody planned this
+  control: it stood out among 69 other sounds, whose average lean is 0.036. Dogs are ordinary among them.
+- **The 0.10 bar is high.** Adding speech after 5%, 10% and 20% of the real dog bouts moves `D` to 0.019, 0.066 and 0.127. If
+  −0.032 is what no replies look like, replies to one call in ten would still miss the bar. Read the verdict as "no large
+  net lean", not as "people do not respond".
+- **Repeated calls.** An answer to one bark also comes before the next. With no other call within 2 s, `D` is −0.038
+  (−0.127 to 0.051).
+- **Different clips.** `F` and `B` average over partly different clips. Secondary 5 uses the same bouts for both and agrees.
+
 ## Conclusion
 
 In these 10 s web clips, speech did not follow a dog's call more often than the mirrored comparison and birdsong would lead
@@ -320,7 +341,8 @@ marks and terms that allow this use. No new recording, playback or provocation i
 
 - Data steward and analyst: a second Claude agent (Opus 5.6). Verified the digests, one clip per video, and no video in both
   files; wrote the harness, tests and amendments; ran the power simulation, the rehearsal and the single score.
-- Checker: a third Claude agent, working from the plan and the text of the amendments alone. **Its result is pending.**
+- Checker: a third Claude agent, working from the plan and the text of the amendments alone. It
+  matched the score; see [the blind check](#blind-check-a-separate-agent-before-it-saw-this-code-or-these-results).
 - Commits: plan `635e5d8`, harness `8d59144`, scored code `e876cc2`, rehearsal output `ef12480`, raw score `daa19f5`.
   [PR #107](https://github.com/lazarevtill/pets2human/pull/107).
 - Records: this PR's rows in [LOG.md](../../LOG.md), [SOURCES.md](../../SOURCES.md#use-log) and
