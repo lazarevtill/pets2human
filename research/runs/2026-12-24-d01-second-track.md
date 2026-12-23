@@ -1,6 +1,9 @@
 # Run: D01 · does the recorder's second track, probably the dog's own microphone, make the pant rule work better than the shotgun does?
 
-- Status: **plan frozen, nothing scored**
+**Short answer: no, not by enough.** The rule scored 0.044 higher on `M3` than on the shotgun (−0.011 to +0.099). The plan needed 0.10. On both tracks it stays close to chance. The
+upper end misses the bar by only 0.001, so the verdict is a narrow one. Barks, growls and similar sounds stand out clearly on both tracks, so the recordings work.
+
+- Status: **contradicted within scope, narrowly.** Plan `ae4b01b`, scored once at `d04f998`. Blind check pending
 - Species and scope: dogs; S02 only; young dogs playing with their caregiver in one laboratory
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.6) wrote this plan and is data
   steward and analyst. A separate Claude agent that has not seen the score will rebuild the primary result from this plan
@@ -84,3 +87,67 @@ before scoring.
 
 - Track D01. Parents: [#81](https://github.com/lazarevtill/pets2human/pull/81), [#111](https://github.com/lazarevtill/pets2human/pull/111). Plan commit: the first commit of this branch
 - Log, source and discovery rows: added with the results
+
+---
+
+## Results
+
+Scored once at `d04f998`, exit 0, on 2026-12-23 at 23:39 CET. (The plan was frozen the same evening and carries the next day's date.) [Aggregate output](2026-12-24-d01-second-track.json).
+
+### Primary
+
+| 14 dogs, 9 dates, 24 sessions | `M3` | Shotgun `M2` | `M3` minus shotgun | Dogs higher on `M3` |
+| --- | ---: | ---: | ---: | ---: |
+| **Chance-corrected pant-time score** | 0.023 (−0.037 to +0.096) | −0.021 (−0.104 to +0.064) | **+0.044 (−0.011 to +0.0989)** | 11 of 14 |
+
+- **Verdict by the frozen table: contradicted**, because the upper end is below 0.10. It is below by 0.0011. The forecast was right.
+- **Zero means chance.** On neither track does the rule find pant time better than the same detections shifted by half a session.
+- Leaving out any one date gives a mean of +0.022 to +0.062.
+
+### Secondary, uncorrected
+
+| | `M3` | Shotgun | Difference | What the table would say |
+| --- | ---: | ---: | ---: | --- |
+| 2 to 8 kHz only | 0.036 | 0.012 | +0.025 (+0.002 to +0.052) | contradicted |
+| Without frames near human sounds | 0.028 | −0.018 | +0.046 (−0.012 to +0.104) | inconclusive |
+| Reserved dogs only, 11 dogs, 6 dates | 0.039 | −0.027 | +0.066 (+0.027 to +0.129) | inconclusive |
+| Local contrast of pants, AUC, 865 pants | 0.579 | 0.559 | +0.020 (−0.005 to +0.037) | no useful gain |
+| **Positive control:** local contrast of voiced sounds, 5 dogs, 216 sounds | **0.838** | 0.804 | +0.034 (+0.003 to +0.054) | passed: above 0.60 needed |
+
+- **Bumps are not the reason.** At 2 to 8 kHz the gain is smaller, not larger.
+- **`M3` leans better in every row.** The gain is small, and in two rows its interval reaches past 0.10. So a small advantage of this track is likely, and a useful one for this rule is not shown.
+- **Pants hardly stand out on either track.** A frame inside a labelled pant is louder than one beside it 58% of the time on `M3` and 56% on the shotgun. For voiced sounds it is 84% and 80%.
+
+### What this adds
+
+#81 could not separate the two microphones, because its "collar" file contained both. With the tracks apart, the answer is the same: changing the track does not rescue
+the energy rule. The simplest reading is that a labelled pant is hardly louder than the second beside it, on either track. The next detector should use something other than loudness.
+
+This holds for the track. If `M3` is the microphone on the dog, it also holds for that microphone. If it is a ceiling microphone, a dog-worn one stays untested.
+
+### Limits
+
+- The verdict turns on 0.0011 at one interval end, with 9 dates.
+- One laboratory, young dogs, play. The shotgun arm had been scored before.
+- Labels were made on the session files, mostly cuts of the shotgun, and their edges are approximate.
+- Only 5 dogs have enough voiced sounds for the control.
+
+**One next test:** a pant detector that uses the sound's shape in time or frequency, on `M3` and the shotgun side by side. That needs a model fit and so the owner's approval.
+
+### Reproduce
+
+From the repository root, with [#81's four inputs and environment](2026-12-23-d01-collar-fresh-dogs.md#reproduce) in `$work`:
+
+```sh
+"$work/env/bin/python" -m unittest tests.test_d01_second_track
+"$work/env/bin/python" -m experiments.d01_second_track fetch "$work" "$work/raw"      # 2 GB, private
+"$work/env/bin/python" -m experiments.d01_second_track inspect "$work" "$work/raw"
+"$work/env/bin/python" -m experiments.d01_second_track score "$work" "$work/raw"
+```
+
+### Sources and permission
+
+S02: Laura V. Cuaya, Paula Pérez-Fraga, Raúl Hernández-Pérez, Louisa Pillwax, Ines Waldecker, Csenge Reisinger, Tamás Faragó, Sasha Winkler, Ludwig Huber and Claus Lamm, *Dog play pant*,
+[Zenodo 23806945](https://doi.org/10.5281/zenodo.23806945), with the [data paper](https://doi.org/10.1038/s41597-026-09095-x), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+**Used:** files 03, 04 (SecondLayer), 05 and 07 (MD5), and from file 02 the raw `M2` and `M3` recordings of 14 dogs (size and CRC-32). **Changes:** cut to the sessions, reduced to frame energy and
+totals. **Published:** code and totals only.
