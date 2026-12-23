@@ -1,6 +1,9 @@
 # Run: does the link between non-linear phenomena in whines and owner-reported separation problems survive holding the number of whines fixed?
 
-- Status: **proposed**. Plan frozen in this commit, before any association was computed.
+- Status: **inconclusive: the published link was not reproduced here**, so the frozen "count explains"
+  falsifier could not apply. Crude OR 2.05 (0.87 to 5.36), one-sided Fisher p = 0.077, 117 dogs. Within
+  whine-count quintiles, MH OR 1.02 (0.34 to 3.13), p = 0.62. Plan frozen in `fa22b70`, code in `cbcb540`,
+  scored once ([results](#results--2026-12-23)).
 - Species and scope: dogs. One published lab separation test of 167 family dogs, reanalysed from its
   public per-dog table. No audio. No model is fitted. This project plays no sounds and runs no animal test.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.5)
@@ -178,16 +181,153 @@ Anything decided after seeing results will be labelled exploratory.
 Seconds of compute on 2 threads. One scoring run. The exact conditional p is the self-check. No audio, no
 contact with anyone, no new animal work.
 
-## Results
+## Results · 2026-12-23
 
-Not yet scored.
+Scored once with the code of `cbcb540`. Output:
+[`2026-12-23-t60-nlp-whine-count.json`](2026-12-23-t60-nlp-whine-count.json), SHA-256
+`51744c397072b12f1f8c37b75e74a769ab301a41053026c7c3d587641b5035dc`. Aggregates only. A second run gave the
+same bytes.
+
+**Eligibility.** 167 rows, unique Dog IDs, no duplicate rows. Excluded: 8 without an owner answer, 42 without
+f0 whines (`f0 whines` 0 or blank). No dog failed rules 3 or 4. **117 dogs eligible: 54 reported yes, 63 no.
+87 had NLP, 30 did not.** The NLP flag agreed with `NLP ratio` > 0 for all 117. The table has the paper's 121 dogs
+with f0 whines and 90 with NLP; the 4 left out lack an owner answer (label-free recount). The stop rule passed.
+
+**Primary and baseline (frozen).**
+
+| Comparison | Dogs | Odds ratio (95% interval) | One-sided p |
+| --- | --- | --- | --- |
+| Baseline: unstratified | 117 | 2.05 (0.87 to 5.36) | 0.077 (Fisher; two-sided 0.137) |
+| **Primary: within whine-count quintiles** | 117 | **1.02 (0.34 to 3.13)** | **0.62** (exact route 0.61) |
+
+The baseline: 44 of 54 yes-reported dogs had NLP (81%), against 43 of 63 others (68%). The one-sided Fisher p
+is above 0.05. **Frozen verdict: "not reproduced here".** The falsifier rule needs the crude link at p ≤ 0.05
+first, so it does not apply. Read descriptively, the stratified log OR keeps 2% of the crude log OR.
+
+**Strata (label-free edges 4, 12, 27.2 and 54.6 f0 whines).**
+
+| Quintile (f0 whines) | Dogs | Had NLP | Reported yes | NLP, yes / no |
+| --- | --- | --- | --- | --- |
+| 1 to 4 | 26 | 5 (19%) | 7 | 1 of 7 / 4 of 19 |
+| 5 to 12 | 22 | 18 (82%) | 10 | 9 of 10 / 9 of 12 |
+| 13 to 27 | 22 | 18 (82%) | 11 | 9 of 11 / 9 of 11 |
+| 28 to 54 | 23 | 23 (100%) | 13 | 13 of 13 / 10 of 10 |
+| 55 or more | 24 | 23 (96%) | 13 | 12 of 13 / 11 of 11 |
+
+21 of the 30 dogs without NLP made 4 or fewer f0 whines. Above 4 whines, nearly every dog had NLP. The
+reported-yes share rises from 27% in the lowest quintile to 54% to 57% in the top two. So the crude odds ratio
+mixes two links with count: count with NLP, and count with the owner's report.
+
+**Secondary checks (frozen, not verdict-changing).**
+
+| Check | Dogs | Result |
+| --- | --- | --- |
+| 1. Tertile strata | 117 | MH OR 1.62 (0.60 to 5.17), p = 0.25 |
+| 2. Decile strata | 117 | MH OR 1.10 (0.43 to 2.96), p = 0.58 |
+| 3. Quintile × neuter strata | 112 | MH OR 0.84 (0.28 to 2.77), p = 0.73; crude on the same dogs 1.85 (0.78 to 4.73), Fisher p = 0.12 |
+| 4. Whine count by report | 54 yes, 63 no | Median 25 against 15 f0 whines; AUC 0.61; two-sided p = 0.038 |
+| 5. NLP ratio by report, ≥ 10 f0 whines | 40 yes, 40 no | Median 0.185 against 0.203; AUC 0.52; one-sided p = 0.36 |
+| 6. NLP share by quintile | 117 | 19%, 82%, 82%, 100%, 96% (table above) |
+| 7. Exact conditional p, second route | — | 0.612, 0.251, 0.579, 0.724 against permutation 0.617, 0.254, 0.580, 0.728 (quintiles, tertiles, deciles, count × neuter) |
+
+No bootstrap draw was undefined in any check.
+
+### Exploratory, decided after the score
+
+Not part of the frozen plan and not verdict-changing. Output:
+[`2026-12-23-t60-nlp-whine-count-exploratory.json`](2026-12-23-t60-nlp-whine-count-exploratory.json), SHA-256
+`e95e1a0f83a3b812fd410cebef3f43189c2b42acfce6f8c7a21ba7c7ec388eb5`, from
+`experiments/t60_nlp_whine_count_explore.py`. Reason: the paper's estimate was adjusted for neuter status
+by a fitted model, and my frozen baseline was not. Could the adjustment, not the count, explain why the
+link did not reproduce?
+
+| Check | Dogs | Result |
+| --- | --- | --- |
+| E1. Neuter strata only (non-model analogue of SRP + neutered) | 112 | MH OR 1.92 (0.85 to 5.21), p = 0.10 |
+| E2. The "count explains" rule against E1 as the baseline | 112 | Not applicable: E1's p = 0.10 > 0.05. The count × neuter OR (0.84) is below 1, so none of E1's excess remains |
+| E3. Crude Fisher p by a hypergeometric tail, second route | 117 | 0.0769, same as the frozen value |
+| E4. Dogs with sex, neuter, age and trauma all known (the paper's likely model sample) | 104 (48 yes, 29 without NLP) | Crude 1.95 (0.80 to 5.14), Fisher p = 0.10; neuter strata 1.99 (0.83 to 5.32), p = 0.096; count × neuter quintiles 0.80 (0.26 to 2.72), p = 0.72 |
+
+No non-model route here recovers the published OR 3.24 (p = 0.005). The neuter adjustment moves the crude
+OR little. Within count strata, with or without neuter, the OR is near 1 on every sample tried.
+
+### Self-check
+
+The analyst checked the decisive numbers by a second route. The exact conditional p matched the
+permutation p in every check (above). The crude Fisher p matched a hypergeometric tail (E3). The primary MH
+OR was recomputed by hand from the published stratum tables: numerator 0.577 + 1.227 + 0.818 + 0.240,
+denominator 0.923 + 0.409 + 0.818 + 0.663, ratio 1.017 (the 28 to 54 stratum has no dog without NLP and
+carries no information; the top stratum got the 0.5 correction). Unit tests on synthetic data check tied
+strata, the estimator and its correction, the exact against the permutation p, a count-only link that
+vanishes within strata, the eligibility order and the decision rule. This is a self-check by the same agent,
+not an independent replay.
+
+## Conclusion
+
+In this table, the owner-report link to NLP occurrence is weaker than published. Without the paper's model,
+it does not reach p ≤ 0.05 (crude OR 2.05, p = 0.077; neuter-adjusted 1.92, p = 0.10). So the frozen verdict is
+"not reproduced here", and the falsifier for the paper's reading was not formally tested. Descriptively,
+nearly all of the crude difference sits between whine-count levels: within count quintiles the OR is 1.02,
+and the per-whine NLP ratio shows no difference among dogs with 10 or more whines. Dogs reported as having
+problems whined more in the lab (median 25 against 15 f0 whines, p = 0.038). Within strata, the interval
+(0.34 to 3.13) is too wide to rule out an odds ratio near the published 3.2. This says nothing about what a
+whine means or what a dog feels.
+
+## Evidence strength
+
+Weak. One published table, reanalysed; not a replication on new dogs. 117 dogs, of which only 30 lack NLP,
+mostly in the lowest count stratum. The frozen verdict rests on a crude p near the 0.05 threshold (0.077).
+
+## Limits
+
+- The frozen baseline is unadjusted. The paper's 3.24 comes from a fitted logistic model after backward
+  selection. Fitting that model was not allowed in this run. The gap between 3.24 and the non-model analogues
+  here (1.92 to 1.99) is unexplained: model form, sample or coding could differ.
+- Quintiles hold count only roughly. The lowest stratum spans 1 to 4 whines, where NLP rises fast with count.
+  Deciles gave a similar answer (1.10).
+- The owner's answer is a report, collected with the visit. The dogs were not assigned to anything.
+- Check 4 (p = 0.038) is one of several secondary checks, with no correction for multiple tests.
+- One 3-minute lab separation per dog. The NLP codes are the authors' codes of their own recordings,
+  which are not public.
+
+## One next discriminating test
+
+Refit the published Table S4 model (NLP occurrence ~ SRP + neutered) on this table, then add log(number of f0
+whines), with a runner allowed to fit models; this can share #60's scoring run. If the table gives SRP ≈ 1.17
+and the count term drops it below half, the count explanation holds for the paper's own model. If the table
+does not give about 1.17, the published table and the published model differ, and that gap is the next
+audit.
+
+## Reproduction
+
+From a clean worktree of `loop-t60-nlp-whine-count`. `MOESM2_PATH` is supplementary file 2 from
+`https://static-content.springer.com/esm/art%3A10.1038%2Fs41598-021-83614-1/MediaObjects/41598_2021_83614_MOESM2_ESM.xlsx`
+(SHA-256 `f8e9fc16…7188a`; the scripts refuse any other file).
+
+```
+uv venv --python 3.13 /tmp/t60v
+uv pip install --python /tmp/t60v/bin/python -r experiments/t60_nlp_whine_count_requirements.txt
+/tmp/t60v/bin/python -I experiments/t60_nlp_whine_count.py MOESM2_PATH --out /tmp/t60.json
+/tmp/t60v/bin/python -I experiments/t60_nlp_whine_count_explore.py MOESM2_PATH --out /tmp/t60x.json
+/tmp/t60v/bin/python -m unittest tests.test_t60_nlp_whine_count
+```
+
+The two outputs should match the SHA-256 values above. Each run takes a few seconds.
 
 ## Handoffs and track record
 
-- Track ID, parent contribution, exact plan commit, and verified PR: T-60, parent #60. Plan commit: this
-  commit. PR: to be opened as a draft right after the push.
-- Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill fills track owner,
-  data steward, analyst and first self-check. The independent checker is a separate agent.
-- Output from each role and unresolved responsibility: to be completed.
-- Independent replay or self-check: to be completed.
-- Links to contribution log, source-use row and proposed discovery impact: to be completed.
+- Track ID, parent contribution, exact plan commit, and verified PR: T-60, parent
+  [#60](https://github.com/lazarevtill/pets2human/pull/60). Plan commit `fa22b70`, code commit `cbcb540`,
+  [PR #91](https://github.com/lazarevtill/pets2human/pull/91).
+- Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill was track owner,
+  data steward, analyst and first self-checker. The roles overlap in one agent. The independent checker is a
+  separate agent that replays the PR afterwards.
+- Output from each role and unresolved responsibility: steward, licence re-read on 2026-12-23, input
+  digests and source row S333; analyst, the frozen run, the secondary checks and the labelled exploratory
+  checks; self-check, as above. Unresolved: the published model refit, which needs a runner allowed to fit
+  models.
+- Independent replay or self-check: self-check only so far. No fresh-data replication.
+- Links to contribution log, source-use row and proposed discovery impact: [LOG.md](../../LOG.md),
+  [SOURCES.md](../../SOURCES.md) (S333, use-log row for PR #91) and
+  [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md). No README discovery changed: the README does not
+  report this published link.

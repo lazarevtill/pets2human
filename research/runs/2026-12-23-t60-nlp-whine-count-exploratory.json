@@ -1,0 +1,82 @@
+{
+ "label": "exploratory, decided after the frozen score",
+ "E1_neuter_only": {
+  "dogs": 112,
+  "mh_or": 1.920373579818987,
+  "interval": [
+   0.8541160662949371,
+   5.214277481167655
+  ],
+  "undefined_draws": 0,
+  "interval_flagged": false,
+  "informative_strata": 2,
+  "p_permutation": 0.10038996100389962,
+  "p_exact": 0.10268006987058176,
+  "strata": 2
+ },
+ "E2_count_explains_vs_neuter_baseline": {
+  "baseline_p_permutation": 0.10038996100389962,
+  "baseline_mh_or": 1.920373579818987,
+  "count_x_neuter_mh_or": 0.8442567567567567,
+  "count_x_neuter_interval": [
+   0.2780802220076521,
+   2.7650987637112734
+  ],
+  "log_ratio_kept": -0.2594536320080604,
+  "rule_met": false
+ },
+ "E3_crude_fisher_greater_by_hypergeometric_tail": 0.07691071244150328,
+ "E4_complete_demographics": {
+  "dogs": 104,
+  "srd_yes": 48,
+  "nlp_no": 29,
+  "quintile_edges": [
+   3.6000000000000014,
+   12.200000000000003,
+   25.599999999999994,
+   55.0
+  ],
+  "crude": {
+   "table_abcd": [
+    38,
+    10,
+    37,
+    19
+   ],
+   "or": 1.9513513513513516,
+   "interval": [
+    0.7958161634849886,
+    5.142857142857142
+   ],
+   "undefined_draws": 0,
+   "fisher_p_greater": 0.10241736872232307,
+   "fisher_p_two_sided": 0.18836677680353914
+  },
+  "neuter_only": {
+   "mh_or": 1.9875863684272164,
+   "interval": [
+    0.8323258599041772,
+    5.324625951886934
+   ],
+   "undefined_draws": 0,
+   "interval_flagged": false,
+   "informative_strata": 2,
+   "p_permutation": 0.09629037096290372,
+   "p_exact": 0.09534023889253072,
+   "strata": 2
+  },
+  "quintile_x_neuter": {
+   "mh_or": 0.8042677751565496,
+   "interval": [
+    0.26093320370237166,
+    2.7168991826204762
+   ],
+   "undefined_draws": 0,
+   "interval_flagged": false,
+   "informative_strata": 5,
+   "p_permutation": 0.724027597240276,
+   "p_exact": 0.7277154366292653,
+   "strata": 10
+  }
+ }
+}
