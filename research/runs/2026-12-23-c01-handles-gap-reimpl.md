@@ -2,7 +2,8 @@
 
 - Status: **reproduced** under the frozen rule: 0.985 (0.938 to 1.000), p = 0.00005, the same as
   #35. Plan frozen in `55bdeeb`; harness `e4e1b53`; scored once on 2026-12-23; output committed in
-  `4d02d0e` before #35's code was opened
+  `4d02d0e` before #35's code was opened. An independent check of head `c938954` passed on
+  2026-12-23 (see [Changes after independent check](#changes-after-independent-check-2026-12-23))
 - Species and scope: cats; CatMeows 1.0.2 only; the clips that can be found in the 30 uncut
   recordings published beside the dataset. An independent reimplementation of
   [PR #35](https://github.com/lazarevtill/pets2human/pull/35) on the same data, not new data.
@@ -323,7 +324,9 @@ After the output was committed, `experiments/c01_handles_gap.py` and the functio
 - **A bug in #35's code that inflates the match: not found.** The brute-force recount agrees.
 - **Recorder gain only: rejected again.** 0.963 without level.
 - **The cat's own sounds near calls (#35's rival 3): not addressed.** This run uses the same rule
-  and data, so it inherits that confound unchanged.
+  and data, so it inherits that confound unchanged. The independent check's exploratory split of
+  the handles leans toward this rival, with overlapping intervals (see
+  [Changes after independent check](#changes-after-independent-check-2026-12-23)).
 - **Shared author.** Both codes were written by Claude Opus 5.5 agents reading text by the same
   project. The very close match shows that the text fixes the computation. It does not show that
   the design is right.
@@ -357,6 +360,39 @@ their own recording over the other recording of the same cat in the same situati
 the handle background is specific to the recording, not to the room or cat. With 4 pairs, the
 plan must state in advance what result would count as uninformative.
 
+Added after the independent check: that plan should also name the checker's exploratory split as a
+secondary report, not a new verdict. The inner 0.2 s of each handle matched its own recording's
+gaps at 0.993 (0.961 to 1.000) and the outer 0.2 s at 0.928 (0.770 to 1.000). Two readings fit:
+cat sound near calls, or outer edges of handles that are not exact copies copy the recording less
+well (10th-percentile r 0.45 outer against 0.97 inner). Reporting the same split only for handles
+with r above 0.999 removes the second reading. If the inner part still matches better there, the
+cat-sound rival gains weight.
+
+## Changes after independent check, 2026-12-23
+
+A separate checker agent replayed head `c938954`
+([comment](https://github.com/lazarevtill/pets2human/pull/94#issuecomment-7983458900)). Decision:
+pass. The scored JSON was byte-identical. It found no leakage (the nearest gap piece is 4,015
+samples from any handle, beyond the 4,000-sample margin), no tuning on reserved groups and no
+miscounted groups. Using each clip's call core in place of its handles dropped the match to 0.653
+(0.070 to 1.000), p = 0.14, so the test can fail. Those checks are the checker's own exploratory
+scripts, not part of this PR.
+
+The plan, code, scored JSON, counts and verdict are unchanged. Only records changed:
+
+1. **Pending check.** LOG.md, DISCOVERY_REVIEWS.md, the status line and the handoffs said the
+   independent check was pending. They now cite the check.
+2. **The checker's exploratory split, named for the next test.** Inner 0.2 s of each handle 0.993
+   (0.961 to 1.000), outer 0.2 s 0.928 (0.770 to 1.000). This leans toward the cat-sound rival, but
+   the intervals overlap, and outer edges of handles that are not exact copies copy the recording
+   less well. Added to the controls list and to the next test, with a way to separate the two
+   readings. It is exploratory and changes no verdict.
+
+Rerun after the edits, with the same cache and runtime: the 8 synthetic tests pass; `--audit` is
+byte-identical to the first audit; the scoring run again gives SHA-256
+`5139880cec067b92d611521d8a9c968b7e974a5f5b7021aab2265a8d1500f8bf`; `--exploratory` gives the same
+counts (1 of 36, 4 of 55, 29 of 435) and +0.44716 dB; the full suite passes (496 tests, 1 skipped).
+
 ## Reproduce
 
 Download `dataset.zip` and `extras.zip` from [Zenodo record 4008297](https://doi.org/10.5281/zenodo.4008297)
@@ -382,12 +418,14 @@ copies `work/cache/S03/dataset.zip` and `work/cache/S03/extras.zip`.
   [PR #8](https://github.com/lazarevtill/pets2human/pull/8). Plan commit `55bdeeb`; harness
   `e4e1b53`; output `4d02d0e`; [PR #94](https://github.com/lazarevtill/pets2human/pull/94).
 - Track owner / data steward / analyst / checker: @lazarevtill accountable; Claude Code (Opus 5.5)
-  as track owner, data steward, analyst and first self-check, one agent in all four roles. An
-  independent checker agent replays the PR afterwards.
+  as track owner, data steward, analyst and first self-check, one agent in all four roles. A
+  separate cycle 5 checker agent replayed the PR afterwards
+  ([independent check](https://github.com/lazarevtill/pets2human/pull/94#issuecomment-7983458900)).
 - Output from each role and unresolved responsibility: steward, archive digests, terms basis and
   the counts-only audit; analyst, harness, synthetic test, one scoring run and the comparison with
-  #35; self-check, a byte-identical replay and a brute-force recount. The independent check is
-  pending.
+  #35; self-check, a byte-identical replay and a brute-force recount. The independent check of head
+  `c938954` passed on 2026-12-23: byte-identical output, no leakage, no tuning on reserved groups.
+  No responsibility is unresolved.
 - Independent replay or self-check; separate fresh-data replication if any: this run is an
   independent reimplementation of #35's code path on the same data, plus a self-check by the same
   agent. No fresh data.
