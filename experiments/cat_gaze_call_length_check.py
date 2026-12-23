@@ -1,4 +1,4 @@
-"""On hold. See the S79 source review in the #84 run record."""
+"""Blocked: the owner declined the S79 audio use on 2026-12-23. See the #84 run record."""
 
 import itertools
 import subprocess

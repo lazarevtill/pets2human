@@ -1,8 +1,10 @@
 # Run: B01 · does cats' gaze at a played call follow the call's length?
 
-- Status: **blocked on the source basis for S79 supplement 12**. The original agent measured
-  the stimuli before settling permission from the third-party creators. Its earlier clearance
-  judgment in the frozen plan is superseded. Both sets of estimates are withdrawn.
+- Status: **blocked; this PR is now a rights audit.** On 2026-12-23 the owner declined the use
+  of the S79 supplement 12 audio ([decision below](#owner-decision-on-stimulus-audio-2026-12-23)).
+  The original agent measured the stimuli before settling permission from the third-party
+  creators. Its earlier clearance judgment in the frozen plan is superseded. Both sets of
+  estimates are withdrawn.
 - Scope: publicly released measurements of playback trials with cats in 13 homes.
   This project did not play sounds to animals or collect new recordings.
 - Owner: @lazarevtill, [PR #84](https://github.com/lazarevtill/pets2human/pull/84).
@@ -11,7 +13,8 @@
 - Record of attempts: plan `65b7173`, code `80586a0`, original analysis `2e501e8`,
   input digest checks `49ae260`. The previous results remain in history. The
   [primary](2026-12-23-b01-gaze-call-length.json) and
-  [exploratory](2026-12-23-b01-gaze-call-length-exploratory.json) files now report only the hold.
+  [exploratory](2026-12-23-b01-gaze-call-length-exploratory.json) files now report only the
+  withdrawal and the owner's decision.
 
 > **This is a reanalysis, and part of the answer is foreseeable.** [PR #72](https://github.com/lazarevtill/pets2human/pull/72)
 > published the mean gaze per call type (hiss 4.93 s, yowl 6.13 s, trill 7.55 s, purr 7.98 s) and the article says
@@ -214,5 +217,56 @@ Kiki E. Spoelstra, Jennifer Vonk, Evy van Berlo, José Kok and Mariska E. Kret p
 the stimuli and collected and released the trial data. Jenna Yeisley second-coded 20% of
 the videos. Six animal behaviour experts rated the stimuli. The original makers of the
 third-party footage were not named.
+
+## Owner decision on stimulus audio (2026-12-23)
+
+**Decision.** On 2026-12-23 at about 16:00 CET the repository owner gave the coordinating agent
+this rule, outside GitHub: "All what allowed and clear licence - allowed - dont wait for me on
+anything". It is read as a general rule. A use with a clear licence goes ahead. A use with
+missing, conflicting or unclear rights is declined.
+
+**Applied to supplement 12.** The archive carries the article's CC BY 4.0 label. But the article
+says the 12 stimuli came from internet videos and from caregivers, and it documents no permission
+from those makers. The rights chain for the 12 files is unclear, so this use is **declined**. This
+is the second branch of the [question put to the owner](https://github.com/lazarevtill/pets2human/pull/84#issuecomment-7978545137).
+
+**What stays blocked.** Every length and level measure in the frozen plan comes from decoding
+the audio. So the primary, S1, S2, S4, C1 to C5 and the exploratory match stay blocked, and their
+earlier estimates stay withdrawn. The scripts still stop before any audio is read.
+[PR #85](https://github.com/lazarevtill/pets2human/pull/85)'s S79 arm stays withdrawn for the same reason.
+
+**Can the trial tables alone answer the question? No.**
+
+- The tables hold gaze time per trial, with cat, home, valence, call type and recording labels,
+  and the experts' intensity ratings per stimulus. The records name no call length in either
+  table. The plan measures length only from the audio.
+- S3 is the only planned arm that needs no audio. It tests rated intensity, not length, so it
+  cannot answer this question. Its earlier value came from the same withdrawn run and stays
+  withdrawn. It is not rescored here.
+- PR #72's gaze means per call type, plus the article's sentence that trill and hiss were
+  shorter than purr and yowl, give only the foreseeable direction noted at the top. That is not
+  a test. There are no lengths per recording, and across call types, length cannot be told
+  apart from call type.
+
+**What this PR delivers.** A rights audit: the frozen plan, the source review, the synthetic
+checks of the method and this decision. No estimate about cats is published. Nothing was played
+to an animal.
+
+**Input that would unblock it.** A documented, purpose-specific permission that covers all 12
+stimulus files, including the third-party recordings (the internet videos and the caregivers'
+recordings), for local measurement of length and level in non-commercial research. The article's
+CC BY label alone is not that permission. With it, recheck eligibility before any audio work.
+The earlier scores have been seen, so a rerun on these files would be a replay, not a blind test.
+
+**One next discriminating test.** Run the frozen design on another released cat playback study
+with per-trial gaze, whose stimulus files have a clear licence covering the original recordings.
+Prefer one with several recordings of different lengths per call type, so that length can be
+separated from call type.
+
+**Roles.** @lazarevtill is accountable. Claude Code (Opus 5.5) recorded the decision and this
+audit. No new number was computed, so there is nothing new to replay. The decisive fact, the
+missing permission, was flagged by the [independent checker](https://github.com/lazarevtill/pets2human/pull/84#issuecomment-7976202753)
+and confirmed by the [maintainer review](https://github.com/lazarevtill/pets2human/pull/84#issuecomment-7976985313).
+The decision is the owner's.
 
 [Log](../../LOG.md) · [Sources](../../SOURCES.md) · [Discovery review](../../DISCOVERY_REVIEWS.md)

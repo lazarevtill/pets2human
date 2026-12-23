@@ -2,7 +2,7 @@
 
     python -m experiments.cat_gaze_call_length --power
 
-S79 stimulus analysis is on hold. See the source review in the #84 run record.
+S79 stimulus analysis is blocked: the owner declined the audio use on 2026-12-23. See the #84 run record.
 """
 
 import hashlib
@@ -127,7 +127,7 @@ def version_of(name):
 
 
 def require_audio_basis():
-    raise SystemExit("S79 supplement 12 is on hold pending a documented source decision")
+    raise SystemExit("S79 supplement 12 audio use was declined by the owner on 2026-12-23; see the #84 run record")
 
 
 def audio_table(folder):
