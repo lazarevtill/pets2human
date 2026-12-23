@@ -405,8 +405,8 @@ SHA-256 of the scored [output](2026-12-23-d01-collar-learned-detector.json):
   wrote the plan; a second was data steward and analyst; a third, the blind checker, rebuilt the primary from the plan. The
   track owner compared the two results
 - Output from each role and unresolved responsibility: the analyst returned the script, tests, amendment 1, one scoring
-  pass and this record. Open: the owner's answer on the model fit; deletion of the `M1` copies
-  (still needed by #113) and of the saved fold probabilities
+  pass and this record. The `M1` copies are deleted. Open: the owner's answer on the model fit;
+  deletion of the saved fold probabilities
 - Independent replay or self-check; separate fresh-data replication if any: the summary was recomputed from
   the saved probabilities with identical figures (self-check, no refit); [the blind rebuild](#independent-check) agrees
   within 0.001 on every quantity it covers; no new dogs
