@@ -4,13 +4,16 @@
 3, human voices gained more from the room microphone to the video than the dog's voice did (W = −4.0 dB). That is not the direction the plan asked for, but three dogs
 are too few to conclude anything about where the microphone was. As planned, the pant comparison was not run.
 
-- Status: **blocked at step 1 (3 usable dogs, 6 needed). Under the frozen rule: not shown to be worn by the dog; step 2 not computed.** Plan `29ee297`, scored once at `c38522b`. Independent check pending
+- Status: **blocked at step 1 (3 usable dogs, 6 needed). Under the frozen rule: not shown to be worn by the dog; step 2 not computed.** Plan `29ee297`, scored once at `c38522b`. An independent check rebuilt the same numbers
 - Species and scope: dogs; S02 only; young dogs playing with their caregiver in one laboratory. Observable sounds only
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.6) wrote this plan and did the sound-only
   search below. A second Claude agent will be analyst, a third the checker
 - Repository: branch from `781ac5b`, 2026-12-23
 - Dataset source, pinned version and permitted use: S02, Cuaya et al., [Zenodo 23806945](https://doi.org/10.5281/zenodo.23806945), release of 2026-10-30,
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); caregivers consented to public sharing. Local analysis with credit; only totals are published
+
+> **Update after #111's independent check, 2026-12-23.** The plan below calls `M1` a mix of the two *room* microphones. The mix is confirmed, but its second part, `M3`, may
+> itself be the microphone on the dog. "Room mix" below means that mix. Cohort, scores and verdict do not change.
 
 ## Question
 
@@ -120,7 +123,7 @@ Written with the harness, before any label was joined to this sound. It changes 
 | **W** | **−4.0 dB (−9.9 to −0.1)** | at least +3, lower end above 0 |
 
 - **Why so few dogs.** Four had fewer than 5 of one kind of sound. One left because its video covers only 69% of a session.
-- **All 3 dogs are below zero.** With 3 dogs on 3 dates, the interval is simply the lowest and the highest dog.
+- **All 3 dogs are below zero.** With 3 dogs on 3 dates, the interval says little.
 - **The plan had a flaw.** At most 4 of the 8 dogs have 5 usable sounds of each kind, even without the coverage rule. So this step could not have passed, whatever the sound was. The label
   counts should have been checked first.
 - **The forecast was wrong.** It said step 1 would pass clearly.
@@ -137,7 +140,9 @@ coverage rule, so it also keeps the dog that left.
 | All | 4, 3 | −4.6 dB (−8.2 to −1.5) |
 | Without sounds close to clipping in the video | 4, 3 | −4.5 dB (−8.2 to −1.4) |
 | At least 6 dB above the background in both recordings | 4, 3 | −4.1 dB (−8.4 to −0.1) |
-| Human sounds against dog sounds equally loud in the room (±3 dB) | 5, 4 | −3.2 dB (−6.3 to −0.6) |
+| Human sounds against dog sounds equally loud in the room (±3 dB) | 4, 3 | −1.9 dB (−3.7 to −0.2) |
+
+The last row first read −3.2 dB (−6.3 to −0.6) for 5 dogs, because it let in a dog with fewer than 5 voiced sounds. The independent check found this.
 
 **The dog's voice also stands out less in the video.** It is 26 dB above the background in the room and 19 dB in the video (5 dogs). Human sounds: 15 and 11 dB (7 dogs). A microphone on the
 dog should do better than the room, unless its own rubbing noise fills the gaps.
@@ -146,10 +151,20 @@ dog should do better than the room, unless its own rubbing noise fills the gaps.
 
 | Rival | What we know |
 | --- | --- |
-| **Automatic gain or compression turned down the loudest sounds**, and the microphone is on the dog after all | Strongest rival. Within each kind, the louder half gained about 3 dB less than the quieter half. Matching on room loudness left W negative, but does not remove this, because a sound can be much louder at the dog than in the room |
+| **Automatic gain or compression turned down the loudest sounds**, and the microphone is on the dog after all | Strongest rival. Within each kind, the louder half gained about 3 dB less than the quieter half when split by room level. Split by video level there is no difference (0.1 to 0.2 dB), so this is weak evidence for it. The video's quiet background does not dip after loud moments either. Matching on room loudness left W negative, but does not remove this, because a sound can be much louder at the dog than in the room |
 | The microphone was on or near the caregiver, or in a camera | Fits the sign. Not tested |
 | The caregiver's mouth was close to the dog's collar in play | Would shrink W, not turn it negative |
 | Chance | 3 to 5 dogs. Not excluded |
+
+### Independent check, 2026-12-23
+
+A separate Claude agent rebuilt step 1 from the plan with its own code before reading the result.
+
+- **Same numbers:** W −4.0 dB (−9.9 to −0.1), 3 dogs, 3 dates, the same 8/7/2 split, decision "stop".
+- **Alignment is not the cause.** W stays between −3.9 and −4.3 dB for shifts up to 100 ms. All 13 sessions match their own dog's video best, and none of 91 wrong pairs was accepted.
+- **The eligibility flaw is real:** it holds on the raw label counts.
+- **Step 2 did not run.** The private second script has a mode for it. The session logs show one run of that script, in its step 1 mode.
+- **Not checked:** the download step, the deleted videos and very fast compression (under 0.2 s).
 
 ### Limits
 
@@ -157,9 +172,12 @@ dog should do better than the room, unless its own rubbing noise fills the gaps.
 - One laboratory, young dogs, play. Three of the 8 dogs have fewer than 5 voiced sounds. The video sound is compressed (AAC). Its pictures were not watched.
 - The exploratory numbers come from a script that is not in the repository.
 
-**One next test: arrival time.** A dog's own sound reaches a microphone on the dog first. So, against the room microphone, it should arrive earlier in the video sound than the caregiver's
-voice does. For a microphone on the caregiver, the order flips. This does not depend on loudness, automatic gain or compression, and pants could count as dog sounds, which all 8 dogs have.
-Before any matched sound is measured, its plan must count the usable sounds of each dog and fix checks for clock drift, alignment error and whether the delay can be measured at all.
+**One next test.** The raw track `M3` on its own against the shotgun `M2`, with #81's unchanged rule, in the 14 dogs that have both. #111's check found signs that `M3` is the
+microphone on the dog, and both tracks come from one recorder, so nothing has to be aligned.
+
+**Arrival times in the video sound are parked.** A dog's own sound should reach a microphone on the dog earlier than a human voice does, and this should depend much less on loudness or
+gain. The checker counted usable sounds, without measuring any delay at a label: 6 dogs have 5 pants and 5 human sounds, 4 dogs have 10 of each. Only about a third of loud moments give a
+clear delay, so at most 4 dogs would be left. That is again too few.
 
 ### Reproduce
 
@@ -184,11 +202,11 @@ S02: Laura V. Cuaya, Paula Pérez-Fraga, Raúl Hernández-Pérez, Louisa Pillwax
 The readme reports the caregivers' explicit consent to
 "public sharing and reuse of identifiable audio and video recordings and associated annotations", which covers the composite videos and their sound.
 **Used:** files 03, 04 (SecondLayer), 05 and 07, and from file 02 the 17 `M1` files and the sound of the 17 composite videos, checked by CRC-32. **Changes:** sound aligned, band-passed and
-reduced to levels and the totals above. **Published:** code and totals only. The videos are deleted. The sound is kept privately until the independent check, then deleted.
+reduced to levels and the totals above. **Published:** code and totals only. The videos are deleted. The sound was kept privately for the independent check and is deleted.
 
 ## Handoffs and track record
 
 - Track D01. Parents: [#41](https://github.com/lazarevtill/pets2human/pull/41), [#81](https://github.com/lazarevtill/pets2human/pull/81), [#111](https://github.com/lazarevtill/pets2human/pull/111)
 - [PR #113](https://github.com/lazarevtill/pets2human/pull/113), plan `29ee297`, harness `c38522b`, step 1 result `5a288d0`
-- One Claude agent (Opus 5.6) for @lazarevtill wrote the plan and searched the sound. A second was data steward and analyst: harness, scoring, self-check. The checker's work is still open
+- One Claude agent (Opus 5.6) for @lazarevtill wrote the plan and searched the sound. A second was data steward and analyst: harness, scoring, self-check. A third was the independent checker
 - Links: [log](../../LOG.md#contributions), [source use](../../SOURCES.md#use-log), [discovery review](../../DISCOVERY_REVIEWS.md): no change
