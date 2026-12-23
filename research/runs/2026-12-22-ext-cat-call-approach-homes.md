@@ -382,8 +382,8 @@ other also used call type. A positive gain means call type helped.
 | Secondary: call type, Brier score | 0.201 | 0.209 | −0.007 (−0.014 to +0.0002) | 0.65 |
 
 **Verdict under the frozen rule: not supported.** The interval includes 0 and p is above 0.05, so the
-falsifier is met on both counts. Call type does not predict approach in new homes for this sample. The
-forecast null holds. The secondaries agree. They do not enter the decision.
+falsifier is met on both counts. Call type did not improve prediction of approach in the left-out homes of
+this sample. The forecast null holds. The secondaries agree. They do not enter the decision.
 
 **How to read the negative gain.** Adding call type made predictions slightly worse. That is what
 useless extra columns do in a small sample. With call labels shuffled within cats, the mean gain was
@@ -403,15 +403,17 @@ not evidence that call type misleads.
 
 **Challenge (exploratory, after scoring).** Is the baseline itself useful? Probably not. Guessing the
 overall rate, 25 of 95, for every trial gives a log-loss of 0.576, better than both models. That guess
-uses the left-out outcomes, so it is a little flattering. Order and day add no visible skill here
-either. The test therefore compares two weak models.
+uses the left-out outcomes, so it is flattering. Guessing the rate of the other 12 homes gives 0.594, only just
+better than order and day (0.596). *(0.594 added by the independent check.)* Order and day add no visible
+skill here either. The test therefore compares two weak models.
 
 **Limits**
 
 - Part A is not blind. Part B, on the same trials, was known first. The two parts are not independent
   evidence.
-- Power is low. The simulation above is for part B; part A's own power was not simulated. This null
-  does not rule out sizeable effects, such as a hiss that cuts the odds of approach to a quarter.
+- Power is very low. The simulation above is for part B. The checker simulated part A after scoring: the
+  frozen rule finds a hiss that cuts the odds of approach to a quarter about 10% of the time (table in
+  Handoffs). This null does not rule out sizeable effects.
 - The interval keeps the fitted predictions fixed, which can understate uncertainty. The shuffle p is
   the second gate for that reason.
 - One study, 24 cats, 12 recordings and one coarse movement. Nothing here says what a call means to a
@@ -446,7 +448,39 @@ installing `experiments/c01_requirements.txt`. It takes under a minute of proces
   Carlo error; four wording fixes, made in the section above.
 - Part A, 2026-12-23: Claude Code (Opus 5.6), one agent as data steward and analyst. Output: the
   amendment, the part A scorer, six synthetic tests, one scoring run and this section. The earlier
-  independent check covers part B only. Part A has a self-check on synthetic data and still needs an
-  independent check.
-- Unresolved: an independent check of part A. No replication on new cats.
+  independent check covers part B only. Part A had a self-check on synthetic data; its independent
+  check is next.
+- **Independent check of part A, 2026-12-23** (added after scoring): Claude Code (Opus 5.6), a separate agent
+  that did not write this work, on head `ca5168d`. **Pass with wording fixes; no analysis changed.**
+  - *Own scorer.* Written from the plan and amendment before opening the harness, the JSON or the results
+    section. The headline was already visible in the status line above. It got the same gain, −0.0189, an
+    interval of −0.042 to +0.002, and p = 0.62 from 2,000 shuffles with another seed. Both secondaries match too.
+  - *Order.* The plan is unchanged since `e0d8df4` and the amendment since `b9513d5`, which was pushed
+    before the score. The part B JSON is unchanged and a rerun is byte-identical.
+  - *Leakage.* None found. No cat or home is on both sides of a fold. The day columns come from all trials, but
+    use no outcome, and every day is present in every fit.
+  - *Tests.* This PR's 12 tests and the 8 licensing tests pass. The part A command itself was not rerun.
+  - *Fixes.* The verdict and two ledger rows now say what was not detected, not that there is no effect. The
+    fair constant guess (0.594) is added to the challenge above. Statements that power was unknown are updated.
+
+  **Power of part A, added after scoring by the checker.** Real homes, cats, calls, order and days, with
+  simulated approaches. Same assumed cat spread, home spread and order trend as in part B's simulation; no
+  day effect. Overall approach rate set to 26%. 500 data sets per row, 2,000 bootstrap draws, and 199 shuffles
+  instead of 10,000. All fits use the checker's own Newton solver. The script is not committed.
+
+  | Simulated effect on the odds of approach | Mean held-out gain | Frozen rule says "supported" (95% simulation interval) |
+  | --- | --- | --- |
+  | None | −0.012 | 0.4% (0.1 to 1.4) |
+  | Hiss × 0.5 | −0.007 | 2.0% (1.1 to 3.6) |
+  | Hiss × 0.25 | +0.008 | 10% (8 to 13) |
+  | Hiss × 0.1 | +0.031 | 32% (28 to 36) |
+  | Hiss and yowl × 0.5 | −0.004 | 1.6% (0.8 to 3.1) |
+  | Hiss and yowl × 0.25 | +0.017 | 11% (8 to 14) |
+  | Hiss and yowl × 0.1 | +0.065 | 54% (49 to 58) |
+
+  Part A would miss a halving of the odds about 98% of the time, and a cut to a quarter about 90% of the
+  time. A halving even gives a negative gain on average, so the negative gain seen here does not show that call
+  type is useless. Meeting the falsifier says little about whether an effect exists. These figures depend on the
+  assumed spreads. A repeat on another study should simulate this rule at that study's size first.
+- Unresolved: no replication on new cats.
 - Records: [log](../../LOG.md), [sources](../../SOURCES.md), [discovery review](../../DISCOVERY_REVIEWS.md).
