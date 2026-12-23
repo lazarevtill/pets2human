@@ -154,6 +154,43 @@ class CatMeowReply(unittest.TestCase):
         self.assertEqual(out["amendment_1_raw_presence_sensitivity"]["trials_differing_from_processed"], 0)
         self.assertEqual(out["amendment_1_raw_presence_sensitivity"]["exact_p"], out["primary"]["exact_p"])
 
+    def test_agreement_requires_unique_complete_trials(self):
+        row = dict(Subject="1", Household="2", Stim_category="hiss", Stim_version="hiss1",
+                   Test_day="1", Stim_order="2", Meow="1", Purr="0")
+        self.assertEqual(m.raw_agreement([row], [row])["Meow"]["matched_trials"], 1)
+        for field in ("Subject", "Household", "Stim_category", "Stim_version", "Test_day", "Stim_order"):
+            with self.subTest(field=field):
+                other = {**row, field: "different"}
+                blank = {**row, field: ""}
+                self.assertEqual(m.raw_agreement([row], [other])["Meow"]["unmatched"], 1)
+                self.assertEqual(m.raw_agreement([blank], [blank])["Meow"]["unmatched"], 1)
+        self.assertEqual(m.raw_agreement([row, row], [row])["Meow"]["unmatched"], 2)
+        self.assertEqual(m.raw_agreement([row], [row, row])["Meow"]["unmatched"], 1)
+
+    def test_missing_codes_are_not_zeros(self):
+        self.assertIsNone(m.raw_presence([[{"Meow": "NA"}]], "Meow"))
+        self.assertIsNone(m.raw_presence([[None]], "Meow"))
+        self.assertEqual(m.raw_presence([[{"Meow": "0"}, {"Meow": "2"}]], "Meow").tolist(), [[0, 1]])
+
+    def test_wrong_recording_blocks_raw_checks_but_keeps_processed_primary(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(m.SHA256, {k: None for k in m.SHA256}):
+            write_tables(tmp, dict.fromkeys(m.TYPES, 0.5))
+            before = m.main(tmp)
+            path = Path(tmp) / "RAW_auditory.csv"
+            lines = path.read_text().splitlines()
+            cells = lines[1].split(";")
+            cells[5] = "different_recording"
+            lines[1] = ";".join(cells)
+            path.write_text("\n".join(lines) + "\n")
+            out = m.main(tmp)
+        self.assertEqual(before["primary"], out["primary"])
+        self.assertEqual(out["d_raw_vs_processed"]["auditory"]["Meow"]["unmatched"], 1)
+        raw = out["b_purr_leakage"]["b4_raw_codes_descriptive"]
+        self.assertEqual(raw["trials_without_raw_row"], 1)
+        self.assertIn("unavailable", raw["Hiss"]["status"])
+        self.assertIn("unavailable", out["amendment_1_raw_presence_sensitivity"]["status"])
+        self.assertNotIn("different_recording", str(out))
+
     def test_main_stop_rule_with_too_few_meows(self):
         with tempfile.TemporaryDirectory() as tmp, mock.patch.dict(m.SHA256, {k: None for k in m.SHA256}):
             write_tables(tmp, dict.fromkeys(m.TYPES, 0.0))

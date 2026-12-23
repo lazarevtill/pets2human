@@ -14,6 +14,7 @@ import hashlib
 import itertools
 import json
 import sys
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
@@ -89,6 +90,7 @@ def auditory_cats(rows):
         order = [kinds.index(k) for k in TYPES]
         cats.append({"cat": cat, "home": home,
                      "meow": [meow[i] for i in order], "purr": [purr[i] for i in order],
+                     "trial_keys": [trial_key(trials[i]) for i in order],
                      "version": [trials[i]["Stim_version"].lower() for i in order],
                      "stim_order": [trials[i]["Stim_order"] for i in order],
                      "day": [trials[i]["Test_day"] for i in order]})
@@ -223,23 +225,45 @@ def visual_by_cat(rows, cats, column):
     return out
 
 
+def trial_key(row):
+    """Trial identity within one modality. Never emit the key or join on an unknown field."""
+    fields = ("Subject", "Household", "Stim_category", "Stim_version", "Test_day", "Stim_order")
+    values = tuple(row.get(field, "").strip() for field in fields)
+    if any(v.lower() in ("", "na", "nan") for v in values):
+        return None
+    return values
+
+
+def raw_by_trial(processed, raw):
+    """Only complete keys appearing exactly once on each side can identify a trial."""
+    left = Counter(map(trial_key, processed))
+    right = Counter(map(trial_key, raw))
+    return {key: row for row in raw if (key := trial_key(row)) is not None and left[key] == right[key] == 1}
+
+
+def raw_presence(rows, column):
+    """Keep a missing match or observation distinct from an observed zero."""
+    cells = [[presence(row.get(column, "")) if row is not None else None for row in trials] for trials in rows]
+    if any(None in trials for trials in cells):
+        return None
+    return np.array(cells)
+
+
 def raw_agreement(processed, raw):
-    """Processed presence against raw count > 0, and exact equality, for the same cat and stimulus category."""
-    lookup = {}
-    for row in raw:
-        lookup.setdefault((row["Subject"], row["Stim_category"].lower()), []).append(row)
+    """Compare presence and count only for a unique trial of the same cat and stimulus."""
+    lookup = raw_by_trial(processed, raw)
     out = {}
     for column in ("Meow", "Purr"):
         matched = mismatched = unmatched = above_one = equal = 0
         for row in processed:
             p = presence(row[column])
-            hits = lookup.get((row["Subject"], row["Stim_category"].lower()), [])
+            hit = lookup.get(trial_key(row))
             if p is None:
                 continue
-            if len(hits) != 1 or count(hits[0][column]) is None:
+            if hit is None or count(hit.get(column, "")) is None:
                 unmatched += 1
                 continue
-            r = count(hits[0][column])
+            r = count(hit[column])
             matched += 1
             mismatched += int(p != (r > 0))
             above_one += int(r > 1)
@@ -328,13 +352,15 @@ def main(data_dir):
     _, b2_p = home_sign_flip(b2, b2_homes)
     vis_purr_trials = [v for k in pkeys if k in vis_purr for v in vis_purr[k]]
     present = b1_p <= ALPHA and d_purr > 0 and b2.mean() > 0
-    raw_lookup = {(r["Subject"], r["Stim_category"].lower()): r for r in raw_aud}
-    b4 = {"trials_without_raw_row": sum((c["cat"], t) not in raw_lookup for c in cats for t in TYPES)}
+    raw_lookup = raw_by_trial(aud, raw_aud)
+    matched = [[raw_lookup.get(k) for k in c["trial_keys"]] for c in cats]
+    b4 = {"trials_without_raw_row": sum(row is None for trials in matched for row in trials)}
     for j, code in enumerate(TYPES):
         column = code.capitalize()
-        # shortcut: a missing raw row or cell counts as code absent; the number of missing rows is printed
-        codes = np.array([[int((count(raw_lookup.get((c["cat"], t), {}).get(column, "")) or 0) > 0) for t in TYPES]
-                          for c in cats])
+        codes = raw_presence(matched, column)
+        if codes is None:
+            b4[column] = {"status": "unavailable: incomplete trial matches or missing codes"}
+            continue
         test = type_test(codes, full)
         weights = tuple(1.0 if i == j else -1 / 3 for i in range(4))
         diff, p_one = contrast_p(test.pop("dist"), n, weights, test["counts"], two_sided=False)
@@ -371,13 +397,17 @@ def main(data_dir):
     out["d_raw_vs_processed"] = {"auditory": raw_agreement(aud, raw_aud), "visual": raw_agreement(vis, raw_vis)}
     out["amendment_1_value_tally"] = {f"{name}_{column}": value_tally(rows, column)
                                       for name, rows in (("auditory", aud), ("visual", vis)) for column in ("Meow", "Purr")}
-    raw_meow = np.array([[presence(raw_lookup.get((c["cat"], t), {}).get("Meow", "")) or 0 for t in TYPES] for c in cats])
-    raw_primary = type_test(raw_meow, full)
-    raw_diffs = valence_diffs(raw_meow, full)
-    out["amendment_1_raw_presence_sensitivity"] = {
-        "trials_differing_from_processed": int((raw_meow != meow).sum()),
-        "meow_cats_by_type": dict(zip(TYPES, raw_primary["counts"])), "exact_p": sig(raw_primary["p"]),
-        "delta_neg_minus_pos": round(float(raw_diffs.mean()), 4), "delta_ci95_home_bootstrap": home_bootstrap(raw_diffs, homes)}
+    raw_meow = raw_presence(matched, "Meow")
+    if raw_meow is None:
+        out["amendment_1_raw_presence_sensitivity"] = {
+            "status": "unavailable: incomplete trial matches or missing meow codes"}
+    else:
+        raw_primary = type_test(raw_meow, full)
+        raw_diffs = valence_diffs(raw_meow, full)
+        out["amendment_1_raw_presence_sensitivity"] = {
+            "trials_differing_from_processed": int((raw_meow != meow).sum()),
+            "meow_cats_by_type": dict(zip(TYPES, raw_primary["counts"])), "exact_p": sig(raw_primary["p"]),
+            "delta_neg_minus_pos": round(float(raw_diffs.mean()), 4), "delta_ci95_home_bootstrap": home_bootstrap(raw_diffs, homes)}
 
     # (e) one recording left out
     ps, deltas = [], []
