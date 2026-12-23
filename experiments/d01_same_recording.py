@@ -3,6 +3,7 @@
 Run from the repository root with D01's inputs in INPUTS and the collar files of `d01_collar_fresh fetch` in M1DIR:
 
   python -m experiments.d01_same_recording scan INPUTS M1DIR PRIVATE OUT.json      # sound only, no labels
+  python -m experiments.d01_same_recording evidence INPUTS M1DIR PRIVATE OUT.json  # copy, clipping, silence or two microphones?
   python -m experiments.d01_same_recording raw INPUTS M1DIR PRIVATE OUT.json       # fetches the affected dogs' raw room files
   python -m experiments.d01_same_recording rescore INPUTS M1DIR PRIVATE OUT.json   # #81's scorer, unchanged
 
@@ -28,16 +29,24 @@ HIGH = butter(4, 300, "hp", fs=RATE, output="sos")
 PIECE, REACH, SAME, AFFECTED = 2 * RATE, RATE // 100, 0.99, 0.5
 
 
-def same_pieces(a, b):
-    """For each 2 s piece of two equally long signals: do they agree above 300 Hz up to gain and a shift within 10 ms?"""
-    a, b = sosfiltfilt(HIGH, a), sosfiltfilt(HIGH, b)
-    out = []
+def compare(a, b):
+    """Per 2 s piece of two equally long signals, above 300 Hz: best correlation within 10 ms, its shift, gain and what is left."""
+    raw, (a, b) = a, (sosfiltfilt(HIGH, a), sosfiltfilt(HIGH, b))
+    rows = []
     for s in range(0, len(a) - PIECE + 1, PIECE):
         x, y = a[s:s + PIECE] - a[s:s + PIECE].mean(), b[s:s + PIECE] - b[s:s + PIECE].mean()
         c = np.fft.irfft(np.fft.rfft(x, 2 * PIECE) * np.conj(np.fft.rfft(y, 2 * PIECE)))
-        top = np.abs(np.concatenate([c[-REACH:], c[:REACH + 1]])).max()
-        out.append(bool(top > SAME * np.sqrt((x @ x) * (y @ y))) and top > 0)
-    return np.array(out, bool)
+        near = np.concatenate([c[-REACH:], c[:REACH + 1]])
+        k, power = int(np.abs(near).argmax()), np.sqrt((x @ x) * (y @ y))
+        r = float(near[k] / power) if power > 0 else 0.0
+        rows.append((abs(r), k - REACH, float(near[k] / (y @ y)) if power > 0 else 0.0, 10 * np.log10(max(1 - r * r, 1e-12)),
+                     10 * np.log10(np.mean(raw[s:s + PIECE] ** 2) + 1e-12), np.mean(np.abs(raw[s:s + PIECE]) > .99)))
+    return np.array(rows, dtype=[(n, float) for n in ("r", "shift", "gain", "left_db", "level_db", "clipped")])
+
+
+def same_pieces(a, b):
+    """Pieces in which the two signals agree above 300 Hz, up to gain and a shift within 10 ms."""
+    return compare(a, b)["r"] > SAME
 
 
 def overlap(whole, part):
@@ -78,6 +87,28 @@ def scan(inputs, m1dir, private):
                 shares_of_sessions_with_one=sorted((round(v["share"], 3) for v in shares.values() if v["share"] > 0), reverse=True),
                 affected_sessions=len(hit), affected_dogs=len({v["dog"] for v in hit}),
                 fully_same_dogs=len({v["dog"] for v in hit if v["share"] > 0.9}))
+
+
+def evidence(inputs, m1dir, private):
+    """Aggregates that tell a copy from silence, clipping or two microphones hearing one loud sound."""
+    bad, pools = json.loads((private / "shares.json").read_text()), defaultdict(list)
+    with zipfile.ZipFile(inputs / "03") as audio:
+        for dog, group in sessions(inputs).items():
+            collar = load(m1dir / f"P-{dog:02d}-M1.wav")
+            for s in group:
+                c = compare(*overlap(collar, decode(audio, s.wav))[::-1])
+                hit, share = c["r"] > SAME, bad[s.wav]["share"]
+                pools["same pieces, affected sessions" if share >= AFFECTED else "same pieces, other sessions"].append(c[hit])
+                pools["other pieces, affected sessions" if share >= AFFECTED else "other pieces, other sessions"].append(c[~hit])
+                print(f"{sum(map(len, pools.values())) // 2}/30", file=sys.stderr)
+    return {name: describe(np.concatenate(parts)) for name, parts in pools.items() if sum(map(len, parts))}
+
+
+def describe(c):
+    q = lambda x, *p: [round(float(v), 4) for v in np.quantile(x, p)]
+    return dict(pieces=len(c), r_median_99th_max=q(c["r"], .5, .99, 1), shifts_in_samples=q(c["shift"], 0, .5, 1),
+                gain_5th_50th_95th=q(c["gain"], .05, .5, .95), left_db_median=q(c["left_db"], .5)[0],
+                level_db_5th_50th_95th=q(c["level_db"], .05, .5, .95), pieces_with_clipping=int((c["clipped"] > 0).sum()))
 
 
 def affected(private, above=AFFECTED):
@@ -169,7 +200,7 @@ def replay_cohort(order, merged, replay):
 def main():
     command, inputs, m1dir, private, out = sys.argv[1], *map(Path, sys.argv[2:6])
     result = json.loads(out.read_text()) if out.exists() else {}
-    result[command] = {"scan": scan, "raw": raw, "rescore": rescore}[command](inputs, m1dir, private)
+    result[command] = {"scan": scan, "evidence": evidence, "raw": raw, "rescore": rescore}[command](inputs, m1dir, private)
     out.write_text(json.dumps(result, indent=1) + "\n")
 
 

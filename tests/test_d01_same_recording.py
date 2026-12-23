@@ -28,6 +28,14 @@ class SameRecording(unittest.TestCase):
         self.assertFalse(d.same_pieces(self.x + rumble, other + rumble).any())
         self.assertFalse(d.same_pieces(0 * self.x, 0 * self.x).any())
 
+    def test_compare_recovers_gain_and_shift_of_a_copy_and_measures_what_is_left(self):
+        c = d.compare(.25 * np.roll(self.x, 24), self.x)[1:-1]
+        self.assertTrue(np.allclose(c["gain"], .25, atol=.002))
+        self.assertEqual(set(c["shift"]), {24})
+        self.assertLess(c["left_db"].max(), -25)
+        noisy = d.compare(self.x, self.x + self.rng.standard_normal(len(self.x)))
+        self.assertAlmostEqual(float(noisy["left_db"].mean()), -3, delta=.2)
+
     def test_a_copy_from_the_middle_on(self):
         y = self.rng.standard_normal(len(self.x))
         y[2 * d.PIECE:] = self.x[2 * d.PIECE:]
