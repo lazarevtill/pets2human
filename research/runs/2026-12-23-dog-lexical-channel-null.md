@@ -1,15 +1,23 @@
 # Run: canineLexical · do the top dog "word" to activity links survive holding out YouTube channels?
 
-- Status: **proposed** (plan frozen in this commit, before any word, activity or channel count)
+- Status: **contradicted within scope** ([results](#results-2026-12-23)). The 35 strongest pooled
+  links, picked on half of the channels, showed no link inside the other half's channels:
+  within-channel CS 0.002 (−0.009 to 0.010). Two controls widen the upper bound to 0.03 and 0.04,
+  so a small link is not excluded under those variants. Plan frozen in `b61c453` before any count;
+  harness and tests in `0ca1e1c` before any scoring; scored once
 - Species and scope: dogs; the released canineLexical text annotations only (no audio, no video).
   "Words" are model-derived vocal unit strings. "Activities" are video-model predictions. Nothing
   here concerns meaning, intent or feeling
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code
   (Opus 5.5) is track owner, data steward, analyst and first self-check, in sequence. A separately
   started checker agent replays the PR afterwards
-- Repository commit, runtime version, date, command: branched from `9c9343b`; Python 3.13, numpy
-  (shared venv; versions recorded with the results); 2026-12-23. Command fixed with the code commit
-  (see [Reproduce](#reproduce))
+- Repository commit, runtime version, date, command: branched from `9c9343b`; scored at `0ca1e1c`
+  with Python 3.13.13 and numpy 2.4.6 on 2026-12-23 (261 s on a shared machine). Command in
+  [Reproduce](#reproduce)
+- Outputs: [scored run](2026-12-23-dog-lexical-channel-null.json), SHA-256
+  `493f7ec193d1b2032b98375d24b549d6912b068a972beabdc93f209ce3a9e7d1`;
+  [exploratory checks](2026-12-23-dog-lexical-channel-null-exploratory.json), SHA-256
+  `cd184bb5d9bbaaacea818044a60d7d5fa6cf4a100dc10f903489ae092bf550a0`
 - Track: **T-86** (new track; [PR #86](https://github.com/lazarevtill/pets2human/pull/86)). Parent claim: Wang, Li,
   Zhang, Wu and Zhu (2024), [Phonetic and Lexical Discovery of Canine Vocalization](https://aclanthology.org/2024.findings-emnlp.816),
   Findings of EMNLP 2024. Related grouping work: T-6 ([PR #6](https://github.com/lazarevtill/pets2human/pull/6)),
@@ -225,13 +233,167 @@ Implementation notes fixed with the code (no data seen): every bootstrap, primar
 starts from the same bootstrap generator state; `class_id` and `class_label` must agree across the
 file; class IDs 0 to 15 are all candidates in selection.
 
+Added after scoring (exploratory checks and the loop-based self-check; aggregates only):
+
+```sh
+python -I experiments/lexical_channel_cs_explore.py DIR research/runs/2026-12-23-dog-lexical-channel-null-exploratory.json
+python -I experiments/lexical_channel_cs_check.py DIR
+```
+
+A same-agent rerun of the scoring command gave identical JSON apart from the `seconds` field
+(277.5 against 260.8). The run takes about 4 to 5 minutes on 2 threads, most of it the 1,000
+permutations.
+
+## Results (2026-12-23)
+
+Scored once at `0ca1e1c`. No bug was found after scoring. Two reporting notes are listed under
+[notes](#notes-on-the-scored-run).
+
+### Inputs, parsing and split
+
+- 33,778 sentences and 91,977 predicted clips; no clip had end ≤ start. 14 class labels occur;
+  IDs 12 and 13 never do, as in the paper.
+- 651,930 word occurrences; 646,215 join an activity row (5,715 do not). 7,326 distinct words
+  in all rows, matching the authors' vocabulary count; 7,266 among joined rows. 31,054 sentences
+  have words. Of the 31,294 lines of `train_audio.dat`, 31,054 name an activity row, all with
+  words; 240 have no activity row.
+- Every sentence name parsed: 15,288 in 529 YouTube channels, 14,462 in 56 uploader accounts,
+  4,028 in 3,213 AudioSet videos (excluded from the primary). The YouTube `video` field agreed with
+  the name in 15,288 of 15,288. The paper's "more than 1,300 users" is not matched by the names:
+  they give 585 channels and accounts, or 3,798 groups if each AudioSet video counts as one.
+- Split: S has 269 groups (259 with words), 11,153 sentences and 223,364 joined occurrences. E has
+  316 groups (311 with words), 18,597 sentences and 340,832 occurrences.
+
+### Selection on S
+
+221 words were eligible (123 of all 7,266 joined words are noisy). The 35 selected words had
+34 to 980 S occurrences (median 110) in 7 to 85 S channels (median 32). Their best pairs: 18 with
+the activity before the word, 17 after. Activities: begging for food 10, No dog 6, sitting 5,
+standing 5, laying down 5, walking 2, playing with human 1, running 1. Mean pooled CS on S
+(the selection value M_S) was 0.147 (range 0.111 to 0.237). Per-word values are in the JSON.
+
+### Primary result on E
+
+| Measure, mean over the 35 pairs | Value | 95% channel bootstrap |
+| --- | --- | --- |
+| M_S, pooled CS on S (selection value) | 0.147 | not resampled |
+| M_pooled, pooled CS on E (the paper's measure; baseline) | 0.0125 | −0.0040 to 0.0212 |
+| **M_within, within-channel CS on E (primary)** | **0.0021** | **−0.0088 to 0.0104** |
+| R = M_within / M_pooled | 0.17 | not used: 158 of 2,000 draws had M_pooled ≤ 0 |
+
+All 35 pairs were evaluable (15 to 1,881 E pairs each, in 5 to 119 E groups). Pooled CS on E was
+positive for 21 words and within-channel CS for 15. Within-channel CS exceeded 0.02 for 8 words
+and 0.07 for 1.
+
+**Decision: contradicted within scope.** The upper bound of M_within (0.0104) is below 0.02.
+The falsifier for the stable-semantics reading is met for this selection. The forecast
+(R about 0.3 to 0.5) was too high: the pooled link itself fell from 0.147 to 0.013 on new
+channels, and almost nothing of it was left inside channels.
+
+**Permutation (reported, not decisive).** Shuffling sentence contexts within E channels gave a
+null mean of 0.0002 (95% of permutations −0.0092 to 0.0098). One-sided p = 0.35. The observed
+within-channel CS is typical of the null. The estimator is centred on zero under the null.
+
+### Controls and robustness
+
+| Run | Words shared with primary | M_S | M_pooled on E | M_within on E (95%) | Rule would say |
+| --- | --- | --- | --- | --- | --- |
+| Primary | 35 | 0.147 | 0.0125 | 0.0021 (−0.0088 to 0.0104) | contradicted |
+| C2 video base rates | 35 | 0.147 | 0.0125 | 0.0007 (−0.0065 to 0.0038) | contradicted |
+| C3 AudioSet as singletons | 31 | 0.137 | 0.0126 | −0.0026 (−0.0099 to 0.0078) | contradicted |
+| C4 No dog removed | 30 | 0.169 | 0.0071 | 0.0051 (−0.0088 to 0.0175) | contradicted |
+| C5 halves swapped | 8 | 0.132 | 0.0222 | 0.0008 (−0.0157 to 0.0308) | inconclusive |
+| C6 sentence-level positions | 23 | 0.151 | 0.0202 | 0.0080 (−0.0114 to 0.0403) | inconclusive |
+| C7 leave-word-out base rate | 35 | 0.147 | 0.0125 | 0.0022 (−0.0089 to 0.0104) | contradicted |
+
+C1, comparator words: 1,000 draws of 35 frequency-matched eligible words, each with its own best
+S pair, gave a mean within-channel CS on E of 0.000 (95% of draws −0.0077 to 0.0077). 29% of
+draws reached the primary's 0.0021. The top-ranked links did no better than ordinary words' best
+links.
+
+Every point estimate of M_within is between −0.003 and 0.008. In C5 and C6 the intervals are
+wider and reach 0.031 and 0.040, so those variants cannot exclude a within-channel link of 0.02
+to 0.04. Only 8 of the 35 words are picked again when the halves are swapped. The selection
+itself is unstable.
+
+### Exploratory checks (chosen after the scored run)
+
+- **Where the selection value came from.** On S itself, in sample, the 35 pairs had pooled CS
+  0.147 and within-channel CS 0.083 (S-channel bootstrap 0.035 to 0.101). About 44% of the
+  selection value was between-channel composition. The within-channel part did not carry to new
+  channels either (0.002 on E). Selection noise and channel-specific links are not told apart.
+- **Channel concentration.** The largest single channel held a median 47% of a selected word's S
+  occurrences (quartiles 34% to 60%), against 18% (13% to 24%) for the other 186 eligible words.
+  14 of the 35 selected words had more than half of their S occurrences in one channel; none of
+  the 186 others did. Ranking by pooled CS picks words concentrated in one channel.
+- **Account video field.** It holds `video<N>.mp4` without the account name. The number matched
+  the sentence name in 14,462 of 14,462.
+
+### Self-check
+
+A second, loop-based script (`experiments/lexical_channel_cs_check.py`) shares no code with the
+harness. It re-parses the files, rewrites Algorithm 1 and the split, and recounts with plain
+Python. It picked the same 35 words and gave M_S 0.1472, M_pooled 0.0125 and M_within 0.0021,
+identical to the scored run. It counts 259 S and 311 E groups because it only sees groups with
+words. This is a self-check by the same agent, not an independent replication.
+
+### Notes on the scored run
+
+- The bootstrap resamples all 316 E groups, including 5 with no word occurrences. They add no
+  pairs. This follows the plan's "E groups"; it slightly widens the weights' spread.
+- The coded `video` field check reported 0 of 14,462 for accounts. The check required the
+  account name in the field, which the field never holds (see the exploratory check above). The
+  primary grouping uses the name alone, as planned.
+
+### Interpretation, evidence strength and limits
+
+The strongest dog "word" to activity links in the released canineLexical data do not transfer to
+channels they were not picked on. They also show no link inside those channels. Ranking by pooled
+CS mostly finds words concentrated in one channel, plus noise. This does not show that the words
+carry no activity information. It shows that the top of a pooled CS ranking is not evidence of a
+stable link.
+
+Evidence strength: **moderate, for this release and this selection rule.** Frozen plan, one
+scoring run, a channel-grouped split, a null-calibrated estimator and a matching self-check. Four
+of six reruns give the same verdict; the other two are inconclusive, with wider intervals.
+
+Limits:
+
+- The activity labels are TSN predictions with top-1 accuracy 0.61. Label noise shrinks any link.
+  This tests the published pipeline's outputs, not dogs' behaviour.
+- The paper's own top 35 and its 87.1% judgement are not released. Its code ranks words by
+  frequency or tf-idf (`get_top100`) before people judged the plots. This run ranks by CS with
+  its own frequency floor, so it tests "the strongest CS links", not the paper's exact list.
+- A channel is not a dog. A channel can show several dogs, and one uploader may appear both as a
+  YouTube channel and as an account. Such overlap would leak between halves and favour transfer.
+- The selection half is fixed; its uncertainty is not propagated. The swap (C5) picked a
+  different set and was inconclusive.
+- Words are model-derived units (Dog-HuBERT k-means plus adaptor grammar). Nothing here concerns
+  meaning, intent or translation.
+
+### One next discriminating test
+
+Does any within-channel word to activity link exist in these data? Rank words by S frequency
+instead of CS (the authors' `get_top100` rule: noise filter, top 100 by count), take each word's
+best S pair, and score within-channel CS on E once with the same split, bootstrap and 0.02 bar.
+Frequent words carry less selection noise. A positive result would mean the units hold some
+activity information that the CS ranking hides. A null would mean that, inside channels, these
+units carry no measurable activity link.
+
 ## Handoffs and track record
 
-- Track ID, parent contribution, exact plan commit, and verified PR: NEW; parent claim Wang et al.
-  2024; plan commit is this commit; PR to follow
-- Track owner / data steward / analyst / checker: Claude Code for @lazarevtill in the first three
-  roles (role overlap); an independent checker agent replays afterwards
+- Track ID, parent contribution, exact plan commit, and verified PR: T-86 (new track); parent
+  claim Wang et al. 2024; plan commit `b61c453`, harness commit `0ca1e1c`;
+  [PR #86](https://github.com/lazarevtill/pets2human/pull/86)
+- Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill as
+  track owner, data steward, analyst and first self-check, in sequence (role overlap). An
+  independent checker agent replays the PR afterwards
 - Output from each role and unresolved responsibility: steward: pinned files, digests, licence
-  basis and open gap above; source IDs to be assigned by the maintainer
-- Independent replay or self-check: to follow
-- Links to contribution log, source-use row and proposed discovery impact: to follow
+  basis and the open video-owner gap above. Analyst: harness, tests, scored and exploratory JSON.
+  Unresolved: this loop reserved no usable source IDs, so the maintainer should assign ledger IDs
+  for the dataset, the paper and the authors' code
+- Independent replay or self-check: loop-based self-check by the same agent, identical point
+  estimates; independent replay to follow from the checker agent
+- Links to contribution log, source-use row and proposed discovery impact: [LOG.md](../../LOG.md),
+  [SOURCES.md use log](../../SOURCES.md#use-log), [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md).
+  Proposed impact: qualifies the "explain meaning or translate" row with a bounded negative result
