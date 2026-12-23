@@ -3,8 +3,9 @@
 **Short answer: not with this energy rule.** On 14 dogs whose collar audio had not been scored, moving D01's rule
 from the room microphone to the collar changed the chance-corrected pant-time score by +0.025 (95% interval −0.019
 to +0.073), below the planned 0.10. The interval of the ten reserved dogs alone does reach past 0.10, so the
-verdict leans on the full cohort. The likelier problem is the measure: labelled pants are hardly louder than the
-second beside them on either microphone, while barks and growls clearly are.
+verdict leans on the full cohort. The likelier problem is the energy cue or the pant labels: labelled pants are
+hardly louder than the second beside them on either microphone. In an exploratory check on 8 dogs, voiced sounds
+such as barks and growls clearly were.
 
 - Status: **contradicted within scope** (plan frozen in `e4d4fb1`, scored once at `7ed1a79`, rebuilt blind by a
   second agent with the same numbers)
@@ -203,8 +204,8 @@ scoring). The 0.10 bar is about a fifth of what this rule could reach.
 
 ### Challenge, exploratory and added after scoring
 
-**Can the local contrast see anything?** An AUC near 0.55 could mean the measure is blind, or that the labels sit at
-the wrong time. The same code was run on the reviewer's Growl, Grunt, Bark/yelp, Whine, Moan and Cough/woof
+**Can the local contrast see anything?** An AUC near 0.55 could mean that the measure is blind or the two recordings
+are misaligned. The same code was run on the reviewer's Growl, Grunt, Bark/yelp, Whine, Moan and Cough/woof
 intervals of all 17 dogs. Eight dogs have at least ten of these and ten pants.
 
 | Same 8 dogs, 6 dates | Events | Room AUC | Collar AUC |
@@ -212,9 +213,11 @@ intervals of all 17 dogs. Eight dogs have at least ten of these and ten pants.
 | Voiced sounds | 372 | 0.801 (0.776 to 0.830) | 0.819 (0.791 to 0.845) |
 | Pants | 769 | 0.527 (0.499 to 0.559) | 0.544 (0.525 to 0.568) |
 
-So the measure and the timing work on both microphones, and pants are what fails to stand out. Two explanations were
-not separated: a labelled pant is a bout with quiet gaps between breaths, or pants are masked by movement and play
-on either microphone.
+So the measure and the session alignment work for voiced sounds on both microphones. This says nothing about how well
+the *pant* labels are placed. Four explanations for the weak pant contrast were not separated: quiet gaps between
+breaths inside a labelled bout; imprecise pant edges (the first annotation pass matched only
+[221 of 857](2026-12-21-d01-annotation-agreement.md) reviewed pants within 100 ms); unlabelled panting in the second
+beside a pant; and masking by movement and play.
 
 ### Checks
 
@@ -228,14 +231,14 @@ on either microphone.
   #41's published SHA-256, `b62fc39d…1920d`.
 - **Replay.** `score` was run again at the final code and gave the same SHA-256 as the scored run.
 - **Order of events.** Plan `e4d4fb1`, then the first code commit, then the download, then one scoring pass. Three small
-  commits came before scoring: a shorter route to #41's cohort, a corrected test signal, and a network timeout after
-  one download hung. None changes a planned setting, and nothing had been scored.
+  commits came before scoring: a shorter route to #41's cohort (`1d5ba0e`, pushed with its new test failing), the
+  corrected test signal (`d76b3ec`), and a network timeout after one download hung (`7ed1a79`). None changes a planned setting, and nothing had been scored.
 - Scoring took 1 min 51 s and the control 3 min 9 s on CPU.
 
 ### What this means for D01
 
 A dog-worn microphone does not rescue a detector that looks for loud frames, over the whole session or, by the local
-contrast, within a second. Beside their own surroundings, barks and growls stand out in energy and pants hardly do. That is evidence about this rule and these labels, not proof
+contrast, within a second. Against these labels, pants hardly stand out in energy from the second beside them. That is evidence about this rule and these labels, not proof
 that the collar signal is no better for a detector that uses spectral shape. The scores for the energy rule on
 collar audio are now spent for all 17 dogs.
 

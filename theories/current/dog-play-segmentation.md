@@ -27,5 +27,6 @@ leaves the accuracy of individual breath boundaries open.
 **Microphone.** [Moving the energy rule to the dog's collar microphone](../../research/runs/2026-12-23-d01-collar-fresh-dogs.md)
 raised the pant-time score by only 0.025 on 14 dogs (interval −0.019 to 0.073, bar 0.10). Ten of those dogs taken
 alone do not exclude 0.10. In 2–8 kHz energy, labelled pants barely differ from the second beside them on either
-microphone, though voiced sounds do. Loudness is therefore a poor cue for pants here. A detector that uses spectral
-shape has not been compared across the two microphones.
+microphone. In an exploratory check on 8 dogs, voiced sounds did stand out. Against these labels, short-term loudness
+is therefore a poor cue for pants; the placement of the pant labels was not ruled out as the cause. A detector that
+uses spectral shape has not been compared across the two microphones.
