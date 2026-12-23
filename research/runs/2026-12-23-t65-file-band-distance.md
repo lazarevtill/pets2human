@@ -234,7 +234,7 @@ nothing.
    12% more squared distance. This holds in 23 of 32 dogs. So file order does carry acoustic
    drift. It just does not erase what tells the dogs apart.
 2. **Duration only.** acc_N 0.579 (0.522 to 0.636), acc_F 0.612 (0.550 to 0.674), ratio 1.42
-   (0.99 to 2.77). Clip length carries little identity, so the main result does not rest on it.
+   (0.99 to 2.77). Length alone carried a weaker cue. This control cannot quantify its contribution to the main score.
 3. **Band centroid against band centroid.** acc_N 0.970 (0.906 to 1.000), acc_F 0.992 (0.971 to
    1.000), ratio 1.05 (0.96 to 1.21). Averaged over 20 clips, the dogs are told apart almost
    perfectly in both bands.
@@ -280,7 +280,8 @@ microphone, room, phone and editing. One dog is one channel, so these are not se
 
 *Interpretation, not tested here:* T-65's classifier kept 0.83 of its random-clip score when trained
 and tested on opposite ends of the file order. Random clips include close neighbours. This run
-starts at about 120 files and finds no further loss up to about 1,000 files. Together, they suggest
+compares bands separated from the reference by a median of about 120 and 1,000 files. The interval
+supports transfer at the frozen margin and allows a small loss. Together, they suggest
 that any locality gain sits at short range. The two runs use different metrics, so this is a
 direction only.
 
