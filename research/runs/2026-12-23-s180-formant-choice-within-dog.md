@@ -1,6 +1,11 @@
 # Run: within the same dog, do listeners call the growl with narrower formant spacing the "larger dog", with dogs as units?
 
-- Status: **proposed**. Plan frozen in this commit, before any choice column was read.
+- Status: **inconclusive**, as forecast. Plan frozen in `2bd1030` before any choice column was
+  read, harness committed in `dced49d`, then scored once with no change. Dog-level share of choosing
+  the lower-dF growl 0.481 (0.442 to 0.519), sign-flip p = 0.30. The answer-level share, 0.483 (0.471
+  to 0.495), reproduces the paper's reversal. Both positive controls passed. Self-checked by a second
+  route with identical numbers. Reanalysis of one study, not a new sample. An independent check is
+  pending.
 - Species and scope: dog growls, judged by human listeners. One published online listening study
   (S180), reanalyzed. No sound is played, fetched or published. The outcome is a human size
   judgement of a growl. It says nothing about the dog's real size, intent or deception, and no
@@ -10,7 +15,8 @@
   independent checker agent replays the PR afterwards.
 - Repository commit, runtime version, date, command: branch `loop-s180-formant-choice-within-dog`
   from `9c9343b`; Python 3.13.13, numpy 2.4.6, scipy 1.17.1, the merged standard-library workbook
-  reader in `experiments/growl_sex_label_audit.py`; 2026-12-23. Planned command under
+  reader in `experiments/growl_sex_label_audit.py`; the self-check also uses pandas 3.1.2;
+  2026-12-23. Commands under
   [Reproduction](#reproduction).
 - Dataset source, pinned version and permitted use: see [Source](#source). CC BY 4.0. Already S180
   in [SOURCES.md](../../SOURCES.md#source-ledger), whose row names "listener choices". No new source
@@ -236,15 +242,191 @@ python -I experiments/s180_formant_choice.py $S180/265_2024_3452_MOESM1_ESM.xlsx
 Budget: under a minute of CPU. Stop condition: one scoring run. A bug fix after scoring is reported
 with both results. A short self-check by a second route follows the scoring run.
 
+Commands as run, from the repository root, with `$S180` the folder holding ESM 1 (download link
+under [Source](#source)):
+
+```
+python -I experiments/s180_formant_choice.py $S180/265_2024_3452_MOESM1_ESM.xlsx \
+  --out research/runs/2026-12-23-s180-formant-choice-within-dog.json
+python -I experiments/s180_formant_choice_check.py $S180/265_2024_3452_MOESM1_ESM.xlsx \
+  --out research/runs/2026-12-23-s180-formant-choice-within-dog-check.json
+python -m unittest tests.test_s180_formant_choice
+```
+
+The first script takes about 6 seconds and 1.3 GB of memory; the second about 5 seconds. A second
+run of each gave byte-identical JSON:
+
+| Output | SHA-256 |
+| --- | --- |
+| [`2026-12-23-s180-formant-choice-within-dog.json`](2026-12-23-s180-formant-choice-within-dog.json) (planned analysis) | `6caf948145cddcf46e65f10f9ace176aec407f8b24e889f5672f1a033ce46dff` |
+| [`2026-12-23-s180-formant-choice-within-dog-check.json`](2026-12-23-s180-formant-choice-within-dog-check.json) (self-check and one exploratory check) | `f92e1d14e826c172d006754f0ea27c74ebf66055c3bceda3ed8be46cda939700` |
+
+Both files hold aggregates only: counts, shares, intervals, p-values and the sorted per-dog shares
+without any dog key. The full suite (`python -m unittest discover -s tests`) passed: 496 tests, 1
+skipped. The new test module passed under `PYTHONHASHSEED` 0, 1, 2, 3 and 7.
+
+## Results (2026-12-23)
+
+Scored once with `dced49d`. Every check passed with zero disagreements: counts as planned (6,802
+answers, 56 dogs, 283 listeners; 3,400 two-dog answers), `acoust` matches, the side mapping, and the
+authors' `f_pref`, `p_pref`, `t_ch` and `correct` columns (all filled, none disagreeing).
+
+| Measure | Value | 95% interval |
+| --- | --- | --- |
+| **P, lower-dF growl chosen, mean of 56 dog shares (primary)** | **0.481** | **0.442 to 0.519** (dogs and listeners) |
+| Monte Carlo sign-flip p, 100,000 draws | 0.30 | |
+| Same P, dogs resampled only | | 0.446 to 0.515 |
+| Same P, listeners resampled only | | 0.469 to 0.493 |
+| Answer level, 3,282 of 6,802 (check 3) | 0.483 | 0.471 to 0.495, binomial p = 0.004 |
+| Leave-one-dog-out (check 4) | 0.476 to 0.488 | |
+| Playback-balanced P (check 5) | 0.482 | 0.443 to 0.519 |
+| Per-dog shares | 0.11 to 0.76; 23 dogs above 0.5, 31 below, 2 at 0.5 | |
+
+**Verdict: inconclusive.** Not supported: p = 0.30 and the interval's lower end, 0.442, is below
+0.5. Not contradicted: the interval includes 0.5, so the reverse direction is not shown either, and
+it is 0.077 wide, wider than the 0.466 to 0.534 band.
+
+What this shows. The released answers reproduce the paper's within-dog reversal when answers or
+listeners are the unit: 0.483 here, 0.470 published (Table S9). Both of those intervals exclude 0.5.
+The dogs differ much more than answer noise allows: the per-dog shares have a standard deviation of
+0.134, against 0.046 expected from answer noise alone. With dogs resampled, the interval is 3.2 times
+as wide as the listener-only one and includes 0.5. No single dog carries the mean (leave-one-out
+0.476 to 0.488). So the paper's z = −5.0 shows that listeners answered consistently about these
+growl pairs. It does not show that listeners prefer the higher-dF growl of a dog in general. It also
+gives no support to the size-cue direction (H-cue): the upper end, 0.519, allows at most a small
+lower-dF preference.
+
+Forecast check: the answer-level share (0.483) fell just above the forecast 0.46 to 0.48. P (0.481)
+fell inside 0.45 to 0.49. The outcome, inconclusive, was the forecast's most likely one (about 50%).
+
+### Planned controls and checks
+
+1. **Positive control A, heavier dog: passed.** 0.597 (0.530 to 0.663), 3,400 answers, 56 dogs,
+   269 listeners. This reproduces #99's 0.597 (0.531 to 0.665) with new code. Published about 0.599.
+2. **Positive control B, lower dF between dogs: passed.** 0.574 (0.508 to 0.642). Published about
+   0.572 (Table S4). So the dF coding and the estimator recover the between-dog direction. The
+   within-dog answer-level reversal is not a coding error.
+3. **Answer level:** 0.483 (0.471 to 0.495) against 0.470 published. The released sheet has 6,802 of
+   the paper's 7,442 test answers (#99 found the same share missing in every subset).
+4. **Leave-one-dog-out:** 0.476 to 0.488.
+5. **Playback balance:** P averaged over the two playback positions is 0.482 (0.443 to 0.519). Playback
+   order does not move the primary.
+
+### Secondaries (Holm over nine p-values; they cannot change the verdict)
+
+| Secondary | Answers | Dogs | Value | 95% interval | p | Holm p |
+| --- | --- | --- | --- | --- | --- | --- |
+| (a) Lower-pitch growl chosen | 6,802 | 56 | 0.552 | 0.514 to 0.589 | 0.004 | **0.025** |
+| (b) Longer growl chosen | 6,802 | 56 | 0.533 | 0.492 to 0.575 | 0.089 | 0.53 |
+| (c1) Lower-dF growl chosen, cue conflict (it has the higher pitch) | 2,990 | 41 | 0.405 | 0.345 to 0.467 | 0.002 | **0.022** |
+| (c2) Lower-dF growl chosen, cues agree (it has the lower pitch) | 3,812 | 47 | 0.530 | 0.480 to 0.579 | 0.18 | 0.78 |
+| (d) Dose: Spearman rho, dog mean \|dF gap\| vs dog share | | 56 | 0.025 | | 0.85 | 1.0 |
+| (e1) Recording order: lower-dF from test 1 minus from test 2 | 2,343 | 18 | +0.021 | −0.129 to +0.162 | 0.77 | 1.0 |
+| (e2) Playback order: lower-dF played second minus first | 6,802 | 56 | +0.076 | +0.015 to +0.137 | 0.003 | **0.022** |
+| (f1) Lower-dF growl chosen, 23 man-and-woman dogs | 2,787 | 23 | 0.454 | 0.389 to 0.517 | 0.16 | 0.78 |
+| (f2) Lower-dF growl chosen, 33 same-sex dogs | 4,015 | 33 | 0.500 | 0.455 to 0.546 | 0.995 | 1.0 |
+
+- **Pitch is a within-dog size cue at dog level.** Listeners chose the lower-pitch growl of the same
+  dog in 0.552 (0.514 to 0.589), Holm p = 0.025. That is smaller than the published answer-level
+  0.585 (Table S7), but it holds with dogs as units. Length (0.533) does not reach that bar.
+- **The cue split points to pitch.** When the lower-dF growl had the higher pitch, listeners chose it
+  in 0.405 (0.345 to 0.467), Holm p = 0.022. When both cues pointed to the same growl, they chose it in
+  0.530 (0.480 to 0.579), which is not below 0.5. So the planned reading is: the answer-level dF
+  reversal is not shown once pitch agrees with dF. It fits listeners following pitch in pairs where
+  pitch and dF disagree.
+- **No dose relation.** Dogs with larger dF gaps did not lean further either way (rho 0.025, p =
+  0.85). By thirds of dogs (mean gaps 21, 88 and 341 Hz), the shares were 0.459, 0.490 and 0.496.
+  A dF-driven reversal would be expected to grow with the gap; it does not.
+- **Recording order** does not explain the result (e1: +0.021, 18 dogs; strata 0.488 when the
+  lower-dF growl came from test 1, 27 dogs; 0.466 from test 2, 47 dogs).
+- **Playback order matters.** The lower-dF growl was chosen 0.076 more often when played second
+  (0.520 against 0.444). This fits #99's preference for the second-played growl. It is balanced
+  (3,410 first, 3,392 second), so it adds noise but does not bias P.
+- **Man-and-woman dogs** lean lower (0.454) than same-sex dogs (0.500). Neither interval excludes
+  0.5. The paper links larger dF gaps in mixed pairs to the man-directed growl (Fig. 7); this test
+  does not separate that from the dog spread.
+
+### Self-check (second route, same data)
+
+[`s180_formant_choice_check.py`](../../experiments/s180_formant_choice_check.py) takes the outcomes
+from the authors' `f_pref`, `p_pref` and `correct` columns instead of the side mapping, groups with
+pandas, resamples listener and dog indices in a separate bootstrap loop, and uses seed 20261224. It
+gives P = 0.4813, per-dog SD 0.1341, 23 dogs above and 31 below 0.5, answer share 0.4825, sign-flip
+p = 0.302, heavier-dog 0.5974, between-dog lower-dF 0.5744, and the same values for (a), (c1), (c2),
+(f1) and (f2). Its intervals differ from the planned ones by at most 0.0017, as expected from another
+seed and resampler. This is a replay on the same data by the same agent, not an independent check
+and not a replication.
+
+### Exploratory (decided after scoring)
+
+- **Pitch-balanced dF share.** After seeing (c1) and (c2), I averaged each dog's lower-dF share over
+  the two pitch cells, on the 32 dogs with answers in both. Result 0.468, sign-flip p = 0.18. Within
+  those dogs, the lower-dF growl was chosen 0.140 more often when it also had the lower pitch. So a
+  small reversal beyond pitch is neither shown nor excluded. This was chosen after seeing the data
+  and does not change the verdict. It is in the self-check JSON.
+
+## Conclusion
+
+In the released S180 answers, listeners chose the lower-dF growl of the same dog as the "larger dog"
+in 0.483 of answers, close to the paper's 0.470 reversal. With the 56 dogs as units the share is
+0.481, and the 95% interval (0.442 to 0.519) includes 0.5. So neither the size-cue direction nor the
+paper's reversal is shown to hold beyond these dogs' growl pairs. Within the same dog, the lower-pitch
+growl was chosen as larger at dog level (0.552, Holm p = 0.025), and the lower-dF growl was chosen
+less only when it had the higher pitch. For the paper's "deception" reading this means: the third
+link, that within-dog dF changes move listeners' size judgements, is not shown in either direction
+with dogs as units. Nothing here is about a dog's real size, intent or meaning; the outcome is a
+human size judgement.
+
+**Evidence strength:** moderate for the counting point. Dog-level uncertainty is 3.2 times the
+listener-level one, both positive controls passed, and a second route gives the same numbers. Weak
+about the effect itself: inconclusive. Moderate for the pitch secondary as a description of these
+listeners and dogs (Holm-corrected, planned); it is not a replication.
+
+## Limits
+
+- One study and one released subset: 6,802 of 7,442 published test answers. The missing listeners
+  are not identified.
+- Natural growls: pitch, length and dF co-vary within dog. The cue split (c1, c2) is a
+  stratification, not a manipulation. Only resynthesized growls with pitch fixed can separate them.
+- The 56 dogs are not a random sample of dogs. The 16 strangers of 2016 were not used as a unit.
+- The sign-flip test assumes each dog's share is symmetric around 0.5 under the null. The bootstrap
+  does not need that and agrees.
+- The outcome is the final click (`chosen_side`); `first_chosen_side` was not used.
+- The dose test changed from within-dog tertiles to a between-dog rank correlation before scoring,
+  because only 2 dogs had answers in both extreme tertiles. Between dogs, the gap is confounded with
+  whatever else makes a dog's two tests differ.
+- The pitch-balanced share is post hoc.
+
+## One next discriminating test
+
+Score listener choices on growls of the same dog in which only formant spacing differs and pitch and
+length are fixed (resynthesized pairs), with dogs as units and
+the same estimator. If listeners then pick the lower-dF version above 0.5 at dog level, the S180
+answer-level reversal is a pitch confound of natural growls. If they do not, within-dog dF is not a
+size cue for these listeners. Missing input: a released, licensed table of such listener answers with
+dog codes. No such table is in the source ledger. Collecting one would be new human listening, not an
+animal intervention, and is outside this loop.
+
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: T-99 (listener size choice of
   growls, [PR #99](https://github.com/lazarevtill/pets2human/pull/99)). Method parent T-66
   ([PR #66](https://github.com/lazarevtill/pets2human/pull/66)). Same growls as
   [#97](https://github.com/lazarevtill/pets2human/pull/97) and
-  [#52](https://github.com/lazarevtill/pets2human/pull/52). Plan commit: this commit. PR: to follow.
+  [#52](https://github.com/lazarevtill/pets2human/pull/52). Plan commit `2bd1030`, harness `dced49d`.
+  [PR #101](https://github.com/lazarevtill/pets2human/pull/101).
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill as owner,
-  steward, analyst and first self-checker, in sequence. An independent checker agent replays later.
+  steward, analyst and first self-checker, in sequence. The roles overlap: one agent did all four. An
+  independent checker agent replays later.
+- Output from each role and unresolved responsibility: steward, source terms, design facts and the
+  `acoust` and side-mapping audits above; analyst, the planned run and its JSON; self-checker, the
+  second route and its JSON. Open: the independent replay, and the missing 640 test answers (only the
+  authors can supply them).
+- Independent replay or self-check; separate fresh-data replication if any: self-check by a second
+  route on the same data, identical numbers. Independent replay pending. No fresh-data replication.
+- Links: [LOG.md](../../LOG.md) row for PR #101, [SOURCES.md](../../SOURCES.md#use-log) use-log row
+  for PR #101, [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md) row for PR #101: no discovery
+  changed.
 - Independence: #97 measured dF within dog but read no listener answers. #99 tested a situation
   label (stranger sex, and stranger size) on 23 or 33 dogs and the heavier-dog control. It did not
   score choices against any acoustic cue. #52 predicts weight from dF without listeners. The paper's
