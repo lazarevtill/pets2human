@@ -1,8 +1,8 @@
 # Run: do S40's cats keep a recognizable meow from one recording to another, and does a clip split overstate it?
 
-- Status: **not scored yet** ([amendment 1](#amendment-1-before-any-score),
-  [resumption note 2](#resumption-note-2-before-any-score)). The plan was frozen as proposed at `e2910dc`; nothing
-  is fitted or scored. The licence basis was settled on 2026-12-23 by a scoped source decision.
+- Status: **supported within scope** ([results](#results)): matching accuracy 0.921 (0.809 to 1.000) across
+  recordings. This covers cat plus home, recording setup and the authors' filtering, not voice alone. Plan frozen
+  at `e2910dc`, scored once from `c934702` on 2026-12-23. Not yet checked independently.
 - Species and scope: domestic cats; the 14 cats whose meows are measured in the published supplement of
   Russo, Schild and Knörnschild 2025 (S40). Published per-call measurements only; no audio exists here.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5) acts as
@@ -324,6 +324,82 @@ Added on 2026-12-23, before any experiment code, fit or score. The plan, amendme
   - S2b takes its leave-one-clip-out comparator from the same predictions as S2, limited to its 10 cats.
   - Pinned packages are in [`c01_requirements.txt`](../../experiments/c01_requirements.txt).
 
+## Results
+
+Scored once on 2026-12-23 from commit `c934702` with the frozen command, on Python 3.13.13 and the package versions
+in the plan. It used 28 s of processor time. Output: [aggregate JSON](2026-12-22-t9-s40-identity-dates.json).
+
+| Test | Cats | Units | Result | 95% interval | p |
+| --- | --- | --- | --- | --- | --- |
+| Parsing check: 14-way naming, one clip left out | 14 | 276 calls | 66.3% (published 63.2%; allowed 58.2% to 68.2%) | | |
+| **Primary: matching across recordings** | 13 | 49 blocks, 78 pairs, 279 matches | **0.921** | 0.809 to 1.000 | 0.00005 |
+| S1: matching across day tokens | 10 | 27 blocks, 45 pairs, 68 matches | 0.970 | 0.879 to 1.000 | 0.00005 |
+
+Chance is 0.5, and the shuffled orders average 0.499 in both tests. The p-value is the smallest that 20,000 orders
+can give. Leaving out any one cat gives 0.898 to 0.945 in the primary test and 0.958 to 1.000 in S1.
+
+| Naming one of 14 cats (balanced accuracy) | Cats scored | One clip out | Whole session out | Gap (95% interval) |
+| --- | --- | --- | --- | --- |
+| S2: session = recording | 13 | 58.8% | 33.2% | 25.6 points (15.1 to 36.5) |
+| S2b: session = day token | 10 | 62.0% | 30.3% | 31.7 points (19.1 to 44.9) |
+
+**Verdict under the frozen rules**
+
+- **Identity: supported within scope.** p is at most 0.01 and the interval lies above 0.5.
+- **S1 also passes**, so the wording limit to "across recordings" alone is not triggered. The paper does not
+  confirm that the tokens are dates, so "across days" depends on that reading.
+- **Inflation: supported.** The S2 interval lies above 0. Two limits apply. First, the interval does not refit the
+  classifier and may be too narrow; widening it by the 1.6 times seen in
+  [PR #47](https://github.com/lazarevtill/pets2human/pull/47) would still leave it above 0. Second, leaving out a
+  whole recording also leaves fewer calls of that cat to learn from. The gap mixes that loss with the
+  shared-recording advantage.
+
+**What this shows.** In these 13 cats, the published meow measurements carry a pattern that differs by cat and
+returns in another recording. The pattern belongs to *the cat plus its home, recording setup and the authors'
+per-call filtering*. It is not shown to be the voice alone, because the table has no background control.
+
+**Evidence strength:** moderate for that combined pattern, on one published table. It is weak for voice alone.
+
+### Exploratory: does the filter setting alone match cats?
+
+This check was chosen before scoring as a rival to examine, but its method and code were written after the frozen
+scores were seen. It changes no verdict.
+[Code](../../experiments/cat_identity_s40_explore.py) at `868796e`,
+[aggregate JSON](2026-12-22-t9-s40-identity-dates-explore.json).
+
+The field after `_BP_` was used as a plain label (34 values). Each block became the share of its calls with each
+label. The same matching rule and shuffles were applied without any measurement.
+
+| Filter label alone | Matching accuracy | 95% interval | p |
+| --- | --- | --- | --- |
+| Across recordings (279 matches) | 0.604 | 0.388 to 0.820 | 0.044 |
+| Across day tokens (68 matches) | 0.467 | 0.036 to 0.897 | 0.61 |
+
+- The label alone matches cats far less well than the measurements do. Its intervals are wide and include 0.5.
+- On the 124 recording matches where the label was tied or pointed the wrong way, the measurements scored 0.907.
+  On the 155 where it pointed the right way, they scored 0.952.
+- So the choice of label does not explain most of the result. This does not clear the filtering. Two labels that
+  differ in writing may be nearly the same setting, and the check cannot see that. The effect of a filter on the
+  measurements was not tested.
+
+### Remaining confounds
+
+- **Home, room, distance and recording setup.** This is the strongest rival left. It predicts the same primary, S1
+  and S2 results as a stable voice.
+- Sex, age, size, breed and situation are not controlled.
+- The authors chose which calls to cut, filter and measure.
+
+### Deviations
+
+- No frozen rule was changed. Scoring happened on 2026-12-23, a day after the date in the command's file name.
+- The exploratory check above was added after scoring.
+
+### One next discriminating test
+
+Use recordings with audio, verified dates and at least two cats in the same home. Match cats across dates twice:
+from the meows, and from call-free stretches of the same recordings. A voice pattern predicts matching from the
+meows but not from the call-free stretches. A home or setup pattern predicts both or neither within one home.
+
 ## Handoffs and track record
 
 - Track ID: T-9 (independent sample). Parent: [PR #9](https://github.com/lazarevtill/pets2human/pull/9). Plan
@@ -358,5 +434,9 @@ Added on 2026-12-23, before any experiment code, fit or score. The plan, amendme
   from T-18 could be read as a settled basis for fitting; the PR ticked the synthetic-validation box although
   there is none; and this line said pending. All three were fixed in the next commit without changing the plan.
   It did not check whether the publisher holds an unpublished statement on supplement licensing.
+- Scoring, 2026-12-23: Claude Code (Opus 5.6), acting for @lazarevtill as data steward and analyst in one. It recorded
+  the source decision, wrote the code and tests, profiled the inputs without scoring (no missing, duplicate or
+  constant values; 4 to 53 calls per cat), and ran the frozen command once. It then wrote the exploratory check.
+- Open: an independent check of the scored commit. The comparison with a plain loop in the tests is a self-check.
 - Ledgers: [LOG](../../LOG.md), [source use](../../SOURCES.md#use-log) and
-  [discovery review](../../DISCOVERY_REVIEWS.md), each with a PR #33 row marked blocked.
+  [discovery review](../../DISCOVERY_REVIEWS.md), each with a PR #33 row.

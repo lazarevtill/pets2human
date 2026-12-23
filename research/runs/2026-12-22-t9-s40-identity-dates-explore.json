@@ -1,0 +1,71 @@
+{
+ "exploratory": true,
+ "recording": {
+  "labels": 34,
+  "matches": 279,
+  "estimate": 0.60406,
+  "ci95": [
+   0.38777,
+   0.82035
+  ],
+  "p": 0.0441,
+  "range_dropping_one_cat": [
+   0.56237,
+   0.67601
+  ],
+  "measurements_where_label_is_right": {
+   "matches": 155,
+   "pairs": 58,
+   "accuracy": 0.95201
+  },
+  "measurements_where_label_is_tied": {
+   "matches": 48,
+   "pairs": 25,
+   "accuracy": 0.92
+  },
+  "measurements_where_label_is_wrong": {
+   "matches": 76,
+   "pairs": 40,
+   "accuracy": 0.85417
+  },
+  "measurements_where_label_is_tied_or_wrong": {
+   "matches": 124,
+   "pairs": 52,
+   "accuracy": 0.90705
+  }
+ },
+ "token": {
+  "labels": 34,
+  "matches": 68,
+  "estimate": 0.46667,
+  "ci95": [
+   0.03638,
+   0.89696
+  ],
+  "p": 0.61265,
+  "range_dropping_one_cat": [
+   0.36111,
+   0.58333
+  ],
+  "measurements_where_label_is_right": {
+   "matches": 39,
+   "pairs": 22,
+   "accuracy": 0.98485
+  },
+  "measurements_where_label_is_tied": {
+   "matches": 2,
+   "pairs": 2,
+   "accuracy": 1.0
+  },
+  "measurements_where_label_is_wrong": {
+   "matches": 27,
+   "pairs": 24,
+   "accuracy": 0.95833
+  },
+  "measurements_where_label_is_tied_or_wrong": {
+   "matches": 29,
+   "pairs": 26,
+   "accuracy": 0.96154
+  }
+ }
+}
