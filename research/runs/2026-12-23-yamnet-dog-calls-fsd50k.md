@@ -1,7 +1,7 @@
 # Run: does an off-the-shelf sound tagger find and name dog barks and growls on recorders it was not trained on?
 
 - Status: **supported within scope** under the frozen rule: balanced accuracy 0.911 (0.833 to 0.974) for bark against growl, from 180 uploaders of barks
-  and 26 of growls. Independent check pending. The plan below is as frozen in `230fab8`; [results](#results-2026-12-23)
+  and 26 of growls. An [independent check](#independent-check) reached the same verdict; its other resamplers gave 0.892 to 0.911. The plan below is as frozen in `230fab8`; [results](#results-2026-12-23)
 - Species and scope: dogs; sound clips that people uploaded to Freesound. Names of sounds only, nothing about why a dog calls
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.6) wrote this plan.
   A second Claude agent will be data steward and analyst, a third the checker
@@ -155,7 +155,11 @@ Scored once, on commit `8298df8`. All 1,471 clips decoded. Numbers: [aggregate J
 Brackets are 95% intervals from resampling uploaders.
 
 **Supported within scope.** With each uploader counted once, YAMNet named on average 98% of an uploader's bark clips and 84% of an uploader's growl clips
-correctly. Balanced accuracy is **0.911 (0.833 to 0.974)**. The bar was 0.75. The forecast was wrong: it expected about 0.8 and "inconclusive".
+correctly. Balanced accuracy is **0.911 (0.833 to 0.974)**. The bar was 0.75. The forecast was too low: it expected about 0.8 and said the verdict could be
+"inconclusive".
+
+**It depends a little on how the sound is resampled.** The independent check used other ways to reach 16 kHz and got 0.892 to 0.911, always with the same verdict. One growl
+clip, the only one of its uploader, is a tie under one resampler and a narrow win under `afconvert`. In the check's own run the lower end was 0.811.
 
 The growl side is thin. It rests on 26 uploaders, 23 of them with one clip, and its own interval is wide: 0.842 (0.688 to 0.962).
 
@@ -177,7 +181,7 @@ YAMNet's growl score minus its bark score reaches 0.950 (0.867 to 0.996). The di
 brightness alone does not do what YAMNet does.
 
 **It does not call everything "bark".** On average 16% of an uploader's growls were named bark and 2% of an uploader's barks were named growl. Three bark clips had equal scores and were named
-"bark" by the tie rule, one of them with both scores at zero. No growl clip was tied.
+"bark" by the tie rule, one of them with both scores at zero. With `afconvert`, no growl clip was tied.
 
 ### Finding a call (control 2)
 
@@ -238,15 +242,34 @@ Howl was the top dog-call class in 24 of 27 clips with "howl" in the title (17 u
 part, which was labelled exhaustively, the rates at 0.05 are 0.8 (0.4 to 1.3) per minute on voices, 1.1 (0.4 to 2.0) on other animals, 2.8 (1.8 to 3.9) on cats and
 0.9 (0.2 to 1.8) on the rest. The first three are lower than in all clips, but the intervals overlap.
 
+## Independent check
+
+A separate Claude agent wrote its own selection, resampling (SciPy), windows and statistics from the plan and Amendment 1. It saved its numbers before it opened this record.
+
+| | Check, blind | This run |
+| --- | ---: | ---: |
+| Balanced accuracy | 0.892 (0.811 to 0.965) | 0.911 (0.833 to 0.974) |
+| Barks right / growls right | 0.981 / 0.804 | 0.981 / 0.842 |
+| Area under the curve, tagger / brightness | 0.946 / 0.612 | 0.950 / 0.623 |
+| Under 2 s | 0.786 | 0.886 |
+| Evaluation part | 0.851 | 0.851 |
+
+The gap comes from the resampler alone: its code gives 0.9114 on this run's saved scores. All clip draws and counts match. All 1,471 clips match the checksums of the official archive.
+Leaving out any one growl uploader gives 0.908 to 0.928. Counting only the class Bark against Growling gives 0.944.
+
+**If the maintainer does not accept a licence group:** without the Sampling+ clips the result is 0.908 (0.832 to 0.973). Without Sampling+ and NC clips it is 0.960 (0.901 to 0.994), with
+20 growl uploaders, the plan's minimum. The verdict is the same.
+
 ## Limits
 
-- **Easy cases.** Clips with both a bark and a growl (29) were left out by the plan. A sound that changes from one to the other was not tested.
+- **Easy cases.** Clips labelled with both a bark and a growl (29) were left out by the plan. A sound that changes from one to the other was not tested on purpose.
+  44 of the 288 bark clips mention a growl in the title or tags, so some may still hold both.
 - **Shared recordings.** Freesound clips are used in YouTube videos, and YAMNet was trained on YouTube sound. Overlap cannot be checked and would help YAMNet.
   This is the strongest rival explanation left.
 - **What a growl clip is.** Titles and sound were not checked. Acted, edited and play growls may be among the 43 clips.
 - **Whole clips.** The score is the highest window of a clip. It does not say when a call starts, or how many there are.
-- **Clean recordings.** People upload sound effects. A home microphone across the room will miss more calls and may name them worse.
-- **Uploaders, not dogs.** Nothing here is about single dogs, breeds or the reason for a call. "Growl" is the name of a sound, not of a mood.
+- **Clean recordings.** People upload sound effects. A home microphone across the room will probably miss more calls and may name them worse.
+- **Uploaders, not dogs.** Two pairs of bark clips from different uploaders share sound; counting each pair as one uploader changes nothing. Nothing here is about single dogs, breeds or the reason for a call. "Growl" is the name of a sound, not of a mood.
 - **Few growlers.** 26 growl uploaders, 23 with one clip. A handful of clips decides the growl side.
 
 ## Deviations
@@ -262,7 +285,9 @@ the scores, counted per dog. If the interval falls below 0.75 there, clean clips
 ## Credits and reproduction
 
 FSD50K: Eduardo Fonseca, Xavier Favory, Jordi Pons, Frederic Font and Xavier Serra, [dataset](https://doi.org/10.5281/zenodo.4060432), CC BY 4.0, and the Freesound uploaders, each under
-their own licence. They are not named here, because that would identify the clips. YAMNet: Google, Apache 2.0. No endorsement is implied. Changes: sound resampled to
+their own licence. They are not named here, because that would identify the clips. A private list holds creator, title, licence and page of every clip.
+CC BY-NC 3.0 and CC Sampling+ 1.0 clips were copied and analysed locally for a non-commercial purpose. Sampling+ 1.0 allows non-commercial
+copying. No clip or adaptation is distributed. YAMNet: Google, Apache 2.0. No endorsement is implied. Changes: sound resampled to
 16 kHz and reduced to class scores, then to totals.
 
 ```
@@ -280,5 +305,5 @@ Python with the packages in [`yamnet_cat_labels_requirements.txt`](../../experim
 - Plan: Claude Code (Opus 5.6). Data steward and analyst: a second Claude agent (Opus 5.6), which wrote the harness, Amendment 1 and this section.
 - Self-check by the analyst: a second script in plain Python, reading the labels again, gives the same primary (0.9114) and the same shares found at 0.05. It uses
   the same saved scores, so it does not check the sound or YAMNet.
-- Independent check: pending. The sound stays on the analyst's machine until then and is deleted afterwards.
+- Independent check: a third Claude agent, see [below](#independent-check). The sound was deleted after it.
 - Maintainer: @lazarevtill

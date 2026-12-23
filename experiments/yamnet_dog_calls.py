@@ -1,4 +1,4 @@
-"""Does YAMNet find and name dog barks and growls on FSD50K's independent recorders? (T-112)
+"""Does YAMNet find and name dog barks and growls on Freesound clips (FSD50K)? (T-112)
 
     python -m experiments.yamnet_dog_calls fetch FSD_DIR PRIVATE_DIR OUT_JSON
     python -m experiments.yamnet_dog_calls listen YAMNET_DIR PRIVATE_DIR
