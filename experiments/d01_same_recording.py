@@ -141,7 +141,7 @@ def powers(collar, *room):
     files, state, out, peaks = [sf.SoundFile(p) for p in (collar, *room)], [None] * (1 + len(room)), [], []
     if {f.samplerate for f in files} != {RATE}:
         raise ValueError("Unexpected sampling rate")
-    start = offset(collar, room[0])  # 0 for every dog but one
+    start = 0 if files[0].frames == files[1].frames else offset(collar, room[0])  # equal lengths for every dog but one
     files[0].seek(max(0, start))
     for f in files[1:]:
         f.seek(max(0, -start))

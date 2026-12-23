@@ -1,5 +1,10 @@
 # Run: is a dog's panting easier to find from its collar microphone, on the 14 dogs not scored before?
 
+> **Correction, 2026-12-23 ([PR #111](https://github.com/lazarevtill/pets2human/pull/111)): this run did not test a collar microphone.** The release names the
+> `M1` files as the collar recordings. The [audit](2026-12-23-d01-same-recording-audit.md) found that they hold the recorder's mix of the two room
+> microphones and no sound of their own. The numbers below are correct as calculations, but "collar" must be read as "mix of the room
+> microphones". They say nothing about whether a collar microphone would help. The verdict "contradicted" does not apply to that question.
+
 **Short answer: not with this energy rule.** On 14 dogs whose collar audio had not been scored, moving D01's rule
 from the room microphone to the collar changed the chance-corrected pant-time score by +0.025 (95% interval −0.019
 to +0.073), below the planned 0.10. The interval of the ten reserved dogs alone does reach past 0.10, so the

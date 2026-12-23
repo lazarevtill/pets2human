@@ -1,5 +1,9 @@
 # Run: does the dog's collar microphone recover pant time and single breaths better than the room microphone?
 
+> **Correction, 2026-12-23 ([PR #111](https://github.com/lazarevtill/pets2human/pull/111)): this run did not test a collar microphone.** The release names the
+> `M1` files as the collar recordings. The [audit](2026-12-23-d01-same-recording-audit.md) found that they hold the recorder's mix of the two room
+> microphones and no sound of their own. Wherever this record says "collar", read "mix of the room microphones".
+
 **Short answer: not answered.** The frozen rule for locating each session in the collar recording accepted only
 8 of 24 sessions, so 3 of 13 dogs could be scored and the plan's minimum of 6 was not met. On those 3 dogs the
 collar minus room difference on the chance-corrected pant-time score was small (+0.013, collar higher for 2 of 3
