@@ -1,6 +1,10 @@
 # Run: T-50 · does new code, written from #50's frozen plan alone, reproduce the puppy whine identity match?
 
-- Status: **proposed** (this commit freezes the plan; nothing has been scored)
+- Status: **reproduced** under the frozen agreement rule. #50's own rule gives **supported within scope**.
+  Scored once on 2026-12-23: 139 rows, 35 puppies, 2,346 comparisons, pairwise 0.9676 (0.9416 to
+  0.9865), p = 0.001; #50 published 0.9676 (0.9417 to 0.9871). Plan frozen in `e268105`; code
+  committed in `c207a96` before scoring; output committed in `9928f73` before #50's code or JSON
+  were opened. Results start at [Results](#results-2026-12-23-scored-once)
 - Species and scope: dogs; the S68 table of 35 eight-week-old Beagle puppies, one row per puppy per
   day on four consecutive days. An independent reimplementation of
   [PR #50](https://github.com/lazarevtill/pets2human/pull/50) on the same data, not new data.
@@ -11,6 +15,10 @@
   numpy 2.4.6, standard library only otherwise (`zipfile` and `xml.etree` read the XLSX; no
   openpyxl); 2026-12-23;
   `python -I experiments/t50_whine_identity_reimpl.py DATABASE_XLSX OUT.json` (committed after this plan)
+- Outputs: [scored output](2026-12-23-t50-whine-identity-reimpl.json), SHA-256
+  `c8679ee61281b72a605040fbb919bdaa7ee0900f340a4e9d2cb363473d24bdc4`;
+  [exploratory comparison](2026-12-23-t50-whine-identity-reimpl-compare.json), SHA-256
+  `0d5a3b42a12f1b525ab81838a3beae51d79907332e2319797e9d2df741c3473e`. Aggregates only
 - Dataset source, pinned version and permitted use: Philippe, Massenet and Reby, Zenodo
   [10.5281/zenodo.19050512](https://doi.org/10.5281/zenodo.19050512), `database.xlsx`, 92,070 bytes,
   SHA-256 `2efd361b49f942568cc4bc3acd7904f3865ebc45cd17a03b098e8e52fe011d5f`, MD5
@@ -217,13 +225,170 @@ inputs. All of this is labelled exploratory.
 Under a minute on two threads. One scoring run. If the code fails, it is fixed and rerun without
 any change to this plan, and the fix is recorded.
 
+## Results (2026-12-23, scored once)
+
+One run of `c207a96` on the S68 table took 3 seconds. Its output was committed in `9928f73`. The #50
+columns below were filled in only after that commit. Nothing in the plan above changed, except the
+status line and a new outputs line at the top, and the handoffs section, which moved to the end.
+
+**Eligibility.** 140 rows, 139 eligible, 35 puppies, 7 litters of 7, 7, 7, 6, 6, 1 and 1. The
+dropped row has `nbr_wh` = 0. It is on day 1, so one puppy has 3 eligible days and 34 have 4.
+Eligible rows per day × condition (BOTH, CONTROL, HARNESS, PHEROMONE): day 1 4, 11, 11, 8; day 2
+8, 9, 10, 8; day 3 10, 5, 9, 11; day 4 12, 10, 5, 8. Comparisons: 561 on day 1 and 595 on each
+other day, **2,346** in all. No pair was tied.
+
+| Test | This run | 95% interval | p | #50 | #50 interval |
+| --- | --- | --- | --- | --- | --- |
+| **Primary: acoustic, all pairs** | **0.9676** | **0.9416 to 0.9865** | **0.001** | **0.9676** | **0.9417 to 0.9871** |
+| S1 top-1 (64 of 139; chance 0.029) | 0.4604 | not planned | 0.001 | 0.4604 | |
+| S2 within litter (367 comparisons) | 0.9373 | 0.8666 to 0.9845 | 0.001 (litter-day shuffle) | 0.9373 | 0.861 to 0.9845 |
+| S3 between litters (1,979 comparisons) | 0.9732 | 0.9483 to 0.9902 | 0.001 | 0.9732 | 0.9493 to 0.9914 |
+| C1 behaviour only | 0.7737 | 0.6960 to 0.8442 | 0.001 | 0.7737 | 0.6916 to 0.8456 |
+| C1 acoustic minus behaviour | +0.1939 | +0.1233 to +0.2689 | | +0.1939 | +0.1213 to +0.2709 |
+| C2 acoustic after behaviour | 0.9348 | 0.8958 to 0.9650 | 0.001 | 0.9348 | 0.8971 to 0.9671 |
+| R1 with intensity | 0.9727 | 0.9467 to 0.9892 | 0.001 | 0.9727 | 0.9474 to 0.9898 |
+| R2 additive removal | 0.9842 | 0.9693 to 0.9952 | 0.001 | 0.9842 | 0.9697 to 0.9956 |
+
+- Per held-out day: 0.9376, 0.9798, 0.9815 and 0.9697, the same as #50.
+- p = 0.001 is the floor for 1,000 draws. The primary null had mean 0.499 and maximum 0.637.
+- Per numbered litter, within-litter accuracy was 0.85, 0.95, 0.96, 0.97 and 0.98 (sorted), the
+  same values #50 reports in its exploratory E3.
+
+**Verdict under the agreement rule: reproduced.** The counts are equal (139, 35, 2,346). The
+primary accuracy differs by 0.0000, below the 0.005 limit. #50's rule gives the same verdict,
+supported within scope. Every secondary also reproduced: each point estimate equals #50's to four
+decimals; interval bounds differ by at most 0.0056 (the S2 lower bound); every p that both runs
+report is 0.001. The wording limits come out the same: within-litter pairs pass, so the claim is an individual
+profile, and C2 passes, so a linear arousal-level link does not explain it. The forecast was right.
+
+### Edge readings (named before scoring)
+
+| ID | Alternative | Primary statistic | Change |
+| --- | --- | --- | --- |
+| V1 | one pooled SD | 0.8734 | −0.0942 |
+| V2 | SD with ddof 1 | 0.9676 | 0 |
+| V3 | no clip | 0.9650 | −0.0026 |
+| V4 | clip, then rescale | 0.9638 | −0.0038 |
+| V5 | ties within 1e-9 | 0.9676 (0 ties) | 0 |
+| V6 | drop 2-row centroids | 0.9661 (2,244 comparisons) | −0.0015 |
+| V7 | mean of fold accuracies | 0.9672 | −0.0004 |
+| V8 | pair-weighted bootstrap | interval 0.9423 to 0.9866 | bounds within 0.001 |
+| V9 | top-1 among all 35 centroids | 64 of 139 (chance 0.0286) | 0 |
+| V10 | cell means over all rows with a value | 0.9685 | +0.0009 |
+
+Only V1 moves the score by more than 0.004. #50's plan says "for each feature", which is the
+primary reading here. So the one choice that matters is one the plan text settles.
+
+## Comparison with #50 and #82 (exploratory, after the output commit)
+
+Everything in this section was decided and run after `9928f73`. It cannot change the verdict.
+
+**Read after the output commit:** #50's code, check script, exploratory script, requirements, test,
+both JSON files and its Results and later sections; #82's code and JSON (branch head `c3c2dd3`).
+
+**Code choices.** #50's code makes the same choice as this run's primary reading on all ten edge
+readings. Small differences that change no number here:
+
+- Eligibility. #50 tests `is not None` and a truthy `nbr_wh`. This run requires a finite number and
+  `nbr_wh` > 0. Both keep the same 139 rows.
+- Litter order. #50 breaks ties between litters of equal size by their sorted puppy codes; this run
+  uses the mother name. Only litter labels change, no statistic.
+- Draws. #50 runs the day null, the litter null and the bootstrap from one generator in turn. This
+  run uses three seeds. That is why interval bounds differ in the third decimal. #50 also counts null
+  draws within 1e-12 of the observed value; no draw came close.
+- Top-1 ties. #50 takes the first nearest centroid. No tie occurred, so both give 64 of 139.
+
+**Loader check** (`experiments/t50_whine_identity_reimpl_compare.py`, run with #50's pinned
+openpyxl 3.1.5 and numpy 2.4.6 in a private venv). The standard-library reader and openpyxl agree on
+all 2,240 cells compared (140 rows × 16 columns used). Both rules keep the same 139 rows in the same
+order with the same values. #50's normalization functions applied to #50's loaded arrays equal this
+run's arrays: maximum difference 0 for the acoustic, behaviour, intensity and C2 arms, and 5e−15
+for R2.
+
+**Replay of #50's own code.** `python -m experiments.puppy_whine_identity` with #50's pinned packages
+gave a byte-identical JSON (SHA-256 `effa6d2a…`, as #50 records) in 8 seconds.
+
+**#82's inputs.** #82 imports #50's `load` and `by_cell`. This loader matches both exactly, so #82's
+139 rows and normalized features are confirmed. Recounted from this loader, #82's comparisons per
+condition pair (595, 595, 561, 595, 561 and 561) and its puppies by day gap for all six condition
+pairs are equal to #82's JSON. This checks #82's inputs only, not its scoring or its question.
+
+**A small correction to #50's data audit.** #50's plan says the row with `nbr_wh` = 0 has "no
+acoustic values". Two of its acoustic cells are filled (`average_dur_wh` and `prop_wh_nlp`), as are
+`nbr_wh` and `dur_wh`. With no whines, these are not measurements. The row is dropped by `nbr_wh` = 0
+either way, so no planned number changes. Only V10 uses those cells (+0.0009).
+
+**V1 in more detail.** With one pooled SD, mean f0 and f0 SD carry 81% and 18% of the pooled
+variance, so the match becomes mostly a pitch match: 0.873 (0.824 to 0.916), p = 0.001, with the
+same null and bootstrap seeds. The verdict would hold. The size of the match depends on scaling each
+feature separately.
+
+**Copies.** A local guard flagged the score as possibly too good, so copies were counted. No two
+eligible rows share all eight acoustic values. Within a puppy across days, one single value repeats
+(NLP share, once). Between puppies, 15 single values repeat, 9 of them jitter values, which are
+stored with about three significant digits. This agrees with #50's E4. A copied row cannot explain
+the match.
+
+## Interpretation and limits
+
+- **What this shows.** #50's numbers follow from its plan text. New code, written from the plan
+  alone, made the same choices and got every planned number to four decimals. #50's committed JSON
+  also replays byte for byte from its own code. The README finding "matching puppies across days"
+  and #82's inputs rest on reproducible arithmetic.
+- **What it does not show.** This is the same table, not new puppies. Anything in the table itself
+  carries over: the authors measured each recording knowing the puppy, microphone placement per
+  puppy is not recorded, and each row averages hundreds of whines. It is not a replication.
+- **Blinding.** The analyst knew the headline numbers, the top-1 count and the within-litter value
+  before writing code. It was blind to #50's code and detailed results only. Agent and analyst
+  family are the same as #50's (Claude Code, Opus 5.5).
+- **Plan text.** #50's plan was specific. Of ten open details named in advance, only the scaling
+  choice changes the score by more than 0.004, and the text states it.
+- **Meaning.** A match says which recording belongs to which puppy. It says nothing about what a
+  whine means. It is not a translation.
+
+**Evidence strength:** strong for the narrow claim of computational reproducibility from the plan
+text: equal counts, every planned point estimate equal to four decimals, intervals within 0.006,
+ten edge readings named before scoring, and a cell-level loader check. It adds no biological
+evidence beyond #50: same data, an analyst who knew the headline, and the same agent family.
+
+## One next discriminating test
+
+Does the profile last across weeks of age, on other puppies? S22 (Massenet and coauthors) covers
+Beagle puppies at several ages. A match near 0.5 across weeks, against a high match within an age,
+would make this a short-term state, not a lasting voice. Missing input: a licence for S22's tables
+(OSF `qfdup` states none; a maintainer decision or the authors' licence is needed). Until then,
+T-50 has no new-data test in this loop.
+
+## Reproduction
+
+```sh
+# database.xlsx from https://doi.org/10.5281/zenodo.19050512 (SHA-256 2efd361b…), kept outside Git
+python -I experiments/t50_whine_identity_reimpl.py DATABASE_XLSX research/runs/2026-12-23-t50-whine-identity-reimpl.json
+# Python 3.13.13, numpy 2.4.6; about 3 s; byte-identical on rerun (SHA-256 c8679ee6…)
+
+# exploratory comparison, with #50's pinned packages
+uv venv --python 3.13 venv && uv pip install --python venv/bin/python -r experiments/puppy_whine_identity_requirements.txt
+venv/bin/python -I experiments/t50_whine_identity_reimpl_compare.py DATABASE_XLSX research/runs/2026-12-23-t50-whine-identity-reimpl-compare.json
+venv/bin/python -m experiments.puppy_whine_identity DATABASE_XLSX   # #50's replay, SHA-256 effa6d2a…
+
+python -m unittest tests.test_t50_whine_identity_reimpl
+```
+
+The reader refuses any file whose SHA-256 differs from the frozen one.
+
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: T-50; parent
-  [PR #50](https://github.com/lazarevtill/pets2human/pull/50) (plan commit `19b16fb`); this commit;
-  draft PR to follow
-- Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill fills
-  owner, steward, analyst and first self-check. An independent checker agent replays afterwards
-- Output from each role and unresolved responsibility: plan only
-- Independent replay or self-check: pending
-- Links to contribution log, source-use row and proposed discovery impact: added with the results
+  [PR #50](https://github.com/lazarevtill/pets2human/pull/50) (plan `19b16fb`); plan `e268105`, code
+  `c207a96`, output `9928f73`; [PR #98](https://github.com/lazarevtill/pets2human/pull/98)
+- Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill filled owner,
+  data steward, analyst and first self-check. Role overlap: all four by one agent. An independent
+  checker agent replays the PR afterwards
+- Output from each role and unresolved responsibility: steward, digests, terms and the schema check;
+  analyst, the scored output and the exploratory comparison; self-check, a byte-identical rerun of
+  both outputs. Open: the independent checker's replay; maintainer review
+- Independent replay or self-check: this PR is an independent reimplementation of #50 on the same data
+  (new reader, new code, blind to #50's code). Its own result is self-checked only. No fresh-data
+  replication
+- Links: [LOG.md](../../LOG.md#contributions), [SOURCES.md](../../SOURCES.md#use-log) (S68),
+  [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md); no discovery changed
