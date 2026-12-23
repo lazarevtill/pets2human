@@ -1,0 +1,1082 @@
+{
+ "test": "T-76 wild list",
+ "seed": 20261223,
+ "bootstrap_resamples": 2000,
+ "threshold": 0.1,
+ "note": "'observers' in each summary means uploaders (platform plus uploader name).",
+ "eligibility": {
+  "list_rows": 179,
+  "allowed_licence": 178,
+  "source_not_verified": 129,
+  "fetched_unique": 49,
+  "decode_failures": {},
+  "scored": 49
+ },
+ "primary": {
+  "items": 42,
+  "observers": 30,
+  "kappa": 0.3631,
+  "kappa_ci95": [
+   0.1572,
+   0.5926
+  ],
+  "kappa_undefined_resamples": 0,
+  "accuracy": 0.5476,
+  "accuracy_ci95": [
+   0.3571,
+   0.75
+  ],
+  "coverage": 0.8333,
+  "support": {
+   "Meow": 15,
+   "Purr": 15,
+   "Hiss": 4,
+   "Caterwaul": 8
+  },
+  "recall": {
+   "Meow": 0.6667,
+   "Purr": 0.8667,
+   "Hiss": null,
+   "Caterwaul": 0.0
+  },
+  "correct": {
+   "Meow": 10,
+   "Purr": 13,
+   "Hiss": 0,
+   "Caterwaul": 0
+  },
+  "macro_recall": 0.3833,
+  "confusion": {
+   "Meow": {
+    "Meow": 10,
+    "Purr": 0,
+    "Hiss": 0,
+    "Caterwaul": 1,
+    "none": 4
+   },
+   "Purr": {
+    "Meow": 0,
+    "Purr": 13,
+    "Hiss": 0,
+    "Caterwaul": 0,
+    "none": 2
+   },
+   "Hiss": {
+    "Meow": 1,
+    "Purr": 1,
+    "Hiss": 0,
+    "Caterwaul": 1,
+    "none": 1
+   },
+   "Caterwaul": {
+    "Meow": 8,
+    "Purr": 0,
+    "Hiss": 0,
+    "Caterwaul": 0,
+    "none": 0
+   }
+  },
+  "majority_baseline": {
+   "class": "Meow",
+   "accuracy": 0.3571,
+   "macro_recall": 0.25,
+   "kappa": 0.0
+  }
+ },
+ "verdict": "inconclusive, falsifier met",
+ "class_gates": {
+  "Meow": {
+   "items": 15,
+   "predicted": 19,
+   "recall": 0.6667,
+   "recall_ci95": [
+    0.4,
+    0.9
+   ],
+   "precision": 0.5263,
+   "precision_ci95": [
+    0.2142,
+    0.9231
+   ],
+   "undefined_resamples": {
+    "recall": 0,
+    "precision": 0
+   },
+   "recall_bar": 0.3571,
+   "precision_bar": 0.3571,
+   "usable": false
+  },
+  "Purr": {
+   "items": 15,
+   "predicted": 14,
+   "recall": 0.8667,
+   "recall_ci95": [
+    0.6667,
+    1.0
+   ],
+   "precision": 0.9286,
+   "precision_ci95": [
+    0.8235,
+    1.0
+   ],
+   "undefined_resamples": {
+    "recall": 0,
+    "precision": 0
+   },
+   "recall_bar": 0.3571,
+   "precision_bar": 0.3571,
+   "usable": true
+  },
+  "Hiss": {
+   "items": 4,
+   "predicted": 0,
+   "recall": 0.0,
+   "recall_ci95": [
+    0.0,
+    0.0
+   ],
+   "precision": null,
+   "precision_ci95": null,
+   "undefined_resamples": {
+    "recall": 89,
+    "precision": 2000
+   },
+   "recall_bar": 0.3571,
+   "precision_bar": 0.0952,
+   "usable": false
+  },
+  "Caterwaul": {
+   "items": 8,
+   "predicted": 2,
+   "recall": 0.0,
+   "recall_ci95": [
+    0.0,
+    0.0
+   ],
+   "precision": 0.0,
+   "precision_ci95": [
+    0.0,
+    0.0
+   ],
+   "undefined_resamples": {
+    "recall": 90,
+    "precision": 258
+   },
+   "recall_bar": 0.3571,
+   "precision_bar": 0.1905,
+   "usable": false
+  }
+ },
+ "items_decided_by_a_tie": 0,
+ "windows": 3036,
+ "generic_cat_class_over_threshold": {
+  "items": 35,
+  "share": 0.8333,
+  "share_among_none": 0.0
+ },
+ "robustness": {
+  "threshold_0.05": {
+   "items": 42,
+   "observers": 30,
+   "kappa": 0.3928,
+   "kappa_ci95": [
+    0.1819,
+    0.6367
+   ],
+   "kappa_undefined_resamples": 0,
+   "accuracy": 0.5714,
+   "accuracy_ci95": [
+    0.38,
+    0.775
+   ],
+   "coverage": 0.8571,
+   "support": {
+    "Meow": 15,
+    "Purr": 15,
+    "Hiss": 4,
+    "Caterwaul": 8
+   },
+   "recall": {
+    "Meow": 0.6667,
+    "Purr": 0.9333,
+    "Hiss": null,
+    "Caterwaul": 0.0
+   },
+   "correct": {
+    "Meow": 10,
+    "Purr": 14,
+    "Hiss": 0,
+    "Caterwaul": 0
+   },
+   "macro_recall": 0.4,
+   "confusion": {
+    "Meow": {
+     "Meow": 10,
+     "Purr": 0,
+     "Hiss": 0,
+     "Caterwaul": 1,
+     "none": 4
+    },
+    "Purr": {
+     "Meow": 0,
+     "Purr": 14,
+     "Hiss": 0,
+     "Caterwaul": 0,
+     "none": 1
+    },
+    "Hiss": {
+     "Meow": 0,
+     "Purr": 1,
+     "Hiss": 0,
+     "Caterwaul": 2,
+     "none": 1
+    },
+    "Caterwaul": {
+     "Meow": 8,
+     "Purr": 0,
+     "Hiss": 0,
+     "Caterwaul": 0,
+     "none": 0
+    }
+   },
+   "majority_baseline": {
+    "class": "Meow",
+    "accuracy": 0.3571,
+    "macro_recall": 0.25,
+    "kappa": 0.0
+   }
+  },
+  "threshold_0.2": {
+   "items": 42,
+   "observers": 30,
+   "kappa": 0.3339,
+   "kappa_ci95": [
+    0.1376,
+    0.5605
+   ],
+   "kappa_undefined_resamples": 0,
+   "accuracy": 0.5238,
+   "accuracy_ci95": [
+    0.3409,
+    0.721
+   ],
+   "coverage": 0.8095,
+   "support": {
+    "Meow": 15,
+    "Purr": 15,
+    "Hiss": 4,
+    "Caterwaul": 8
+   },
+   "recall": {
+    "Meow": 0.6,
+    "Purr": 0.8667,
+    "Hiss": null,
+    "Caterwaul": 0.0
+   },
+   "correct": {
+    "Meow": 9,
+    "Purr": 13,
+    "Hiss": 0,
+    "Caterwaul": 0
+   },
+   "macro_recall": 0.3667,
+   "confusion": {
+    "Meow": {
+     "Meow": 9,
+     "Purr": 0,
+     "Hiss": 0,
+     "Caterwaul": 1,
+     "none": 5
+    },
+    "Purr": {
+     "Meow": 0,
+     "Purr": 13,
+     "Hiss": 0,
+     "Caterwaul": 0,
+     "none": 2
+    },
+    "Hiss": {
+     "Meow": 2,
+     "Purr": 1,
+     "Hiss": 0,
+     "Caterwaul": 0,
+     "none": 1
+    },
+    "Caterwaul": {
+     "Meow": 8,
+     "Purr": 0,
+     "Hiss": 0,
+     "Caterwaul": 0,
+     "none": 0
+    }
+   },
+   "majority_baseline": {
+    "class": "Meow",
+    "accuracy": 0.3571,
+    "macro_recall": 0.25,
+    "kappa": 0.0
+   }
+  },
+  "window_vote": {
+   "items": 42,
+   "observers": 30,
+   "kappa": 0.3898,
+   "kappa_ci95": [
+    0.1885,
+    0.621
+   ],
+   "kappa_undefined_resamples": 0,
+   "accuracy": 0.5714,
+   "accuracy_ci95": [
+    0.3778,
+    0.7693
+   ],
+   "coverage": 0.8333,
+   "support": {
+    "Meow": 15,
+    "Purr": 15,
+    "Hiss": 4,
+    "Caterwaul": 8
+   },
+   "recall": {
+    "Meow": 0.7333,
+    "Purr": 0.8667,
+    "Hiss": null,
+    "Caterwaul": 0.0
+   },
+   "correct": {
+    "Meow": 11,
+    "Purr": 13,
+    "Hiss": 0,
+    "Caterwaul": 0
+   },
+   "macro_recall": 0.4,
+   "confusion": {
+    "Meow": {
+     "Meow": 11,
+     "Purr": 0,
+     "Hiss": 0,
+     "Caterwaul": 0,
+     "none": 4
+    },
+    "Purr": {
+     "Meow": 0,
+     "Purr": 13,
+     "Hiss": 0,
+     "Caterwaul": 0,
+     "none": 2
+    },
+    "Hiss": {
+     "Meow": 2,
+     "Purr": 1,
+     "Hiss": 0,
+     "Caterwaul": 0,
+     "none": 1
+    },
+    "Caterwaul": {
+     "Meow": 8,
+     "Purr": 0,
+     "Hiss": 0,
+     "Caterwaul": 0,
+     "none": 0
+    }
+   },
+   "majority_baseline": {
+    "class": "Meow",
+    "accuracy": 0.3571,
+    "macro_recall": 0.25,
+    "kappa": 0.0
+   }
+  },
+  "one_per_uploader": {
+   "items": 30,
+   "observers": 30,
+   "kappa": 0.4669,
+   "kappa_ci95": [
+    0.2727,
+    0.6786
+   ],
+   "kappa_undefined_resamples": 0,
+   "accuracy": 0.6333,
+   "accuracy_ci95": [
+    0.4667,
+    0.8
+   ],
+   "coverage": 0.8,
+   "support": {
+    "Meow": 12,
+    "Purr": 13,
+    "Hiss": 2,
+    "Caterwaul": 3
+   },
+   "recall": {
+    "Meow": 0.6667,
+    "Purr": 0.8462,
+    "Hiss": null,
+    "Caterwaul": null
+   },
+   "correct": {
+    "Meow": 8,
+    "Purr": 11,
+    "Hiss": 0,
+    "Caterwaul": 0
+   },
+   "macro_recall": 0.3782,
+   "confusion": {
+    "Meow": {
+     "Meow": 8,
+     "Purr": 0,
+     "Hiss": 0,
+     "Caterwaul": 1,
+     "none": 3
+    },
+    "Purr": {
+     "Meow": 0,
+     "Purr": 11,
+     "Hiss": 0,
+     "Caterwaul": 0,
+     "none": 2
+    },
+    "Hiss": {
+     "Meow": 0,
+     "Purr": 0,
+     "Hiss": 0,
+     "Caterwaul": 1,
+     "none": 1
+    },
+    "Caterwaul": {
+     "Meow": 3,
+     "Purr": 0,
+     "Hiss": 0,
+     "Caterwaul": 0,
+     "none": 0
+    }
+   },
+   "majority_baseline": {
+    "class": "Purr",
+    "accuracy": 0.4333,
+    "macro_recall": 0.25,
+    "kappa": 0.0
+   }
+  },
+  "largest_uploader_left_out": {
+   "items": 37,
+   "observers": 29,
+   "kappa": 0.4507,
+   "kappa_ci95": [
+    0.2591,
+    0.6304
+   ],
+   "kappa_undefined_resamples": 0,
+   "accuracy": 0.6216,
+   "accuracy_ci95": [
+    0.4474,
+    0.7778
+   ],
+   "coverage": 0.8108,
+   "support": {
+    "Meow": 15,
+    "Purr": 15,
+    "Hiss": 4,
+    "Caterwaul": 3
+   },
+   "recall": {
+    "Meow": 0.6667,
+    "Purr": 0.8667,
+    "Hiss": null,
+    "Caterwaul": null
+   },
+   "correct": {
+    "Meow": 10,
+    "Purr": 13,
+    "Hiss": 0,
+    "Caterwaul": 0
+   },
+   "macro_recall": 0.3833,
+   "confusion": {
+    "Meow": {
+     "Meow": 10,
+     "Purr": 0,
+     "Hiss": 0,
+     "Caterwaul": 1,
+     "none": 4
+    },
+    "Purr": {
+     "Meow": 0,
+     "Purr": 13,
+     "Hiss": 0,
+     "Caterwaul": 0,
+     "none": 2
+    },
+    "Hiss": {
+     "Meow": 1,
+     "Purr": 1,
+     "Hiss": 0,
+     "Caterwaul": 1,
+     "none": 1
+    },
+    "Caterwaul": {
+     "Meow": 3,
+     "Purr": 0,
+     "Hiss": 0,
+     "Caterwaul": 0,
+     "none": 0
+    }
+   },
+   "majority_baseline": {
+    "class": "Meow",
+    "accuracy": 0.4054,
+    "macro_recall": 0.25,
+    "kappa": 0.0
+   },
+   "left_out_items": 5
+  },
+  "covered_items_only": {
+   "items": 35,
+   "observers": 24,
+   "kappa": 0.4866,
+   "kappa_ci95": [
+    0.2513,
+    0.8157
+   ],
+   "kappa_undefined_resamples": 0,
+   "accuracy": 0.6571,
+   "accuracy_ci95": [
+    0.4358,
+    0.8966
+   ],
+   "coverage": 1.0,
+   "support": {
+    "Meow": 11,
+    "Purr": 13,
+    "Hiss": 3,
+    "Caterwaul": 8
+   },
+   "recall": {
+    "Meow": 0.9091,
+    "Purr": 1.0,
+    "Hiss": null,
+    "Caterwaul": 0.0
+   },
+   "correct": {
+    "Meow": 10,
+    "Purr": 13,
+    "Hiss": 0,
+    "Caterwaul": 0
+   },
+   "macro_recall": 0.4773,
+   "confusion": {
+    "Meow": {
+     "Meow": 10,
+     "Purr": 0,
+     "Hiss": 0,
+     "Caterwaul": 1,
+     "none": 0
+    },
+    "Purr": {
+     "Meow": 0,
+     "Purr": 13,
+     "Hiss": 0,
+     "Caterwaul": 0,
+     "none": 0
+    },
+    "Hiss": {
+     "Meow": 1,
+     "Purr": 1,
+     "Hiss": 0,
+     "Caterwaul": 1,
+     "none": 0
+    },
+    "Caterwaul": {
+     "Meow": 8,
+     "Purr": 0,
+     "Hiss": 0,
+     "Caterwaul": 0,
+     "none": 0
+    }
+   },
+   "majority_baseline": {
+    "class": "Purr",
+    "accuracy": 0.3714,
+    "macro_recall": 0.25,
+    "kappa": 0.0
+   }
+  },
+  "clear_only": {
+   "items": 39,
+   "observers": 27,
+   "kappa": 0.413,
+   "kappa_ci95": [
+    0.2121,
+    0.6492
+   ],
+   "kappa_undefined_resamples": 0,
+   "accuracy": 0.5897,
+   "accuracy_ci95": [
+    0.4,
+    0.7941
+   ],
+   "coverage": 0.8718,
+   "support": {
+    "Meow": 13,
+    "Purr": 15,
+    "Hiss": 4,
+    "Caterwaul": 7
+   },
+   "recall": {
+    "Meow": 0.7692,
+    "Purr": 0.8667,
+    "Hiss": null,
+    "Caterwaul": 0.0
+   },
+   "correct": {
+    "Meow": 10,
+    "Purr": 13,
+    "Hiss": 0,
+    "Caterwaul": 0
+   },
+   "macro_recall": 0.409,
+   "confusion": {
+    "Meow": {
+     "Meow": 10,
+     "Purr": 0,
+     "Hiss": 0,
+     "Caterwaul": 1,
+     "none": 2
+    },
+    "Purr": {
+     "Meow": 0,
+     "Purr": 13,
+     "Hiss": 0,
+     "Caterwaul": 0,
+     "none": 2
+    },
+    "Hiss": {
+     "Meow": 1,
+     "Purr": 1,
+     "Hiss": 0,
+     "Caterwaul": 1,
+     "none": 1
+    },
+    "Caterwaul": {
+     "Meow": 7,
+     "Purr": 0,
+     "Hiss": 0,
+     "Caterwaul": 0,
+     "none": 0
+    }
+   },
+   "majority_baseline": {
+    "class": "Purr",
+    "accuracy": 0.3846,
+    "macro_recall": 0.25,
+    "kappa": 0.0
+   }
+  },
+  "first_30_s": {
+   "items": 42,
+   "observers": 30,
+   "kappa": 0.3631,
+   "kappa_ci95": [
+    0.1572,
+    0.5926
+   ],
+   "kappa_undefined_resamples": 0,
+   "accuracy": 0.5476,
+   "accuracy_ci95": [
+    0.3571,
+    0.75
+   ],
+   "coverage": 0.8333,
+   "support": {
+    "Meow": 15,
+    "Purr": 15,
+    "Hiss": 4,
+    "Caterwaul": 8
+   },
+   "recall": {
+    "Meow": 0.6667,
+    "Purr": 0.8667,
+    "Hiss": null,
+    "Caterwaul": 0.0
+   },
+   "correct": {
+    "Meow": 10,
+    "Purr": 13,
+    "Hiss": 0,
+    "Caterwaul": 0
+   },
+   "macro_recall": 0.3833,
+   "confusion": {
+    "Meow": {
+     "Meow": 10,
+     "Purr": 0,
+     "Hiss": 0,
+     "Caterwaul": 1,
+     "none": 4
+    },
+    "Purr": {
+     "Meow": 0,
+     "Purr": 13,
+     "Hiss": 0,
+     "Caterwaul": 0,
+     "none": 2
+    },
+    "Hiss": {
+     "Meow": 1,
+     "Purr": 1,
+     "Hiss": 0,
+     "Caterwaul": 1,
+     "none": 1
+    },
+    "Caterwaul": {
+     "Meow": 8,
+     "Purr": 0,
+     "Hiss": 0,
+     "Caterwaul": 0,
+     "none": 0
+    }
+   },
+   "majority_baseline": {
+    "class": "Meow",
+    "accuracy": 0.3571,
+    "macro_recall": 0.25,
+    "kappa": 0.0
+   }
+  },
+  "platform_freesound": null,
+  "platform_commons": {
+   "items": 42,
+   "observers": 30,
+   "kappa": 0.3631,
+   "kappa_ci95": [
+    0.1572,
+    0.5926
+   ],
+   "kappa_undefined_resamples": 0,
+   "accuracy": 0.5476,
+   "accuracy_ci95": [
+    0.3571,
+    0.75
+   ],
+   "coverage": 0.8333,
+   "support": {
+    "Meow": 15,
+    "Purr": 15,
+    "Hiss": 4,
+    "Caterwaul": 8
+   },
+   "recall": {
+    "Meow": 0.6667,
+    "Purr": 0.8667,
+    "Hiss": null,
+    "Caterwaul": 0.0
+   },
+   "correct": {
+    "Meow": 10,
+    "Purr": 13,
+    "Hiss": 0,
+    "Caterwaul": 0
+   },
+   "macro_recall": 0.3833,
+   "confusion": {
+    "Meow": {
+     "Meow": 10,
+     "Purr": 0,
+     "Hiss": 0,
+     "Caterwaul": 1,
+     "none": 4
+    },
+    "Purr": {
+     "Meow": 0,
+     "Purr": 13,
+     "Hiss": 0,
+     "Caterwaul": 0,
+     "none": 2
+    },
+    "Hiss": {
+     "Meow": 1,
+     "Purr": 1,
+     "Hiss": 0,
+     "Caterwaul": 1,
+     "none": 1
+    },
+    "Caterwaul": {
+     "Meow": 8,
+     "Purr": 0,
+     "Hiss": 0,
+     "Caterwaul": 0,
+     "none": 0
+    }
+   },
+   "majority_baseline": {
+    "class": "Meow",
+    "accuracy": 0.3571,
+    "macro_recall": 0.25,
+    "kappa": 0.0
+   }
+  },
+  "decoder_afconvert": {
+   "items": 35,
+   "same_prediction": 35,
+   "pyav": {
+    "items": 35,
+    "observers": 25,
+    "kappa": 0.4505,
+    "kappa_ci95": [
+     0.2086,
+     0.7124
+    ],
+    "kappa_undefined_resamples": 0,
+    "accuracy": 0.6286,
+    "accuracy_ci95": [
+     0.4103,
+     0.8379
+    ],
+    "coverage": 0.8286,
+    "support": {
+     "Meow": 14,
+     "Purr": 14,
+     "Hiss": 2,
+     "Caterwaul": 5
+    },
+    "recall": {
+     "Meow": 0.7143,
+     "Purr": 0.8571,
+     "Hiss": null,
+     "Caterwaul": 0.0
+    },
+    "correct": {
+     "Meow": 10,
+     "Purr": 12,
+     "Hiss": 0,
+     "Caterwaul": 0
+    },
+    "macro_recall": 0.3929,
+    "confusion": {
+     "Meow": {
+      "Meow": 10,
+      "Purr": 0,
+      "Hiss": 0,
+      "Caterwaul": 1,
+      "none": 3
+     },
+     "Purr": {
+      "Meow": 0,
+      "Purr": 12,
+      "Hiss": 0,
+      "Caterwaul": 0,
+      "none": 2
+     },
+     "Hiss": {
+      "Meow": 0,
+      "Purr": 1,
+      "Hiss": 0,
+      "Caterwaul": 0,
+      "none": 1
+     },
+     "Caterwaul": {
+      "Meow": 5,
+      "Purr": 0,
+      "Hiss": 0,
+      "Caterwaul": 0,
+      "none": 0
+     }
+    },
+    "majority_baseline": {
+     "class": "Meow",
+     "accuracy": 0.4,
+     "macro_recall": 0.25,
+     "kappa": 0.0
+    }
+   },
+   "afconvert": {
+    "items": 35,
+    "observers": 25,
+    "kappa": 0.4505,
+    "kappa_ci95": [
+     0.2086,
+     0.7124
+    ],
+    "kappa_undefined_resamples": 0,
+    "accuracy": 0.6286,
+    "accuracy_ci95": [
+     0.4103,
+     0.8379
+    ],
+    "coverage": 0.8286,
+    "support": {
+     "Meow": 14,
+     "Purr": 14,
+     "Hiss": 2,
+     "Caterwaul": 5
+    },
+    "recall": {
+     "Meow": 0.7143,
+     "Purr": 0.8571,
+     "Hiss": null,
+     "Caterwaul": 0.0
+    },
+    "correct": {
+     "Meow": 10,
+     "Purr": 12,
+     "Hiss": 0,
+     "Caterwaul": 0
+    },
+    "macro_recall": 0.3929,
+    "confusion": {
+     "Meow": {
+      "Meow": 10,
+      "Purr": 0,
+      "Hiss": 0,
+      "Caterwaul": 1,
+      "none": 3
+     },
+     "Purr": {
+      "Meow": 0,
+      "Purr": 12,
+      "Hiss": 0,
+      "Caterwaul": 0,
+      "none": 2
+     },
+     "Hiss": {
+      "Meow": 0,
+      "Purr": 1,
+      "Hiss": 0,
+      "Caterwaul": 0,
+      "none": 1
+     },
+     "Caterwaul": {
+      "Meow": 5,
+      "Purr": 0,
+      "Hiss": 0,
+      "Caterwaul": 0,
+      "none": 0
+     }
+    },
+    "majority_baseline": {
+     "class": "Meow",
+     "accuracy": 0.4,
+     "macro_recall": 0.25,
+     "kappa": 0.0
+    }
+   }
+  },
+  "meow_and_purr_only": {
+   "items": 30,
+   "observers": 25,
+   "kappa": 0.6216,
+   "kappa_ci95": [
+    0.4171,
+    0.8175
+   ],
+   "kappa_undefined_resamples": 0,
+   "accuracy": 0.7667,
+   "accuracy_ci95": [
+    0.6,
+    0.9032
+   ],
+   "coverage": 0.8,
+   "support": {
+    "Meow": 15,
+    "Purr": 15,
+    "Hiss": 0,
+    "Caterwaul": 0
+   },
+   "recall": {
+    "Meow": 0.6667,
+    "Purr": 0.8667
+   },
+   "correct": {
+    "Meow": 10,
+    "Purr": 13
+   },
+   "macro_recall": 0.7667,
+   "confusion": {
+    "Meow": {
+     "Meow": 10,
+     "Purr": 0,
+     "Hiss": 0,
+     "Caterwaul": 1,
+     "none": 4
+    },
+    "Purr": {
+     "Meow": 0,
+     "Purr": 13,
+     "Hiss": 0,
+     "Caterwaul": 0,
+     "none": 2
+    },
+    "Hiss": {
+     "Meow": 0,
+     "Purr": 0,
+     "Hiss": 0,
+     "Caterwaul": 0,
+     "none": 0
+    },
+    "Caterwaul": {
+     "Meow": 0,
+     "Purr": 0,
+     "Hiss": 0,
+     "Caterwaul": 0,
+     "none": 0
+    }
+   },
+   "majority_baseline": {
+    "class": "Meow",
+    "accuracy": 0.5,
+    "macro_recall": 0.5,
+    "kappa": 0.0
+   }
+  }
+ },
+ "side_arms": {
+  "human": {
+   "items": 5,
+   "uploaders": 5,
+   "predictions": {
+    "none": 5
+   },
+   "generic_cat_over_threshold": 0
+  },
+  "heat": {
+   "items": 1,
+   "uploaders": 1,
+   "predictions": {
+    "Meow": 1
+   },
+   "generic_cat_over_threshold": 1
+  },
+  "chirp": {
+   "items": 1,
+   "uploaders": 1,
+   "predictions": {
+    "Meow": 1
+   },
+   "generic_cat_over_threshold": 1
+  }
+ },
+ "exploratory_after_check": {
+  "note": "Proposed by the independent check after results were seen. Not part of the frozen test.",
+  "without_purr_items": {
+   "items": 27,
+   "uploaders": 18,
+   "kappa": -0.0724,
+   "kappa_ci95": [
+    -0.2268,
+    0.1588
+   ],
+   "kappa_undefined_resamples": 0
+  },
+  "purr_other_call_none": {
+   "items": 42,
+   "uploaders": 30,
+   "kappa": 0.6596,
+   "kappa_ci95": [
+    0.4784,
+    0.834
+   ],
+   "kappa_undefined_resamples": 0
+  }
+ }
+}
