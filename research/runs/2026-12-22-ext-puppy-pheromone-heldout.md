@@ -169,6 +169,7 @@ Forecasts: test 1 survives (p < 0.01); test 2 survives (p < 0.05); test 4 betwee
 
 The plan above is unchanged. The owner's go-ahead to fit and score this frozen model was recorded
 on 2026-12-23. It permits the run; the owner did not review this design or the input profile.
+(Its exact wording is in [Maintainer review](#maintainer-review-2026-12-23); it is general and does not name this model.)
 
 **This is not a blind test.** These results on the same 139 sessions were known before this
 amendment: the secondary results below, and the
@@ -391,6 +392,23 @@ only (the check also needs SciPy). `--primary` needs scikit-learn and about a mi
 - Wording correction, 2026-12-23, from the first independent check: the exploratory pitch-window
   line above says the drop "is not explained by different pitch windows". A non-significant test
   cannot show that. Read it as: this gives no sign that pitch windows explain the drop.
+
+## Maintainer review, 2026-12-23
+
+Three points from the [maintainer's check](https://github.com/lazarevtill/pets2human/pull/54#issuecomment-8001042441)
+of `d23c4be`. No earlier number or verdict changes.
+
+- **Paired gain with whole litters resampled** (a sensitivity asked for after scoring, not a new verdict): acoustic minus
+  day-only is +0.279, litter interval +0.235 to +0.329, from the frozen seed and draw count. The gain is above zero in 6
+  of 7 litters, and between +0.254 and +0.287 when any one litter is left out. This interval is narrower than the puppy
+  interval (+0.146 to +0.404). With 7 litters, two of them one puppy each, it is probably too narrow, so the puppy
+  interval stays the one to quote. Command: the harness with `--paired-by-litter`.
+- **Owner approval, as given.** On 2026-12-23, before the primary was fitted, the repository owner told the coordinating
+  agent session: "do all needed investigation and research in automode", then "All what allowed and clear licence -
+  allowed - dont wait for me on anything". The agent read this as approval to fit frozen plans on clearly licensed data
+  and entered it in the local guard file. **The words do not name this plan or any model.** The session is private, so
+  there is no link to give. The owner can confirm or overrule that reading in the PR.
+- **Import side effects.** The self-check script now runs only as a command.
 
 ## Handoffs and track record
 

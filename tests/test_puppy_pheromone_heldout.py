@@ -1,5 +1,6 @@
 """Checks for experiments/puppy_pheromone_heldout.py on synthetic sessions only."""
 
+import importlib
 import importlib.util
 import tempfile
 import unittest
@@ -147,6 +148,19 @@ class Primary(unittest.TestCase):
         values, litter = np.array([1.0, 1.0, 1.0, 0.0]), np.array([0, 0, 0, 1])
         self.assertEqual(t54.litter_boot_ci(values, litter, np.random.default_rng(0)), [0.0, 1.0])
         self.assertEqual(t54.litter_boot_ci(values[:3], litter[:3], np.random.default_rng(0)), [1.0, 1.0])
+
+    def test_paired_by_litter_matches_the_primary_mean(self):
+        rows = synthetic(effect=1.5)
+        paired, primary = t54.paired_by_litter(rows), t54.primary(rows, permutations=2)
+        self.assertAlmostEqual(paired["mean"], primary["acoustic_minus_day_only"]["mean"])
+        self.assertEqual(paired["litters"], 4)
+        low, high = paired["ci95_litter_bootstrap"]
+        self.assertTrue(low <= paired["mean"] <= high)
+
+    def test_the_self_check_imports_without_running(self):
+        if importlib.util.find_spec("scipy") is None:
+            self.skipTest("needs scipy")
+        importlib.import_module("experiments.puppy_pheromone_heldout_check")
 
 
 if __name__ == "__main__":

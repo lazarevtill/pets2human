@@ -303,10 +303,23 @@ def primary(rows, permutations=PERMUTATIONS):
     }
 
 
+def paired_by_litter(rows):
+    """Sensitivity asked for in review, after scoring: acoustic minus day-only AUC, whole litters resampled."""
+    y, puppy, litter, days = design(used := eligible(rows))
+    diff = (aucs_by_puppy(litter_out_scores(centred_features(used, puppy), y, litter), y, puppy)
+            - aucs_by_puppy(litter_out_scores(days, y, litter), y, puppy))
+    puppy_litter = litter[np.unique(puppy, return_index=True)[1]]
+    names = np.unique(puppy_litter)
+    return {"mean": float(diff.mean()), "ci95_litter_bootstrap": litter_boot_ci(diff, puppy_litter, rng()),
+            "litters": int(names.size), "litters_above_zero": int(sum(diff[puppy_litter == n].mean() > 0 for n in names)),
+            "range_leaving_one_litter_out": [float(f(diff[puppy_litter != n].mean() for n in names)) for f in (min, max)]}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("database")
     ap.add_argument("--primary", action="store_true", help="fit and score the frozen held-out model instead")
+    ap.add_argument("--paired-by-litter", action="store_true", help="print the post-review litter sensitivity instead")
     ap.add_argument("--out")
     a = ap.parse_args(argv)
     digest = hashlib.sha256(open(a.database, "rb").read()).hexdigest()
@@ -317,6 +330,8 @@ def main(argv=None):
         import sklearn
         result = {"input_sha256": digest, "seed": SEED, "bootstrap_draws": BOOT,
                   "scikit_learn": sklearn.__version__, **primary(rows)}
+    elif a.paired_by_litter:
+        result = {"input_sha256": digest, "seed": SEED, "bootstrap_draws": BOOT, **paired_by_litter(rows)}
     else:
         result = {"input_sha256": digest, "seed": SEED, "sign_flips": FLIPS, "bootstrap_draws": BOOT, **analyze(rows)}
     text = json.dumps(result, indent=2)

@@ -45,12 +45,17 @@ def report(name, d):
           f"wilcoxon_p={stats.wilcoxon(d).pvalue:.2g} sign_test_p={stats.binomtest(neg, len(d)).pvalue:.2g}")
 
 
-rows = table(sys.argv[1])
-report("shimmer, pheromone minus other", puppy_diff(rows, "shimmer_local", {"PHEROMONE", "BOTH"}))
-report("mean f0, harness minus other", puppy_diff(rows, "mean_pitch_vr", {"HARNESS", "BOTH"}))
-days = Counter((r["condition"], int(float(r["day"]))) for r in rows)
-for c in ("CONTROL", "HARNESS", "PHEROMONE", "BOTH"):
-    print(f"{c:9s} sessions on day 1-4:", [days[c, k] for k in (1, 2, 3, 4)])
-# Exploratory, chosen after scoring: Praat pitch-window settings were set per recording; do they track pheromone?
-for column in ("pitch_setting_min", "pitch_setting_max"):
-    report(f"exploratory {column}, pheromone minus other", puppy_diff(rows, column, {"PHEROMONE", "BOTH"}))
+def main(path):
+    rows = table(path)
+    report("shimmer, pheromone minus other", puppy_diff(rows, "shimmer_local", {"PHEROMONE", "BOTH"}))
+    report("mean f0, harness minus other", puppy_diff(rows, "mean_pitch_vr", {"HARNESS", "BOTH"}))
+    days = Counter((r["condition"], int(float(r["day"]))) for r in rows)
+    for c in ("CONTROL", "HARNESS", "PHEROMONE", "BOTH"):
+        print(f"{c:9s} sessions on day 1-4:", [days[c, k] for k in (1, 2, 3, 4)])
+    # Exploratory, chosen after scoring: Praat pitch-window settings were set per recording; do they track pheromone?
+    for column in ("pitch_setting_min", "pitch_setting_max"):
+        report(f"exploratory {column}, pheromone minus other", puppy_diff(rows, column, {"PHEROMONE", "BOTH"}))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])
