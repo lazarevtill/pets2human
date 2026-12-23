@@ -1,0 +1,144 @@
+{
+ "dogs": 17,
+ "clips": 574,
+ "nearest": {
+  "leading": {
+   "acc": 0.6892,
+   "ci95": [
+    0.6187,
+    0.754
+   ]
+  },
+  "trailing": {
+   "acc": 0.7578,
+   "ci95": [
+    0.6703,
+    0.8311
+   ]
+  },
+  "D": {
+   "value": 0.0686,
+   "ci95": [
+    -0.0057,
+    0.1381
+   ]
+  },
+  "per_dog": {
+   "leading_median_min_max": [
+    0.6787,
+    0.5694,
+    0.8368
+   ],
+   "trailing_median_min_max": [
+    0.7498,
+    0.6128,
+    0.9101
+   ],
+   "dogs_second_above_first": 14,
+   "median_per_dog_D": 0.0628
+  },
+  "selected_db_below_peak_median": {
+   "leading": 42.05,
+   "trailing": 34.39
+  },
+  "per_clip_trailing_minus_leading_mean_db_median": 8.1
+ },
+ "farthest": {
+  "leading": {
+   "acc": 0.6568,
+   "ci95": [
+    0.5801,
+    0.7311
+   ]
+  },
+  "trailing": {
+   "acc": 0.7378,
+   "ci95": [
+    0.6531,
+    0.822
+   ]
+  },
+  "D": {
+   "value": 0.081,
+   "ci95": [
+    -0.003,
+    0.1647
+   ]
+  },
+  "per_dog": {
+   "leading_median_min_max": [
+    0.6511,
+    0.5365,
+    0.8242
+   ],
+   "trailing_median_min_max": [
+    0.7082,
+    0.6136,
+    0.8999
+   ],
+   "dogs_second_above_first": 14,
+   "median_per_dog_D": 0.0668
+  },
+  "selected_db_below_peak_median": {
+   "leading": 42.49,
+   "trailing": 39.84
+  },
+  "per_clip_trailing_minus_leading_mean_db_median": 3.26
+ },
+ "quietest": {
+  "leading": {
+   "acc": 0.6747,
+   "ci95": [
+    0.6006,
+    0.7484
+   ]
+  },
+  "trailing": {
+   "acc": 0.7423,
+   "ci95": [
+    0.6601,
+    0.8245
+   ]
+  },
+  "D": {
+   "value": 0.0676,
+   "ci95": [
+    -0.0094,
+    0.1428
+   ]
+  },
+  "per_dog": {
+   "leading_median_min_max": [
+    0.6608,
+    0.568,
+    0.8775
+   ],
+   "trailing_median_min_max": [
+    0.721,
+    0.6171,
+    0.8708
+   ],
+   "dogs_second_above_first": 14,
+   "median_per_dog_D": 0.0692
+  },
+  "selected_db_below_peak_median": {
+   "leading": 44.05,
+   "trailing": 40.43
+  },
+  "per_clip_trailing_minus_leading_mean_db_median": 3.43
+ },
+ "clip_edges_after_check": {
+  "clips": 574,
+  "edge_frames": 3,
+  "selected_leading_touches_clip_start": 489,
+  "selected_trailing_touches_clip_end": 192,
+  "above_gate_frame_before_selected_leading": {
+   "some": 81,
+   "all": 50
+  },
+  "dogs_eligible_without_edge_frames": {
+   "clips_per_band_8": 2,
+   "clips_per_band_4": 10
+  }
+ }
+}
