@@ -2,6 +2,7 @@
 
 import importlib.util
 import os
+import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -105,6 +106,27 @@ class Scoring(unittest.TestCase):
         tf.held_out(rows, "pant", ("tagger",), spy)
         every = {r["day"] for r in rows}
         self.assertEqual([every - s for s in seen], [{d} for d in sorted(every)])
+
+    def test_saved_steps_are_reused_only_for_the_same_data_and_settings(self):
+        rows, calls = fake_rows(dict(tagger=1, logmel=1, short=1)), []
+
+        def mean_model(train):
+            calls.append(1)
+            level = float(np.mean([t["x"].mean() for t in train]))
+            return lambda x: x[:, 0] + level, {"convergence_warnings": 1}
+
+        with tempfile.TemporaryDirectory() as folder:
+            run = lambda r=rows: tf.held_out(r, "pant", ("tagger",), mean_model, Path(folder), "arm")
+            first, again = run(), run()
+            self.assertEqual((len(calls), first[1], again[1]), (6, 6, 6))
+            for a, b in zip(first[0], again[0]):
+                np.testing.assert_array_equal(a, b)
+            changed = [dict(r) for r in rows]
+            changed[5] = dict(rows[5], pant=~rows[5]["pant"])
+            with self.assertRaisesRegex(ValueError, "other data, code or settings"):
+                run(changed)
+            with mock.patch.object(tf, "ROUNDS", 7), self.assertRaisesRegex(ValueError, "other data, code or settings"):
+                run()
 
     def run_all(self, signal):
         rows = fake_rows(signal)

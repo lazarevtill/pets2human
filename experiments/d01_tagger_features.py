@@ -14,13 +14,13 @@ import csv
 import hashlib
 import io
 import json
-import pickle
 import sys
 import zipfile
 from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
+import sklearn
 from scipy.signal import resample_poly
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.metrics import roc_auc_score
@@ -139,15 +139,31 @@ def short_context(mel):
     return np.hstack([mel, (total[hi] - total[lo]) / (hi - lo)[:, None]])
 
 
-def stored(path, compute):
-    """Read a finished step back from the private folder, or compute and store it."""
+def digest(*parts):
+    """SHA-256 over arrays and plain values, with this file's own bytes, the model and the package versions."""
+    h = hashlib.sha256(Path(__file__).read_bytes())
+    for part in (MODEL_SHA256, np.__version__, sklearn.__version__, *parts):
+        array = isinstance(part, np.ndarray)
+        h.update(repr((part.shape, part.dtype.str) if array else part).encode())
+        if array:
+            h.update(np.ascontiguousarray(part))
+    return h.hexdigest()
+
+
+def stored(path, key, compute):
+    """Read a finished step back from the private folder, or compute and store it. Arrays only, never code.
+
+    The key covers everything the step depends on, so a file left by other data, code or settings is refused."""
     if path is None:
         return compute()
     if not path.exists():
-        partial = path.with_suffix(".part")
-        partial.write_bytes(pickle.dumps(compute()))
+        partial = path.with_suffix(".part.npz")
+        np.savez(partial, key=np.array(key), **{f"part{i:02d}": a for i, a in enumerate(compute())})
         partial.replace(path)
-    return pickle.loads(path.read_bytes())
+    with np.load(path, allow_pickle=False) as saved:
+        if str(saved["key"]) != key:
+            raise ValueError(f"{path.name} was made with other data, code or settings; use a new folder")
+        return [saved[name] for name in sorted(set(saved.files) - {"key"})]
 
 
 def prepare(inputs, tagger, keep=None):
@@ -159,8 +175,9 @@ def prepare(inputs, tagger, keep=None):
         for split, group in splits.items():
             for s in group:
                 stem, samples = Path(s.wav).stem, decode(audio, s.wav)
-                embedding = stored(keep and keep / f"embedding-{len(rows):02d}.pkl",
-                                   lambda: embeddings(tagger, samples, moments(len(samples))))
+                path = keep and keep / f"embedding-{len(rows):02d}.npz"
+                embedding, = stored(path, path and digest("embedding", samples),
+                                    lambda: [embeddings(tagger, samples, moments(len(samples)))])
                 row = labelled(s, samples, tables.read(reviewed[stem]), first_pants(tables.read(first[stem])),
                                embedding)
                 rows.append(dict(row, reserved=split == "test"))
@@ -210,20 +227,22 @@ ARMS = {  # name: label, feature sets side by side, learner
 }
 
 
-def held_out(rows, label, sets, fit, path=lambda fold: None):
+def held_out(rows, label, sets, fit, keep=None, name=""):
     """Scores of each session from a model trained on the other dates only."""
     data = [dict(day=r["day"], y=r[label], x=centred(np.hstack([r[k] for k in sets]))) for r in rows]
     days, out, warned = sorted({r["day"] for r in rows}), [None] * len(rows), 0
+    config = (name, label, sets, fit.__name__, ROUNDS, SEED)
+    key = keep and digest(*config, *(part for d in data for part in (d["day"], d["y"], d["x"])))
     for fold, day in enumerate(days):
         tested = [i for i, d in enumerate(data) if d["day"] == day]
 
         def compute():
             predict, log = fit([d for d in data if d["day"] != day])
-            return [predict(data[i]["x"]) for i in tested], log.get("convergence_warnings", 0)
+            return [predict(data[i]["x"]) for i in tested] + [np.array(log.get("convergence_warnings", 0))]
 
-        parts, warnings = stored(path(fold), compute)
-        warned += warnings
-        for i, part in zip(tested, parts):
+        *parts, warnings = stored(keep and keep / f"{name}-{fold:02d}.npz", key and f"{key} fold {fold}", compute)
+        warned += int(warnings)
+        for i, part in zip(tested, parts, strict=True):
             out[i] = part
         print(f"  fold {fold + 1}/{len(days)}", file=sys.stderr)
     return out, warned
@@ -233,8 +252,7 @@ def predictions(rows, tagger, keep=None):
     scores, warned = {}, {}
     for name, (label, sets, fit) in ARMS.items():
         print(f"arm {name}", file=sys.stderr)
-        path = (lambda fold: keep / f"{name}-{fold:02d}.pkl") if keep else (lambda fold: None)
-        scores[name], warned[name] = held_out(rows, label, sets, fit, path)
+        scores[name], warned[name] = held_out(rows, label, sets, fit, keep, name)
     scores["pant_class"] = [tagger.raw(r["tagger"], "Pant") for r in rows]
     scores["growl_class"] = [tagger.raw(r["tagger"], "Growling") for r in rows]
     scores["first"] = [r["first"].astype(float) for r in rows]

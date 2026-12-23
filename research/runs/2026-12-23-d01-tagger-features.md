@@ -1,6 +1,7 @@
 # Run: do features from a web-audio tagger find dog pants better than log-mel features over the same second?
 
-- Status: **proposed** (plan only; nothing fitted or scored)
+- Status: **on hold, plan only.** Nothing is scored. The fits wait until the repository owner approves this exact scope; see
+  [Note 1](#note-1--2026-12-23-hold-before-any-score)
 - Species and scope: dogs; S02 only; 17 young dogs playing with their caregiver in one laboratory
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.6) is track owner's
   agent, data steward and analyst. A second Claude agent will rebuild the primary from this plan without seeing the code
@@ -148,6 +149,29 @@ name neither this plan nor a model. The owner has not reviewed the plan and can 
 **Blind check.** A separate agent gets this plan and the inputs, not the harness, the results or the PR. It may import modules
 already on `main`. It scores D, D2, C1 and secondaries 2 and 6. Agreement means the same verdict, and means and interval ends
 within 0.005.
+
+## Note 1 · 2026-12-23, hold before any score
+
+At 22:52 CET the maintainer asked to keep this plan-only until the owner approves the exact model fits. The two general
+messages quoted above do not name them. The plan is unchanged.
+
+**What had already run when the hold was read, a minute later:**
+
+- The analyst's label-free pass had just ended: the tagger's features were computed for the 30 sessions, and counts were printed. Its private
+  copy is deleted.
+- The blind checker's own feature pass was finished and it had started its first two fits. They were stopped in under a
+  minute. No fit finished, and no score exists on either side.
+
+**Counts from that pass, no feature related to a label:** 74,549 moments, 47.1% pant, 3.6% voiced, 40.0% in the first pass,
+76.5% more than 1 s from human sound; no missing values. 272 of the 1,024 tagger values are always 0 and carry nothing. 6 of 30 sessions have no voiced
+moment.
+
+**Input.** Only the session recordings in file 03 are used, never `M1`. [#111](https://github.com/lazarevtill/pets2human/pull/111) found the fault in
+`M1`; its independent check is still open. It compared the session files with the raw room files for three dogs only, so this run does not claim to know
+which raw file each session came from.
+
+**Saved steps.** The harness can save features and fold scores in a private folder. Each file now carries a SHA-256 over the data, the model file's
+pinned hash, the settings, the package versions, the harness itself and the fold. A file that does not match is refused. Files hold arrays only.
 
 ## Handoffs and track record
 
