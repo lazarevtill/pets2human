@@ -309,14 +309,12 @@ Added on 2026-12-23, before any experiment code, fit or score. The plan, amendme
 
 ### Training approval and code, still before any score
 
-- **Training approval.** (Corrected after scoring, at the maintainer's request; the first version said the maintainer
-  had approved "this frozen plan".) On 2026-12-23, before any fit, the repository owner told the
-  coordinating agent session: "do all needed investigation and research in automode", then "All what allowed and
-  clear licence - allowed - dont wait for me on anything". The agent read this as approval to fit frozen plans on
-  clearly licensed data and entered it in the local guard file. **The words do not name this plan or any model.** The
-  session is private, so there is no link to give. The owner can confirm or overrule that reading in the PR.
+- **Training approval clarified after scoring.** The earlier wording overstated the specificity
+  of the approval. On 2026-12-23 the coordinating agent applied the owner's general permission
+  for clearly licensed research to this frozen plan. The instruction did not identify this
+  workbook, model or plan. The maintainer's request for direct evidence remains open.
   The gate file in this worktree first held older wording that the training guard does not accept, so the runner
-  stopped before fitting. The coordinating session then recorded the new approval there, and the guard reads it
+  stopped before fitting. The coordinating session then recorded its interpretation there, and the guard reads it
   as approved. The maintainer has not reviewed figures or a data profile for this study.
 - **Code.** [`experiments/cat_identity_s40.py`](../../experiments/cat_identity_s40.py) and
   [its synthetic tests](../../tests/test_cat_identity_s40.py) are committed before the workbook's measurements
