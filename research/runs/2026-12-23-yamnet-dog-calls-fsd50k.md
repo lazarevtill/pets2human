@@ -244,6 +244,11 @@ part, which was labelled exhaustively, the rates at 0.05 are 0.8 (0.4 to 1.3) pe
 
 ## Independent check
 
+**Scope of the comparison.** The frozen question asked about recorders outside the training data.
+The available labels identify uploaders. Overlap with the training videos cannot be ruled out.
+The 331-clip result measures agreement with bark and growl labels. The threshold analysis counts
+clips with at least one flagged window, so it cannot measure recall for individual calls.
+
 A separate Claude agent wrote its own selection, resampling (SciPy), windows and statistics from the plan and Amendment 1. It saved its numbers before it opened this record.
 
 | | Check, blind | This run |
@@ -257,7 +262,7 @@ A separate Claude agent wrote its own selection, resampling (SciPy), windows and
 The gap comes from the resampler alone: its code gives 0.9114 on this run's saved scores. All clip draws and counts match. All 1,471 clips match the checksums of the official archive.
 Leaving out any one growl uploader gives 0.908 to 0.928. Counting only the class Bark against Growling gives 0.944.
 
-**If the maintainer does not accept a licence group:** without the Sampling+ clips the result is 0.908 (0.832 to 0.973). Without Sampling+ and NC clips it is 0.960 (0.901 to 0.994), with
+**Sensitivity to licence exclusions.** Without the Sampling+ clips the result is 0.908 (0.832 to 0.973). Without Sampling+ and NC clips it is 0.960 (0.901 to 0.994), with
 20 growl uploaders, the plan's minimum. The verdict is the same.
 
 ## Limits
@@ -305,5 +310,5 @@ Python with the packages in [`yamnet_cat_labels_requirements.txt`](../../experim
 - Plan: Claude Code (Opus 5.6). Data steward and analyst: a second Claude agent (Opus 5.6), which wrote the harness, Amendment 1 and this section.
 - Self-check by the analyst: a second script in plain Python, reading the labels again, gives the same primary (0.9114) and the same shares found at 0.05. It uses
   the same saved scores, so it does not check the sound or YAMNet.
-- Independent check: a third Claude agent, see [below](#independent-check). The sound was deleted after it.
+- Independent check: a third Claude agent, see the [independent check](#independent-check). The sound was deleted after it.
 - Maintainer: @lazarevtill
