@@ -4,14 +4,19 @@ import unittest
 from unittest import mock
 
 try:
+    import joblib  # noqa: F401
     import numpy as np
+    import openpyxl  # noqa: F401
     import pandas as pd
+    import scipy  # noqa: F401
     from sklearn.metrics import roc_auc_score
+except ModuleNotFoundError as exc:
+    if exc.name not in {"joblib", "numpy", "openpyxl", "pandas", "scipy", "sklearn"}:
+        raise
+    raise unittest.SkipTest("needs experiments/separation_whine_srd_requirements.txt") from exc
 
-    from experiments import separation_whine_srd as s
-    from experiments import separation_whine_srd_recheck as second
-except ImportError:
-    s = None
+from experiments import separation_whine_srd as s
+from experiments import separation_whine_srd_recheck as second
 
 
 def frame(n=6):
@@ -24,7 +29,6 @@ def frame(n=6):
     return d
 
 
-@unittest.skipIf(s is None, "needs experiments/separation_whine_srd_requirements.txt")
 class SeparationWhineAudit(unittest.TestCase):
     def test_each_dog_is_excluded_once_by_its_first_failing_rule(self):
         d = frame(7)
@@ -99,7 +103,6 @@ def table(n=90, signal=0.0, seed=1):
     return d
 
 
-@unittest.skipIf(s is None, "needs experiments/separation_whine_srd_requirements.txt")
 class SeparationWhineScoring(unittest.TestCase):
     def setUp(self):
         small = {"REPEATS": 2, "DRAWS": 200, "SHUFFLES": 4, "REFITS": 10, "JOBS": 1}

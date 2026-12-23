@@ -1,17 +1,21 @@
 # Run: do whine measures add to observed separation behaviour in flagging owner-reported separation problems?
 
-- Status: **Inconclusive** under the frozen rule. On 84 dogs the model had not seen, adding six whine measures
-  changed the AUC by +0.043 (95% interval -0.060 to 0.142). Shuffled answers gave a gain this large in 52 of
+- Status: **Inconclusive** under the frozen rule. On 84 dogs, each scored by models not trained on it, adding
+  six whine measures changed the AUC by +0.043 (95% interval -0.060 to 0.142).
+  Shuffled answers gave a gain this large in 52 of
   200 runs (p = 0.26). Neither model was shown to rank the owners' answers better than chance: baseline 0.51,
-  with whines 0.55. The sample could only have found a large gain, about 0.15 to 0.20
-  ([pre-score calculation](#added-calculation-before-the-score-how-small-a-gain-could-84-dogs-show)). Plan
-  frozen in `e527598`, harness in `fdf928f`, scored once ([results](#results--2026-12-23)). Not yet
-  independently checked at this revision.
+  with whines 0.55. The sample could only have found a large gain, about 0.15 to 0.20; a
+  true gain of 0.05 would come out as "Supported" about 1 time in 5
+  ([pre-score calculation](#added-calculation-before-the-score-how-small-a-gain-could-84-dogs-show)). So this
+  does not show that whines add nothing. Plan frozen in `e527598`, harness in `fdf928f`, scored once
+  ([results](#results--2026-12-23)). An independent agent recomputed the score and got the same verdict
+  ([check](#independent-check-of-the-score--2026-12-23)).
 - Species and scope: dogs. One published lab separation test of family dogs, reanalysed from its
   public table. No audio is used. This project plays no sounds and runs no animal test.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.5) wrote
   the plan and the audit as track owner, data steward and analyst. Claude Code (Opus 5.6) wrote the harness,
-  scored it and ran the self-check. An independent agent checked the audit; the score still needs one.
+  scored it and ran the self-check. One independent agent checked the audit and another the
+  score.
 - Repository commit, runtime version, date, command: branch `ext-separation-whine-srd` from `49cad9a`.
   Python 3.13, `experiments/separation_whine_srd_requirements.txt`. 2026-12-22. Command:
   `python experiments/separation_whine_srd.py MOESM2_PATH --out research/runs/2026-12-22-ext-separation-whine-srd.json`
@@ -232,6 +236,13 @@ to go ahead with all permitted, clearly licensed work. This run relies on that g
 recorded outside this repository. The maintainer has not reviewed the data profile below. The runner is Claude
 Code (Opus 5.6), as analyst and data steward. The plan above is unchanged.
 
+*Note added by the independent checker on 2026-12-23, after the score. The paragraph above is kept as written.*
+The owner's words, as relayed to the checker by the main session, were "do all needed investigation and research in
+automode", then "All what allowed and clear licence - allowed - dont wait for me on anything". By that account they
+were said on 2026-12-23, before the fit, in a private session, so there is no link. The instruction was general. It
+named no plan, no pull request and no model. Taking it as permission to fit this model is the agents' reading. The
+owner can confirm or overrule that reading in the PR.
+
 **This test is less blind than planned.** After the plan was frozen, [PR #91](2026-12-23-t60-nlp-whine-count.md)
 looked at the same table with the owner's answer, in-sample. The runner read that record before writing the
 harness. What in it could have foretold the answer:
@@ -326,8 +337,9 @@ Over the 20 repeats, Δ ran from +0.001 to +0.095.
 
 **Verdict by the frozen table: Inconclusive.** Δ is below 0.05, so the claim is not supported. The interval
 reaches 0.142, so a useful gain is not ruled out. The falsifier line is met (the interval includes 0 and Δ is
-below 0.05): the whines showed no useful held-out information beyond observed behaviour in this sample. The
-forecast (Δ below 0.05) held, narrowly.
+below 0.05): the whines showed no useful held-out information beyond observed behaviour in this sample. That is
+the plan's wording for a gain that was not shown. It is not evidence that whines add nothing. The forecast (Δ below
+0.05) held, narrowly.
 
 **Checks, all planned before the score. None changes the verdict.**
 
@@ -343,14 +355,16 @@ forecast (Δ below 0.05) held, narrowly.
 
 **What was seen, then what it suggests.**
 
-- The baseline ranked the held-out dogs no better than chance. So "beyond the behaviour scores" was a low bar
+- The baseline was not shown to rank the held-out dogs better than chance. So "beyond the behaviour scores" was a low bar
   here. The full model's own interval also includes 0.50, and so does the one for whines alone.
-- The gain is the size that shuffled answers often give. It is no evidence that whines carry the owner's answer.
+- The gain is the size that shuffled answers often give. So it is not
+  evidence that whines carry the owner's answer.
 - Check 7 keeps 27 more dogs, mostly dogs that whined little, and its gain is near 0. The small gain in the
   primary does not carry over to the wider group. That can be chance, the loss of HNR, or the other dogs; this
   run cannot tell which.
 - Checks 4 and 6 have intervals below 0.05. In this table, neither the flag for non-linear phenomena nor the
-  mere presence of whining added a useful amount. Two cautions: only 13 of the 84 dogs lack the flag and only
+  mere presence of whining of any kind, whistle whines included, added a useful amount. Two cautions:
+  only 13 of the 84 dogs lack the flag and only
   21 of the 149 dogs did not whine, and these intervals keep the predictions fixed, so they are too narrow.
 - The 27 dogs that check 7 adds were reported yes in 10 cases and no in 17 (37%, against 49% among the 84). So
   the HNR rule does shift the mix of answers a little.
@@ -399,8 +413,12 @@ route is a self-check by the same agent, not a replication.
 These add to the [limits written before scoring](#limits-added-before-scoring).
 
 - The primary interval keeps the predictions fixed. The refit interval (check 2) is about 1.4 times as wide.
-- The observed baseline AUC (0.51) is below both values used in the pre-score calculation (0.60 and 0.75). The
-  0.60 rows are the closer guide.
+- The baseline AUCs in the pre-score calculation (0.60 and 0.75) are true values, not held-out ones. In the
+  independent check, a true 0.60 gave a held-out AUC of 0.515 on average, close to the 0.51 seen here. So the 0.60
+  rows are the closer guide.
+- The authors contacted owners who had reported that their dog whines in separation, and recruited dogs with and
+  without reported problems. Dogs in the "no" group may therefore whine more than usual, which could hide a link.
+- Non-linear phenomena were marked by ear and eye. The paper does not say whether the coders knew the owner's answer.
 - If owners' answers are a noisy record of how a dog behaves at home, no input from the lab test can rank them
   well. The chance-level baseline fits that reading, but does not show it.
 - The five behaviour scores were fitted by the authors on all 167 dogs, without using the owners' answers.
@@ -411,7 +429,9 @@ These add to the [limits written before scoring](#limits-added-before-scoring).
 Run the same frozen comparison, unchanged, on new dogs. This table is used up for this question. A rough scaling
 of the interval seen here (its width shrinks with the square root of the number of dogs) gives the size needed,
 four times in five: about 170 dogs to find a true gain of 0.10, and about 700 to rule out 0.05 if there is no
-gain. If a new sample of that size gives Δ of at least 0.05 with an interval above 0, the claim is supported. If
+gain. These are lower bounds, because that interval keeps the predictions fixed. With the width of check 2, about
+twice as many dogs are needed.
+If a new sample of that size gives Δ of at least 0.05 with an interval above 0, the claim is supported. If
 the interval ends below 0.05, it is contradicted. No public table of that size is known to this project. The
 in-sample refit of the paper's model proposed in PR #91 is a separate question and stays open there.
 
@@ -444,10 +464,76 @@ the scoring time is the 200 shuffles.
 - Track owner / data steward / analyst / checker: Claude Code for @lazarevtill filled the first three roles,
   Opus 5.5 for the plan and audit and Opus 5.6 for the harness, score and self-check. The roles overlap.
 - Output from each role and unresolved responsibility: steward, source row S160 and the audit; analyst, the
-  pre-score calculation, the single score and checks 1 to 7; self-check, the second route. Unresolved: an
-  independent replay of the score.
+  pre-score calculation, the single score and checks 1 to 7; self-check, the second route; independent checker,
+  the section below. Unresolved: the owner's view of the approval reading in Amendment 3.
 - Independent replay: an independent agent reproduced the audit byte for byte and recounted it with its own
   code ([comment](https://github.com/lazarevtill/pets2human/pull/60#issuecomment-7937261331)). Its fixes are
-  listed above. The score has only the self-check so far. Same data, no replication.
+  listed above. A second independent agent recomputed the score ([below](#independent-check-of-the-score--2026-12-23)).
+  Same data, no replication.
 - Contribution log, source use and discovery impact: [LOG.md](../../LOG.md), [SOURCES.md](../../SOURCES.md)
   and [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md) rows for PR #60. No discovery changed.
+
+### Independent check of the score · 2026-12-23
+
+A separate Claude Code agent (Opus 5.6) that did not write this PR checked head `5f26499`. Same table, so this is a
+recalculation, not a replication. It wrote its own scorer from the plan and amendments at `fdf928f`, before opening
+the harness, the result files or the results section. It was not blind: a local note had already shown it the
+published gain, interval and verdict.
+
+| Quantity | Published | Independent check |
+| --- | --- | --- |
+| Dogs after each rule | 167, 159, 151, 112, 84 | the same |
+| Reported yes / no | 41 / 43 | 41 / 43 |
+| Baseline AUC | 0.5095 | 0.5094 |
+| Full AUC | 0.5526 | 0.5527 |
+| **Δ** | **+0.0431 (-0.0602 to 0.1419)** | **+0.0433 (-0.0551 to 0.1416)** |
+| Verdict | Inconclusive | Inconclusive |
+| Check 1, same 200 shuffles, faster solver | 52 of 200, p = 0.2637 | 52 of 200, p = 0.2637 |
+| Check 2 | +0.0265 (-0.1176 to 0.1746) | +0.0264 (-0.1176 to 0.1746) |
+| Check 3, C = 0.1 and 10 | +0.0311, +0.0452 | +0.0311, +0.0450 |
+| Check 4, 5 (AUC), 6, 7 | -0.0092, 0.5330, -0.0115, +0.0067 | -0.0090, 0.5330, -0.0115, +0.0068 |
+
+The small differences come from the solver's stopping point and from other bootstrap draws. Checks 1 to 7 were
+recomputed after reading the harness; checks 1 and 2 reuse its random draws.
+
+**Are the two sides different sources?** Yes, by the paper's methods. The owner answered an online questionnaire, sent
+when dogs were recruited for the test. The behaviour scores come from coded video and exclude whining. The whine measures
+come from the test recording. No input is computed from the owner's answer.
+
+**Exploratory. All chosen after the score was known, about 60 numbers with no correction. The main ones are
+shown. None changes the verdict.**
+
+| Question | Result |
+| --- | --- |
+| Twenty other seeds for the folds, 84 dogs | Δ from +0.025 to +0.046, mean +0.034. Intervals for five of them all include 0 |
+| Almost no regularisation (C = 1,000,000) | Δ +0.046 |
+| Whines given the baseline, in-sample likelihood-ratio test | p = 0.10, six degrees of freedom |
+| Any single input against the answer, in-sample | None of 14 below p = 0.05. Whine count is the strongest: AUC 0.61, p = 0.07 |
+| Mixed breed added to both models | Δ +0.049 |
+| Trauma history added to both models, 77 dogs | Δ +0.035, against +0.062 on the same dogs without it |
+| Baseline of behaviour scores only | Δ -0.008 (-0.102 to 0.091) |
+| Baseline of age, sex and neuter status only | Δ +0.066 (-0.047 to 0.182) |
+| Whine count as the only added input, 84 dogs | Δ +0.074 (-0.011 to 0.162). The other five, one at a time: -0.020 to +0.027 |
+| Dogs dropped by the f0-whine rule (2 of the 39 are blank cells) | 7 yes and 32 no, against 51 and 61 kept (p = 0.002) |
+| Dogs dropped for a missing whine measure | 10 yes and 18 no, against 41 and 43 kept (p = 0.28) |
+| Any f0 whine, yes or no, 149 dogs of check 6 | Δ +0.032 (-0.010 to 0.076) |
+| f0 whine count, 0 for none, the same 149 dogs | Δ +0.064 (0.002 to 0.126) |
+
+**Strongest rival explanation for the small gain: the eligibility rules.** The rule "made f0 whines" is related to the
+owner's answer. With the rule on missing measures it drops 67 dogs, most of which whined little or not at all. The
+primary compares dogs that mostly whined a lot, so it cannot see that part. With those dogs back in and only the
+whine count added, the gain was larger. That comparison was picked afterwards, on a table already searched in PR #91, and its interval only just
+clears 0. It is a question for new dogs, not a finding. It is one more reason not to read "Inconclusive" as "whines
+add nothing".
+
+**Order and text.** GitHub's push log shows plan, amendments and harness pushed before the results: `fdf928f` at
+16:31 UTC, `5f26499` at 17:47 UTC. The plan section is byte-identical from `e527598` on, and the harness and second
+route from `fdf928f` on. That the score was run only once cannot be checked from outside.
+
+**Changed by the check.** Wording in the status, results, limits and next test; the note on the approval in
+Amendment 3; the import guard of the unit test, which now skips only when a named package is missing. No published
+number, no scoring code and no verdict changed.
+
+**Not checked.** The full simulation table: one row (baseline 0.60, true gain 0.05) was repeated for 46 of its 100
+sets with the harness's own answer generator, and gave 15% "Supported" and 17% "Contradicted" against the published
+19% and 14%. The authors' coding of the videos and whines. The private session behind the approval.
