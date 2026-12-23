@@ -26,12 +26,14 @@ def interval_p(estimate, null, low, high):
     return math.erfc(z / math.sqrt(2))
 
 
-def part_p(part):
+def part_p(part, prefer_interval=False):
     """(p, how it was obtained). One-sided values, and values whose side is not stated, are doubled."""
     p = number(part["p_reported"])
-    if p is not None:
-        return (p if part["sides"].strip() == "2" else min(1.0, 2 * p)), "reported"
     values = [number(part[k]) for k in ("estimate", "null", "lo", "hi")]
+    if p is not None and not (prefer_interval and None not in values):
+        return (p if part["sides"].strip() == "2" else min(1.0, 2 * p)), "reported"
+    if part.get("wrong_side", "").strip() == "1":  # amendment 1: the result points away from "supported"
+        return 1.0, "wrong side of the bar"
     return (None, "none") if None in values else (interval_p(*values), "approximate")
 
 
@@ -49,16 +51,16 @@ def adjust(ps):
     return bh, holm
 
 
-def family(tests, parts):
+def family(tests, parts, prefer_interval=False, wanted=("1",)):
     """Family members with the largest p among their required parts; p = 1 if any part has no usable number."""
     required = defaultdict(list)
     for part in parts:
         required[part["pr"], part["tag"]].append(part)
     members = []
     for t in tests:
-        if t["in_family"].strip() != "1":
+        if t["in_family"].strip() not in wanted:
             continue
-        found = [part_p(p) for p in required[t["pr"], t["tag"]]]
+        found = [part_p(p, prefer_interval) for p in required[t["pr"], t["tag"]]]
         usable = bool(found) and all(p is not None for p, _ in found)
         p, how = max(found) if usable else (1.0, "missing, set to 1")
         members.append({"pr": t["pr"], "tag": t["tag"], "verdict": t["verdict"], "index_entry": t["index_entry"].strip() == "1",
@@ -105,6 +107,8 @@ def audit(tests, parts):
         "verdict": "supported" if not summary(members)["index_entries_not_kept_bh"] else "contradicted for the entries named",
         "primary": summary(members),
         "without_missing": summary(score([dict(m) for m in members if not m["p_from"].startswith("missing")])),
+        "intervals_before_reported_p": summary(score(family(tests, parts, prefer_interval=True))),
+        "with_finished_drafts": summary(score(family(tests, parts, wanted=("1", "draft")))),
         "scored_tests_per_source": dict(Counter(s.strip() for m in members for s in m["sources"].split(";") if s.strip()).most_common()),
         "approximation_check": {"parts_with_both": len(both),
                                 "same_side_of_0.05": sum((b["reported"] <= LEVEL) == (b["approximate"] <= LEVEL) for b in both),

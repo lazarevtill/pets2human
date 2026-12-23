@@ -1,0 +1,94 @@
+pr,tag,in_family,reason_if_out,verdict,index_entry,source_ids,animals,heldout_group,new_animals_pr
+setup,,0,documentation: repository set-up,other,0,,,,none
+1,,1,,inconclusive,0,S03,21,"21 cats, 11 homes held out in turn, 439 clips",none
+2,,0,"documentation, nothing scored",other,0,S07,,,none
+3,,1,,inconclusive,0,S02,12,S02 12 reserved dogs,none
+6,,1,,supported,0,S01,126,"DogSpeak 126 dogs, dogs held out in 5 folds",none
+7,,1,,contradicted,0,S02,15,"S02 all 17 dogs, 15 entered",none
+8,,1,,contradicted,0,S03,20,"20 cats, 10 homes",51
+9,,1,,supported,1,S03,10,10 cats of one home,29
+10,,1,,supported,0,S30,231,"231 dogs that moved, of 237 eligible",none
+11,,1,,inconclusive,0,S02,10,"S02 12 reserved dogs, 10 scored",none
+12,,0,blocked before scoring,other,0,S45,,,none
+13,,0,primary never scored (too few units); only power simulation,other,0,S02,,,none
+15,,0,replay of #7 on the same data,other,0,S02,,,none
+16,,1,,contradicted,0,S02,12,S02 12 reserved dogs,none
+18,,0,source search,supported,0,S04;S11;S40;S42;S45;S54;S55;S61;S62;S63,,,none
+19,,0,source search,supported,0,S51;S52;S53;S54;S55,,,none
+21,,0,exploratory: no frozen plan or planned primary; detector check on 5 explored dogs,contradicted,0,S02,,,none
+22,,0,blocked: counts and simulation only,other,0,S02,,,none
+24,,0,"planning calculation, no animal outcome",contradicted,0,S03,,,none
+25,,0,unscored plan,other,0,S02,,,none
+27,,1,,supported,0,S02,12,S02 12 reserved dogs,none
+28,,1,,supported,0,S03,21,"21 cats, 11 homes",none
+29,,1,,supported,1,S03,8,8 cats in 8 other homes,9
+30,,1,,inconclusive,0,S03,11,"11 cats, 7 homes",none
+31,,1,,inconclusive,0,S03,11,"11 cats, 7 homes",none
+32,,1,,contradicted,0,S03,15,"15 cats, 8 homes",none
+34,,1,,inconclusive,0,S03,21,"21 cats, 11 homes held out in turn",none
+35,,1,,supported,0,S03,7,"7 cats, 5 homes, 9 recordings, 40 clips",none
+36,,0,"check of files (zip dates and WAV layout), not a comparison of animals",inconclusive,0,S03,,,none
+37,,1,,supported,0,S03,16,"16 cats, 8 homes, later sessions scored",none
+38,,1,,inconclusive,0,S03,21,"21 cats, 11 homes held out in turn",none
+39,,1,,supported,1,S02,17,"S02 all 17 dogs, 11 dates held out in turn, 1608 events",none
+40,,1,,supported,1,S02,10,S02 10 dogs with 2 or more sessions,none
+41,,1,,inconclusive,0,S02,3,S02 3 aligned dogs of 13,81
+42,,1,,inconclusive,0,S02,13,"S02 13 dogs, 9 dates",none
+43,,1,,supported,0,S02,17,"S02 all 17 dogs, 11 dates, 1919 events",none
+44,,1,,inconclusive,0,S02,12,S02 12 reserved dogs,none
+45,,1,,inconclusive,0,S02,10,"S02 10 dogs, 7 dates",none
+46,,1,,inconclusive,0,S02,17,"S02 all 17 dogs, 25 sessions",none
+47,,0,"check of a procedure (width of bootstrap intervals), not a comparison about animals",supported,0,S01,126,DogSpeak 126 dogs,none
+48,,0,rebuild of #6 on the same data,supported,0,S01,,,none
+49,,1,,contradicted,0,S01,126,"DogSpeak 126 dogs, dogs held out",none
+50,,1,,supported,1,S68,35,"35 puppies, each day held out",none
+51,,1,,inconclusive,0,S40,12,"12 cats, 32 recordings",8
+53,,0,frozen test never ran (reference gate failed); only exploratory numbers,inconclusive,0,S75,,,none
+55,,0,blocked before scoring,other,0,S180,,,none
+56,,1,,supported,0,S01,126,DogSpeak 126 dogs,none
+57,,1,,contradicted,0,S01,40,DogSpeak 20 dogs of each of two breeds held out,none
+58,,1,,supported,0,S01,103,DogSpeak 103 dogs held out,none
+59,,1,,inconclusive,0,S01,126,DogSpeak 126 dogs,none
+61,,0,rebuild of #3 on the same data,supported,0,S02,,,none
+62,,1,,inconclusive,0,S51,36,36 dogs,none
+63,,0,"could not come out against its hypothesis: each dog heard its own sequence, so only p = 1 was possible",other,0,S30,,,none
+64,,1,,inconclusive,0,S77,16,16 dogs,none
+65,,1,,inconclusive,0,S01,126,DogSpeak 126 dogs,none
+66,,1,,supported,0,S166,40,"40 listeners, 24 growls of 18 dogs",none
+67,,0,"check of files (duration runs shared by two releases), not of animals",inconclusive,0,S01;S52,,,none
+68,,1,,supported,0,S01,126,DogSpeak 126 dogs,none
+69,,0,check of files (hash comparison),supported,0,S01;S84,,,none
+70,,0,source search,supported,0,S62;S94;S95;S96,,,none
+71,,1,,supported,0,S181,17,17 cats,none
+72,,1,,supported,0,S79,24,"24 cats, 13 homes",none
+73,,0,blocked before scoring,other,0,S97,,,none
+75,,1,,inconclusive,0,S93,16,"16 cats, Experiment 1",none
+76,,1,,supported,0,S121,30,"30 iNaturalist observations, 23 observers",none
+77,,1,,supported,0,S88,20,"20 observers, 110 recordings",87
+78,,1,,contradicted,0,S11;S88,149,"149 uploader accounts, 237 uploads",none
+81,,1,,contradicted,0,S02,14,"S02 14 dogs not scored in #41 (10 reserved, 4 explored)",41
+82,,1,,supported,0,S68,35,the same 35 puppies as #50,none
+83,,1,,supported,1,S01,32,"DogSpeak 32 dogs with 500 or more clips, 1920 new clips",none
+85,,1,,contradicted,0,S120,6,6 expert excerpts,none
+86,,1,,contradicted,0,S310,311,"held-out half of channels and accounts, 311 of 585 with words",none
+87,,1,,supported,0,S316,11,"11 recorders, 52 recordings",77
+88,,1,,supported,0,S88,10,10 of the 20 observers in #77,none
+89,,1,,inconclusive,0,S01,22,22 of the 32 dogs in #83,none
+90,,0,rebuild of #40 on the same data,supported,0,S02,,,none
+91,,1,,other,0,S160,117,117 dogs with whine pitch measured,none
+92,,0,rebuild of #77 on the same data,supported,0,S88,,,none
+93,,1,,inconclusive,0,S01,17,17 of the 32 dogs in #83,none
+94,,0,rebuild of #35 on the same data,supported,0,S03,,,none
+95,,1,,contradicted,0,S01,126,DogSpeak 126 dogs,none
+96,,0,rebuild of #29 on the same data,supported,0,S03,,,none
+97,,1,,inconclusive,0,S180,23,23 dogs that met a man and a woman,none
+98,,0,rebuild of #50 on the same data,supported,0,S68,,,none
+99,,1,,inconclusive,0,S180,23,"23 dogs, 274 listeners",none
+100,,1,,contradicted,0,S310,311,held-out halves over 21 splits of the channels in #86,none
+101,,1,,inconclusive,0,S180,56,"56 dogs, 283 listeners",none
+102,,1,,contradicted,0,S180,56,56 dogs,none
+103,,1,,inconclusive,0,S180,56,"56 dogs, 343 pairs, 269 listeners",none
+33,,draft,not on main,supported,0,S40,14,"S40 13 cats, across recordings",9;29
+52,,draft,not on main,supported,0,S180,56,"S180 56 dogs, each held out in turn",none
+54,,draft,not on main,supported,0,S68,35,"S68 35 puppies, litters held out",none
+74,,draft,not on main,inconclusive,0,S79,24,"S79 24 cats, homes held out",none

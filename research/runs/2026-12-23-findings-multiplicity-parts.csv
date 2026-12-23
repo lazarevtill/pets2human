@@ -1,0 +1,93 @@
+pr,tag,part,estimate,null,lo,hi,p_reported,sides,wrong_side,where
+1,,vocal macro-F1 vs label prior,0.376,0.325,0.254,0.434,,unknown,0,2026-12-21-c01-household-handle-control.md > Results
+1,,vocal minus handles macro-F1,-0.018,0,-0.192,0.110,,unknown,1,2026-12-21-c01-household-handle-control.md > Results
+3,,band minus broadband F1,0.000227,0,-0.001752,0.003213,,unknown,0,2026-12-21-d01-pant-boundaries.md > Result · 2026-12-21
+6,,random-split minus dog-held-out gap,0.068,0,0.056,0.082,,unknown,0,"2026-12-21-dogspeak-split-inflation.md > Results, 2026-12-21"
+7,,corrected gain at the call (points),-3.3,0,-6.6,-0.2,0.99,1,0,2026-12-21-b01-play-human-response.md > Results
+7,,gain minus before-call control (points),-2.6,0,-5.9,1.1,,unknown,1,2026-12-21-b01-play-human-response.md > Results
+8,,call length tau,-0.042,0,-0.159,0.131,0.51,2,0,2026-12-21-cat-call-order.md > Results
+8,,time within 15 dB of peak tau,0.076,0,-0.040,0.277,0.21,2,0,2026-12-21-cat-call-order.md > Results
+9,,meow swap accuracy,0.871,0.5,0.720,1.000,0.00005,1,0,2026-12-21-cat-identity-one-household.md > Results
+9,,meow minus handles,0.366,0,0.021,0.712,0.00025,1,0,2026-12-21-cat-identity-one-household.md > Results
+10,,ratio of odds ratios,11.4,1,2.2,68,0.0019,2,0,2026-12-21-dog-call-reactions.md > Results
+11,,rhythm AUC,0.507,0.5,0.446,0.549,0.75,2,0,2026-12-21-play-pant-rhythm.md > Results
+16,,mean dog F1 at 100 ms,0.25,0.5,0.18,0.31,,unknown,1,2026-12-21-d01-annotation-agreement.md > Results · 2026-12-21
+27,,one-second F1 vs 2/3 floor,0.748,0.6667,0.708,0.799,,unknown,0,2026-12-22-d01-pant-seconds.md > Results
+27,,gain over local shuffle vs 0.10,0.225,0.10,0.168,0.282,,unknown,0,2026-12-22-d01-pant-seconds.md > Results
+28,,centred meow F1 vs within-cat shuffles,0.455,0.329,0.376,0.534,0.001,1,0,"2026-12-22-c01-cat-mean-composition-null.md > Results · 2026-12-22 (code `ce31a52`, run once, 159 s, no crash)"
+29,,meow swap accuracy,0.788,0.5,0.492,1.000,0.00005,1,0,2026-12-22-t9-identity-other-homes.md > Results
+29,,meow minus handles,0.344,0,0.012,0.677,0.00025,1,0,2026-12-22-t9-identity-other-homes.md > Results
+30,,meow triplet accuracy,0.660,0.5,0.356,0.963,0.057,1,0,"2026-12-22-c01-within-cat-bf-sessions.md > Results, scored once on 2026-12-22"
+30,,meow minus handles,0.102,0,-0.393,0.598,0.346,1,0,"2026-12-22-c01-within-cat-bf-sessions.md > Results, scored once on 2026-12-22"
+31,,"F0 change, food minus isolation (semitones)",-0.05,0,-1.97,1.96,0.52,1,0,2026-12-22-c01-food-isolation-f0-slope.md > Results (2026-12-22)
+32,,handles triplet accuracy,0.309,0.5,0.072,0.545,0.95,1,0,2026-12-22-c01-handles-room-positive-control.md > Results
+34,,meow gain from abstaining,0.193,0,0.085,0.311,,unknown,0,"2026-12-22-c01-abstention-pilot.md > Result (scored once, 2026-12-22)"
+34,,meow minus handles gain,0.175,0,0.019,0.340,,unknown,0,"2026-12-22-c01-abstention-pilot.md > Result (scored once, 2026-12-22)"
+35,,handle to gap match accuracy,0.985,0.5,0.938,1.000,0.00005,1,0,2026-12-22-c01-handles-vs-gap-background.md > Results
+37,,"meow macro-F1 vs prior, later sessions",0.556,0.332,0.497,0.707,,unknown,0,"2026-12-22-c01-time-forward-split.md > Results (scored once, 2026-12-22)"
+37,,"meow minus handles, later sessions",0.119,0,0.045,0.268,,unknown,0,"2026-12-22-c01-time-forward-split.md > Results (scored once, 2026-12-22)"
+38,,pitch macro-F1 vs prior,0.352,0.325,0.267,0.399,,unknown,0,2026-12-22-c01-pitch-only-arm.md > Results
+38,,pitch minus handles,-0.042,0,-0.176,0.030,,unknown,1,2026-12-22-c01-pitch-only-arm.md > Results
+39,,vocal minus background macro-F1,0.249,0,0.199,0.299,,unknown,0,2026-12-22-s02-sound-type-vs-background.md > Results (2026-12-22)
+39,,vocal macro-F1 vs label prior,0.463,0.243,0.425,0.494,,unknown,0,2026-12-22-s02-sound-type-vs-background.md > Results (2026-12-22)
+40,,vocal minus background accuracy,0.110,0,0.026,0.199,0.024,1,0,2026-12-22-s02-pant-identity-sessions.md > Results
+41,,collar minus room pant-time score,0.013,0,-0.001,0.032,,unknown,0,2026-12-22-d01-collar-mic-pants.md > Primary: pant-time score on the 3 aligned dogs (descriptive)
+42,,matched AUC,0.592,0.5,0.479,0.642,,unknown,0,2026-12-22-d01-relabel-intermediate.md > Result · 2026-12-22
+43,,random-split minus date-held-out gap,0.051,0,0.020,0.060,,unknown,0,"2026-12-22-s02-event-split-inflation.md > Results, 2026-12-22"
+44,,learned minus broadband score,0.116,0,0.076,0.183,,unknown,0,2026-12-22-d01-learned-frame-detector.md > Primary statistic and verdict
+45,,pitch shift vs +1 semitone bar,2.65,1,0.75,4.24,,unknown,0,"2026-12-22-b01-human-pitch-after-dog.md > Results (scored once, 2026-12-22, at `5622ae4`)"
+46,,pant tau over session,-0.038,0,-0.240,0.167,0.70,2,0,2026-12-22-t11-pant-trend-session.md > Results (2026-12-22)
+46,,pant minus voiced tau,0.139,0,-0.113,0.409,0.27,2,0,2026-12-22-t11-pant-trend-session.md > Results (2026-12-22)
+49,,descriptor F1 vs shuffled labels,0.210,0.188,0.190,0.230,0.060,1,0,2026-12-22-t6-recording-descriptors.md > Results
+49,,share of cepstral score vs 0.25,0.092,0.25,0.007,0.175,,unknown,1,2026-12-22-t6-recording-descriptors.md > Results
+50,,whine pairwise accuracy,0.968,0.5,0.942,0.987,0.001,1,0,"2026-12-22-ext-puppy-whine-identity.md > Results (2026-12-22, scored once)"
+51,,"tau inside 0.25 margin, bootstrap interval",0.122,0.25,-0.024,0.299,,unknown,0,2026-12-22-ext-s40-meow-order.md > Results
+51,,"tau inside 0.25 margin, sign-flip interval",0.122,0.25,-0.001,0.286,,unknown,0,2026-12-22-ext-s40-meow-order.md > Results
+56,,gap difference between breed-count settings,0.089,0,0.083,0.095,,unknown,0,"2026-12-22-h3-dogspeak-threshold-promise.md > Result, 2026-12-22: scored once after the resume"
+57,,two-breed dog AUC vs shuffles,0.842,0.493,0.714,0.945,0.002,1,0,"2026-12-22-t6-size-matched-breeds.md > Results, 2026-12-22"
+57,,two-breed dog AUC vs 0.55 bar,0.842,0.55,0.714,0.945,,unknown,0,"2026-12-22-t6-size-matched-breeds.md > Results, 2026-12-22"
+58,,quiet-frame F1 vs shuffles,0.366,0.197,0.333,0.398,0.005,1,0,"2026-12-22-t6-residual-frames.md > Results, 2026-12-22, scored once"
+58,,quiet share vs 0.25,0.62,0.25,0.51,0.74,,unknown,0,"2026-12-22-t6-residual-frames.md > Results, 2026-12-22, scored once"
+58,,loud-frame guard vs shuffles,0.467,0.195,0.425,0.508,0.005,1,0,"2026-12-22-t6-residual-frames.md > Results, 2026-12-22, scored once"
+59,,novelty AUROC vs 0.6 bar,0.561,0.6,0.519,0.602,,unknown,1,"2026-12-22-h3-dogspeak-unseen-breed.md > Results, 2026-12-22"
+62,,grunt minus human sound,0.083,0,-0.037,0.204,0.25,2,0,2026-12-22-ext-s51-grunt-vs-human.md > Results
+64,,"whine in gaze minus control (s), Holm over three outcomes as the rule required",7.0,0,1.4,12.9,0.069,2,0,2026-12-22-ext-whine-gaze-control.md > Results
+65,,identity ratio vs 0.8 bar,0.833,0.8,0.762,0.903,,unknown,0,"2026-12-22-dogspeak-identity-file-blocks.md > Results, 2026-12-22"
+65,,random-clip top-1 vs chance (guard),0.256,0.008,0.228,0.286,,unknown,0,"2026-12-22-dogspeak-identity-file-blocks.md > Results, 2026-12-22"
+66,,balanced accuracy vs 1/3,0.635,0.3333,0.517,0.748,,unknown,0,"2026-12-22-ext-growl-listener-grouping.md > Results (2026-12-22, scored once)"
+68,,breed difference in non-dog share (Kruskal-Wallis H),14.5,,,,0.004,2,0,"2026-12-22-dogspeak-yamnet-label-validity.md > Results, 2026-12-22"
+71,,female minus male speed-up (s),0.111,0,0.044,0.190,0.008,2,0,"2026-12-22-ext-kitten-arousal-cat-level.md > Results (2026-12-22, scored once)"
+72,,gaze ratio vs 1.90 margin,0.73,1.90,0.54,1.004,,unknown,0,2026-12-22-ext-cat-call-gaze-null.md > Results · 2026-12-22
+75,,all-cat rebound,0.64,0,0.07,1.20,0.052,2,0,"2026-12-22-ext-own-name-selection.md > Primary: Experiment 1, every cat"
+75,,habituated-cat rebound vs selection-only simulation,0.95,0.18,,,0.0004,1,0,2026-12-22-ext-own-name-selection.md > Rival: selection alone
+76,,kappa vs 0,0.585,0,0.335,0.815,,unknown,0,2026-12-22-ext-yamnet-cat-labels.md > Primary result
+77,,background match accuracy,0.770,0.5,0.652,0.882,0.0001,1,0,2026-12-22-ext-inat-background-recorder.md > Primary and named checks (corrected run; checks uncorrected)
+78,,count effect (%) vs +25% margin,6.8,25,0.9,17.4,,unknown,1,2026-12-22-ext-meow-time-vs-count.md > Corrected analysis on 2026-12-22
+78,,time effect (%) vs -20% margin,-5.5,-20,-16.1,-0.1,,unknown,1,2026-12-22-ext-meow-time-vs-count.md > Corrected analysis on 2026-12-22
+81,,collar minus room pant-time score,0.025,0,-0.019,0.073,,unknown,0,2026-12-23-d01-collar-fresh-dogs.md > Primary: pant-time score on the 14 fresh dogs
+82,,across-room accuracy,0.941,0.5,0.900,0.972,0.001,1,0,2026-12-23-t50-whine-room-split.md > Primary
+82,,within minus across room vs 0.05 margin,-0.014,0.05,-0.059,0.028,,unknown,0,2026-12-23-t50-whine-room-split.md > Primary
+83,,far to near ratio vs 0.8 bar,0.963,0.8,0.864,1.092,,unknown,0,"2026-12-23-t65-file-band-distance.md > Results, 2026-12-23"
+83,,near-band accuracy (guard),0.876,0.5,0.818,0.920,0.001,1,0,"2026-12-23-t65-file-band-distance.md > Results, 2026-12-23 (estimate, interval); label-shuffle null item in the checks below it (p)"
+85,,"unmapped excerpts named Meow or Purr, of 6, vs 1",2,1,,,,unknown,1,2026-12-23-t76-yamnet-cat-specificity.md > Primary: six unmapped Kappel excerpts
+86,,within-channel skill vs 0.02 bar,0.0021,0.02,-0.0088,0.0104,,unknown,1,2026-12-23-dog-lexical-channel-null.md > Primary result on E
+87,,background match accuracy,0.831,0.5,0.702,0.954,0.0001,1,0,2026-12-23-t9-inat-dog-background.md > Primary and named checks (checks uncorrected)
+88,,far-pair match accuracy,0.807,0.5,0.600,0.941,0.0004,1,0,2026-12-23-t9-inat-cat-place.md > Results
+89,,quiet share of far score vs 0.8 bar,0.852,0.8,0.691,1.029,,unknown,0,"2026-12-23-t65-quiet-frame-identity.md > Results, 2026-12-23"
+89,,loud far-band accuracy (guard),0.837,0.5,0.766,0.900,0.001,1,0,"2026-12-23-t65-quiet-frame-identity.md > Results, 2026-12-23 (estimate, interval); label-shuffle null item in the checks below it (p)"
+91,,crude odds ratio,2.05,1,0.87,5.36,0.077,1,0,2026-12-23-t60-nlp-whine-count.md > Results · 2026-12-23
+91,,odds ratio within count fifths,1.02,1,0.34,3.13,0.62,1,0,2026-12-23-t60-nlp-whine-count.md > Results · 2026-12-23
+93,,leading-frame accuracy,0.689,0.5,0.619,0.754,0.001,1,0,"2026-12-23-t65-lead-trail-quiet.md > Results, 2026-12-23"
+93,,trailing minus leading vs 0.05 margin,0.069,0.05,-0.006,0.138,,unknown,1,"2026-12-23-t65-lead-trail-quiet.md > Results, 2026-12-23"
+95,,distance AUROC vs 0.6 bar,0.535,0.6,0.525,0.547,,unknown,1,"2026-12-23-t59-distance-novelty.md > Results, 2026-12-23"
+97,,man minus woman formant spacing (Hz),57.3,0,-28.6,159.1,0.31,2,0,"2026-12-23-growl-stranger-sex-within-dog.md > Results, 2026-12-23"
+99,,dog-level share of choices,0.527,0.5,0.463,0.589,0.40,2,0,2026-12-23-s180-listener-choice-dog-units.md > Results (2026-12-23)
+100,,median within-channel link vs 0.02 bar,0.0040,0.02,,,,unknown,1,2026-12-23-t86-frequent-words-heldout.md > Primary arm: the 35 most frequent words (decides)
+101,,dog-level lower-formant share,0.481,0.5,0.442,0.519,0.30,2,0,2026-12-23-s180-formant-choice-within-dog.md > Results (2026-12-23)
+102,,"rho, avoidance change vs formant change",-0.155,0,-0.379,0.083,0.27,2,0,2026-12-23-s180-growl-avoidance-within-dog.md > Results (2026-12-23)
+103,,pair-level lower-formant share,0.414,0.5,0.322,0.503,0.060,2,0,2026-12-23-s180-cue-conflict-between-dogs.md > Results (2026-12-23)
+33,,pairwise accuracy across recordings,0.921,0.5,0.809,1.000,0.00005,1,0,#33 record > Results
+52,,held-out R2 of formant spacing,0.30,0,0.04,0.54,0.0005,1,0,#52 record > Results
+54,,within-puppy AUC,0.886,0.5,0.821,0.943,0.001,1,0,#54 record > Primary results
+54,,gain over day only,0.279,0,0.146,0.404,,unknown,0,#54 record > Primary results
+74,,log-loss gain with homes held out,-0.019,0,-0.042,0.002,0.62,1,1,#74 record > Part A

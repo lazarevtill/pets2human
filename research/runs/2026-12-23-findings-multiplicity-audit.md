@@ -85,6 +85,30 @@ rules above are meant to leave little room for choice.
 - Stop condition: one settled table, one adjustment run.
 - Publication: a table of statistics already public in this repository, with links. No animal-level data.
 
+## Amendment 1 · 2026-12-23, before any adjusted value was computed
+
+Two agents filled in the tables separately. They agreed on the family decision for 88 of 89 log rows and on the deciding
+p-value for 59 of 63 tests. No number was read differently, though #78 was entered in two units. The five differences came from cases this plan had not settled. The
+rulings below were written after seeing the unadjusted values and before running any adjustment.
+
+1. **Wrong side.** If a required result lies on the wrong side of its null or bar, its interval could still give a small
+   two-sided p, although it speaks against the hypothesis. Such a comparison gets p = 1. That applies to 13 of the 87.
+2. **Conditions on a point value alone** have no null distribution and are not comparisons. This affects #3, #40 and #86.
+   In #40, an index entry, the rule also asked that same-date pairs score above 0.5. They scored 0.53.
+3. **#47 is out.** It checks how wide a kind of interval is, not anything about animals.
+4. **#64** uses its Holm-adjusted p (0.069), because its frozen rule did.
+5. **#68** compares several breeds at once. Such a test has no direction, so its p is not doubled.
+6. **#46** counts as inconclusive, as its record says. Its frozen label was "contradicted at this scale".
+
+**Added sensitivity, which cannot change the verdict: intervals first.** For #9 and #29 the reported p for "meow beats
+background" (0.00025) comes from reordering clips among the same cats, under a null with no cue in either recording part.
+Their intervals treat cats as the sample and barely clear zero. The primary keeps the plan's rule and uses the reported
+p. The sensitivity uses the interval wherever a comparison has both. Rough mental estimates for #9 and #29 on that basis
+(about 0.04 each) were made before this was written.
+
+Settled tables: [tests](2026-12-23-findings-multiplicity-tests.csv) and
+[required comparisons](2026-12-23-findings-multiplicity-parts.csv).
+
 ## Handoffs and track record
 
 - Track ID: T-108; parent contributions are the six index entries (#9, #29, #39, #40, #50, #83)

@@ -32,6 +32,17 @@ class FindingsMultiplicity(unittest.TestCase):
         self.assertEqual(m.part_p(part("1", "0.02", "2"))[0], 0.02)
         self.assertEqual(m.part_p(part("1", "0.7", "1"))[0], 1.0)
 
+    def test_a_result_on_the_wrong_side_never_counts_as_evidence(self):
+        wrong = {**part("1", estimate="0.1", null="0.5", lo="0.05", hi="0.15"), "wrong_side": "1"}
+        self.assertEqual(m.part_p(wrong)[0], 1.0)
+        self.assertLess(m.part_p({**wrong, "wrong_side": "0"})[0], 0.001)
+
+    def test_the_sensitivity_takes_the_interval_when_both_are_given(self):
+        both = part("1", "0.0001", "2", "1.0", "0.0", "0.0", "2.0")
+        self.assertEqual(m.part_p(both)[0], 0.0001)
+        self.assertAlmostEqual(m.part_p(both, prefer_interval=True)[0], 0.05, places=3)
+        self.assertEqual(m.part_p(part("1", "0.02"), prefer_interval=True)[0], 0.02)
+
     def test_every_required_part_must_pass(self):
         tests = [row("1", index="1")]
         got = m.family(tests, [part("1", "0.001"), part("1", "0.04")])
