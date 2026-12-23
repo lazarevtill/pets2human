@@ -185,9 +185,10 @@ brightness alone does not do what YAMNet does.
 
 ### Finding a call (control 2)
 
-Share of clips with at least one window at or above the threshold, for any of the six dog-call classes.
+For each uploader and label, we measured the share of clips with at least one window at or above the threshold for any of the six dog-call classes.
+We then averaged those shares, giving each uploader equal weight within each label.
 
-| Threshold | Barks found | Growls found |
+| Threshold | Mean share of bark clips flagged | Mean share of growl clips flagged |
 | --- | ---: | ---: |
 | 0.05 | 86% (81 to 91) | 96% (87 to 100) |
 | 0.1 | 85% (80 to 90) | 92% (80 to 100) |
@@ -229,8 +230,8 @@ Howl was the top dog-call class in 24 of 27 clips with "howl" in the title (17 u
 
 [#110](https://github.com/lazarevtill/pets2human/pull/110) counts a window as a dog call when any of the six classes reaches 0.05. In FSD50K at that setting:
 
-- **Missed calls:** a call is found in 86% (81 to 91) of bark clips and 96% (87 to 100) of growl clips. This counts clips. The share of single calls
-  found is not measured.
+- **Clips flagged.** Averaged equally across uploaders, 86% (81 to 91) of bark clips and 96% (87 to 100) of growl clips triggered at least one flag.
+  Recall for individual calls was not measured.
 - **False alarms:** 1.5 (0.9 to 2.1) per minute on human voices, 1.5 (1.0 to 2.1) on other animals, 3.8 (2.9 to 4.6) on cats and 0.5 (0.2 to 0.9) on the rest.
 - **By window:** 2.0% (1.2 to 2.9) of windows are flagged on voices and 0.8% (0.3 to 1.4) where there is neither animal nor voice. #110 chose its setting on
   clips without an animal, where 0.5% were flagged. Voices alone give more.
