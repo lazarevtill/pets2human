@@ -221,9 +221,91 @@ shuffle runs the 20 repeats and keeps their mean Δ.
   therefore show little, whatever the true link.
 - Whether HNR missingness relates to the owner's answer was not computed and stays unseen until scoring.
 
+## Amendment 3 · 2026-12-23, with the harness, before any score
+
+The missing input was the maintainer's permission to fit a model. On 2026-12-23 the maintainer told the agents
+to go ahead with all permitted, clearly licensed work. This run relies on that general instruction, which is
+recorded outside this repository. The maintainer has not reviewed the data profile below. The runner is Claude
+Code (Opus 5.6), as analyst and data steward. The plan above is unchanged.
+
+**This test is less blind than planned.** After the plan was frozen, [PR #91](2026-12-23-t60-nlp-whine-count.md)
+looked at the same table with the owner's answer, in-sample. The runner read that record before writing the
+harness. What in it could have foretold the answer:
+
+- Dogs reported as having problems made more f0 whines (median 25 against 15, AUC 0.61, 117 dogs). Whine count
+  is an input here, so this hints at some gain.
+- That link sits mostly below 5 whines: 7 of 26 such dogs were reported yes, against 47 of 91 above. The frozen
+  HNR rule drops mostly dogs that whined little. So little of the link should be left among the 84 dogs. This
+  hints at a small gain in the primary and more room for one in check 7.
+- Within groups of similar whine count, non-linear phenomena did not go with the answer (odds ratio 1.02), and
+  above 4 whines nearly every dog had them. The NLP ratio gave AUC 0.52. This hints at nothing from check 4 and
+  from two of the six whine measures.
+- 54 of 55 yes-dogs made an f0 whine, against 63 of 78 no-dogs. This bears on check 6, which was already not
+  blind.
+
+It did not look at HNR, jitter, entropy or the behaviour scores next to the answer, and it predicted nothing on
+held-out dogs. The forecast (Δ below 0.05) was written before it and stays.
+
+**Choices the plan left open, settled now.**
+
+1. *Folds.* scikit-learn 1.7.2, `RepeatedStratifiedKFold(5, 20, random_state=20261222)`, dogs in table order.
+2. *Check 1.* The folds are redrawn for each shuffled set of answers, so they stay stratified.
+3. *Check 2.* Each sample draws as many yes-dogs and no-dogs as there are, with replacement. The scaler is
+   refitted too.
+4. *Random streams.* Every interval starts a fresh generator from the seed. The same dog draws therefore serve
+   both models and their difference. Percentiles use numpy's default rule.
+5. *Check 3* also gets the interval, as Amendment 2 says.
+6. *Verdict.* The table is read from the top. The falsifier line under it is wider than the row "Contradicted":
+   an interval that includes 0 meets the falsifier but can still be "Inconclusive". The table gives the
+   verdict. The falsifier is reported beside it.
+7. *Second route.* `experiments/separation_whine_srd_recheck.py`, written before the score, shares no code with
+   the harness: its own table reading and eligibility, its own Newton solver, rank-based AUC and its own
+   bootstrap draws. It uses the same folds, so point estimates can be compared, and then 20 other splits. It
+   cannot change the verdict.
+
+**Inspection before fitting.** 84 dogs, 14 inputs, no missing values, no duplicate rows, 41 yes and 43 no. No
+input is a near-copy of the answer (an automatic screen at correlation 0.95; no smaller value was printed). The
+100 test folds hold 16 or 17 dogs, 8 or 9 of them yes, with no dog in both training and test part. The largest
+correlation between two inputs is 0.50. The baseline inputs explain 7% to 31% of each whine measure, so the
+whine measures are not copies of the behaviour scores. Input correlations with the answer were not looked at.
+
+### Added calculation, before the score: how small a gain could 84 dogs show?
+
+This is not part of the frozen plan and does not change the verdict rule. It keeps the real inputs of the 84
+dogs and the class sizes, and replaces the owners' answers with simulated ones. The answers come from a
+logistic model with a random mix of the baseline inputs and a random mix of the whine measures, scaled so that
+the best possible whine model has a chosen true gain in AUC. Each simulated set then goes through the frozen
+folds, model, interval and verdict table, 100 times per row. A faster solver for the same model is used here
+only; a test checks it against the frozen one. Output:
+[`2026-12-22-ext-separation-whine-srd-power.json`](2026-12-22-ext-separation-whine-srd-power.json).
+
+| Baseline AUC | True gain | Supported | Contradicted | Inconclusive | Mean measured gain | Median interval width |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0.60 | 0.00 | 4% | 35% | 61% | +0.004 | 0.16 |
+| 0.60 | 0.05 | 19% | 14% | 67% | +0.047 | 0.18 |
+| 0.60 | 0.10 | 39% | 7% | 54% | +0.091 | 0.20 |
+| 0.60 | 0.15 | 67% | 0% | 33% | +0.142 | 0.21 |
+| 0.60 | 0.20 | 96% | 0% | 4% | +0.196 | 0.22 |
+| 0.75 | 0.00 | 0% | 77% | 23% | -0.031 | 0.11 |
+| 0.75 | 0.05 | 19% | 17% | 64% | +0.045 | 0.16 |
+| 0.75 | 0.10 | 59% | 4% | 37% | +0.106 | 0.19 |
+| 0.75 | 0.15 | 85% | 0% | 15% | +0.161 | 0.21 |
+| 0.75 | 0.20 | 100% | 0% | 0% | +0.231 | 0.22 |
+
+Each share has a sampling error of up to 5 points. A first attempt with 200 sets per row was stopped for time
+after its first row (no gain: 2.5% supported, 39% contradicted). The number of sets was then halved. Nothing
+else changed.
+
+**Reading, fixed before the score.** This sample finds large gains only. A true gain of 0.15 is called
+"Supported" in 67% to 85% of the sets, and 0.20 in nearly all. A true gain of 0.05, the smallest the plan
+calls useful, is called "Supported" in about 1 set in 5 and mostly ends "Inconclusive". With no true gain, the
+rule wrongly says "Supported" in 0% to 4% of sets. So "Inconclusive" would not mean the whines add nothing,
+and "Contradicted" is possible with a true gain of 0.05 (14% to 17%). The simulated answers follow the model's
+own form, which is kind to the test. Real answers may not.
+
 ## Results
 
-Not scored.
+Not scored yet.
 
 ## Handoffs and track record
 
