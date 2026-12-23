@@ -2,7 +2,8 @@
 
 - Status: **supported within scope** ([results](#results)): matching accuracy 0.921 (0.809 to 1.000) across
   recordings. This covers cat plus home, recording setup and the authors' filtering, not voice alone. Plan frozen
-  at `e2910dc`, scored once from `c934702` on 2026-12-23. Not yet checked independently.
+  at `e2910dc`, scored once from `c934702` on 2026-12-23. An [independent check](#independent-check-2026-12-23) the
+  same day got the same numbers.
 - Species and scope: domestic cats; the 14 cats whose meows are measured in the published supplement of
   Russo, Schild and Knörnschild 2025 (S40). Published per-call measurements only; no audio exists here.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner; Claude Code (Opus 5.5) acts as
@@ -360,10 +361,15 @@ per-call filtering*. It is not shown to be the voice alone, because the table ha
 
 **Evidence strength:** moderate for that combined pattern, on one published table. It is weak for voice alone.
 
+**Beside the article.** Its authors found *less* individual information in meows than in purrs. Their abstract gives
+63.2% of meows and 84.6% of purrs named correctly; their results section gives 65.2% and 76.1%. This run did not score
+purrs and does not dispute that. The 0.921 cannot be set beside 63.2%. It chooses between two pairings (chance 50%)
+from averages over recordings. The article names one call among 14 cats (chance 7.1%). The matching figure here is 66.3%.
+
 ### Exploratory: does the filter setting alone match cats?
 
-This check was chosen before scoring as a rival to examine, but its method and code were written after the frozen
-scores were seen. It changes no verdict.
+Amendment 1 named this rival before scoring but planned no check of it. The method and code were written after the
+frozen scores were seen. It changes no verdict.
 [Code](../../experiments/cat_identity_s40_explore.py) at `868796e`,
 [aggregate JSON](2026-12-22-t9-s40-identity-dates-explore.json).
 
@@ -382,17 +388,54 @@ label. The same matching rule and shuffles were applied without any measurement.
   differ in writing may be nearly the same setting, and the check cannot see that. The effect of a filter on the
   measurements was not tested.
 
+### Exploratory, by the independent checker
+
+Chosen and written by the checker after the scores were public, without using the author's code. It changes no verdict.
+[Code](../../experiments/cat_identity_s40_check.py),
+[aggregate JSON](2026-12-22-t9-s40-identity-dates-check.json). Chance is 0.5; p comes from 1,000 shuffles.
+The filter limits come from reading the filter field as a low and a high limit. The last row uses every two recordings
+of each cat within the day, paired both ways, and shuffles recordings only within the day.
+
+| Attempt to explain the result away | Cats | Matches | Matching accuracy (95% interval) | p |
+| --- | --- | --- | --- | --- |
+| Call length alone | 13 | 279 | 0.695 (0.525 to 0.866) | 0.001 |
+| Spectral centroid alone | 13 | 279 | 0.596 (0.372 to 0.820) | 0.065 |
+| MFCC 1 to 10 alone | 13 | 279 | 0.885 (0.739 to 1.000) | 0.001 |
+| Without MFCC 1, the one closest to spectral tilt | 13 | 279 | 0.904 (0.803 to 1.000) | 0.001 |
+| MFCC 2 to 10, with length, centroid and MFCC 1 regressed out | 13 | 279 | 0.902 (0.777 to 1.000) | 0.001 |
+| All 12, with the two filter limits regressed out | 13 | 279 | 0.917 (0.810 to 1.000) | 0.001 |
+| Only recordings with no filter setting in common | 7 | 31 | 0.906 (0.593 to 1.000) | 0.001 |
+| Only recordings on different day tokens | 10 | 91 | 0.892 (0.670 to 1.000) | 0.001 |
+| Only recordings on the same day token | 10 | 51 | 0.903 (0.653 to 1.000) | 0.001 |
+| Male cats only | 11 | 187 | 0.926 (0.829 to 1.000) | 0.001 |
+| Without the three cats that match best | 10 | 189 | 0.843 (0.708 to 0.978) | 0.001 |
+| Cats recorded in turns on the same day | 5 | 7 pairs | 0.825 (no interval) | 0.009 |
+
+- **Length, centroid or tilt alone do not explain it.** The MFCCs above the first carry most of it.
+- **Cats recorded in turns.** On two day tokens the recording numbers switch back and forth between cats. Those five
+  cats probably shared a place, a day and a recorder, so a difference between homes should not separate them. They
+  still matched above chance. This weakens the home rival but does not remove it: they may have been in different
+  rooms, the shared place is inferred from numbering, and there are only seven pairs of cats.
+- **The primary test alone cannot separate a cat from a day.** In 200 simulated tables with a random offset per
+  recording and no cat effect, accuracy averaged 0.50 and p was 0.01 or less in 0.5% of tables. With an offset per
+  cat and day token instead, and still no cat effect, accuracy averaged 0.78 and p was 0.01 or less in 96%. The
+  claim beyond one day therefore rests on S1 and the different-day row, and on the tokens being dates.
+
 ### Remaining confounds
 
 - **Home, room, distance and recording setup.** This is the strongest rival left. It predicts the same primary, S1
-  and S2 results as a stable voice.
+  and S2 results as a stable voice. The article says its cats lived in twelve households and two shelters; the
+  meow table does not say which cat lived where.
 - Sex, age, size, breed and situation are not controlled.
 - The authors chose which calls to cut, filter and measure.
 
 ### Deviations
 
 - No frozen rule was changed. Scoring happened on 2026-12-23, a day after the date in the command's file name.
-- The exploratory check above was added after scoring.
+- The exploratory checks above were added after scoring.
+- Added by the checker: amendment 1 asked for the maintainer's explicit acceptance of the licence basis for this fitting.
+  The direction of 2026-12-23 is general and does not name this file. An agent judged that it applies, as
+  [resumption note 2](#resumption-note-2-before-any-score) says. The maintainer has not confirmed that judgement.
 
 ### One next discriminating test
 
@@ -437,6 +480,39 @@ meows but not from the call-free stretches. A home or setup pattern predicts bot
 - Scoring, 2026-12-23: Claude Code (Opus 5.6), acting for @lazarevtill as data steward and analyst in one. It recorded
   the source decision, wrote the code and tests, profiled the inputs without scoring (no missing, duplicate or
   constant values; 4 to 53 calls per cat), and ran the frozen command once. It then wrote the exploratory check.
-- Open: an independent check of the scored commit. The comparison with a plain loop in the tests is a self-check.
+- The comparison with a plain loop in the tests is a self-check. The check of the scored commit is
+  [below](#independent-check-2026-12-23).
+- Open: the maintainer's review, including the licence basis.
 - Ledgers: [LOG](../../LOG.md), [source use](../../SOURCES.md#use-log) and
   [discovery review](../../DISCOVERY_REVIEWS.md), each with a PR #33 row.
+
+### Independent check, 2026-12-23
+
+A second Claude agent (Opus 5.6) checked head `335de04`. It did not write this work. It was not blind: its
+instructions quoted the primary score and interval. It wrote its own scorer from the plan and amendment 1, and noted
+its numbers before opening the author's code, output or results section.
+
+| Quantity | Checker | Published |
+| --- | --- | --- |
+| Parsing check | 183 of 276, 66.3% | 66.3% |
+| Primary | 0.9214 (0.8089 to 1), p = 0.0002 | 0.92137 (0.80888 to 1), p = 0.00005 |
+| S1 | 0.9704 (0.8790 to 1), p = 0.0002 | 0.97037 (0.87904 to 1), p = 0.00005 |
+| S2 gap | 58.81% − 33.24% = 25.57 points (15.3 to 36.4) | 25.57 points (15.1 to 36.5) |
+| S2b gap | 61.97% − 30.30% = 31.67 points (19.0 to 44.8) | 31.67 points (19.1 to 44.9) |
+
+Each checker p is the smallest that its 5,000 orders can give. The gap intervals differ only by random draws.
+
+- **Order of work:** the plan's rules are unchanged since `e2910dc`; amendment 1's additions inside the plan are marked
+  as such, and its text is unchanged since `9ec941a`. The source decision (`4278e59`) came before the code
+  (`c934702`), and GitHub's push log shows the code pushed before the output commit (`5b1b46f`) was made.
+- **Licence:** the checker read the article page and both publisher forms. The page licenses "this article" under
+  CC BY 4.0 and does not name the supplement. Both forms define the article "including any supplementary
+  information". The record states this and the remaining gap correctly.
+- **Privacy:** a scan of the diff, PR body and commit messages against the workbook found no cat name, call file name,
+  recording number or date token, and no home path or private email.
+- **Tests:** the 13 tests passed (exit code 0). Two more now cover the checker's script.
+- **Fixed, wording only:** the article's purr finding was missing from the results; the filter check was said to be
+  chosen before scoring; the general nature of the maintainer's direction was missing from the deviations; the shelters
+  were not mentioned; the source row left out the grouping fields.
+- **No analysis error found.** Not checked: the audio, whether the tokens are dates, where each cat lived, and which
+  agreement the authors signed.

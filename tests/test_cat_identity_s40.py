@@ -210,5 +210,23 @@ class FilterLabel(unittest.TestCase):
         self.assertEqual(explore.labels(rows), ["0,120", "0512"])
 
 
+@unittest.skipIf(np is None, "needs experiments/c01_requirements.txt")
+class CheckerScript(unittest.TestCase):
+    def test_agrees_with_the_frozen_statistic(self):
+        from experiments import cat_identity_s40_check as check
+        calls = synthetic(.3, seed=1)
+        ours, theirs = study.matching(calls, "recording", orders=50), check.Match(
+            calls["x"], calls["cat"], np.array(calls["recording"])).summary(orders=50)
+        self.assertEqual((ours["pairs"], ours["matches"]), (theirs["pairs"], theirs["matches"]))
+        self.assertTrue(np.allclose([ours["accuracy"], *ours["ci95"]], [theirs[k] for k in ("accuracy", "low", "high")]))
+
+    def test_same_day_group_needs_interleaved_cats(self):
+        from experiments import cat_identity_s40_check as check
+        cat, rec = np.repeat([0, 1, 0, 1, 2, 2, 3], 6), np.repeat([1, 2, 3, 4, 5, 6, 7], 6)  # 0 and 1 alternate, 2 does not
+        x = 9 * np.eye(12)[cat] + np.random.default_rng(0).normal(size=(42, 12))
+        found = check.same_day_group({"X": x, "cat": cat, "rec": rec, "day": np.where(cat < 2, 101, 102)}, orders=20)
+        self.assertEqual((found["days"], found["cats"], found["recordings"], found["accuracy"]), (1, 2, 4, 1))
+
+
 if __name__ == "__main__":
     unittest.main()
