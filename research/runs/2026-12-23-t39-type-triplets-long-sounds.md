@@ -202,8 +202,9 @@ estimate is 0.009 above the falsifier bar and the lower end is below it. The for
 | V − D | 0.050 | 0.034 to 0.081 |
 
 One of the 2,000 draws left out a type pair. The background is not informative (its interval
-holds 0.5). Control 1 passed: duration alone scores near 0.5 on the matched triplets, so the
-matching removed duration as a cue.
+includes 0.5). Duration alone scored 0.509 after matching, below the control's 0.55 bar even
+at the upper interval limit (0.519). The two candidate lengths can still differ by a factor of
+exp(0.1), about 1.105. Matching reduced the duration signal. It cannot exclude every such cue.
 
 **Per ordered type pair (anchor type > negative type), primary set**
 
@@ -283,8 +284,9 @@ For 17 young dogs from one laboratory, a 0.3 s window filled by the sound still 
 reviewer's play-sound type across dogs when the two candidate sounds come from one dog and have
 matched lengths. The match is above chance and above the background just before, in every planned
 subset of long sounds, but it is small (0.559 against 0.5). It does not need short sounds or the
-silence after them: long sounds match at least as well as short ones. But on long sounds, length alone carries about as
-much type information as the spectral window. The match comes mostly from Pant and Other sounds lying apart
+silence after them: long sounds match at least as well as short ones. On unmatched long triplets the two scores were close
+(V minus D 0.009, interval −0.029 to 0.035). On matched long triplets the vocal window scored
+0.050 higher than duration alone (0.034 to 0.081). The match comes mostly from Pant and Other sounds lying apart
 from Growl and Grunt, not from Growls of different dogs resembling each other. This is about acoustic
 event types as one reviewer labelled them. It says nothing about meaning or intent.
 
@@ -347,4 +349,4 @@ names and dates. No external input beyond S02. No new source ID; S400 to S402 un
   [LOG](../../LOG.md#contributions), [SOURCES use log](../../SOURCES.md#use-log),
   [DISCOVERY_REVIEWS](../../DISCOVERY_REVIEWS.md). Qualifies the README finding "Telling dog play
   sounds apart": the type match survives full windows and matched durations, but is small, and
-  length alone carries as much on long sounds
+  the two scores were close on unmatched long triplets, with no equivalence test
