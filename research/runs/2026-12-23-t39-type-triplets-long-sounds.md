@@ -1,7 +1,11 @@
 # Run: do dog play-sound types still match across dogs when the sound fills the whole 0.3 s window and durations are matched?
 
-- Status: **proposed**. Plan frozen in this commit, before any S02 audio was read for this
-  question. Score once.
+- Status: **supported within scope, small**. Plan frozen in `7e60c88` before any S02 audio was
+  read for this question, harness committed in `69ec8e7`, then scored once with no change. On
+  duration-matched triplets of sounds at least 0.3 s long, the vocal window matched the reviewer's
+  type across dogs in 0.559 of triplets (0.544 to 0.580, chance 0.5), against 0.500 for the
+  background just before (difference 0.059, 0.041 to 0.079). The lower end sits below the 0.55
+  falsifier bar, so the effect is real but small. Self-checked by a second route.
 - Species and scope: dogs; S02 Dog play pant only; the reviewer's sound-type labels for play
   sounds during dog–human social play in one laboratory. No trained or tuned model.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code
@@ -11,7 +15,7 @@
   from `781ac5b`; Python 3.13.13, numpy 2.4.6, scipy 1.17.1 (shared environment; scikit-learn
   1.10.0 is imported by the reused #39 module but nothing is fitted); 2026-12-23. Command:
   `python -I experiments/t39_type_triplets.py DATA_DIR`, where `DATA_DIR` holds the S02 files as
-  `03`, `04` and `05`, as for #39.
+  `03`, `04` and `05`, as for #39. See [Reproduce](#reproduce).
 - Dataset source, pinned version and permitted use: S02, Zenodo
   [10.5281/zenodo.23806945](https://doi.org/10.5281/zenodo.23806945), release of 2026-10-30,
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Files: `03 Play session
@@ -176,14 +180,171 @@ not the triplet count, measures precision.
 score is printed may be fixed and rerun, and the fix recorded. Nothing is changed after scores are
 seen; anything decided later is labelled exploratory.
 
+## Results (2026-12-23)
+
+Scored once at `69ec8e7` (about 12 minutes on a shared machine, 2 processes).
+[Aggregate output](2026-12-23-t39-type-triplets-long-sounds.json). 30 sessions, 17 dogs,
+1,608 eligible events, none dropped at the recording end, as in #39. No type was dropped by the
+stop rule. Long events: Pant 1,047 (17 dogs), Growl 114 (10), Grunt 58 (12), Other 125 (15), the
+counts named in the plan.
+
+**Verdict under the frozen rule: supported within scope.** V's interval lies above 0.5 and its
+upper end is above 0.55, and the V − B interval lies above 0. The effect is small: the point
+estimate is 0.009 above the falsifier bar and the lower end is below it. The forecast (V about
+0.62) was too high.
+
+| Duration-matched long triplets (primary): 1,518,509 triplets, 12 type pairs, 11 dates | Balanced accuracy | 95% date interval |
+| --- | --- | --- |
+| **V, vocal window** | **0.559** | **0.544 to 0.580** |
+| B, background just before | 0.500 | 0.491 to 0.512 |
+| D, duration only (residual duration control) | 0.509 | 0.497 to 0.519 |
+| **V − B** | **0.059** | **0.041 to 0.079** |
+| V − D | 0.050 | 0.034 to 0.081 |
+
+One of the 2,000 draws left out a type pair. The background is not informative (its interval
+holds 0.5). Control 1 passed: duration alone scores near 0.5 on the matched triplets, so the
+matching removed duration as a cue.
+
+**Per ordered type pair (anchor type > negative type), primary set**
+
+| Type pair | Triplets | Anchors | Pair dogs | V | B | D |
+| --- | --- | --- | --- | --- | --- | --- |
+| Pant>Growl | 579,177 | 1,047 | 10 | 0.822 | 0.464 | 0.518 |
+| Pant>Grunt | 259,637 | 1,047 | 11 | 0.739 | 0.506 | 0.524 |
+| Pant>Other | 513,873 | 1,047 | 15 | 0.532 | 0.467 | 0.530 |
+| Growl>Pant | 46,904 | 114 | 10 | 0.362 | 0.532 | 0.507 |
+| Growl>Grunt | 7,997 | 114 | 8 | 0.398 | 0.551 | 0.491 |
+| Growl>Other | 10,075 | 114 | 9 | 0.321 | 0.460 | 0.465 |
+| Grunt>Pant | 13,300 | 58 | 11 | 0.428 | 0.502 | 0.532 |
+| Grunt>Growl | 4,522 | 58 | 8 | 0.704 | 0.438 | 0.526 |
+| Grunt>Other | 2,667 | 58 | 12 | 0.406 | 0.430 | 0.507 |
+| Other>Pant | 60,081 | 125 | 15 | 0.496 | 0.545 | 0.495 |
+| Other>Growl | 14,156 | 125 | 9 | 0.806 | 0.549 | 0.531 |
+| Other>Grunt | 6,120 | 125 | 12 | 0.694 | 0.555 | 0.487 |
+
+The match is not symmetric. From a Pant or Other anchor, another dog's Pant or Other lies nearer
+than that dog's Growl or Grunt (0.69 to 0.82). From a Growl anchor, another dog's Growl
+more often lies *farther* than that dog's Pant, Grunt or Other (0.32 to 0.40), and Grunt anchors
+do the same against Pant and Other (0.43 and 0.41). Pant and Other barely separate (0.53 and
+0.50). So the balanced score comes mostly from Pant and Other anchors, whose own type lies nearer
+than a Growl or Grunt, not from Growls of different dogs lying near each other. The
+plan's forecast, "carried mostly by Growl against Pant", holds only for Pant anchors.
+
+**Planned checks** (same draws; none changes the verdict)
+
+| Check | Triplets | V | B | D | V − B (95% interval) |
+| --- | --- | --- | --- | --- | --- |
+| 2. Unmatched long triplets | 22,822,007 | 0.564 (0.548 to 0.583) | 0.500 | 0.554 (0.537 to 0.594) | 0.064 (0.043 to 0.083) |
+| 3. All eligible events, matched | 2,128,022 | 0.557 (0.546 to 0.572) | 0.502 | 0.510 (0.502 to 0.524) | 0.056 (0.043 to 0.070) |
+| 4. Short events only, matched | 48,652 | 0.539 (0.507 to 0.567) | 0.499 | 0.510 (0.486 to 0.545) | 0.040 (−0.012 to 0.070) |
+| 5. Human voice dropped | 1,202,903 | 0.560 (0.544 to 0.585) | 0.500 | – | 0.061 (0.039 to 0.085) |
+| 6. Shotgun microphone only | 1,194,655 | 0.555 (0.536 to 0.579) | 0.498 | – | 0.057 (0.038 to 0.077) |
+| 7. Positive and negative from one session | 1,012,294 | 0.559 (0.538 to 0.580) | 0.501 | – | 0.058 (0.036 to 0.078) |
+| 8. Anchor and pair dog on different dates | 1,454,455 | 0.556 (0.537 to 0.578) | 0.502 | – | 0.054 (0.030 to 0.071) |
+
+- Without matching (check 2), duration alone scores about as well as the spectral window:
+  V − D is 0.009 (−0.029 to 0.035). On long sounds, the reviewer's type is carried about equally
+  by the window's spectrum and by the sound's length, in this distance measure.
+- Short sounds do not carry more type than long ones (check 4): 0.539 on short against 0.559 on
+  long, and the short-only V − B interval reaches below 0. So the match does not need short
+  sounds or what follows them. In the short-only set, 96 of 2,000 draws left out a type pair; in
+  the other sets, at most 4.
+- The V − B difference stays between 0.054 and 0.061 when human voice, the cardioid sessions,
+  cross-session pairs or same-date anchors are removed.
+- Per pair dog (control 10), V is above 0.5 in all 15 dogs that supply at least one type pair
+  (0.511 to 0.599), and above B in 14 of 15. Two dogs supply no duration-matched pair of two
+  types.
+
+### Self-check (same agent, separate code, same data)
+
+After scoring, [`experiments/t39_type_triplets_check.py`](../../experiments/t39_type_triplets_check.py)
+recomputed the primary point values with a plain loop over anchors and pair dogs, scipy's z-score
+and numpy norms, and a 2,000-draw date bootstrap with seed 7 that reweights triplet rows directly.
+It found the same 1,518,509 triplets and the same point values to four decimals: V 0.5590,
+B 0.5000, D 0.5093. With seed 7, V's interval is 0.545 to 0.581 and V − B's is 0.042 to 0.080,
+against 0.544 to 0.580 and 0.041 to 0.079 with the frozen seed. This is a replay by the same
+agent on the same data, not an independent check.
+
+### Exploratory, decided after scoring
+
+- The asymmetry above is read, not tested, as a spread effect: in this unweighted 26-number space,
+  Growl and Grunt windows may vary more between dogs than Pant windows, so a Growl anchor finds a
+  central Pant nearer than another dog's Growl. A dog-specific Growl sound would look the same.
+  The next test below separates the two.
+
+### Deviations
+
+None. The plan's code, sets, seed and rule were run as written. The self-check script was written
+after scoring and is labelled as such.
+
+### Conclusion
+
+For 17 young dogs from one laboratory, a 0.3 s window filled by the sound still matches the
+reviewer's play-sound type across dogs when the two candidate sounds come from one dog and have
+matched lengths. The match is above chance and above the background just before, in every planned
+subset of long sounds, but it is small (0.559 against 0.5). It does not need short sounds or the
+silence after them: long sounds match at least as well as short ones. But on long sounds, length alone carries about as
+much type information as the spectral window. The match comes mostly from Pant and Other sounds lying apart
+from Growl and Grunt, not from Growls of different dogs resembling each other. This is about acoustic
+event types as one reviewer labelled them. It says nothing about meaning or intent.
+
+**Limits.** One reviewer's labels; one laboratory; 17 young dogs on 11 dates; Growl from 10 dogs
+and 7 dates. The distance weighs all 26 numbers equally, so a trained classifier can find more
+than this measure does, as #39's 0.46 macro-F1 suggests; a small triplet score does not bound what
+a model could learn. Triplets share events, so only the date bootstrap measures precision. Two
+microphone types. No duplicate-audio search was run, as in #39. The analyst knew #39's headline
+numbers. No independent replay yet; no new dogs.
+
+**One next discriminating test.** On the same frozen long, duration-matched triplets, divide each
+candidate's distance by its mean distance to all eligible events of other dogs (a fixed hubness
+correction, no fit). If Growl-anchored pairs rise above 0.5, the asymmetry came from spread; if
+they stay below, Growl windows are dog-specific rather than a shared type.
+
+### Reproduce
+
+```sh
+# DATA_DIR holds S02 files 03, 04 and 05 from Zenodo 10.5281/zenodo.23806945 (digests above),
+# named 03, 04 and 05 (symbolic links are fine)
+python -m unittest tests.test_t39_type_triplets
+python -I experiments/t39_type_triplets.py DATA_DIR > out.json   # about 2 to 12 minutes
+python -I experiments/t39_type_triplets_check.py DATA_DIR         # self-check
+```
+
+The committed JSON has SHA-256 `35bb92920a9a601975126e8848a7093cddddf37fb4f275706837ff43371e0e2b`.
+
+### Sources and permission
+
+S02, Dog play pant, by Laura V. Cuaya, Paula Pérez-Fraga, Raúl Hernández-Pérez, Louisa
+Pillwax, Ines Waldecker, Csenge Reisinger, Tamás Faragó, Sasha Winkler, Ludwig Huber and
+Claus Lamm, collected at the BARKS Lab, Eötvös Loránd University. Annotated by Louisa
+Pillwax, Csenge Reisinger and Liene Kruskopa, reviewed by Paula Pérez-Fraga
+([Zenodo record](https://doi.org/10.5281/zenodo.23806945),
+[data descriptor](https://www.nature.com/articles/s41597-026-09095-x)). The record and readme
+give [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and report caregiver consent for
+sharing and reuse. Subset: all 30 session recordings (`03`), the reviewed annotation layer
+(`04`) and the metadata (`05`), digests above, read from the shared read-only cache through
+symbolic links. Actions: audio read locally, resampled, cut into #39's 0.3 s windows, reduced to
+26 numbers each and compared by distance; no fitting, no listening, no video, no raw recordings
+(`02`). Published: aggregate counts, match rates and intervals, dogs numbered by event count, and
+original code. Not published: audio, features, distances, per-event rows, file names, dog codes,
+names and dates. No external input beyond S02. No new source ID; S400 to S402 unused.
+
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: T-39, parent
-  [PR #39](https://github.com/lazarevtill/pets2human/pull/39); plan commit is this commit
+  [PR #39](https://github.com/lazarevtill/pets2human/pull/39); plan `7e60c88`, harness `69ec8e7`;
+  [PR #105](https://github.com/lazarevtill/pets2human/pull/105)
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill as
   owner, data steward, analyst and first self-checker (roles overlap). Independent checker: a
   separate agent, after the PR is complete
-- Output from each role and unresolved responsibility: steward checked terms, digests and
-  annotation counts before this plan. Analysis, self-check and records follow
-- Independent replay or self-check: pending
-- Links to contribution log, source-use row and proposed discovery impact: added with the results
+- Output from each role and unresolved responsibility: the steward checked terms, digests and
+  annotation-only counts before the plan. The analyst wrote the harness and test, committed them
+  before scoring, and scored once. The self-check recomputed the primary values by a second route.
+  Open: an independent replay and maintainer review
+- Independent replay or self-check: self-check only (same agent, separate code, same data). No
+  replication on new dogs
+- Links to contribution log, source-use row and proposed discovery impact:
+  [LOG](../../LOG.md#contributions), [SOURCES use log](../../SOURCES.md#use-log),
+  [DISCOVERY_REVIEWS](../../DISCOVERY_REVIEWS.md). Qualifies the README finding "Telling dog play
+  sounds apart": the type match survives full windows and matched durations, but is small, and
+  length alone carries as much on long sounds
