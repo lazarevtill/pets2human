@@ -338,7 +338,7 @@ were not compared across variants; they also depend on D6.
 - Control outcome and plausible remaining confounds: the background arm and #77's checks behave as published. Time
   drift (check 1) and file format (check 2) still do not explain the match. Leaked quiet cat sound in the background
   is untouched: both codes use the same YAMNet gate.
-- Conclusion, no stronger than the evidence: a coding error in #77's harness is unlikely to explain its 0.770. New
+- Conclusion, no stronger than the evidence: the background score agrees across implementations. New
   code written from the plan text alone gives 0.770 (0.651 to 0.884) on the same 20 observers, and every remaining
   difference is traced to a named reading. The README warning "a replication on such recordings must score its own
   background" now rests on two implementations. #87 and #88 import #77's harness; this rebuild supports that harness

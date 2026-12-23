@@ -1,0 +1,128 @@
+{
+  "primary": {
+    "vocal": {
+      "value": 0.6928,
+      "interval_95": [
+        0.6191,
+        0.776
+      ],
+      "p_one_sided": 0.0001
+    },
+    "background": {
+      "value": 0.5823,
+      "interval_95": [
+        0.471,
+        0.6873
+      ],
+      "p_one_sided": 0.05499
+    },
+    "delta": {
+      "value": 0.1105,
+      "interval_95": [
+        0.025,
+        0.1993
+      ],
+      "p_one_sided": 0.0225
+    }
+  },
+  "counts": {
+    "dogs": 10,
+    "pairs": 45,
+    "same_date_pairs": 4,
+    "dates": 7,
+    "stereo_dogs": 1,
+    "session1_events": 287,
+    "test_events": 513,
+    "distinct_background_windows": 403,
+    "test_events_per_dog_min_max": [
+      12,
+      108
+    ],
+    "sessions_read": 30,
+    "eligible_sessions": 23,
+    "pants_all_sessions": 1294,
+    "pants_at_least_0_2_s_all_sessions": 1260,
+    "dropped_no_clean_window": 0,
+    "dropped_too_short": 0,
+    "events_with_0_3_s_background": 0
+  },
+  "check1_same_date": {
+    "pairs": 4,
+    "vocal": 0.534,
+    "background": 0.4417,
+    "delta": 0.0923
+  },
+  "check2_different_date": {
+    "pairs": 41,
+    "vocal": 0.7083,
+    "background": 0.596,
+    "delta": 0.1123
+  },
+  "check3_no_human_overlap": {
+    "vocal": 0.7059,
+    "test_events_kept": 474,
+    "pairs_scored": 45
+  },
+  "check4_without_stereo_dog": {
+    "pairs": 36,
+    "vocal": 0.6586,
+    "background": 0.536,
+    "delta": 0.1226
+  },
+  "check5_one_of_n": {
+    "chance": 0.1,
+    "vocal": 0.3072,
+    "background": 0.1695
+  },
+  "r1_leave_one_dog_out": {
+    "vocal_min_max": [
+      0.6586,
+      0.7141
+    ],
+    "delta_min_max": [
+      0.0896,
+      0.1296
+    ],
+    "without_largest_dog": {
+      "vocal": 0.7046,
+      "delta": 0.1095
+    }
+  },
+  "decision": {
+    "reproduction": "reproduced",
+    "t40_rule": "supported within scope (same day)",
+    "forecast_within_0_01_met": true
+  },
+  "r2_reading_sensitivity": {
+    "symmetric_hann": {
+      "vocal": 0.6929,
+      "background": 0.5825,
+      "delta": 0.1105
+    },
+    "distinct_dog_bootstrap_delta_interval": [
+      0.0335,
+      0.1775
+    ]
+  },
+  "reference_t40": {
+    "vocal": 0.693,
+    "background": 0.582,
+    "delta": 0.11,
+    "same_date_vocal": 0.534
+  },
+  "inputs_md5": {
+    "audio": "655f4ea80ebdc1c2cd5ac0c7eee4b5d3",
+    "annotations": "d6905fd9a6db21afa96b91a3d58a311d",
+    "metadata": "21081dc58e2d158512462b768ec0b2e7"
+  },
+  "runtime": {
+    "python": "3.13.13",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "soundfile": "0.14.0",
+    "seed": 20261221,
+    "bootstrap": 10000,
+    "permutations": 10000,
+    "seconds": 29.6
+  }
+}
