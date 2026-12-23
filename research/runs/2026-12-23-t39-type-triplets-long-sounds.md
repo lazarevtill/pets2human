@@ -4,13 +4,13 @@
   read for this question, harness committed in `69ec8e7`, then scored once with no change. On
   duration-matched triplets of sounds at least 0.3 s long, the vocal window matched the reviewer's
   type across dogs in 0.559 of triplets (0.544 to 0.580, chance 0.5), against 0.500 for the
-  background just before (difference 0.059, 0.041 to 0.079). The lower end sits below the 0.55
-  falsifier bar, so the effect is real but small. Self-checked by a second route.
+  background just before (difference 0.059, 0.041 to 0.079). The interval excludes chance but includes the
+  0.55 falsifier bar. An independent agent reproduced the same result on the same dogs.
 - Species and scope: dogs; S02 Dog play pant only; the reviewer's sound-type labels for play
   sounds during dog–human social play in one laboratory. No trained or tuned model.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code
   (Opus 5.5) acts as track owner, data steward, analyst and first self-checker, in sequence
-  (roles overlap). An independent checker agent replays the PR afterwards.
+  (roles overlap). A separate agent completed the replay on 2026-12-23.
 - Repository commit, runtime version, date, command: branch `loop-t39-type-triplets-long-sounds`
   from `781ac5b`; Python 3.13.13, numpy 2.4.6, scipy 1.17.1 (shared environment; scikit-learn
   1.10.0 is imported by the reused #39 module but nothing is fitted); 2026-12-23. Command:
@@ -266,6 +266,23 @@ B 0.5000, D 0.5093. With seed 7, V's interval is 0.545 to 0.581 and V − B's is
 against 0.544 to 0.580 and 0.041 to 0.079 with the frozen seed. This is a replay by the same
 agent on the same data, not an independent check.
 
+### Independent replay and microphone provenance
+
+A [separate checker](https://github.com/lazarevtill/pets2human/pull/105#issuecomment-8004896971) replayed
+`8abbb03` with the three pinned archives. The output matched the committed JSON byte for byte.
+A separate triplet loop also gave V 0.5590, B 0.5000 and D 0.5093. The later wording change
+in `978f471` left the scorer and output unchanged. This checks the same recordings.
+
+In the checker’s exploratory comparisons, level alone scored 0.583 (0.567 to 0.621).
+The other 24 features without level scored 0.549 (0.533 to 0.569). Distance to the
+microphone could change the level during different play activities.
+
+The scorer reads all 30 session files from S02 archive 03. It does not use the separate
+collar files. [The recording audit](https://github.com/lazarevtill/pets2human/pull/111) questions
+the microphone assignment for some of those sessions. The replay cannot establish which
+microphone supplied them. Check that provenance before interpreting the microphone subset.
+No sessions were removed here.
+
 ### Exploratory, decided after scoring
 
 - The asymmetry above is read, not tested, as a spread effect: in this unweighted 26-number space,
@@ -295,7 +312,7 @@ and 7 dates. The distance weighs all 26 numbers equally, so a trained classifier
 than this measure does, as #39's 0.46 macro-F1 suggests; a small triplet score does not bound what
 a model could learn. Triplets share events, so only the date bootstrap measures precision. Two
 microphone types. No duplicate-audio search was run, as in #39. The analyst knew #39's headline
-numbers. No independent replay yet; no new dogs.
+numbers. The independent replay used the same dogs.
 
 **One next discriminating test.** On the same frozen long, duration-matched triplets, divide each
 candidate's distance by its mean distance to all eligible events of other dogs (a fixed hubness
@@ -337,14 +354,13 @@ names and dates. No external input beyond S02. No new source ID; S400 to S402 un
   [PR #39](https://github.com/lazarevtill/pets2human/pull/39); plan `7e60c88`, harness `69ec8e7`;
   [PR #105](https://github.com/lazarevtill/pets2human/pull/105)
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) for @lazarevtill as
-  owner, data steward, analyst and first self-checker (roles overlap). Independent checker: a
-  separate agent, after the PR is complete
+  owner, data steward, analyst and first self-checker (roles overlap). A separate agent checked the original
+  scored revision in the linked replay.
 - Output from each role and unresolved responsibility: the steward checked terms, digests and
   annotation-only counts before the plan. The analyst wrote the harness and test, committed them
   before scoring, and scored once. The self-check recomputed the primary values by a second route.
-  Open: an independent replay and maintainer review
-- Independent replay or self-check: self-check only (same agent, separate code, same data). No
-  replication on new dogs
+  Maintainer review and the microphone provenance check remain open.
+- A separate agent reproduced the original output and checked the point estimates. No new dogs were tested.
 - Links to contribution log, source-use row and proposed discovery impact:
   [LOG](../../LOG.md#contributions), [SOURCES use log](../../SOURCES.md#use-log),
   [DISCOVERY_REVIEWS](../../DISCOVERY_REVIEWS.md). Qualifies the README finding "Telling dog play
