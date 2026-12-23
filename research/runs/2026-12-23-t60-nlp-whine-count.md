@@ -52,8 +52,8 @@ origin` on 2026-12-23).
 
 ## Data and licence
 
-- Source: S333 in the [ledger](../../SOURCES.md#source-ledger). The same article is S160 on #60's branch,
-  which is not on `main`; the maintainer can merge the two rows.
+- Source: S160 in the [ledger](../../SOURCES.md#source-ledger), shared with #60. The frozen plan used
+  the provisional ID S333 for these same files.
 - Supplementary file 2, `41598_2021_83614_MOESM2_ESM.xlsx`, 43,249 bytes, SHA-256
   `f8e9fc16afda883f11975e49fef26c5eaf162b324369ca671975abaead57188a`, sheet `Dataset`, 167 rows.
   Columns used: `Dog ID` (uniqueness check only), `SRD`, `neut`, `f0 whines`, `number of f0 whines`,
@@ -252,9 +252,9 @@ adjustment, not the count, explain why the link did not reproduce?
 | E3. Crude Fisher p by a hypergeometric tail, second route | 117 | 0.0769, same as the frozen value |
 | E4. Eligible dogs with sex, neuter, age and trauma all known. Not the paper's model sample, which apparently keeps the 16 dogs without f0 whines (E5) | 104 (48 yes, 29 without NLP) | Crude 1.95 (0.80 to 5.14), Fisher p = 0.10; neuter strata 1.99 (0.83 to 5.32), p = 0.096; count × neuter quintiles 0.80 (0.26 to 2.72), p = 0.72 |
 
-Among dogs with at least one f0 whine, the neuter adjustment moves the crude OR little. Within count strata,
-with or without neuter, the OR is near 1 on every sample tried. E5 below shows where the published 3.24 comes
-from.
+Among dogs with at least one f0 whine, the neuter adjustment moves the crude OR little. Within count quintiles,
+with or without neuter, the odds ratios were closer to 1. Results vary with grouping, reaching
+1.62 for tertiles. E5 below explores one way the estimate could approach the published 3.24.
 
 ### Exploratory, added after the independent check
 
@@ -408,7 +408,7 @@ shared venv: 495 tests OK, 1 skipped.
   data steward, analyst and first self-checker. The roles overlap in one agent. The independent checker was a
   separate agent; it replayed head `b54a5da`.
 - Output from each role and unresolved responsibility: steward, licence re-read on 2026-12-23, input
-  digests and source row S333; analyst, the frozen run, the secondary checks and the labelled exploratory
+  digests and source row S160; analyst, the frozen run, the secondary checks and the labelled exploratory
   checks; self-check, as above; E5 after the independent check. Unresolved: the published model refit on the
   128-dog sample, with the dogs without f0 whines set apart, which needs a runner allowed to fit models.
 - Independent replay or self-check: independent check by a separate agent of head `b54a5da`
@@ -416,6 +416,6 @@ shared venv: 495 tests OK, 1 skipped.
   plan text matched every primary number. Decision: fix needed, for wording and one exploratory row; addressed in
   [Changes after independent check](#changes-after-independent-check-2026-12-23). No fresh-data replication.
 - Links to contribution log, source-use row and proposed discovery impact: [LOG.md](../../LOG.md),
-  [SOURCES.md](../../SOURCES.md) (S333, use-log row for PR #91) and
+  [SOURCES.md](../../SOURCES.md) (S160, use-log row for PR #91) and
   [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md). No README discovery changed: the README does not
   report this published link.
