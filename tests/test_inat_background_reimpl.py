@@ -25,6 +25,7 @@ def swap_accuracy(vectors, ob):
     return study.accuracy(study.pair_accuracy(study.match_scores(g, m), m)), m
 
 
+@unittest.skipIf(np is None, "numpy not installed")
 class SwapTest(unittest.TestCase):
     sizes = [2, 3, 2, 4, 2, 2, 3, 2, 5, 2, 2, 3]
 
@@ -70,6 +71,7 @@ class SwapTest(unittest.TestCase):
         self.assertLessEqual(p, 0.01)
 
 
+@unittest.skipIf(np is None, "numpy not installed")
 class NearCopyTest(unittest.TestCase):
     def brute(self, t_c, x):
         L = t_c.size
@@ -103,6 +105,7 @@ class NearCopyTest(unittest.TestCase):
         self.assertIsNone(study.loudest(np.ones(100)))
 
 
+@unittest.skipIf(np is None, "numpy not installed")
 class FeatureTest(unittest.TestCase):
     def test_mel_bank_and_dct(self):
         for variant in ("hz", "mel"):
@@ -145,7 +148,7 @@ class FeatureTest(unittest.TestCase):
         self.assertTrue(np.isfinite(f).all())
 
 
-@unittest.skipIf(importlib.util.find_spec("av") is None, "PyAV not installed")
+@unittest.skipIf(np is None or importlib.util.find_spec("av") is None, "NumPy or PyAV not installed")
 class DecodeTest(unittest.TestCase):
     def test_stereo_wav_is_averaged_and_resampled(self):
         sr, n = 44_100, 44_100 * 2

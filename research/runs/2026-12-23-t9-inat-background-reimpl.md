@@ -2,7 +2,8 @@
 
 ## Frozen plan · 2026-12-23
 
-- Status: **proposed** (frozen plan; nothing scored)
+- Status: **supported within scope: reproduced** (plan frozen in `d6f5d09`; harness `dfc41f9`; scored once, result
+  committed in `4223a31` before #77's code or JSON was opened)
 - Species and scope: cats; the S88 iNaturalist cat recordings that #77 used. A second, independent build of
   #77's computation on the same recordings. Not a replication on new cats. No claim about meaning, affect or intent.
 - Contributor GitHub handle and agent's role: @lazarevtill is the accountable owner. Claude Code (Opus 5.5), one
@@ -222,12 +223,164 @@ frame selection follows the percentile and flag rules. These are code checks, no
   traced. The README sentence would be qualified or withdrawn.
 - **Partly reproduced:** the verdict stands but the number moves; the traced differences say which step matters.
 
-### Handoffs and track record
+## Additions after the plan commit, before scoring
 
-- Track ID: T-9 (web-recording background). Parent: PR #77, merged. Plan commit: this commit. PR: draft to be opened
-  after this commit.
-- Track owner, data steward, analyst and first self-check: Claude Code (Opus 5.5), one agent in all roles, for
-  @lazarevtill. Independent checker: a separate agent, after the PR is ready.
-- Unresolved: everything after the plan.
-- Records: [log](../../LOG.md), [sources](../../SOURCES.md), [discovery review](../../DISCOVERY_REVIEWS.md), added
-  with the result.
+- **A2 path.** The manifest's `sound_file` column already holds the `sounds/` folder, so the harness reads
+  `CACHE/<sound_file>`. Found by a crash on the first file. No reading changed.
+- **Extraction-only pass.** `--extract-only` decoded, gated and summarised every file, then printed counts and stopped.
+  No block vector was formed and nothing was compared or scored. It gave 4 exact copies, 2 undecodable files
+  (`InvalidDataError`), 413 recordings, 224 cohort recordings of 36 observers and 189 metric recordings. These match
+  #77's published counts. Nothing was changed after it. Harness and tests were committed in `dfc41f9` before scoring.
+
+## Results, scored once on 2026-12-23
+
+Scored once from harness `dfc41f9` (script SHA-256
+`c7796f67bc0e5d29b525ef3cbe999b311c0e8ef26033680f25261063ab7dd108`). After scoring, only the NumPy import was made
+optional, so the offline CI without third-party packages can load the module and skip its tests (script SHA-256 now
+`89ee390ed91d28df2f8dc940e76228fad096de77f3fe07acd435e8a5f717696d`). A rerun of the head script gave JSON identical
+to the committed file apart from the two runtime fields. 1.7 minutes with 2 worker
+processes (YAMNet and features 0.8 minutes). Output: [2026-12-23-t9-inat-background-reimpl.json](2026-12-23-t9-inat-background-reimpl.json)
+(SHA-256 `4976401b55c5cbc2c4c3bb72d4bcde43d59df8839cbe6466ea3d30e379258ff0`), committed in `4223a31` before #77's
+code or JSON was opened.
+
+**Who was scored.** 419 files, 4 exact copies, 2 undecodable, 413 recordings. Scored cohort: 224 recordings of 36
+observers. Metric: 189 recordings; 75 set the background scaling and 83 the vocal scaling. Near copies: 1,428 pairs
+of recordings compared, 27 flagged, 17 recordings dropped. 124 cohort recordings had at least 2.0 s of background.
+Scored: 20 observers, 86 blocks, 110 recordings. Blocks per observer: 15, 14, 9, 6, 5, 4, 4, 3, 3, 3 and ten
+with 2.
+
+**Primary** (10,000 observer draws, 10,000 orders, seed 20261222):
+
+| | Rebuild | #77 corrected run |
+| --- | --- | --- |
+| Matching accuracy, chance 0.50 | **0.7704** | 0.7696 |
+| 95% observer interval | **0.651 to 0.884** | 0.652 to 0.882 |
+| p, one-sided | 0.0001 (smallest possible) | 0.0001 |
+| Observers, observer pairs, matches | 20, 190, 30,954 | 20, 190, 30,954 |
+| Recordings, blocks | 110, 86 | 110, 86 |
+| Near copies dropped | 17 | 16 |
+
+**Decision (frozen rule): reproduced.** |A − 0.770| = 0.0004 ≤ 0.02, and #77's rule gives supported (lower end
+0.651 > 0.5, p = 0.0001). The forecast was met: A within 0.01 of 0.770 and 20 observers.
+
+**#77's named checks, recomputed** (cannot change the verdict; p uncorrected; #77's corrected run in brackets):
+
+| Check | Observers, pairs, matches | Accuracy | 95% interval | p |
+| --- | --- | --- | --- | --- |
+| 1 Discordant dates | 20, 87, 8,316 | 0.795 (0.794) | 0.662 to 0.906 | 0.0001 |
+| 2 Same codec and rate | 16, 22, 972 | 0.886 (0.884) | 0.708 to 0.997 | 0.0001 |
+| 3 Blocks with both arms: background | 11, 55, 4,290 | 0.716 (0.715) | 0.572 to 0.866 | 0.012 (0.012) |
+| 3 Blocks with both arms: cat frames | 11, 55, 4,290 | **0.653 (0.683)** | 0.396 to 0.853 | **0.057 (0.026)** |
+| 4 Cosine AUC | 20 | 0.719 (0.719) | 0.620 to 0.810 | – |
+
+Every check count matches #77. Only the cat-frame arm of check 3 moved by more than 0.002.
+
+**Sensitivity to my readings** (fixed in the plan; A only):
+
+- S1 one observer's pairs left out at a time: 0.749 to 0.809.
+- S2 mel triangles linear in mel: 0.772, 20 observers.
+- S3 near copies only among background-eligible recordings: 3 dropped, A 0.770 unchanged, 20 observers.
+- S4 all PCM codecs counted as one: check 2 gives 0.837 on 31 pairs and 1,007 matches.
+
+## Exploratory, after scoring: diff against #77's code
+
+After `4223a31` I read `experiments/inat_background_recorder.py`, the T-9 functions it imports
+(`framed`, `summary`, `whitener`, `correct`) and #77's corrected JSON. Both codes follow the same rules for
+eligibility, gating sets, frame rules, cepstra, whitener, blocks, matches, centring and the shuffle p. They differ in
+these readings:
+
+| | #77's code | This rebuild |
+| --- | --- | --- |
+| D1 Decoding | each channel resampled as float32, then averaged | averaged in float64, then resampled |
+| D2 16-bit scale | clip to ±1, × 32,767 | × 32,768, then clip |
+| D3 YAMNet input | scaled signal clipped to ±1 | not clipped |
+| D4 Cepstra | each frame's own mean removed | the recording's mean removed |
+| D5 Near copies | float signal; template not centred; cosine against raw window energy | integer signal; Pearson r |
+| D6 Bootstrap draws | `multinomial`, shuffles drawn first | `integers`, bootstrap drawn first |
+| D7 Ties | gain below 1e-9 | exact zero |
+
+`experiments/inat_background_reimpl_explore.py` reruns this harness with #77's readings switched in. Output:
+[exploratory JSON](2026-12-23-t9-inat-background-reimpl-explore.json) (SHA-256
+`2fea6fcb4c8889f115a7e6cc593842669718cd5f4d306ad711e47cd8dd79694e`, script SHA-256
+`bc6452041f8405eb1f45210f0c5613b4f77216a4ea29903775d1519d62353126`).
+
+| Variant | Near copies | Vocal metric | A | Check 1 | Check 2 | Check 3 background | Check 3 cat frames | Check 4 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| As scored | 17 | 83 | 0.7704 | 0.7955 | 0.8860 | 0.7158 | 0.6533 | 0.7192 |
+| D1 + D2 | 17 | 84 | 0.7695 | 0.7956 | 0.8860 | 0.7160 | 0.6552 | 0.7184 |
+| D3 | 17 | 83 | 0.7705 | 0.7955 | 0.8855 | 0.7165 | 0.6800 | 0.7186 |
+| D4 | 17 | 83 | 0.7698 | 0.7945 | 0.8846 | 0.7152 | 0.6529 | 0.7192 |
+| D5 on the integer signal | 12 | 83 | 0.7704 | 0.7955 | 0.8860 | 0.7158 | 0.6533 | 0.7192 |
+| D1 to D5 and D7 | 12 | 84 | **0.7696** | **0.7939** | **0.8842** | **0.7150** | **0.6828** | **0.7188** |
+| #77 corrected JSON | 16 | 84 | 0.7696 | 0.7939 | 0.8842 | 0.715 | 0.6828 | 0.7188 |
+
+With #77's readings switched in, this code gives every point estimate in #77's JSON to 4 decimals. Intervals
+were not compared across variants; they also depend on D6.
+
+- **Primary.** D1 and D4 move A by less than 0.001 each. No difference moves it more.
+- **Cat frames in check 3.** D3 explains most of the gap (0.653 to 0.680). Clipping YAMNet's input probably changes
+  its scores in the loudest windows, where cat frames are taken. This arm rests on few frames and is the most fragile
+  number here.
+- **Near copies.** Rule as #77 coded it, on its float signal: 16 dropped, all also dropped by this rebuild. This
+  rebuild drops one more. The same rule on the 16-bit signal drops 12. None of these differences reaches the score:
+  with 17 or 12 drops the score keeps the same 110 recordings and the same A to 16 digits, and S3 (the rule applied
+  only among background-eligible recordings) drops 3 and leaves A unchanged.
+- **A defect in this rebuild, no effect.** Two cohort recordings have a constant loudest 0.25 s. Their NCC is NaN in
+  10 pairs, and Python's `max` let a NaN hide the other direction's peak in 4 pairs. With a NaN guard, 31 pairs are
+  flagged instead of 27, and the same 17 recordings are dropped. Every number is unchanged. The scored harness is
+  left as it was; reuse it with the guard (`peak_nan_safe` in the exploratory script).
+
+## Interpretation
+
+- Control outcome and plausible remaining confounds: the background arm and #77's checks behave as published. Time
+  drift (check 1) and file format (check 2) still do not explain the match. Leaked quiet cat sound in the background
+  is untouched: both codes use the same YAMNet gate.
+- Conclusion, no stronger than the evidence: a coding error in #77's harness is unlikely to explain its 0.770. New
+  code written from the plan text alone gives 0.770 (0.651 to 0.884) on the same 20 observers, and every remaining
+  difference is traced to a named reading. The README warning "a replication on such recordings must score its own
+  background" now rests on two implementations. #87 and #88 import #77's harness; this rebuild supports that harness
+  on cats but did not rerun their analyses. Nothing here says what a cat sound means.
+- Evidence strength: strong for computational reproducibility of the background result on the same recordings. Weak
+  for check 3's cat-frame arm, which moves by 0.03 and crosses p = 0.05 between two defensible readings. No new
+  biological evidence.
+- Limits: same recordings, same YAMNet model, same accountable handle and the same agent family as #77. So this is a
+  replay by new code, not a replication. My readings were fixed before seeing the code but after knowing the
+  published numbers. Both codes follow one plan text, so an error in the plan would not show. 20 observers.
+- One next discriminating test: a gate-strictness series on one fixed observer set. Score the background arm at
+  YAMNet thresholds 0.1, 0.05, 0.02 and 0.01, all on the observers that keep 2 or more blocks at 0.01, with this
+  harness. If accuracy stays near 0.77 as the gate tightens, leaked quiet cat sound is unlikely to carry the match.
+  If it falls toward 0.5, it does. #77's checker's stricter gate (0.602 on 10 observers) mixed a stricter gate with a
+  smaller sample, so it cannot separate the two.
+
+## Reproduction
+
+From a clean worktree at this PR's head, with the shared cache `$C` (S88 `inaturalist-cats/` and S65 `S65/`;
+digests above and in the cache `MANIFEST.md`):
+
+```sh
+uv venv --python 3.13 env && uv pip install --python env/bin/python -r experiments/inat_background_reimpl_requirements.txt
+env/bin/python -m unittest tests.test_inat_background_reimpl -v
+OMP_NUM_THREADS=2 nice -n 10 env/bin/python -I experiments/inat_background_reimpl.py \
+  "$C/inaturalist-cats" "$C/S65" --out primary.json --workers 2
+OMP_NUM_THREADS=2 nice -n 10 env/bin/python -I experiments/inat_background_reimpl_explore.py \
+  "$C/inaturalist-cats" "$C/S65" --out explore.json
+```
+
+`primary.json` should equal the committed JSON apart from the two runtime fields. The exploratory run takes about
+15 minutes. `$C` is the shared, read-only data cache of the loop, outside Git.
+
+## Handoffs and track record
+
+- Track ID, parent contribution, exact plan commit, and verified PR: T-9 (web-recording background). Parent: PR #77,
+  merged, plan `32f8975`. This test: plan `d6f5d09`, harness `dfc41f9`, primary result `4223a31`, draft
+  [PR #92](https://github.com/lazarevtill/pets2human/pull/92).
+- Track owner / data steward / analyst / checker: Claude Code (Opus 5.5), one agent of loop cycle 4, in the owner,
+  steward, analyst and first self-check roles, for @lazarevtill. The rebuild is independent of #77's code, not of
+  its agent family. Independent checker: a separate agent, after the PR is ready.
+- Output from each role and unresolved responsibility: steward, the digests and terms above; analyst, the harness,
+  tests and both JSON files; self-check, the extraction-only count match, the synthetic tests and the exploratory
+  diff. Unresolved: the independent replay.
+- Independent replay or self-check; separate fresh-data replication if any: self-check only so far. No fresh-data
+  replication.
+- Links to contribution log, source-use row and proposed discovery impact: [log](../../LOG.md),
+  [sources](../../SOURCES.md), [discovery review](../../DISCOVERY_REVIEWS.md).

@@ -16,7 +16,10 @@ import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
 
-import numpy as np
+try:
+    import numpy as np
+except ImportError:  # the offline CI has no third-party packages
+    np = None
 
 MANIFEST_SHA256 = "01b9f90cf899f1ffd5dfb68eb44b06a15cf48a4a3670c55d8b8cbf12a05c135e"
 YAMNET_SHA256 = "4d8b4a53282dc83ef04e3e7dbc4fbc98082e34e44ed798e16c3a0cdd4c584faf"
@@ -69,9 +72,10 @@ def dct_matrix(n=20, k=13):
     return d
 
 
-BANKS = {"hz": mel_bank("hz"), "mel": mel_bank("mel")}
-DCT = dct_matrix()
-HANN = np.hanning(FRAME)
+if np is not None:
+    BANKS = {"hz": mel_bank("hz"), "mel": mel_bank("mel")}
+    DCT = dct_matrix()
+    HANN = np.hanning(FRAME)
 
 
 def frames_of(y):

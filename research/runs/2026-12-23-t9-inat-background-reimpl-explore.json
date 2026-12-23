@@ -1,0 +1,151 @@
+{
+ "note": "exploratory, after scoring; readings of #77 taken from its code",
+ "variants": {
+  "as_scored": {
+   "readings": [],
+   "near_copies_dropped": 17,
+   "metric_background": 75,
+   "metric_vocal": 83,
+   "scored_recordings": 110,
+   "observers": 20,
+   "A": 0.7704061588648056,
+   "check1": 0.7954647920825286,
+   "check2": 0.885989010989011,
+   "check3_observers": 11,
+   "check3_background": 0.7157792207792207,
+   "check3_vocal": 0.6532680546966262,
+   "check4": 0.7191831848033969,
+   "s3_dropped_eligible": 3
+  },
+  "nan_safe": {
+   "readings": [
+    "nan_safe"
+   ],
+   "near_copies_dropped": 17,
+   "metric_background": 75,
+   "metric_vocal": 83,
+   "scored_recordings": 110,
+   "observers": 20,
+   "A": 0.7704061588648056,
+   "check1": 0.7954647920825286,
+   "check2": 0.885989010989011,
+   "check3_observers": 11,
+   "check3_background": 0.7157792207792207,
+   "check3_vocal": 0.6532680546966262,
+   "check4": 0.7191831848033969,
+   "s3_dropped_eligible": 3
+  },
+  "77_decode": {
+   "readings": [
+    "decode"
+   ],
+   "near_copies_dropped": 17,
+   "metric_background": 75,
+   "metric_vocal": 84,
+   "scored_recordings": 110,
+   "observers": 20,
+   "A": 0.7694658012552749,
+   "check1": 0.795648797204289,
+   "check2": 0.885989010989011,
+   "check3_observers": 11,
+   "check3_background": 0.715959939531368,
+   "check3_vocal": 0.655155981584553,
+   "check4": 0.7183869426358254,
+   "s3_dropped_eligible": 3
+  },
+  "77_yamnet_clip": {
+   "readings": [
+    "yamnet_clip"
+   ],
+   "near_copies_dropped": 17,
+   "metric_background": 75,
+   "metric_vocal": 83,
+   "scored_recordings": 110,
+   "observers": 20,
+   "A": 0.7704878695517793,
+   "check1": 0.7954659654862317,
+   "check2": 0.8854895104895104,
+   "check3_observers": 11,
+   "check3_background": 0.7165460729746443,
+   "check3_vocal": 0.6799828214113928,
+   "check4": 0.7186239743013016,
+   "s3_dropped_eligible": 3
+  },
+  "77_frame_mean": {
+   "readings": [
+    "frame_mean"
+   ],
+   "near_copies_dropped": 17,
+   "metric_background": 75,
+   "metric_vocal": 83,
+   "scored_recordings": 110,
+   "observers": 20,
+   "A": 0.7697564332075609,
+   "check1": 0.7945364622798989,
+   "check2": 0.8846431346431345,
+   "check3_observers": 11,
+   "check3_background": 0.7151759087473372,
+   "check3_vocal": 0.652857486428915,
+   "check4": 0.7192195039668883,
+   "s3_dropped_eligible": 3
+  },
+  "77_near_cosine": {
+   "readings": [
+    "near_cosine"
+   ],
+   "near_copies_dropped": 12,
+   "metric_background": 75,
+   "metric_vocal": 83,
+   "scored_recordings": 110,
+   "observers": 20,
+   "A": 0.7704061588648056,
+   "check1": 0.7954647920825286,
+   "check2": 0.885989010989011,
+   "check3_observers": 11,
+   "check3_background": 0.7157792207792207,
+   "check3_vocal": 0.6532680546966262,
+   "check4": 0.7191831848033969,
+   "s3_dropped_eligible": 3
+  },
+  "77_all": {
+   "readings": [
+    "decode",
+    "yamnet_clip",
+    "frame_mean",
+    "near_cosine",
+    "tie_tolerance"
+   ],
+   "near_copies_dropped": 12,
+   "metric_background": 75,
+   "metric_vocal": 84,
+   "scored_recordings": 110,
+   "observers": 20,
+   "A": 0.7696454062506695,
+   "check1": 0.7938709122954586,
+   "check2": 0.8842268842268843,
+   "check3_observers": 11,
+   "check3_background": 0.7149883185597471,
+   "check3_vocal": 0.6827966742252457,
+   "check4": 0.7188326682243653,
+   "s3_dropped_eligible": 3
+  }
+ },
+ "near_copy_trace": {
+  "cohort_recordings": 224,
+  "constant_templates": 2,
+  "pairs_with_nan_peak": 10,
+  "pairs_flagged": {
+   "rebuild": 27,
+   "rebuild_nan_safe": 31,
+   "77": 27
+  },
+  "dropped": {
+   "rebuild": 17,
+   "rebuild_nan_safe": 17,
+   "77": 16
+  },
+  "dropped_by_both": 16,
+  "dropped_by_rebuild_only": 1,
+  "dropped_by_77_only": 0
+ }
+}
