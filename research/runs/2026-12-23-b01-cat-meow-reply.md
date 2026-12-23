@@ -364,6 +364,9 @@ python -m unittest tests.test_cat_meow_reply
 
 Python 3.13, numpy 2.4.6, scipy 1.17.1, pandas 3.1.2 for the self-check only. The scorer checks each file's SHA-256 first.
 
+The whole suite (`python -m unittest discover -s tests`) passed at `14d6779`: 699 tests, 2 skipped. On a heavily
+loaded machine it was run as two module lists in parallel (66 and 633 tests).
+
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: B01. Parents: [#72](https://github.com/lazarevtill/pets2human/pull/72)
