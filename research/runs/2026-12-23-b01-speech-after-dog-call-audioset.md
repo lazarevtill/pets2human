@@ -119,3 +119,48 @@ before seeing the harness or any result.
 - Track ID, parent contribution, exact plan commit, and verified PR: B01; parent
   [#7](https://github.com/lazarevtill/pets2human/pull/7); plan commit: the first commit of this branch
 - Track owner / data steward / analyst / checker: see above; updated when the work is done
+
+## Amendment 1 (2026-12-23, before the rehearsal and before scoring)
+
+Written by the runner. **Seen when this was written:** the plan, the design counts in it, file digests, column names,
+label names, that every time has exactly three decimals, that one training row has zero length, and synthetic clips. No
+number about speech after or before a call has been computed on either file. The frozen text above is unchanged. These
+points were open in it:
+
+1. **Speech touching the boundary.** Speech is active at time `t` if `start ≤ t ≤ end`, both ends included. So speech that
+   starts exactly at `e` makes the bout ineligible for *after*, and speech that ends exactly at `s` makes it ineligible
+   for *before*. With the usual half-open rule the two directions would treat a tie differently and the mirror would not be
+   exact. Times are compared as whole milliseconds.
+2. **Who is resampled.** `F` averages over clips with at least one bout eligible for *after*, `B` over clips with at least one
+   eligible for *before*. The bootstrap draws from clips with an eligible bout in at least one direction. The random
+   generator starts afresh for every comparison; dog clips are drawn first. A draw with no outcome at all has no lean; it
+   is left out of the interval and counted.
+3. **Groups.** "No dog label" means none of Dog, Bark, Bow-wow, Yip, Howl, Growling, Whimper (dog), Pant (dog). A clip with
+   Howl or Growling and no other dog label is in neither group. The loud bystander clips follow the same rule.
+4. **Label names.** Narration is "Narration, monologue"; Chuckle is "Chuckle, chortle"; car passing is "Car passing by"; car
+   horn is "Vehicle horn, car horn, honking, toot"; aircraft is "Aircraft" and "Fixed-wing aircraft, airplane"; splash is
+   "Splash, splatter". Sub-types that are not listed do not count.
+5. **Call type.** Bouts are built from all calls first; then only bouts with a single type are used. Bark and Bow-wow are one
+   type. Growl and whimper together means growl-only and whimper-only bouts pooled. The contrast resamples dog clips once,
+   for both sides together.
+6. **Laughter.** Laughter replaces speech everywhere: in eligibility, joining and outcome.
+7. **Without the first 0.2 s.** Eligibility is unchanged. The outcome windows become `(e + 0.2, e + 2]` and `[s − 2, s − 0.2)`.
+   For 1 s and 3 s windows, eligibility moves with the window (`e ≤ 10 − w`, `s ≥ w`).
+8. **Whole clips.** Some label starts at or before 0.1 s and some label ends at or after 9.9 s.
+9. **Time profile.** One set of bouts for all bins: `e ≤ 7 s` for *after*, `s ≥ 3 s` for *before*. Shares are clip means.
+10. **Swapped clips.** Speech tracks move among all dog clips that have a call, with no clip keeping its own. Eligibility is
+    computed again after the swap.
+
+**Added, and unable to change the verdict:**
+
+- *Power, before scoring.* Real training clips give the eligible-clip counts; outcomes are synthetic. All bouts of a clip
+  share one outcome per direction, the least informative case.
+- *What a lean means as a reply rate, on the rehearsal file.* Real dog calls, speech from other clips, and a planted 1 s
+  reply 0.2 to 1.5 s after a chosen share of bouts. The synthetic tests showed why this is needed. With dense barking, a
+  reply to 30% of bouts gave a `D` of only 0.076, because a reply to one bark often ends just before the next. So
+  "contradicted" cannot be read as "people do not reply". I had first asked for 0.10 in the two planted tests, which the
+  plan does not; both missed it (0.076 and −0.087). The tests now ask for a clear sign, as the plan does.
+
+**A limit seen while writing the tests.** The birdsong baseline removes uneven marking only if it acts on both sounds alike.
+If call ends were marked less exactly for barks than for birdsong, `D` could move with no reply at all. Secondary 2 is the
+only check on this.
