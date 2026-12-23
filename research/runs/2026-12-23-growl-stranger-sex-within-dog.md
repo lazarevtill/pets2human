@@ -1,6 +1,7 @@
 # Run: within the same dog, does growl formant spacing differ between a threatening man and a threatening woman?
 
-- Status: **proposed.** Plan frozen at this commit. Nothing scored.
+- Status: **inconclusive** under the frozen rule, as forecast. Plan frozen in `8a1ca54`; harness
+  committed in `ad176b7` before scoring; the 23 dogs scored once on 2026-12-23.
 - Species and scope: dogs. One published table of measured growls (S180). The 23 dogs that met a
   threatening man in one test and a threatening woman in the other. Reanalysis of the authors'
   measurements; no audio.
@@ -8,7 +9,8 @@
   (Opus 5.5) acts as track owner's agent, data steward, analyst and first self-check. An
   independent checker agent replays the PR afterwards.
 - Repository commit, runtime version, date, command: branch `loop-growl-stranger-sex-within-dog`
-  from `9c9343b`; Python 3.13 with numpy; 2026-12-23. Command fixed with the harness (below).
+  from `9c9343b`; Python 3.13.13, numpy 2.4.6 (pandas 3.1.2 for the self-check); 2026-12-23.
+  `python -I experiments/growl_stranger_sex.py WORKBOOK > RESULT.json` (see [Reproduce](#reproduce)).
 - Dataset source, pinned version and permitted use: S180 ESM 1, SHA-256 pinned below. CC BY 4.0.
   Local analysis of one sheet; only aggregate numbers and original code are published.
 - Creator, collection and annotation credits, source and terms links, changes and applicable
@@ -31,11 +33,21 @@
   Primary metric: order-balanced mean within-dog difference in dF, man minus woman, in Hz.
 - Seed, validation procedure, resource budget and stop condition: seed 20261223. Scored once.
   Seconds of CPU.
-- Results: not yet run.
-- Control outcome and plausible remaining confounds: not yet run. See [Controls](#controls).
-- Reproduction artifacts (public, payload-free): added with the result.
-- Conclusion, no stronger than the evidence: not yet run.
-- One next discriminating test: added with the result.
+- Results: dF toward the man minus toward the woman **+57.3 Hz (95% interval −28.6 to +159.1)**,
+  exact p = 0.31, 23 dogs. Margin M = 60.6 Hz. Pitch and length also near 0. See [Results](#results-2026-12-23).
+- Control outcome and plausible remaining confounds: no single dog, growl choice or size-class mix
+  changes the reading. Dogs that met two strangers of the same sex dropped dF by 118 Hz from test 1
+  to test 2; the mixed dogs did not (exploratory contrast). Owner gender and stranger stature remain
+  confounds. See [Control results](#control-results).
+- Reproduction artifacts (public, payload-free): [result JSON](2026-12-23-growl-stranger-sex-within-dog.json),
+  [exploratory JSON](2026-12-23-growl-stranger-sex-within-dog-explore.json),
+  [harness](../../experiments/growl_stranger_sex.py), [self-check](../../experiments/growl_stranger_sex_check.py),
+  [tests](../../tests/test_growl_stranger_sex.py).
+- Conclusion, no stronger than the evidence: in these 23 dogs, a within-dog shift in growl dF
+  between a threatening man and a threatening woman is neither shown nor ruled out. The point
+  estimate runs against the 2016 direction (higher, not lower, toward men).
+- One next discriminating test: rerun the frozen estimator within dogs from female-owner or
+  mixed-gender households. See [Next test](#next-test).
 
 ## Question
 
@@ -226,9 +238,148 @@ This run reuses #55's workbook reader. It shares the source and recordings with 
 the 2024 paper, so it is a reanalysis, not a replication. It differs in unit (each dog once), in
 subset (the 2024 selection of at most two growls per test) and in handling order by design.
 
+## Results, 2026-12-23
+
+Scored once by the harness committed in `ad176b7`. All stop checks passed: digest, header, 215
+growls, 56 dogs, numeric values, one stranger per test, pairing codes consistent. The growl-level
+means match the paper's printed values (dF 1113.50 Hz, pitch 122.26 Hz, length 1.45 s).
+
+**Primary (dF).** Man minus woman, within dog, order-balanced. 23 dogs, 11 man-first and 12
+woman-first.
+
+| Outcome | Estimate | 95% interval | Exact p | Holm (3) | Margin M | Man-first mean | Woman-first mean | Dogs lower toward man |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **dF (Hz)** | **+57.3** | **−28.6 to +159.1** | **0.31** | 0.93 | 60.6 | +42.2 | +72.4 | 8 of 23 |
+| Pitch (Hz) | +3.9 | −6.2 to +16.3 | 0.62 | 1.00 | 8.6 | −1.5 | +9.3 | 10 of 23 |
+| Length (s) | +0.09 | −0.33 to +0.53 | 0.68 | 1.00 | 0.20 | +0.40 | −0.22 | 13 of 23 |
+
+Exact p over all 1,352,078 order splits. Intervals: 10,000 dog bootstraps within order strata.
+The sign-flip p from the test specification is 0.28 for dF (0.61 pitch, 0.70 length). With an
+order effect, sign flips widen the null, so that test is conservative here, not misleading.
+
+**Decision.** p = 0.31 and the interval includes 0: not supported. The interval (−28.6 to +159.1)
+is wider than ±M (±60.6): the falsifier is not met. **Inconclusive**, as forecast.
+
+**Direction.** Both order strata point the same way: higher dF toward the man. That is against
+Bálint and coauthors' (2016) lower formants toward men, and in line with the 2024 listeners, who
+judged dogs larger toward women. The interval still allows a small shift either way. Read from the
+interval only (not a planned rule): a mean shift toward lower dF for men larger than 29 Hz (about
+half of M) lies outside it.
+
+## Control results
+
+Planned. None can change the verdict.
+
+| Control | dF (Hz) | Pitch (Hz) | Length (s) | Reading |
+| --- | --- | --- | --- | --- |
+| 1. Order, 33 same-sex dogs: test 2 − test 1 | **−117.6 (−179.3 to −62.8), p = 0.0002** | −1.6 (−10.3 to +6.7), p = 0.73 | −0.32 (−0.60 to −0.03), p = 0.037 | a large second-test drop in dF |
+| 1. Order, 23 mixed dogs (balanced over stranger sex) | +15.1 (−71.2 to +114.2) | +5.4 (−4.9 to +17.8) | −0.31 (−0.76 to +0.11) | no clear dF drop |
+| 2. Stature, same-sex dogs: large − small stranger | −43.1 (−106.0 to +12.8), p = 0.16 | −3.6 (−11.9 to +5.0), p = 0.45 | −0.05 (−0.34 to +0.22), p = 0.73 | lower dF toward larger strangers, not shown |
+| 3. Leave one dog out, range of the estimate | +21.4 to +73.8 | −1.0 to +6.8 | −0.02 to +0.18 | no single dog carries the dF sign |
+| 4. One growl per test | +49.7 (−37.4 to +152.7), p = 0.39 | +4.7 (−9.7 to +21.3), p = 0.65 | −0.35 (−0.90 to +0.21), p = 0.25 | same reading as the means |
+| 5. Same size class, 16 dogs | +45.4 (−63.3 to +185.1), p = 0.65 | −4.3 (−13.0 to +3.0), p = 0.41 | −0.01 (−0.47 to +0.47), p = 0.97 | same reading; wider |
+
+Control 1 p values are sign flips (100,000 draws); control 2 permutes order within the two-men and
+two-women groups (100,000 draws); intervals are 10,000 dog bootstraps. Control 1 for same-sex dogs
+is a plain mean; 19 of 33 met the large stranger first, so about 6 Hz of it is the stature
+contrast.
+
+**What control 1 shows.** In the dogs that met two strangers of the same sex, dF fell by about
+118 Hz between tests a few days apart. That is about 0.39 of the between-dog SD of dF (303 Hz).
+On the slope of [PR #52](https://github.com/lazarevtill/pets2human/pull/52) (draft), 118 Hz of dF
+corresponds to about 13% in estimated body weight. So a dog's dF is not fixed across sessions in
+this table, whatever the cause.
+
+### Exploratory, chosen after seeing control 1
+
+Order shift per pairing group, balanced over the other factor (stranger size class in the same-sex
+groups, stranger sex in the mixed group). `--explore`, [JSON](2026-12-23-growl-stranger-sex-within-dog-explore.json).
+
+| Group | Dogs | dF test 2 − test 1 (Hz) | 95% interval |
+| --- | --- | --- | --- |
+| Two men | 15 | −91.7 | −172.4 to −14.6 |
+| Two women | 18 | −151.8 | −247.1 to −76.1 |
+| Same-sex, pooled | 33 | −124.1 | −185.9 to −68.8 |
+| Mixed | 23 | +15.1 | −71.2 to +114.2 |
+| **Mixed minus same-sex** | | **+139.2** | **+35.9 to +257.1** |
+
+Dogs that met the same stranger sex twice growled with lower formant spacing the second time. Dogs
+that met one of each did not. This was chosen after seeing control 1, so it is a lead, not a
+finding. Rival readings: a carry-over that depends on meeting the same stranger sex again; the
+three groups recorded at different times or settings; the 2024 authors' growl selection; chance.
+It does not bias the primary, which uses the mixed group only and allows any additive order effect
+there.
+
+**Self-check.** A second script ([check](../../experiments/growl_stranger_sex_check.py)) rebuilt the
+dog means with pandas group-bys, formed man − woman directly per dog, and enumerated the order splits
+with its own loop. It matched the primary estimates for all three outcomes, the exact dF p, the
+leave-one-out range and the control 1 and 2 dF estimates (prints MATCH). The same agent wrote both,
+and both use #55's workbook reader, so this is a self-check. After scoring, the harness gained only
+the `--explore` mode; the scored path is unchanged. Rerunning it reproduced both JSON files byte for
+byte.
+
+## Evidence strength
+
+Weak for the primary question: inconclusive, a wide interval, 23 dogs, one lab. Moderate for the
+planned control 1 observation that dF dropped between tests in the same-sex dogs (p = 0.0002), but
+its cause is unknown. Weak for the exploratory contrast with the mixed dogs.
+
+## Limits
+
+- **Owner gender is not in the sheet.** Bálint and coauthors (2016) found the effect only in dogs
+  with a female owner or a mixed-gender household. A real effect in part of the 23 dogs could be
+  diluted. The playback sheet has a column `ownergender` without a 1 or 2 growl suffix, so it
+  likely describes listeners; its values were not read.
+- **Stranger sex comes with stature.** Size classes are split at each sex's median, and the men
+  were taller and heavier on average than the women in each class. This test cannot separate the
+  stranger's sex from absolute body size.
+- Order was counterbalanced in counts (11 and 12), but the papers do not say it was random. The
+  exact test assumes it is unrelated to how a dog's growls change.
+- Each stranger met several dogs, but stranger identity is not in `acoust`. Resampling dogs only
+  may make the intervals too narrow.
+- This is the 2024 selection: at most two low-noise growls per test from 1,496 recorded. The
+  measurements are the authors'; no audio was used.
+- Same recordings as the 2016 claim: a reanalysis, not a replication.
+- The margin (0.2 between-dog SD) is a convention, not a known biological threshold.
+- Stranger sex is a situation label about the recipient. Nothing here concerns intent, deception
+  or meaning.
+
+## Next test
+
+Rerun the frozen estimator unchanged within the mixed-group dogs from female-owner or mixed-gender
+households, the subgroup where Bálint and coauthors (2016) report the effect. This needs owner
+gender keyed to the `acoust` dog codes, which only the authors hold. If the subgroup interval
+excludes 0 toward lower dF for men, the 2016 effect holds at the dog level there. If it stays
+around +57 Hz or inside ±M, the conditional effect is not seen within dogs. Test dates for all 56
+dogs, from the same request, would also show whether control 1's second-test drop is a recording
+batch. The maintainer decides whether to ask. This run contacted no one.
+
+## Reproduce
+
+```sh
+python -m pip install -r experiments/growl_stranger_sex_requirements.txt
+# WORKBOOK: S180 ESM 1, SHA-256 6c270d82…914585 (see Source)
+python -I experiments/growl_stranger_sex.py WORKBOOK > result.json              # about 7 CPU seconds
+python -I experiments/growl_stranger_sex.py WORKBOOK --explore > explore.json   # exploratory
+python -I experiments/growl_stranger_sex_check.py WORKBOOK result.json          # self-check, prints MATCH
+python -m unittest tests.test_growl_stranger_sex                                # synthetic checks
+```
+
+The outputs should match the committed files byte for byte: [result](2026-12-23-growl-stranger-sex-within-dog.json)
+SHA-256 `38d1f2ba983f566d2777e2557b4ba9d5f4689baaef1f69637732a4d4ed2d13e0`,
+[exploratory](2026-12-23-growl-stranger-sex-within-dog-explore.json)
+SHA-256 `be4f69a3813e08e86bad52b7bfc82fad7a72164c19442a97e77a6f0a2811f5ad`.
+
 ## Handoffs and track record
 
-- Track: new, `[NEW]` until GitHub assigns the PR number. Related to T-6's body-size rival through
-  PR #52. Plan commit: this commit.
+- Track **T-97**, new; [PR #97](https://github.com/lazarevtill/pets2human/pull/97). Related to
+  T-6's body-size rival through [PR #52](https://github.com/lazarevtill/pets2human/pull/52); reuses
+  the reader of [PR #55](https://github.com/lazarevtill/pets2human/pull/55). Plan commit `8a1ca54`;
+  harness `ad176b7`.
 - Owner @lazarevtill. Data steward, analyst and first self-check: Claude Code (Opus 5.5), one agent
-  in all three roles. An independent checker agent replays afterwards.
+  in all three roles. An independent checker agent replays the PR afterwards.
+- Outputs: this record, the two JSON files, the harness, the self-check and the tests. Unresolved:
+  owner gender and test dates per dog; independent replay.
+- Check so far: self-check by the same agent. No fresh-data replication.
+- Records: [log](../../LOG.md), [sources](../../SOURCES.md) S180 use-log row,
+  [discovery review](../../DISCOVERY_REVIEWS.md): no discovery changed.

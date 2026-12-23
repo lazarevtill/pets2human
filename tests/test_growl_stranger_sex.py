@@ -77,6 +77,13 @@ class AnalyseTest(unittest.TestCase):
         self.assertNotEqual(res["verdict"], "supported")
         self.assertGreater(a["p_exact"], 0.05)
 
+    def test_explore_order_shift_by_group(self):
+        dogs = synthetic(theta=-80, delta=200)
+        out = g.explore(g.load(rows_for(dogs), growls=sum(len(x[1]) for x in dogs), dogs=len(dogs)))
+        self.assertAlmostEqual(out["mixed"]["order_shift_dF"], 200, delta=5)
+        self.assertAlmostEqual(out["m"]["order_shift_dF"], 200, delta=1e-6)
+        self.assertAlmostEqual(out["mixed_minus_same_sex"]["estimate"], 0, delta=5)
+
     def test_stops_on_bad_pairing(self):
         dogs = [("g", [(1.0, 1.0, 1.0, 1000.0), (2.0, 1.0, 1.0, 1000.0)])]
         with self.assertRaises(ValueError):

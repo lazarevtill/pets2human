@@ -1,6 +1,7 @@
 """T-97: within the same dog, does growl dF differ between a threatening man and a threatening woman?
 
     python -I experiments/growl_stranger_sex.py 265_2024_3452_MOESM1_ESM.xlsx > OUT.json
+    python -I experiments/growl_stranger_sex.py 265_2024_3452_MOESM1_ESM.xlsx --explore > EXPLORE.json
 
 S180 workbook, sheet `acoust` only. Dogs are the units; nothing is fitted or tuned. Prints aggregate
 numbers only: never a dog code, file name or per-dog value. Plan: research/runs/2026-12-23-growl-stranger-sex-within-dog.md
@@ -187,6 +188,31 @@ def analyse(dogs):
     return res
 
 
+def explore(dogs):
+    """Exploratory, chosen after scoring: order shift (test 2 − test 1) per pairing group, balanced over the
+    other factor (stranger sex in the mixed group, size class in the same-sex groups), and mixed minus same-sex."""
+    out, parts = {}, {}
+    for name, members in (("m", "m"), ("f", "f"), ("mixed", "g"), ("same_sex", "mf")):
+        ds = [d for d in dogs.values() if d["group"] in members]
+        if not ds:
+            continue
+        e = period_diff(ds, "dF")
+        other = np.array([d[1]["sex"] == MAN for d in ds] if members == "g" else [d[1]["size"] == LARGE for d in ds])
+        cells = np.char.add(np.array([d["group"] for d in ds]), other.astype(str))
+        parts[name] = (e, other, cells)
+        out[name] = {"dogs": len(ds), "order_shift_dF": strata_mean(e, other),
+                     "ci95": bootstrap(lambda i: strata_mean(e[i], other[i]), cells)}
+    (e1, o1, c1), (e2, o2, c2) = parts["mixed"], parts["same_sex"]
+    e, o, c = np.concatenate([e1, e2]), np.concatenate([o1, o2]), np.concatenate([c1, c2])
+    n1 = len(e1)
+
+    def diff(i):
+        a, b = i[i < n1], i[i >= n1]
+        return strata_mean(e[a], o[a]) - strata_mean(e[b], o[b])
+    out["mixed_minus_same_sex"] = {"estimate": diff(np.arange(len(e))), "ci95": bootstrap(diff, c)}
+    return out
+
+
 def _round(x):
     if isinstance(x, float):
         return round(x, 4)
@@ -199,7 +225,12 @@ def _round(x):
 
 def main(argv):
     check_digest(argv[1])
-    res = analyse(load(read_workbook(argv[1])["acoust"]))
+    dogs = load(read_workbook(argv[1])["acoust"])
+    if "--explore" in argv:
+        json.dump({"exploratory": "chosen after scoring", "seed": SEED, **_round(explore(dogs))}, sys.stdout, indent=1)
+        print()
+        return
+    res = analyse(dogs)
     res = {"source": "S180 ESM 1, sheet acoust", "seed": SEED, "estimand": "man minus woman (A minus B), Hz or s",
            **_round(res)}
     json.dump(res, sys.stdout, indent=1, ensure_ascii=False)
