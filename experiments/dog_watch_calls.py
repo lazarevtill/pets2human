@@ -276,6 +276,20 @@ def start_delays(b):
     return out
 
 
+def flv_sound(b):
+    """MP3 stream of an FLV file and the first time stamp of each track; some VidOR files named .mp4 are FLV."""
+    at, sound, first = int.from_bytes(b[5:9], "big") + 4, [], {}
+    while at + 11 < len(b):
+        size, stamp = int.from_bytes(b[at + 1:at + 4], "big"), int.from_bytes(b[at + 4:at + 7], "big") + (b[at + 7] << 24)
+        if size and b[at] in (8, 9):
+            first.setdefault({8: "soun", 9: "vide"}[b[at]], stamp / 1000)
+        if size and b[at] == 8:
+            assert b[at + 11] >> 4 == 2, "FLV sound is not MP3"
+            sound.append(b[at + 12:at + 11 + size])
+        at += 11 + size + 4
+    return b"".join(sound), first
+
+
 def make_tracks(train, val, private):
     kept, one_dog, with_person = [], 0, 0
     for archive in (train, val):
@@ -308,7 +322,7 @@ def fetch(private):
     (private / "video").mkdir(exist_ok=True)
     (private / "sound").mkdir(exist_ok=True)
     log = private / "fetch.json"
-    done = json.loads(log.read_text()) if log.exists() else {}
+    done = {k: v for k, v in json.loads(log.read_text()).items() if v["decoded"]} if log.exists() else {}
     wanted = {t["path"]: t["id"] for t in load_tracks(private) if t["id"] not in done}
     for part in ["validation-video.zip"] + [f"training-video-part{i}.zip" for i in range(1, 9)]:
         if not wanted:
@@ -320,14 +334,17 @@ def fetch(private):
                 continue
             vid = wanted.pop(key)
             raw = z.read(name)
-            video = private / "video" / f"{vid}.mp4"
-            video.write_bytes(raw)
+            flv = raw[:3] == b"FLV"
+            sound, delays = flv_sound(raw) if flv else (raw, start_delays(raw))
+            video = private / "video" / f"{vid}.{'mp3' if flv else 'mp4'}"
+            video.write_bytes(sound)
             made = subprocess.run(["afconvert", "-f", "WAVE", "-d", f"LEI16@{SR}", "-c", "1", str(video),
                                    str(private / "sound" / f"{vid}.wav")], capture_output=True)
-            done[vid] = {"bytes": len(raw), "decoded": made.returncode == 0, "delays": start_delays(raw)}
+            done[vid] = {"bytes": len(raw), "decoded": made.returncode == 0, "flv": flv, "delays": delays}
             video.unlink()
             log.write_text(json.dumps(done))
     return {"fetched": len(done), "not_found": len(wanted), "megabytes": round(sum(d["bytes"] for d in done.values()) / 1e6),
+            "flv_files": sum(d.get("flv", False) for d in done.values()),
             "no_sound_track": sum("soun" not in d["delays"] for d in done.values()),
             "sound_track_but_not_decoded": sum("soun" in d["delays"] and not d["decoded"] for d in done.values())}
 
@@ -352,14 +369,14 @@ def set_threshold(fsd, yamnet, private, out):
         seen[name] = net(decode(path, private), ROWS[1:]).max(1)
     windows_plain = np.concatenate([seen[k] for k in plain])
     flagged = {t: float((windows_plain >= t).mean()) for t in THRESHOLDS}
-    result = {"plain_clips": len(plain), "plain_windows": len(windows_plain), "bark_or_growling_clips": len(dogs),
+    result = {"seed": SEED, "threshold": {"plain_clips": len(plain), "plain_windows": len(windows_plain), "bark_or_growling_clips": len(dogs),
               "clips_checked_against_official_crc": len(seen),
               "share_of_plain_windows_flagged": {str(t): round(v, 4) for t, v in flagged.items()},
               "share_of_clips_with_a_flag": {k: {str(t): round(float(np.mean([seen[c].max() >= t for c in group])), 4)
                                                  for t in THRESHOLDS}
                                              for k, group in {"Bark or Growling": dogs, "Bark": [c for c in dogs if "Bark" in labels[c]],
                                                               "Growling": [c for c in dogs if "Growling" in labels[c]]}.items()},
-              "threshold": next((t for t in THRESHOLDS if flagged[t] <= .01), None)}
+              "threshold": next((t for t in THRESHOLDS if flagged[t] <= .01), None)}}
     Path(out).write_text(json.dumps(result, indent=1) + "\n")
     return result
 

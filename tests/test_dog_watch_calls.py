@@ -166,6 +166,12 @@ class Files(unittest.TestCase):
     def test_empty_edit_before_the_sound(self):
         self.assertEqual(t.start_delays(mp4(750)), {"vide": 0, "soun": .75})
 
+    def test_mp3_stream_of_an_flv_file(self):
+        tag = lambda kind, ms, body: bytes([kind]) + len(body).to_bytes(3, "big") + ms.to_bytes(3, "big") + bytes(4) + body + bytes(4)
+        b = b"FLV\1\5" + (9).to_bytes(4, "big") + bytes(4) + tag(18, 0, b"meta") + tag(9, 0, b"\x12x") + tag(8, 0, b"") + \
+            tag(8, 40, b"\x2fab") + tag(8, 66, b"\x2fcd")
+        self.assertEqual(t.flv_sound(b), (b"abcd", {"vide": 0, "soun": .04}))
+
     def private(self, folder, flip=False):
         """Twenty videos whose calls fall mostly inside the spells."""
         rng, tracks, scores = np.random.default_rng(6), [], {}
