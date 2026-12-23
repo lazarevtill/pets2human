@@ -1,0 +1,185 @@
+{
+ "label": "exploratory, chosen by the checker after the frozen score was known",
+ "all_12": {
+  "accuracy": 0.92137,
+  "low": 0.80888,
+  "high": 1,
+  "cats": 13,
+  "pairs": 78,
+  "matches": 279,
+  "p": 0.001,
+  "null_mean": 0.49826
+ },
+ "duration_only": {
+  "accuracy": 0.6953,
+  "low": 0.52463,
+  "high": 0.86597,
+  "cats": 13,
+  "pairs": 78,
+  "matches": 279,
+  "p": 0.001,
+  "null_mean": 0.5003
+ },
+ "centroid_only": {
+  "accuracy": 0.59615,
+  "low": 0.37208,
+  "high": 0.82023,
+  "cats": 13,
+  "pairs": 78,
+  "matches": 279,
+  "p": 0.065,
+  "null_mean": 0.49717
+ },
+ "mfcc_only": {
+  "accuracy": 0.88504,
+  "low": 0.73882,
+  "high": 1,
+  "cats": 13,
+  "pairs": 78,
+  "matches": 279,
+  "p": 0.001,
+  "null_mean": 0.49854
+ },
+ "mfcc_1_only": {
+  "accuracy": 0.55897,
+  "low": 0.38199,
+  "high": 0.73596,
+  "cats": 13,
+  "pairs": 78,
+  "matches": 279,
+  "p": 0.165,
+  "null_mean": 0.49955
+ },
+ "no_mfcc_1": {
+  "accuracy": 0.90385,
+  "low": 0.80335,
+  "high": 1,
+  "cats": 13,
+  "pairs": 78,
+  "matches": 279,
+  "p": 0.001,
+  "null_mean": 0.49934
+ },
+ "no_centroid_no_mfcc_1": {
+  "accuracy": 0.90598,
+  "low": 0.78089,
+  "high": 1,
+  "cats": 13,
+  "pairs": 78,
+  "matches": 279,
+  "p": 0.001,
+  "null_mean": 0.50005
+ },
+ "mfcc_2_to_10": {
+  "accuracy": 0.88846,
+  "low": 0.74624,
+  "high": 1,
+  "cats": 13,
+  "pairs": 78,
+  "matches": 279,
+  "p": 0.001,
+  "null_mean": 0.50042
+ },
+ "mfcc_2_to_10_minus_length_centroid_mfcc_1": {
+  "accuracy": 0.90171,
+  "low": 0.7766,
+  "high": 1,
+  "cats": 13,
+  "pairs": 78,
+  "matches": 279,
+  "p": 0.001,
+  "null_mean": 0.49969
+ },
+ "filter_limits_removed": {
+  "accuracy": 0.91709,
+  "low": 0.80973,
+  "high": 1,
+  "cats": 13,
+  "pairs": 78,
+  "matches": 279,
+  "p": 0.001,
+  "null_mean": 0.50001
+ },
+ "different_day_tokens": {
+  "accuracy": 0.89211,
+  "low": 0.66973,
+  "high": 1,
+  "cats": 10,
+  "pairs": 38,
+  "matches": 91,
+  "p": 0.001,
+  "null_mean": 0.49666
+ },
+ "same_day_token": {
+  "accuracy": 0.90315,
+  "low": 0.65251,
+  "high": 1,
+  "cats": 10,
+  "pairs": 37,
+  "matches": 51,
+  "p": 0.001,
+  "null_mean": 0.50549
+ },
+ "no_shared_filter_setting": {
+  "accuracy": 0.90625,
+  "low": 0.59289,
+  "high": 1,
+  "cats": 7,
+  "pairs": 16,
+  "matches": 31,
+  "p": 0.001,
+  "null_mean": 0.50231
+ },
+ "different_day_and_no_shared_filter": {
+  "accuracy": 1.0,
+  "low": 1.0,
+  "high": 1,
+  "cats": 5,
+  "pairs": 7,
+  "matches": 7,
+  "p": 0.025,
+  "null_mean": 0.49264
+ },
+ "male_cats_only": {
+  "accuracy": 0.92606,
+  "low": 0.82912,
+  "high": 1,
+  "cats": 11,
+  "pairs": 55,
+  "matches": 187,
+  "p": 0.001,
+  "null_mean": 0.49797
+ },
+ "without_three_easiest_cats": {
+  "accuracy": 0.84296,
+  "low": 0.70818,
+  "high": 0.97775,
+  "cats": 10,
+  "pairs": 45,
+  "matches": 189,
+  "p": 0.001,
+  "null_mean": 0.49675
+ },
+ "same_day_interleaved_cats": {
+  "accuracy": 0.8254,
+  "days": 2,
+  "cats": 5,
+  "recordings": 19,
+  "pairs": 7,
+  "pairs_all_correct": 3,
+  "p": 0.009,
+  "null_mean": 0.49586
+ },
+ "simulated_recording_offsets_only": {
+  "datasets": 200,
+  "mean_accuracy": 0.50149,
+  "share_p_01": 0.005,
+  "share_p_05": 0.05
+ },
+ "simulated_day_offsets_only": {
+  "datasets": 200,
+  "mean_accuracy": 0.78001,
+  "share_p_01": 0.96,
+  "share_p_05": 1.0
+ }
+}

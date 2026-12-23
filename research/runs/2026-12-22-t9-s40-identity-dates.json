@@ -1,0 +1,84 @@
+{
+ "parsing_check": {
+  "calls": 276,
+  "clip_out_accuracy": 0.66304,
+  "published": 0.632,
+  "window": [
+   0.582,
+   0.682
+  ]
+ },
+ "verdict": "supported within scope",
+ "primary_recordings": {
+  "calls": 272,
+  "cats": 13,
+  "blocks": 49,
+  "strata": [
+   13,
+   13,
+   12,
+   6,
+   4,
+   1
+  ],
+  "pairs": 78,
+  "matches": 279,
+  "accuracy": 0.92137,
+  "p": 5e-05,
+  "ci95": [
+   0.80888,
+   1.0
+  ],
+  "range_dropping_one_cat": [
+   0.89798,
+   0.94495
+  ],
+  "null_mean": 0.49907
+ },
+ "s1_days": {
+  "calls": 272,
+  "cats": 10,
+  "blocks": 27,
+  "strata": [
+   10,
+   10,
+   5,
+   2
+  ],
+  "pairs": 45,
+  "matches": 68,
+  "accuracy": 0.97037,
+  "p": 5e-05,
+  "ci95": [
+   0.87904,
+   1.0
+  ],
+  "range_dropping_one_cat": [
+   0.95833,
+   1.0
+  ],
+  "null_mean": 0.49914
+ },
+ "s2_naming_recording_out": {
+  "cats": 13,
+  "clip_out": 0.58809,
+  "session_out": 0.3324,
+  "gap": 0.25569,
+  "gap_ci95": [
+   0.15132,
+   0.36529
+  ],
+  "inflation": "supported"
+ },
+ "s2b_naming_day_out": {
+  "cats": 10,
+  "clip_out": 0.61971,
+  "session_out": 0.30304,
+  "gap": 0.31667,
+  "gap_ci95": [
+   0.19147,
+   0.44941
+  ],
+  "inflation": "supported"
+ }
+}
