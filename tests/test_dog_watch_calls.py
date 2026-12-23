@@ -2,6 +2,7 @@ import json
 import struct
 import tempfile
 import unittest
+import wave
 from pathlib import Path
 
 try:
@@ -142,6 +143,12 @@ class Statistics(unittest.TestCase):
         kept = t.one_per_upload([{"id": i} for i in (9_000_000, 1_000_000, 2_500_000, 4_400_000)])
         self.assertEqual([v["id"] for v in kept], [1_000_000, 9_000_000])
 
+    def test_a_spell_that_starts_as_the_dog_comes_into_view_has_no_before(self):
+        usable, watch = np.ones(100, bool), np.zeros(100, bool)
+        usable[:40] = False
+        watch[40:60] = watch[80:90] = True
+        self.assertEqual(t.onsets({"fps": 10, "usable": usable, "watch": watch}).tolist(), [8.0])
+
     def test_calls_just_before_a_look(self):
         n = 40
         inside = np.arange(n) >= 20
@@ -215,6 +222,20 @@ class Files(unittest.TestCase):
                 self.assertEqual(done["secondary"]["8_without_no_derivatives_licences"]["videos"], 19)
         finally:
             t.power = full
+
+    def test_listen_scores_only_licensed_videos(self):
+        yamnet, t.Yamnet = t.Yamnet, lambda path: lambda x, rows: np.zeros((len(t.windows(x)), len(rows)))
+        try:
+            with tempfile.TemporaryDirectory() as d:
+                folder, _ = self.private(Path(d) / "a")
+                (folder / "sound").mkdir()
+                for name in ("0", "7", "8"):  # 7 and 8 have no Creative Commons licence
+                    with wave.open(str(folder / "sound" / f"{name}.wav"), "wb") as w:
+                        w.setnchannels(1), w.setsampwidth(2), w.setframerate(t.SR)
+                        w.writeframes(bytes(4 * t.SR))
+                self.assertEqual(t.listen("unused", folder)["videos"], 1)
+        finally:
+            t.Yamnet = yamnet
 
     def test_no_track_is_read_before_licences_are_checked(self):
         with tempfile.TemporaryDirectory() as d:

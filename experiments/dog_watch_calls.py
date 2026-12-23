@@ -84,6 +84,11 @@ def seconds(mask, fps, start):
     return at(np.asarray(start) + WIN / SR) - at(start)
 
 
+def onsets(t):
+    """Seconds at which a watching spell begins while dog and person were already in view."""
+    return (np.flatnonzero(t["watch"][1:] & ~t["watch"][:-1] & t["usable"][:-1]) + 1) / t["fps"]
+
+
 def label_windows(t, n):
     """For n audio windows: does it count, is it inside, and the mean dog box area over its usable frames."""
     start = np.arange(n) * HOP / SR
@@ -434,10 +439,10 @@ def loudness(x):
 
 
 def listen(yamnet, private):
-    """YAMNet scores (columns in ROWS) and loudness for each window of each decoded video. No annotation is read."""
+    """YAMNet scores (columns in ROWS) and loudness for each window of each licensed, decoded video."""
     private = Path(private)
     net, out = Yamnet(yamnet), {}
-    for path in sorted((private / "sound").glob("*.wav")):
+    for path in sorted(p for t in load_tracks(private) if (p := private / "sound" / f"{t['id']}.wav").exists()):
         with wave.open(str(path)) as w:
             x = np.frombuffer(w.readframes(w.getnframes()), "<i2").astype(np.float32) / 32768
         if len(x):
@@ -460,7 +465,7 @@ def load_windows(private):
             out.append({"id": int(t["id"]), "licence": t["licence"], "counts": counts, "inside": inside, "area": area, "speech": s[:, 0],
                         "classes": s[:, 1:7], "call": s[:, 1:7].max(1), "db": s[:, 7], "shift": shift,
                         "sound_seconds": len(s) * HOP / SR, "picture_seconds": len(t["usable"]) / t["fps"],
-                        "onsets": np.flatnonzero(t["watch"][1:] & ~t["watch"][:-1]) / t["fps"] + 1 / t["fps"]})
+                        "onsets": onsets(t)})
     return out
 
 
