@@ -1,13 +1,14 @@
 # Run: does quiet background match the cat recorder across dates recorded at distant places?
 
-- Status: **proposed** (plan frozen in this commit, before any audio of this run was decoded or scored)
+- Status: **supported within scope** (plan frozen in `eb4d070`; harness committed in `0309919` and scored once from
+  it; exploratory checks added after scoring, labelled as such)
 - Species and scope: cats; iNaturalist sound recordings of domestic cats (S88) from observers who uploaded sounds on
   2 or more dates at known places
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.5) acts as track
   owner's agent, data steward, analyst and first self-check; an independent checker agent replays the PR afterwards
 - Repository commit, runtime version, date, command: plan written on `9c9343b` (origin/main), 2026-12-23. Python 3.13
   with the packages pinned in [the harness requirements](../../experiments/inat_background_recorder_requirements.txt).
-  Planned command, from the repository root: `python -m experiments.inat_cat_place CACHE_DIR YAMNET_DIR OUT_DIR`
+  Command, from the repository root: `python -m experiments.inat_cat_place CACHE_DIR YAMNET_DIR OUT_DIR`
 - Dataset source, pinned version and permitted use: S88, the frozen iNaturalist query of
   [PR #77](https://github.com/lazarevtill/pets2human/pull/77), with its two private observation pages. S65 YAMNet for
   frame gating. No new source. Details below
@@ -25,13 +26,15 @@
 - Split rule, unique group counts, duplicate and overlap audit: see Grouping and Already inspected
 - Baseline, comparison and primary metric: pairwise matching accuracy on far date pairs, chance 0.5; near date pairs
   as the comparison. See Primary statistic
-- Seed, validation procedure, resource budget and stop condition: seed 20261222 as in #77; no tuning; about 20 minutes
-  with 2 processes; stop rule below
-- Results: not yet scored
-- Control outcome and plausible remaining confounds: not yet scored
-- Reproduction artifacts: to come, `experiments/inat_cat_place.py`, a test under `tests/` and an aggregate JSON
-- Conclusion: not yet scored
-- One next discriminating test: not yet scored
+- Seed, validation procedure, resource budget and stop condition: seed 20261222 as in #77; no tuning; planned about
+  20 minutes with 2 processes, took about 3; stop rule below (met exactly: 10 observers)
+- Results: see [Results](#results)
+- Control outcome and plausible remaining confounds: see [Results](#results) and [Conclusion](#conclusion)
+- Reproduction artifacts: [`experiments/inat_cat_place.py`](../../experiments/inat_cat_place.py),
+  [exploratory script](../../experiments/inat_cat_place_explore.py), [test](../../tests/test_inat_cat_place.py),
+  [aggregate JSON](2026-12-23-t9-inat-cat-place.json)
+- Conclusion: see [Conclusion](#conclusion)
+- One next discriminating test: see [Next test](#next-test)
 
 ## Question
 
@@ -237,9 +240,125 @@ the observer should give both above 0.5). These are checks of the code, not evid
 
 This test says nothing about meaning, feelings or intent.
 
+## Results
+
+Everything above this heading is the frozen plan of `eb4d070`. Only the status line, the template fields that
+point to the sections below and the handoff section at the end have changed. The harness was committed in `0309919`
+before scoring and scored once from it. Nothing was rerun or changed after scoring.
+
+**Verdict under the frozen rule: supported within scope.** Quiet background matched the same observer across dates
+even when the two dates were recorded more than 1 km apart: 0.807 (0.600 to 0.941), p = 0.0004. The room is not
+needed for #77's match. The forecast was far about 0.70 and near about 0.80; both came out higher.
+
+### Who was scored
+
+The unchanged harness reproduced #77's corrected run exactly: 419 files, 4 exact copies and 2 undecodable files
+dropped, 16 near copies dropped, 110 recordings in 86 blocks of 20 observers; all pairs 0.7696 (0.6521 to 0.8816),
+p = 0.0001.
+
+| Stage | Count |
+| --- | --- |
+| Sounds from place-eligible observations (all 413 admitted files) | 271 |
+| Blocks of the 20 scored observers | 86 |
+| Blocks with a place (every background recording placed, spread at most 0.2 km) | 57 |
+| Date pairs of one observer: far (> 1 km), near (≤ 0.2 km), neither | 60, 85, 143 |
+| Observers with a far pair, a near pair, both | 10, 8, 4 |
+
+The stop rule needed 10 observers with a far pair; exactly 10 had one. Far date pairs lay further apart in time than
+near ones: median 491 days (10% to 90%: 54 to 982) against 237 (17 to 609).
+
+### Primary, secondary and named checks (checks uncorrected)
+
+| Test | Observers, pairs | Far (> 1 km) | Near (≤ 0.2 km) | Near minus far |
+| --- | --- | --- | --- | --- |
+| **Primary and secondary**, chance 0.50 | far 10, 45; near 8, 28 | **0.807** (0.600 to 0.941), p 0.0004 | 0.881 (0.729 to 1.000), p 0.0002 | +0.074 (−0.155 to +0.324), 14 observers |
+| 1. Both date pairs 30 to 730 days apart | far 8, 28; near 4, 6 | 0.726 (0.462 to 0.911), p 0.005 | 0.817 (0.500 to 1.000), p 0.002 | +0.091 (−0.246 to +0.457), 9 observers |
+| 2. Same codec and rate in all four blocks | far 5, 4; near 6, 5 | not estimable (4 pairs; 0.85) | 0.933 (0.667 to 1.000), p 0.003 | +0.083 (−0.333 to +0.600) |
+| 3. Level of the quiet frames only | as primary | 0.770 (0.572 to 0.906), p 0.0002 | 0.697 (0.396 to 0.937), p 0.036 | −0.072 (−0.402 to +0.253) |
+
+- **Check 1.** With both date gaps kept between 30 and 730 days, the far estimate fell from 0.807 to 0.726 and its
+  interval reached below 0.5, on 8 observers. Near minus far barely moved (+0.091). So the longer gaps of the far
+  pairs do not explain a near advantage, but part of the far match comes from pairs outside the band.
+- **Check 2.** Too few far comparisons kept one format in all four blocks. This check cannot say whether a format
+  change goes with a move.
+- **Check 3.** The level of the quiet frames alone, which #77's 25 features leave out, matched the observer on far
+  pairs at 0.770. It did no better on near pairs. A quiet-frame level that follows the account across places points
+  to the recording chain: phone gain, app processing or how the person holds the phone. Because it follows the
+  account across places, it is not a property of one room.
+
+### Exploratory, chosen after seeing the result
+
+[`experiments/inat_cat_place_explore.py`](../../experiments/inat_cat_place_explore.py), on this run's private
+features. Written while the scored run was in progress; X3 was added after the result. These cannot change the verdict.
+
+| Check | Observers, pairs | Estimate | 95% interval |
+| --- | --- | --- | --- |
+| X1. Far, only the 4 observers with both arms | 4, 6 | 0.688 | 0.482 to 0.879 |
+| X1. Near, the same 4 observers | 4, 6 | 0.854 | 0.673 to 1.000 |
+| X1. Near minus far, the same 4 observers | 4 | +0.166 | −0.122 to +0.519 |
+| X2. Far, leaving one observer out (range over 10) | 9, 36 | 0.759 to 0.860 | |
+| X2. Near, leaving one observer out (range over 8) | 7, 21 | 0.842 to 0.914 | |
+| X3. Date pairs that keep one codec and rate in both blocks | | far 33 of 60, near 45 of 85 | |
+
+On the same 4 observers, far pairs matched less well than near pairs (+0.17), with an interval that includes 0. No
+single observer carries the far result (X2). About half of both far and near date pairs keep one file format (X3), so
+moves do not go with format changes more often than staying does.
+
+**Self-check.** The same script recounts far and near with plain loops, a separately written whitener, an
+equirectangular distance in place of the haversine and its own place rules: far 0.8068 (10 observers, 45 pairs) and
+near 0.8811 (8, 28), identical to the harness. The synthetic tests pass: a signature that follows the place gives
+near well above far and far near 0.5; one that follows the observer gives both above 0.85; the stop rule fires. This
+is a second implementation by the same agent, not an independent check.
+
+## Conclusion
+
+In open iNaturalist cat recordings, quiet background that YAMNet did not mark as cat or voice matched the same
+observer account across dates also when the two dates were recorded more than 1 km apart: pairwise accuracy 0.807
+(0.600 to 0.941; chance 0.50), 10 observers, p = 0.0004. So #77's match does not need the same room or place. It
+follows the account: its phone, its app and upload chain, the person's way of recording, or quiet sound of the same
+cat. This test cannot separate these. The plain level of the quiet frames alone matched far pairs at 0.770, which
+fits the recording chain.
+
+Whether the place adds to the match is open. Near pairs matched at 0.881, and near minus far was +0.07 (−0.16 to
++0.32); on the 4 observers with both, +0.17 (−0.12 to +0.52). This is a finding about recordings and recorders,
+not about cats. It says nothing about meaning, feelings or intent.
+
+**Strongest surviving confounds.** (1) Quiet cat sound or its echo, from the same cat recorded at both places; #77's
+checker found a stricter gate weakened the all-pairs match (0.602 on 10 observers). (2) Coordinates come from the
+uploader; a wrong or default location could make a same-place pair look far. (3) The far result rests on exactly 10
+observers, and the date-gap band (check 1) left an interval that reaches below 0.5.
+
+**Evidence strength: moderate for the frozen primary, weak for "place adds nothing".** One frozen primary test, with
+its interval above 0.5 and p = 0.0004, no single observer carrying it, and an exact self-check recount. Against it:
+exactly 10 observers, at the stop rule; check 1 falls to an interval that includes chance; check 2 is not estimable;
+and near minus far is not determined.
+
+**For the translator.** On uploads, a background control matched on place is not enough: recordings of one account
+match across places. Background controls and held-out splits must be built by account (or device), with same-account
+negatives, not only same-room negatives. Level normalization alone does not remove it: #77's features already leave
+level out and still match, and the level alone matches too.
+
+## Next test
+
+Separate the recording chain from the cat. Score the far date pairs with the stricter gate of #77's checker (cat and
+voice at most 0.05 in a frame's own YAMNet window and at most 0.1 in the windows 0.2 s before and after), beside the
+harness gate thinned to the same frame count, as #87's named check 5 did for dogs. If the far match holds, leftover
+cat sound is unlikely to carry it across places; if it falls to 0.5, the cat or its echo does.
+
 ## Handoffs and track record
 
-- Track ID: T-9 (README "Web recordings" finding; named next test of merged #77). Plan commit: this commit.
+- Track ID: T-9 (README "Web recordings" finding; named next test of merged #77). Plan commit `eb4d070`; harness
+  `0309919` (scored once). [PR #88](https://github.com/lazarevtill/pets2human/pull/88).
 - Track owner's agent, data steward, analyst and first self-check: Claude Code (Opus 5.5), one agent in all four
-  roles, for @lazarevtill. An independent checker agent replays the PR afterwards.
+  roles, for @lazarevtill. It froze the plan, checked the terms, digests and observation fields, wrote the harness
+  and tests, scored once, ran the exploratory checks and the loop recount, and wrote the records.
+- Independent checker: not yet. A separate checker agent replays the PR afterwards.
+- Unresolved: no human listened to the frames; the uploader's coordinates were not checked against anything.
+- Reproduction, from the repository root of this branch, in a venv with
+  [the harness requirements](../../experiments/inat_background_recorder_requirements.txt):
+  `OMP_NUM_THREADS=2 python -m experiments.inat_cat_place CACHE_DIR YAMNET_DIR OUT_DIR` (about 3 minutes with 2
+  processes), then `python -m experiments.inat_cat_place_explore CACHE_DIR OUT_DIR` and
+  `python -m unittest tests.test_inat_cat_place tests.test_inat_background_recorder`. CACHE_DIR holds the private S88
+  manifest, the 419 sounds and the two observation pages, checked against the pinned digests; YAMNET_DIR holds S65
+  `yamnet.tflite`; OUT_DIR is a fresh private folder.
 - Records: [log](../../LOG.md), [sources](../../SOURCES.md) (S88 use row), [discovery review](../../DISCOVERY_REVIEWS.md).
