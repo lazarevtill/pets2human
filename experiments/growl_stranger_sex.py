@@ -2,6 +2,7 @@
 
     python -I experiments/growl_stranger_sex.py 265_2024_3452_MOESM1_ESM.xlsx > OUT.json
     python -I experiments/growl_stranger_sex.py 265_2024_3452_MOESM1_ESM.xlsx --explore > EXPLORE.json
+    python -I experiments/growl_stranger_sex.py 265_2024_3452_MOESM1_ESM.xlsx --after-check > AFTER_CHECK.json
 
 S180 workbook, sheet `acoust` only. Dogs are the units; nothing is fitted or tuned. Prints aggregate
 numbers only: never a dog code, file name or per-dog value. Plan: research/runs/2026-12-23-growl-stranger-sex-within-dog.md
@@ -213,6 +214,37 @@ def explore(dogs):
     return out
 
 
+def after_check(dogs):
+    """Exploratory, added after the independent check (needs scipy): per outcome, the robust location of the
+    man − woman shift, whether the falsifier could be met at this n, and whether the order groups differ as dogs
+    (dog mean over both tests; in a 2×2 crossover this is the carry-over test)."""
+    from scipy import stats
+    mixed = [d for d in dogs.values() if d["group"] == "g"]
+    mf = np.array([d[1]["sex"] == MAN for d in mixed])
+    out = {}
+    for k in OUTCOMES:
+        e = period_diff(mixed, k)
+        d = np.where(mf, -e, e)  # man − woman per dog
+        nz = d[d != 0]
+        se = 0.5 * float(np.sqrt(e[mf].var(ddof=1) / mf.sum() + e[~mf].var(ddof=1) / (~mf).sum()))
+        margin = 0.2 * float(np.std([np.mean(x[1][k] + x[2][k]) for x in dogs.values()], ddof=1))  # as in analyse
+        level = np.array([0.5 * (np.mean(x[1][k]) + np.mean(x[2][k])) for x in mixed])
+        out[k] = {
+            "robust_location": {"strata_median": 0.5 * float(np.median(d[mf]) + np.median(d[~mf])),
+                                "trimmed_mean_10pct": float(stats.trim_mean(d, 0.1)),
+                                "dogs_positive": int(np.sum(nz > 0)), "dogs_nonzero": len(nz),
+                                "p_sign_test": float(stats.binomtest(int(np.sum(nz > 0)), len(nz)).pvalue) if len(nz) else 1.0},
+            "falsifier_reach": {"se": se, "half_width_at_zero": 1.96 * se, "margin": margin,
+                                "contradicted_reachable": bool(1.96 * se < margin),
+                                "dogs_factor_needed": (1.96 * se / margin) ** 2 if margin else None},
+            "order_groups_as_dogs": {
+                "man_first_mean": float(level[mf].mean()), "woman_first_mean": float(level[~mf].mean()),
+                "p_welch": float(stats.ttest_ind(level[mf], level[~mf], equal_var=False).pvalue),
+                "p_mann_whitney_exact": float(stats.mannwhitneyu(level[mf], level[~mf], method="exact").pvalue)},
+        }
+    return out
+
+
 def _round(x):
     if isinstance(x, float):
         return round(x, 4)
@@ -228,6 +260,10 @@ def main(argv):
     dogs = load(read_workbook(argv[1])["acoust"])
     if "--explore" in argv:
         json.dump({"exploratory": "chosen after scoring", "seed": SEED, **_round(explore(dogs))}, sys.stdout, indent=1)
+        print()
+        return
+    if "--after-check" in argv:
+        json.dump({"exploratory": "added after the independent check", **_round(after_check(dogs))}, sys.stdout, indent=1)
         print()
         return
     res = analyse(dogs)

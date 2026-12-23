@@ -1,10 +1,14 @@
 import unittest
 from itertools import combinations
 
-import numpy as np
+try:
+    import numpy as np
+    import scipy  # noqa: F401  (after_check)
 
-from experiments import growl_stranger_sex as g
-from experiments.growl_sex_label_audit import HEADER
+    from experiments import growl_stranger_sex as g
+    from experiments.growl_sex_label_audit import HEADER
+except ImportError:
+    g = None
 
 
 def rows_for(dogs):
@@ -35,6 +39,7 @@ def synthetic(theta, delta, n_mf=11, n_wf=12, seed=0):
     return dogs
 
 
+@unittest.skipIf(g is None, "needs experiments/growl_stranger_sex_requirements.txt")
 class CrossoverTest(unittest.TestCase):
     def test_order_effect_cancels(self):
         e = np.array([-10 + 50] * 3 + [10 + 50] * 4, float)  # man-first: e = woman − man + delta
@@ -57,6 +62,7 @@ class CrossoverTest(unittest.TestCase):
         self.assertEqual(g.holm([0.01, 0.04, 0.03]), [0.03, 0.06, 0.06])
 
 
+@unittest.skipIf(g is None, "needs experiments/growl_stranger_sex_requirements.txt")
 class AnalyseTest(unittest.TestCase):
     def run_on(self, theta, delta):
         dogs = synthetic(theta, delta)
@@ -83,6 +89,14 @@ class AnalyseTest(unittest.TestCase):
         self.assertAlmostEqual(out["mixed"]["order_shift_dF"], 200, delta=5)
         self.assertAlmostEqual(out["m"]["order_shift_dF"], 200, delta=1e-6)
         self.assertAlmostEqual(out["mixed_minus_same_sex"]["estimate"], 0, delta=5)
+
+    def test_after_check_robust_shift_and_reach(self):
+        dogs = synthetic(theta=-80, delta=200)
+        out = g.after_check(g.load(rows_for(dogs), growls=sum(len(x[1]) for x in dogs), dogs=len(dogs)))["dF"]
+        self.assertAlmostEqual(out["robust_location"]["strata_median"], -80, delta=5)
+        self.assertEqual(out["robust_location"]["dogs_positive"], 12)  # raw d keeps the order effect: woman-first d = θ + δ > 0
+        self.assertTrue(out["falsifier_reach"]["contradicted_reachable"])  # growl noise 5 Hz, margin about 60 Hz
+        self.assertLess(out["falsifier_reach"]["dogs_factor_needed"], 1)
 
     def test_stops_on_bad_pairing(self):
         dogs = [("g", [(1.0, 1.0, 1.0, 1000.0), (2.0, 1.0, 1.0, 1000.0)])]
