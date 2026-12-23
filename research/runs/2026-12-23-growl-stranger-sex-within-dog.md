@@ -36,11 +36,11 @@
   Seconds of CPU.
 - Results: dF toward the man minus toward the woman **+57.3 Hz (95% interval −28.6 to +159.1)**,
   exact p = 0.31, 23 dogs. Margin M = 60.6 Hz. Pitch and length also near 0. See [Results](#results-2026-12-23).
-  At 23 dogs only "supported" or "inconclusive" could be reached; "contradicted" needed about 2.6
-  times as many dogs (found after the check).
+  A retrospective normal approximation suggests about 60 dogs would be needed for an interval
+  centered at zero to fit inside the margin at the observed spread.
 - Control outcome and plausible remaining confounds: no single dog, growl choice or size-class mix
   changes the reading. Dogs that met two strangers of the same sex dropped dF by 118 Hz from test 1
-  to test 2; the mixed dogs did not (exploratory contrast). Owner gender and stranger stature remain
+  to test 2. Dogs facing a man and a woman showed no clear drop (exploratory contrast). Owner gender and stranger stature remain
   confounds. See [Control results](#control-results).
 - Reproduction artifacts (public, payload-free): [result JSON](2026-12-23-growl-stranger-sex-within-dog.json),
   [exploratory JSON](2026-12-23-growl-stranger-sex-within-dog-explore.json),
@@ -278,21 +278,21 @@ Planned. None can change the verdict.
 
 | Control | dF (Hz) | Pitch (Hz) | Length (s) | Reading |
 | --- | --- | --- | --- | --- |
-| 1. Order, 33 same-sex dogs: test 2 − test 1 | **−117.6 (−179.3 to −62.8), p = 0.0002** | −1.6 (−10.3 to +6.7), p = 0.73 | −0.32 (−0.60 to −0.03), p = 0.037 | a large second-test drop in dF |
-| 1. Order, 23 mixed dogs (balanced over stranger sex) | +15.1 (−71.2 to +114.2) | +5.4 (−4.9 to +17.8) | −0.31 (−0.76 to +0.11) | no clear dF drop |
-| 2. Stature, same-sex dogs: large − small stranger | −43.1 (−106.0 to +12.8), p = 0.16 | −3.6 (−11.9 to +5.0), p = 0.45 | −0.05 (−0.34 to +0.22), p = 0.73 | lower dF toward larger strangers, not shown |
+| 1. Order, 33 dogs facing two strangers of the same sex: test 2 − test 1 | **−117.6 (−179.3 to −62.8), p = 0.0002** | −1.6 (−10.3 to +6.7), p = 0.73 | −0.32 (−0.60 to −0.03), p = 0.037 | a large second-test drop in dF |
+| 1. Order, 23 dogs facing a man and a woman (balanced over stranger sex) | +15.1 (−71.2 to +114.2) | +5.4 (−4.9 to +17.8) | −0.31 (−0.76 to +0.11) | no clear dF drop |
+| 2. Stature, dogs facing two strangers of the same sex: large − small stranger | −43.1 (−106.0 to +12.8), p = 0.16 | −3.6 (−11.9 to +5.0), p = 0.45 | −0.05 (−0.34 to +0.22), p = 0.73 | lower dF toward larger strangers, not shown |
 | 3. Leave one dog out, range of the estimate | +21.4 to +73.8 | −1.0 to +6.8 | −0.02 to +0.18 | no single dog carries the dF sign |
 | 4. One growl per test | +49.7 (−37.4 to +152.7), p = 0.39 | +4.7 (−9.7 to +21.3), p = 0.65 | −0.35 (−0.90 to +0.21), p = 0.25 | same reading as the means |
 | 5. Same size class, 16 dogs | +45.4 (−63.3 to +185.1), p = 0.65 | −4.3 (−13.0 to +3.0), p = 0.41 | −0.01 (−0.47 to +0.47), p = 0.97 | same reading; wider |
 
 Control 1 p values are sign flips (100,000 draws); control 2 permutes order within the two-men and
-two-women groups (100,000 draws); intervals are 10,000 dog bootstraps. Control 1 for same-sex dogs
+two-women groups (100,000 draws); intervals are 10,000 dog bootstraps. Control 1 for dogs facing two strangers of the same sex
 is a plain mean; 19 of 33 met the large stranger first, so about 6 Hz of it is the stature
 contrast.
 
 **What control 1 shows.** In the dogs that met two strangers of the same sex, dF fell by about
 118 Hz between tests a few days apart. That is about 0.39 of the between-dog SD of dF (303 Hz).
-On the slope of [PR #52](https://github.com/lazarevtill/pets2human/pull/52) (draft), 118 Hz of dF
+On the slope of [PR #52](https://github.com/lazarevtill/pets2human/pull/52), 118 Hz of dF
 corresponds to about 13% in estimated body weight. So a dog's dF is not fixed across sessions in
 this table, whatever the cause.
 
@@ -310,11 +310,11 @@ groups, stranger sex in the mixed group). `--explore`, [JSON](2026-12-23-growl-s
 | **Mixed minus same-sex** | | **+139.2** | **+35.9 to +257.1** |
 
 Dogs that met the same stranger sex twice growled with lower formant spacing the second time. Dogs
-that met one of each did not. This was chosen after seeing control 1, so it is a lead, not a
+that met one of each showed no clear change. This was chosen after seeing control 1, so it is a lead, not a
 finding. Rival readings: a carry-over that depends on meeting the same stranger sex again; the
 three groups recorded at different times or settings; the 2024 authors' growl selection; chance.
-It does not bias the primary, which uses the mixed group only and allows any additive order effect
-there.
+The primary analysis allows an additive order effect in the mixed group. A carry-over that
+differs between orders could still bias it.
 
 **Self-check.** A second script ([check](../../experiments/growl_stranger_sex_check.py)) rebuilt the
 dog means with pandas group-bys, formed man − woman directly per dog, and enumerated the order splits
@@ -342,7 +342,7 @@ exploratory: they were computed after scoring and after the check, by a new `--a
 `explore()` are unchanged. Both earlier JSON files still reproduce byte for byte.
 
 **1. The two order groups are different dogs.** Dog means over both tests (the mean of the two
-test means), mixed dogs only:
+test means), dogs facing a man and a woman only:
 
 | Outcome | Man-first (11) | Woman-first (12) | Welch p | Exact Mann–Whitney p |
 | --- | --- | --- | --- | --- |
@@ -358,11 +358,11 @@ carry-over that differs by order. It cannot tell a carry-over from a difference 
 It is low for length by both tests and for dF by Welch only. So the length secondary deserves more
 caution, and the dF primary rests on the additive model. Added to [Limits](#limits).
 
-**2. The falsifier could not be met at this n.** The standard error of the dF estimate is
-49.9 Hz. Even at an estimate of 0, the 95% interval would be about ±97.8 Hz, wider than ±M
-(±60.6 Hz). So at 23 dogs, with this within-dog spread, only "supported" or "inconclusive" could
-be reached. "Contradicted" would need about 2.6 times as many dogs (about 60 mixed dogs). The same
-holds for pitch (1.9 times) and length (5.2 times). The plan computed no power, and this needed the
+**2. Retrospective precision check.** The standard error of the dF estimate is
+49.9 Hz. A normal approximation at zero shift gives a 95% interval of about ±97.8 Hz, wider
+than ±M (±60.6 Hz). At the observed spread, an interval centered at zero would need about
+2.6 times as many dogs (about 60) to fit inside the margin. The analogous factors are 1.9 for pitch
+and 5.2 for length. These estimates do not bound the actual bootstrap intervals or guarantee power. The plan computed no power, and this needed the
 within-dog spread, which was not inspected before scoring. The forecast was inconclusive. The
 frozen rule is unchanged. Added to [Limits](#limits).
 
@@ -376,7 +376,7 @@ frozen rule is unchanged. Added to [Limits](#limits).
 | Dogs positive, sign test | 15 of 23, p = 0.21 |
 
 The trimmed mean and the sign count use the raw per-dog differences, which keep any order effect.
-In the mixed dogs that effect was small (+15.1 Hz, control 1). The median shift is small. "Against
+In the dogs facing a man and a woman that effect was small (+15.1 Hz, control 1). The median shift is small. "Against
 the 2016 direction" describes the mean point estimate only. No direction is shown.
 
 **4. Found while fixing: the test module broke the bare CI run.** `tests/test_growl_stranger_sex.py`
@@ -390,10 +390,10 @@ was added to the pinned requirements for the new mode only.
 
 ## Evidence strength
 
-Weak for the primary question: inconclusive, a wide interval, 23 dogs, one lab. At this n the
-falsifier could not be met, so the run could not rule a shift out. Moderate for the
-planned control 1 observation that dF dropped between tests in the same-sex dogs (p = 0.0002), but
-its cause is unknown. Weak for the exploratory contrast with the mixed dogs. The numbers were
+Weak for the primary question: inconclusive, a wide interval, 23 dogs, one lab. The observed
+interval could not rule a meaningful shift out. Moderate for the
+planned control 1 observation that dF dropped between tests in the dogs facing two strangers of the same sex (p = 0.0002), but
+its cause is unknown. Weak for the exploratory contrast with the dogs facing a man and a woman. The numbers were
 reproduced exactly by an independent replay with its own second route. They were not replicated on
 new data.
 
@@ -413,9 +413,9 @@ new data.
   (2.18 vs 0.94 s, p = 0.021 and 0.003) over both tests. This cancels in the within-dog contrast
   under the additive model. It is also the 2×2 carry-over signal, so read the length secondary with
   more caution.
-- *Added after the independent check.* At 23 dogs the falsifier was out of reach: even an estimate
-  of 0 would give a 95% interval of about ±98 Hz, wider than ±M. Only "supported" or
-  "inconclusive" could result. "Contradicted" would need about 2.6 times as many dogs.
+- *Added after the independent check.* At the observed spread, a normal approximation centered
+  at zero gives a 95% interval of about ±98 Hz, wider than ±M. The sample size estimate is
+  retrospective and approximate.
 - Each stranger met several dogs, but stranger identity is not in `acoust`. Resampling dogs only
   may make the intervals too narrow.
 - This is the 2024 selection: at most two low-noise growls per test from 1,496 recorded. The

@@ -1,0 +1,41 @@
+{
+ "exploratory": true,
+ "in_sample_on_S": {
+  "m_pooled_s": 0.1472,
+  "m_within_s": 0.0826,
+  "share_within": 0.561,
+  "pairs": 35,
+  "bootstrap_over_S_groups": {
+   "m_within": [
+    0.0354,
+    0.1014
+   ],
+   "m_pooled": [
+    0.0598,
+    0.1735
+   ],
+   "r": [
+    0.5073,
+    0.7208
+   ],
+   "draws_with_m_pooled_le_0": 0
+  }
+ },
+ "largest_channel_share_of_S_occurrences": {
+  "selected_35_quartiles": [
+   0.336,
+   0.473,
+   0.599
+  ],
+  "other_eligible_quartiles": [
+   0.129,
+   0.178,
+   0.241
+  ],
+  "other_eligible_words": 186,
+  "selected_with_share_over_half": 14,
+  "other_with_share_over_half": 0
+ },
+ "account_video_field_equals_video_number": "14462/14462",
+ "distinct_words_all_rows": 7326
+}

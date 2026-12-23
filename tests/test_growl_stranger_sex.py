@@ -1,4 +1,6 @@
 import unittest
+from functools import partial
+from unittest.mock import patch
 from itertools import combinations
 
 try:
@@ -64,6 +66,13 @@ class CrossoverTest(unittest.TestCase):
 
 @unittest.skipIf(g is None, "needs experiments/growl_stranger_sex_requirements.txt")
 class AnalyseTest(unittest.TestCase):
+    def setUp(self):
+        # The fixtures test planted effects and order cancellation. Use smaller
+        # Monte Carlo runs here only. The exact assignment test stays exhaustive.
+        for name, draws in (("bootstrap", 500), ("perm_p", 2000), ("signflip_p", 2000)):
+            sample = partial(getattr(g, name), draws=draws)
+            self.enterContext(patch.object(g, name, sample))
+
     def run_on(self, theta, delta):
         dogs = synthetic(theta, delta)
         return g.analyse(g.load(rows_for(dogs), growls=sum(len(x[1]) for x in dogs), dogs=len(dogs)))
