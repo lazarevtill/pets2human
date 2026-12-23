@@ -1,0 +1,1497 @@
+{
+ "seed": 20261223,
+ "inputs": {
+  "clips_drawn": 1471,
+  "clips_matching_the_official_crc": 1471,
+  "all": {
+   "clips": 1471,
+   "uploaders": 1184,
+   "minutes": 247.1,
+   "licences": {
+    "CC BY 3.0": 486,
+    "CC BY-NC 3.0": 210,
+    "CC Sampling+ 1.0": 65,
+    "CC0 1.0": 710
+   },
+   "development_clips": 917,
+   "under_2_s": 291
+  },
+  "groups": {
+   "bark": {
+    "clips_that_fit": 507,
+    "uploaders_that_fit": 180,
+    "clips": 288,
+    "uploaders": 180,
+    "minutes": 47.5,
+    "licences": {
+     "CC BY 3.0": 103,
+     "CC BY-NC 3.0": 56,
+     "CC Sampling+ 1.0": 10,
+     "CC0 1.0": 119
+    },
+    "development_clips": 189,
+    "under_2_s": 62
+   },
+   "growl": {
+    "clips_that_fit": 43,
+    "uploaders_that_fit": 26,
+    "clips": 43,
+    "uploaders": 26,
+    "minutes": 6.2,
+    "licences": {
+     "CC BY 3.0": 18,
+     "CC BY-NC 3.0": 5,
+     "CC Sampling+ 1.0": 1,
+     "CC0 1.0": 19
+    },
+    "development_clips": 32,
+    "under_2_s": 17
+   },
+   "other animal": {
+    "clips_that_fit": 3376,
+    "uploaders_that_fit": 1251,
+    "clips": 300,
+    "uploaders": 300,
+    "minutes": 64.8,
+    "licences": {
+     "CC BY 3.0": 104,
+     "CC BY-NC 3.0": 45,
+     "CC Sampling+ 1.0": 14,
+     "CC0 1.0": 137
+    },
+    "development_clips": 198,
+    "under_2_s": 39
+   },
+   "cat": {
+    "clips_that_fit": 422,
+    "uploaders_that_fit": 247,
+    "clips": 247,
+    "uploaders": 247,
+    "minutes": 43.1,
+    "licences": {
+     "CC BY 3.0": 79,
+     "CC BY-NC 3.0": 37,
+     "CC Sampling+ 1.0": 13,
+     "CC0 1.0": 118
+    },
+    "development_clips": 133,
+    "under_2_s": 57
+   },
+   "human voice": {
+    "clips_that_fit": 5507,
+    "uploaders_that_fit": 1393,
+    "clips": 300,
+    "uploaders": 300,
+    "minutes": 41.2,
+    "licences": {
+     "CC BY 3.0": 101,
+     "CC BY-NC 3.0": 35,
+     "CC Sampling+ 1.0": 12,
+     "CC0 1.0": 152
+    },
+    "development_clips": 148,
+    "under_2_s": 63
+   },
+   "no animal, no voice": {
+    "clips_that_fit": 41333,
+    "uploaders_that_fit": 6135,
+    "clips": 300,
+    "uploaders": 300,
+    "minutes": 46.2,
+    "licences": {
+     "CC BY 3.0": 79,
+     "CC BY-NC 3.0": 35,
+     "CC Sampling+ 1.0": 18,
+     "CC0 1.0": 168
+    },
+    "development_clips": 207,
+    "under_2_s": 60
+   },
+   "howl": {
+    "clips_that_fit": 27,
+    "uploaders_that_fit": 17,
+    "clips": 27,
+    "uploaders": 17,
+    "minutes": 4.3,
+    "licences": {
+     "CC BY 3.0": 10,
+     "CC BY-NC 3.0": 7,
+     "CC0 1.0": 10
+    },
+    "development_clips": 25,
+    "under_2_s": 2
+   },
+   "whine": {
+    "clips_that_fit": 11,
+    "uploaders_that_fit": 7,
+    "clips": 11,
+    "uploaders": 7,
+    "minutes": 1.7,
+    "licences": {
+     "CC BY 3.0": 3,
+     "CC0 1.0": 8
+    },
+    "development_clips": 10,
+    "under_2_s": 1
+   }
+  },
+  "uploaders_with_barks_and_growls": 3
+ },
+ "primary": {
+  "clips": 331,
+  "bark_uploaders": 180,
+  "growl_uploaders": 26,
+  "balanced_accuracy": {
+   "estimate": 0.9114,
+   "ci95": [
+    0.833,
+    0.9741
+   ]
+  },
+  "barks_named_right": {
+   "estimate": 0.9806,
+   "ci95": [
+    0.9588,
+    0.9973
+   ]
+  },
+  "growls_named_right": {
+   "estimate": 0.8423,
+   "ci95": [
+    0.6875,
+    0.9615
+   ]
+  }
+ },
+ "verdict": "supported within scope",
+ "1_simple_baseline": {
+  "silent_clips_left_out": 0,
+  "area_tagger": {
+   "estimate": 0.9498,
+   "ci95": [
+    0.8667,
+    0.9961
+   ]
+  },
+  "area_low_centroid": {
+   "estimate": 0.6233,
+   "ci95": [
+    0.4973,
+    0.7452
+   ]
+  },
+  "difference": {
+   "estimate": 0.3265,
+   "ci95": [
+    0.2032,
+    0.4579
+   ]
+  }
+ },
+ "2_clips_with_a_call_found": {
+  "0.05": {
+   "bark": {
+    "estimate": 0.8637,
+    "ci95": [
+     0.8124,
+     0.9091
+    ]
+   },
+   "growl": {
+    "estimate": 0.9615,
+    "ci95": [
+     0.871,
+     1.0
+    ]
+   }
+  },
+  "0.1": {
+   "bark": {
+    "estimate": 0.8518,
+    "ci95": [
+     0.8004,
+     0.8999
+    ]
+   },
+   "growl": {
+    "estimate": 0.9231,
+    "ci95": [
+     0.8,
+     1.0
+    ]
+   }
+  },
+  "0.2": {
+   "bark": {
+    "estimate": 0.834,
+    "ci95": [
+     0.7796,
+     0.8836
+    ]
+   },
+   "growl": {
+    "estimate": 0.8673,
+    "ci95": [
+     0.7283,
+     0.9828
+    ]
+   }
+  },
+  "0.3": {
+   "bark": {
+    "estimate": 0.825,
+    "ci95": [
+     0.7698,
+     0.8763
+    ]
+   },
+   "growl": {
+    "estimate": 0.7763,
+    "ci95": [
+     0.6092,
+     0.9206
+    ]
+   }
+  },
+  "0.5": {
+   "bark": {
+    "estimate": 0.7375,
+    "ci95": [
+     0.6741,
+     0.7971
+    ]
+   },
+   "growl": {
+    "estimate": 0.6756,
+    "ci95": [
+     0.4955,
+     0.8409
+    ]
+   }
+  }
+ },
+ "3_false_alarms": {
+  "other animal": {
+   "clips": 300,
+   "minutes": 64.8,
+   "windows": 7943,
+   "at": {
+    "0.05": {
+     "clips_flagged": {
+      "estimate": 0.1667,
+      "ci95": [
+       0.1233,
+       0.21
+      ]
+     },
+     "alarms": 98,
+     "alarms_per_minute": {
+      "estimate": 1.513,
+      "ci95": [
+       1.0273,
+       2.0587
+      ]
+     },
+     "windows_flagged": {
+      "estimate": 0.0234,
+      "ci95": [
+       0.0131,
+       0.0356
+      ]
+     }
+    },
+    "0.1": {
+     "clips_flagged": {
+      "estimate": 0.0933,
+      "ci95": [
+       0.06,
+       0.1267
+      ]
+     },
+     "alarms": 57,
+     "alarms_per_minute": {
+      "estimate": 0.88,
+      "ci95": [
+       0.52,
+       1.301
+      ]
+     },
+     "windows_flagged": {
+      "estimate": 0.0133,
+      "ci95": [
+       0.0063,
+       0.0219
+      ]
+     }
+    },
+    "0.2": {
+     "clips_flagged": {
+      "estimate": 0.0433,
+      "ci95": [
+       0.0233,
+       0.0667
+      ]
+     },
+     "alarms": 29,
+     "alarms_per_minute": {
+      "estimate": 0.4477,
+      "ci95": [
+       0.1949,
+       0.7532
+      ]
+     },
+     "windows_flagged": {
+      "estimate": 0.0069,
+      "ci95": [
+       0.0027,
+       0.0123
+      ]
+     }
+    },
+    "0.3": {
+     "clips_flagged": {
+      "estimate": 0.0333,
+      "ci95": [
+       0.0133,
+       0.0533
+      ]
+     },
+     "alarms": 24,
+     "alarms_per_minute": {
+      "estimate": 0.3705,
+      "ci95": [
+       0.137,
+       0.654
+      ]
+     },
+     "windows_flagged": {
+      "estimate": 0.0048,
+      "ci95": [
+       0.0016,
+       0.0088
+      ]
+     }
+    },
+    "0.5": {
+     "clips_flagged": {
+      "estimate": 0.02,
+      "ci95": [
+       0.0067,
+       0.0367
+      ]
+     },
+     "alarms": 8,
+     "alarms_per_minute": {
+      "estimate": 0.1235,
+      "ci95": [
+       0.0308,
+       0.2381
+      ]
+     },
+     "windows_flagged": {
+      "estimate": 0.0013,
+      "ci95": [
+       0.0003,
+       0.0025
+      ]
+     }
+    }
+   }
+  },
+  "cat": {
+   "clips": 247,
+   "minutes": 43.1,
+   "windows": 5258,
+   "at": {
+    "0.05": {
+     "clips_flagged": {
+      "estimate": 0.3198,
+      "ci95": [
+       0.2632,
+       0.3806
+      ]
+     },
+     "alarms": 162,
+     "alarms_per_minute": {
+      "estimate": 3.7615,
+      "ci95": [
+       2.9397,
+       4.6495
+      ]
+     },
+     "windows_flagged": {
+      "estimate": 0.0481,
+      "ci95": [
+       0.0342,
+       0.0642
+      ]
+     }
+    },
+    "0.1": {
+     "clips_flagged": {
+      "estimate": 0.1781,
+      "ci95": [
+       0.1336,
+       0.2268
+      ]
+     },
+     "alarms": 84,
+     "alarms_per_minute": {
+      "estimate": 1.9504,
+      "ci95": [
+       1.332,
+       2.657
+      ]
+     },
+     "windows_flagged": {
+      "estimate": 0.0236,
+      "ci95": [
+       0.0143,
+       0.0349
+      ]
+     }
+    },
+    "0.2": {
+     "clips_flagged": {
+      "estimate": 0.0607,
+      "ci95": [
+       0.0324,
+       0.0931
+      ]
+     },
+     "alarms": 27,
+     "alarms_per_minute": {
+      "estimate": 0.6269,
+      "ci95": [
+       0.2771,
+       1.052
+      ]
+     },
+     "windows_flagged": {
+      "estimate": 0.0078,
+      "ci95": [
+       0.0025,
+       0.0147
+      ]
+     }
+    },
+    "0.3": {
+     "clips_flagged": {
+      "estimate": 0.0364,
+      "ci95": [
+       0.0162,
+       0.0607
+      ]
+     },
+     "alarms": 17,
+     "alarms_per_minute": {
+      "estimate": 0.3947,
+      "ci95": [
+       0.1285,
+       0.7439
+      ]
+     },
+     "windows_flagged": {
+      "estimate": 0.0048,
+      "ci95": [
+       0.0011,
+       0.0101
+      ]
+     }
+    },
+    "0.5": {
+     "clips_flagged": {
+      "estimate": 0.0202,
+      "ci95": [
+       0.004,
+       0.0405
+      ]
+     },
+     "alarms": 8,
+     "alarms_per_minute": {
+      "estimate": 0.1858,
+      "ci95": [
+       0.0446,
+       0.3742
+      ]
+     },
+     "windows_flagged": {
+      "estimate": 0.0017,
+      "ci95": [
+       0.0004,
+       0.0035
+      ]
+     }
+    }
+   }
+  },
+  "human voice": {
+   "clips": 300,
+   "minutes": 41.2,
+   "windows": 4990,
+   "at": {
+    "0.05": {
+     "clips_flagged": {
+      "estimate": 0.1133,
+      "ci95": [
+       0.08,
+       0.15
+      ]
+     },
+     "alarms": 61,
+     "alarms_per_minute": {
+      "estimate": 1.482,
+      "ci95": [
+       0.9496,
+       2.0988
+      ]
+     },
+     "windows_flagged": {
+      "estimate": 0.0198,
+      "ci95": [
+       0.0118,
+       0.0295
+      ]
+     }
+    },
+    "0.1": {
+     "clips_flagged": {
+      "estimate": 0.0667,
+      "ci95": [
+       0.04,
+       0.0967
+      ]
+     },
+     "alarms": 33,
+     "alarms_per_minute": {
+      "estimate": 0.8017,
+      "ci95": [
+       0.4043,
+       1.3089
+      ]
+     },
+     "windows_flagged": {
+      "estimate": 0.0102,
+      "ci95": [
+       0.0048,
+       0.0171
+      ]
+     }
+    },
+    "0.2": {
+     "clips_flagged": {
+      "estimate": 0.04,
+      "ci95": [
+       0.02,
+       0.0633
+      ]
+     },
+     "alarms": 17,
+     "alarms_per_minute": {
+      "estimate": 0.413,
+      "ci95": [
+       0.1766,
+       0.7092
+      ]
+     },
+     "windows_flagged": {
+      "estimate": 0.005,
+      "ci95": [
+       0.002,
+       0.0086
+      ]
+     }
+    },
+    "0.3": {
+     "clips_flagged": {
+      "estimate": 0.03,
+      "ci95": [
+       0.0133,
+       0.05
+      ]
+     },
+     "alarms": 12,
+     "alarms_per_minute": {
+      "estimate": 0.2915,
+      "ci95": [
+       0.1045,
+       0.5236
+      ]
+     },
+     "windows_flagged": {
+      "estimate": 0.004,
+      "ci95": [
+       0.0014,
+       0.0072
+      ]
+     }
+    },
+    "0.5": {
+     "clips_flagged": {
+      "estimate": 0.0267,
+      "ci95": [
+       0.01,
+       0.0467
+      ]
+     },
+     "alarms": 9,
+     "alarms_per_minute": {
+      "estimate": 0.2187,
+      "ci95": [
+       0.0756,
+       0.3902
+      ]
+     },
+     "windows_flagged": {
+      "estimate": 0.0026,
+      "ci95": [
+       0.0008,
+       0.0049
+      ]
+     }
+    }
+   }
+  },
+  "no animal, no voice": {
+   "clips": 300,
+   "minutes": 46.2,
+   "windows": 5623,
+   "at": {
+    "0.05": {
+     "clips_flagged": {
+      "estimate": 0.0467,
+      "ci95": [
+       0.0233,
+       0.07
+      ]
+     },
+     "alarms": 25,
+     "alarms_per_minute": {
+      "estimate": 0.5414,
+      "ci95": [
+       0.2435,
+       0.8998
+      ]
+     },
+     "windows_flagged": {
+      "estimate": 0.0078,
+      "ci95": [
+       0.0031,
+       0.0139
+      ]
+     }
+    },
+    "0.1": {
+     "clips_flagged": {
+      "estimate": 0.0333,
+      "ci95": [
+       0.0133,
+       0.0533
+      ]
+     },
+     "alarms": 17,
+     "alarms_per_minute": {
+      "estimate": 0.3681,
+      "ci95": [
+       0.1452,
+       0.6415
+      ]
+     },
+     "windows_flagged": {
+      "estimate": 0.0041,
+      "ci95": [
+       0.0015,
+       0.0074
+      ]
+     }
+    },
+    "0.2": {
+     "clips_flagged": {
+      "estimate": 0.0233,
+      "ci95": [
+       0.0067,
+       0.04
+      ]
+     },
+     "alarms": 8,
+     "alarms_per_minute": {
+      "estimate": 0.1732,
+      "ci95": [
+       0.0603,
+       0.3157
+      ]
+     },
+     "windows_flagged": {
+      "estimate": 0.0016,
+      "ci95": [
+       0.0005,
+       0.003
+      ]
+     }
+    },
+    "0.3": {
+     "clips_flagged": {
+      "estimate": 0.0167,
+      "ci95": [
+       0.0033,
+       0.0333
+      ]
+     },
+     "alarms": 5,
+     "alarms_per_minute": {
+      "estimate": 0.1083,
+      "ci95": [
+       0.0218,
+       0.2115
+      ]
+     },
+     "windows_flagged": {
+      "estimate": 0.0009,
+      "ci95": [
+       0.0002,
+       0.0017
+      ]
+     }
+    },
+    "0.5": {
+     "clips_flagged": {
+      "estimate": 0.0033,
+      "ci95": [
+       0.0,
+       0.01
+      ]
+     },
+     "alarms": 1,
+     "alarms_per_minute": {
+      "estimate": 0.0217,
+      "ci95": [
+       0.0,
+       0.0685
+      ]
+     },
+     "windows_flagged": {
+      "estimate": 0.0002,
+      "ci95": [
+       0.0,
+       0.0006
+      ]
+     }
+    }
+   }
+  }
+ },
+ "4_named_only_from_0.1": {
+  "share_named": {
+   "bark": {
+    "estimate": 0.8518,
+    "ci95": [
+     0.8004,
+     0.8999
+    ]
+   },
+   "growl": {
+    "estimate": 0.8846,
+    "ci95": [
+     0.7407,
+     1.0
+    ]
+   }
+  },
+  "clips": 294,
+  "bark_uploaders": 157,
+  "growl_uploaders": 23,
+  "balanced_accuracy": {
+   "estimate": 0.9496,
+   "ci95": [
+    0.8826,
+    0.9968
+   ]
+  },
+  "barks_named_right": {
+   "estimate": 0.9904,
+   "ci95": [
+    0.974,
+    1.0
+   ]
+  },
+  "growls_named_right": {
+   "estimate": 0.9087,
+   "ci95": [
+    0.7741,
+    1.0
+   ]
+  }
+ },
+ "5_clip_length": {
+  "under_2_s": {
+   "clips": 79,
+   "bark_uploaders": 35,
+   "growl_uploaders": 5,
+   "balanced_accuracy": {
+    "estimate": 0.8857,
+    "ci95": [
+     0.6528,
+     1.0
+    ]
+   },
+   "barks_named_right": {
+    "estimate": 0.9714,
+    "ci95": [
+     0.9091,
+     1.0
+    ]
+   },
+   "growls_named_right": {
+    "estimate": 0.8,
+    "ci95": [
+     0.3333,
+     1.0
+    ]
+   }
+  },
+  "from_2_s": {
+   "clips": 252,
+   "bark_uploaders": 161,
+   "growl_uploaders": 23,
+   "balanced_accuracy": {
+    "estimate": 0.9146,
+    "ci95": [
+     0.8366,
+     0.9801
+    ]
+   },
+   "barks_named_right": {
+    "estimate": 0.9814,
+    "ci95": [
+     0.9573,
+     1.0
+    ]
+   },
+   "growls_named_right": {
+    "estimate": 0.8478,
+    "ci95": [
+     0.6923,
+     0.9762
+    ]
+   }
+  }
+ },
+ "6_split": {
+  "development": {
+   "clips": 221,
+   "bark_uploaders": 100,
+   "growl_uploaders": 15,
+   "balanced_accuracy": {
+    "estimate": 0.9558,
+    "ci95": [
+     0.877,
+     0.9975
+    ]
+   },
+   "barks_named_right": {
+    "estimate": 0.985,
+    "ci95": [
+     0.9596,
+     1.0
+    ]
+   },
+   "growls_named_right": {
+    "estimate": 0.9267,
+    "ci95": [
+     0.7714,
+     1.0
+    ]
+   }
+  },
+  "evaluation": {
+   "clips": 110,
+   "bark_uploaders": 80,
+   "growl_uploaders": 11,
+   "balanced_accuracy": {
+    "estimate": 0.8511,
+    "ci95": [
+     0.7,
+     0.9878
+    ]
+   },
+   "barks_named_right": {
+    "estimate": 0.975,
+    "ci95": [
+     0.9367,
+     1.0
+    ]
+   },
+   "growls_named_right": {
+    "estimate": 0.7273,
+    "ci95": [
+     0.4286,
+     1.0
+    ]
+   }
+  }
+ },
+ "7_howls_and_whines": {
+  "howl": {
+   "clips": 27,
+   "uploaders": 17,
+   "clips_won": 24,
+   "uploader_average": 0.8627,
+   "clips_with_a_call_at_0.05": 26
+  },
+  "whine": {
+   "clips": 11,
+   "uploaders": 7,
+   "clips_won": 4,
+   "uploader_average": 0.2286,
+   "clips_with_a_call_at_0.05": 9
+  }
+ },
+ "8_without_largest_uploader": {
+  "clips": 311,
+  "bark_uploaders": 179,
+  "growl_uploaders": 25,
+  "balanced_accuracy": {
+   "estimate": 0.9102,
+   "ci95": [
+    0.8307,
+    0.9741
+   ]
+  },
+  "barks_named_right": {
+   "estimate": 0.9804,
+   "ci95": [
+    0.9586,
+    0.9972
+   ]
+  },
+  "growls_named_right": {
+   "estimate": 0.84,
+   "ci95": [
+    0.6818,
+    0.963
+   ]
+  }
+ },
+ "ties_named_bark": {
+  "bark": {
+   "clips": 288,
+   "equal_scores": 3,
+   "both_scores_zero": 1
+  },
+  "growl": {
+   "clips": 43,
+   "equal_scores": 0,
+   "both_scores_zero": 0
+  }
+ },
+ "exploratory_false_alarms_in_evaluation_clips": {
+  "other animal": {
+   "clips": 102,
+   "minutes": 22.6,
+   "windows": 2780,
+   "at": {
+    "0.05": {
+     "clips_flagged": {
+      "estimate": 0.1176,
+      "ci95": [
+       0.0588,
+       0.1863
+      ]
+     },
+     "alarms": 24,
+     "alarms_per_minute": {
+      "estimate": 1.0604,
+      "ci95": [
+       0.3609,
+       1.9963
+      ]
+     },
+     "windows_flagged": {
+      "estimate": 0.0119,
+      "ci95": [
+       0.0035,
+       0.0242
+      ]
+     }
+    },
+    "0.1": {
+     "clips_flagged": {
+      "estimate": 0.0588,
+      "ci95": [
+       0.0196,
+       0.1078
+      ]
+     },
+     "alarms": 12,
+     "alarms_per_minute": {
+      "estimate": 0.5302,
+      "ci95": [
+       0.0979,
+       1.1296
+      ]
+     },
+     "windows_flagged": {
+      "estimate": 0.0054,
+      "ci95": [
+       0.0008,
+       0.012
+      ]
+     }
+    },
+    "0.2": {
+     "clips_flagged": {
+      "estimate": 0.0196,
+      "ci95": [
+       0.0,
+       0.049
+      ]
+     },
+     "alarms": 5,
+     "alarms_per_minute": {
+      "estimate": 0.2209,
+      "ci95": [
+       0.0,
+       0.5787
+      ]
+     },
+     "windows_flagged": {
+      "estimate": 0.0025,
+      "ci95": [
+       0.0,
+       0.0066
+      ]
+     }
+    },
+    "0.3": {
+     "clips_flagged": {
+      "estimate": 0.0196,
+      "ci95": [
+       0.0,
+       0.049
+      ]
+     },
+     "alarms": 4,
+     "alarms_per_minute": {
+      "estimate": 0.1767,
+      "ci95": [
+       0.0,
+       0.4954
+      ]
+     },
+     "windows_flagged": {
+      "estimate": 0.0022,
+      "ci95": [
+       0.0,
+       0.0058
+      ]
+     }
+    },
+    "0.5": {
+     "clips_flagged": {
+      "estimate": 0.0098,
+      "ci95": [
+       0.0,
+       0.0294
+      ]
+     },
+     "alarms": 1,
+     "alarms_per_minute": {
+      "estimate": 0.0442,
+      "ci95": [
+       0.0,
+       0.1422
+      ]
+     },
+     "windows_flagged": {
+      "estimate": 0.0004,
+      "ci95": [
+       0.0,
+       0.0012
+      ]
+     }
+    }
+   }
+  },
+  "cat": {
+   "clips": 114,
+   "minutes": 20.2,
+   "windows": 2464,
+   "at": {
+    "0.05": {
+     "clips_flagged": {
+      "estimate": 0.2368,
+      "ci95": [
+       0.1667,
+       0.3158
+      ]
+     },
+     "alarms": 56,
+     "alarms_per_minute": {
+      "estimate": 2.7764,
+      "ci95": [
+       1.7805,
+       3.9239
+      ]
+     },
+     "windows_flagged": {
+      "estimate": 0.0333,
+      "ci95": [
+       0.0192,
+       0.05
+      ]
+     }
+    },
+    "0.1": {
+     "clips_flagged": {
+      "estimate": 0.1491,
+      "ci95": [
+       0.0877,
+       0.2193
+      ]
+     },
+     "alarms": 28,
+     "alarms_per_minute": {
+      "estimate": 1.3882,
+      "ci95": [
+       0.7506,
+       2.1605
+      ]
+     },
+     "windows_flagged": {
+      "estimate": 0.0134,
+      "ci95": [
+       0.0066,
+       0.0223
+      ]
+     }
+    },
+    "0.2": {
+     "clips_flagged": {
+      "estimate": 0.0351,
+      "ci95": [
+       0.0088,
+       0.0702
+      ]
+     },
+     "alarms": 4,
+     "alarms_per_minute": {
+      "estimate": 0.1983,
+      "ci95": [
+       0.046,
+       0.4187
+      ]
+     },
+     "windows_flagged": {
+      "estimate": 0.0016,
+      "ci95": [
+       0.0004,
+       0.0034
+      ]
+     }
+    },
+    "0.3": {
+     "clips_flagged": {
+      "estimate": 0.0351,
+      "ci95": [
+       0.0088,
+       0.0702
+      ]
+     },
+     "alarms": 4,
+     "alarms_per_minute": {
+      "estimate": 0.1983,
+      "ci95": [
+       0.046,
+       0.4187
+      ]
+     },
+     "windows_flagged": {
+      "estimate": 0.0016,
+      "ci95": [
+       0.0004,
+       0.0034
+      ]
+     }
+    },
+    "0.5": {
+     "clips_flagged": {
+      "estimate": 0.0088,
+      "ci95": [
+       0.0,
+       0.0263
+      ]
+     },
+     "alarms": 1,
+     "alarms_per_minute": {
+      "estimate": 0.0496,
+      "ci95": [
+       0.0,
+       0.1642
+      ]
+     },
+     "windows_flagged": {
+      "estimate": 0.0004,
+      "ci95": [
+       0.0,
+       0.0013
+      ]
+     }
+    }
+   }
+  },
+  "human voice": {
+   "clips": 152,
+   "minutes": 24.4,
+   "windows": 2964,
+   "at": {
+    "0.05": {
+     "clips_flagged": {
+      "estimate": 0.0921,
+      "ci95": [
+       0.0526,
+       0.1382
+      ]
+     },
+     "alarms": 19,
+     "alarms_per_minute": {
+      "estimate": 0.7797,
+      "ci95": [
+       0.3896,
+       1.2637
+      ]
+     },
+     "windows_flagged": {
+      "estimate": 0.0105,
+      "ci95": [
+       0.0048,
+       0.0175
+      ]
+     }
+    },
+    "0.1": {
+     "clips_flagged": {
+      "estimate": 0.0526,
+      "ci95": [
+       0.0197,
+       0.0921
+      ]
+     },
+     "alarms": 9,
+     "alarms_per_minute": {
+      "estimate": 0.3693,
+      "ci95": [
+       0.1288,
+       0.6715
+      ]
+     },
+     "windows_flagged": {
+      "estimate": 0.0051,
+      "ci95": [
+       0.0017,
+       0.0093
+      ]
+     }
+    },
+    "0.2": {
+     "clips_flagged": {
+      "estimate": 0.0329,
+      "ci95": [
+       0.0066,
+       0.0658
+      ]
+     },
+     "alarms": 5,
+     "alarms_per_minute": {
+      "estimate": 0.2052,
+      "ci95": [
+       0.0427,
+       0.4074
+      ]
+     },
+     "windows_flagged": {
+      "estimate": 0.0024,
+      "ci95": [
+       0.0006,
+       0.0048
+      ]
+     }
+    },
+    "0.3": {
+     "clips_flagged": {
+      "estimate": 0.0197,
+      "ci95": [
+       0.0,
+       0.0461
+      ]
+     },
+     "alarms": 3,
+     "alarms_per_minute": {
+      "estimate": 0.1231,
+      "ci95": [
+       0.0,
+       0.2816
+      ]
+     },
+     "windows_flagged": {
+      "estimate": 0.0017,
+      "ci95": [
+       0.0,
+       0.004
+      ]
+     }
+    },
+    "0.5": {
+     "clips_flagged": {
+      "estimate": 0.0197,
+      "ci95": [
+       0.0,
+       0.0461
+      ]
+     },
+     "alarms": 3,
+     "alarms_per_minute": {
+      "estimate": 0.1231,
+      "ci95": [
+       0.0,
+       0.2816
+      ]
+     },
+     "windows_flagged": {
+      "estimate": 0.001,
+      "ci95": [
+       0.0,
+       0.0023
+      ]
+     }
+    }
+   }
+  },
+  "no animal, no voice": {
+   "clips": 93,
+   "minutes": 15.2,
+   "windows": 1847,
+   "at": {
+    "0.05": {
+     "clips_flagged": {
+      "estimate": 0.0753,
+      "ci95": [
+       0.0215,
+       0.129
+      ]
+     },
+     "alarms": 14,
+     "alarms_per_minute": {
+      "estimate": 0.9234,
+      "ci95": [
+       0.2467,
+       1.7777
+      ]
+     },
+     "windows_flagged": {
+      "estimate": 0.0146,
+      "ci95": [
+       0.0023,
+       0.031
+      ]
+     }
+    },
+    "0.1": {
+     "clips_flagged": {
+      "estimate": 0.043,
+      "ci95": [
+       0.0108,
+       0.086
+      ]
+     },
+     "alarms": 10,
+     "alarms_per_minute": {
+      "estimate": 0.6596,
+      "ci95": [
+       0.067,
+       1.3908
+      ]
+     },
+     "windows_flagged": {
+      "estimate": 0.0076,
+      "ci95": [
+       0.0006,
+       0.0166
+      ]
+     }
+    },
+    "0.2": {
+     "clips_flagged": {
+      "estimate": 0.0323,
+      "ci95": [
+       0.0,
+       0.0753
+      ]
+     },
+     "alarms": 4,
+     "alarms_per_minute": {
+      "estimate": 0.2638,
+      "ci95": [
+       0.0,
+       0.6168
+      ]
+     },
+     "windows_flagged": {
+      "estimate": 0.0022,
+      "ci95": [
+       0.0,
+       0.0051
+      ]
+     }
+    },
+    "0.3": {
+     "clips_flagged": {
+      "estimate": 0.0215,
+      "ci95": [
+       0.0,
+       0.0538
+      ]
+     },
+     "alarms": 2,
+     "alarms_per_minute": {
+      "estimate": 0.1319,
+      "ci95": [
+       0.0,
+       0.3388
+      ]
+     },
+     "windows_flagged": {
+      "estimate": 0.0011,
+      "ci95": [
+       0.0,
+       0.0028
+      ]
+     }
+    },
+    "0.5": {
+     "clips_flagged": {
+      "estimate": 0.0108,
+      "ci95": [
+       0.0,
+       0.0323
+      ]
+     },
+     "alarms": 1,
+     "alarms_per_minute": {
+      "estimate": 0.066,
+      "ci95": [
+       0.0,
+       0.211
+      ]
+     },
+     "windows_flagged": {
+      "estimate": 0.0005,
+      "ci95": [
+       0.0,
+       0.0017
+      ]
+     }
+    }
+   }
+  }
+ }
+}
