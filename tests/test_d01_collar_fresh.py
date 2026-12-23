@@ -31,6 +31,14 @@ class CollarFresh(unittest.TestCase):
         spliced = np.concatenate([collar[700:1700], collar[1750:2750]])
         self.assertFalse(cf.halves_agree(collar, spliced, 700))
 
+    def test_linear_placement_needs_a_clear_peak_and_coverage(self):
+        rng = np.random.default_rng(2)
+        loud = np.repeat(rng.exponential(size=1500) ** 3, 960)
+        collar = loud * rng.normal(size=len(loud))
+        self.assertTrue(cf.placed_linear(collar, collar[300 * 960:900 * 960]))
+        self.assertFalse(cf.placed_linear(collar[:800 * 960], collar[300 * 960:900 * 960]))
+        self.assertFalse(cf.placed_linear(rng.normal(size=len(loud)), collar[300 * 960:900 * 960]))
+
     def test_auc(self):
         self.assertEqual(cf.auc(np.array([2.0, 3.0]), np.array([1.0])), 1.0)
         self.assertEqual(cf.auc(np.array([1.0]), np.array([1.0, 1.0])), 0.5)

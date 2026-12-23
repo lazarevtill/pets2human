@@ -66,6 +66,14 @@ def wrong_dog(order, day_of):
             for i, dog in enumerate(order)}
 
 
+def placed_linear(collar, room):
+    """PR #41's acceptance: linear envelopes, peak rule and coverage."""
+    collar_env, room_env = cm.rms(collar, FRAME), cm.rms(room, FRAME)
+    lag, _, ok = cm.align(collar_env, room_env)
+    covered = min(len(room_env), len(collar_env) - lag) - max(0, -lag)
+    return ok and covered / len(room_env) >= cm.MIN_COVER
+
+
 def halves_agree(collar_env, room_env, lag):
     middle = len(room_env) // 2
     return all(abs(cm.align(collar_env, part)[0] - start - lag) <= HALF_TOLERANCE
@@ -142,8 +150,7 @@ def score(inputs, m1dir):
                 room = decode(audio, s.wav)
                 calls = dog_sounds(tables.read(labels[Path(s.wav).stem]))
                 info, part = cm.session_parts(room, collar, s, calls, cm.onset)
-                old, _ = cm.session_parts(room, collar, s, calls)
-                linear.append(old["aligned"] and old["cover"] >= cm.MIN_COVER)
+                linear.append(placed_linear(collar, room))
                 room_envs[dog].append(cm.onset(cm.rms(room, FRAME)))
                 infos.append(info)
                 parts.append(part)
