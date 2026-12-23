@@ -28,12 +28,12 @@ def interval_p(estimate, null, low, high):
 
 def part_p(part, prefer_interval=False):
     """(p, how it was obtained). One-sided values, and values whose side is not stated, are doubled."""
+    if part.get("wrong_side", "").strip() == "1":  # amendment 1: the result points away from "supported"
+        return 1.0, "wrong side of the bar"
     p = number(part["p_reported"])
     values = [number(part[k]) for k in ("estimate", "null", "lo", "hi")]
     if p is not None and not (prefer_interval and None not in values):
         return (p if part["sides"].strip() == "2" else min(1.0, 2 * p)), "reported"
-    if part.get("wrong_side", "").strip() == "1":  # amendment 1: the result points away from "supported"
-        return 1.0, "wrong side of the bar"
     return (None, "none") if None in values else (interval_p(*values), "approximate")
 
 

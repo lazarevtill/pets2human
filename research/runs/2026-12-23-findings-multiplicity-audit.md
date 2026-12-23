@@ -2,7 +2,7 @@
 
 - Status: **contradicted for one of six index entries under the frozen rule**, which uses reported p-values: #40, matching
   dogs by their play pants (0.11). The rule is close to arbitrary here. Read by intervals instead, #40 passes (0.04) and
-  #9 and #29, matching cats, do not (0.08, 0.09). Three entries pass both ways (#39, #50, #83).
+  #9 and #29, matching cats, do not (0.08, 0.09). Three entries pass both BH analyses (#39, #50, #83).
 - Species and scope: cats and dogs; the project's own published run records. No recording, table or animal is measured.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable; Claude Code (Opus 5.6) wrote the plan
 - Input: `LOG.md`, `discoveries/README.md` and `research/runs/` at `781ac5b` (main, 2026-12-23)
@@ -117,7 +117,13 @@ Settled tables: [tests](2026-12-23-findings-multiplicity-tests.csv) and
 The family has 62 scored tests: 24 supported, 24 inconclusive, 13 contradicted and 1 under its own label. The other 27
 log rows are documentation, searches, blocked plans, file or method checks, and rebuilds on the same data.
 
-| Index entry | Largest required p | Adjusted p (decides) | Adjusted p, intervals first | Holm |
+Of 24 tests originally called supported, 22 pass the primary Benjamini–Hochberg (BH) adjustment
+and 14 pass Holm at 5%. Among the six indexed entries, five pass primary BH and three pass Holm.
+BH targets the expected proportion of false discoveries among rejections under its assumptions.
+Holm controls the chance of any false rejection even with dependent tests, provided the input
+p-values are valid. Neither method corrects for omitted analyses or supplies independent animals.
+
+| Index entry | Largest required p | Primary BH | BH, intervals first | Holm, primary inputs |
 | --- | --- | --- | --- | --- |
 | #9 ten cats in one home | 0.0005 | 0.002 | **0.08** | 0.025 |
 | #29 eight cats in other homes | 0.0005 | 0.002 | **0.09** | 0.025 |
@@ -129,8 +135,8 @@ log rows are documentation, searches, blocked plans, file or method checks, and 
 Bold marks values above 0.05. Values are two-sided.
 
 **Verdict under the frozen rule: contradicted for #40.** Its reported one-sided p of 0.024 becomes 0.048 two-sided. That
-ranks 28th of 62, where the correction asks for 0.023 or less. Accepting every result down to #40 would allow up to about
-11% false ones; the limit is 5%. This does not show that the finding is false. Its own record calls the interval across
+ranks 28th of 62, where the correction asks for 0.023 or less. Its BH-adjusted p-value is 0.106.
+That value does not estimate the probability that this finding is false. Its own record calls the interval across
 dogs "the better-founded evidence", and on that interval #40 passes (0.04).
 
 **So #9, #29 and #40 each pass on one of their two numbers and fail on the other.** The deciding reported p for #9 and
@@ -170,7 +176,7 @@ used the p-value alone. All three rest on 8 to 10 animals.
 - If only the 14 tests on S02 are counted, #40 still fails (0.11). If only dog tests are counted, it fails (0.12).
 - #40 passes if intervals are used (0.04), or if only the ten tests of matching animals count and p is one-sided (0.04).
 - #9's record also gives a stricter shuffle by cat and day, with p up to 0.055. On that value #9 fails (0.21).
-- #39, #50 and #83 passed in every version tried.
+- #39, #50 and #83 passed in the BH variants above. Only #39 of these three passed Holm.
 - The interval formula is wrong for ratios, which should be compared on a log scale. This affects #10 and #83. On a log
   scale the primary verdict is the same, and "intervals first" keeps 21 supported tests, not the 20 in the JSON.
 
@@ -184,12 +190,27 @@ incomplete. No verdict changes.
 - **Wrong side** (ruling 1) also applies to the first comparison of #7 and to #31, #32 and #46. That makes 17, not 13. Their
   reported p-values were used, and no index entry changes.
 
+### Maintainer check · 2026-12-23
+
+A separate calculation from the submitted tables reproduced the primary BH and Holm adjustments
+for all 62 tests. It also reproduced the indexed results with intervals first, with four additional
+PRs and after omitting p = 1. The interval-based p-values are normal approximations. The primary
+calculation uses reported values where available, including the permutation tests for #9, #29 and
+#40. It uses approximations for #39 and #83.
+
+The code now applies Amendment 1 to a flagged result even when a small reported p-value is present.
+The only such overlap in the supplied tables is #74. Doubling its reported 0.62 already gave 1 after
+capping, so the original JSON still reproduces byte for byte. A separate sensitivity check applied
+the direction flag in memory to the first comparison of #7, #31, #32 and #46. The tables stayed intact.
+The primary counts stayed at 22 for BH and 14 for Holm. Omitting p = 1 then left 46 tests instead
+of 47 and gave #40 a BH value of 0.079. The original verdict stands.
+
 ## Limits
 
 - The family is one person's reading of what counts as a test, although two agents applied it almost identically. All
   were run by the same account and model family.
 - Exploratory and secondary comparisons are not counted. The true number of looks at the data is larger.
-- The correction assumes that tests are independent or positively linked. Many share animals.
+- The primary BH guarantee assumes independence or suitable positive dependence. Many tests share animals.
 - Passing says nothing about confounds. Each index entry's strongest rival explanation still stands.
 - Interval-based p-values assume a roughly normal estimate. Several come from fewer than 12 animals.
 

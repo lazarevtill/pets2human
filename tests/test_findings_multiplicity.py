@@ -37,6 +37,13 @@ class FindingsMultiplicity(unittest.TestCase):
         self.assertEqual(m.part_p(wrong)[0], 1.0)
         self.assertLess(m.part_p({**wrong, "wrong_side": "0"})[0], 0.001)
 
+    def test_wrong_direction_overrides_reported_p_even_without_an_interval(self):
+        for sides in ("1", "2"):
+            wrong = {**part("1", "0.01", sides), "wrong_side": "1"}
+            for prefer_interval in (False, True):
+                with self.subTest(sides=sides, prefer_interval=prefer_interval):
+                    self.assertEqual(m.part_p(wrong, prefer_interval)[0], 1.0)
+
     def test_the_sensitivity_takes_the_interval_when_both_are_given(self):
         both = part("1", "0.0001", "2", "1.0", "0.0", "0.0", "2.0")
         self.assertEqual(m.part_p(both)[0], 0.0001)
