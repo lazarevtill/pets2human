@@ -1,0 +1,95 @@
+{
+ "items": 42,
+ "uploaders": 30,
+ "kappa": 0.3631,
+ "kappa_ci95": [
+  0.1649,
+  0.5871
+ ],
+ "seed": 7,
+ "resamples": 4000,
+ "confusion_rows_label_cols_prediction": {
+  "Meow": [
+   10,
+   0,
+   0,
+   1,
+   4
+  ],
+  "Purr": [
+   0,
+   13,
+   0,
+   0,
+   2
+  ],
+  "Hiss": [
+   1,
+   1,
+   0,
+   1,
+   1
+  ],
+  "Caterwaul": [
+   8,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "column_order": [
+  "Meow",
+  "Purr",
+  "Hiss",
+  "Caterwaul",
+  "none"
+ ],
+ "per_class": {
+  "Meow": {
+   "recall": 0.6667,
+   "recall_ci95": [
+    0.375,
+    0.9
+   ],
+   "precision": 0.5263,
+   "precision_ci95": [
+    0.2143,
+    0.9287
+   ]
+  },
+  "Purr": {
+   "recall": 0.8667,
+   "recall_ci95": [
+    0.6667,
+    1.0
+   ],
+   "precision": 0.9286,
+   "precision_ci95": [
+    0.8182,
+    1.0
+   ]
+  },
+  "Hiss": {
+   "recall": 0.0,
+   "recall_ci95": [
+    0.0,
+    0.0
+   ],
+   "precision": null,
+   "precision_ci95": null
+  },
+  "Caterwaul": {
+   "recall": 0.0,
+   "recall_ci95": [
+    0.0,
+    0.0
+   ],
+   "precision": 0.0,
+   "precision_ci95": [
+    0.0,
+    0.0
+   ]
+  }
+ }
+}
