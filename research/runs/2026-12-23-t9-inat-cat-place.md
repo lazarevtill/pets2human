@@ -250,8 +250,8 @@ After it, the run was repeated with two reporting changes and no number changed;
 [Changes after independent check](#changes-after-independent-check-2026-12-23).
 
 **Verdict under the frozen rule: supported within scope.** Quiet background matched the same observer across dates
-even when the two dates were recorded more than 1 km apart: 0.807 (0.600 to 0.941), p = 0.0004. The room is not
-needed for #77's match. The forecast was far about 0.70 and near about 0.80; both came out higher.
+even when the two dates were recorded more than 1 km apart: 0.807 (0.600 to 0.941), p = 0.0004. This uses reported
+locations. Neither the room nor the recording device was verified. The forecast was far about 0.70 and near about 0.80; both came out higher.
 
 ### Who was scored
 
@@ -288,7 +288,7 @@ near ones: median 491 days (10% to 90%: 54 to 982) against 237 (17 to 609).
   pairs at 0.770. It did no better on near pairs. A quiet-frame level that follows the account across places is
   consistent with the recording chain (phone gain, app processing), the person's habits (how they hold the phone,
   the kind of place they record in) or quiet cat sound below the YAMNet gate, such as purring. This check cannot
-  separate them. Because it follows the account across places, it is not a property of one room.
+  separate them. A default location can still misclassify a pair from one room.
 
 ### Exploratory, chosen after seeing the result
 
@@ -318,9 +318,8 @@ is a second implementation by the same agent, not an independent check.
 
 In open iNaturalist cat recordings, quiet background that YAMNet did not mark as cat or voice matched the same
 observer account across dates also when the two dates were recorded more than 1 km apart: pairwise accuracy 0.807
-(0.600 to 0.941; chance 0.50), 10 observers, p = 0.0004. So #77's match does not need the same room or place. It
-follows the account: its phone, its app and upload chain, the person's way of recording, or quiet sound of the same
-cat. This test cannot separate these. The plain level of the quiet frames alone matched far pairs at 0.770, which
+(0.600 to 0.941; chance 0.50), 10 observers, p = 0.0004. The match persisted across reported locations. Phone, app and
+upload chain, recording habits and quiet sound of the same cat could all contribute. This test cannot separate these. The plain level of the quiet frames alone matched far pairs at 0.770, which
 is consistent with the recording chain, the person's habits or quiet cat sound.
 
 Whether the place adds to the match is open. Near pairs matched at 0.881, and near minus far was +0.07 (−0.16 to
@@ -330,8 +329,8 @@ not about cats. It says nothing about meaning, feelings or intent.
 **Strongest surviving confounds.** (1) Quiet cat sound or its echo, from the same cat recorded at both places; #77's
 checker found a stricter gate weakened the all-pairs match (0.602 on 10 observers). (2) Coordinates come from the
 uploader; a wrong or default location could make a same-place pair look far. The independent checker's stricter far
-arms (beyond 1 km plus both accuracies, or over 10 km) still matched, so loose coordinates do not explain the
-result; a wrong location still could. (3) The far result rests on exactly 10
+arms (beyond 1 km plus both accuracies, or over 10 km) still matched. This reduces concern about imprecision. A wrong location
+could still affect the result. (3) The far result rests on exactly 10
 observers, and the date-gap band (check 1) left an interval that reaches below 0.5.
 
 **Evidence strength: moderate for the frozen primary, weak for "place adds nothing".** One frozen primary test, with
@@ -348,8 +347,8 @@ level out and still match, and the level alone matches too.
 
 Separate the recording chain from the cat. Score the far date pairs with the stricter gate of #77's checker (cat and
 voice at most 0.05 in a frame's own YAMNet window and at most 0.1 in the windows 0.2 s before and after), beside the
-harness gate thinned to the same frame count, as #87's named check 5 did for dogs. If the far match holds, leftover
-cat sound is unlikely to carry it across places; if it falls to 0.5, the cat or its echo does.
+harness gate thinned to the same frame count, as #87's named check 5 did for dogs. A fall to chance would motivate checks for leaked calls and for
+other sound differences removed by the stricter gate. A surviving match would still need a listening check.
 
 ## Changes after independent check (2026-12-23)
 

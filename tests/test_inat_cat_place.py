@@ -18,6 +18,17 @@ class Rules(unittest.TestCase):
         self.assertEqual(place.km((48.1, 11.5), (48.1, 11.5)), 0)
         self.assertAlmostEqual(place.km((48.1, 11.5), (48.101, 11.5)), place.km((48.101, 11.5), (48.1, 11.5)))
 
+    def test_rights_and_privacy_checked_before_location(self):
+        class Restricted(dict):
+            def get(self, key, default=None):
+                if key == "location":
+                    raise AssertionError("read coordinates without eligibility")
+                return super().get(key, default)
+
+        for change in ({"license_code": None}, {"obscured": True}, {"geoprivacy": "private"},
+                       {"taxon_geoprivacy": "obscured"}):
+            self.assertFalse(place.eligible(Restricted(OPEN, **change)))
+
     def test_observation_eligibility(self):
         self.assertTrue(place.eligible(OPEN))
         self.assertTrue(place.eligible({**OPEN, "positional_accuracy": None, "geoprivacy": "open"}))

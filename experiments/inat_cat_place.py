@@ -39,10 +39,11 @@ def km(p, q):
 
 def eligible(o):
     """The frozen place rule for one observation."""
+    if (o.get("license_code") not in LICENCES or o.get("obscured") is not False
+            or o.get("geoprivacy") not in (None, "open") or o.get("taxon_geoprivacy") not in (None, "open")):
+        return False
     acc = o.get("positional_accuracy")
-    return (bool(o.get("location")) and o.get("obscured") is False and o.get("geoprivacy") in (None, "open")
-            and o.get("taxon_geoprivacy") in (None, "open") and (acc is None or acc <= 1000)
-            and o.get("license_code") in LICENCES)
+    return (acc is None or acc <= 1000) and bool(o.get("location"))
 
 
 def places(cache, rows):
