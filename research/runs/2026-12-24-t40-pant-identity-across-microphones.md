@@ -3,8 +3,8 @@
 **Short answer: yes, within one day in one room, with some loss.** With the profile built on one microphone and tested on the other, a dog's later pants matched its own profile rather than another dog's in 0.64 of comparisons (0.57 to 0.70; chance 0.5). Background sound
 did not (0.44). On the same microphone it was 0.72, so about 0.08 was lost.
 
-**Two reasons for caution, found by the independent check.** The lead over background rests on one recording date with three dogs: without it, five dogs remain and the lead is 0.05 (−0.03 to 0.15). And the caregiver's sounds matched about as well as the pants, so the match is not shown to be
-about the dog's pant.
+**Two reasons for caution, found by the independent check.** The lead over background rests on one recording date with three dogs: without it, five dogs remain and the lead is 0.05 (−0.03 to 0.15). And the caregiver's sounds matched about as well as the pants. Each dog has its own caregiver,
+so that can be the person's voice; it shows that a match of this size does not need the dog.
 
 - Status: **supported within scope.** Plan `3694023`, scored once at `1a9393b`. [Rebuilt blind: same verdict, but fragile](#independent-check-2026-12-24)
 - Species and scope: dogs; S02 only; young dogs playing with their caregiver in one laboratory, each dog recorded on one day
@@ -107,7 +107,7 @@ Scored once at `1a9393b`, exit 0. [Output](2026-12-24-t40-pant-identity-across-m
 ### What this adds
 
 T-40 could not rule out that the *recording path*, not the pant, was recognized. Two microphones at different places heard the same pants, and a profile from one still worked on the other. So one microphone's path is unlikely to be the whole story for these
-dogs. What remains is what both microphones share: the dog's voice, but also the room, the day, the caregiver and the dog's way of moving. This result cannot be put down to the voice alone, and the check below makes that concrete: human sounds match as well.
+dogs. What remains is what both microphones share: the dog's voice, but also the room, the day, the caregiver and the dog's way of moving. This result cannot be put down to the voice alone, and the check below makes that concrete: human sounds match about as well.
 
 **For the translator:** a match between sessions of one day must not be read as recognizing the animal. It needs a control with other sounds of the same session, not only quiet background.
 
@@ -138,10 +138,11 @@ Its further checks are exploratory:
 
 - **One date carries the lead.** Without the date that holds three dogs (5 dogs, 10 pairs left), the difference is +0.049 (−0.034 to 0.148) and the pants 0.585 (0.490 to 0.663). This is the lowest of all 56 ways to leave out three dogs. No single dog matters (0.167 to 0.235).
 - **More background shrinks the lead.** With all clean background windows, background is 0.505 and the difference +0.133 (0.026 to 0.255). Without the three-dog date as well, it is +0.012 (−0.027 to 0.067).
-- **Other sounds match too.** Annotated human sounds away from the dog's calls: 0.654 against 0.639 for pants in 4 dogs, and 0.600 against 0.633 in 6 dogs. The intervals are wide.
+- **Other sounds match too.** Annotated human sounds away from the dog's calls: 0.654 against 0.639 for pants in 4 dogs, and 0.600 against 0.633 in 6 dogs. The intervals are wide. Each dog plays with its own caregiver, so this can be the person's voice and is
+  not proof against the pants. It does show that a match of this size does not need the dog.
 - **Not the reason:** loudness alone (0.510), human sounds overlapping pants (difference 0.208 without them), a leak between profile and test (none found).
 
-**What stands:** by the frozen rule the test is supported, and that verdict is kept. Read as evidence, it is weak: it depends on one date and is not specific to pants.
+**What stands:** by the frozen rule the test is supported, and that verdict is kept. Read as evidence, it is weak: it depends on one date, and other sounds of the same sessions match too.
 
 **One next test.** The same comparison with each dog recorded on two days and at least four dogs per day, to separate the dog from the day. No open data set with that design is known here.
 
