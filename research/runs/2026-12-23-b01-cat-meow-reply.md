@@ -194,6 +194,29 @@ results) and #72's published aggregates (24 cats, 13 homes, 96 trials, 7 to 9 ca
 (open) analyses gaze against call length and needs the declined audio. #85 scored YAMNet on stimulus audio and
 withdrew its S79 arm. None uses the listener's own sounds. No PR or branch asks about vocal replies in S79.
 
+## Amendment 1 · before any statistic (2026-12-23)
+
+**What happened.** The first scoring run (code `e6cadaa`) stopped while reading `data_auditory.csv`, as the
+frozen stop rule requires. A `Meow` cell held the value `4`, not 0 or 1. The README calls these columns 1-0
+occurrence codes. The error message showed only that one value. No count, share, p-value or other output was
+produced. I then checked the file structure only: every row has as many fields as its header (46, 49, 84 and 84
+fields), so the columns are aligned and the `4` really sits in the `Meow` column.
+
+**Change, decided before any statistic.** The plan's label section defines `Meow` and `Purr` as whether the
+listening cat made that sound at least once in the trial. The outcome now follows that meaning: a trial counts
+as 1 if the processed value is above 0, else 0. Values must still be non-negative whole numbers; anything else,
+or an empty cell, is handled as before (stop, or cat left out).
+
+**Added outputs, fixed now.**
+
+- For `Meow` and `Purr` in both processed files: how many cells are above 1, and the distinct values.
+- In check (d): how many processed cells equal the raw count exactly, besides the presence agreement.
+- A sensitivity line: the primary test and Δ with presence taken from the raw file (`RAW_auditory.csv`
+  `Meow` > 0) for the same cats. The verdict stays on the processed file.
+
+Nothing else changes: question, eligibility, statistic, tests, seeds, thresholds and decision rule stay as
+frozen. This amendment is committed before the second run.
+
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: B01. Parents: [#72](https://github.com/lazarevtill/pets2human/pull/72)
