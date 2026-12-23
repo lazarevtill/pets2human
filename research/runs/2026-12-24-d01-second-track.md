@@ -1,9 +1,10 @@
 # Run: D01 · does the recorder's second track, probably the dog's own microphone, make the pant rule work better than the shotgun does?
 
-**Short answer: no, not by enough.** The rule scored 0.044 higher on `M3` than on the shotgun (−0.011 to +0.099). The plan needed 0.10. On both tracks it stays close to chance. The
-upper end misses the bar by only 0.001, so the verdict is a narrow one. Barks, growls and similar sounds stand out clearly on both tracks, so the recordings work.
+**Short answer: a gain of the planned size is not shown, and it is not firmly excluded.** The rule scored 0.044 higher on `M3` than on the shotgun (−0.011 to +0.099). The plan needed 0.10. By the
+frozen table this is "contradicted", but only by 0.001, and the [independent check](#independent-check) found that the verdict changes under several reasonable choices. A small gain on `M3` is likely. On both tracks the rule stays close
+to chance.
 
-- Status: **contradicted within scope, narrowly.** Plan `ae4b01b`, scored once at `d04f998`. Blind check pending
+- Status: **contradicted by the frozen table, by 0.001; not robust.** Plan `ae4b01b`, scored once at `d04f998`, rebuilt blind with the same result
 - Species and scope: dogs; S02 only; young dogs playing with their caregiver in one laboratory
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.6) wrote this plan and is data
   steward and analyst. A separate Claude agent that has not seen the score will rebuild the primary result from this plan
@@ -100,7 +101,7 @@ Scored once at `d04f998`, exit 0, on 2026-12-23 at 23:39 CET. (The plan was froz
 | --- | ---: | ---: | ---: | ---: |
 | **Chance-corrected pant-time score** | 0.023 (−0.037 to +0.096) | −0.021 (−0.104 to +0.064) | **+0.044 (−0.011 to +0.0989)** | 11 of 14 |
 
-- **Verdict by the frozen table: contradicted**, because the upper end is below 0.10. It is below by 0.0011. The forecast was right.
+- **Verdict by the frozen table: contradicted**, because the upper end is below 0.10. It is below by 0.0011. The forecast named this outcome.
 - **Zero means chance.** On neither track does the rule find pant time better than the same detections shifted by half a session.
 - Leaving out any one date gives a mean of +0.022 to +0.062.
 
@@ -114,23 +115,44 @@ Scored once at `d04f998`, exit 0, on 2026-12-23 at 23:39 CET. (The plan was froz
 | Local contrast of pants, AUC, 865 pants | 0.579 | 0.559 | +0.020 (−0.005 to +0.037) | no useful gain |
 | **Positive control:** local contrast of voiced sounds, 5 dogs, 216 sounds | **0.838** | 0.804 | +0.034 (+0.003 to +0.054) | passed: above 0.60 needed |
 
-- **Bumps are not the reason.** At 2 to 8 kHz the gain is smaller, not larger.
-- **`M3` leans better in every row.** The gain is small, and in two rows its interval reaches past 0.10. So a small advantage of this track is likely, and a useful one for this rule is not shown.
+- **`M3` leans better in every row.** The gain is small, and in two rows its interval reaches past 0.10.
 - **Pants hardly stand out on either track.** A frame inside a labelled pant is louder than one beside it 58% of the time on `M3` and 56% on the shotgun. For voiced sounds it is 84% and 80%.
+- **The control covers the local contrast only**, in the 5 dogs with at least 10 usable voiced sounds. (Six dogs have 10 labelled ones, as counted before freezing.) It does not test the primary rule itself.
+
+### Independent check
+
+A separate Claude agent rebuilt the result from the plan with its own code before seeing any score: **+0.0439 (−0.0113 to +0.0987)**, same dogs, sessions, pants and table. The shotgun scores match to six decimals. `M3` differs by at
+most 0.0006, because it averaged the two channels of `M3` and this script takes the left one. The plan did not say which.
+
+Then it tried to break the verdict. All of this is exploratory:
+
+| Choice | `M3` minus shotgun | The table would say |
+| --- | ---: | --- |
+| As planned | +0.044 (−0.011 to +0.099) | contradicted |
+| Other random seeds for the interval, 1,000 of them | | inconclusive in 15% |
+| Interval by a t formula over dates | (−0.021 to +0.110) | inconclusive |
+| Leaving out one dog | | inconclusive in 9 of 14 runs |
+| Leaving out one date | | inconclusive in 6 of 9 runs |
+| Without the bad pieces of one mixed session (see below) | +0.052 (−0.006 to +0.109) | inconclusive |
+| Chance level from all shifts instead of the half shift | +0.054 (+0.012 to +0.089) | contradicted, but above zero |
+
+- **One session should have been trimmed.** The quality rule uses medians. It accepted a session in which 9 of 89 pieces are not one source on two channels and 6 hold no signal.
+- **Bumps are not the reason for the small gain.** Low frames, mostly below 200 Hz, are 28% of the detections on `M3`. They hold nearly as much pant time as the others (42% and 44%). Without them the gain is +0.045.
+- **Clipping does not matter.** Hardly any pant frame on `M3` comes near its ceiling.
 
 ### What this adds
 
-#81 could not separate the two microphones, because its "collar" file contained both. With the tracks apart, the answer is the same: changing the track does not rescue
-the energy rule. The simplest reading is that a labelled pant is hardly louder than the second beside it, on either track. The next detector should use something other than loudness.
+#81 could not separate the two tracks, because its "collar" file contained both. With the tracks apart, the energy rule still does not get clearly above chance on either one. The simplest reading is that a labelled pant is hardly louder
+than the second beside it. The next detector should use something other than loudness.
 
-This holds for the track. If `M3` is the microphone on the dog, it also holds for that microphone. If it is a ceiling microphone, a dog-worn one stays untested.
+The plan says that without a gain "distance is not the problem". **That goes too far.** It would need a gain that is firmly excluded, and a known position for `M3`. Neither is the case. The 14 dogs here are also not the same 14 as in #81; the
+two groups overlap.
 
 ### Limits
 
-- The verdict turns on 0.0011 at one interval end, with 9 dates.
+- The verdict turns on 0.0011 at one interval end, with 9 dates, and is not robust.
 - One laboratory, young dogs, play. The shotgun arm had been scored before.
 - Labels were made on the session files, mostly cuts of the shotgun, and their edges are approximate.
-- Only 5 dogs have enough voiced sounds for the control.
 
 **One next test:** a pant detector that uses the sound's shape in time or frequency, on `M3` and the shotgun side by side. That needs a model fit and so the owner's approval.
 
