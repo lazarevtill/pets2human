@@ -92,6 +92,15 @@ Everything is #81's, unchanged: 20 ms frames, detector, chance-corrected pant-ti
 One scoring pass per step, on pushed code, no fitting. Step 1 is pushed before step 2 is run. About 3.4 GB of video is fetched by range requests, checked by CRC-32, reduced to sound with macOS `afconvert` and deleted at
 once, unwatched. The sound is deleted after the check. No dog code, name, date or per-dog value is published in a way that names the dog.
 
+## Amendment before scoring · 2026-12-23
+
+Written with the harness, before any label was joined to this sound. It changes no rule. It fixes what the plan left unsaid:
+
+- **Video sound** is the mean of the file's two channels, as in the search that fixed the cohort. In the cohort's files one channel holds the recording and the other is
+  silent (below −100 dB), so the mean is that recording at half its size. A fixed factor cancels in W and changes no ranking.
+- **Step 1** uses sounds that lie wholly in the stretch both recordings cover. A dog's value is the mean over its sounds, with its sessions pooled.
+- **Wrong-dog control:** each session is also aligned to the video sound of the next dog of the cohort that was recorded on another date.
+
 ## Handoffs and track record
 
 - Track D01. Parents: [#41](https://github.com/lazarevtill/pets2human/pull/41), [#81](https://github.com/lazarevtill/pets2human/pull/81), [#111](https://github.com/lazarevtill/pets2human/pull/111)
