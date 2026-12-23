@@ -1130,5 +1130,79 @@
    },
    "generic_cat_over_threshold": 2
   }
+ },
+ "exploratory": {
+  "note": "Chosen after the results were seen. Not part of the frozen test.",
+  "max_window_ranking": {
+   "Meow": {
+    "auroc_max_window": 0.7484,
+    "auroc_ci95": [
+     0.612,
+     0.8762
+    ],
+    "median_max_in_class": 0.7383,
+    "median_max_other": 0.043,
+    "clips_with_a_window_won_by_it": 82
+   },
+   "Purr": {
+    "auroc_max_window": 0.9275,
+    "auroc_ci95": [
+     0.8504,
+     0.991
+    ],
+    "median_max_in_class": 0.9922,
+    "median_max_other": 0.043,
+    "clips_with_a_window_won_by_it": 28
+   },
+   "Hiss": {
+    "auroc_max_window": 0.7875,
+    "auroc_ci95": [
+     0.5889,
+     0.9327
+    ],
+    "median_max_in_class": 0.0195,
+    "median_max_other": 0.0039,
+    "clips_with_a_window_won_by_it": 3
+   },
+   "Caterwaul": {
+    "auroc_max_window": 0.7181,
+    "auroc_ci95": [
+     0.5529,
+     0.8443
+    ],
+    "median_max_in_class": 0.5859,
+    "median_max_other": 0.1992,
+    "clips_with_a_window_won_by_it": 10
+   }
+  },
+  "meow_recall_lower_bound_other_seeds": {
+   "seeds": "20261224 to 20261243",
+   "min": 0.6111,
+   "max": 0.6231,
+   "below_bar": 2,
+   "bar": 0.6139
+  },
+  "top3_classes_by_clip_mean_counted_over_clips": {
+   "Hiss": {
+    "Animal": 5,
+    "Domestic animals, pets": 5,
+    "Breathing": 4,
+    "Snoring": 4,
+    "Inside, small room": 2,
+    "Dog": 2,
+    "Cat": 2,
+    "Silence": 2
+   },
+   "Caterwaul": {
+    "Animal": 14,
+    "Cat": 11,
+    "Domestic animals, pets": 10,
+    "Wild animals": 6,
+    "Bird": 6,
+    "Meow": 3,
+    "Silence": 1,
+    "Speech": 1
+   }
+  }
  }
 }

@@ -66,6 +66,11 @@ class YamnetWildList(unittest.TestCase):
         self.assertEqual(r["generic_cat_class_over_threshold"]["items"], 27)
         self.assertEqual(r["items_decided_by_a_tie"], 0)
 
+    def test_auroc_counts_ties_half(self):
+        labels = np.array(["Hiss", "Hiss", "Meow", "Meow"])
+        self.assertEqual(w.auroc(labels, "Hiss", np.array([.9, .5, .5, .1])), .875)
+        self.assertTrue(np.isnan(w.auroc(labels, "Purr", np.arange(4.))))
+
     def test_ties_are_counted(self):
         s = np.zeros((2, 5))
         s[:, 0] = s[:, 3] = .4

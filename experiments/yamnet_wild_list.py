@@ -214,8 +214,59 @@ def analyse(private):
     }
 
 
+def auroc(labels, c, s):
+    """Rank AUROC of per-clip scores s for clips labelled c against the other clips (ties count half)."""
+    pos, neg = s[labels == c], s[labels != c]
+    if not len(pos) or not len(neg):
+        return np.nan
+    return float(((pos[:, None] > neg[None]).sum() + .5 * (pos[:, None] == neg[None]).sum()) / (len(pos) * len(neg)))
+
+
+def explore(wild_csv, clip_dir, yamnet_dir, scratch, out):
+    """Exploratory checks chosen after the results were seen; added to OUT_JSON under 'exploratory'."""
+    private, result = json.loads((Path(scratch) / "scores_private.json").read_text()), json.loads(Path(out).read_text())
+    prim = [r for r in private["items"] if r["cls"]]
+    human, groups = np.array([r["cls"] for r in prim]), [r["group"] for r in prim]
+    pred = np.array([t76.predict(np.asarray(r["scores"])) for r in prim])
+    peak = np.array([np.asarray(r["scores"])[:, :4].max(0) for r in prim])  # per-clip max of each call class
+    ranking = {}
+    for j, c in enumerate(t76.ORDER):
+        s = peak[:, j]
+        ci, _ = t76.bootstrap(groups, human, np.arange(len(s)), lambda a, i, c=c, s=s: auroc(a, c, s[i]))
+        ranking[c] = {"auroc_max_window": round(auroc(human, c, s), 4), "auroc_ci95": ci,
+                      "median_max_in_class": round(float(np.median(s[human == c])), 4),
+                      "median_max_other": round(float(np.median(s[human != c])), 4),
+                      "clips_with_a_window_won_by_it": int(sum(
+                          ((q := np.asarray(r["scores"])[:, :4])[q.max(1) > t76.THR].argmax(1) == j).any()
+                          for r, h in zip(prim, human) if h == c))}
+    bar = result["primary"]["majority_baseline"]["accuracy"]
+    recall = lambda a, b: np.mean(b[a == "Meow"] == "Meow")
+    lows = [t76.bootstrap(groups, human, pred, recall, seed=s)[0][0] for s in range(20261224, 20261244)]
+    names = (Path(yamnet_dir) / "yamnet_label_list.txt").read_text().splitlines()
+    net, kept = t76.Yamnet(yamnet_dir), {it["row"]: it for it in items(wild_csv, clip_dir)[0]}
+    heard = {}
+    for c in ("Hiss", "Caterwaul"):
+        top = Counter()
+        for r in (r for r in prim if r["cls"] == c):
+            s = net(t8w.decode(kept[r["row"]]["path"]), slice(None)).mean(0)
+            top.update(names[i] for i in s.argsort()[::-1][:3])
+        heard[c] = dict(top.most_common(8))
+    result["exploratory"] = {
+        "note": "Chosen after the results were seen. Not part of the frozen test.",
+        "max_window_ranking": ranking,
+        "meow_recall_lower_bound_other_seeds": {"seeds": "20261224 to 20261243", "min": min(lows), "max": max(lows),
+                                                "below_bar": int(sum(v <= bar for v in lows)), "bar": round(bar, 4)},
+        "top3_classes_by_clip_mean_counted_over_clips": heard,
+    }
+    Path(out).write_text(json.dumps(result, indent=1) + "\n")
+    return result["exploratory"]
+
+
 if __name__ == "__main__":
     mode, args = (sys.argv[1], sys.argv[2:]) if len(sys.argv) > 1 else ("", [])
+    if mode == "explore" and len(args) == 5:
+        print(json.dumps(explore(*args), indent=1))
+        sys.exit()
     if mode == "fetch" and len(args) == 2:
         print(dict(fetch(*args)))
     elif mode == "audit" and len(args) == 2:

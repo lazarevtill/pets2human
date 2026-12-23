@@ -1,9 +1,9 @@
 # Run: do YAMNet's cat call classes agree with the call types uploaders named on the S11 wild list?
 
-- Status: **proposed; plan frozen.** Nothing has been scored.
+- Status: **supported within scope on the frozen bar, by 0.002; weak. The agreement comes from Meow and Purr. Hiss and Caterwaul fail as call labels.** Kappa 0.402 (95% uploader interval 0.256 to 0.556) on 158 clips from 117 uploaders; the bar was 0.4. YAMNet named 1 of 13 hisses Hiss and 0 of 18 fight yowls Caterwaul; it named 16 of the 18 yowls Meow. On the Meow and Purr clips alone kappa is 0.576, close to #76's 0.585. Plan frozen in `b95986a`, code in `8f96c41`, scored once. [Results](#results-scored-once-2026-12-23)
 - Species and scope: domestic cats. Sound-event labels only. Freesound previews and Wikimedia Commons originals listed in S11's wild list, each labelled from what its uploader wrote.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.5) acts as track owner, data steward, analyst and first self-checker, in sequence. An independent checker agent replays the PR afterwards.
-- Repository commit, runtime version, date, command: branch `loop-t76-yamnet-wild-list` from `781ac5b`; Python 3.13.13 in an own venv with [the pinned packages of #78](../../experiments/meow_time_vs_count_requirements.txt) (ai-edge-litert 2.5.0, av 16.0.1, numpy 2.4.6) and macOS `afconvert`; 2026-12-23. Planned command: `python -m experiments.yamnet_wild_list score WILD_CSV CLIP_DIR YAMNET_DIR SCRATCH_DIR OUT_JSON`. The script's `fetch` and `audit` modes were written and run before this commit; its `score` mode is written but has not been run. The script is committed after this plan.
+- Repository commit, runtime version, date, command: branch `loop-t76-yamnet-wild-list` from `781ac5b`; Python 3.13.13 in an own venv with [the pinned packages of #78](../../experiments/meow_time_vs_count_requirements.txt) (ai-edge-litert 2.5.0, av 16.0.1, numpy 2.4.6) and macOS `afconvert`; 2026-12-23. Command: `python -m experiments.yamnet_wild_list score WILD_CSV CLIP_DIR YAMNET_DIR SCRATCH_DIR OUT_JSON` ([script](../../experiments/yamnet_wild_list.py)). At the plan commit the script's `fetch` and `audit` modes were written and run; its `score` mode was written but not run. The script was committed in `8f96c41` and run once from that file (SHA-256 `b1c36b0f…`).
 
 ## Question
 
@@ -124,7 +124,161 @@ Reported beside the primary. They do not change the verdict. Anything chosen aft
 - Not independent of S11: the labels are S11's reading of the uploaders' words, and S11 has already published AST detector counts on these clips.
 - AudioSet, YAMNet's training data, comes from YouTube, not Freesound or Commons. Copies of the same recordings there were not checked.
 
+## Results (scored once, 2026-12-23)
+
+The script ran once on the plan's rules, from the file committed in `8f96c41`. It took 64 minutes of wall time on a shared machine under heavy load (240 s of CPU). Aggregate output: [JSON](2026-12-23-t76-yamnet-wild-list.json). Nothing was rerun.
+
+### Who was eligible
+
+| Step | Rows |
+| --- | --- |
+| In the pinned list | 179 |
+| GFDL licence, not fetched | 1 |
+| Fetch failed | 0 |
+| Byte copy of an earlier row | 0 |
+| Decode failed | 0 |
+| **Primary (Meow, Purr, Hiss, Caterwaul)** | **158, from 117 uploaders** |
+| Side arms: imitations, heat, chirp | 12, 6, 2 |
+
+### Primary result
+
+**Kappa 0.402, 95% uploader-bootstrap interval 0.256 to 0.556.** No resample was undefined. 13,257 windows. No item was decided by a tie.
+
+| Named by the uploader | Clips (uploaders) | YAMNet: Meow | Purr | Hiss | Caterwaul | none | Recall |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Meow | 97 (70) | **73** | 14 | 0 | 1 | 9 | 0.75 |
+| Purr | 30 (29) | 0 | **28** | 0 | 0 | 2 | 0.93 |
+| Hiss | 13 (11) | 1 | 3 | **1** | 3 | 5 | 0.08 |
+| Caterwaul (fight yowls) | 18 (13) | 16 | 0 | 1 | **0** | 1 | 0 |
+
+- Accuracy 0.646 (0.547 to 0.748). The majority baseline (always Meow) scores 0.614, with kappa 0.
+- Macro recall 0.44; the baseline's is 0.25.
+- Coverage: 141 of 158 clips had a qualifying window. The generic Cat class passed 0.1 on 141 clips, and on 3 of the 17 without a call class.
+- Precision: Meow 73 of 90, Purr 28 of 45, Hiss 1 of 2, Caterwaul 0 of 4.
+
+**Verdict under the frozen rule: supported within scope** (kappa at least 0.4, interval above 0). The margin is 0.0016, and the interval reaches down to 0.26.
+The forecast (kappa about 0.4) was right.
+
+### Per-class gates for Q23
+
+| Class | Recall (95% interval) | Recall bar | Precision (95% interval) | Precision bar | Usable |
+| --- | --- | --- | --- | --- | --- |
+| Meow | 0.753 (0.615 to 0.880) | 0.614 | 0.811 (0.683 to 0.922) | 0.614 | **yes, by 0.0015** |
+| Purr | 0.933 (0.826 to 1.000) | 0.614 | 0.622 (0.400 to 0.861) | 0.190 | **yes** |
+| Hiss | 0.077 (0 to 0.273) | 0.614 | 0.5 (0 to 1; undefined in 286 resamples) | 0.082 | **no** |
+| Caterwaul | 0 (0 to 0) | 0.614 | 0 (0 to 0; undefined in 38 resamples) | 0.114 | **no** |
+
+Forecast against outcome: Purr passes (forecast right). Hiss and Caterwaul fail (right; Caterwaul's recall of 0 is below the forecast 0.2 to 0.4). Meow passes, against the forecast, by 0.0015.
+
+### Checks named in the plan
+
+Correct counts per class are out of the clips of that class in the subset.
+
+| Check | Clips (uploaders) | Kappa (95% interval) | Meow | Purr | Hiss | Caterwaul |
+| --- | --- | --- | --- | --- | --- | --- |
+| Primary | 158 (117) | 0.402 (0.256 to 0.556) | 73/97 | 28/30 | 1/13 | 0/18 |
+| Threshold 0.05 | 158 (117) | 0.445 (0.288 to 0.608) | 76/97 | 29/30 | 1/13 | 1/18 |
+| Threshold 0.2 | 158 (117) | 0.356 (0.210 to 0.515) | 67/97 | 28/30 | 0/13 | 0/18 |
+| Window vote | 158 (117) | 0.405 (0.258 to 0.564) | 74/97 | 28/30 | 1/13 | 0/18 |
+| One clip per uploader | 117 (117) | 0.493 (0.373 to 0.613) | 57/70 | 25/27 | 0/8 | 0/12 |
+| Largest uploader (12 Meow clips) left out | 146 (116) | 0.460 (0.339 to 0.585) | 70/85 | 28/30 | 1/13 | 0/18 |
+| Clips with a qualifying window | 141 (106) | 0.482 (0.301 to 0.670) | 73/88 | 28/28 | 1/8 | 0/17 |
+| 'Clear' rows only | 145 (107) | 0.436 (0.284 to 0.595) | 67/85 | 28/30 | 1/13 | 0/17 |
+| First 30 s only | 158 (117) | 0.406 (0.261 to 0.563) | 73/97 | 28/30 | 1/13 | 0/18 |
+| Freesound only | 110 (81) | 0.370 (0.197 to 0.557) | 61/79 | 12/12 | 1/9 | 0/10 |
+| Commons only | 48 (36) | 0.395 (0.210 to 0.616) | 12/18 | 16/18 | 0/4 | 0/8 |
+| Decoder: PyAV, files `afconvert` reads | 149 (110) | 0.429 (0.270 to 0.584) | 73/95 | 26/28 | 1/11 | 0/15 |
+| Decoder: `afconvert`, same files | 149 (110) | 0.431 (0.266 to 0.595) | 73/95 | 26/28 | 0/11 | 1/15 |
+| Meow and Purr clips only (#76's effective scope) | 127 (98) | 0.576 (0.369 to 0.765) | 73/97 | 28/30 | | |
+
+- **Rival 1, the rule's settings:** partly. Kappa runs from 0.356 to 0.445. At threshold 0.2 it falls below the bar. So the pass depends on #76's threshold of 0.1.
+- **Rival 2, a few uploaders:** no. With one clip per uploader kappa rises to 0.49; without the largest uploader it is 0.46.
+- **Rival 3, a cat is heard but not the call:** no. Most errors are not "none". YAMNet hears a cat call but names another one: 16 yowls as Meow, 14 meow clips as Purr. Of the 17 "none" clips, only 3 passed 0.1 on the generic Cat class.
+- **Rival 4, unsure labels:** no. 'Clear' rows give 0.436.
+- **Rival 5, long files:** no. The first 30 s give 0.406.
+- **Rival 6, platform:** neither platform alone reaches 0.4 (0.370 and 0.395). Their intervals overlap widely. Each has fewer clips than the whole.
+- **Rival 7, decoder:** no. The two decoders gave the same prediction on 142 of 149 clips; kappa 0.429 against 0.431.
+- **#76's scope:** on Meow and Purr clips alone, kappa 0.576 (0.369 to 0.765), close to #76's 0.585 (0.335 to 0.815) on another platform and other uploaders.
+- In every check Hiss is named on at most 1 hiss clip, and Caterwaul on at most 1 yowl clip.
+
+### Specificity and side arms (described)
+
+| Arm | Clips (uploaders) | YAMNet named | Generic Cat over 0.1 |
+| --- | --- | --- | --- |
+| People imitating cats | 12 (10) | Meow 4, Hiss 2, none 6 | 4 |
+| Heat | 6 (6) | Meow 6 | 6 |
+| Chirp | 2 (2) | Meow 1, Caterwaul 1 | 2 |
+
+- Meow was named on 4 of 12 imitations, under the frozen statement's 6 of 12. Hiss was named on 2 imitations, more than on the 13 real hisses (1).
+- All 6 heat clips were named Meow, not Caterwaul.
+- **S11's AST detectors (as S11 reports them):** 26 of 30 purrs, 5 of 13 hisses and 10 of 18 fight yowls, on the first 30 s, with their own thresholds. YAMNet under #76's rule: 28 of 30, 1 of 13 and 0 of 18. AST found more hisses and yowls. The rules differ, and S11 set its hiss threshold partly on these clips, so this is no fair contest.
+
+### Exploratory (chosen after seeing the results)
+
+These checks are not part of the frozen test. They are in the JSON under `exploratory`.
+
+- **Does each class rank its own clips higher, without a threshold?** Per clip, take the highest window score of a class. Rank AUROC of that class's clips against all other primary clips (uploader bootstrap): Purr 0.93 (0.85 to 0.99), Meow 0.75 (0.61 to 0.88), Hiss 0.79 (0.59 to 0.93), Caterwaul 0.72 (0.55 to 0.84).
+  - Hiss scores are tiny. The median highest Hiss score is 0.020 in hiss clips and 0.004 in others. Hiss wins a qualifying window in only 3 of 13 hiss clips.
+  - Caterwaul does fire on yowls: median highest score 0.59 in yowl clips, 0.20 in others. It wins at least one qualifying window in 10 of 18 yowl clips, yet 16 of the 18 are named Meow on the clip mean.
+  - So both classes carry some ranking signal. #76's mean rule, with its 0.1 threshold, does not turn it into the right label.
+- **Is the Meow gate's pass stable over seeds?** Over 20 other seeds (20261224 to 20261243), Meow's recall lower bound ran from 0.611 to 0.623. It fell at or below the bar (0.614) in 2 of 20. So the Meow pass depends on the seed; treat it as borderline.
+- **What YAMNet hears instead.** Over all 521 classes, counting each clip's top 3 by clip mean: in the 13 hiss clips, Animal 5, Domestic animals 5, Breathing 4, Snoring 4. In the 18 yowl clips, Animal 14, Cat 11, Domestic animals 10, Wild animals 6, Bird 6, Meow 3. This matches #76's expert hiss excerpt, heard as speech, breathing and snoring.
+
+### First check (self-check, not independent)
+
+A second route ([script](../../experiments/yamnet_wild_list_check.py), [output](2026-12-23-t76-yamnet-wild-list-selfcheck.json)) reads the saved window scores, redoes the item rule in its own code, and computes kappa with scikit-learn. It imports nothing from the main script.
+It gives the same 158 clips, 117 uploaders, confusion table and kappa (0.4016). Its own uploader bootstrap (seed 7, 4,000 resamples) gives kappa 0.258 to 0.549, Meow recall 0.623 to 0.882 and Purr precision 0.403 to 0.868, so the gates come out the same.
+I wrote both routes, so this checks the arithmetic, not the design.
+
+## Evidence strength
+
+**Weak for the four-class agreement.** It passed the frozen bar by 0.0016. It falls below the bar at threshold 0.2 and on either platform alone. The interval is 0.26 to 0.56.
+**Moderate for the negative on Hiss and Caterwaul.** Hiss was named on 1 of 13 hiss clips (11 uploaders) and Caterwaul on 0 of 18 yowl clips (13 uploaders), under every check. Upper bounds of recall: 0.27 and 0.
+The Meow-against-Purr agreement replicates #76 on new uploaders and platforms (0.576 against 0.585).
+Self-checked by a second route. Not yet independently checked. Not a replication on new labels: the labels are S11's.
+
+## Limits
+
+- The labels are S11's reading of what uploaders wrote. Nobody listened blind. A meow clip can also hold purring or speech: 14 meow clips were named Purr, and S11 reports purring on begging clips.
+- "Yowl" here is S11's "yowling in fights". Fights can also hold growls and hisses. AudioSet's Caterwaul examples may be another kind of call. But the 6 heat clips, the likeliest match, were all named Meow too.
+- A clip is a whole file. It can hold several call types, other animals and people.
+- An uploader is not a cat. One uploader can record several cats; one person can upload under two names, here or on iNaturalist.
+- Freesound previews are lossy MP3. Licences were taken from the pinned list, not re-checked at the source.
+- One tagger only (YAMNet for LiteRT). Overlap with AudioSet's training clips was not checked.
+- The per-class gates are new here. The Meow gate passed by 0.0015 and fails at 2 of 20 other seeds.
+- Nothing here says what any call means. A Meow label is a sound class, not a message.
+
+## What follows for Q23
+
+- **Hiss and Caterwaul are not usable** as automatic call labels under #76's rule. Q23 stays blocked for hisses and yowls, or needs labels from people.
+- **Purr passes**, with recall 0.93. Its precision is 0.62: it also fires on 14 meow clips. Whether those clips hold purring is not known.
+- **Meow passes narrowly and is not specific.** It named 16 of 18 fight yowls, all 6 heat calls and 4 of 12 people imitating cats; #85 found it on 2 of 6 other ethogram calls. In Q23 a YAMNet "Meow" should be read as "a meow-like cat call, possibly a yowl", not as a meow.
+
+## One next discriminating test
+
+**Is the Hiss and Caterwaul failure YAMNet's, or the labels'?** Score the same 31 hiss and yowl clips, and the 127 Meow and Purr clips as a control, with a second frozen AudioSet tagger, for example the AST checkpoint S11 used, under #76's rule unchanged. Check its weights' licence first.
+Freeze the bar first: if the second tagger names Hiss on at least 7 of 13 hisses or Caterwaul on at least 9 of 18 yowls, the failure is YAMNet's. If it also fails, the uploader labels or the AudioSet classes are the problem.
+
+## Reproduction
+
+```sh
+uv venv --python 3.13 venv && uv pip install --python venv/bin/python -r experiments/meow_time_vs_count_requirements.txt
+venv/bin/python -m experiments.yamnet_wild_list fetch WILD_CSV CLIP_DIR      # only if CLIP_DIR is empty
+venv/bin/python -m experiments.yamnet_wild_list audit WILD_CSV CLIP_DIR
+venv/bin/python -m experiments.yamnet_wild_list score WILD_CSV CLIP_DIR YAMNET_DIR SCRATCH_DIR research/runs/2026-12-23-t76-yamnet-wild-list.json
+venv/bin/python -m experiments.yamnet_wild_list explore WILD_CSV CLIP_DIR YAMNET_DIR SCRATCH_DIR research/runs/2026-12-23-t76-yamnet-wild-list.json
+python -m experiments.yamnet_wild_list_check SCRATCH_DIR research/runs/2026-12-23-t76-yamnet-wild-list-selfcheck.json   # needs scikit-learn
+python -m unittest tests.test_yamnet_wild_list
+```
+
+- WILD_CSV is S11's `benchmark/wild_labels.csv` at `ca63738b` (the script checks its SHA-256). CLIP_DIR holds the clips named by list row and the private `manifest.tsv`; the script checks each file's SHA-256 against it. Compare the manifest with the digests above. YAMNET_DIR holds S65's `yamnet.tflite` (checked) and `yamnet_label_list.txt`.
+- In this run: the shared cache folders `S11/`, `S11-wild-clips/` and `S65/`. `afconvert` (macOS) is needed for the decoder check only.
+- A fresh fetch may differ if a file was replaced or removed at the source.
+- The private scratch (per-clip window scores keyed by list row) was deleted after this record was written. `score` writes it again.
+
 ## Handoffs and track record
 
-- Track ID: **T-76**, parent [PR #76](https://github.com/lazarevtill/pets2human/pull/76), follow-up to [PR #85](https://github.com/lazarevtill/pets2human/pull/85); gates Q23. Uses the S11 list like [PR #78](https://github.com/lazarevtill/pets2human/pull/78), for another question.
-- Track owner, data steward, analyst and first self-checker: Claude Code (Opus 5.5) for @lazarevtill, in sequence. Independent checker: a separate agent, after this PR is ready.
+- Track ID: **T-76**, [PR #109](https://github.com/lazarevtill/pets2human/pull/109); parent [PR #76](https://github.com/lazarevtill/pets2human/pull/76), follow-up to [PR #85](https://github.com/lazarevtill/pets2human/pull/85); gates Q23. Plan commit `b95986a`, code `8f96c41`, scored output `000a9c8`. Uses the S11 list like [PR #78](https://github.com/lazarevtill/pets2human/pull/78), for another question.
+- Track owner, data steward, analyst and first self-checker: Claude Code (Opus 5.5) for @lazarevtill, in sequence. The steward step checked terms against the #78 precedent, fetched the clips, verified their bytes at the source and ran the decode-only audit. The analyst step wrote and ran the script once. The self-check is the second route above.
+- Independent checker: a separate agent, after this PR is ready. Unresolved: no blind listening labels exist for these clips.
+- Records: [LOG.md](../../LOG.md), [SOURCES.md](../../SOURCES.md) use-log row, [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md). Proposed discovery impact: none; this checks a tool, not cats.
