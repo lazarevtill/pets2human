@@ -1,9 +1,12 @@
 # Run: T-40 · does a dog's pant profile from one microphone fit its later pants on another?
 
 **Short answer: yes, within one day in one room, with some loss.** With the profile built on one microphone and tested on the other, a dog's later pants matched its own profile rather than another dog's in 0.64 of comparisons (0.57 to 0.70; chance 0.5). Background sound
-did not (0.44). On the same microphone it was 0.72, so about 0.08 was lost. The path to one microphone therefore does not explain all of T-40's result, but it explains part.
+did not (0.44). On the same microphone it was 0.72, so about 0.08 was lost.
 
-- Status: **supported within scope.** Plan `3694023`, scored once at `1a9393b`. Blind check pending
+**Two reasons for caution, found by the independent check.** The lead over background rests on one recording date with three dogs: without it, five dogs remain and the lead is 0.05 (−0.03 to 0.15). And the caregiver's sounds matched about as well as the pants, so the match is not shown to be
+about the dog's pant.
+
+- Status: **supported within scope.** Plan `3694023`, scored once at `1a9393b`. [Rebuilt blind: same verdict, but fragile](#independent-check-2026-12-24)
 - Species and scope: dogs; S02 only; young dogs playing with their caregiver in one laboratory, each dog recorded on one day
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.6) wrote this plan and is data steward and analyst. A
   separate Claude agent that has not seen the score will rebuild the primary result from this plan
@@ -94,25 +97,51 @@ Scored once at `1a9393b`, exit 0. [Output](2026-12-24-t40-pant-identity-across-m
 | Second track to second track | 0.763 (0.707 to 0.825) | 0.496 (0.380 to 0.646) | +0.267 (+0.126 to +0.378) |
 
 - **Verdict by the frozen table: supported.** The forecast, "inconclusive", was wrong.
-- **Read the pants, not the difference.** Background across the tracks came out below 0.5. Its interval includes 0.5, so this is probably chance, but it makes the difference look larger than the pants alone justify. The pants stand on their own:
-  0.139 above chance, with a lower end of 0.565.
-- **Loss from changing the microphone: 0.077 (0.028 to 0.146).** So part of what identifies a dog on one track belongs to that track: distance, placement or contact noise.
+- **Read the pants, not the difference.** Background across the tracks came out below 0.5. Its interval includes 0.5, so this is probably chance, but it makes the difference look larger than the pants alone justify. The pants are
+  0.139 above chance, with a lower end of 0.565; without the three-dog date they are 0.585 (0.490 to 0.663).
+- **Loss from changing the microphone: 0.077 (0.028 to 0.146).** The loss comes from the second track, which matches itself well (0.763). On the shotgun, T-40's microphone, it is only 0.032 (−0.046 to 0.124), so this does not show that
+  the recording path explains part of T-40's result.
 - **The shotgun number comes near T-40's** (0.670 for these 8 dogs, 0.693 for T-40's ten), so harness and cohort behave as before.
 - **Same-date pairs: 0.628 across the tracks.** There are only four, from few dates, so this is a weak sign against the recording day as the whole explanation.
 
 ### What this adds
 
-T-40 could not rule out that the *recording path*, not the pant, was recognized. Two microphones at different places heard the same pants, and a profile from one still worked on the other. The rival that everything comes from one microphone's path is out for these
-dogs. What remains is what both microphones share: the dog's voice, but also the room, the day, the caregiver and the dog's way of moving. So this result cannot be put down to the voice alone.
+T-40 could not rule out that the *recording path*, not the pant, was recognized. Two microphones at different places heard the same pants, and a profile from one still worked on the other. So one microphone's path is unlikely to be the whole story for these
+dogs. What remains is what both microphones share: the dog's voice, but also the room, the day, the caregiver and the dog's way of moving. This result cannot be put down to the voice alone, and the check below makes that concrete: human sounds match as well.
 
-**For the translator:** a profile of one animal can survive a change of microphone, but not for free. Tests that use one microphone throughout will look better than use on another device.
+**For the translator:** a match between sessions of one day must not be read as recognizing the animal. It needs a control with other sounds of the same session, not only quiet background.
 
 ### Limits
 
-- 8 dogs, one laboratory, one day per dog. This is not identity across days.
+- 8 dogs, one laboratory, one day per dog. This is not identity across days. The lead depends on one date.
+- The code reads only the left channel of `M3`; T-40's rule averages the channels. The plan did not say so. The effect is at most 0.003.
+- The background arm is thin: 602 pants share 314 background windows.
 - Both tracks ran in one recorder at the same time. If `M3` hangs from the ceiling, the change of microphone is smaller than from a room microphone to one on the dog.
 - Body size, age and sex can carry the match.
 - The pant windows can hold the caregiver's sounds and movement noise.
+
+### Independent check (2026-12-24)
+
+A separate Claude agent (Opus 5.6) rebuilt the test from the plan before it opened the harness, the score or the PR. It works for the same owner, so this is a second build, not outside review. It knew T-40's published numbers.
+
+| | Harness | Blind |
+| --- | ---: | ---: |
+| Pants, across microphones | 0.639 (0.565 to 0.702) | 0.638 (0.565 to 0.702) |
+| Background, across | 0.437 (0.356 to 0.556) | 0.439 (0.358 to 0.554) |
+| Difference | +0.202 (+0.074 to +0.314) | +0.200 (+0.074 to +0.312) |
+| Loss from changing the microphone | 0.077 (0.028 to 0.146) | 0.078 (0.029 to 0.147) |
+
+Same dogs, sessions, pairs and events. The small gap is the channel choice named under Limits; with the same choice its code agrees to five decimals. It also placed the second track in time by its own method and found the pants about 3 ms later there, with no sign of
+one microphone leaking into the other.
+
+Its further checks are exploratory:
+
+- **One date carries the lead.** Without the date that holds three dogs (5 dogs, 10 pairs left), the difference is +0.049 (−0.034 to 0.148) and the pants 0.585 (0.490 to 0.663). This is the lowest of all 56 ways to leave out three dogs. No single dog matters (0.167 to 0.235).
+- **More background shrinks the lead.** With all clean background windows, background is 0.505 and the difference +0.133 (0.026 to 0.255). Without the three-dog date as well, it is +0.012 (−0.027 to 0.067).
+- **Other sounds match too.** Annotated human sounds away from the dog's calls: 0.654 against 0.639 for pants in 4 dogs, and 0.600 against 0.633 in 6 dogs. The intervals are wide.
+- **Not the reason:** loudness alone (0.510), human sounds overlapping pants (difference 0.208 without them), a leak between profile and test (none found).
+
+**What stands:** by the frozen rule the test is supported, and that verdict is kept. Read as evidence, it is weak: it depends on one date and is not specific to pants.
 
 **One next test.** The same comparison with each dog recorded on two days and at least four dogs per day, to separate the dog from the day. No open data set with that design is known here.
 
