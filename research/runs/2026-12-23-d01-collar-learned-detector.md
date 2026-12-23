@@ -1,8 +1,8 @@
 # Run: does a learned pant detector work better on the dog's collar microphone than on the room microphone?
 
-**Not answered: the "collar" file is not a collar recording.** After the score was read, we learned that S02's `M1` files,
-released as the collar microphone, are a mix of the *room* microphones ([#111](https://github.com/lazarevtill/pets2human/pull/111),
-its independent check still open). This run therefore says nothing about a microphone on the dog. The plan below is kept
+**Not answered: the "collar" file is, on present evidence, not a collar recording.** After the score was read,
+[#111](https://github.com/lazarevtill/pets2human/pull/111) reported that S02's `M1` files, released as the collar
+microphone, are a mix of the *room* microphones. That finding is provisional until its independent check is finished. This run therefore says nothing about a microphone on the dog. The plan below is kept
 as it was frozen; see [Note 1](#note-1--2026-12-23-written-after-the-score-was-read).
 
 **What the frozen table reads: inconclusive.** The linear detector's AUC was 0.618 on the mix (file `M1`) and 0.591 on the
@@ -203,7 +203,7 @@ in a private folder outside Git so that a crash does not cost the whole run. It 
 
 ## Note 1 · 2026-12-23, written after the score was read
 
-**File `M1` is not a recording from the dog's collar.** The release names it as the collar microphone, and this plan, #41
+**File `M1` appears not to be a recording from the dog's collar** (provisional, see below). The release names it as the collar microphone, and this plan, #41
 and #81 took it as such. [PR #111](https://github.com/lazarevtill/pets2human/pull/111) compared the raw files. It found
 that `M1` equals 1.00 times the raw shotgun file plus 1.41 times the raw cardioid file, and that about −93 dB full scale
 is left over, which is 16-bit rounding noise. For the two dogs without a shotgun file, `M1` equals the cardioid file.
@@ -328,9 +328,30 @@ More dogs with `M1` would not help.
   It did not crash or resume. No convergence warning in 77 linear fits.
 - The 17 `M1` files were fetched by the track owner's agent with #81's `fetch`, which checks CRC-32. I checked their
   number and total size (2,184,652,772 bytes, as in #81). MD5s of files 03, 04, 05 and 07 were checked by the script.
-- A blind checker has rebuilt the primary from the plan. I have not seen its numbers; the track owner compares the two.
-  I did see, in #111's plan and after my score, one remark: its result changes when two of the affected dogs are left out.
+- The analyst had not seen the blind checker's numbers when writing this record. The analyst did see, in #111's plan and
+  after the score, one remark: that result changes when two of the affected dogs are left out.
 - No person has checked the result.
+
+### Independent check
+
+A third agent had the plan only. It wrote its own code, with its own solver for the logistic regression, and stored that
+code's hash before it scored. The track owner compared the two results after both were final.
+
+| Quantity | This run | Blind rebuild |
+| --- | ---: | ---: |
+| Mix minus room, as planned (D) | +0.0272 (−0.00003 to +0.0514) | +0.0273 (+0.0003 to +0.0516) |
+| Mix minus room, sessions centred (Dc) | +0.0076 (−0.0176 to +0.0313) | +0.0078 (−0.0172 to +0.0313) |
+| Voiced control, room and mix | 0.924 and 0.914 | 0.923 and 0.914 |
+| First annotation pass | 0.784 (0.745 to 0.822) | 0.784 (0.745 to 0.822) |
+| Reading of the frozen table | inconclusive | inconclusive |
+
+- **The sign of D's lower end is not stable.** It is just below 0 here and just above 0 in the rebuild. The reading does
+  not turn on it: the mean is below 0.05 in both, so "supported" fails either way.
+- A second rebuild with the library solver named in the plan gives +0.0273 (+0.0001 to +0.0516).
+- The checker found, before scoring, that two dogs' `M1` files repeat the session recording. Refitted without those two
+  dogs, D is +0.012 (−0.028 to +0.043) and Dc −0.006 (−0.040 to +0.017), 15 dogs, 10 dates.
+- The check covers the table above. Boosting, both files together, the shifted-label and wrong-dog controls and the other
+  secondary numbers were not rebuilt.
 
 ### Reproduce
 
@@ -367,11 +388,12 @@ SHA-256 of the scored [output](2026-12-23-d01-collar-learned-detector.json):
   `e7077cae0f7af727a4bda3a39d851704abe7eb5d1fcb80402caeb42a7a01d75e`
 - Track owner / data steward / analyst / checker: @lazarevtill, accountable owner; one Claude Code agent (Opus 5.6)
   wrote the plan; a second was data steward and analyst; a third, the blind checker, rebuilt the primary from the plan. The
-  track owner compares the two results
+  track owner compared the two results
 - Output from each role and unresolved responsibility: the analyst returned the script, tests, amendment 1, one scoring
-  pass and this record. Open: the comparison with the blind check; #111's check of file `M1`; deletion of the `M1` copies
-  (still needed by #111) and of the saved fold probabilities
+  pass and this record. Open: #111's check of file `M1`; deletion of the `M1` copies
+  (still needed by #111 and #113) and of the saved fold probabilities
 - Independent replay or self-check; separate fresh-data replication if any: the summary was recomputed from
-  the saved probabilities with identical figures (self-check, no refit); the blind rebuild is being compared; no new dogs
+  the saved probabilities with identical figures (self-check, no refit); [the blind rebuild](#independent-check) agrees
+  within 0.001 on every quantity it covers; no new dogs
 - Links: [contribution log](../../LOG.md#contributions), [source use](../../SOURCES.md#use-log), proposed discovery
   impact [no change](../../DISCOVERY_REVIEWS.md)
