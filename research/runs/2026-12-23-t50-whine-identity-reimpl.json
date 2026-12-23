@@ -1,0 +1,224 @@
+{
+ "input": {
+  "sha256": "2efd361b49f942568cc4bc3acd7904f3865ebc45cd17a03b098e8e52fe011d5f",
+  "rows": 140,
+  "eligible_rows": 139,
+  "puppies": 35,
+  "litters": 7,
+  "litter_sizes": [
+   7,
+   7,
+   7,
+   6,
+   6,
+   1,
+   1
+  ],
+  "eligible_rows_per_day": [
+   34,
+   35,
+   35,
+   35
+  ],
+  "eligible_cells_day_by_condition": [
+   [
+    4,
+    11,
+    11,
+    8
+   ],
+   [
+    8,
+    9,
+    10,
+    8
+   ],
+   [
+    10,
+    5,
+    9,
+    11
+   ],
+   [
+    12,
+    10,
+    5,
+    8
+   ]
+  ],
+  "condition_order": [
+   "BOTH",
+   "CONTROL",
+   "HARNESS",
+   "PHEROMONE"
+  ],
+  "puppies_by_eligible_days": [
+   0,
+   0,
+   0,
+   1,
+   34
+  ]
+ },
+ "seeds": {
+  "null": 20261222,
+  "bootstrap": 20261223,
+  "litter_null": 20261224,
+  "draws": 1000,
+  "boots": 2000
+ },
+ "primary": {
+  "acc": 0.9676044330775788,
+  "ties": 0,
+  "comparisons": 2346,
+  "ci95": [
+   0.9416405661797923,
+   0.9864631774084152
+  ],
+  "p": 0.000999000999000999,
+  "per_fold": [
+   0.9376114081996435,
+   0.9798319327731092,
+   0.9815126050420168,
+   0.9697478991596639
+  ],
+  "per_fold_comparisons": [
+   561,
+   595,
+   595,
+   595
+  ],
+  "null_mean": 0.49926086956521737,
+  "null_max": 0.6372549019607843,
+  "verdict": "supported within scope"
+ },
+ "S1_top1": {
+  "credit": 64.0,
+  "rows": 139.0,
+  "rate": 0.460431654676259,
+  "chance": 0.02877697841726611,
+  "p": 0.000999000999000999
+ },
+ "S2_within_litter": {
+  "acc": 0.9373297002724795,
+  "comparisons": 367,
+  "ci95": [
+   0.8666145833333334,
+   0.9845368779432354
+  ],
+  "p": 0.000999000999000999,
+  "verdict_rule": "supported within scope",
+  "per_litter": {
+   "L1": {
+    "size": 7,
+    "acc": 0.9642857142857143
+   },
+   "L2": {
+    "size": 7,
+    "acc": 0.9761904761904762
+   },
+   "L3": {
+    "size": 7,
+    "acc": 0.8452380952380952
+   },
+   "L4": {
+    "size": 6,
+    "acc": 0.9666666666666667
+   },
+   "L5": {
+    "size": 6,
+    "acc": 0.9454545454545454
+   }
+  }
+ },
+ "S3_between_litter": {
+  "acc": 0.9732187973724103,
+  "comparisons": 1979,
+  "ci95": [
+   0.9482905065859293,
+   0.9902276984507906
+  ],
+  "p": 0.000999000999000999,
+  "verdict_rule": "supported within scope"
+ },
+ "C1_behaviour": {
+  "acc": 0.7736572890025576,
+  "ties": 0,
+  "comparisons": 2346,
+  "ci95": [
+   0.6959782630461773,
+   0.8442181607194661
+  ],
+  "p": 0.000999000999000999,
+  "verdict_rule": "supported within scope",
+  "acoustic_minus_behaviour": 0.19394714407502123,
+  "difference_ci95": [
+   0.12333371415089307,
+   0.2689378133652622
+  ]
+ },
+ "C2_after_behaviour": {
+  "acc": 0.9347826086956522,
+  "ties": 0,
+  "comparisons": 2346,
+  "ci95": [
+   0.8958449427984477,
+   0.9650045972442107
+  ],
+  "p": 0.000999000999000999,
+  "verdict_rule": "supported within scope"
+ },
+ "R1_with_intensity": {
+  "acc": 0.9727195225916454,
+  "ties": 0,
+  "comparisons": 2346,
+  "ci95": [
+   0.946676728219697,
+   0.9891869096605256
+  ],
+  "p": 0.000999000999000999,
+  "verdict_rule": "supported within scope"
+ },
+ "R2_additive_removal": {
+  "acc": 0.9842284739982949,
+  "ties": 0,
+  "comparisons": 2346,
+  "ci95": [
+   0.969266312464361,
+   0.9952095786329255
+  ],
+  "p": 0.000999000999000999,
+  "verdict_rule": "supported within scope"
+ },
+ "wording": {
+  "individual_not_only_litter": true,
+  "arousal_linked_not_excluded": false
+ },
+ "edge_readings": {
+  "V1_pooled_sd": 0.8734015345268542,
+  "V2_ddof1": 0.9676044330775788,
+  "V3_no_clip": 0.9650468883205456,
+  "V4_clip_then_rescale": 0.9637681159420289,
+  "V5_tolerance_ties": {
+   "acc": 0.9676044330775788,
+   "ties": 0
+  },
+  "V6_three_row_centroids_only": {
+   "acc": 0.966131907308378,
+   "comparisons": 2244
+  },
+  "V7_mean_of_fold_accuracies": 0.9671759612936084,
+  "V8_pair_weighted_bootstrap_ci95": [
+   0.9422743055555556,
+   0.9865916955017301
+  ],
+  "V9_top1_all_candidates": {
+   "credit": 64.0,
+   "rows": 139.0,
+   "rate": 0.460431654676259,
+   "chance": 0.028571428571428498
+  },
+  "V10_cell_means_all_rows": 0.96845694799659,
+  "V10_behaviour_arm_exploratory": 0.7817561807331628
+ }
+}

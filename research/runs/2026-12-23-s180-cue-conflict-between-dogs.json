@@ -1,0 +1,361 @@
+{
+ "plan": "research/runs/2026-12-23-s180-cue-conflict-between-dogs.md",
+ "counts": {
+  "answers": 3400,
+  "pairs": 507,
+  "dogs": 56,
+  "listeners": 269,
+  "conflict_answers": 1332,
+  "conflict_pairs": 343,
+  "conflict_dogs": 56,
+  "conflict_listeners": 253,
+  "both_with_weight": 1593,
+  "both_against_weight": 422,
+  "A_heavier_lower_dF": 715,
+  "B_heavier_lower_pitch": 581,
+  "tie_conflict": 36,
+  "tie_agree": 53
+ },
+ "audit": {
+  "acoust_dF": 0,
+  "acoust_pitchm": 0,
+  "acoust_cl": 0,
+  "size_vs_acoust_w": 0,
+  "same_dog_rows": 0,
+  "tie_or_missing_cue": 0,
+  "name_not_one_acoust_dog": 0,
+  "blt_vs_weight": 0,
+  "chosen_side_invalid": 0,
+  "f_pref_empty": 0,
+  "f_pref_disagree": 0,
+  "p_pref_empty": 0,
+  "p_pref_disagree": 0,
+  "correct_empty": 0,
+  "correct_disagree": 0
+ },
+ "positive_controls": {
+  "a_heavier_dog": {
+   "answers": 3311,
+   "pairs": 495,
+   "dogs": 56,
+   "listeners": 269,
+   "value": 0.5993,
+   "ci": [
+    0.5338,
+    0.6658
+   ],
+   "passes": true
+  },
+  "b_lower_dF": {
+   "answers": 3400,
+   "pairs": 507,
+   "dogs": 56,
+   "listeners": 269,
+   "value": 0.5684,
+   "ci": [
+    0.5017,
+    0.6348
+   ],
+   "passes": true
+  }
+ },
+ "pooled_answer_shares": {
+  "heavier_blt": 0.5974,
+  "lower_dF": 0.5744
+ },
+ "primary_lower_dF_in_conflict": {
+  "answers": 1332,
+  "pairs": 343,
+  "dogs": 56,
+  "listeners": 253,
+  "value": 0.414,
+  "ci": [
+   0.3224,
+   0.5033
+  ],
+  "p": 0.06019,
+  "ci_dogs_only": [
+   0.3368,
+   0.493
+  ],
+  "ci_listeners_only": [
+   0.383,
+   0.4404
+  ],
+  "verdict": "inconclusive"
+ },
+ "per_pair": {
+  "answers_min_max": [
+   1,
+   21
+  ],
+  "sd": 0.3572,
+  "sd_expected_from_answer_noise": 0.3204,
+  "above_half": 115,
+  "below_half": 183,
+  "at_half": 45
+ },
+ "checks": {
+  "answer_level": {
+   "conflict_chose_lower_dF": 549,
+   "conflict_answers": 1332,
+   "share": 0.4122,
+   "ci_exact": [
+    0.3856,
+    0.4391
+   ],
+   "binomial_p": 1.55e-10,
+   "all_b": {
+    "lower_pitch": 0.6432,
+    "lower_dF": 0.5744,
+    "longer": 0.5424,
+    "heavier_unequal_weight": 0.5998
+   },
+   "conflict_by_weight_cell": {
+    "A_heavier_lower_dF": 0.4378,
+    "B_heavier_lower_pitch": 0.3873,
+    "tied_weight": 0.3056
+   }
+  },
+  "leave_one_dog_out": [
+   0.4017,
+   0.4254
+  ],
+  "playback_balanced": {
+   "value": 0.4188,
+   "ci": [
+    0.3294,
+    0.5038
+   ],
+   "parts": [
+    {
+     "answers": 725,
+     "pairs": 285,
+     "dogs": 54,
+     "listeners": 234,
+     "value": 0.3888,
+     "ci": [
+      0.2788,
+      0.4963
+     ]
+    },
+    {
+     "answers": 607,
+     "pairs": 269,
+     "dogs": 56,
+     "listeners": 230,
+     "value": 0.4488,
+     "ci": [
+      0.3326,
+      0.5653
+     ]
+    }
+   ]
+  },
+  "weight_balanced": {
+   "value": 0.4146,
+   "ci": [
+    0.3238,
+    0.5028
+   ],
+   "parts": [
+    {
+     "answers": 715,
+     "pairs": 193,
+     "dogs": 53,
+     "listeners": 237,
+     "value": 0.439,
+     "ci": [
+      0.3186,
+      0.5528
+     ]
+    },
+    {
+     "answers": 581,
+     "pairs": 167,
+     "dogs": 56,
+     "listeners": 224,
+     "value": 0.3902,
+     "ci": [
+      0.2679,
+      0.5171
+     ]
+    }
+   ]
+  }
+ },
+ "secondaries": {
+  "s1_heavier_when_its_pitch_higher": {
+   "answers": 1137,
+   "pairs": 280,
+   "dogs": 55,
+   "listeners": 247,
+   "value": 0.4571,
+   "ci": [
+    0.3575,
+    0.5447
+   ],
+   "p": 0.28857,
+   "p_holm": 0.86571
+  },
+  "s2_heavier_when_its_dF_higher": {
+   "answers": 1003,
+   "pairs": 231,
+   "dogs": 56,
+   "listeners": 244,
+   "value": 0.5571,
+   "ci": [
+    0.4459,
+    0.6646
+   ],
+   "p": 0.30757,
+   "p_holm": 0.86571
+  },
+  "s3_lower_dF_longer_minus_shorter": {
+   "value": 0.1157,
+   "ci": [
+    -0.0376,
+    0.2855
+   ],
+   "parts": [
+    {
+     "answers": 455,
+     "pairs": 175,
+     "dogs": 54,
+     "listeners": 200,
+     "value": 0.4943,
+     "ci": [
+      0.3651,
+      0.6293
+     ]
+    },
+    {
+     "answers": 877,
+     "pairs": 271,
+     "dogs": 56,
+     "listeners": 243,
+     "value": 0.3786,
+     "ci": [
+      0.2683,
+      0.4835
+     ]
+    }
+   ],
+   "p": 0.12879,
+   "p_holm": 0.51516
+  },
+  "s4_dose_spearman": {
+   "pairs": 343,
+   "rho": 0.2416,
+   "ci": [
+    0.0037,
+    0.4313
+   ],
+   "p": 0.0482,
+   "draws_without_value": 0,
+   "p_holm": 0.241
+  },
+  "s5_cue_balanced_lower_dF": {
+   "value": 0.5048,
+   "ci": [
+    0.4444,
+    0.573
+   ],
+   "parts": [
+    {
+     "answers": 1593,
+     "pairs": 346,
+     "dogs": 56,
+     "listeners": 265,
+     "value": 0.663,
+     "ci": [
+      0.5864,
+      0.7524
+     ]
+    },
+    {
+     "answers": 422,
+     "pairs": 141,
+     "dogs": 54,
+     "listeners": 201,
+     "value": 0.5272,
+     "ci": [
+      0.3853,
+      0.685
+     ]
+    },
+    {
+     "answers": 715,
+     "pairs": 193,
+     "dogs": 53,
+     "listeners": 237,
+     "value": 0.439,
+     "ci": [
+      0.3186,
+      0.5528
+     ]
+    },
+    {
+     "answers": 581,
+     "pairs": 167,
+     "dogs": 56,
+     "listeners": 224,
+     "value": 0.3902,
+     "ci": [
+      0.2679,
+      0.5171
+     ]
+    }
+   ],
+   "p": 0.77052,
+   "p_holm": 0.86571
+  }
+ },
+ "published": {
+  "heavier_dog": {
+   "odds_ratio": 1.496,
+   "ci": [
+    1.397,
+    1.602
+   ],
+   "answers": 3724,
+   "table": "S1"
+  },
+  "lower_pitch": {
+   "odds_ratio": 1.943,
+   "ci": [
+    1.797,
+    2.101
+   ],
+   "answers": 3672,
+   "table": "S3"
+  },
+  "lower_dF": {
+   "odds_ratio": 1.336,
+   "ci": [
+    1.252,
+    1.426
+   ],
+   "answers": 3724,
+   "table": "S4"
+  },
+  "longer": {
+   "odds_ratio": 1.339,
+   "ci": [
+    1.251,
+    1.433
+   ],
+   "answers": 3724,
+   "table": "S5"
+  }
+ },
+ "settings": {
+  "seed": 20261224,
+  "draws": 10000
+ },
+ "environment": {
+  "python": "3.13.13",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1"
+ }
+}

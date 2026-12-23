@@ -1,0 +1,182 @@
+{
+ "dogs": 126,
+ "clips": 2520,
+ "breed_order": [
+  "chihuahua",
+  "german shepherd",
+  "husky",
+  "pitbull",
+  "shiba inu"
+ ],
+ "verdict": "contradicted",
+ "cells": 25,
+ "dog_resamples": 10000,
+ "rounds_match_59_counts": true,
+ "primary_distance_auroc": {
+  "auroc": 0.5351,
+  "ci95": [
+   0.5248,
+   0.5469
+  ]
+ },
+ "pseudo_novel_control": {
+  "auroc": 0.5199,
+  "ci95": [
+   0.4577,
+   0.581
+  ],
+  "contains_0_5": true
+ },
+ "reference_59_confidence_auroc_unpaired": {
+  "auroc": 0.5608,
+  "ci95": [
+   0.5193,
+   0.6018
+  ],
+  "paired": false
+ },
+ "per_round": {
+  "chihuahua": {
+   "novel_dogs": 20,
+   "known_dogs": 106,
+   "mean_distance_novel": 5.5739,
+   "mean_distance_known": 5.7758,
+   "auroc": 0.5033,
+   "ci95": [
+    0.3962,
+    0.6099
+   ]
+  },
+  "german shepherd": {
+   "novel_dogs": 26,
+   "known_dogs": 100,
+   "mean_distance_novel": 5.4463,
+   "mean_distance_known": 5.7091,
+   "auroc": 0.4858,
+   "ci95": [
+    0.3842,
+    0.5869
+   ]
+  },
+  "husky": {
+   "novel_dogs": 24,
+   "known_dogs": 102,
+   "mean_distance_novel": 6.7316,
+   "mean_distance_known": 5.8545,
+   "auroc": 0.6826,
+   "ci95": [
+    0.5486,
+    0.8056
+   ]
+  },
+  "pitbull": {
+   "novel_dogs": 25,
+   "known_dogs": 101,
+   "mean_distance_novel": 5.2272,
+   "mean_distance_known": 5.7193,
+   "auroc": 0.3323,
+   "ci95": [
+    0.2063,
+    0.4685
+   ]
+  },
+  "shiba inu": {
+   "novel_dogs": 31,
+   "known_dogs": 95,
+   "mean_distance_novel": 6.335,
+   "mean_distance_known": 5.7389,
+   "auroc": 0.6526,
+   "ci95": [
+    0.5382,
+    0.761
+   ]
+  }
+ },
+ "nearest_reference_dog": {
+  "auroc": {
+   "auroc": 0.5373,
+   "ci95": [
+    0.5262,
+    0.5508
+   ]
+  },
+  "pseudo_novel_control": {
+   "auroc": 0.5235,
+   "ci95": [
+    0.4623,
+    0.5849
+   ],
+   "contains_0_5": true
+  },
+  "per_round": {
+   "chihuahua": {
+    "auroc": 0.4575,
+    "ci95": [
+     0.3443,
+     0.5722
+    ]
+   },
+   "german shepherd": {
+    "auroc": 0.5108,
+    "ci95": [
+     0.4104,
+     0.61
+    ]
+   },
+   "husky": {
+    "auroc": 0.6826,
+    "ci95": [
+     0.5511,
+     0.8035
+    ]
+   },
+   "pitbull": {
+    "auroc": 0.3572,
+    "ci95": [
+     0.2325,
+     0.4919
+    ]
+   },
+   "shiba inu": {
+    "auroc": 0.6516,
+    "ci95": [
+     0.5375,
+     0.7599
+    ]
+   }
+  }
+ },
+ "breed_shift_left_out_minus_known": {
+  "mean": 0.1264,
+  "ci95": [
+   0.0937,
+   0.1602
+  ],
+  "per_breed": {
+   "chihuahua": 0.0586,
+   "german shepherd": -0.054,
+   "husky": 0.5937,
+   "pitbull": -0.1574,
+   "shiba inu": 0.1883
+  }
+ },
+ "single_clips": {
+  "auroc": {
+   "auroc": 0.5162,
+   "ci95": [
+    0.5128,
+    0.5199
+   ]
+  },
+  "pseudo_novel_control": {
+   "auroc": 0.5169,
+   "ci95": [
+    0.4858,
+    0.5497
+   ],
+   "contains_0_5": true
+  }
+ },
+ "self_check_pooled_auroc_matches_mann_whitney": true,
+ "seconds": 2
+}
