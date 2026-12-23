@@ -33,7 +33,7 @@ class CollarFresh(unittest.TestCase):
 
     def test_linear_placement_needs_a_clear_peak_and_coverage(self):
         rng = np.random.default_rng(2)
-        loud = np.repeat(rng.exponential(size=1500) ** 3, 960)
+        loud = np.repeat(rng.exponential(size=1500), 960)
         collar = loud * rng.normal(size=len(loud))
         self.assertTrue(cf.placed_linear(collar, collar[300 * 960:900 * 960]))
         self.assertFalse(cf.placed_linear(collar[:800 * 960], collar[300 * 960:900 * 960]))
