@@ -306,24 +306,27 @@ def power(clips, sims=400, draws=1000, levels=(0.05, 0.10, 0.15, 0.20), planted=
         groups.append((has, voiced, W))
 
     def simulate(group, level, tilt):
+        """Lean per simulation (sims) and per bootstrap draw and simulation (draws x sims)."""
         has, voiced, W = group
-        rate = level * np.array([1 + tilt, 1 - tilt]) / (has & voiced[:, None]).sum(0) * has.sum(0)
-        hit = has & voiced[:, None] & (rng.random(has.shape) < rate)
-        M = np.column_stack([hit[:, 0], has[:, 0], hit[:, 1], has[:, 1]]).astype(float)
-        return lean(M.sum(0)), lean(W @ M)
+        rates = level * np.array([1 + tilt, 1 - tilt]) / (has & voiced[:, None]).sum(0) * has.sum(0)
+        one, all_draws = [], []
+        for ok, rate in zip(has.T, rates):
+            hit = ((rng.random((len(ok), sims)) < rate) & (ok & voiced)[:, None]).astype(float)
+            one += [hit.sum(0), np.full(sims, ok.sum())]
+            all_draws += [W @ hit, np.repeat((W @ ok)[:, None], sims, 1)]
+        return lean(np.stack(one, -1)), lean(np.stack(all_draws, -1))
 
     out = {"simulations_per_cell": sims, "draws": draws, "eligible_clips": {
         n: {"after": int(h[:, 0].sum()), "before": int(h[:, 1].sum()), "with_speech": int(v.sum())}
         for n, (h, v, _) in zip(("dog", "bird"), groups)}, "by_level": {}}
     for level in levels:
-        cells = []
+        cells, (w, y) = [], simulate(groups[1], level, 0.0)
         for d in planted:
-            seen = {"D_interval_above_0": 0, "supported": 0, "contradicted": 0, "inconclusive": 0}
-            for _ in range(sims):
-                (v, x), (w, y) = simulate(groups[0], level, d), simulate(groups[1], level, 0.0)
-                ci = np.percentile(x - y, [2.5, 97.5])
-                seen["D_interval_above_0"] += int(ci[0] > 0)
-                seen[verdict(np.percentile(x, [2.5, 97.5]), v - w, ci)] += 1
+            v, x = simulate(groups[0], level, d)
+            dog, diff = (np.percentile(z, [2.5, 97.5], axis=0).T for z in (x, x - y))
+            calls = [verdict(*row) for row in zip(dog, v - w, diff)]
+            seen = {"D_interval_above_0": int((diff[:, 0] > 0).sum()),
+                    **{k: calls.count(k) for k in ("supported", "contradicted", "inconclusive")}}
             cells.append({"planted_D": round(float(d), 2), **{k: round(n / sims, 3) for k, n in seen.items()}})
         hit = [c["supported"] for c in cells]
         first = next((i for i, h in enumerate(hit) if h >= 0.8), None)
