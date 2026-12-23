@@ -1,0 +1,36 @@
+{
+ "eligible": {
+  "own_recording": 8,
+  "room_mix": 7,
+  "not_aligned": 2,
+  "own_recording_share_range": [
+   0.01581,
+   0.027237
+  ],
+  "room_mix_share_range": [
+   0.922794,
+   0.987722
+  ]
+ },
+ "worn_scored_once": {
+  "dogs": 3,
+  "dates": 3,
+  "dogs_not_placed": 1,
+  "dogs_with_too_few_sounds": 4,
+  "verdict": "not shown to be worn by the dog",
+  "voiced_sounds": 126,
+  "human_sounds": 104,
+  "voiced_gain_db": 1.531985,
+  "human_gain_db": 5.538515,
+  "w_db": -4.006531,
+  "ci95": [
+   -9.874644,
+   -0.08787
+  ],
+  "one_date_out": [
+   -5.965861,
+   -1.072474
+  ],
+  "dogs_above_zero": 0
+ }
+}

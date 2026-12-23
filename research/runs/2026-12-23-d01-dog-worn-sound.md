@@ -101,6 +101,14 @@ Written with the harness, before any label was joined to this sound. It changes 
 - **Step 1** uses sounds that lie wholly in the stretch both recordings cover. A dog's value is the mean over its sounds, with its sessions pooled.
 - **Wrong-dog control:** each session is also aligned to the video sound of the next dog of the cohort that was recorded on another date.
 
+## Results · 2026-12-23
+
+**Cohort.** The sound-only rule gave the plan's split: 8 dogs with their own recording (2% to 3% of pieces at one shift), 7 with the room mix (92% to 99%), 2 not aligned.
+
+**Step 1, scored once at `c38522b`: not shown to be worn by the dog.** Only 3 dogs on 3 dates could be used, and 6 and 4 were needed. One dog left because a session could not be
+placed, four had fewer than 5 of one kind of sound. In these 3 dogs, W = −4.0 dB (−9.9 to −0.1): human sounds gained more in the video than the dog's voiced sounds did. The
+plan asked for +3 dB. **Step 2 is not computed.**
+
 ## Handoffs and track record
 
 - Track D01. Parents: [#41](https://github.com/lazarevtill/pets2human/pull/41), [#81](https://github.com/lazarevtill/pets2human/pull/81), [#111](https://github.com/lazarevtill/pets2human/pull/111)
