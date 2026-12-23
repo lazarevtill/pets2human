@@ -10,7 +10,7 @@
 - Repository commit, runtime version, date, command: branched from `9c9343b`; Python 3.13, numpy
   (shared venv; versions recorded with the results); 2026-12-23. Command fixed with the code commit
   (see [Reproduce](#reproduce))
-- Track: **NEW**. The ID becomes T-&lt;PR number&gt; once GitHub assigns it. Parent claim: Wang, Li,
+- Track: **T-86** (new track; [PR #86](https://github.com/lazarevtill/pets2human/pull/86)). Parent claim: Wang, Li,
   Zhang, Wu and Zhu (2024), [Phonetic and Lexical Discovery of Canine Vocalization](https://aclanthology.org/2024.findings-emnlp.816),
   Findings of EMNLP 2024. Related grouping work: T-6 ([PR #6](https://github.com/lazarevtill/pets2human/pull/6)),
   T-65 ([PR #65](https://github.com/lazarevtill/pets2human/pull/65), [PR #83](https://github.com/lazarevtill/pets2human/pull/83))
@@ -211,7 +211,19 @@ scoring, the fix and both runs are reported, and the first verdict stays visible
 
 ## Reproduce
 
-Fixed in the code commit.
+Fixed in the code commit, before any scoring. From the repository root, with DIR holding the
+four pinned files (fetch them from the Hugging Face revision above; the script checks the three
+data digests and stops on a mismatch):
+
+```sh
+OMP_NUM_THREADS=2 MKL_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 \
+  python -I experiments/lexical_channel_cs.py DIR research/runs/2026-12-23-dog-lexical-channel-null.json
+python -m unittest tests.test_lexical_channel_cs
+```
+
+Implementation notes fixed with the code (no data seen): every bootstrap, primary and controls,
+starts from the same bootstrap generator state; `class_id` and `class_label` must agree across the
+file; class IDs 0 to 15 are all candidates in selection.
 
 ## Handoffs and track record
 
