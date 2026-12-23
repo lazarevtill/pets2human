@@ -1,8 +1,8 @@
 # Run: B01 · in web videos, do people start talking after a dog calls?
 
 - Status: **contradicted within scope** under the frozen rule: no net lean of 0.10 or more toward speech after dog calls,
-  relative to birdsong. A smaller lean, or replies balanced by dogs calling after speech, is not excluded: `D` = −0.032 (95% interval −0.084 to +0.019). Scored once. A blind
-  second scorer got the same numbers
+  relative to birdsong. A smaller lean, or replies balanced by dogs calling after speech, is not excluded.
+  `D` = −0.032 (95% interval −0.084 to +0.019). Scored once. A blind second scorer got the same numbers
 - Species and scope: dogs as callers, people as recipients; 10 s excerpts of public web videos
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.6) wrote this plan
   as track owner's agent. A second Claude agent is data steward and analyst, a third the checker
