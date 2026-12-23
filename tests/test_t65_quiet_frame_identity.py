@@ -99,6 +99,10 @@ class PlantedTest(unittest.TestCase):
         self.assertLess(acc["quiet", "F"], 0.8)
         self.assertEqual(set(out["loud"]), {"acc_N", "acc_F", "far_over_near"})
 
+    def test_describe_counts_dogs_not_breeds(self):
+        part = q.describe(synthetic(4, channel=False), {}, 0)
+        self.assertEqual((part["dogs"], part["clips"], part["dogs_by_breed"]), (4, 48, {"husky": 4}))
+
     def test_a_planted_channel_cue_is_found_in_the_quiet_arm(self):
         # The floor also colours the mel bands of the loud frames away from the tone, so both arms find it.
         out, acc, boot, _ = q.compare(synthetic(4, channel=True), ("quiet", "loud"), null=("quiet",))

@@ -239,6 +239,15 @@ Fixed in the harness commit, before any cepstrum, distance or score was computed
   found by the quiet arm (and also by the loud arm, because the floor colours the loud frames' mel bands
   away from the tone); admission drop reasons and the per-band minimum.
 
+## Bug fix after the first run, before any score
+
+The first run at `cc17f52` stopped before any cepstrum or score was computed. `describe` counted
+distinct breeds (5) as dogs, so the stop rule of 10 dogs fired on both gates. It printed admission
+counts only: 22 eligible dogs and 1,041 clips at 30 dB, 20 dogs and 548 clips at 40 dB, as in the
+pre-freeze count, and the breeds of the eligible dogs (30 dB: 9 shiba inu, 6 husky, 3 pitbull,
+2 chihuahua, 2 German shepherd). The fix counts dog IDs, and a test now checks it. Nothing else
+changed. The scoring run follows this commit.
+
 ## Handoffs and track record
 
 - Track ID, parent and plan commit: T-65, parent T-6; next test named by PR #83; plan commit is this

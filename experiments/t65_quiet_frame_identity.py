@@ -203,10 +203,10 @@ def describe(clips, drops, dropped):
     q = [int(c["quiet"].sum()) for c in clips]
     lo = [int(c["loud"].sum()) for c in clips]
     below = [float(c["level"].max() - np.median(c["level"][c["quiet"]])) for c in clips]
-    breeds = Counter({c["dog"]: c["breed"] for c in clips}.values())
+    breed = {c["dog"]: c["breed"] for c in clips}
     span = (lambda v: [int(min(v)), float(np.median(v)), int(max(v))]) if clips else (lambda v: None)
-    return {"dogs": len(breeds), "dogs_dropped": dropped, "clips": len(clips),
-            "drops_over_all_candidates": drops, "dogs_by_breed": dict(sorted(breeds.items())),
+    return {"dogs": len(breed), "dogs_dropped": dropped, "clips": len(clips),
+            "drops_over_all_candidates": drops, "dogs_by_breed": dict(sorted(Counter(breed.values()).items())),
             "clips_per_dog_band_min_median_max": span(per_band),
             "quiet_frames_per_clip_min_median_max": span(q), "loud_frames_per_clip_min_median_max": span(lo),
             "median_quiet_db_below_peak": round(float(np.median(below)), 1) if clips else None}
