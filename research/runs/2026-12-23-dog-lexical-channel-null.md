@@ -84,9 +84,9 @@ MIT, commit `65f3c75745679f68673baf88fe510c0b8fcdea7e`) was read, not run. This 
 its Algorithm 1 (`6_semantics/statistics.py::analysis2`) and copies one list of 29 integers, the
 noise phone labels (`evaluation/phone_durations.py`), with credit.
 
-**Source IDs.** This loop's reservation returned no usable source IDs ("SNaN"). No row is added to
-the source ledger; the use-log row credits the dataset, paper and code in full. The maintainer
-should assign IDs.
+**Source IDs.** This loop's reservation returned no usable source IDs ("SNaN"). The dataset, paper
+and code are now ledger entry [S310](../../SOURCES.md#source-ledger); the use-log row credits them
+in full.
 
 ## Labels and meaning
 
@@ -479,8 +479,8 @@ values exactly. Output: [after-check JSON](2026-12-23-dog-lexical-channel-null-a
 
 4. **Wording (minor).** The groups are YouTube channels and uploader accounts. The 56 accounts
    hold 39% of S sentences and 54% of E sentences. The README row said "held-out YouTube
-   channels"; it now says channels and accounts, as do the titles. Source IDs are still not
-   assigned: none were reserved and none were added. The maintainer should assign them.
+   channels"; it now says channels and accounts, as do the titles. Source IDs were not yet
+   assigned at this revision; S310 was added later (note below).
 
 5. **Pending check.** Lines that said an independent replay would follow now cite the comment
    above. The next test now ranks by frequency, as the paper does, and freezes its decision over
@@ -491,6 +491,9 @@ committed file apart from `seconds`; the exploratory script gave a byte-identica
 self-check printed the same values; the after-check script took about 10 s. The 13 module tests
 pass (2 new, for the split helper and the concentration measure), and so does the full suite
 (501 tests, 1 skipped).
+
+2026-12-23: source ID S310 assigned to the canineLexical data, paper and code; ledger row added and the
+"no source ID" placeholders replaced. No number or verdict changed.
 
 ## Handoffs and track record
 
@@ -504,8 +507,7 @@ pass (2 new, for the split helper and the concentration measure), and so does th
 - Output from each role and unresolved responsibility: steward: pinned files, digests, licence
   basis and the open video-owner gap above. Analyst: harness, tests, scored and exploratory JSON,
   and the checks after the independent check.
-  Unresolved: this loop reserved no usable source IDs, so the maintainer should assign ledger IDs
-  for the dataset, the paper and the authors' code
+  Source ID: S310 covers the dataset, the paper and the authors' code (ledger row added 2026-12-23)
 - Independent replay or self-check: loop-based self-check by the same agent, identical point
   estimates. Independent replay at `6f9e473` ([comment](https://github.com/lazarevtill/pets2human/pull/86#issuecomment-7977805673)): identical JSON apart from
   `seconds`, and every number matched. It found the split dependence, which my own rerun of 20
