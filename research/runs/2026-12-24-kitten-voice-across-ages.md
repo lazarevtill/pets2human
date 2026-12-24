@@ -131,7 +131,7 @@ A second agent rebuilt the test from the amended plan before opening the code or
 
 - Together with [#9](https://github.com/lazarevtill/pets2human/pull/9) (ten adult cats of one home): a likeness between recordings of one cat remains when home and microphone are the same. Across three weeks of growth it is much weaker than inside one recording.
 - **Tests of cat identity should use recordings from different times.** One recording per animal answers another question.
-- **A day in between need not be the reason for the drop** (note of 24 December 2026, after the score). [#50](https://github.com/lazarevtill/pets2human/pull/50) matched 35 Beagle puppies across four consecutive days at 0.94 within litters. Species, measures and set-up differ, so this is no direct comparison. It makes three weeks of growth a likelier reason for the drop here than a single day.
+- **Why the score drops is not known.** Recording day and three weeks of growth cannot be separated here. For context only: [#50](https://github.com/lazarevtill/pets2human/pull/50) matched 35 Beagle puppies across four consecutive days at 0.94 within litters. Species, ages, time between recordings, measures and set-up differ, so it does not favour growth over day. (An earlier version of this note said that it does; withdrawn after the maintainer's comment.)
 - The result is about which kitten calls. It is no classifier and says nothing about what a call means.
 
 **One next test.** Kittens recorded on two days at each age: is the likeness across three weeks smaller than the likeness across two days?
