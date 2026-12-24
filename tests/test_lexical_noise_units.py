@@ -1,6 +1,11 @@
 import unittest
 
-import numpy as np
+try:
+    import numpy as np
+except ModuleNotFoundError as exc:  # the offline CI has no third-party packages
+    if exc.name != "numpy":
+        raise
+    raise unittest.SkipTest("needs numpy") from exc
 
 from experiments import lexical_frequent_words_heldout as h
 from experiments import lexical_noise_units as t
