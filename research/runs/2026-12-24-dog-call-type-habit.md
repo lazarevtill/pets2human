@@ -110,7 +110,7 @@ A second agent rebuilt the test from the amended plan before opening the code or
 ### Rivals left
 
 - **Errors in the labels lower the number.** A dog that never changes would score about 0.44 if 16% of the minutes carried the wrong name. With 5% wrong, the corrected habit would be 0.55. Slips in single intervals do not explain the changes: in minutes with a clear majority the number is 0.62, not near 1.
-- **A fixed kennel, the same neighbours, the same coder or the kind of housing can raise it.** The table has none of these. In another shelter, dogs housed alone whined more than dogs housed in pairs ([Hecker and coauthors 2024](https://doi.org/10.1371/journal.pone.0301137)); if housing differed between the dogs here and stayed the same for each, it would look like a habit (added on 24 December 2026).
+- **A fixed kennel, the same neighbours or the same coder can raise it.** The table has none of these. The kind of housing can explain little here: the article says that dogs were housed alone, except litters of puppies and a few pairs (added on 24 December 2026, because housing matters in the repeat, [#139](https://github.com/lazarevtill/pets2human/pull/139)).
 - "Front all minute" includes 137 minutes in which the dog was also noted at the back.
 
 ### What this can be used for
