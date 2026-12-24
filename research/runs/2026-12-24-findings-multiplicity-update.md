@@ -147,24 +147,29 @@ After it was computed, #130 went on hold, because the permission for its supplem
 
 ### Did the plans promise more than the tests could find?
 
-Checked on 24 December 2026 for the plans of #124 to #140, from the first frozen plan of each and the standard error that its result reached (interval width / 3.92, normal approximation, so rough). Eight plans named a size that they expected to find, before the test was scored:
+In a retrospective check on 24 December 2026, eight scored plans among #124 through #140 gave a size they expected to detect. The two largest shortfalls against explicit forecasts were for #124 and #138. Their published intervals imply standard errors about 1.5 times the planning estimates of 0.037 and 0.062. Variation between animals can be missed when planning from shifts or shuffles alone.
 
-| Plan | Size named | Promise | Chance with the real standard error |
-| --- | --- | --- | ---: |
-| #124 | 0.10 | about 8 in 10 | **about 4 in 10** |
-| #125 | 0.05 of the episode | usually | purrs 10 in 10, meows 8 in 10 |
-| #128 | 0.13 | usually | 8 in 10 |
-| #129 | 0.06 to 0.17, by behaviour | usually | eight behaviours 8 to 9 in 10; **pawing at the door 5 in 10, facing away 7 in 10** |
-| #130 | 0.10 | could be found | 9 in 10 |
-| #133 | 65% of comparisons | usually | about 8 in 10 |
-| #135 | 0.08 | usually | 9 in 10 |
-| #138 | 0.21 | about 9 in 10 | **about 5 in 10** |
-| #138 | 0.105, half of that | about 4 in 10 | **1 to 2 in 10** |
+| Plan | Size above or below the null | Plan's expectation | Estimated SE | Approximate chance of detection |
+| --- | --- | --- | ---: | ---: |
+| #124 | 0.10 | about 8 in 10 | 0.0566 | 42% |
+| #125 | 0.05 of the episode | usually | purrs 0.0125, meows 0.0163 | 96%, 79% |
+| #128 | 0.13 | usually | 0.0446 | 83% |
+| [#129](https://github.com/lazarevtill/pets2human/pull/129) | 0.06 to 0.17 across ten behaviours | usually | 0.0212 to 0.0488 | pawing 43%, facing away 66%, other eight 73% to 92% |
+| #130 (held) | 0.10 to 0.15 | could be found | 0.0311 | 89% to over 99% |
+| #133 | 0.15 (65% against 50%) | usually | 0.0503 | 91% |
+| #135 | 0.08 | usually | 0.0263 | 86% |
+| [#138](https://github.com/lazarevtill/pets2human/pull/138) | 0.21 | about 9 in 10 | 0.0957 | 59% |
+| #138 | 0.105 | about 4 in 10 | 0.0957 | 20% |
 
-- **Two plans promised far too much (#124, #138), and #129 did so for two of its ten behaviours.** Each took the spread from shuffled labels or shifted calls. That leaves out how much animals differ from each other. In #124 and #138 the real standard error was one and a half times as large. The records say so.
-- The other plans that used shuffles came out right, partly by luck. #134 named no size and warned that litters would add to its shuffled spread of 0.013; the real one was 0.051.
-- #126, #127, #131, #132 and #139 named no size. #140 took the spread between dogs from T-131 and expected an interval of 0.27 to each side; it reached 0.21. #137 is not scored.
-- **For new plans:** take the spread between animals from an earlier test of the same kind, not from a shuffle.
+**How to check the estimates.** Divide each individual 95% interval width by 3.92, then divide the assumed size by that SE to get r. For a two-sided 5% normal comparison use Φ(r − z) + Φ(−r − z), where Φ is the standard normal cumulative distribution and z = 1.960. For #125 use the first Holm cutoff (z = 2.241) for both calls. For #133 use the one-sided Φ(r − 1.645). Inputs come from the current-scope table above, including the previously recorded summary for #130. Its permission question remains open.
+
+Two checks use separate run records. For #129 only the range was frozen. Its sensitivity note reconstructs individual sizes after scoring from 3.649 times each shuffled SD rounded to 0.01 and uses z = 2.807 for ten tests. For #138 the interval is −0.2949 to 0.0801 across 17 dogs. The normal calculation here gives 59% and 20% where its own record gives rough estimates of 5 and 1 in 10. This later study is outside both inventories.
+
+These estimates hold the observed width fixed and simplify the original resampling, multiple testing and verdict rules. They cannot establish actual power or a smallest worthwhile difference. Neither inventory nor any verdict changes.
+
+- #126, #127, #131, #132 and #139 gave no detection size. #134 warned that litters would add variation to its shuffled spread of 0.013. Its interval implies an SE of 0.051.
+- #137 gave targets but remains unscored. #140 forecast an interval half-width of 0.27 from between-dog variation in T-131 and observed about 0.21.
+- For new plans, check the spread between independent animals or litters in comparable work and allow for uncertainty in that estimate.
 
 ### What the kept results say together
 
