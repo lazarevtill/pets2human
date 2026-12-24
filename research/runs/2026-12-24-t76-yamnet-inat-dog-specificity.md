@@ -233,7 +233,7 @@ venv/bin/python -m experiments.yamnet_inat_dog_specificity score DOG_DIR CAT_DIR
 - DOG_DIR is the S316 cache (`sounds_manifest.tsv` SHA-256 `44ae2d37…`), CAT_DIR the S88 cache (`01b9f90c…`), YAMNET_DIR the S65 folder (`yamnet.tflite` `4d8b4a53…`). PRIVATE_DIR must be outside Git.
 - The run is deterministic. OUT_JSON should be byte-identical to the committed JSON.
 - I ran both steps as `python -I -c "import sys, runpy; sys.path.insert(0, '<worktree>'); runpy.run_module('experiments.yamnet_inat_dog_specificity', run_name='__main__', alter_sys=True)" <step> ...`, so no file next to the data could be imported.
-- Tests: `python -m unittest tests.test_yamnet_inat_dog_specificity` (6 tests).
+- Tests: `python -m unittest tests.test_yamnet_inat_dog_specificity` (6 tests). The full `python -m unittest discover -s tests` passed at `b8e010e`: 694 tests, 2 skipped (run in two halves by file name, because the shared machine was heavily loaded).
 
 ## Handoffs and track record
 
