@@ -149,7 +149,7 @@ After it was computed, #130 went on hold, because the permission for its supplem
 
 Six working rules for a translator. Each rests on few studies, most on one place, and none says what a call means.
 
-1. **Compare an animal with itself, in recordings close in time.** Dogs differ consistently in whether they bark or whine over days to a few weeks (#131); at 28 days or more apart nothing of it was left (0.01, −0.27 to 0.30; 35 dogs, exploratory). What a call goes with was found inside dogs and inside cats (#125, #128, #129).
+1. **Compare an animal with itself, in recordings close in time.** Dogs differ consistently in whether they bark or whine over days to a few weeks (#131). At gaps of 28 days or more, the exploratory estimate was 0.01 in 35 dogs. The interval from −0.27 to 0.30 leaves persistence uncertain. What a call goes with was found inside dogs and inside cats (#125, #128, #129).
 2. **Keep kinds of call apart.** The same dog wags its tail less in whining than in barking minutes (#129).
 3. **Note the place in the series.** A kitten's later calls in a recording tend to be longer (#134; seen at six weeks, not at three, which is exploratory).
 4. **Do not trust a voice match from one recording.** Three weeks later it is much weaker (#133).
