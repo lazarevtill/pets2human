@@ -145,6 +145,26 @@ The 89 tests above are the **historical inventory**, frozen at `4187f97` and cor
 
 After it was computed, #130 went on hold, because the permission for its supplement is open. **With #130 in the held group, 88 tests remain. The same ten results are kept, #135 is not (0.10), and the same six pass both stricter corrections.** #130 was inconclusive, so it was never among the eleven. [Table of the current scope](2026-12-24-findings-multiplicity-update-new-current-scope.csv).
 
+### Did the plans promise more than the tests could find?
+
+Checked on 24 December 2026 for the plans of #124 to #140, from the first frozen plan of each and the standard error that its result reached (interval width / 3.92, normal approximation, so rough). Eight plans named a size that they expected to find, before the test was scored:
+
+| Plan | Size named | Promise | Chance with the real standard error |
+| --- | --- | --- | ---: |
+| #124 | 0.10 | about 8 in 10 | **about 4 in 10** |
+| #125 | 0.05 of the episode | usually | purrs 10 in 10, meows 8 in 10 |
+| #128 | 0.13 | usually | 8 in 10 |
+| #129 | 0.06 to 0.17, by behaviour | usually | 7 to 9 in 10; **pawing at the door 5 in 10** |
+| #130 | 0.10 | could be found | 9 in 10 |
+| #133 | 65% of comparisons | usually | about 8 in 10 |
+| #135 | 0.08 | usually | 9 in 10 |
+| #138 | 0.21 | about 9 in 10 | **about 5 in 10** |
+
+- **Two plans promised far too much (#124, #138), one for a single behaviour (#129).** Each took the spread from shuffled labels or shifted calls. That leaves out how much animals differ from each other. In #124 and #138 the real standard error was one and a half times as large. The records say so.
+- The other plans that used shuffles came out right, partly by luck. #134 named no size and warned that litters would add to its shuffled spread of 0.013; the real one was 0.051.
+- #126, #127, #131, #132 and #139 named no size. #140 took the spread between dogs from T-131 and expected an interval of 0.27 to each side; it reached 0.21. #137 is not scored.
+- **For new plans:** take the spread between animals from an earlier test of the same kind, not from a shuffle.
+
 ### What the kept results say together
 
 Six working rules for a translator. Each rests on few studies, most on one place, and none says what a call means.
