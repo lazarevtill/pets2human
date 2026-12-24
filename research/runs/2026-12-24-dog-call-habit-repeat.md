@@ -3,7 +3,7 @@
 **Short answer: dogs differ consistently within the week, but it is not shown that this belongs to the dog itself.** In 45 shelter dogs, videos of the same dog on different days agreed in mostly barking or mostly whining more than videos of different dogs with the same kind of housing: 0.61 (95% interval 0.42 to 0.77) on a scale where 0 is chance and 1 is no change.
 Dog, kennel, neighbours and coder cannot be separated here, and the videos cover one week.
 
-- Status: **dogs differ consistently within the week, beyond their housing group (dog, kennel, neighbours or coder)**. Plan `867cf40`, primary amended before scoring at `b70a242`, amended again at `3e8886b`, scored once at `3e8886b`. Rebuilt by a second agent from the plan alone, same result ([independent check](#independent-check))
+- Status: **dogs differ consistently within the week, beyond their housing group (dog, kennel, neighbours or coder)**. Plan `867cf40`, primary amended before scoring at `b70a242`, amended again at `3e8886b`, scored once at `3e8886b`. Rebuilt blind from the plan by a second agent: same verdict, 0.59; 0.61 once the comparison dogs, which the plan left open, were matched to the code ([independent check](#independent-check))
 - Species and scope: 61 dogs of one shelter in Montana, 2017 and 2018, up to 28 one-minute videos each over seven days. Table of counts, no audio
 - Track: [#139](https://github.com/lazarevtill/pets2human/pull/139), repeat of [T-131](https://github.com/lazarevtill/pets2human/pull/131) on other dogs. Owner @lazarevtill; one agent did the data, analysis and writing; a second agent rebuilds the result blind after scoring
 - Source: **S432**, Erica Feuerbacher (2023), [Cohousing_Behavior_Cortisol_LOS](https://doi.org/10.7294/21971306.v2), University Libraries, Virginia Tech, raw data file (MD5 `a62f38e4…`), for Hecker, Martineau, Scheskie, Hammerslough and Feuerbacher (2024), [PLOS ONE 19(6):e0301137](https://doi.org/10.1371/journal.pone.0301137). [#138](https://github.com/lazarevtill/pets2human/pull/138) uses the same file for another question and adds the ledger row
@@ -129,6 +129,10 @@ A second agent rebuilt the test from the amended plan before opening the code or
 - **No sign that a neighbour's barking is noted for the wrong dog** at the same hour, but the rooms are unknown, so the test is weak. In shared kennels it is more likely: a dog calls in 39% of the videos in which its partner calls, and in 14% overall.
 - **Not shown to be larger than T-131:** the difference is 0.17 (−0.05 to 0.38).
 - Not shown either: that it is stronger with a person at the kennel (in the same 25 dogs +0.16, −0.08 to 0.46) or in shared kennels (+0.30, −0.04 to 0.64).
+
+### Correction to the code after the check (24 December 2026)
+
+The second amendment says that a dog without a coded value for nearness and touch in every filmed video has unknown housing. The code put a dog with one positive value into the "near another dog" group even if other values were missing. **It now follows the rule,** with a test that failed first. All 61 dogs have complete values, so no dog changes its group and no number changes.
 
 ### Rivals left
 

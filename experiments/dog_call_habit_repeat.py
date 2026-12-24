@@ -134,11 +134,11 @@ def verdict(s):
 
 
 def housing(d):
-    """Stand-in for the kind of housing: 1 if the dog was near or touched another dog in at least one video, 0 if both
-    were coded in every filmed video and never above zero, -1 if that is not known."""
+    """Stand-in for the kind of housing, only for dogs with nearness and touch coded in every filmed video: 1 if the dog
+    was near or touched another dog in at least one video, 0 if never. -1 for all other dogs."""
     known, filmed = np.isfinite(d["near"]) & np.isfinite(d["touch"]), np.isfinite(d["bark"])
     near = (np.where(known, np.nan_to_num(d["near"]) + np.nan_to_num(d["touch"]), 0) > 0).any(1)
-    return np.where(near, 1, np.where((known | ~filmed).all(1) & filmed.any(1), 0, -1))
+    return np.where((known | ~filmed).all(1) & filmed.any(1), near.astype(int), -1)
 
 
 def views(d):

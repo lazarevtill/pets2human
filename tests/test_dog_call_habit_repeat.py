@@ -58,8 +58,9 @@ class HabitRepeatTest(unittest.TestCase):
         self.assertEqual(t.verdict(t.summary(t.pairs(world(dogs=3)))), "insufficient")
 
     def test_unknown_proximity_is_its_own_group(self):
-        d = {"near": np.array([[0.0, 0], [np.nan, np.nan], [0, 3], [0, np.nan]]), "touch": np.zeros((4, 2)), "bark": np.zeros((4, 2))}
-        np.testing.assert_array_equal(t.housing(d), [0, -1, 1, -1])
+        d = {"near": np.array([[0.0, 0], [np.nan, np.nan], [0, 3], [0, np.nan], [3, np.nan]]), "touch": np.zeros((5, 2)),
+             "bark": np.zeros((5, 2))}
+        np.testing.assert_array_equal(t.housing(d), [0, -1, 1, -1, -1])  # a positive value does not make up for a missing one
 
     def test_housing_alone_is_not_taken_for_a_dogs_own_tendency(self):
         rng, plain, matched = np.random.default_rng(5), [], []
