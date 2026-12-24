@@ -135,6 +135,10 @@ A second agent rebuilt the test from the amended plan before opening the code or
 - **What the camera shows.** The tail of a lying dog is harder to see, and the same student may have coded calls and tail.
 - What changed between the days: people, food, noise, time in the shelter.
 
+### Repeat on other dogs (added 24 December 2026)
+
+[#138](https://github.com/lazarevtill/pets2human/pull/138) asked the same of 61 dogs in another shelter. It is **undecided:** −0.109 (−0.295 to +0.080), 17 dogs. It fits the result here and no difference equally well.
+
 ### What this can be used for
 
 - Inside one dog, the kind of call goes with a different amount of visible activity: least without calls, more with whining, most with barking. That is a hint that the kind of call is worth keeping apart, not a translation.
