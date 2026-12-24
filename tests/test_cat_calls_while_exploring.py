@@ -57,7 +57,7 @@ class CallsWhileExploringTest(unittest.TestCase):
     def test_verdict_bands(self):
         v = lambda lo, hi: t.verdict({"ci": [lo, hi]})
         self.assertEqual(v(-.04, .04), "no link larger than the margin")
-        self.assertEqual(v(-.04, .09), "inconclusive")
+        self.assertEqual(v(-.04, .12), "inconclusive")
 
     def test_identical_coders_agree(self):
         r = room(1, 0, cats=3)

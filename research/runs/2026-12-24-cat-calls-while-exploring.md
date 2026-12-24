@@ -2,7 +2,7 @@
 
 - Status: **plan frozen, not scored**
 - Species and scope: 30 pet cats in a room new to them, before a mock veterinary visit. Timestamped behaviour records, no audio
-- Track: `[NEW]`, to become `[T-<PR number>]`. Owner @lazarevtill; one agent did the data, analysis and writing; a second agent rebuilds the result blind after scoring
+- Track: [T-124](https://github.com/lazarevtill/pets2human/pull/124). Owner @lazarevtill; one agent did the data, analysis and writing; a second agent rebuilds the result blind after scoring
 - Source: S420, Rolnei Rua Daros and Paula Wolfgan Wendling (2026), [dataset](https://doi.org/10.5281/zenodo.22266092), files `BehaviouralTestPWCW.RData` (MD5 `3b2447f7…`) and `BehaviouralTestHH.RData` (MD5 `cc50f0de…`). [Article](https://doi.org/10.1016/j.applanim.2026.107231), CC BY 4.0
 - Permission: the record states [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), which allows this analysis. Changes: recounted as totals. The result table is shared under the same licence. The files hold cats' names and file paths of the coders; neither is published
 - Labels: observable events coded from video. `Vocalizando`: a call, type not coded. `Explorando`, `Sentado`: exploring, sitting. None is a meaning or an emotion
