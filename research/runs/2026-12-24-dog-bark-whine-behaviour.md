@@ -129,6 +129,10 @@ A second agent rebuilt the test from the amended plan before opening the code or
 - **The t-value was not written out in the plan.** The code divides a dog sum by the root of its squared parts. With a centred version, only-whining against only-barking changes places: tail wagging p 0.024 instead of 0.08, lying down 0.063 instead of 0.01. The primary result does not depend on it.
 - "Silent" minutes can hold a growl or a howl.
 
+### The plan overstated what it could find for two behaviours (note of 24 December 2026)
+
+The plan said that a difference of one to two intervals (0.06 to 0.17, by behaviour) "would usually be found". It took the spread from shuffled labels. Compared with the standard errors that the test reached, this holds for eight of the ten behaviours (about 75% to 90%). It does not hold for **pawing at the door** (0.06 would be found about 5 times in 10) and only in part for **facing away** (0.07, about 7 in 10). So "no clear difference" says least about these two. For pawing, a difference of about 0.08 would have been needed. No result changes.
+
 ### Rivals left
 
 - **One difference in general activity or posture**, seen in several behaviours at once.
