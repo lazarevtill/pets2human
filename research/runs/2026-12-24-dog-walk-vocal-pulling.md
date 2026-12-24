@@ -8,7 +8,7 @@ An encounter could prompt both behaviours. The target data cover only first walk
 - Species and scope: 120 dogs of one shelter, 707 leash walks, first 10 minutes each. Tables of counts, no audio
 - Track: [T-128](https://github.com/lazarevtill/pets2human/pull/128). Owner @lazarevtill; one agent did the data, analysis and writing; a second agent rebuilds the result blind after scoring
 - Source: S424, Betty McGuire, Bailey Guy, Miles Garland and Alexandra Jackson (2025), [Behaviors of Shelter Dogs During Harnessing and Leash Walks: Prevalence, Demographics, and Length of Stay](https://doi.org/10.3390/ani15060856), Animals 15(6):856, supplement Table S2 (MD5 `2c8c5a69…`)
-- Permission: article and supplement are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), which allows this analysis with credit. Changes: counts recombined into totals. The table holds dogs' names and shelter numbers; they are not published
+- Permission: the article is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), which allows this analysis with credit. The supplement has no licence entry of its own; [MDPI's open access policy](https://www.mdpi.com/openaccess) covers articles "including their data, graphics, and supplementary material" (read on 24 December 2026). Changes: counts recombined into totals. The table holds dogs' names and shelter numbers; they are not published
 - Labels, spoken into a phone by the person walking the dog: **vocal walk**, at least one bark, growl or whine in the 10 minutes (almost all were barks); **pulls**, the number of times the leash went tight and visibly pulled the walker. None is a meaning or an emotion
 
 ## Question
