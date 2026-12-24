@@ -46,6 +46,12 @@ class CallTest(unittest.TestCase):
         self.assertGreater(run(d)["Pawing_at_door"]["difference"], 0.1)
         self.assertLess(abs(run(d, t.same_day(d))["Pawing_at_door"]["difference"]), 0.06)
 
+    def test_a_day_without_other_dogs_is_left_out(self):
+        d = world(dogs=20)
+        d["date"][0] = 99  # the only dog filmed that day: nothing to compare it with
+        self.assertTrue(np.isnan(t.same_day(d)[0]).all())
+        self.assertTrue(np.isfinite(run(d, t.same_day(d))["Pawing_at_door"]["difference"]))
+
     def test_false_alarms_stay_near_five_percent(self):
         hits = sum(t.verdict(run(world(seed=s, dogs=30))) != "not shown" for s in range(60))
         self.assertLessEqual(hits, 8)

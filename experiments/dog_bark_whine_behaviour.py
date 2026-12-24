@@ -72,16 +72,18 @@ def test(top, bottom):
 
 
 def compare(d, keep, x, y=None):
-    top, bottom = contributions(d["dog"][keep], d["stratum"][keep], x[keep], (d["y"] if y is None else y)[keep])
+    y = d["y"] if y is None else y
+    keep = keep & np.isfinite(y).all(1)
+    top, bottom = contributions(d["dog"][keep], d["stratum"][keep], x[keep], y[keep])
     return {"dogs": len(top), **test(top, bottom)}
 
 
 def same_day(d):
-    """Each behaviour minus its mean over the other dogs filmed on that day."""
+    """Each behaviour minus its mean over the other dogs filmed on that day; nan if there was no other dog."""
     day = np.unique(d["date"], return_inverse=True)[1]
     total, n = np.zeros((day.max() + 1, d["y"].shape[1])), np.bincount(day)[day][:, None]
     np.add.at(total, day, d["y"])
-    others = np.divide(total[day] - d["y"], n - 1, out=np.zeros_like(d["y"]), where=n > 1)
+    others = np.divide(total[day] - d["y"], n - 1, out=np.full_like(d["y"], np.nan), where=n > 1)
     return d["y"] - others
 
 
