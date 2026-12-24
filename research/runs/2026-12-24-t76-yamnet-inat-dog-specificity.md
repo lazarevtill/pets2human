@@ -1,8 +1,8 @@
 # Run: does YAMNet name Meow or Purr on iNaturalist dog recordings?
 
-- Status: **specific within scope, narrowly; weak to moderate.** Under #76's frozen rule YAMNet named Meow or Purr on 18 of 349 iNaturalist dog recordings from 247 accounts: observer-weighted rate **0.058 (95% interval 0.032 to 0.087)**, under the 0.10 bar fixed in advance. **It depends on recording length:** on the longest third (17 to 217 s) the rate was 0.124 (0.065 to 0.194). Any cat call class (0.086, up to 0.121) and the generic Cat class (0.109) would not meet the bar. Plan frozen in `5951466`, code and results after it; scored once. [Results](#results-scored-once-2026-12-24)
-- Species and scope: domestic cats are the target of the tagger labels; the test recordings are of domestic dogs. Sound-event labels from an open tagger only. Open iNaturalist recordings of dogs (S316), with iNaturalist recordings of cats (S88) as a reference arm.
-- Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.5) acts as track owner, data steward, analyst and first self-checker, in sequence. An independent checker agent replays the PR afterwards.
+- Status: **Descriptive result. Source review and independent replay pending.** Under #76's rule, YAMNet named Meow or Purr on 18 of 349 dog-labelled recordings from 247 accounts. The observer-weighted rate was **0.058 (95% interval 0.032 to 0.087)**. The longest third had a higher rate of 0.124 (0.065 to 0.194). The recordings lack verified labels for the presence or absence of cat calls. Plan `5951466` preceded scoring. [Results](#results-scored-once-2026-12-24)
+- Species and scope: iNaturalist observations labelled as dogs (S316) with cat observations as a reference (S88). The measured outcome is a label assigned by YAMNet (S65).
+- Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.5) acts as track owner, data steward, analyst and first self-checker, in sequence. Independent replay is on hold.
 - Repository commit, runtime version, date, command: branch `loop-t76-yamnet-inat-dog-specificity` from `781ac5b`; Python 3.13.13 in an own venv with [the T-76 pins](../../experiments/yamnet_cat_labels_requirements.txt) (ai-edge-litert 2.5.0, numpy 2.4.6) and macOS `afconvert`; 2026-12-24. Commands in [Reproduction](#reproduction) ([script](../../experiments/yamnet_inat_dog_specificity.py), written after the plan commit).
 - Dataset source, pinned version and permitted use: see [Data and terms](#data-and-terms-data-steward-step).
 - Creator, collection and annotation credits, source and terms links, changes and applicable notices: see [Data and terms](#data-and-terms-data-steward-step).
@@ -19,6 +19,12 @@
 - Reproduction artifacts (public, payload-free): [aggregate JSON](2026-12-24-t76-yamnet-inat-dog-specificity.json), [script](../../experiments/yamnet_inat_dog_specificity.py), [test](../../tests/test_yamnet_inat_dog_specificity.py).
 - Conclusion, no stronger than the evidence: see [Conclusion](#conclusion).
 - One next discriminating test: see [Next test](#one-next-discriminating-test).
+
+## Maintainer review after scoring (2026-12-24)
+
+The original plan below used dog observations as presumed negatives. An observation identifies the focal animal. Other sounds may occur in the recording. The counts support a naming rate conditional on the dataset and recording lengths. Specificity and false-positive rates require verified negative examples.
+
+The following plan and source statements preserve the author's rationale at the time of scoring. The outstanding [source review](https://github.com/lazarevtill/pets2human/pull/123#issuecomment-8016687196) covers the individual recordings, observation descriptions, permissions for this use and required credit. Hold media analysis and segment replay until those checks are complete. The maintainer checked the public aggregates and synthetic tests only.
 
 ## Question
 
@@ -146,9 +152,9 @@ Two dog accounts dropped out because all their files were dropped as repeats or 
 | Meow only, observer-weighted (11 files) | 0.036 | 0.016 to 0.059 |
 | Purr only, observer-weighted (7 files) | 0.022 | 0.006 to 0.042 |
 
-**Verdict under the frozen rule: specific within scope.** The upper bound, 0.087, is under the 0.10 bar, by 0.013.
+**Historical decision.** The frozen rule returned “specific within scope” because the upper bound of 0.087 was below 0.10. The archived JSON retains that decision. The threshold applies to the observed naming rate. It cannot establish specificity without verified negatives.
 
-- The forecast (0.05 to 0.15, inconclusive or narrowly specific) held: narrowly specific.
+- The observed naming rate fell in the forecast range of 0.05 to 0.15.
 - Two files were decided by an exact tie. Both were Meow against Caterwaul and went to Meow, as #76's code does. Reversed, they would give 16 of 349, so the ties can only lower the rate (from the self-check script, below).
 
 **Secondary.**
@@ -162,12 +168,12 @@ Two dog accounts dropped out because all their files were dropped as repeats or 
 | S3 per window, pooled | 0.0038 | 0.0013 to 0.0080 |
 
 - On cat files the rule named Meow 140, Purr 74, none 86, Caterwaul 8, Hiss 1. Cat files are not all cat calls, so 0.699 is not a recall.
-- Pooled over the dog sound, one window in about 260 is a false Meow or Purr, about one every two minutes of dog recording.
-- **Baselines.** Perfect specificity (0) is excluded: the interval's lower bound is 0.032. Positive likelihood ratio of a Meow name, using #114's Meow recall 0.803: **25.5 (15.6 to 55.7)**. Of a Meow-or-Purr name, using #114's 0.859: **16.6 (11.3 to 28.6)**. The intervals carry only the dog rate's uncertainty. #114 is open and on hold for source review, and its recall comes from FSD50K clips, not iNaturalist.
+- Across all dog-labelled files, the rule assigned Meow or Purr to 50 of 13,148 windows. Windows within a file share the recording context.
+- **Baseline limitation.** The frozen calculation combines a tagger output rate here with recall from [#114](https://github.com/lazarevtill/pets2human/pull/114), a different sample still under source review. The archived ratios omit uncertainty in that recall and lack a verified false-positive denominator. They cannot be used as diagnostic likelihood ratios.
 
 ## Rival checks, results
 
-None of these changes the verdict. All were named in the plan.
+The plan specified these checks before scoring. They describe the scope of the primary rate.
 
 | Check | Files (accounts) | Meow or Purr named | Observer-weighted (95% interval) |
 | --- | --- | --- | --- |
@@ -181,15 +187,15 @@ None of these changes the verdict. All were named in the plan.
 | R6 accounts that also posted S88 cat sounds | 88 (38) | 4 | 0.065 (0.005 to 0.143) |
 | R6 other accounts | 261 (209) | 14 | 0.057 (0.029 to 0.089) |
 
-- **R1 is the main qualifier.** Two thirds of the false names (12 of 18) are in the longest third, where the rate exceeds the bar. The rule names a whole recording from its qualifying windows, so long recordings have more chances. The verdict holds for this length mix, not for long recordings.
-- R2 and R5 leave the primary unchanged. None of the 3 files dropped by R5 was false-named.
+- **R1 is the main qualifier.** The longest third contained 12 of the 18 recordings labelled Meow or Purr. Its point estimate exceeded 0.10 and its interval crossed 0.10. Longer recordings provide more windows in which a label can occur.
+- R2 and R5 gave similar rates. None of the three files dropped by R5 received a Meow or Purr label.
 - R3 and R4 would not meet the bar: Hiss and Caterwaul add 9 files, and the generic Cat class fires on 1 dog file in 10.
-- R6 gives no sign that false names come from cats in shared homes, but its interval is wide (38 accounts).
+- R6 compares accounts that posted both kinds of observation with the other accounts. Posting patterns cannot identify which animals were present in a recording.
 
 **Exploratory (E1, named in the plan as exploratory).**
 
 - Where some dog call class (Bark, Yip, Howl, Bow-wow, Growling or Whimper (dog)) exceeds 0.1 in some window: 16 of 229 files named Meow or Purr, 0.077 (0.041 to 0.117). Where none does: 2 of 120, 0.020 (0.000 to 0.051). False names mostly come with dog calls YAMNet also hears.
-- Dog classes above 0.1, among the 18 false-named files and the 331 others: Bark 12 (67%) and 185 (56%); Yip 11 (61%) and 170 (51%); Bow-wow 11 (61%) and 193 (58%); Whimper (dog) 10 (56%) and 146 (44%); Howl 5 (28%) and 38 (11%); Growling 5 (28%) and 52 (16%). Howls are the most over-represented; whines only mildly. Long files hear more classes, so this is not separated from length. The forecast's "whines and yelps" is not clearly supported.
+- Dog classes above 0.1, among the 18 files labelled Meow or Purr and the 331 others: Bark 12 (67%) and 185 (56%); Yip 11 (61%) and 170 (51%); Bow-wow 11 (61%) and 193 (58%); Whimper (dog) 10 (56%) and 146 (44%); Howl 5 (28%) and 38 (11%); Growling 5 (28%) and 52 (16%). Howls are the most over-represented; whines only mildly. Long files hear more classes, so this is not separated from length. The forecast's "whines and yelps" is not clearly supported.
 
 ## Self-check (second route, same agent)
 
@@ -200,29 +206,29 @@ None of these changes the verdict. All were named in the plan.
 
 ## Evidence strength
 
-**Weak to moderate.** The primary meets the bar with little room (0.087 against 0.10), on 247 accounts, with an exact self-check. But the result depends on the length mix of iNaturalist dog recordings: on the longest third the bar fails. Broader readings (any cat call class, the generic Cat class) also fail it. Nobody listened to confirm that the dog files hold no cat call.
+**Descriptive only.** The rate is estimated for these 247 accounts with this mix of recording lengths. The author's self-check reproduced the aggregate. Independent verification and the input-rights review remain open.
 
 ## Limits
 
-- **"False name" assumes no cat call in dog observations.** Nobody listened. R5 and R6 found no sign of cats, but both are weak screens.
-- **Length.** The rule's per-recording rate grows with recording length. The verdict covers this mix (median 11.2 s). For continuous audio, the per-window rate (0.0055 per 0.975 s window, observer-weighted) or a fixed decision length is the relevant figure.
-- **Dog sounds only.** This is cross-species specificity. #85 found Meow on other cat calls (a trill and a chatter); that block is not lifted. Speech, television, birds and other household sounds are not tested.
+- Nobody checked the recordings by ear for cat calls. Description and account screens cannot establish their absence.
+- The estimate covers this length mix (median 11.2 seconds). A window rate cannot establish performance on continuous audio.
+- #85 found Meow on other types of cat calls. Automatic Meow and Purr labels for Q23 remain blocked. This study did not test speech, television or birds.
 - **One platform.** iNaturalist recordings are chosen by their uploaders and are mostly short recordings of calling dogs.
-- **Likelihood ratios** borrow #114's recall from another source; #114 is on hold for source review.
+- The ratio calculation borrows recall across datasets. The figures are retained only in the historical record.
 - The cat arm is a reference, not ground truth: 86 of 309 cat files got no name, and #76 had already scored 30 of its observations.
 - Accounts are treated as independent. One person may use two accounts.
 
 ## Conclusion
 
-Under #76's frozen rule, YAMNet named Meow or Purr on about 6 in 100 iNaturalist dog recordings (3 to 9 in 100, accounts as units), and on about 5 in 1,000 windows of dog sound. That meets the 0.10 bar fixed in advance for this length mix. It does not hold for recordings longer than about 17 s (12 in 100). It shows that dog sounds rarely become Meow or Purr in short recordings. It does not show that Meow and Purr are specific among cat calls (#85), so Q23 stays blocked for automatic Meow and Purr labels in cat recordings. This is a check of a tool's labels. It says nothing about what any call means.
+YAMNet assigned Meow or Purr to about 6% of the sampled dog-labelled recordings when each observer account received equal weight. The estimated rate varied by recording length. The study cannot tell how many assignments were errors.
 
 ## One next discriminating test
 
-Fix the decision length before scoring. Freeze a 10 s segment and a bar of 0.10 per segment. Score non-overlapping 10 s segments of the S316 dog files under #76's rule, accounts as units, and report the longest-recording third on its own. If segments from long recordings stay under the bar, the long-file excess comes from the number of windows. If they exceed it, long dog recordings hold more meow-like sound. This reuses data scored here, so the segment rule must be frozen before any segment is scored.
+Resolve source permissions and attribution before any further use. A future test of specificity would also require independently verified labels for cat-call presence and absence. The original 10-second segment proposal would address duration only.
 
 ## Reproduction
 
-From the repository root of a clean worktree at this PR's head, with the pinned packages:
+The author's commands below document the original run with pinned packages. Media access, scoring and segment replay are on hold pending source review. The synthetic tests need no recordings.
 
 ```
 uv venv --python 3.13 venv && VIRTUAL_ENV=$PWD/venv uv pip install -r experiments/yamnet_cat_labels_requirements.txt
@@ -238,7 +244,7 @@ venv/bin/python -m experiments.yamnet_inat_dog_specificity score DOG_DIR CAT_DIR
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: T-76; parents [#76](https://github.com/lazarevtill/pets2human/pull/76), [#85](https://github.com/lazarevtill/pets2human/pull/85), [#114](https://github.com/lazarevtill/pets2human/pull/114). Plan commit `5951466`. PR [#123](https://github.com/lazarevtill/pets2human/pull/123).
-- Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) as track owner, data steward, analyst and first self-checker, in sequence, under @lazarevtill. The roles overlap in one agent. An independent checker agent replays the PR afterwards.
-- Output from each role and unresolved responsibility: data steward, the data and terms section and the privacy check; analyst, the script, test, JSON and results; self-checker, the second route above. Unresolved: listening labels for the false-named dog files; the independent replay.
+- Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) as track owner, data steward, analyst and first self-checker, in sequence, under @lazarevtill. The roles overlap in one agent. Independent replay awaits source review.
+- Output from each role and unresolved responsibility: data steward, the data and terms section and the privacy check; analyst, the script, test, JSON and results; self-checker, the second route above. Open items include exact input rights and credit, independent replay and verified event labels.
 - Independent replay or self-check: self-check by a second route matched exactly. Independent replay pending. No replication on new recordings.
 - Links to contribution log, source-use row and proposed discovery impact: [LOG.md](../../LOG.md), [SOURCES.md use log](../../SOURCES.md#use-log), [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md). Proposed impact: no discovery changed; it qualifies the T-76 tool checks.
