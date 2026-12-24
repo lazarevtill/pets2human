@@ -49,6 +49,11 @@ class CallsWhileExploringTest(unittest.TestCase):
         self.assertEqual(got["span"], (0.0, 40))
         self.assertEqual(sorted(c for c, _ in got[t.CALL]), [5, 20])
 
+    def test_only_keeps_a_call_at_the_first_instant_of_a_bout(self):
+        rec = {"span": (0, 9), t.SIT: [(0, 0.1), (1.3, 1.5)], t.EXPLORE: [(0.7, 0.9)], t.CALL: [(0.7, 0.7)]}
+        got = t.only({"a": rec}, t.EXPLORE, t.SIT)["a"]
+        self.assertTrue(t.inside([got[t.CALL][0][0]], got[t.EXPLORE])[0])
+
     def test_eligibility_and_edges(self):
         rec = lambda n, stop: {"span": (0, 100), t.EXPLORE: [(0, stop)], t.CALL: [(i, i) for i in range(n)]}
         self.assertEqual(list(t.eligible({1: rec(5, 50), 2: rec(4, 50), 3: rec(9, 95), 4: rec(9, 5)}, t.EXPLORE)), [1])

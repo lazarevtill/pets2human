@@ -107,5 +107,27 @@
    481
   ],
   "first_coder_calls_matched_within_1s": 434
+ },
+ "exploring_versus_sitting_after_rounding_fix": {
+  "clock_matched": {
+   "cats": 17,
+   "mean": 0.0274,
+   "ci": [
+    -0.0808,
+    0.1287
+   ],
+   "above_zero": 12,
+   "p": 0.6439
+  },
+  "raw": {
+   "cats": 17,
+   "mean": 0.0787,
+   "ci": [
+    -0.0222,
+    0.1746
+   ],
+   "above_zero": 13,
+   "p": 0.1495
+  }
  }
 }

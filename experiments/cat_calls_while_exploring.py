@@ -104,7 +104,7 @@ def only(cats, a, b):
         bouts = sorted([(s, e, a) for s, e in rec.get(a, [])] + [(s, e, b) for s, e in rec.get(b, [])])
         new, at = {a: [], b: [], CALL: []}, 0.0
         for s, e, what in bouts:
-            new[CALL] += [(at + c - s, at + c - s) for c, _ in rec.get(CALL, []) if s <= c < e]
+            new[CALL] += [(at + (c - s), at + (c - s)) for c, _ in rec.get(CALL, []) if s <= c < e]
             new[what].append((at, at + e - s))
             at += e - s
         if at:
