@@ -3,6 +3,7 @@
 **Short answer: not shown.** In 20 dogs, comparing showings in the same phase and way of pointing and counting each dog once, 32.3% of the showings scored with vocalising and 33.2% of the others were at the right box (difference −0.9 points, 95% interval −7.3 to +4.9).
 The answer depends on that weighting: dogs that vocalised often lean the other way. So a small advantage stays possible.
 
+- **On hold since 24 December 2026:** whether the supplement may be used is open (see Permission). No further run on the workbook until the maintainer clears it. The result below was computed before that question came up.
 - Status: **inconclusive**. Plan `d07345e`, amended before scoring at `2e00f35`, scored once at `2e00f35`. Rebuilt by a second agent from the plan alone, same numbers ([independent check](#independent-check))
 - Species and scope: 30 pet dogs with their owners, 8 trials each. Only the dog knew which of four boxes held its toy. Tables of counts, no audio
 - Track: [T-130](https://github.com/lazarevtill/pets2human/pull/130). Owner @lazarevtill; one agent did the data, analysis and writing; a second agent rebuilds the result blind after scoring
