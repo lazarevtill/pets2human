@@ -1,6 +1,11 @@
 # Run: T-53 · in near-purebred Darwin's Ark dogs, does owner-reported howling follow northern-spitz ancestry more than scent-hound ancestry?
 
-- Status: **proposed**. Plan frozen in this commit, before any answer of the dogs below was read.
+- Status: **consistent with S75's direction under the frozen rule, but not separated from owner
+  breed labels.** Spitz ancestry went with more reported howling (rho_S +0.169, +0.102 to +0.233);
+  scent-hound ancestry hardly did (rho_H +0.050, −0.011 to +0.112). Their difference D +0.119
+  (+0.026 to +0.211) lies above 0. After the frozen owner-label exclusion, D fell to +0.031 (−0.062
+  to +0.124): the lead does not survive it. Plan frozen in `936d4e4`; harness and pre-scoring count
+  in `603b01b`; the 1,011 kept dogs scored once on 2026-12-24.
 - Species and scope: dogs. One public owner-survey and genotyping release (Darwin's Ark,
   Morrill and coauthors 2022). Genotyped dogs whose largest single-breed ancestry is 0.45 or more,
   the half that [#115](https://github.com/lazarevtill/pets2human/pull/115) did not use. Owner reports
@@ -10,7 +15,8 @@
   independent checker agent will replay the PR afterwards.
 - Repository commit, runtime version, date, command: branch `loop-t53-darwins-ark-purebred-howl`
   from `781ac5b`; Python 3.13.13, numpy 2.4.6, scipy 1.17.1 (pandas 3.1.2 for the self-check);
-  2026-12-24. Command in [Reproduce](#reproduce) once the harness is committed.
+  2026-12-24. `python -I experiments/darwins_ark_purebred_howl.py DarwinsArk.zip > RESULT.json`
+  (see [Reproduce](#reproduce)).
 - Dataset source, pinned version and permitted use: S414, `DarwinsArk.zip` from Zenodo record
   6522639, digests pinned in [Source](#source). CC0 1.0. Local analysis; only aggregates and
   original code are published.
@@ -32,13 +38,34 @@
   rho_H, the Spearman rho of the Q17 answer with northern-spitz ancestry minus the rho with
   scent-hound ancestry.
 - Seed, validation procedure, resource budget and stop condition: seed 20261224. 10,000 dog
-  bootstrap draws, 10,000 permutations. A few minutes of CPU. Stop rules under
-  [Eligibility](#eligibility).
-- Results: not yet scored.
-- Control outcome and plausible remaining confounds: not yet scored. See [Controls](#controls).
-- Reproduction artifacts (public, payload-free): to be added with the harness.
-- Conclusion, no stronger than the evidence: none yet.
-- One next discriminating test: to be written after scoring.
+  bootstrap draws, 10,000 permutations. 39 s of CPU (5 minutes of wall time on a shared, loaded
+  machine). No stop rule fired.
+- Results: 1,084 near-purebred dogs, 1,026 with a Q17 answer, 2 dropped as relatives of #115's
+  dogs, 16 related pairs inside, **1,011 kept**; 41 spitz and 81 hound carriers. rho_S **+0.169
+  (+0.102 to +0.233)**, p = 0.0001; rho_H **+0.050 (−0.011 to +0.112)**, p = 0.11; D **+0.119
+  (+0.026 to +0.211)**. See [Results](#results-2026-12-24).
+- Control outcome and plausible remaining confounds: the non-vocal item showed no link, and the
+  spitz link is specific to howling (Q17 − Q64 +0.206, +0.123 to +0.287). Spitz carriers were
+  reported to howl more than hound carriers head to head (0.673, 0.570 to 0.770), so carrier counts
+  do not explain D. The owner-label control was testable at exactly the 15-carrier bar, and D did
+  not survive it. Exploratory: the lead sits in 25 owner-named dogs with spitz ancestry of 0.45 or
+  more; 13 unnamed low-ancestry carriers howled like baseline dogs. Owner label and ancestry are
+  not separated. See [Control results](#control-results).
+- Reproduction artifacts (public, payload-free): [result JSON](2026-12-24-t53-darwins-ark-purebred-howl.json),
+  [pre-scoring count](2026-12-24-t53-darwins-ark-purebred-howl-count.json),
+  [exploratory JSON](2026-12-24-t53-darwins-ark-purebred-howl-explore.json),
+  [harness](../../experiments/darwins_ark_purebred_howl.py),
+  [exploratory script](../../experiments/darwins_ark_purebred_howl_explore.py),
+  [self-check](../../experiments/darwins_ark_purebred_howl_check.py),
+  [tests](../../tests/test_darwins_ark_purebred_howl.py).
+- Conclusion, no stronger than the evidence: in 1,011 near-purebred Darwin's Ark dogs, owners
+  reported more howling in dogs with siberian husky or alaskan malamute ancestry than in dogs with
+  beagle, bloodhound or basset hound ancestry. That is S75's direction, in a new sample. It does not
+  show that wolf-like ancestry causes howling: the lead is carried by dogs whose owners name a husky
+  or malamute, and it does not survive removing them. These are owner reports of howling frequency;
+  they say nothing about what a howl means.
+- One next discriminating test: separate owner label from ancestry across both halves of the
+  release. See [Next test](#next-test).
 
 ## Question
 
@@ -353,15 +380,215 @@ touch D01, #41, B01, T-110, T-112 or the blocked drafts #26, #33, #52, #54, #60,
 - Evidence strength is capped at weak to moderate for any verdict: owner reports, and breed and owner
   belief are confounded.
 
+## Results (2026-12-24)
+
+Scored once with the harness at `603b01b`. No stop rule fired.
+
+**Counts.** 1,084 near-purebred dogs; 1,026 answered Q17 (58 did not). #115's set was rebuilt as
+1,037 dogs, as the stop rule required. 2 dogs were dropped as relatives of those 1,037. 16 related
+pairs inside the set; **1,011 kept**. Every kept dog appears in the kinship file. No Q17 answer had a
+missing time and no kept dog answered Q17 twice. Sex: 471 female, 539 male, 1 missing. Median age at
+the Q17 answer 5.8 years; 45 dogs without an age. Q17 answers: Never 574, Rarely 234, Sometimes 137,
+Often 48, Always 18. Spitz carriers (S ≥ 0.05) 41, 27 of them at 0.45 or more; hound carriers 81, 38 at
+0.45 or more; one dog carries both. Largest breed: siberian husky 24 dogs, alaskan malamute 3, beagle
+28, basset hound 8, bloodhound 0. Spearman rho between S and H: +0.024.
+
+| Test | Dogs | Spearman rho | 95% interval | Permutation p |
+| --- | --- | --- | --- | --- |
+| **rho_S: Q17 vs husky + malamute ancestry** | 1,011 | **+0.169** | **+0.102 to +0.233** | 0.0001 |
+| **rho_H: Q17 vs beagle + bloodhound + basset ancestry** | 1,011 | **+0.050** | **−0.011 to +0.112** | 0.11 |
+| **D = rho_S − rho_H** | 1,011 | **+0.119** | **+0.026 to +0.211** | — |
+
+**Verdict under the frozen rule: consistent with S75's direction.** D's lower end (+0.026) and
+rho_S's lower end (+0.102) are both above 0. Not contradicted: D's upper end is not below 0.
+
+**Qualifiers (frozen):**
+
+- Carrier share: does not apply. The head-to-head share excludes 0.5 (below), so the D result is not
+  only a matter of how many dogs carry each set.
+- Response style: no flag. No Q64 interval excludes 0 with the sign of the Q17 estimate.
+- Owner label: **the difference does not survive the owner-label exclusion** (Control 2).
+
+**Forecast.** Partly wrong. rho_S fell inside the forecast range (+0.05 to +0.20). rho_H (+0.050) fell
+below it (+0.10 to +0.25), and D (+0.119) above it (−0.15 to +0.05). The forecast verdict
+(inconclusive, then contradicted) was wrong. The head-to-head share (0.673) was above the forecast
+0.40 to 0.60. Q64 near 0 was right. The owner-label control was forecast not testable; it was testable
+at exactly the bar.
+
+**Secondaries** (cannot change the verdict; Holm over 8 p values, including the controls):
+
+| Secondary | Dogs | Result | Holm p |
+| --- | --- | --- | --- |
+| S1 ancient without chow chow, rho_A′ | 1,011 | +0.146 (+0.079 to +0.214), p = 0.0001 | 0.0007 |
+| S1 D′ = rho_A′ − rho_H | 1,011 | +0.096 (+0.004 to +0.187) | — |
+| S2 spitz-only vs hound-only carriers, share | 40 / 80 | **0.673 (0.570 to 0.770)**, p = 0.0013; mean code 1.75 vs 0.93 | **0.0076** |
+| S2 spitz-only vs neither, share | 40 / 890 | 0.739 (0.655 to 0.817), p < 1e-7; mean code 1.75 vs 0.65 | < 1e-6 |
+| S2 hound-only vs neither, share | 80 / 890 | 0.576 (0.515 to 0.636), p = 0.011; mean code 0.93 vs 0.65 | 0.054 |
+
+Readings:
+
+- Spitz carriers were reported to howl more than hound carriers, head to head (0.673; 0.5 means no
+  difference). This comparison does not depend on how many dogs carry each set.
+- Hound carriers were reported to howl a little more than dogs with neither ancestry (0.576), but this
+  misses Holm (0.054).
+- #115's ancient set without chow chow gives nearly the same picture as the spitz set (+0.146). It
+  shares husky and malamute with it, and the other seven breeds are rare here.
+
+## Control results
+
+1. **Non-vocal item Q64** ("turns in circles before pooping", 993 dogs): rho_S −0.050 (−0.106 to
+   +0.006), Holm p 0.45; rho_H +0.020 (−0.044 to +0.082), Holm p 1.0; D −0.070 (−0.153 to +0.017). No
+   flag fires. On the same 993 dogs, rho_S(Q17) − rho_S(Q64) = **+0.206 (+0.123 to +0.287)**;
+   rho_H(Q17) − rho_H(Q64) = +0.036 (−0.052 to +0.122). The spitz link is specific to howling, not a
+   general tendency of these owners to report more of everything.
+2. **Owner-label exclusion.** 119 kept dogs had an owner breed field matching the frozen rule. The
+   other 892 dogs held 15 spitz carriers and 40 hound carriers, so the control was a test (bar: 15
+   each). rho_S **+0.047 (−0.024 to +0.121)**, Holm p 0.47; rho_H +0.016 (−0.050 to +0.082), Holm p
+   1.0; **D +0.031 (−0.062 to +0.124)**. The difference does not survive. Note what the exclusion
+   removes: in the [pre-scoring count](#pre-scoring-count-harness-commit-before-any-answer-was-read),
+   only 2 of 28 dogs with spitz ancestry of 0.45 or more had no matching owner field. So the control
+   compares mostly low-ancestry carriers (0.05 to 0.45). It cannot tell owner belief apart from
+   ancestry dose.
+3. **Leave one breed out.** Husky alone +0.165; malamute alone +0.117. rho_H without beagle +0.034,
+   without bloodhound +0.047, without basset hound +0.048. Husky carries most of the spitz link; no
+   single hound breed carries the small hound link.
+4. **Relatives draws.** Over 20 other seeds, 1,010 to 1,012 dogs kept; rho_S +0.159 to +0.169, rho_H
+   +0.046 to +0.055, D +0.105 to +0.121.
+5. **No pruning inside the set** (1,024 dogs): rho_S +0.164 (+0.096 to +0.228), rho_H +0.051 (−0.011
+   to +0.114), D +0.113 (+0.021 to +0.203). Same verdict.
+6. **Dogs absent from the kinship file removed:** none were absent, so this equals the primary.
+7. **Synthetic recovery.** The 11 tests in `tests/test_darwins_ark_purebred_howl.py` pass. A planted
+   spitz link gives "consistent with S75's direction", a planted hound link "contradicted", no link
+   "inconclusive"; the head-to-head share matches a brute-force count and Mann-Whitney U; the
+   owner-label matcher follows the frozen rule; the loader stops on a mismatched option text and on a
+   wrong count of #115's dogs.
+
+## Exploratory checks (chosen after scoring)
+
+From the [exploratory script](../../experiments/darwins_ark_purebred_howl_explore.py) and
+[exploratory JSON](2026-12-24-t53-darwins-ark-purebred-howl-explore.json). None of these changes the
+verdict. Chosen after seeing that D did not survive the owner-label control, to see where the lead
+sits.
+
+Each kept dog is placed by whether an owner breed field names the set (spitz: "husky" or "malamute";
+hound: "hound", "beagle" or "basset") and by its ancestry band. Each cell is compared with 864
+baseline dogs that carry neither set and whose owners name neither (mean code 0.65). The share is the
+chance that a cell's dog is reported to howl more than a baseline dog (plus half ties). Cells under 5
+dogs give counts only.
+
+| Set | Owner names it | Ancestry | Dogs | Mean Q17 code | Share vs baseline |
+| --- | --- | --- | --- | --- | --- |
+| spitz | yes | 0.45 or more | 25 | 2.12 | **0.837 (0.769 to 0.895)** |
+| spitz | yes | 0.05 to 0.45 | 1 | — | — |
+| spitz | yes | below 0.05 | 0 | — | — |
+| spitz | no | 0.45 or more | 2 | — | — |
+| spitz | no | 0.05 to 0.45 | 13 | 0.85 | 0.511 (0.368 to 0.669) |
+| spitz | no | below 0.05 | 970 | 0.67 | 0.507 (0.485 to 0.530) |
+| hound | yes | 0.45 or more | 35 | 1.23 | 0.668 (0.578 to 0.752) |
+| hound | yes | 0.05 to 0.45 | 6 | 1.00 | 0.631 (0.431 to 0.823) |
+| hound | yes | below 0.05 | 26 | 0.73 | 0.541 (0.443 to 0.639) |
+| hound | no | 0.05 to 0.45 | 37 | 0.57 | 0.466 (0.386 to 0.551) |
+| hound | no | 0.45 or more | 3 | — | — |
+| hound | no | below 0.05 | 904 | 0.70 | 0.511 (0.487 to 0.534) |
+
+Readings:
+
+- The spitz lead sits in 25 dogs whose owners name a husky or malamute and whose spitz ancestry is
+  0.45 or more. Their owners reported howling "Sometimes" on average.
+- Among near-purebred dogs, owner naming and high spitz ancestry almost coincide: no owner-named dog
+  has spitz ancestry below 0.05, and only 2 high-ancestry dogs are unnamed. So the release cannot separate them
+  in this half.
+- 13 unnamed dogs with spitz ancestry of 0.05 to 0.45 howled like baseline dogs. That fits either a
+  dose effect (only high ancestry matters) or an owner-belief effect. The interval is wide.
+- On the hound side, the owner-named dogs with high ancestry howl more than baseline (0.668), but
+  unnamed carriers do not (0.466). In #115's admixed dogs the hound link also sat in owner-named
+  mixes. In both halves, the ancestry link with reported howling is concentrated in dogs whose owners
+  name the breed.
+- 26 owner-named hound dogs have hound ancestry below 0.05 (for example coonhounds, foxhounds or
+  greyhounds, which the panel lacks or the rule matches). Their share, 0.541, includes 0.5.
+
+## Self-check
+
+A second route shares no code with the harness: pandas reading of the zip members,
+`scipy.stats.spearmanr`, its own selection, relatives and owner-label steps, and its own bootstrap
+(2,000 draws) and permutation (5,000) loops with seed 7. Counts (1,026, 2, 1,011), owner-label counts
+(119, 15, 40), all three point estimates and the head-to-head share matched to 1e-9. Intervals: rho_S
++0.101 to +0.233, rho_H −0.013 to +0.111, D +0.029 to +0.211; permutation p 0.0002 and 0.11. Same
+verdict. Result: **PASS**. A second run of the harness reproduced the result and count JSON files
+byte for byte. This is a self-check by the same agent, not an independent check.
+
+## Evidence strength
+
+Weak to moderate, at the cap set before scoring. Moderate for the narrow statement: in near-purebred
+Darwin's Ark dogs, owners report more howling for dogs with husky or malamute ancestry than for dogs
+with scent-hound ancestry, and the link is specific to howling. The interval for D is clear of 0 but
+not by much (+0.026), and it is robust to the relatives step. Weak for anything about ancestry as a
+cause, or about S75's wolf-likeness account: the lead rests on about 25 owner-named, high-ancestry
+dogs, and it does not survive the owner-label exclusion. It also largely restates the paper's own
+breed-level report that siberian husky owners report more howling.
+
+## Limits
+
+- Owner reports of how often the dog howls. Not recordings, not replies to howls, not a context label.
+  Nothing here says what a howl means.
+- In near-purebred dogs, owner naming and high spitz ancestry almost coincide. The owner-label control
+  removes nearly all high-ancestry spitz dogs, so it tests dose and belief together.
+- The owner-label control had 15 spitz carriers, exactly the bar. Its interval is wide.
+- Two spitz breeds, and husky carries most of the link. "Wolf-like" here means two northern spitz
+  breeds, not S75's continuous genetic distance to the wolf.
+- S75 measured replies to played wolf howls in the lab; this measures everyday howling frequency.
+- The hound panel lacks coonhounds and foxhounds; 26 owner-named hound dogs have little panel hound
+  ancestry.
+- No owner or household ID is released. Unrelated dogs of one owner share a respondent.
+- Nothing is adjusted for age, sex or size.
+- The paper's breed-level report overlaps these dogs, so the direction was partly foreseeable.
+
+## Next test
+
+Separate owner label from spitz ancestry across both halves of the release. Pool all genotyped
+Darwin's Ark dogs whose owner breed fields name no spitz breed (no "husky" or "malamute"), prune
+relatives across the pooled set, and test whether Q17 rises with husky + malamute ancestry among them,
+with Q64 as the control. Freeze it before reading the pooled owner fields. In #115's admixed half, 137
+dogs had husky ancestry of 0.05 or more (owner-named ones not yet removed), so the pooled test
+should have more unnamed carriers than the 13 here. It is partly
+foreseeable: #115 already read the admixed answers (husky alone +0.069 there, exploratory). A clean
+answer needs a second genotyped owner-survey release with breed ancestry and a howling item.
+
+## Reproduce
+
+From a clean worktree of this branch, with the archive downloaded from
+[Zenodo](https://zenodo.org/records/6522639/files/DarwinsArk.zip) and checked against the MD5 and
+SHA-256 above (the loop's read-only copy is `work/cache/darwinsark/DarwinsArk.zip`):
+
+```
+Z=path/to/DarwinsArk.zip
+python -I experiments/darwins_ark_purebred_howl.py --count "$Z" > COUNT.json      # pre-scoring count, no answers
+python -I experiments/darwins_ark_purebred_howl.py "$Z" > RESULT.json             # frozen primary, secondaries, controls
+python -I experiments/darwins_ark_purebred_howl_explore.py "$Z" > EXPLORE.json    # exploratory, after scoring
+python -I experiments/darwins_ark_purebred_howl_check.py "$Z" RESULT.json          # self-check: PASS
+python -m unittest tests.test_darwins_ark_purebred_howl
+```
+
+The three JSON files should equal the committed ones byte for byte (same seed, Python 3.13.13, numpy
+2.4.6, scipy 1.17.1). The self-check needs pandas 3.1.2. Set `OMP_NUM_THREADS=2` on a shared machine.
+
 ## Handoffs and track record
 
 - Track ID, parent contribution, exact plan commit, and verified PR: T-53; parent
   [#115](https://github.com/lazarevtill/pets2human/pull/115) (its frozen next test) and
-  [#53](https://github.com/lazarevtill/pets2human/pull/53); plan commit: this commit; PR to follow.
+  [#53](https://github.com/lazarevtill/pets2human/pull/53); plan commit `936d4e4`; harness and
+  pre-scoring count `603b01b`; [PR #122](https://github.com/lazarevtill/pets2human/pull/122).
 - Track owner / data steward / analyst / checker: @lazarevtill accountable. Claude Code (Opus 5.5) is
   the track owner's agent, data steward, analyst and first self-check (role overlap stated). An
   independent checker agent replays afterwards.
 - Output from each role and unresolved responsibility: steward: S414 pins reused from #115, CC0 basis
-  recorded, owner fields used only as an in-memory flag. Analyst: pending.
-- Independent replay or self-check; separate fresh-data replication if any: pending.
-- Links to contribution log, source-use row and proposed discovery impact: added with the result.
+  recorded, owner breed fields reduced in memory to flags; no dog ID, kinship pair, owner text or
+  per-dog row published. Analyst: one scoring run at `603b01b`, then the exploratory script and the
+  self-check. Open: the independent replay.
+- Independent replay or self-check; separate fresh-data replication if any: self-check PASS (second
+  route, same data). This is new dogs from the same release as #115, not a replication in another
+  population.
+- Links to contribution log, source-use row and proposed discovery impact:
+  [LOG.md](../../LOG.md#contributions), [SOURCES.md use log](../../SOURCES.md#use-log) and
+  [S414](../../SOURCES.md#source-ledger), [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md):
+  no discovery changed.
