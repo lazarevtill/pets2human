@@ -1,4 +1,4 @@
-# Run: while the owner is away, do a dog's whines fall in the same minutes as its time at the door?
+# Run: while the owner is away, do a dog's whines fall in the same episodes as its time at the door?
 
 - Status: **plan frozen, not scored**
 - Species and scope: 64 pet dogs in the Strange Situation Procedure, seven short episodes each. Table of counts and seconds, no audio
