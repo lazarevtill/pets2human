@@ -61,6 +61,10 @@ class Rule(unittest.TestCase):
             if isinstance(row, dict):
                 self.assertEqual(set(row), set(pair))
 
+    def test_exploratory_output_has_no_means(self):
+        path = Path(__file__).resolve().parents[1] / "research/runs/2026-12-24-t53-darwins-ark-purebred-howl-explore.json"
+        self.assertNotIn("mean", path.read_text())
+
     def test_excludes(self):
         self.assertTrue(h.excludes([0.01, 0.2], 1))
         self.assertTrue(h.excludes([-0.2, -0.01], -1))

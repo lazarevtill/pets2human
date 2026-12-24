@@ -3,8 +3,9 @@
     python -I experiments/darwins_ark_purebred_howl_explore.py DarwinsArk.zip > EXPLORE.json
 
 Same kept dogs as darwins_ark_purebred_howl.py. Each kept dog falls in a cell of (owner names the set's breeds: yes/no)
-x (summed ancestry of the set: below 0.05, 0.05 to below 0.45, 0.45 or more). Per cell: dogs, mean Q17 code, and the
-share of the cell's dogs reported to howl more than baseline dogs (+ half ties), with a per-group bootstrap. Baseline:
+x (summed ancestry of the set: below 0.05, 0.05 to below 0.45, 0.45 or more). Per cell: dogs and the share of the
+cell's dogs reported to howl more than baseline dogs (+ half ties), with a per-group bootstrap. No mean answer is
+printed: cell means combined by subtraction could reveal one dog's answer. Baseline:
 dogs that carry neither set (both sums below 0.05) and whose owners name neither. Spitz named: an owner breed field
 contains "husky" or "malamute". Hound named: one contains "hound", "beagle" or "basset". Owner text is reduced to these
 flags in memory. Aggregates only; cells under 5 dogs give counts only.
@@ -31,8 +32,7 @@ def table(q, x, named, base):
         for band, lo, hi in (("below_0.05", 0, h.CARRY), ("0.05_to_0.45", h.CARRY, h.CUT), ("0.45_or_more", h.CUT, 2)):
             m = (named == nm) & (x >= lo) & (x < hi)
             cell = {"dogs": int(m.sum())}
-            if m.sum() >= MIN_CELL:  # smaller cells give counts only, so no near per-dog answer is shown
-                cell["mean_q17"] = float(q[m].mean())
+            if m.sum() >= MIN_CELL:  # smaller cells give counts only
                 r = h.head_to_head(q[m], q[base])
                 cell.update(share_vs_baseline=r["share"], ci=r["ci"])
             out[f"{'named' if nm else 'not_named'}, {band}"] = cell
@@ -54,7 +54,7 @@ def main(path):
     ns, nh = (np.array([flags[k].get(d, False) for d in kept]) for k in ("spitz", "hound"))
     base = (S < h.CARRY) & (H < h.CARRY) & ~ns & ~nh
     res = {"label": "exploratory, chosen after scoring",
-           "baseline": {"dogs": int(base.sum()), "mean_q17": float(q[base].mean())},
+           "baseline": {"dogs": int(base.sum())},
            "spitz": table(q, S, ns, base), "hound": table(q, H, nh, base),
            "setup": {"seed": h.SEED, "boot": h.BOOT, "min_cell_for_share": MIN_CELL}}
     json.dump(res, sys.stdout, indent=1)

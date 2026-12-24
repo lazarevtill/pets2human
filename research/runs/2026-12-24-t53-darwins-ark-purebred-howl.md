@@ -474,29 +474,32 @@ sits.
 
 Each kept dog is placed by whether an owner breed field names the set (spitz: "husky" or "malamute";
 hound: "hound", "beagle" or "basset") and by its ancestry band. Each cell is compared with 864
-baseline dogs that carry neither set and whose owners name neither (mean code 0.65). The share is the
-chance that a cell's dog is reported to howl more than a baseline dog (plus half ties). Cells under 5
-dogs give counts only.
+baseline dogs that carry neither set and whose owners name neither. The share is the chance that a
+cell's dog is reported to howl more than a baseline dog (plus half ties). Cells under 5 dogs give
+counts only. No mean answer is published: combined by subtraction with the overall answer counts,
+the cell means of the first version could reveal one dog's answer (the same issue as the
+maintainer's correction above). The first version of this table, committed in `408e805`, showed them;
+the shares and intervals are unchanged.
 
-| Set | Owner names it | Ancestry | Dogs | Mean Q17 code | Share vs baseline |
-| --- | --- | --- | --- | --- | --- |
-| spitz | yes | 0.45 or more | 25 | 2.12 | **0.837 (0.769 to 0.895)** |
-| spitz | yes | 0.05 to 0.45 | 1 | — | — |
-| spitz | yes | below 0.05 | 0 | — | — |
-| spitz | no | 0.45 or more | 2 | — | — |
-| spitz | no | 0.05 to 0.45 | 13 | 0.85 | 0.511 (0.368 to 0.669) |
-| spitz | no | below 0.05 | 970 | 0.67 | 0.507 (0.485 to 0.530) |
-| hound | yes | 0.45 or more | 35 | 1.23 | 0.668 (0.578 to 0.752) |
-| hound | yes | 0.05 to 0.45 | 6 | 1.00 | 0.631 (0.431 to 0.823) |
-| hound | yes | below 0.05 | 26 | 0.73 | 0.541 (0.443 to 0.639) |
-| hound | no | 0.05 to 0.45 | 37 | 0.57 | 0.466 (0.386 to 0.551) |
-| hound | no | 0.45 or more | 3 | — | — |
-| hound | no | below 0.05 | 904 | 0.70 | 0.511 (0.487 to 0.534) |
+| Set | Owner names it | Ancestry | Dogs | Share vs baseline |
+| --- | --- | --- | --- | --- |
+| spitz | yes | 0.45 or more | 25 | **0.837 (0.769 to 0.895)** |
+| spitz | yes | 0.05 to 0.45 | 1 | — |
+| spitz | yes | below 0.05 | 0 | — |
+| spitz | no | 0.45 or more | 2 | — |
+| spitz | no | 0.05 to 0.45 | 13 | 0.511 (0.368 to 0.669) |
+| spitz | no | below 0.05 | 970 | 0.507 (0.485 to 0.530) |
+| hound | yes | 0.45 or more | 35 | 0.668 (0.578 to 0.752) |
+| hound | yes | 0.05 to 0.45 | 6 | 0.631 (0.431 to 0.823) |
+| hound | yes | below 0.05 | 26 | 0.541 (0.443 to 0.639) |
+| hound | no | 0.05 to 0.45 | 37 | 0.466 (0.386 to 0.551) |
+| hound | no | 0.45 or more | 3 | — |
+| hound | no | below 0.05 | 904 | 0.511 (0.487 to 0.534) |
 
 Readings:
 
 - The spitz lead sits in 25 dogs whose owners name a husky or malamute and whose spitz ancestry is
-  0.45 or more. Their owners reported howling "Sometimes" on average.
+  0.45 or more.
 - Among near-purebred dogs, owner naming and high spitz ancestry almost coincide: no owner-named dog
   has spitz ancestry below 0.05, and only 2 high-ancestry dogs are unnamed. So the release cannot separate them
   in this half.
@@ -517,12 +520,15 @@ A second route shares no code with the harness: pandas reading of the zip member
 (119, 15, 40), all three point estimates and the head-to-head share matched to 1e-9. Intervals: rho_S
 +0.101 to +0.233, rho_H −0.013 to +0.111, D +0.029 to +0.211; permutation p 0.0002 and 0.11. Same
 verdict. Result: **PASS**. A second run of the harness reproduced the result and count JSON files
-byte for byte. This is a self-check by the same agent, not an independent check.
+byte for byte; after the maintainer's correction, the current harness again reproduced the
+corrected result JSON byte for byte and the self-check again printed PASS. This is a self-check by
+the same agent, not an independent check.
 
-Repository tests: all 699 tests pass, 2 skipped. On the overloaded machine (load average above
-170) they ran in three parts: modules `test_a*` to `test_c*` (197 tests) in one
+Repository tests at `408e805`: all 699 tests pass, 2 skipped. On the overloaded machine (load
+average above 170) they ran in three parts: modules `test_a*` to `test_c*` (197 tests) in one
 `python -m unittest discover -s tests -v` run, then the other 225 and 277 tests as two module
-shards with `PYTHONPATH=tests`.
+shards with `PYTHONPATH=tests`. The maintainer's correction added one output test and the
+exploratory fix another; the module's 13 tests pass, and no other module changed.
 
 ## Evidence strength
 
