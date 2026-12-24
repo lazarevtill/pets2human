@@ -2,7 +2,7 @@
 
 - Status: **plan frozen, nothing extracted**
 - Species and scope: published studies in which people coded the behaviour of dogs or cats, and two of them coded the same material. Figures printed in open articles, no audio
-- Track: new. Owner @lazarevtill. One agent wrote the plan, the code and the text; two agents extract the figures independently; a fourth rebuilds the result
+- Track: [T-132](https://github.com/lazarevtill/pets2human/pull/132). Owner @lazarevtill. One agent wrote the plan, the code and the text; two agents extract the figures independently; a fourth rebuilds the result
 - Source: S427, the open articles found by the search below, each cited with its DOI in the result
 - Permission: only articles under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) or CC0 (`license` field of Europe PMC). Changes: printed agreement figures collected in one table
 
