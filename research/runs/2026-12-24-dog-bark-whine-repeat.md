@@ -1,7 +1,7 @@
 # Run: does the same dog wag its tail less when it mostly whines than when it mostly barks? T-129 on other dogs
 
 **Short answer: undecided.** In 17 other shelter dogs, mostly whining minutes had 1.3 fewer of twelve intervals with tail wagging than mostly barking minutes (95% interval 3.5 fewer to 1.0 more; p = 0.39). This fits T-129's difference and no difference equally well.
-The test was weaker than its plan said: it would have found a difference as large as T-129's only about half of the time.
+The test was probably weaker than its plan said: estimated after scoring, it would have found a difference as large as T-129's roughly half of the time.
 
 - Status: **inconclusive**. Plan `9a57536`, amended before scoring at `4971a90` and `6b1090f`, scored once at `6b1090f`. Rebuilt by a second agent from the plan alone, same numbers ([independent check](#independent-check))
 - Species and scope: 61 dogs of one shelter in Montana, 2017 and 2018, up to 28 one-minute videos each over seven days. Table of counts, no audio
@@ -95,9 +95,9 @@ Scored once at `6b1090f`, exit 0. [Output](2026-12-24-dog-bark-whine-repeat.json
 - Lying (+0.065), sitting (−0.000) and standing (+0.024) show no clear difference either.
 - With five dogs a p-value cannot fall below 0.06, so none is given in that row.
 
-### The plan overstated what this test could find
+### The plan probably overstated what this test could find
 
-The plan promised that a difference of 0.21 would be found "about 9 times in 10". That came from shuffling the labels inside dogs, which leaves out how much dogs differ from each other. The real standard error is 0.096, not 0.062. **The true figure is about 5 in 10 for 0.21 and 1 in 10 for half of it.** [T-124](https://github.com/lazarevtill/pets2human/pull/124) had the same error in its plan. Later plans here should take the spread between dogs, not a shuffle.
+The plan promised that a difference of 0.21 would be found "about 9 times in 10". That came from shuffling the labels inside dogs, which leaves out how much dogs differ from each other. The observed interval implies a standard error of about 0.096, not 0.062. **Estimated after scoring,** the chance is roughly 5 in 10 for 0.21 and 1 in 10 for half of it, with a t-distribution or simulation for 17 dogs. A simpler normal calculation gives 59% and 20%; [#136](https://github.com/lazarevtill/pets2human/pull/136) explains it. All of these treat the observed spread as exact and cannot establish the actual power. [T-124](https://github.com/lazarevtill/pets2human/pull/124) had the same error in its plan. Later plans here should take the spread between dogs, not a shuffle.
 
 ### Independent check
 
