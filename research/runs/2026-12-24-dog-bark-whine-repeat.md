@@ -1,6 +1,9 @@
 # Run: does the same dog wag its tail less when it mostly whines than when it mostly barks? T-129 on other dogs
 
-- Status: **plan frozen, not scored**
+**Short answer: undecided.** In 17 other shelter dogs, mostly whining minutes had 1.3 fewer of twelve intervals with tail wagging than mostly barking minutes (95% interval 3.5 fewer to 1.0 more; p = 0.39). This fits T-129's difference and no difference equally well.
+The test was weaker than its plan said: it would have found a difference as large as T-129's only about half of the time.
+
+- Status: **inconclusive**. Plan `9a57536`, amended before scoring at `4971a90` and `6b1090f`, scored once at `6b1090f`. Rebuilt by a second agent from the plan alone, same numbers ([independent check](#independent-check))
 - Species and scope: 61 dogs of one shelter in Montana, 2017 and 2018, up to 28 one-minute videos each over seven days. Table of counts, no audio
 - Track: [#138](https://github.com/lazarevtill/pets2human/pull/138), repeat of [T-129](https://github.com/lazarevtill/pets2human/pull/129) on other dogs, with every dog compared with itself as there. Owner @lazarevtill; one agent did the data, analysis and writing; a second agent rebuilds the result blind after scoring
 - Source: **S432**, Erica Feuerbacher (2023), [Cohousing_Behavior_Cortisol_LOS](https://doi.org/10.7294/21971306.v2), University Libraries, Virginia Tech, raw data file (MD5 `a62f38e4…`), for Grace Hecker, Katherine Martineau, Mariah Scheskie, Rhonda Hammerslough and Erica N. Feuerbacher (2024), [Effects of single- or pair-housing on the welfare of shelter dogs](https://doi.org/10.1371/journal.pone.0301137), PLOS ONE 19(6):e0301137
@@ -69,3 +72,60 @@ python -m unittest tests.test_dog_bark_whine_repeat
 python -m experiments.dog_bark_whine_repeat inspect TABLE.xlsx
 python -m experiments.dog_bark_whine_repeat score TABLE.xlsx
 ```
+
+---
+
+## Results
+
+Scored once at `6b1090f`, exit 0. [Output](2026-12-24-dog-bark-whine-repeat.json). Difference: share of the minute with tail wagging in whining minutes minus barking minutes of the same dog, filmed the same way.
+
+| Videos | Dogs | Whining minus barking (95% interval) | p |
+| --- | ---: | --- | ---: |
+| **All (primary)** | 17 | **−0.109 (−0.295 to +0.080)** | 0.39 |
+| Filmed by a person at the kennel | 8 | −0.028 (−0.124 to +0.105) | 0.56 |
+| Filmed by webcam | 15 | −0.148 (−0.414 to +0.125) | 0.43 |
+| Dogs without recorded proximity to another dog | 14 | −0.134 (−0.330 to +0.066) | 0.31 |
+| Only whining against only barking | 13 | −0.153 (−0.471 to +0.170) | 0.54 |
+| Same dog on the same day | 6 | −0.067 (−0.529 to +0.409) | 0.87 |
+| Dog stood all minute | 5 | −0.187 (−0.417 to +0.199) | not given |
+| *T-129, for comparison* | *45* | *−0.211 (−0.293 to −0.132)* | *0.0004* |
+
+- **By the frozen table: inconclusive.** Leaving out one dog keeps the number between −0.142 and −0.020.
+- **What the data exclude:** only a drop of more than 0.295 and a rise of more than 0.08.
+- Lying (+0.065), sitting (−0.000) and standing (+0.024) show no clear difference either.
+- With five dogs a p-value cannot fall below 0.06, so none is given in that row.
+
+### The plan overstated what this test could find
+
+The plan promised that a difference of 0.21 would be found "about 9 times in 10". That came from shuffling the labels inside dogs, which leaves out how much dogs differ from each other. The real standard error is 0.096, not 0.062. **The true figure is about 5 in 10 for 0.21 and 1 in 10 for half of it.** [T-124](https://github.com/lazarevtill/pets2human/pull/124) had the same error in its plan. Later plans here should take the spread between dogs, not a shuffle.
+
+### Independent check
+
+A second agent rebuilt the test from the amended plan before opening the code or the score. All differences are the same; exact p for the primary 0.393. Its further looks (about 45, exploratory, chosen after the score):
+
+- **This test and T-129 cannot be told apart:** their difference is +0.10 (−0.10 to +0.31).
+- **Few dogs decide it.** The largest dog has 16% of the weight, the top five 52%. Eight dogs lie below zero, two at zero, seven above. Without the most negative dog the number is −0.020.
+- **Weak labels may blur it.** 26 of the 132 labels rest on a single interval. With a margin of two or more it is −0.30 (−0.46 to −0.06; p = 0.057; 11 dogs), with six calling intervals or fewer it is +0.01. A neighbour's call noted for the wrong dog would do this. The cuts were chosen after the score, so this is a lead and no result.
+- A number pooled with T-129 is not reported. It was not planned, and 85% of it would be T-129 itself.
+
+### Rivals left
+
+- Wrong or weak labels hide a difference; or T-129's difference is smaller than it looked, or special to its shelter. These data cannot choose.
+- In 28 of the 132 videos the posture codes add up to less than the full minute, so the dog, and its tail, may have been out of view.
+
+### What this can be used for
+
+- **T-129 is neither confirmed nor refuted.** Its place in the count of all tests does not change.
+- The words "repeated", "not repeated" or "same direction, so it supports T-129" would all be wrong.
+
+**One next test.** About 40 dogs with both kinds of minute, with only labels that rest on two or more intervals, fixed in advance.
+
+### Not checked
+
+The videos, who coded them, how well coders agreed, and whether the tail could be seen.
+
+### Roles and sources
+
+- Owner @lazarevtill. One agent did the data, analysis and writing. A second agent did the independent check.
+- Data: Erica Feuerbacher, [Virginia Tech 10.7294/21971306](https://doi.org/10.7294/21971306.v2), 2023, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+- [Log](../../LOG.md), [sources](../../SOURCES.md) and [discovery review](../../DISCOVERY_REVIEWS.md): one row each
