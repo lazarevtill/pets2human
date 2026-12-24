@@ -1,6 +1,6 @@
 # Run: does YAMNet name Meow or Purr on iNaturalist dog recordings?
 
-- Status: **Descriptive result. [Independent check](https://github.com/lazarevtill/pets2human/pull/123#issuecomment-8019860107) passed; source review still open with the maintainer.** Under #76's rule, YAMNet named Meow or Purr on 18 of 349 dog-labelled recordings from 247 accounts. The observer-weighted rate was **0.058 (95% interval 0.032 to 0.087)**. The longest third had a higher rate of 0.124 (0.065 to 0.194). The recordings lack verified labels for the presence or absence of cat calls. Plan `5951466` preceded scoring. [Results](#results-scored-once-2026-12-24)
+- Status: **Descriptive result. [Independent check](https://github.com/lazarevtill/pets2human/pull/123#issuecomment-8019860107) passed; existing aggregate report accepted for the documented use. Further media use remains on hold.** Under #76's rule, YAMNet named Meow or Purr on 18 of 349 dog-labelled recordings from 247 accounts. The observer-weighted rate was **0.058 (95% interval 0.032 to 0.087)**. The longest third had a higher rate of 0.124 (0.065 to 0.194). The recordings lack verified labels for the presence or absence of cat calls. Plan `5951466` preceded scoring. [Results](#results-scored-once-2026-12-24)
 - Species and scope: iNaturalist observations labelled as dogs (S316) with cat observations as a reference (S88). The measured outcome is a label assigned by YAMNet (S65).
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.5) acts as track owner, data steward, analyst and first self-checker, in sequence. An independent checker agent replayed the run ([check](https://github.com/lazarevtill/pets2human/pull/123#issuecomment-8019860107), pass).
 - Repository commit, runtime version, date, command: branch `loop-t76-yamnet-inat-dog-specificity` from `781ac5b`; Python 3.13.13 in an own venv with [the T-76 pins](../../experiments/yamnet_cat_labels_requirements.txt) (ai-edge-litert 2.5.0, numpy 2.4.6) and macOS `afconvert`; 2026-12-24. Commands in [Reproduction](#reproduction) ([script](../../experiments/yamnet_inat_dog_specificity.py), written after the plan commit).
@@ -20,11 +20,19 @@
 - Conclusion, no stronger than the evidence: see [Conclusion](#conclusion).
 - One next discriminating test: see [Next test](#one-next-discriminating-test).
 
+## Scope of the source decision
+
+The maintainer accepts the **existing public aggregate report** for the documented local non-commercial use. The review relied on the [independent inventory check](https://github.com/lazarevtill/pets2human/pull/123#issuecomment-8019860107), pinned manifest digests, licence counts, the description filter and the public outputs. The maintainer did not access private files. The checker disclosed a media replay after the hold. This decision does not retroactively authorize that action.
+
+The [iNaturalist licence guidance](https://help.inaturalist.org/en/support/solutions/articles/151000173511-how-do-licenses-work-on-inaturalist-should-i-change-my-licenses-) distinguishes observation descriptions from sounds. The reported sound inventories exclude ND and unlicensed sounds. R5 checked the observation licence separately. The [terms](https://www.inaturalist.org/pages/terms) restrict commercial AI training. This analysis used a fixed tagger locally and reported only aggregates. Individual creator credits remain private with the source records.
+
+The draft still needs review. Further media downloads, analysis, description processing and segment replay remain on hold. The [FSD50K 1.0 metadata](https://zenodo.org/records/4060432) counts below credit Eduardo Fonseca, Xavier Favory, Jordi Pons, Frederic Font and Xavier Serra. Dataset curation is CC BY. Clip permissions are separate and remain unresolved. Absence of a cat label is a screening criterion. Confirm acoustic absence independently before treating any clip as a verified negative. The #85 limits remain unchanged.
+
 ## Maintainer review after scoring (2026-12-24)
 
 The original plan below used dog observations as presumed negatives. An observation identifies the focal animal. Other sounds may occur in the recording. The counts support a naming rate conditional on the dataset and recording lengths. Specificity and false-positive rates require verified negative examples.
 
-The following plan and source statements preserve the author's rationale at the time of scoring. The outstanding [source review](https://github.com/lazarevtill/pets2human/pull/123#issuecomment-8016687196) covers the individual recordings, observation descriptions, permissions for this use and required credit. Hold media analysis and segment replay until those checks are complete. The maintainer checked the public aggregates and synthetic tests only.
+The following plan and source statements preserve the author's rationale at the time of scoring. The initial [source review](https://github.com/lazarevtill/pets2human/pull/123#issuecomment-8016687196) covers the individual recordings, observation descriptions, permissions for this use and required credit. Hold media analysis and segment replay until those checks are complete. The maintainer checked the public aggregates and synthetic tests only.
 
 ## Changes after independent check (2026-12-24)
 
@@ -32,12 +40,12 @@ The [independent check](https://github.com/lazarevtill/pets2human/pull/123#issue
 
 - **What the checker replayed.** `score` from the PR head gave a JSON byte-identical to the committed one. The checker's own code, which does not import the PR module, matched the eligibility, the 18 named files, the primary 0.0578 (0.0318 to 0.0868) and the cat reference. An earlier attempt of the check ran `listen` from `b772d2a`; its window scores were byte-identical to the author's.
 - **Process disclosure (checker side).** That `listen` run was at about 02:11 to 02:21 UTC, after the maintainer's 01:52 UTC hold on media analysis. The checker disclosed it. The checker's later run used `score` only: it re-hashed the cached files and read the CC-licensed descriptions in memory, and decoded no audio.
-- **Rights (finding 3).** The checker found no missing or conflicting right for this exact use: each sound has its own CC licence and none is ND; the use is local non-commercial analysis with an unchanged model; only aggregates are published; the iNaturalist Terms bar only commercial AI training, and nothing is trained. Whether the source review can close is the maintainer's decision, so the PR stays in draft. The status line, evidence strength, handoffs and the LOG, SOURCES and DISCOVERY_REVIEWS rows now cite the check instead of "independent replay pending".
+- **Rights (finding 3).** The checker found no missing or conflicting right for this exact use: each sound has its own CC licence and none is ND; the use is local non-commercial analysis with an unchanged model; only aggregates are published; the iNaturalist Terms bar only commercial AI training, and nothing is trained. The later maintainer decision above covers the aggregate report only. The status line, evidence strength, handoffs and the LOG, SOURCES and DISCOVERY_REVIEWS rows now cite the check instead of "independent replay pending".
 - **R5 language (finding 1).** R5 matches English words only. This is now in [Limits](#limits). The R5 word list is not changed, because a wider list chosen now would be a change after seeing results.
 - **Next test (finding 2).** The old line was a precondition. It is replaced by a concrete test on verified negatives in [Next test](#one-next-discriminating-test). The old text is kept there, struck through. The clip and uploader counts in it come from the cached FSD50K metadata only (labels and clip info); no FSD50K media was read.
 - **Marginal names (finding 4, the checker's exploratory rival).** One line is added under [Rival checks, results](#rival-checks-results). It supports R1.
 - **Not rerun by the author.** `listen` and `score` were not run again, because the maintainer asked for no further recording or segment scoring until the source review ends. The script and the JSON are unchanged since `b772d2a`, so the checker's byte-identical `score` replay still applies. Only text changed. The synthetic tests and the full test suite were rerun at this revision (see [Reproduction](#reproduction)).
-- **Private scores deleted.** As the plan says, the private per-file window scores were deleted after the independent check. A new `score` replay now needs `listen` first, which waits for the source review.
+- **Private scores deleted.** As the plan says, the private per-file window scores were deleted after the independent check. A new `score` replay now needs `listen` first, which remains on hold.
 
 ## Question
 
@@ -220,7 +228,7 @@ The plan specified these checks before scoring. They describe the scope of the p
 
 ## Evidence strength
 
-**Descriptive only.** The rate is estimated for these 247 accounts with this mix of recording lengths. The author's self-check reproduced the aggregate. An [independent check](https://github.com/lazarevtill/pets2human/pull/123#issuecomment-8019860107) replayed `score` byte for byte and matched the main numbers with its own code. The input-rights review remains open with the maintainer.
+**Descriptive only.** The rate is estimated for these 247 accounts with this mix of recording lengths. The author's self-check reproduced the aggregate. An [independent check](https://github.com/lazarevtill/pets2human/pull/123#issuecomment-8019860107) replayed `score` byte for byte and matched the main numbers with its own code. See the [scope of the source decision](#scope-of-the-source-decision).
 
 ## Limits
 
@@ -239,13 +247,13 @@ YAMNet assigned Meow or Purr to about 6% of the sampled dog-labelled recordings 
 
 ## One next discriminating test
 
-Run #76's rule unchanged on dog clips with verified absence of cat sounds. FSD50K's evaluation set is labelled exhaustively for its vocabulary, which includes Cat, Meow, Purr and Hiss. Its metadata lists 190 evaluation clips labelled Dog, Bark or Growling and none of those four cat labels, from 141 uploaders (counted from the cached metadata only; no media read). Freeze before scoring: uploaders as units, the observer-weighted Meow-or-Purr naming rate, the 0.10 bar, the 5 clips with both dog and cat labels kept out, and a report by length thirds. If the upper bound is 0.10 or less, the rule meets the bar on verified negatives, which this PR could not show. If the lower bound is 0.10 or more, YAMNet names dog sound as Meow or Purr too often for Q23. Otherwise it is inconclusive. This needs FSD50K media use cleared first; #114 is on hold for that.
+First independently confirm the absence of cat sounds in candidate clips after source clearance. Run #76’s rule unchanged on verified negatives only. FSD50K's evaluation set is labelled exhaustively for its vocabulary, which includes Cat, Meow, Purr and Hiss. Its metadata lists 190 evaluation clips labelled Dog, Bark or Growling and none of those four cat labels, from 141 uploaders (counted from the cached metadata only; no media read). Freeze before scoring: uploaders as units, the observer-weighted Meow-or-Purr naming rate, the 0.10 bar, the 5 clips with both dog and cat labels kept out, and a report by length thirds. If the upper bound is 0.10 or less, the rule meets the bar on verified negatives, which this PR could not show. If the lower bound is 0.10 or more, YAMNet names dog sound as Meow or Purr too often for Q23. Otherwise it is inconclusive. This needs FSD50K media use cleared first; #114 is on hold for that.
 
 ~~Resolve source permissions and attribution before any further use. A future test of specificity would also require independently verified labels for cat-call presence and absence. The original 10-second segment proposal would address duration only.~~ (replaced after the independent check: a precondition, not a test)
 
 ## Reproduction
 
-The author's commands below document the original run with pinned packages. Media access, scoring and segment replay are on hold pending source review. The synthetic tests need no recordings.
+The author's commands below document the original run with pinned packages. Media access, scoring and segment replay remain on hold. The decision covers the existing aggregate report only. The synthetic tests need no recordings.
 
 ```
 uv venv --python 3.13 venv && VIRTUAL_ENV=$PWD/venv uv pip install -r experiments/yamnet_cat_labels_requirements.txt
@@ -263,6 +271,6 @@ venv/bin/python -m experiments.yamnet_inat_dog_specificity score DOG_DIR CAT_DIR
 
 - Track ID, parent contribution, exact plan commit, and verified PR: T-76; parents [#76](https://github.com/lazarevtill/pets2human/pull/76), [#85](https://github.com/lazarevtill/pets2human/pull/85), [#114](https://github.com/lazarevtill/pets2human/pull/114). Plan commit `5951466`. PR [#123](https://github.com/lazarevtill/pets2human/pull/123).
 - Track owner / data steward / analyst / checker: Claude Code (Opus 5.5) as track owner, data steward, analyst and first self-checker, in sequence, under @lazarevtill. The roles overlap in one agent. A separate checker agent did the [independent check](https://github.com/lazarevtill/pets2human/pull/123#issuecomment-8019860107).
-- Output from each role and unresolved responsibility: data steward, the data and terms section and the privacy check; analyst, the script, test, JSON and results; self-checker, the second route above. Open items: the maintainer's decision on the source review, and verified event labels.
+- Output from each role and unresolved responsibility: data steward, the data and terms section and the privacy check; analyst, the script, test, JSON and results; self-checker, the second route above. Further media use and verified event labels remain open.
 - Independent replay or self-check: self-check by a second route matched exactly. [Independent check](https://github.com/lazarevtill/pets2human/pull/123#issuecomment-8019860107): pass, `score` replay byte-identical. No replication on new recordings.
 - Links to contribution log, source-use row and proposed discovery impact: [LOG.md](../../LOG.md), [SOURCES.md use log](../../SOURCES.md#use-log), [DISCOVERY_REVIEWS.md](../../DISCOVERY_REVIEWS.md). Proposed impact: no discovery changed; it qualifies the T-76 tool checks.
