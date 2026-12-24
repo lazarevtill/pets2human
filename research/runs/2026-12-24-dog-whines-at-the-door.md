@@ -2,7 +2,7 @@
 
 - Status: **plan frozen, not scored**
 - Species and scope: 64 pet dogs in the Strange Situation Procedure, seven short episodes each. Table of counts and seconds, no audio
-- Track: new. Owner @lazarevtill; one agent did the data, analysis and writing; a second agent rebuilds the result blind after scoring
+- Track: [T-135](https://github.com/lazarevtill/pets2human/pull/135). Owner @lazarevtill; one agent did the data, analysis and writing; a second agent rebuilds the result blind after scoring
 - Source: S429, Giacomo Riggio (2025), [Dog stress behaviours and physiology during the SSP](https://doi.org/10.5281/zenodo.17416858), Zenodo, file `Database.CSV` (MD5 `05169901…`), for Riggio, Borrelli, Atilgan, Russo, Diverio and Mariti (2026), [Veterinary Quarterly](https://doi.org/10.1080/01652176.2026.2682284)
 - Permission: the data are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) on the Zenodo record, which allows this analysis with credit. Changes: counts and seconds recombined into totals. The table holds dog numbers, breed and age; rows are not published
 - Labels, coded from video by the authors: **whines**, number of times the dog whined or yelped in an episode; **time at the door**, the authors' "door sniffing", in seconds. Neither is a meaning or an emotion
