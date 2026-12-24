@@ -112,6 +112,10 @@ def score(path):
     d = load(path)
     out = {"primary": summary(pairs(d, d["kind"]))}
     out["verdict"] = verdict(out["primary"])
+    out["videos"] = {"all": len(d["dog"]), "no_bark_or_whine": int((d["called"] == 0).sum()),
+                     "as_much_of_both": int(((d["called"] == 1) & np.isnan(d["kind"])).sum()),
+                     "mostly_barking": int((d["kind"] == 0).sum()), "mostly_whining": int((d["kind"] == 1).sum()),
+                     "dogs": len(np.unique(d["dog"])), "dogs_that_called": len(np.unique(d["dog"][d["called"] == 1]))}
     out["against_dogs_of_the_same_breed_group"] = summary(pairs(d, d["kind"], same_group=True))
     out["dog_at_the_front_all_minute"] = summary(pairs(d, d["kind"], d["front"]))
     out["days_at_least_14_apart"] = summary(pairs(d, d["kind"], near=FAR))

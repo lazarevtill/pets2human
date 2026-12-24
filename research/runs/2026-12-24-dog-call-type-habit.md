@@ -55,6 +55,15 @@ These cannot change the verdict.
 - "The day" joins everything that changes: the person, noise, food, health, time in the shelter. This test does not say what changed.
 - Dogs with one calling minute, or that never called, are not covered. One shelter, May to December 2012.
 
+## Amendment before scoring (2026-12-24, after the maintainer's comment on `e2da863`)
+
+Nothing had been scored. The primary number and the verdict rule stay as they are.
+
+- **Whom the number covers:** minutes with a call, in dogs with at least two such minutes under the same observer type. The output now also counts minutes without bark or whine, ties, and dogs that never called.
+- **Each dog counts once,** however many pairs it has.
+- **A habit is no proof of identity.** The same kennel, neighbours, coder or day of the week can make a dog's minutes alike.
+- **A change is no proof that the day has a meaning.** It says only that the kind of call is not fixed.
+
 ## Command
 
 `TABLE.xlsx` is the Dryad file; needs numpy, pandas and openpyxl.
