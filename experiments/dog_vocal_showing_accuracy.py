@@ -33,19 +33,43 @@ def load(path):
             "silent": np.stack([boxes(w, "go") + boxes(w, "mo") for w in POINTING], 1)}
 
 
-def per_dog(d, box, keep=None, ways=slice(None)):
-    """For each dog: share of vocal showings at `box` minus the share of silent ones, taken inside the same phase and
-    the same way of pointing, then averaged with weights v*s/(v+s). Cells without both kinds are left out."""
+def cells(d, box, keep=None, ways=slice(None)):
+    """Per phase and way of pointing: share of vocal showings at `box` minus the share of silent ones, and the weight
+    v*s/(v+s), which is zero for cells without both kinds."""
     v, s = d["vocal"][:, ways], d["silent"][:, ways]
     nv, ns, row = v.sum(2), s.sum(2), np.arange(len(box))
     ok = (nv > 0) & (ns > 0) & (box >= 0)[:, None]
     if keep is not None:
         ok &= keep[:, None]
     gap = v[row, :, box] / np.maximum(nv, 1) - s[row, :, box] / np.maximum(ns, 1)
-    w = np.where(ok, nv * ns / np.maximum(nv + ns, 1), 0)
+    return gap, np.where(ok, nv * ns / np.maximum(nv + ns, 1), 0)
+
+
+def per_dog(d, box, keep=None, ways=slice(None)):
+    """Weighted mean over each dog's cells."""
+    gap, w = cells(d, box, keep, ways)
     dogs, index = np.unique(d["dog"], return_inverse=True)
     top, bottom = np.bincount(index, (w * gap).sum(1)), np.bincount(index, w.sum(1))
     return top[bottom > 0] / bottom[bottom > 0]
+
+
+def per_dog_by_trial(d, box):
+    """Every cell counts the same inside a trial, and every trial the same inside a dog, however often it showed."""
+    gap, w = cells(d, box)
+    total = {}
+    for k in np.unique(d["trial"]):
+        m = d["trial"] == k
+        if (w[m] > 0).any():
+            total.setdefault(d["dog"][m][0], []).append(gap[m][w[m] > 0].mean())
+    return np.array([np.mean(x) for x in total.values()])
+
+
+def used(d):
+    """Dogs, trials and cells behind the primary number."""
+    _, w = cells(d, d["target"])
+    some = (w > 0).any(1)
+    return {"dogs": len(np.unique(d["dog"][some])), "trials": len(np.unique(d["trial"][some])), "cells": int((w > 0).sum()),
+            "cells_per_dog": sorted((int((w[d["dog"] == k] > 0).sum()) for k in np.unique(d["dog"][some])), reverse=True)}
 
 
 def owner_success(d):
@@ -95,6 +119,8 @@ def score(path):
     d = load(path)
     out = {"primary": summary(per_dog(d, d["target"]))}
     out["verdict"] = verdict(out["primary"])
+    out["used"] = used(d)
+    out["every_trial_counts_once"] = summary(per_dog_by_trial(d, d["target"]))
     out["owner_seated_phase_1"] = summary(per_dog(d, d["target"], d["phase"] == 1))
     out["without_trials_the_dog_fetched"] = summary(per_dog(d, d["target"], ~d["fetched"]))
     out["without_problem_trials"] = summary(per_dog(d, d["target"], ~d["problem"]))

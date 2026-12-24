@@ -36,12 +36,14 @@ class ShowingTest(unittest.TestCase):
         self.assertLess(abs(np.mean(runs)), 0.03)
 
     def test_by_hand(self):
-        d = {"dog": np.array([1, 1, 2]), "vocal": np.zeros((3, 4, 4)), "silent": np.zeros((3, 4, 4))}
+        d = {"dog": np.array([1, 1, 2]), "trial": np.array([0, 1, 2]), "target": np.zeros(3, int), "vocal": np.zeros((3, 4, 4)), "silent": np.zeros((3, 4, 4))}
         d["vocal"][0, 0], d["silent"][0, 0] = [1, 1, 0, 0], [1, 0, 0, 3]   # 1/2 against 1/4, weight 2*4/6
         d["vocal"][1, 2], d["silent"][1, 2] = [0, 1, 0, 0], [0, 1, 0, 0]   # 0 against 0, weight 1/2
         d["vocal"][2, 1] = [1, 0, 0, 0]                                    # no silent showing: left out
         got = t.per_dog(d, np.array([0, 0, 0]))
         np.testing.assert_allclose(got, [0.25 * (8 / 6) / (8 / 6 + 1 / 2)])
+        np.testing.assert_allclose(t.per_dog_by_trial(d, d["target"]), [(0.25 + 0) / 2])
+        self.assertEqual(t.used(d), {"dogs": 1, "trials": 2, "cells": 2, "cells_per_dog": [2]})
 
     def test_owner_success_by_hand(self):
         d = {"dog": np.array([1] * 4), "setting": np.zeros(4, int), "target": np.zeros(4, int),

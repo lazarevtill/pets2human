@@ -55,6 +55,14 @@ These cannot change the verdict.
 - Barks and whimpers are joined, so nothing can be said about a kind of call.
 - A dog knows the place because it saw the toy being hidden. A better aim would not show that it vocalises in order to tell the owner.
 
+## Amendment before scoring (2026-12-24, after the maintainer's comment on `fdcb6f4`)
+
+Nothing had been scored. The primary number and the verdict rule stay as they are.
+
+- **Added sensitivity:** every cell counts the same inside a trial and every trial the same inside a dog. A trial with many repeated showings then weighs no more than one with few.
+- **Added counts:** dogs, trials and matched cells behind the primary number.
+- **What a positive result would mean:** where a dog shows in both ways, its vocal showings hit the right box more often. The vocalising is scored together with a pointing part, so this would not show that the sound itself names a box, nor that it makes the owner find the toy.
+
 ## Command
 
 `TABLE.xlsx` is Online Resource 2; needs numpy, pandas and openpyxl.
