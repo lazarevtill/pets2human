@@ -1,0 +1,138 @@
+{
+ "source": "Feuerbacher (2023), doi 10.7294/21971306.v2, CC0 1.0",
+ "plan": "9a57536, amended 4971a90 and 6b1090f",
+ "scored_at": "6b1090f",
+ "primary": {
+  "dogs": 17,
+  "difference": -0.1092,
+  "ci": [
+   -0.2949,
+   0.0801
+  ],
+  "p": 0.3948,
+  "leave_one_dog_out": [
+   -0.1419,
+   -0.0203
+  ]
+ },
+ "verdict": "inconclusive",
+ "filmed_by_a_person": {
+  "dogs": 8,
+  "difference": -0.0284,
+  "ci": [
+   -0.1239,
+   0.1047
+  ],
+  "p": 0.5638,
+  "leave_one_dog_out": [
+   -0.0729,
+   0.0162
+  ]
+ },
+ "filmed_by_webcam": {
+  "dogs": 15,
+  "difference": -0.148,
+  "ci": [
+   -0.4145,
+   0.125
+  ],
+  "p": 0.4325,
+  "leave_one_dog_out": [
+   -0.1994,
+   -0.0197
+  ]
+ },
+ "same_dog_same_day": {
+  "dogs": 6,
+  "difference": -0.0673,
+  "ci": [
+   -0.5288,
+   0.4091
+  ],
+  "p": 0.872,
+  "leave_one_dog_out": [
+   -0.2065,
+   0.1023
+  ]
+ },
+ "dogs_without_recorded_proximity": {
+  "dogs": 14,
+  "difference": -0.134,
+  "ci": [
+   -0.3297,
+   0.0659
+  ],
+  "p": 0.312,
+  "leave_one_dog_out": [
+   -0.1726,
+   -0.0398
+  ]
+ },
+ "only_whining_against_only_barking": {
+  "dogs": 13,
+  "difference": -0.1531,
+  "ci": [
+   -0.4711,
+   0.1702
+  ],
+  "p": 0.5436,
+  "leave_one_dog_out": [
+   -0.2229,
+   0.0113
+  ]
+ },
+ "when_standing_all_minute": {
+  "dogs": 5,
+  "difference": -0.1867,
+  "ci": [
+   -0.4171,
+   0.1987
+  ],
+  "p": 1.0,
+  "leave_one_dog_out": [
+   -0.2494,
+   0.1121
+  ]
+ },
+ "posture": {
+  "lying": {
+   "dogs": 17,
+   "difference": 0.0646,
+   "ci": [
+    -0.1043,
+    0.2117
+   ],
+   "p": 0.4966,
+   "leave_one_dog_out": [
+    0.0069,
+    0.0959
+   ]
+  },
+  "sitting": {
+   "dogs": 17,
+   "difference": -0.0001,
+   "ci": [
+    -0.1137,
+    0.1163
+   ],
+   "p": 0.999,
+   "leave_one_dog_out": [
+    -0.0215,
+    0.0297
+   ]
+  },
+  "standing": {
+   "dogs": 17,
+   "difference": 0.0242,
+   "ci": [
+    -0.1392,
+    0.1871
+   ],
+   "p": 0.7887,
+   "leave_one_dog_out": [
+    -0.0108,
+    0.0857
+   ]
+  }
+ }
+}
