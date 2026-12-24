@@ -1,4 +1,6 @@
+import json
 import unittest
+from pathlib import Path
 
 try:
     import numpy as np
@@ -46,6 +48,18 @@ class Rule(unittest.TestCase):
         self.assertLessEqual(r["ci"][0], r["share"])
         self.assertGreaterEqual(r["ci"][1], r["share"])
         self.assertEqual(h.head_to_head([], y), {"n_x": 0, "n_y": 81})
+
+    def test_carrier_output_omits_group_means(self):
+        pair = h.head_to_head([0, 1, 2, 3, 4], [1, 1, 0, 0, 4], boot=50)
+        self.assertEqual(set(pair), {"n_x", "n_y", "share", "ci", "p"})
+        path = Path(__file__).resolve().parents[1] / "research/runs/2026-12-24-t53-darwins-ark-purebred-howl.json"
+        record = json.loads(path.read_text())
+        counts = record["descriptive"]["carrier_group_counts"]
+        self.assertEqual(sum(counts.values()), record["counts"]["kept"])
+        self.assertNotIn("q17_mean_by_group", record["descriptive"])
+        for row in record["secondaries"]["carriers_head_to_head"].values():
+            if isinstance(row, dict):
+                self.assertEqual(set(row), set(pair))
 
     def test_excludes(self):
         self.assertTrue(h.excludes([0.01, 0.2], 1))

@@ -236,7 +236,8 @@ def head_to_head(qx, qy, seed=SEED, boot=BOOT):
     cx, cy = np.bincount(qx, minlength=5), np.bincount(qy, minlength=5)
     rng = np.random.default_rng(seed)
     bx, by = rng.multinomial(len(qx), cx / len(qx), boot), rng.multinomial(len(qy), cy / len(qy), boot)
-    out.update(mean_x=float(qx.mean()), mean_y=float(qy.mean()), share=float(share(cx, cy)), ci=ci(share(bx, by)),
+    # Avoid duplicating carrier means that can reveal a small group by subtraction.
+    out.update(share=float(share(cx, cy)), ci=ci(share(bx, by)),
                p=float(mannwhitneyu(qx, qy, alternative="two-sided").pvalue))
     return out
 
@@ -372,8 +373,8 @@ def analyse(calls, ans, pairs, in_kin, sex, labelled, seed=SEED, boot=BOOT, perm
         "age_median": float(np.nanmedian(age)), "age_missing": int(np.isnan(age).sum()),
         "rho_S_H": spearman(S, H), **carriers(calls, kept),
         "largest_breed": {b: largest.count(b) for b in SPITZ + HOUND},
-        "q17_mean_by_group": {g: {"dogs": int(m.sum()), "mean": float(q[m].mean()) if m.any() else None}
-                              for g, m in groups.items()},
+        # The complete set of group means can disclose an individual response.
+        "carrier_group_counts": {g: int(m.sum()) for g, m in groups.items()},
     }
     return res
 

@@ -384,6 +384,8 @@ touch D01, #41, B01, T-110, T-112 or the blocked drafts #26, #33, #52, #54, #60,
 
 Scored once with the harness at `603b01b`. No stop rule fired.
 
+**Publication correction after scoring (2026-12-24).** The original descriptive table included a group of one dog. The current output gives group counts and omits the four Q17 group means, including their copies in the pairwise comparisons. Publishing the other means alongside the overall answer counts could reveal the withheld response by subtraction. The frozen plan above records the original intention. The sample, rank correlations, shares, intervals, tests and verdict are unchanged.
+
 **Counts.** 1,084 near-purebred dogs; 1,026 answered Q17 (58 did not). #115's set was rebuilt as
 1,037 dogs, as the stop rule required. 2 dogs were dropped as relatives of those 1,037. 16 related
 pairs inside the set; **1,011 kept**. Every kept dog appears in the kinship file. No Q17 answer had a
@@ -421,9 +423,9 @@ at exactly the bar.
 | --- | --- | --- | --- |
 | S1 ancient without chow chow, rho_A′ | 1,011 | +0.146 (+0.079 to +0.214), p = 0.0001 | 0.0007 |
 | S1 D′ = rho_A′ − rho_H | 1,011 | +0.096 (+0.004 to +0.187) | — |
-| S2 spitz-only vs hound-only carriers, share | 40 / 80 | **0.673 (0.570 to 0.770)**, p = 0.0013; mean code 1.75 vs 0.93 | **0.0076** |
-| S2 spitz-only vs neither, share | 40 / 890 | 0.739 (0.655 to 0.817), p < 1e-7; mean code 1.75 vs 0.65 | < 1e-6 |
-| S2 hound-only vs neither, share | 80 / 890 | 0.576 (0.515 to 0.636), p = 0.011; mean code 0.93 vs 0.65 | 0.054 |
+| S2 spitz-only vs hound-only carriers, share | 40 / 80 | **0.673 (0.570 to 0.770)**, p = 0.0013 | **0.0076** |
+| S2 spitz-only vs neither, share | 40 / 890 | 0.739 (0.655 to 0.817), p < 1e-7 | < 1e-6 |
+| S2 hound-only vs neither, share | 80 / 890 | 0.576 (0.515 to 0.636), p = 0.011 | 0.054 |
 
 Readings:
 
@@ -569,7 +571,7 @@ python -I experiments/darwins_ark_purebred_howl_check.py "$Z" RESULT.json       
 python -m unittest tests.test_darwins_ark_purebred_howl
 ```
 
-The three JSON files should equal the committed ones byte for byte (same seed, Python 3.13.13, numpy
+Use the current harness to reproduce the corrected output. The three JSON files should equal the committed ones byte for byte (same seed, Python 3.13.13, numpy
 2.4.6, scipy 1.17.1). The self-check needs pandas 3.1.2. Set `OMP_NUM_THREADS=2` on a shared machine.
 
 ## Handoffs and track record
