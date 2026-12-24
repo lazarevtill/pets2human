@@ -2,7 +2,7 @@
 
 - Status: **plan frozen, not scored**
 - Species and scope: 46 kittens of 13 mothers, separation calls recorded at about 20 and 41 days of age. Table of 4,922 measured calls, no audio
-- Track: new; follows [T-9](../../LOG.md) on cat identity. Owner @lazarevtill; one agent did the data, analysis and writing; a second agent rebuilds the result blind after scoring
+- Track: [T-133](https://github.com/lazarevtill/pets2human/pull/133); follows [T-9](../../LOG.md) on cat identity. Owner @lazarevtill; one agent did the data, analysis and writing; a second agent rebuilds the result blind after scoring
 - Source: S428, Péter Márk Szenczi (2025), [Database for the manuscript: Location over voice](https://doi.org/10.6084/m9.figshare.29386538), figshare, file `LoV_database.xlsx` (MD5 `93681d09…`), for Szenczi, Faragó, Urrutia, Hudson and Bánszegi (2026), [Animal Behaviour 238:123640](https://doi.org/10.1016/j.anbehav.2026.123640)
 - Permission: the data are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) in the DOI registry (DataCite); figshare's own interface leaves the field blank. The article is CC BY-NC-ND and is only cited. Changes: measures recombined into totals. The table holds mothers' names; they are not published
 - The calls were recorded by the authors for their own study, two minutes per kitten and age. This run uses the finished table only
