@@ -118,13 +118,18 @@ A second agent rebuilt the test from the amended plan before opening the code or
 - **A lasting trait that is not a voice of its own:** body size, or a kitten that is similarly upset on both days. Neither is in the table.
 - A colour given to the wrong kitten would lower the number, not raise it.
 
+### Correction to the plan (after scoring)
+
+- **The plan's first sentence under "Question" is wrong.** It says that in earlier tests here a cat always came with its own home and recorder. That holds for [#33](https://github.com/lazarevtill/pets2human/pull/33), not for T-9's first test: [#9](https://github.com/lazarevtill/pets2human/pull/9) compared **ten cats of one home** across sessions and found 0.87 (0.72 to 1.00), with 0.51 for the background. So voice and home had been separated here before, in one home. New here are littermates, a gap of three weeks, one box and microphone, and 34 animals in 11 litters.
+- The two numbers cannot be compared directly: other measures, adults instead of growing kittens, and an unknown time between the sessions of #9.
+
 ### What was known before
 
 [Urrutia and coauthors (2022)](https://doi.org/10.1016/j.applanim.2022.105771), from the same laboratory, already reported that number, length and pitch of calls in a pet carrier are stable differences between 74 kittens before weaning, and in some of them up to 18 months. So a lasting difference between cats is not new. New here are the comparison with littermates under one recording set-up, several measures together, and the same yardstick inside one recording. This article was found after the score.
 
 ### What this can be used for
 
-- [#33](https://github.com/lazarevtill/pets2human/pull/33) found that cats match across recordings but could not separate voice from home. Here mother, room and microphone are the same, and a likeness remains. It is much weaker than inside one recording.
+- Together with [#9](https://github.com/lazarevtill/pets2human/pull/9) (ten adult cats of one home): a likeness between recordings of one cat remains when home and microphone are the same. Across three weeks of growth it is much weaker than inside one recording.
 - **Tests of cat identity should use recordings from different days.** One recording per animal answers another question.
 - The result is about which kitten calls. It is no classifier and says nothing about what a call means.
 
