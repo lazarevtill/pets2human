@@ -22,10 +22,17 @@ COLUMNS = {"whines": "whining/yelping F", "barks": "barking F", "door": "door sn
            "moving": "locomotion D", "escape": "escape attempts F"}
 
 
+def number(s):
+    """A count or a time. The file has no blank fields; one would mean "not recorded", never zero."""
+    s = s.strip().replace(",", ".")
+    if not re.fullmatch(r"\d+(\.\d+)?", s):
+        raise SystemExit(f"not a count or a time: {s!r}")
+    return float(s)
+
+
 def table(rows):
     """{name: dogs x 7 episodes}; the file writes the episode as Ep1, Ep 2 or eP1."""
     head, body = rows[0], [r for r in rows[1:] if r and r[0].strip()]
-    number = lambda s: float(s.replace(",", ".")) if s.strip() else 0.0
     out = {}
     for name, stem in COLUMNS.items():
         where = [[i for i, h in enumerate(head) if re.fullmatch(re.escape(stem) + rf"\s*ep\s*{e}\s*", h.strip(), re.I)]
@@ -50,35 +57,50 @@ def shares(x):
 
 
 def overlap(calls, other, episodes):
-    """Per dog with both: the share of its `other` that lies in the episode of a call picked at random, minus the same
-    for the other dogs' `other`. What all dogs share over the episodes drops out."""
+    """For the dogs with both, m[i, j]: the share of dog j's `other` that lies in the episode of a random call of dog i."""
     c, o = shares(calls[:, episodes]), shares(other[:, episodes])
     use = (c.sum(1) > 0) & (o.sum(1) > 0)
-    m = c[use] @ o[use].T  # calls of dog i on the course of dog j
-    n, own = len(m), np.diag(m)
-    return own - (m.sum(1) - own) / (n - 1), m
+    return c[use] @ o[use].T
 
 
-def summary(x, m):
-    """Interval from resampled dogs; p from giving every dog the course of a random dog."""
-    rng, n = np.random.default_rng(SEED), len(x)
-    boot = x[rng.integers(0, n, (DRAWS, n))].mean(1)
+def centred(m, k):
+    """For every row of k (how often each dog is drawn): the mean over drawn dogs of the own share minus the mean share
+    of the other drawn dogs. Copies of a dog are not other dogs. What all dogs share over the episodes drops out."""
+    own, n = np.diag(m), k.sum(1, keepdims=True)
+    rest = n - k
+    with np.errstate(divide="ignore", invalid="ignore"):
+        gap = own - (k @ m.T - k * own) / rest
+    return np.where((rest > 0).all(1), (k * np.where(k > 0, gap, 0)).sum(1) / n[:, 0], np.nan)
+
+
+def summary(m):
+    """Interval from resampled dogs, the other dogs taken from the same resample; p from giving every dog the course of a
+    random dog."""
+    n = len(m)
+    if n < 2:
+        return {"dogs": n, "mean": None, "ci": None, "p": None}
+    rng, everyone = np.random.default_rng(SEED), np.ones((1, n))
+    real = float(centred(m, everyone)[0])
+    boot = centred(m, rng.multinomial(n, np.full(n, 1 / n), DRAWS).astype(float))
+    lo, hi = np.nanquantile(boot, [.025, .975])
     rows = np.arange(n)
     null = np.array([m[rows, rng.permutation(n)].mean() for _ in range(DRAWS)])
-    centre = (m.sum() - np.trace(m)) / (n * (n - 1))
-    real = np.diag(m).mean() - centre
-    loo = (x.sum() - x) / (n - 1)
-    return {"dogs": n, "mean": float(x.mean()), "ci": [float(q) for q in np.quantile(boot, [.025, .975])],
-            "above_zero": int((x > 1e-9).sum()), "below_zero": int((x < -1e-9).sum()),
-            "p": float((1 + (np.abs(null - null.mean()) >= abs(real - (null.mean() - centre)) - 1e-12).sum()) / (1 + DRAWS)),
-            "leave_one_dog_out": [float(loo.min()), float(loo.max())]}
+    away = abs(np.diag(m).mean() - null.mean())
+    x = np.diag(m) - (m.sum(1) - np.diag(m)) / (n - 1)
+    without = centred(m, 1 - np.eye(n)) if n > 2 else [np.nan]
+    return {"dogs": n, "mean": real, "ci": [float(lo), float(hi)], "above_zero": int((x > 1e-9).sum()),
+            "below_zero": int((x < -1e-9).sum()),
+            "p": float((1 + (np.abs(null - null.mean()) >= away - 1e-12).sum()) / (1 + DRAWS)),
+            "leave_one_dog_out": [float(np.min(without)), float(np.max(without))]}
 
 
 def compare(d, calls, other, episodes=AWAY):
-    return summary(*overlap(d[calls], d[other], episodes))
+    return summary(overlap(d[calls], d[other], episodes))
 
 
 def verdict(s):
+    if s["mean"] is None:
+        return "insufficient"
     lo, hi = s["ci"]
     if s["p"] < 0.05 and (lo > 0 or hi < 0):
         return "supported: whines fall with time at the door" if lo > 0 else "contradicted: whines fall away from the door"
@@ -90,9 +112,9 @@ def inspect(path):
     out = {"dogs": len(d["whines"])}
     for calls in ("whines", "barks"):
         for other in ("door", "moving", "escape"):
-            x, m = overlap(d[calls], d[other], AWAY)
+            m = overlap(d[calls], d[other], AWAY)
             off = [m[np.arange(len(m)), (np.arange(len(m)) + k) % len(m)].mean() for k in range(1, len(m))]
-            out[f"{calls}_and_{other}"] = {"dogs": len(x), "spread_with_other_dogs_course": float(np.std(off))}
+            out[f"{calls}_and_{other}"] = {"dogs": len(m), "spread_with_other_dogs_course": float(np.std(off))}
     w = d["whines"][:, AWAY]
     out["dogs_whining_in_1_2_3_of_the_episodes"] = [int(((w > 0).sum(1) == k).sum()) for k in (1, 2, 3)]
     return out

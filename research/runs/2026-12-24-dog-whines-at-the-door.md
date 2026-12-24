@@ -55,6 +55,15 @@ These cannot change the verdict.
 - The same people coded both behaviours. The article gives no agreement figure for whining.
 - A dog at the door may be closer to the microphone, or farther from it. The article does not say.
 
+## Amendment before scoring (2026-12-24, after the maintainer's comment on `3ae1dce`)
+
+Nothing had been scored. The number per dog, the p-value and the verdict rule stay as they are.
+
+- **Interval and leave-one-out.** They used differences that were worked out once against all other dogs. Now the other dogs are taken from the same resample, and from the dogs that are left. A dog drawn twice is not its own "other dog".
+- **Blank fields.** The six columns used have 448 fields each; none is blank, negative or not a number, so a zero is a recorded zero. The code now stops at such a field instead of reading it as zero.
+- **Too few dogs.** With fewer than two usable dogs the output is "insufficient".
+- **Episodes, not moments.** The test can say that whines and door time fall in the same episodes. It cannot say that a dog whined at the door.
+
 ## Command
 
 `Database.CSV` is the Zenodo file; needs numpy.

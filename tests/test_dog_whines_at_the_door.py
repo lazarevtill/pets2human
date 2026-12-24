@@ -40,9 +40,30 @@ class DoorTest(unittest.TestCase):
     def test_by_hand(self):
         calls = np.array([[2.0, 0], [1, 1], [0, 0]])
         door = np.array([[3.0, 1], [0, 5], [4, 4]])
-        x, m = t.overlap(calls, door, [0, 1])  # the third dog never calls
+        m = t.overlap(calls, door, [0, 1])  # the third dog never calls
         np.testing.assert_allclose(m, [[0.75, 0], [0.5, 0.5]])
-        np.testing.assert_allclose(x, [0.75, 0])
+        self.assertAlmostEqual(t.summary(m)["mean"], 0.375)
+
+    def test_other_dogs_are_taken_from_the_resample(self):
+        m = np.array([[0.9, 0.2, 0.4], [0.1, 0.8, 0.3], [0.5, 0.6, 0.7]])
+        whole = t.centred(m, np.ones((1, 3)))[0]
+        self.assertAlmostEqual(whole, np.mean([0.9 - 0.3, 0.8 - 0.2, 0.7 - 0.55]))
+        # dog 0 twice, dog 1 once, dog 2 not drawn: a copy of a dog is not "another dog"
+        self.assertAlmostEqual(t.centred(m, np.array([[2.0, 1, 0]]))[0], (2 * (0.9 - 0.2) + (0.8 - 0.1)) / 3)
+        self.assertAlmostEqual(t.centred(m, np.array([[0.0, 1, 1]]))[0], ((0.8 - 0.3) + (0.7 - 0.6)) / 2)
+        self.assertTrue(np.isnan(t.centred(m, np.array([[3.0, 0, 0]]))[0]))
+
+    def test_too_few_dogs_give_no_result(self):
+        d = {"whines": np.array([[1.0] * 7, [0.0] * 7]), "door": np.array([[1.0] * 7, [1.0] * 7])}
+        r = t.compare(d, "whines", "door")
+        self.assertEqual((r["dogs"], r["mean"], r["p"]), (1, None, None))
+        self.assertEqual(t.verdict(r), "insufficient")
+
+    def test_blank_negative_and_odd_fields_stop_the_run(self):
+        for bad in ("", "-1", "nan", "inf", "x"):
+            with self.assertRaises(SystemExit):
+                t.number(bad)
+        self.assertEqual(t.number(" 2,5 "), 2.5)
 
     def test_reads_the_uneven_column_names(self):
         head = ["Dog Number"]
