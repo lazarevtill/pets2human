@@ -1,6 +1,6 @@
 # Run: do dogs differ consistently in their kind of call, bark or whine, over up to two weeks? A third shelter
 
-- Status: **plan frozen, not scored**
+- Status: **plan frozen, amended before scoring, not scored**
 - Species and scope: 84 newly arrived dogs of the city shelter in Lubbock, Texas, 2016, filmed for one minute in their kennels on up to seven days within two weeks. Table of shares, no audio
 - Track: [T-131](https://github.com/lazarevtill/pets2human/pull/131)'s number on a third group of dogs, after [#139](https://github.com/lazarevtill/pets2human/pull/139). Owner @lazarevtill; one agent did the data, analysis and writing; a second agent rebuilds the result blind after scoring
 - Source: **S433**, Alexandra Protopopova, Nathaniel J. Hall, Kelsea M. Brown, Allison S. Andrukonis and Jessica P. Hekman (2019), [Behavioral predictors of subsequent respiratory illness signs in dogs admitted to an animal shelter](https://doi.org/10.1371/journal.pone.0224252), PLOS ONE 14(10):e0224252, supporting file S1, `finalData.csv` (MD5 `bb080200…`)
@@ -54,6 +54,15 @@ These cannot change the verdict. Nine dogs can show very little.
 - The same behaviour list and partly the same authors as T-131.
 - No kennel, neighbour or coder is in the table. A positive result is not shown to belong to the dog itself, and the word "habit" is not used.
 - Only 7 dogs have both kinds of session, too few to repeat [T-129](https://github.com/lazarevtill/pets2human/pull/129) (tail wagging) here. That is not attempted.
+
+## Amendment before scoring (2026-12-24, after the maintainer's comment on `e3c7a17` and an independent review)
+
+Nothing had been scored. The primary number and its verdict rule stay as they are.
+
+- **Changing company is a policy of the shelter, not a fact about each dog.** The article describes "continuous rotation of animals" in general. The table does not say which dog had new kennel mates, or when, or whether a dog changed its kennel. So this test cannot check rival 1 or the effect of neighbours for any dog. **A positive result would be only weak evidence that unchanging company is not the reason.** The sentence "a dog's company changed more than in #139" is likely but not verified.
+- **Added, the most important secondary: other dogs from the same sessions.** Many dogs left early. If calling changes over the days for all dogs, and dogs are filmed at different times, the primary number can show consistency where there is none. In made-up data of that kind it was above 0.4, and 0 once sessions were matched. So the same number is also computed with the other dog's call taken from the same session as the call it replaces.
+- **How the two are read together, fixed now:** if the primary is above 0 but the interval of the matched number is not, the result is reported as "not shown once sessions are matched".
+- **Checks:** a needed column that is missing or occurs twice, a line without a dog's number, and values that are no shares stop the run. The kind of a session is taken from the sign of the difference, not from rounding to twelfths, because some videos have 11 intervals; a difference smaller than half an interval stops the run. If more than 1 in 100 resamples has no value, the verdict is "insufficient".
 
 ## Command
 
