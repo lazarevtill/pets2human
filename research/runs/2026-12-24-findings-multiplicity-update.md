@@ -1,7 +1,7 @@
 # Run: which results scored since #108 survive counting all of the project's tests?
 
-**Short answer: 10 of 11 new "supported" results are kept, one is not.** Counting 89 tests together, all but [#135](https://github.com/lazarevtill/pets2human/pull/135) (0.10) have a Benjamini–Hochberg value of 0.05 or less. Six of the ten also pass the two stricter corrections: #105, #118, #125 for purrs, #126, #129 and #131. The other four, #122, #128, #133 and #134, pass only the first.
-The count does not test the rival explanations. Each result keeps the ones its record names.
+**Short answer: 10 of 11 new "supported" results are kept, one is not.** "Kept" means that a result retains adjusted significance at 0.05 under the assumptions of the procedure. It excludes neither chance nor the rival explanations. Counting 89 tests together, all but [#135](https://github.com/lazarevtill/pets2human/pull/135) (0.10) have a Benjamini–Hochberg value of 0.05 or less. Six of the ten also pass the two stricter corrections: #105, #118, #125 for purrs, #126, #129 and #131. The other four, #122, #128, #133 and #134, pass only the first.
+Each result keeps the rival explanations its record names. The 89 tests are the inventory as frozen; [#130](https://github.com/lazarevtill/pets2human/pull/130) went on hold afterwards, and [without it](#current-scope-24-december-2026) the same ten are kept.
 
 - Status: **contradicted: not every new "supported" result is kept.** Plan `a85509d`, amended and with both tables at `4187f97`, computed once at `4187f97`; table corrected after an independent check, same verdict ([corrections](#corrections-after-the-check))
 - Species and scope: the project's own published run records on dogs and cats. No recording, table or animal is measured
@@ -139,6 +139,12 @@ None changes a verdict. The first output is kept.
 - **Two sizes are withdrawn:** 0.05 for #130 and for the meows of #125. Their plans named them as detectable or not, not as worth finding.
 - Reasons for leaving tests out: #104, #109 and #110 were scored, unlike the plan says, but not as planned or not with cleared rights. #84 was missing from the list; its estimates are withdrawn. With #104, #109 and #110 added, the checker finds the same verdict.
 
+### Current scope, 24 December 2026
+
+The 89 tests above are the **historical inventory**, frozen at `4187f97` and corrected once. It is not changed any more.
+
+After it was computed, #130 went on hold, because the permission for its supplement is open. **With #130 in the held group, 88 tests remain. The same ten results are kept, #135 is not (0.10), and the same six pass both stricter corrections.** #130 was inconclusive, so it was never among the eleven. [Table of the current scope](2026-12-24-findings-multiplicity-update-new-current-scope.csv).
+
 ### What the kept results say together
 
 Six working rules for a translator. Each rests on few studies, most on one place, and none says what a call means.
@@ -152,7 +158,7 @@ Six working rules for a translator. Each rests on few studies, most on one place
 
 ### Limits
 
-- **"Kept" means only: not explained by the number of tests.** It says nothing about the main weaknesses in the table, which stay open for every kept result, the six that pass all corrections included.
+- **"Kept" means only that a result retains adjusted significance at 0.05 under the assumptions of the procedure.** Neither a p-value nor an adjusted one excludes chance, and neither says anything about the main weaknesses in the table. They stay open for every kept result, the six that pass all corrections included.
 - The correction covers primary comparisons only. Exploratory looks, hundreds of them, are not in it.
 - Most of the ten have not been repeated on other animals. That is the next step for each of them, before any more tests on the same tables.
 
