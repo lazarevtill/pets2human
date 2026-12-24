@@ -1,0 +1,134 @@
+{
+ "source": "Feuerbacher (2023), doi 10.7294/21971306.v2, CC0 1.0",
+ "plan": "867cf40, amended b70a242 and 3e8886b",
+ "scored_at": "3e8886b",
+ "verdict": "dogs differ consistently within the week, beyond their housing group (dog, kennel, neighbours or coder)",
+ "primary": {
+  "dogs": 45,
+  "pairs": 921,
+  "agreement": 0.8155,
+  "agreement_between_dogs": 0.5285,
+  "habit": 0.6087,
+  "ci": [
+   0.4241,
+   0.7748
+  ],
+  "resamples_without_a_value": 0,
+  "leave_one_dog_out": [
+   0.5872,
+   0.6471
+  ]
+ },
+ "filmed_by_a_person": {
+  "dogs": 33,
+  "pairs": 272,
+  "agreement": 0.8727,
+  "agreement_between_dogs": 0.5145,
+  "habit": 0.7379,
+  "ci": [
+   0.5663,
+   0.8934
+  ],
+  "resamples_without_a_value": 0,
+  "leave_one_dog_out": [
+   0.7232,
+   0.7733
+  ]
+ },
+ "filmed_by_webcam": {
+  "dogs": 37,
+  "pairs": 649,
+  "agreement": 0.7613,
+  "agreement_between_dogs": 0.5624,
+  "habit": 0.4546,
+  "ci": [
+   0.1754,
+   0.6926
+  ],
+  "resamples_without_a_value": 0,
+  "leave_one_dog_out": [
+   0.4161,
+   0.4994
+  ]
+ },
+ "dogs_without_recorded_proximity": {
+  "dogs": 26,
+  "pairs": 737,
+  "agreement": 0.7543,
+  "agreement_between_dogs": 0.5263,
+  "habit": 0.4814,
+  "ci": [
+   0.229,
+   0.7085
+  ],
+  "resamples_without_a_value": 0,
+  "leave_one_dog_out": [
+   0.4436,
+   0.5431
+  ]
+ },
+ "dogs_near_another_dog": {
+  "dogs": 19,
+  "pairs": 184,
+  "agreement": 0.8991,
+  "agreement_between_dogs": 0.5314,
+  "habit": 0.7847,
+  "ci": [
+   0.5146,
+   1.0
+  ],
+  "resamples_without_a_value": 0,
+  "leave_one_dog_out": [
+   0.7542,
+   0.8883
+  ]
+ },
+ "days_1_or_2_apart": {
+  "dogs": 40,
+  "pairs": 469,
+  "agreement": 0.83,
+  "agreement_between_dogs": 0.5354,
+  "habit": 0.6341,
+  "ci": [
+   0.4514,
+   0.8
+  ],
+  "resamples_without_a_value": 0,
+  "leave_one_dog_out": [
+   0.6106,
+   0.6756
+  ]
+ },
+ "days_4_to_6_apart": {
+  "dogs": 34,
+  "pairs": 292,
+  "agreement": 0.843,
+  "agreement_between_dogs": 0.5163,
+  "habit": 0.6755,
+  "ci": [
+   0.4668,
+   0.854
+  ],
+  "resamples_without_a_value": 0,
+  "leave_one_dog_out": [
+   0.6535,
+   0.7283
+  ]
+ },
+ "chance_from_all_dogs_as_in_t131": {
+  "dogs": 45,
+  "pairs": 921,
+  "agreement": 0.8155,
+  "agreement_between_dogs": 0.506,
+  "habit": 0.6264,
+  "ci": [
+   0.4532,
+   0.7859
+  ],
+  "resamples_without_a_value": 0,
+  "leave_one_dog_out": [
+   0.6139,
+   0.6639
+  ]
+ }
+}
