@@ -44,6 +44,11 @@ class CallsAndContactTest(unittest.TestCase):
         self.assertAlmostEqual(own[0], 0.8)
         self.assertAlmostEqual(matched[0], 0.8 - (-0.2 + 0) / 2)
 
+    def test_even_calls_count_as_zero(self):
+        contact, _, _ = world(0, 0)
+        got = t.one_type(contact, np.full(contact.shape, 3.0))["matched"]
+        self.assertEqual((got["above_zero"], got["below_zero"]), (0, 0))
+
     def test_holm(self):
         v = lambda p, a, q, b: t.verdict({"p": p, "mean": a}, {"p": q, "mean": b})
         self.assertEqual(v(.01, 1, .04, -1), "supported for both")

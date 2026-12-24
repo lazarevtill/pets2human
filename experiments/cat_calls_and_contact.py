@@ -57,7 +57,7 @@ def summary(x):
     boot = x[rng.integers(0, len(x), (DRAWS, len(x)))].mean(1)
     flips = (rng.choice([-1, 1], (DRAWS, len(x))) * x).mean(1)
     return {"cats": len(x), "mean": float(x.mean()), "ci": [float(q) for q in np.quantile(boot, [.025, .975])],
-            "above_zero": int((x > 0).sum()), "below_zero": int((x < 0).sum()),
+            "above_zero": int((x > 1e-9).sum()), "below_zero": int((x < -1e-9).sum()),
             "p": float((1 + (np.abs(flips) >= abs(x.mean()) - 1e-12).sum()) / (1 + DRAWS))}
 
 
