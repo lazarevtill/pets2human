@@ -129,9 +129,26 @@ A second agent rebuilt the test from the amended plan before opening the code or
 - **The t-value was not written out in the plan.** The code divides a dog sum by the root of its squared parts. With a centred version, only-whining against only-barking changes places: tail wagging p 0.024 instead of 0.08, lying down 0.063 instead of 0.01. The primary result does not depend on it.
 - "Silent" minutes can hold a growl or a howl.
 
-### The plan overstated what it could find for two behaviours (note of 24 December 2026)
+### How sensitive was the comparison? (24 December 2026)
 
-The plan said that a difference of one to two intervals (0.06 to 0.17, by behaviour) "would usually be found". It took the spread from shuffled labels. Compared with the standard errors that the test reached, this holds for eight of the ten behaviours (about 75% to 90%). It does not hold for **pawing at the door** (0.06 would be found about 5 times in 10) and only in part for **facing away** (0.07, about 7 in 10). So "no clear difference" says least about these two. For pawing, a difference of about 0.08 would have been needed. No result changes.
+The plan said a difference of 0.06 to 0.17 would usually be found. It gave a range across behaviours. **The individual sizes below are a reconstruction made after scoring.** The two lowest estimates are for pawing at the door and facing away. In this approximation, reaching 80% for pawing would take a difference of about 0.083, or one of twelve intervals.
+
+To reproduce the check, use `front.shuffled_sd` from `inspect` (500 shuffles within dog and observer type, seed 20261224). For illustration, choose a size of 3.649 times each shuffled SD, rounded to 0.01. The multiplier adds the two-sided Bonferroni cutoff for ten tests (2.807) and the normal 80th percentile (0.842). Use each behaviour's individual 95% interval in the [results](2026-12-24-dog-bark-whine-behaviour.json) to estimate SE as width / 3.92.
+
+| Behaviour | Shuffled SD | Assumed size | Estimated SE | Approximate chance of detection |
+| --- | ---: | ---: | ---: | ---: |
+| Pawing at the door | 0.01681 | 0.06 | 0.02281 | 43% |
+| Jumping on the cage | 0.02461 | 0.09 | 0.02122 | 92% |
+| Gazing | 0.03892 | 0.14 | 0.04061 | 74% |
+| Facing away | 0.01911 | 0.07 | 0.02176 | 66% |
+| Tail wagging | 0.03962 | 0.14 | 0.04099 | 73% |
+| Standing | 0.04442 | 0.16 | 0.04661 | 73% |
+| Sitting | 0.03567 | 0.13 | 0.03645 | 78% |
+| Lying down | 0.03378 | 0.12 | 0.03074 | 86% |
+| Sniffing | 0.02244 | 0.08 | 0.02237 | 78% |
+| Panting | 0.04669 | 0.17 | 0.04880 | 75% |
+
+For a size divided by its estimated SE, call the ratio r. The last column is Φ(r − 2.807) + Φ(−r − 2.807), where Φ is the standard normal cumulative distribution. This treats estimated uncertainty as fixed. The actual test flips whole dogs and uses the largest absolute t across correlated behaviours. Its detection probabilities remain unknown. The frozen verdict and intervals are unchanged.
 
 ### Rivals left
 
