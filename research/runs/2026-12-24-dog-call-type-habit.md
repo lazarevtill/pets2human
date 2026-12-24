@@ -119,7 +119,7 @@ A second agent rebuilt the test from the amended plan before opening the code or
 
 ### What this can be used for
 
-- A bark or whine says something about **which dog** calls as well as about the moment. A model that reads the kind of call should compare a dog with its own usual call, and tests should keep dogs apart, as [T-129](https://github.com/lazarevtill/pets2human/pull/129) does.
+- A bark or whine says something about **which dog** calls as well as about the moment. A model that reads the kind of call should compare a dog with its own calls from the same days or weeks (at 28 days or more apart nothing of the habit was left, see above), and tests should keep dogs apart, as [T-129](https://github.com/lazarevtill/pets2human/pull/129) does.
 - The article already reports that 100 of 131 dogs showed no significant change in any behaviour over their stay. New here is a number for the kind of call.
 - The habit is no proof of identity, and what is left is no proof that the day has a meaning.
 
