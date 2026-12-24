@@ -2,7 +2,7 @@
 
 - Status: **plan frozen, not scored**
 - Species and scope: 289 dogs of one county shelter, 1,766 one-minute videos in their kennels, at most one per day. Tables of shares, no audio
-- Track: new; same table as [T-129](https://github.com/lazarevtill/pets2human/pull/129), different question. Owner @lazarevtill; one agent did the data, analysis and writing; a second agent rebuilds the result blind after scoring
+- Track: [T-131](https://github.com/lazarevtill/pets2human/pull/131); same table as [T-129](https://github.com/lazarevtill/pets2human/pull/129), different question. Owner @lazarevtill; one agent did the data, analysis and writing; a second agent rebuilds the result blind after scoring
 - Source: S425, Alexandra Protopopova, Lindsay Renee Mehrkam, May Meredith Boggess and Clive David Lawrence Wynne (2014), [In-Kennel Behavior Predicts Length of Stay in Shelter Dogs](https://doi.org/10.1371/journal.pone.0114319), PLOS ONE 9(12):e114319, [data on Dryad](https://doi.org/10.5061/dryad.5n7p9), file `InKennelBxPredictsStay.xlsx` (MD5 `cfe4b999…`). #129 adds the ledger row
 - Permission: the data are [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) in the Dryad record and its Zenodo copy. Rows per dog are not published here
 - Labels, coded from video by trained students: the share of twelve 5-second intervals with **barking** (very short, low call) or **whining** (cyclic call). Neither is a meaning or an emotion
