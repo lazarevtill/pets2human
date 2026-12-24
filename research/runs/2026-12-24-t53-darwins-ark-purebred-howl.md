@@ -519,6 +519,11 @@ A second route shares no code with the harness: pandas reading of the zip member
 verdict. Result: **PASS**. A second run of the harness reproduced the result and count JSON files
 byte for byte. This is a self-check by the same agent, not an independent check.
 
+Repository tests: all 699 tests pass, 2 skipped. On the overloaded machine (load average above
+170) they ran in three parts: modules `test_a*` to `test_c*` (197 tests) in one
+`python -m unittest discover -s tests -v` run, then the other 225 and 277 tests as two module
+shards with `PYTHONPATH=tests`.
+
 ## Evidence strength
 
 Weak to moderate, at the cap set before scoring. Moderate for the narrow statement: in near-purebred
