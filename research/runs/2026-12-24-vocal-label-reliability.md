@@ -3,7 +3,7 @@
 **Short answer: not clear.** In 18 published studies, printed observer agreement for calls was neither clearly lower nor clearly higher than for other behaviour in the same study (chance of the higher figure minus one half: −0.057, 95% interval −0.178 to +0.065).
 A moderate disadvantage of calls is not ruled out. Several articles that had to be left out describe calls as harder to agree on, in words instead of numbers.
 
-- Status: **inconclusive**. Plan `d28dd29`, amended before extraction at `5f4b8a4`, scored once at `5f4b8a4`. Two agents extracted the figures independently; a third rebuilt the result from the plan, same numbers ([independent check](#independent-check))
+- Status: **Inconclusive. Source eligibility under review.** See the [post-score audit](#source-audit-after-scoring). Plan `d28dd29`, amended before extraction at `5f4b8a4`, scored once at `5f4b8a4`. Two agents extracted the figures independently; a third rebuilt the result from the plan, same numbers ([independent check](#independent-check))
 - Species and scope: published studies in which people coded the behaviour of dogs or cats, and two of them coded the same material. Figures printed in open articles, no audio
 - Track: [T-132](https://github.com/lazarevtill/pets2human/pull/132). Owner @lazarevtill. One agent wrote the plan, the code and the text; two agents extract the figures independently; a fourth rebuilds the result
 - Source: S427, the open articles found by the search below, each cited with its DOI in the result
@@ -79,9 +79,46 @@ python -m experiments.vocal_label_reliability score TABLE.json
 
 ---
 
+## Source audit after scoring
+
+The archived 18-study calculation is **exploratory**. [Brondani et al. (2013)](https://link.springer.com/article/10.1186/1746-6148-9-143) specifies [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). The frozen rule allowed CC BY 4.0 or CC0. Europe PMC's `cc by` field alone does not give a version. The table preserves the original observations and credits. The corrected source line leaves all estimates and the original selection rule intact.
+
+Excluding just this article gives −0.065 (95% interval −0.193 to +0.061) across 17 studies. This sensitivity check was chosen after scoring and remains inconclusive. Verify article-level versions before claiming a plan-compliant set. The dog-only comparison concerns 15 studies. Three cat studies fall below the threshold for separate inference.
+
+The archive stores each code as four values. The original scoring command expects named fields. To reproduce the published output from the repository root and then check the single exclusion, run the following in Python. The DOI check catches repeated articles. Articles sharing animals still require manual review.
+
+```python
+import json
+from pathlib import Path
+from experiments.vocal_label_reliability import score
+
+path = Path("research/runs/2026-12-24-vocal-label-reliability.json")
+archive = json.loads(path.read_text(encoding="utf-8"))
+rows = archive["studies"]
+assert len(rows) == len({s["doi"].strip().lower() for s in rows}) == 18
+fields = ("name", "kind", "statistic", "value")
+for study in rows:
+    assert all(len(code) == len(fields) for code in study["codes"])
+    study["codes"] = [dict(zip(fields, code)) for code in study["codes"]]
+
+def rounded(x):
+    if isinstance(x, dict):
+        return {k: rounded(v) for k, v in x.items()}
+    if isinstance(x, list):
+        return [rounded(v) for v in x]
+    return round(x, 4) if isinstance(x, float) else x
+
+replay = score(rows)
+assert rounded(replay) == archive["result"]
+print(replay["primary"])
+others = [s for s in rows if s["doi"] != "10.1186/1746-6148-9-143"]
+assert len(others) == 17
+print(score(others)["primary"])
+```
+
 ## Results
 
-**From search to table:** 491 articles found, 425 of them CC BY or CC0, 48 with a vocal word near an agreement figure, **18 eligible** (15 on dogs, 3 on cats). Left out: 9 without a number for a vocal code, 7 with only a range or limit, 6 questionnaires, 3 with fewer than three other codes, 2 not on dogs or cats, 1 without a second person, 1 with a sum of many items, 1 with the same person twice.
+**From search to table:** 491 articles found, 425 of them CC BY or CC0, 48 with a vocal word near an agreement figure, **18 included at scoring** (15 on dogs, 3 on cats). Left out: 9 without a number for a vocal code, 7 with only a range or limit, 6 questionnaires, 3 with fewer than three other codes, 2 not on dogs or cats, 1 without a second person, 1 with a sum of many items, 1 with the same person twice.
 
 **Two extractions:** 353 and 351 figures in the 19 articles that at least one agent counted as eligible; 351 are the same. Three differences were settled by the rules before scoring: "snarl" stays unused because the article does not define it; coughing and sneezing at a health check are no behaviour; a scale called "vocalizations" that includes snapping is mixed, so its article is out.
 
@@ -137,7 +174,7 @@ Figures that appear only in supplements, whether the videos in the other studies
 
 - Nitzschner and coauthors (2012), [Dogs (Canis familiaris) evaluate humans on the basis of direct experiences only](https://doi.org/10.1371/journal.pone.0046880), PloS one: 1 vocal and 15 other figures
 - Rialland and coauthors (2012), [Validation of orthopedic postoperative pain assessment methods for dogs: a prospective, blinded, randomized, placebo-controlled study](https://doi.org/10.1371/journal.pone.0049480), PloS one: 1 vocal and 13 other figures
-- Brondani and coauthors (2013), [Validation of the English version of the UNESP-Botucatu multidimensional composite pain scale for assessing postoperative pain in cats](https://doi.org/10.1186/1746-6148-9-143), BMC veterinary research: 13 vocal and 65 other figures
+- Brondani and coauthors (2013), [Validation of the English version of the UNESP-Botucatu multidimensional composite pain scale for assessing postoperative pain in cats](https://doi.org/10.1186/1746-6148-9-143), BMC veterinary research: 13 vocal and 65 other figures. Copyright © 2013 Brondani et al. Licensee BioMed Central Ltd. Agreement figures extracted and grouped under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
 - Riemer and coauthors (2014), [The predictive value of early behavioural assessments in pet dogs--a longitudinal study from neonates to adults](https://doi.org/10.1371/journal.pone.0101237), PloS one: 3 vocal and 35 other figures
 - MacLean and coauthors (2017), [Endogenous Oxytocin, Vasopressin, and Aggression in Domestic Dogs](https://doi.org/10.3389/fpsyg.2017.01613), Frontiers in psychology: 4 vocal and 5 other figures
 - Thielke and coauthors (2017), [Nasally-Administered Oxytocin Has Limited Effects on Owner-Directed Attachment Behavior in Pet Dogs (Canis lupus familiaris)](https://doi.org/10.3389/fpsyg.2017.01699), Frontiers in psychology: 1 vocal and 3 other figures
@@ -154,7 +191,7 @@ Figures that appear only in supplements, whether the videos in the other studies
 - Flint and coauthors (2025), [Treats containing cannabidiol, L-tryptophan and α-casozepine have a mild stress-reducing effect in dogs](https://doi.org/10.3389/fvets.2025.1632868), Frontiers in veterinary science: 2 vocal and 3 other figures
 - Rebout and coauthors (2026), [Caring About Dogs, Filming Dogs, Watching Dogs: How Far Does the Human-Dog Relationship Travel Through Cultural Production? A Case Study of Good Boy (2025)](https://doi.org/10.3390/ani16142168), Animals: 1 vocal and 16 other figures
 
-All are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) in Europe PMC. Changes: printed figures collected in one table.
+Europe PMC lists the articles as CC BY. The table combines printed figures. See the [source audit](#source-audit-after-scoring) for the version discrepancy.
 
 ### Roles and sources
 
