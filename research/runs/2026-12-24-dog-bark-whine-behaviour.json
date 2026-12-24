@@ -1,0 +1,1218 @@
+{
+ "source": "Protopopova, Mehrkam, Boggess and Wynne (2014), doi 10.5061/dryad.5n7p9, CC0 1.0",
+ "plan": "557ad39, amended a814bbd",
+ "scored_at": "a814bbd",
+ "note": "minus_other_dogs_that_day is corrected at 60cd7c5; the first output is kept in minus_other_dogs_that_day_as_scored",
+ "primary": {
+  "dogs": 45,
+  "Pawing_at_door": {
+   "difference": 0.0184,
+   "ci": [
+    -0.0275,
+    0.0619
+   ],
+   "ci_all_together": [
+    -0.0461,
+    0.0829
+   ],
+   "p_adjusted": 0.9955,
+   "p_single": 0.4357,
+   "leave_one_dog_out": [
+    0.0071,
+    0.0299
+   ]
+  },
+  "Jumping_on_cage": {
+   "difference": -0.0243,
+   "ci": [
+    -0.0666,
+    0.0166
+   ],
+   "ci_all_together": [
+    -0.0837,
+    0.0351
+   ],
+   "p_adjusted": 0.9409,
+   "p_single": 0.2748,
+   "leave_one_dog_out": [
+    -0.0301,
+    -0.0129
+   ]
+  },
+  "Gazing": {
+   "difference": -0.0519,
+   "ci": [
+    -0.1298,
+    0.0294
+   ],
+   "ci_all_together": [
+    -0.165,
+    0.0613
+   ],
+   "p_adjusted": 0.894,
+   "p_single": 0.2208,
+   "leave_one_dog_out": [
+    -0.0705,
+    -0.0358
+   ]
+  },
+  "Facing_away": {
+   "difference": 0.0314,
+   "ci": [
+    -0.0097,
+    0.0756
+   ],
+   "ci_all_together": [
+    -0.0309,
+    0.0937
+   ],
+   "p_adjusted": 0.8276,
+   "p_single": 0.1777,
+   "leave_one_dog_out": [
+    0.0197,
+    0.0394
+   ]
+  },
+  "Wagging_tail": {
+   "difference": -0.211,
+   "ci": [
+    -0.2926,
+    -0.1319
+   ],
+   "ci_all_together": [
+    -0.3266,
+    -0.0954
+   ],
+   "p_adjusted": 0.0004,
+   "p_single": 0.0001,
+   "leave_one_dog_out": [
+    -0.2211,
+    -0.1861
+   ]
+  },
+  "Standing": {
+   "difference": -0.1217,
+   "ci": [
+    -0.2083,
+    -0.0256
+   ],
+   "ci_all_together": [
+    -0.2517,
+    0.0083
+   ],
+   "p_adjusted": 0.1741,
+   "p_single": 0.0209,
+   "leave_one_dog_out": [
+    -0.1396,
+    -0.1021
+   ]
+  },
+  "Sitting": {
+   "difference": 0.1064,
+   "ci": [
+    0.0337,
+    0.1766
+   ],
+   "ci_all_together": [
+    0.004,
+    0.2087
+   ],
+   "p_adjusted": 0.0838,
+   "p_single": 0.0103,
+   "leave_one_dog_out": [
+    0.0898,
+    0.1216
+   ]
+  },
+  "Lying_down": {
+   "difference": 0.1196,
+   "ci": [
+    0.0595,
+    0.18
+   ],
+   "ci_all_together": [
+    0.0348,
+    0.2043
+   ],
+   "p_adjusted": 0.0024,
+   "p_single": 0.0006,
+   "leave_one_dog_out": [
+    0.1096,
+    0.1327
+   ]
+  },
+  "Sniffing": {
+   "difference": 0.0044,
+   "ci": [
+    -0.0389,
+    0.0488
+   ],
+   "ci_all_together": [
+    -0.0582,
+    0.067
+   ],
+   "p_adjusted": 1.0,
+   "p_single": 0.8512,
+   "leave_one_dog_out": [
+    -0.0076,
+    0.0131
+   ]
+  },
+  "Panting": {
+   "difference": -0.0502,
+   "ci": [
+    -0.1453,
+    0.046
+   ],
+   "ci_all_together": [
+    -0.188,
+    0.0875
+   ],
+   "p_adjusted": 0.9789,
+   "p_single": 0.3433,
+   "leave_one_dog_out": [
+    -0.062,
+    -0.0195
+   ]
+  }
+ },
+ "verdict": "supported: Wagging_tail, Lying_down",
+ "minus_other_dogs_that_day": {
+  "dogs": 44,
+  "Pawing_at_door": {
+   "difference": 0.024,
+   "ci": [
+    -0.0234,
+    0.0726
+   ],
+   "ci_all_together": [
+    -0.0439,
+    0.092
+   ],
+   "p_adjusted": 0.9785,
+   "p_single": 0.3464,
+   "leave_one_dog_out": [
+    0.0135,
+    0.0352
+   ]
+  },
+  "Jumping_on_cage": {
+   "difference": -0.0132,
+   "ci": [
+    -0.0663,
+    0.0344
+   ],
+   "ci_all_together": [
+    -0.0849,
+    0.0585
+   ],
+   "p_adjusted": 0.9995,
+   "p_single": 0.621,
+   "leave_one_dog_out": [
+    -0.0245,
+    0.0015
+   ]
+  },
+  "Gazing": {
+   "difference": -0.0022,
+   "ci": [
+    -0.0851,
+    0.0816
+   ],
+   "ci_all_together": [
+    -0.1203,
+    0.116
+   ],
+   "p_adjusted": 1.0,
+   "p_single": 0.9602,
+   "leave_one_dog_out": [
+    -0.0221,
+    0.0096
+   ]
+  },
+  "Facing_away": {
+   "difference": 0.0267,
+   "ci": [
+    -0.025,
+    0.0813
+   ],
+   "ci_all_together": [
+    -0.0489,
+    0.1023
+   ],
+   "p_adjusted": 0.9785,
+   "p_single": 0.3458,
+   "leave_one_dog_out": [
+    0.0128,
+    0.037
+   ]
+  },
+  "Wagging_tail": {
+   "difference": -0.1573,
+   "ci": [
+    -0.2387,
+    -0.075
+   ],
+   "ci_all_together": [
+    -0.2733,
+    -0.0412
+   ],
+   "p_adjusted": 0.0074,
+   "p_single": 0.0005,
+   "leave_one_dog_out": [
+    -0.1705,
+    -0.1363
+   ]
+  },
+  "Standing": {
+   "difference": -0.1164,
+   "ci": [
+    -0.1987,
+    -0.0279
+   ],
+   "ci_all_together": [
+    -0.2387,
+    0.0059
+   ],
+   "p_adjusted": 0.1432,
+   "p_single": 0.0168,
+   "leave_one_dog_out": [
+    -0.1326,
+    -0.0954
+   ]
+  },
+  "Sitting": {
+   "difference": 0.1187,
+   "ci": [
+    0.0294,
+    0.2058
+   ],
+   "ci_all_together": [
+    -0.0068,
+    0.2443
+   ],
+   "p_adjusted": 0.1496,
+   "p_single": 0.0166,
+   "leave_one_dog_out": [
+    0.098,
+    0.1369
+   ]
+  },
+  "Lying_down": {
+   "difference": 0.0682,
+   "ci": [
+    -0.0042,
+    0.1434
+   ],
+   "ci_all_together": [
+    -0.0363,
+    0.1726
+   ],
+   "p_adjusted": 0.5562,
+   "p_single": 0.085,
+   "leave_one_dog_out": [
+    0.0535,
+    0.0802
+   ]
+  },
+  "Sniffing": {
+   "difference": 0.0238,
+   "ci": [
+    -0.0183,
+    0.0676
+   ],
+   "ci_all_together": [
+    -0.0375,
+    0.0852
+   ],
+   "p_adjusted": 0.9643,
+   "p_single": 0.3007,
+   "leave_one_dog_out": [
+    0.0141,
+    0.0307
+   ]
+  },
+  "Panting": {
+   "difference": -0.0682,
+   "ci": [
+    -0.1594,
+    0.0252
+   ],
+   "ci_all_together": [
+    -0.1987,
+    0.0624
+   ],
+   "p_adjusted": 0.8408,
+   "p_single": 0.1862,
+   "leave_one_dog_out": [
+    -0.0798,
+    -0.0439
+   ]
+  }
+ },
+ "wherever_the_dog_stood": {
+  "dogs": 58,
+  "Pawing_at_door": {
+   "difference": 0.0157,
+   "ci": [
+    -0.0212,
+    0.0559
+   ],
+   "ci_all_together": [
+    -0.0387,
+    0.0702
+   ],
+   "p_adjusted": 0.9946,
+   "p_single": 0.4496,
+   "leave_one_dog_out": [
+    0.0033,
+    0.0241
+   ]
+  },
+  "Jumping_on_cage": {
+   "difference": -0.0298,
+   "ci": [
+    -0.0663,
+    0.0048
+   ],
+   "ci_all_together": [
+    -0.0802,
+    0.0207
+   ],
+   "p_adjusted": 0.6866,
+   "p_single": 0.1195,
+   "leave_one_dog_out": [
+    -0.0342,
+    -0.0216
+   ]
+  },
+  "Gazing": {
+   "difference": -0.0616,
+   "ci": [
+    -0.1333,
+    0.0107
+   ],
+   "ci_all_together": [
+    -0.1644,
+    0.0412
+   ],
+   "p_adjusted": 0.6485,
+   "p_single": 0.1033,
+   "leave_one_dog_out": [
+    -0.0784,
+    -0.0503
+   ]
+  },
+  "Facing_away": {
+   "difference": 0.0469,
+   "ci": [
+    -0.0047,
+    0.1017
+   ],
+   "ci_all_together": [
+    -0.0286,
+    0.1224
+   ],
+   "p_adjusted": 0.5895,
+   "p_single": 0.0912,
+   "leave_one_dog_out": [
+    0.0353,
+    0.056
+   ]
+  },
+  "Wagging_tail": {
+   "difference": -0.2102,
+   "ci": [
+    -0.2922,
+    -0.1318
+   ],
+   "ci_all_together": [
+    -0.3246,
+    -0.0957
+   ],
+   "p_adjusted": 0.0002,
+   "p_single": 0.0001,
+   "leave_one_dog_out": [
+    -0.2191,
+    -0.1839
+   ]
+  },
+  "Standing": {
+   "difference": -0.1119,
+   "ci": [
+    -0.1922,
+    -0.0284
+   ],
+   "ci_all_together": [
+    -0.2294,
+    0.0057
+   ],
+   "p_adjusted": 0.1478,
+   "p_single": 0.0164,
+   "leave_one_dog_out": [
+    -0.1291,
+    -0.0937
+   ]
+  },
+  "Sitting": {
+   "difference": 0.0698,
+   "ci": [
+    0.0011,
+    0.1348
+   ],
+   "ci_all_together": [
+    -0.0255,
+    0.165
+   ],
+   "p_adjusted": 0.4328,
+   "p_single": 0.0559,
+   "leave_one_dog_out": [
+    0.0551,
+    0.0793
+   ]
+  },
+  "Lying_down": {
+   "difference": 0.0833,
+   "ci": [
+    0.0325,
+    0.1331
+   ],
+   "ci_all_together": [
+    0.0122,
+    0.1545
+   ],
+   "p_adjusted": 0.0174,
+   "p_single": 0.0029,
+   "leave_one_dog_out": [
+    0.0745,
+    0.0945
+   ]
+  },
+  "Sniffing": {
+   "difference": -0.0017,
+   "ci": [
+    -0.0421,
+    0.0392
+   ],
+   "ci_all_together": [
+    -0.0605,
+    0.057
+   ],
+   "p_adjusted": 1.0,
+   "p_single": 0.941,
+   "leave_one_dog_out": [
+    -0.0112,
+    0.0064
+   ]
+  },
+  "Panting": {
+   "difference": -0.0468,
+   "ci": [
+    -0.138,
+    0.0467
+   ],
+   "ci_all_together": [
+    -0.1793,
+    0.0857
+   ],
+   "p_adjusted": 0.9871,
+   "p_single": 0.3671,
+   "leave_one_dog_out": [
+    -0.0633,
+    -0.0195
+   ]
+  }
+ },
+ "only_whining_against_only_barking": {
+  "dogs": 25,
+  "Pawing_at_door": {
+   "difference": -0.0388,
+   "ci": [
+    -0.0897,
+    0.0147
+   ],
+   "ci_all_together": [
+    -0.1126,
+    0.035
+   ],
+   "p_adjusted": 0.8336,
+   "p_single": 0.1793,
+   "leave_one_dog_out": [
+    -0.0572,
+    -0.0262
+   ]
+  },
+  "Jumping_on_cage": {
+   "difference": -0.029,
+   "ci": [
+    -0.0842,
+    0.0362
+   ],
+   "ci_all_together": [
+    -0.1137,
+    0.0558
+   ],
+   "p_adjusted": 0.9904,
+   "p_single": 0.3797,
+   "leave_one_dog_out": [
+    -0.0414,
+    -0.0132
+   ]
+  },
+  "Gazing": {
+   "difference": -0.0813,
+   "ci": [
+    -0.2016,
+    0.0368
+   ],
+   "ci_all_together": [
+    -0.253,
+    0.0903
+   ],
+   "p_adjusted": 0.8718,
+   "p_single": 0.2026,
+   "leave_one_dog_out": [
+    -0.1287,
+    -0.056
+   ]
+  },
+  "Facing_away": {
+   "difference": 0.0223,
+   "ci": [
+    -0.0276,
+    0.0869
+   ],
+   "ci_all_together": [
+    -0.0597,
+    0.1043
+   ],
+   "p_adjusted": 0.9976,
+   "p_single": 0.4879,
+   "leave_one_dog_out": [
+    0.0014,
+    0.0382
+   ]
+  },
+  "Wagging_tail": {
+   "difference": -0.2116,
+   "ci": [
+    -0.3181,
+    -0.0942
+   ],
+   "ci_all_together": [
+    -0.3705,
+    -0.0526
+   ],
+   "p_adjusted": 0.0813,
+   "p_single": 0.0026,
+   "leave_one_dog_out": [
+    -0.2303,
+    -0.1633
+   ]
+  },
+  "Standing": {
+   "difference": -0.1071,
+   "ci": [
+    -0.2412,
+    0.0296
+   ],
+   "ci_all_together": [
+    -0.2991,
+    0.085
+   ],
+   "p_adjusted": 0.7591,
+   "p_single": 0.1407,
+   "leave_one_dog_out": [
+    -0.1469,
+    -0.0808
+   ]
+  },
+  "Sitting": {
+   "difference": 0.0579,
+   "ci": [
+    -0.0419,
+    0.148
+   ],
+   "ci_all_together": [
+    -0.0745,
+    0.1903
+   ],
+   "p_adjusted": 0.9379,
+   "p_single": 0.2543,
+   "leave_one_dog_out": [
+    0.0318,
+    0.0755
+   ]
+  },
+  "Lying_down": {
+   "difference": 0.1622,
+   "ci": [
+    0.0681,
+    0.2677
+   ],
+   "ci_all_together": [
+    0.0226,
+    0.3019
+   ],
+   "p_adjusted": 0.0096,
+   "p_single": 0.0018,
+   "leave_one_dog_out": [
+    0.1438,
+    0.1985
+   ]
+  },
+  "Sniffing": {
+   "difference": 0.0056,
+   "ci": [
+    -0.0584,
+    0.0782
+   ],
+   "ci_all_together": [
+    -0.0905,
+    0.1017
+   ],
+   "p_adjusted": 1.0,
+   "p_single": 0.8738,
+   "leave_one_dog_out": [
+    -0.0101,
+    0.0175
+   ]
+  },
+  "Panting": {
+   "difference": 0.0549,
+   "ci": [
+    -0.0636,
+    0.1672
+   ],
+   "ci_all_together": [
+    -0.1106,
+    0.2205
+   ],
+   "p_adjusted": 0.9881,
+   "p_single": 0.3938,
+   "leave_one_dog_out": [
+    0.0369,
+    0.1097
+   ]
+  }
+ },
+ "only_whining_against_silence": {
+  "dogs": 61,
+  "Pawing_at_door": {
+   "difference": 0.0257,
+   "ci": [
+    0.0012,
+    0.0497
+   ],
+   "ci_all_together": [
+    -0.0091,
+    0.0604
+   ],
+   "p_adjusted": 0.3198,
+   "p_single": 0.0385,
+   "leave_one_dog_out": [
+    0.021,
+    0.032
+   ]
+  },
+  "Jumping_on_cage": {
+   "difference": 0.0736,
+   "ci": [
+    0.0337,
+    0.1183
+   ],
+   "ci_all_together": [
+    0.0125,
+    0.1348
+   ],
+   "p_adjusted": 0.0096,
+   "p_single": 0.0003,
+   "leave_one_dog_out": [
+    0.0631,
+    0.0811
+   ]
+  },
+  "Gazing": {
+   "difference": 0.1281,
+   "ci": [
+    0.0622,
+    0.1973
+   ],
+   "ci_all_together": [
+    0.0304,
+    0.2259
+   ],
+   "p_adjusted": 0.0022,
+   "p_single": 0.0007,
+   "leave_one_dog_out": [
+    0.1198,
+    0.1409
+   ]
+  },
+  "Facing_away": {
+   "difference": -0.0412,
+   "ci": [
+    -0.0832,
+    0.0016
+   ],
+   "ci_all_together": [
+    -0.103,
+    0.0207
+   ],
+   "p_adjusted": 0.4483,
+   "p_single": 0.0679,
+   "leave_one_dog_out": [
+    -0.0506,
+    -0.0339
+   ]
+  },
+  "Wagging_tail": {
+   "difference": 0.2216,
+   "ci": [
+    0.155,
+    0.2918
+   ],
+   "ci_all_together": [
+    0.1244,
+    0.3188
+   ],
+   "p_adjusted": 0.0001,
+   "p_single": 0.0001,
+   "leave_one_dog_out": [
+    0.2113,
+    0.2306
+   ]
+  },
+  "Standing": {
+   "difference": 0.1037,
+   "ci": [
+    0.0319,
+    0.1743
+   ],
+   "ci_all_together": [
+    0.0022,
+    0.2053
+   ],
+   "p_adjusted": 0.0537,
+   "p_single": 0.0071,
+   "leave_one_dog_out": [
+    0.093,
+    0.1204
+   ]
+  },
+  "Sitting": {
+   "difference": 0.0663,
+   "ci": [
+    -0.0185,
+    0.1512
+   ],
+   "ci_all_together": [
+    -0.0565,
+    0.1891
+   ],
+   "p_adjusted": 0.7137,
+   "p_single": 0.1322,
+   "leave_one_dog_out": [
+    0.0489,
+    0.0804
+   ]
+  },
+  "Lying_down": {
+   "difference": -0.1775,
+   "ci": [
+    -0.2472,
+    -0.1085
+   ],
+   "ci_all_together": [
+    -0.2774,
+    -0.0775
+   ],
+   "p_adjusted": 0.0003,
+   "p_single": 0.0001,
+   "leave_one_dog_out": [
+    -0.1872,
+    -0.1638
+   ]
+  },
+  "Sniffing": {
+   "difference": 0.012,
+   "ci": [
+    -0.0231,
+    0.0494
+   ],
+   "ci_all_together": [
+    -0.0401,
+    0.0642
+   ],
+   "p_adjusted": 0.9985,
+   "p_single": 0.5229,
+   "leave_one_dog_out": [
+    0.004,
+    0.0188
+   ]
+  },
+  "Panting": {
+   "difference": 0.1324,
+   "ci": [
+    0.054,
+    0.2098
+   ],
+   "ci_all_together": [
+    0.0204,
+    0.2443
+   ],
+   "p_adjusted": 0.0167,
+   "p_single": 0.0019,
+   "leave_one_dog_out": [
+    0.1187,
+    0.1444
+   ]
+  }
+ },
+ "only_barking_against_silence": {
+  "dogs": 62,
+  "Pawing_at_door": {
+   "difference": 0.0356,
+   "ci": [
+    0.0143,
+    0.0592
+   ],
+   "ci_all_together": [
+    0.0036,
+    0.0676
+   ],
+   "p_adjusted": 0.0244,
+   "p_single": 0.0022,
+   "leave_one_dog_out": [
+    0.0304,
+    0.0382
+   ]
+  },
+  "Jumping_on_cage": {
+   "difference": 0.0519,
+   "ci": [
+    0.0245,
+    0.0829
+   ],
+   "ci_all_together": [
+    0.01,
+    0.0937
+   ],
+   "p_adjusted": 0.0085,
+   "p_single": 0.0003,
+   "leave_one_dog_out": [
+    0.0431,
+    0.056
+   ]
+  },
+  "Gazing": {
+   "difference": 0.1932,
+   "ci": [
+    0.1273,
+    0.2581
+   ],
+   "ci_all_together": [
+    0.1003,
+    0.2861
+   ],
+   "p_adjusted": 0.0001,
+   "p_single": 0.0001,
+   "leave_one_dog_out": [
+    0.183,
+    0.204
+   ]
+  },
+  "Facing_away": {
+   "difference": -0.0848,
+   "ci": [
+    -0.1379,
+    -0.0336
+   ],
+   "ci_all_together": [
+    -0.1607,
+    -0.0089
+   ],
+   "p_adjusted": 0.025,
+   "p_single": 0.0034,
+   "leave_one_dog_out": [
+    -0.095,
+    -0.0758
+   ]
+  },
+  "Wagging_tail": {
+   "difference": 0.381,
+   "ci": [
+    0.3028,
+    0.4539
+   ],
+   "ci_all_together": [
+    0.2716,
+    0.4904
+   ],
+   "p_adjusted": 0.0001,
+   "p_single": 0.0001,
+   "leave_one_dog_out": [
+    0.3692,
+    0.3922
+   ]
+  },
+  "Standing": {
+   "difference": 0.2376,
+   "ci": [
+    0.156,
+    0.3166
+   ],
+   "ci_all_together": [
+    0.1227,
+    0.3525
+   ],
+   "p_adjusted": 0.0001,
+   "p_single": 0.0001,
+   "leave_one_dog_out": [
+    0.2253,
+    0.2479
+   ]
+  },
+  "Sitting": {
+   "difference": -0.0527,
+   "ci": [
+    -0.1381,
+    0.0338
+   ],
+   "ci_all_together": [
+    -0.1747,
+    0.0692
+   ],
+   "p_adjusted": 0.871,
+   "p_single": 0.2223,
+   "leave_one_dog_out": [
+    -0.0729,
+    -0.0435
+   ]
+  },
+  "Lying_down": {
+   "difference": -0.2561,
+   "ci": [
+    -0.3307,
+    -0.1798
+   ],
+   "ci_all_together": [
+    -0.363,
+    -0.1491
+   ],
+   "p_adjusted": 0.0001,
+   "p_single": 0.0001,
+   "leave_one_dog_out": [
+    -0.2679,
+    -0.2457
+   ]
+  },
+  "Sniffing": {
+   "difference": 0.0344,
+   "ci": [
+    -0.0057,
+    0.0737
+   ],
+   "ci_all_together": [
+    -0.0226,
+    0.0915
+   ],
+   "p_adjusted": 0.5836,
+   "p_single": 0.1056,
+   "leave_one_dog_out": [
+    0.0252,
+    0.0405
+   ]
+  },
+  "Panting": {
+   "difference": 0.0538,
+   "ci": [
+    -0.0309,
+    0.14
+   ],
+   "ci_all_together": [
+    -0.0688,
+    0.1765
+   ],
+   "p_adjusted": 0.8673,
+   "p_single": 0.2258,
+   "leave_one_dog_out": [
+    0.0396,
+    0.0716
+   ]
+  }
+ },
+ "minus_other_dogs_that_day_as_scored": {
+  "dogs": 45,
+  "Pawing_at_door": {
+   "difference": 0.0265,
+   "ci": [
+    -0.0211,
+    0.071
+   ],
+   "ci_all_together": [
+    -0.0395,
+    0.0924
+   ],
+   "p_adjusted": 0.9579,
+   "p_single": 0.2852,
+   "leave_one_dog_out": [
+    0.0163,
+    0.0375
+   ]
+  },
+  "Jumping_on_cage": {
+   "difference": -0.0036,
+   "ci": [
+    -0.0562,
+    0.044
+   ],
+   "ci_all_together": [
+    -0.0752,
+    0.0679
+   ],
+   "p_adjusted": 1.0,
+   "p_single": 0.8918,
+   "leave_one_dog_out": [
+    -0.0141,
+    0.0111
+   ]
+  },
+  "Gazing": {
+   "difference": 0.0029,
+   "ci": [
+    -0.0761,
+    0.0839
+   ],
+   "ci_all_together": [
+    -0.1097,
+    0.1155
+   ],
+   "p_adjusted": 1.0,
+   "p_single": 0.9479,
+   "leave_one_dog_out": [
+    -0.0163,
+    0.0146
+   ]
+  },
+  "Facing_away": {
+   "difference": 0.0269,
+   "ci": [
+    -0.024,
+    0.0795
+   ],
+   "ci_all_together": [
+    -0.0473,
+    0.1011
+   ],
+   "p_adjusted": 0.9753,
+   "p_single": 0.325,
+   "leave_one_dog_out": [
+    0.0134,
+    0.037
+   ]
+  },
+  "Wagging_tail": {
+   "difference": -0.147,
+   "ci": [
+    -0.2248,
+    -0.067
+   ],
+   "ci_all_together": [
+    -0.2583,
+    -0.0357
+   ],
+   "p_adjusted": 0.0134,
+   "p_single": 0.0017,
+   "leave_one_dog_out": [
+    -0.1594,
+    -0.126
+   ]
+  },
+  "Standing": {
+   "difference": -0.1072,
+   "ci": [
+    -0.1887,
+    -0.0192
+   ],
+   "ci_all_together": [
+    -0.2276,
+    0.0132
+   ],
+   "p_adjusted": 0.2241,
+   "p_single": 0.0279,
+   "leave_one_dog_out": [
+    -0.1225,
+    -0.0862
+   ]
+  },
+  "Sitting": {
+   "difference": 0.1225,
+   "ci": [
+    0.0327,
+    0.2081
+   ],
+   "ci_all_together": [
+    -0.0027,
+    0.2477
+   ],
+   "p_adjusted": 0.1276,
+   "p_single": 0.0147,
+   "leave_one_dog_out": [
+    0.1025,
+    0.1406
+   ]
+  },
+  "Lying_down": {
+   "difference": 0.0757,
+   "ci": [
+    0.0015,
+    0.1503
+   ],
+   "ci_all_together": [
+    -0.0291,
+    0.1805
+   ],
+   "p_adjusted": 0.4125,
+   "p_single": 0.0534,
+   "leave_one_dog_out": [
+    0.0623,
+    0.0876
+   ]
+  },
+  "Sniffing": {
+   "difference": 0.0233,
+   "ci": [
+    -0.0199,
+    0.0661
+   ],
+   "ci_all_together": [
+    -0.0381,
+    0.0847
+   ],
+   "p_adjusted": 0.9702,
+   "p_single": 0.3191,
+   "leave_one_dog_out": [
+    0.0138,
+    0.0322
+   ]
+  },
+  "Panting": {
+   "difference": -0.0611,
+   "ci": [
+    -0.1495,
+    0.0339
+   ],
+   "ci_all_together": [
+    -0.192,
+    0.0698
+   ],
+   "p_adjusted": 0.9154,
+   "p_single": 0.2322,
+   "leave_one_dog_out": [
+    -0.0721,
+    -0.0369
+   ]
+  }
+ }
+}
