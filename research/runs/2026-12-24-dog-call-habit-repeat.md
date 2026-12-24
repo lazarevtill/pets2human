@@ -7,7 +7,7 @@ Dog, kennel, neighbours and coder cannot be separated here, and the videos cover
 - Species and scope: 61 dogs of one shelter in Montana, 2017 and 2018, up to 28 one-minute videos each over seven days. Table of counts, no audio
 - Track: [#139](https://github.com/lazarevtill/pets2human/pull/139), repeat of [T-131](https://github.com/lazarevtill/pets2human/pull/131) on other dogs. Owner @lazarevtill; one agent did the data, analysis and writing; a second agent rebuilds the result blind after scoring
 - Source: **S432**, Erica Feuerbacher (2023), [Cohousing_Behavior_Cortisol_LOS](https://doi.org/10.7294/21971306.v2), University Libraries, Virginia Tech, raw data file (MD5 `a62f38e4…`), for Hecker, Martineau, Scheskie, Hammerslough and Feuerbacher (2024), [PLOS ONE 19(6):e0301137](https://doi.org/10.1371/journal.pone.0301137). [#138](https://github.com/lazarevtill/pets2human/pull/138) uses the same file for another question and adds the ledger row
-- Permission: the **data record itself** is [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) (DataCite, `cc0-1.0`). Sheet titles are dogs' names; no name, row or date is published. Only four rows per dog are read; sheets on hormones, age and length of stay are left after their first cell
+- Permission: the **data record itself** is [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) (DataCite, `cc0-1.0`). Sheet titles are dogs' names; no name, row or date is published. The analysis uses four behaviour rows per dog. It checks the first cell to select sheets. While finding those cells, openpyxl can also parse unrelated rows and other cells on skipped sheets. Those values do not enter the analysis.
 - Labels, coded from video by the authors: number of twelve 5-second intervals with **barking** (very short, low call) and **whining** (cyclic call). Neither is a meaning or an emotion
 
 ## Question
@@ -144,6 +144,10 @@ A second agent rebuilt the test from the amended plan before opening the code or
 - This repeat was planned after the count of all tests ([#136](https://github.com/lazarevtill/pets2human/pull/136)) and is not part of it.
 
 **One next test.** Dogs that change their kennel: does the kind of call move with the dog or stay with the kennel?
+
+### Check after scoring (24 December 2026)
+
+The amendment requires both proximity and touch scores for every filmed video. In a synthetic check, the code assigned a dog to the group with recorded contact if one video showed proximity and another lacked both scores. The amendment would leave that dog out. All 61 dogs in the pinned file have both scores in every video with barking coded, so this difference affects none of the reported comparisons. Check completeness before using this code on other data.
 
 ### Not checked
 
