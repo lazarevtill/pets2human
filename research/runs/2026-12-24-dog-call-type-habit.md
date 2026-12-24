@@ -113,6 +113,10 @@ A second agent rebuilt the test from the amended plan before opening the code or
 - **A fixed kennel, the same neighbours or the same coder can raise it.** The table has none of these. The kind of housing can explain little here: the article says that dogs were housed alone, except litters of puppies and a few pairs (added on 24 December 2026, because housing matters in the repeat, [#139](https://github.com/lazarevtill/pets2human/pull/139)).
 - "Front all minute" includes 137 minutes in which the dog was also noted at the back.
 
+### The same number on other dogs (added 24 December 2026)
+
+[#139](https://github.com/lazarevtill/pets2human/pull/139) found 0.61 (0.42 to 0.77) in 45 dogs of another shelter, within one week and with chance taken from dogs of the same kind of housing. There as here, the dog cannot be told apart from its kennel, its neighbours and the coder. So "habit" in this record means "consistent between days", not "shown to belong to the dog itself".
+
 ### What this can be used for
 
 - A bark or whine says something about **which dog** calls as well as about the moment. A model that reads the kind of call should compare a dog with its own usual call, and tests should keep dogs apart, as [T-129](https://github.com/lazarevtill/pets2human/pull/129) does.
