@@ -1,6 +1,9 @@
 # Run: does a kitten's voice at three weeks still pick it out from its littermates at six weeks?
 
-- Status: **plan frozen, not scored**
+**Short answer: yes, but modestly.** In 34 kittens from 11 litters, a kitten's separation calls at about 20 and 41 days were closer to each other than to a littermate's in 63% of comparisons (chance 50%, 95% interval 52% to 72%, p = 0.007). The size depends on one large litter and on the distance used.
+Inside one recording the same measures reach 92% to 98%. So a score from one recording per animal does not tell how well the animal can be picked out three weeks later.
+
+- Status: **supported: the voice carries over**. Plan `c0c302b`, amended before scoring at `ec1f1fc`, scored once at `ec1f1fc`. Rebuilt by a second agent from the plan alone, same numbers ([independent check](#independent-check))
 - Species and scope: 46 kittens of 13 mothers, separation calls recorded at about 20 and 41 days of age. Table of 4,922 measured calls, no audio
 - Track: [T-133](https://github.com/lazarevtill/pets2human/pull/133); follows [T-9](../../LOG.md) on cat identity. Owner @lazarevtill; one agent did the data, analysis and writing; a second agent rebuilds the result blind after scoring
 - Source: S428, Péter Márk Szenczi (2025), [Database for the manuscript: Location over voice](https://doi.org/10.6084/m9.figshare.29386538), figshare, file `LoV_database.xlsx` (MD5 `93681d09…`), for Szenczi, Faragó, Urrutia, Hudson and Bánszegi (2026), [Animal Behaviour 238:123640](https://doi.org/10.1016/j.anbehav.2026.123640)
@@ -73,3 +76,66 @@ python -m unittest tests.test_kitten_voice_across_ages
 python -m experiments.kitten_voice_across_ages inspect TABLE.xlsx
 python -m experiments.kitten_voice_across_ages score TABLE.xlsx
 ```
+
+---
+
+## Results
+
+Scored once at `ec1f1fc`, exit 0. [Output](2026-12-24-kitten-voice-across-ages.json). Share: how often a kitten's own early and late calls are closer than its calls and a littermate's. 50% is chance.
+
+| Comparison | Kittens | Litters | Share | 95% interval | p (one-sided) |
+| --- | ---: | ---: | ---: | --- | ---: |
+| **Primary: three against six weeks, littermates** | 34 | 11 | **63%** | 52 to 72% | 0.0073 |
+| Only littermates of the same sex | 26 | 9 | 71% | 58 to 78% | 0.0004 |
+| Against kittens of other litters | 35 | 12 | 73% | 66 to 79% | 0.0001 |
+| Without pitch | 34 | 11 | 62% | 53 to 69% | 0.0097 |
+| One common spread for both ages (added before scoring) | 34 | 11 | 63% | 54 to 71% | 0.0055 |
+| Ranks instead of values (added before scoring) | 34 | 11 | 73% | 62 to 83% | 0.0001 |
+| Without kittens with two recordings put together (added before scoring) | 21 | 6 | 70% | 63 to 75% | 0.0011 |
+| | | | | | |
+| Inside one recording, three weeks: odd against even calls | 34 | 11 | 98% | 94 to 100% | 0.0001 |
+| Inside one recording, six weeks: odd against even calls | 34 | 11 | 92% | 79 to 100% | 0.0001 |
+
+**One measure at a time, three against six weeks:** pitch 65%, place of the pitch peak 63%, pitch range 61%, length 58%, jitter 53%, tonality 52%.
+
+- **By the frozen rule: supported.** The forecast was 62%.
+- **Not only sex and not only mean pitch.** Among littermates of the same sex the share is higher, not lower. "Without pitch" removes the mean pitch only; range and peak stay in.
+- **Littermates are not clearly closer to each other than to strangers across ages** (difference of distances −0.11, no interval planned; the checker's version includes zero).
+
+### Independent check
+
+A second agent rebuilt the test from the amended plan before opening the code or the score: 63.3%, p = 0.007, interval 52% to 72%. All other numbers agree. Its further looks (about 85, and 63 sets of measures; exploratory, not corrected):
+
+- **The direction is stable.** All 63 combinations of the six measures give more than 50%. With another common distance (Manhattan) it is 71%.
+- **The size and the p-value are fragile.** Without one litter of six kittens the share is 57% and p = 0.10. Without one single kitten it can fall to 59% and p = 0.06. In 5 of 11 cases the interval reaches 50% when a litter is left out. With ranks it holds in every case (p of 0.0025 or less).
+- **It is not how much or how loudly a kitten calls:** the number of calls alone gives 49%, loudness alone 55%. With calls, loudness and calling time taken out together it is 61% (p = 0.05).
+- **The gap to one recording is real.** With equal numbers of calls it is 95% to 97% inside a recording and 64% across ages. The first against the second half of a recording gives 91% and 94%.
+- **Why there is a gap is not shown.** It can be the day, three weeks of growth, or both. In 11 kittens with two recordings at three weeks, one matches the other in 88% of comparisons; whether these are two days is not known.
+- Kittens with two recordings put together carry over in 47% (8 kittens), the others in 68%.
+
+### Rivals left
+
+- **A lasting trait that is not a voice of its own:** body size, or a kitten that is similarly upset on both days. Neither is in the table.
+- A colour given to the wrong kitten would lower the number, not raise it.
+
+### What was known before
+
+[Urrutia and coauthors (2022)](https://doi.org/10.1016/j.applanim.2022.105771), from the same laboratory, already reported that number, length and pitch of calls in a pet carrier are stable differences between 74 kittens before weaning, and in some of them up to 18 months. So a lasting difference between cats is not new. New here are the comparison with littermates under one recording set-up, several measures together, and the same yardstick inside one recording. This article was found after the score.
+
+### What this can be used for
+
+- [#33](https://github.com/lazarevtill/pets2human/pull/33) found that cats match across recordings but could not separate voice from home. Here mother, room and microphone are the same, and a likeness remains. It is much weaker than inside one recording.
+- **Tests of cat identity should use recordings from different days.** One recording per animal answers another question.
+- The result is about which kitten calls. It is no classifier and says nothing about what a call means.
+
+**One next test.** Kittens recorded on two days at each age: is the likeness across three weeks smaller than the likeness across two days?
+
+### Not checked
+
+Sound, body weight, the colour labels, the supplement of the article and the tables of the 2022 article.
+
+### Roles and sources
+
+- Owner @lazarevtill. One agent did the data, analysis and writing. A second agent did the independent check.
+- Data: Péter Márk Szenczi, [figshare 29386538](https://doi.org/10.6084/m9.figshare.29386538), 2025, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) in figshare's metadata feed (OAI-PMH) and in DataCite, both read on 24 December 2026; the `license` field of figshare's REST interface is empty. Changes: measures recombined into totals.
+- [Log](../../LOG.md), [sources](../../SOURCES.md) and [discovery review](../../DISCOVERY_REVIEWS.md): one row each
