@@ -55,6 +55,16 @@ Forecast: inconclusive, near 0, with a median kappa for calls of about 0.8.
 - Studies differ in what they call vocalising. Few separate kinds of call.
 - The filter needs a vocal word near a figure in the main text. Figures printed only in supplements are missed unless the article is in the set for another reason.
 
+## Amendment before extraction (2026-12-24, after the maintainer's comment on `ea409da`)
+
+No figure had been extracted. The primary number and the verdict rule stay as they are.
+
+- **"Ceiling" is withdrawn.** Agreement between two people depends on how often the behaviour occurs, on the definition and on both people's errors. It is no upper limit for a model that is tested against better, jointly checked labels. It describes how noisy ordinary labels are. The sentence under "Question" that a translator "can do no better" is withdrawn too.
+- **Studies of the same animals.** Articles that share authors and the same animals or videos count as **one** study. The article with more codes is used; with equal numbers, the earlier one. Both are listed.
+- **Reasons for leaving an article out,** one per article, in this order: not dogs or cats; no second person; questionnaire; same person twice or different days; no number for a vocal code; fewer than three other codes in the same statistic; only a range or limit; sum of many items; same animals as another article.
+- **Statistics are kept apart.** Kappa (with Krippendorff's alpha), intraclass correlation, other correlations and percent agreement are compared only with themselves. **Added:** the primary number for each statistic with at least five studies.
+- **What the word filter selects.** It finds only articles that print a vocal word near an agreement figure in the main text. Articles that say "agreement was above 0.8 for all behaviours", or that dropped vocal codes without a number, are not in it. So the result covers printed figures, not all coding. The counts at every step are reported.
+
 ## Command
 
 Standard library only.

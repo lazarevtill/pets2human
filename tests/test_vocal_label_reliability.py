@@ -29,6 +29,8 @@ class ReliabilityTest(unittest.TestCase):
         both["codes"] += study([0.5], [0.6, 0.7, 0.8], "icc")["codes"]  # statistics are never mixed
         both["codes"].append({"name": "x", "kind": "mixed", "statistic": "icc", "value": 0.0})
         self.assertAlmostEqual(t.gap(both), 0)
+        self.assertAlmostEqual(t.gap(both, "kappa"), 0.5)
+        self.assertIsNone(t.gap(both, "percent"))
 
     def test_levels_use_one_value_per_study(self):
         s = [study([0.5, 0.7], [0.9]), study([0.8], [0.9])]

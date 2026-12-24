@@ -14,11 +14,11 @@ import sys
 SEED, DRAWS, OTHERS = 20261224, 10000, 3
 
 
-def gap(study):
+def gap(study, only=None):
     """Chance that a vocal code has the higher agreement than another code of the same study and statistic (ties count
-    half), minus 1/2. None with fewer than OTHERS other codes to compare with."""
+    half), minus 1/2. None with fewer than OTHERS other codes to compare with. `only`: one statistic."""
     parts = []
-    for s in sorted({c["statistic"] for c in study["codes"]}):
+    for s in sorted({c["statistic"] for c in study["codes"]} if only is None else {only}):
         vocal, other = ([c["value"] for c in study["codes"] if c["statistic"] == s and c["kind"] == k]
                         for k in ("vocal", "other"))
         if vocal and len(other) >= OTHERS:
@@ -57,6 +57,9 @@ def score(studies):
     for species in ("dog", "cat"):
         x = [g for s, g in pairs if s["species"] == species]
         out[f"only_{species}"] = summary(x) if len(x) > 4 else {"studies": len(x)}
+    for stat in ("kappa", "icc", "correlation", "percent"):
+        x = [g for s in studies if (g := gap(s, stat)) is not None]
+        out[f"only_{stat}"] = summary(x) if len(x) > 4 else {"studies": len(x)}
     out["levels"] = {stat: {k: levels(studies, k, stat) for k in ("vocal", "other")}
                      for stat in ("kappa", "icc", "correlation", "percent")}
     return out
