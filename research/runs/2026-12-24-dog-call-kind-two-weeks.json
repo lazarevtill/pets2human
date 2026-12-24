@@ -1,0 +1,81 @@
+{
+ "source": "Protopopova and coauthors (2019), doi 10.1371/journal.pone.0224252, file S1 (figshare 10030847), CC BY 4.0; shares recombined into totals",
+ "plan": "e3c7a17, amended 701360d",
+ "scored_at": "701360d",
+ "verdict": "dogs differ consistently over the sessions (dog, kennel or coder)",
+ "primary": {
+  "dogs": 27,
+  "agreement": 0.8432,
+  "agreement_between_dogs": 0.4908,
+  "number": 0.6921,
+  "ci": [
+   0.4613,
+   0.889
+  ],
+  "resamples_without_a_value": 0,
+  "leave_one_dog_out": [
+   0.6789,
+   0.756
+  ]
+ },
+ "next_session": {
+  "dogs": 26,
+  "agreement": 0.8481,
+  "agreement_between_dogs": 0.4892,
+  "number": 0.7026,
+  "ci": [
+   0.4545,
+   0.9048
+  ],
+  "resamples_without_a_value": 0,
+  "leave_one_dog_out": [
+   0.6897,
+   0.7694
+  ]
+ },
+ "two_or_more_sessions_apart": {
+  "dogs": 16,
+  "agreement": 0.7875,
+  "agreement_between_dogs": 0.4903,
+  "number": 0.5831,
+  "ci": [
+   0.195,
+   0.8923
+  ],
+  "resamples_without_a_value": 0,
+  "leave_one_dog_out": [
+   0.5524,
+   0.6867
+  ]
+ },
+ "three_or_more_sessions_apart": {
+  "dogs": 9,
+  "agreement": 0.8148,
+  "agreement_between_dogs": 0.4849,
+  "number": 0.6405,
+  "ci": [
+   0.2521,
+   1.0
+  ],
+  "resamples_without_a_value": 0,
+  "leave_one_dog_out": [
+   0.5921,
+   0.7578
+  ]
+ },
+ "other_dogs_from_the_same_sessions": {
+  "dogs": 27,
+  "agreement": 0.8432,
+  "agreement_between_dogs": 0.4698,
+  "number": 0.7043,
+  "ci": [
+   0.4788,
+   0.8932
+  ],
+  "resamples_without_a_value": 0,
+  "leave_one_dog_out": [
+   0.6908,
+   0.7645
+  ]
+ }
+}

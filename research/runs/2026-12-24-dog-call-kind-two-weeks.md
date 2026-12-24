@@ -1,6 +1,9 @@
 # Run: do dogs differ consistently in their kind of call, bark or whine, over up to two weeks? A third shelter
 
-- Status: **plan frozen, amended before scoring, not scored**
+**Short answer: dogs differ consistently here too, but the score added little that was not known before.** In 27 dogs of a Texas shelter, two filmed minutes of the same dog had the same main call, bark or whine, in 84% of pairs, against 49% with another dog: **0.69 (0.46 to 0.89)** on a scale where 0 is chance and 1 is no change.
+Only 7 of the 27 dogs had both kinds, which was known before scoring and nearly fixes the number. Dog, place and coder cannot be separated.
+
+- Status: **dogs differ consistently over the sessions (dog, kennel or coder)**. Plan `e3c7a17`, amended before scoring at `701360d`, scored once at `701360d`. Rebuilt blind from the plan by a second agent: same primary number, 0.69 ([independent check](#independent-check))
 - Species and scope: 84 newly arrived dogs of the city shelter in Lubbock, Texas, 2016, filmed for one minute in their kennels on up to seven days within two weeks. Table of shares, no audio
 - Track: [T-131](https://github.com/lazarevtill/pets2human/pull/131)'s number on a third group of dogs, after [#139](https://github.com/lazarevtill/pets2human/pull/139). Owner @lazarevtill; one agent did the data, analysis and writing; a second agent rebuilds the result blind after scoring
 - Source: **S433**, Alexandra Protopopova, Nathaniel J. Hall, Kelsea M. Brown, Allison S. Andrukonis and Jessica P. Hekman (2019), [Behavioral predictors of subsequent respiratory illness signs in dogs admitted to an animal shelter](https://doi.org/10.1371/journal.pone.0224252), PLOS ONE 14(10):e0224252, supporting file S1, `finalData.csv` (MD5 `bb080200…`)
@@ -73,3 +76,68 @@ python -m unittest tests.test_dog_call_kind_two_weeks
 python -m experiments.dog_call_kind_two_weeks inspect finalData.csv
 python -m experiments.dog_call_kind_two_weeks score finalData.csv
 ```
+
+---
+
+## Results
+
+Scored once at `701360d`, exit 0. [Output](2026-12-24-dog-call-kind-two-weeks.json).
+
+| Pairs of sessions of the same dog | Dogs | Same call | Same call, other dogs | Number (95% interval) |
+| --- | ---: | ---: | ---: | --- |
+| **Primary: other dogs from all sessions** | 27 | 84% | 49% | **0.69 (0.46 to 0.89)** |
+| Other dogs from the same sessions | 27 | 84% | 47% | 0.70 (0.48 to 0.89) |
+| Sessions next to each other | 26 | 85% | 49% | 0.70 (0.45 to 0.90) |
+| Two or more sessions apart | 16 | 79% | 49% | 0.58 (0.19 to 0.89) |
+| Three or more sessions apart, a week or longer | 9 | 81% | 48% | 0.64 (0.25 to 1.00) |
+
+- **By the frozen table: dogs differ consistently over the sessions.** Leaving out one dog keeps the number between 0.68 and 0.76.
+- **It is not made by dogs leaving early:** with other dogs from the same sessions the number is the same.
+- **Whether it falls with time stays open.** Nine dogs have sessions a week apart; the interval runs from 0.25 to 1.
+
+### What the score added
+
+Very little. The count before the plan showed 7 dogs with both kinds. By chance it would have been about 18 (computed by the checker). Together with the number of sessions per dog this fixes the primary number between 0.65 and 0.69 whatever else is in the data. **This run gives the size and its uncertainty. It was no test that could have failed.**
+
+### Independent check
+
+A second agent rebuilt the test from the amended plan before opening the code or the score. **From the plan alone:** primary 0.692 (0.46 to 0.89), the same. The number with matched sessions was first 0.700, because of an error of the checker, and 0.704 after it. The plan did not say who the other dogs are; the code uses all 45 dogs that called, and with only the 27 the number is 0.696. Its further looks (about 50, exploratory, not corrected):
+
+- **Interval:** another method gives 0.42 to 0.87. In simulations the interval covers the truth in 93% of cases instead of 95%, with a lower end that is a little too high.
+- **Weak labels:** 16 of the 99 sessions rest on a margin of one interval. With two or more it is 0.81 (0.61 to 0.97), 22 dogs.
+- **12 dogs have only one pair** of sessions (0.84), 15 have more (0.58, 0.27 to 0.85). Whether they differ is unclear.
+
+### Rivals left
+
+- **Place.** The article says that rows of kennels were split by sex and that dogs that fought were housed alone. It also says that kennels held different groups of dogs at different times. The table does not say this for any dog.
+- A state that lasts some days, or one coder for all sessions of a dog.
+- **Calls of a kennel mate** noted for the wrong dog. The file has no kennel, so this cannot be checked.
+- The article reports 99% raw agreement between coders over all behaviours, and no figure for bark or whine.
+
+### Three shelters side by side
+
+| Shelter | Dogs | Time between videos | Number (95% interval) |
+| --- | ---: | --- | --- |
+| Florida, [T-131](https://github.com/lazarevtill/pets2human/pull/131) | 126 | days to weeks | 0.44 (0.31 to 0.56) |
+| Montana, [#139](https://github.com/lazarevtill/pets2human/pull/139) | 45 | up to 6 days, same housing | 0.61 (0.42 to 0.77) |
+| Texas, here | 27 | up to two weeks | 0.69 (0.46 to 0.89) |
+
+- **The same direction in three shelters.** No difference between them is shown (Texas minus Florida 0.25, −0.01 to 0.49).
+- **These are not three independent confirmations.** All use the same definitions of bark and whine, Florida and Texas share an author, and the direction was largely known before the scores in Montana and Texas. The numbers are not pooled.
+
+### What this can be used for
+
+- For a listener or a model: which dog (in which place) is calling says a lot about whether it barks or whines. So a call must be compared with other calls of the same dog.
+- It does **not** show a habit, a personality or a mark of identity, and it does not rule out the kennel or the neighbours.
+
+**One next test.** Dogs whose moves between kennels are recorded: does the kind of call move with the dog?
+
+### Not checked
+
+The videos, sex, kennels and coders.
+
+### Roles and sources
+
+- Owner @lazarevtill. One agent did the data, analysis and writing. A second agent did the independent check.
+- Data: Alexandra Protopopova, Nathaniel J. Hall, Kelsea M. Brown, Allison S. Andrukonis and Jessica P. Hekman, [PLOS ONE 14(10):e0224252](https://doi.org/10.1371/journal.pone.0224252), 2019, file S1, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for the file on [figshare](https://figshare.com/articles/dataset/_/10030847). Changes: shares recombined into totals.
+- [Log](../../LOG.md), [sources](../../SOURCES.md) and [discovery review](../../DISCOVERY_REVIEWS.md): one row each
