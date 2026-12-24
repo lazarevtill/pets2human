@@ -138,7 +138,7 @@ A second agent rebuilt the test from the amended plan before opening the code or
 
 ### What this can be used for
 
-- **T-131's number was found again in other dogs, in a week's time and with housing held equal.** Together they say: the kind of call depends on which dog (or which kennel) is filmed. Tests of bark against whine must compare dogs with themselves.
+- **T-131's number was found again in other dogs, in a week's time and with housing held equal.** Together they say: the kind of call depends on which dog (or which kennel) is filmed. Tests of bark against whine must compare dogs with themselves, in recordings close in time: in Florida nothing was left at 28 days or more apart (0.01, −0.27 to 0.30; 35 dogs).
 - **It is not shown to be a habit of the dog.** The word is not used for this result.
 - **The dogs are the same as in [#138](https://github.com/lazarevtill/pets2human/pull/138).** The two are not independent.
 - This repeat was planned after the count of all tests ([#136](https://github.com/lazarevtill/pets2human/pull/136)) and is not part of it.
