@@ -97,10 +97,26 @@ Its further tests, all exploratory, with dozens of comparisons and no correction
 - Contact is not raised in the sample before a purr, only in the same and the next one.
 - **13 of 51 purr bouts start in the same sample as a contact bout, against 2.9 expected.** All six cats contribute, and it holds without any one of them. This is the clearest pattern, found after the score, so it needs new data.
 
+### Samples in which the cat could not be seen
+
+The plan did not spell this out. The code fixed it before scoring; it is stated here after a maintainer's comment that came in after the score.
+
+- 848 of the 3,374 samples with the owner present have no contact code. They never count. A sample is "in view" when at least one of the two contact columns (started by the cat, by the owner) is coded. Every code is 0 or 1.
+- Under a shift the unseen samples stay where they are and the purrs move. So a purr can move out of view, and one of the four purr samples out of view can move in.
+- **Stricter versions, run after the score, give the same answer:**
+
+| Purrs, 200,000 shifts | Excess | p | p without the main cat |
+| --- | ---: | ---: | ---: |
+| As scored | +0.147 | 0.0004 | 0.049 |
+| Shifts only among samples in view | +0.147 | 0.0004 | 0.043 |
+| In view only when both columns are coded | +0.143 | 0.0006 | not run |
+
+Three cats give 67 of the 73 purr samples. So the numbers per cat and without one cat are sensitivities, not tests of their own.
+
 ### Rivals left
 
 - **The owner's attention as a whole.** Purrs go with the owner's *speech* more strongly than with contact (0.215, mostly in the main cat). When the owner is silent the contact link is 0.045 (p = 0.33).
-- **Hearing and coding.** With the owner home, a purr was coded in 3.1% of the samples with the cat in view and 0.7% of those without. One observer coded everything.
+- **Hearing and coding.** With the owner home, a purr was coded in 3.1% of the samples with the cat in view and 0.7% of those without. One observer coded everything. Cameras that stand still remove the moving microphone of T-125; they do not show that a purr is heard equally well with and without contact.
 
 ### Corrections to the plan (after scoring)
 
