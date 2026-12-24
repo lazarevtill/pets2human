@@ -41,7 +41,7 @@ Forecast: longer, tau about +0.15, inside or across the margin.
 
 1. Each age alone.
 2. **Rival 1:** length with its straight-line share of loudness taken away inside each recording.
-3. Only the first 20 calls of each recording. All 82 recordings, with equal numbers counted as neither.
+3. Only the first 20 calls of each recording. All 82 recordings, with equal numbers counted as neither (dropped before scoring, see the amendment).
 4. The same number for pitch, pitch range, loudness, tonality and jitter. Five looks, not corrected.
 5. **Own course:** in kittens with both ages (24), does the change at three weeks go with the change at six, after taking off the litter's mean? p from dealing the later recordings out again inside litters.
 6. Change in percent from the first to the last call, as description.
@@ -53,6 +53,15 @@ These cannot change the verdict.
 - The call number is the order of calls that were kept. Noisy calls were removed; time between calls is unknown. **Rival 3** stays open: the article does not describe the numbers.
 - "Longer" is about the sound. It does not say that a kitten is more upset.
 - One laboratory, one situation. Nothing follows for adult cats at home; the comparison with T-8 is by eye, not by test.
+
+## Amendment before scoring (2026-12-24, after the maintainer's comment on `f4afddc`)
+
+Nothing had been scored. The primary number and the verdict rule stay as they are.
+
+- **Dropped:** the check with all 82 recordings. The imported code compares positions in the list, not call numbers, so equal numbers would not have counted as neither. Their order cannot be known anyway.
+- **Missing values:** for "length at equal loudness" a call now counts only if it has both a length above zero and a loudness. Before, the two lists were filtered one by one and could have slipped against each other. A test covers missing and zero lengths.
+- **Own course** says "undefined" if no kitten has a littermate or littermates do not differ, instead of printing a p-value.
+- **Licence:** figshare's own metadata feed (OAI-PMH, record 29386538, read on 24 December 2026) gives `CC BY 4.0`, and so does DataCite. Only the `license` field of figshare's REST interface is empty. #133 adds the ledger row with this.
 
 ## Command
 

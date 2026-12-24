@@ -29,13 +29,19 @@ def load(path):
     d = pd.read_excel(path, sheet_name="vocalizations").sort_values("callnumber", kind="stable")
     out = []
     for (kitten, age), g in d.groupby(["id", "age"], sort=True):
-        s = {"home": g["mother"].iloc[0], "cat": kitten, "age": int(age), "clean": not g["callnumber"].duplicated().any()}
-        for name, column in MEASURES.items():
-            x = g[column].to_numpy(float)
-            s[name] = x[np.isfinite(x)]
-        s["length_at_equal_loudness"] = without(np.log(s["length"]), s["loudness"])
-        out.append(s)
+        out.append({"home": g["mother"].iloc[0], "cat": kitten, "age": int(age),
+                    "clean": not g["callnumber"].duplicated().any(),
+                    **measures({name: g[column].to_numpy(float) for name, column in MEASURES.items()})})
     return out
+
+
+def measures(columns):
+    """Each measure without its missing calls, order kept; a length must be above zero. Length at equal loudness uses
+    only calls that have both."""
+    fine = {name: np.isfinite(x) & (x > 0 if name == "length" else True) for name, x in columns.items()}
+    both = fine["length"] & fine["loudness"]
+    return {**{name: x[fine[name]] for name, x in columns.items()},
+            "length_at_equal_loudness": without(np.log(columns["length"][both]), columns["loudness"][both])}
 
 
 def without(y, x):
@@ -54,13 +60,17 @@ def verdict(r):
 
 def own_course(sessions, key="length"):
     """Does a kitten that lengthens its calls at three weeks do so at six? Correlation of its two taus after taking off
-    the litter's mean at each age; p from dealing the later ones out again inside litters."""
+    the litter's mean at each age; p from dealing the later ones out again inside litters. None if nothing is left to
+    compare: no littermates, or no difference between them."""
     t = {(s["cat"], s["age"]): (s["home"], tau(s[key])) for s in sessions if len(s[key]) >= MIN_CALLS}
     both = sorted(c for c, a in t if a == 3 and (c, 6) in t)
     litter = np.array([t[c, 3][0] for c in both])
     a, b = (np.array([t[c, w][1] for c in both]) for w in (3, 6))
     centre = lambda x: x - np.array([x[litter == g].mean() for g in litter])
     a, b = centre(a), centre(b)
+    out = {"kittens": len(both), "with_a_littermate": int(sum((litter == g).sum() > 1 for g in litter))}
+    if out["with_a_littermate"] < 4 or min(a @ a, b @ b) < 1e-12:
+        return {**out, "correlation": None, "p": None}
     r = lambda b: float(a @ b / np.sqrt((a @ a) * (b @ b)))
     rng, null = np.random.default_rng(SEED), []
     for _ in range(DRAWS):
@@ -69,8 +79,7 @@ def own_course(sessions, key="length"):
             m = np.flatnonzero(litter == g)
             order[m] = rng.permutation(m)
         null.append(r(b[order]))
-    return {"kittens": len(both), "with_a_littermate": int(sum((litter == g).sum() > 1 for g in litter)),
-            "correlation": r(b), "p": float((1 + (np.abs(null) >= abs(r(b)) - 1e-12).sum()) / (1 + DRAWS))}
+    return {**out, "correlation": r(b), "p": float((1 + (np.abs(null) >= abs(r(b)) - 1e-12).sum()) / (1 + DRAWS))}
 
 
 def percent(sessions, key):
@@ -86,14 +95,14 @@ def inspect(path):
     rng = np.random.default_rng(SEED)
     null = [trend([{"home": s["home"], "length": rng.permutation(s["length"])} for s in clean], "length")["estimate"] for _ in range(200)]
     return {"recordings": len(everything), "with_repeated_numbers": sum(not s["clean"] for s in everything),
+            "calls_without_length_or_loudness": sum(len(s["length"]) - len(s["length_at_equal_loudness"]) for s in clean),
             "used": len(clean), "calls": sum(len(s["length"]) for s in clean), "kittens": len({s["cat"] for s in clean}),
             "litters": len({s["home"] for s in clean}), "by_age": {a: sum(s["age"] == a for s in clean) for a in (3, 6)},
             "spread_with_shuffled_order": float(np.std(null))}
 
 
 def score(path):
-    everything = load(path)
-    clean = [s for s in everything if s["clean"]]
+    clean = [s for s in load(path) if s["clean"]]
     out = {"primary_length": trend(clean, "length")}
     out["verdict"] = verdict(out["primary_length"])
     out["length_percent_first_to_last"] = percent(clean, "length")
@@ -101,7 +110,6 @@ def score(path):
         out[f"length_week_{a}"] = trend([s for s in clean if s["age"] == a], "length")
     out["length_at_equal_loudness"] = trend(clean, "length_at_equal_loudness")
     out["length_first_20_calls"] = trend([{**s, "length": s["length"][:20]} for s in clean], "length")
-    out["length_all_82_recordings"] = trend(everything, "length")
     out["other_measures"] = {m: trend(clean, m) for m in MEASURES if m != "length"}
     out["same_kitten_at_both_ages"] = own_course(clean)
     return out

@@ -46,6 +46,22 @@ class OrderTest(unittest.TestCase):
         self.assertLess(t.own_course(world(own=0.8))["p"], 0.02)
         self.assertGreater(t.own_course(world(change=0.8, seed=2))["p"], 0.05)
 
+    def test_missing_and_zero_values_leave_with_their_whole_call(self):
+        length = np.array([1.0, np.nan, 0.0, 2.0, 3.0, 4.0])
+        loudness = np.array([60.0, 61, 62, np.nan, 64, 65])
+        s = t.measures({"length": length, "loudness": loudness, "pitch": np.array([1.0, 2, np.nan, 4, 5, 6])})
+        np.testing.assert_array_equal(s["length"], [1, 2, 3, 4])
+        np.testing.assert_array_equal(s["pitch"], [1, 2, 4, 5, 6])
+        np.testing.assert_allclose(s["length_at_equal_loudness"], t.without(np.log([1.0, 3, 4]), np.array([60.0, 64, 65])))
+
+    def test_own_course_says_when_it_cannot_be_computed(self):
+        alone = [{"home": str(k), "cat": str(k), "age": a, "length": np.arange(1.0, 6)} for k in range(6) for a in (3, 6)]
+        same = [{"home": "a", "cat": str(k), "age": a, "length": np.arange(1.0, 6)} for k in range(6) for a in (3, 6)]
+        for sessions in (alone, same):  # no littermates; littermates without any difference
+            r = t.own_course(sessions)
+            self.assertIsNone(r["correlation"])
+            self.assertIsNone(r["p"])
+
     def test_by_hand(self):
         s = [{"home": "a", "length": np.array([1.0, 2, 3])}, {"home": "a", "length": np.array([2.0, 1, 1])}]
         value, weight = t.unit_values(s, "length")["a"]
