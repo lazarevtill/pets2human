@@ -1,0 +1,67 @@
+{
+ "source": "Belli et al. (2021), doi 10.7717/peerj.11225, supplement S1, CC BY 4.0",
+ "plan": "fdaea6f",
+ "scored_at": "b81bc4d",
+ "time_points": 211,
+ "cats": 50,
+ "kappa_sound": 0.6274,
+ "ci": [
+  0.4755,
+  0.7492
+ ],
+ "verdict": "inconclusive",
+ "all_three_agree": 0.8199,
+ "purring": {
+  "notes": 29,
+  "moments_with_any": 24,
+  "cats_with_any": 13,
+  "noted_again_by_another": 0.1724,
+  "ci": [
+   0.0,
+   0.3
+  ],
+  "kappa": 0.1327,
+  "kappa_ci": [
+   -0.0251,
+   0.2645
+  ]
+ },
+ "growl_howl_hiss": {
+  "notes": 98,
+  "moments_with_any": 43,
+  "cats_with_any": 22,
+  "noted_again_by_another": 0.8061,
+  "ci": [
+   0.6769,
+   0.8912
+  ],
+  "kappa": 0.7706,
+  "kappa_ci": [
+   0.6358,
+   0.866
+  ]
+ },
+ "kappa_four_scores": {
+  "value": 0.5706,
+  "ci": [
+   0.4384,
+   0.6826
+  ]
+ },
+ "other_items": {
+  "UFEPS.Posture": 0.4027,
+  "UFEPS.Confort": 0.4504,
+  "UFEPS.Activity": 0.4181,
+  "UFEPS.Attitude": 0.2803,
+  "UFEPS.Miscellaneous.Behaviors": 0.3583,
+  "UFEPS.Palpation.Sirgical.Wound": 0.4119,
+  "UFEPS-SF.Palpation.Abdomen/flank": 0.3056
+ },
+ "vocal_minus_mean_of_other_items": {
+  "value": 0.1953,
+  "ci": [
+   0.0478,
+   0.3306
+  ]
+ }
+}

@@ -1,6 +1,11 @@
 # Run: do three vets note the same cat sound at the same moment?
 
-- Status: **plan frozen, not scored**
+**Short answer: overall undecided; it depends on the sound.** Three trained vets scored the same cat at the same moment on a pain scale. Overall kappa is 0.63 (0.48 to 0.75), so the bar of 0.60 is neither met nor missed. When one vet scored growling, howling or hissing, another given vet did so too 81% of the time.
+For unprompted purring it was 17%, on few moments.
+
+This measures agreement on **grouped scores of a pain scale**. It does not test whether anyone recognizes a call type by ear, and it cannot validate a translator's labels.
+
+- Status: **inconclusive** on the primary. Plan `fdaea6f`, scored once at `b81bc4d`. Rebuilt blind by a second agent, same numbers ([independent check](#independent-check))
 - Species and scope: 50 cats in a veterinary hospital, 213 assessments, each by the same three trained vets in person at the same moment. Tables of scores, no audio
 - Track: [T-127](https://github.com/lazarevtill/pets2human/pull/127). Owner @lazarevtill; one agent did the data, analysis and writing; a second agent rebuilds the result blind after scoring
 - Source: S423, Maíra Belli, Alice R. de Oliveira, Mayara T. de Lima, Pedro H. E. Trindade, Paulo V. Steagall and Stelio P. L. Luna (2021), [Clinical validation of the short and long UNESP-Botucatu scales for feline pain assessment](https://doi.org/10.7717/peerj.11225), PeerJ 9:e11225, supplement S1 (MD5 `cdc47bdc…`)
@@ -56,3 +61,63 @@ python -m unittest tests.test_cat_vocal_rater_agreement
 python -m experiments.cat_vocal_rater_agreement inspect TABLE.xlsx
 python -m experiments.cat_vocal_rater_agreement score TABLE.xlsx
 ```
+
+---
+
+## Results
+
+Scored once at `b81bc4d`, exit 0. [Output](2026-12-24-cat-vocal-rater-agreement.json). 213 rated moments, **211 complete** (all three vets), 50 cats, 633 scores.
+
+| Grouped score | Scores | Moments with at least one | Cats |
+| --- | ---: | ---: | ---: |
+| Quiet, purring when stimulated, or meowing at the observer | 506 | | |
+| Purring without being stimulated | 29 | 24 | 13 |
+| Growl, howl or hiss (handled or not) | 98 | 43 | 22 |
+
+| Agreement | Value (95% interval over cats) |
+| --- | ---: |
+| **Kappa over the three groups (primary)** | **0.63 (0.48 to 0.75)** |
+| All three vets give the same group | 82% of moments |
+| Growl, howl or hiss: another given vet scores it too | **81%** (68% to 89%); yes-or-no kappa 0.77 (0.64 to 0.87) |
+| Unprompted purring: another given vet scores it too | **17%** (0% to 30%); yes-or-no kappa 0.13 (−0.03 to 0.26) |
+| Kappa over the four original scores | 0.57 (0.44 to 0.68) |
+| The same, minus the mean of the scale's seven other items | +0.20 (0.05 to 0.33) |
+
+- **Verdict by the frozen table: inconclusive.** The interval contains 0.60.
+- **The two sound groups differ.** Asking whether *either* of the two other vets agreed gives 88% and 34%.
+- **The vocal item is easier to agree on than posture, activity and the rest** (kappa 0.28 to 0.45). Growl, howl and hiss carry that lead.
+- **No statement about meows.** The scale puts them in the "quiet" group.
+
+### Independent check
+
+A second agent rebuilt the test from the plan. All shared numbers agree; with another random seed the primary interval is 0.48 to 0.75. It found no bug.
+
+**Its further tests, all exploratory:**
+
+- One moment per cat gives 0.63 (0.42 to 0.82). A measure that depends less on rare classes (Gwet's AC1) gives 0.85, so whether the bar is met depends on the measure. The plan's measure stands.
+- Growl, howl or hiss: each pair of vets reaches 0.71 to 0.84, more than shuffling scores within each cat gives (58% scored again, against 81%).
+- Unprompted purring: in no moment did all three vets score it. The five agreeing pairs come from the same two vets and three cats.
+- **The form may be the reason, not the ear.** One score covers the whole visit. At 5 of the 24 purring moments another vet scored growl, howl or hiss. The others gave 0, which also stands for purring when stroked. The table cannot separate "did not hear it" from "heard it and called it stimulated".
+
+### Corrections to the plan (after scoring)
+
+- **Agreement on the vocal item was reported before**, in the paper on the scale's English version that the plan cites: intraclass correlation 0.89 from video and 0.83 (0.78 to 0.87) from live scoring, over the 0-to-3 score. The nearest figure here is a kappa with quadratic weights, 0.75 (0.62 to 0.84). What this run adds is the split by sound group.
+- The article does not say that the vets trained together.
+- The plan called the group "sound". It is a score of a sound and its circumstances.
+
+### What this means for the project
+
+- A label "purring" from one person deserves a second listener before it is used as the truth, above all in tests like [T-125](https://github.com/lazarevtill/pets2human/pull/125), where one coder noted each purr.
+- It sets no limit for a model, which can be judged on recordings with several listeners.
+
+### Limits
+
+Three vets, one hospital, cats before and after surgery or under treatment. Purring rests on 24 moments. Untrained people were not tested.
+
+**One next test.** Several people label the same short recordings of cats without a scale: purr, meow, growl or hiss, or none. It needs recordings with a clear licence and listeners.
+
+### Roles and sources
+
+- Owner @lazarevtill. One agent did the data, analysis and writing. A second agent did the independent check.
+- Data: Maíra Belli, Alice R. de Oliveira, Mayara T. de Lima, Pedro H. E. Trindade, Paulo V. Steagall and Stelio P. L. Luna, [PeerJ 9:e11225](https://doi.org/10.7717/peerj.11225), 2021, supplement S1, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- [Log](../../LOG.md), [sources](../../SOURCES.md) and [discovery review](../../DISCOVERY_REVIEWS.md): one row each
