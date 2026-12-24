@@ -130,10 +130,6 @@ A second agent rebuilt the test from the amended plan before opening the code or
 - **Not shown to be larger than T-131:** the difference is 0.17 (−0.05 to 0.38).
 - Not shown either: that it is stronger with a person at the kennel (in the same 25 dogs +0.16, −0.08 to 0.46) or in shared kennels (+0.30, −0.04 to 0.64).
 
-### Correction to the code after the check (24 December 2026)
-
-The second amendment says that a dog without a coded value for nearness and touch in every filmed video has unknown housing. The code put a dog with one positive value into the "near another dog" group even if other values were missing. **It now follows the rule,** with a test that failed first. All 61 dogs have complete values, so no dog changes its group and no number changes.
-
 ### Rivals left
 
 - **The kennel, with its neighbours and one main coder, stays the same all week.** This is the strongest. Partners from one kennel, compared on different days, give 0.28 (−0.28 to 0.77; 9 pairs), which settles nothing.
@@ -151,7 +147,7 @@ The second amendment says that a dog without a coded value for nearness and touc
 
 ### Check after scoring (24 December 2026)
 
-The amendment requires both proximity and touch scores for every filmed video. In a synthetic check, the code assigned a dog to the group with recorded contact if one video showed proximity and another lacked both scores. The amendment would leave that dog out. All 61 dogs in the pinned file have both scores in every video with barking coded, so this difference affects none of the reported comparisons. Check completeness before using this code on other data.
+The amendment requires both proximity and touch scores for every filmed video. In a synthetic check, the code assigned a dog to the group with recorded contact if one video showed proximity and another lacked both scores. The amendment would leave that dog out. All 61 dogs in the pinned file have both scores in every video with barking coded, so this difference affects none of the reported comparisons. **The code now follows the rule:** such a dog has unknown housing and is left out, with the synthetic case as a test. For the pinned file nothing changes (no dog of unknown housing, same groups and counts), and nothing was scored again.
 
 ### Not checked
 
