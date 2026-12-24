@@ -97,7 +97,11 @@ Scored once at `6b1090f`, exit 0. [Output](2026-12-24-dog-bark-whine-repeat.json
 
 ### The plan probably overstated what this test could find
 
-The plan promised that a difference of 0.21 would be found "about 9 times in 10". That came from shuffling the labels inside dogs, which leaves out how much dogs differ from each other. The observed interval implies a standard error of about 0.096, not 0.062. **Estimated after scoring,** the chance is roughly 5 in 10 for 0.21 and 1 in 10 for half of it, with a t-distribution or simulation for 17 dogs. A simpler normal calculation gives 59% and 20%; [#136](https://github.com/lazarevtill/pets2human/pull/136) explains it. All of these treat the observed spread as exact and cannot establish the actual power. [T-124](https://github.com/lazarevtill/pets2human/pull/124) had the same error in its plan. Later plans here should take the spread between dogs, not a shuffle.
+The plan used the spread from shuffling labels within dogs (0.062). It predicted detection about 9 times in 10 for a difference of 0.21 and 4 times in 10 for half that size. Shuffling can miss variation between dogs. The [observed 95% interval](2026-12-24-dog-bark-whine-repeat.json) gives an estimated standard error of (0.0801 + 0.2949) / 3.92 ≈ 0.0957.
+
+**Retrospective check, 24 December 2026.** The earlier estimates were roughly 5 in 10 and 1 in 10. The record gives no simulation settings to reproduce the latter. For a check using 17 independent dogs, take a noncentral t distribution with 16 degrees of freedom and noncentrality equal to the assumed difference divided by the unrounded standard error. The probability outside ±2.120 (two-sided 5% cutoff) is **54% for 0.21 and 18% for 0.105**. The normal approximation in [#136](https://github.com/lazarevtill/pets2human/pull/136) gives 59% and 20%.
+
+Both approximations take the estimated spread as given. Neither reproduces the weighted sign flips and interval criterion together, so the actual power remains unknown. The result stays inconclusive. As in [T-124](https://github.com/lazarevtill/pets2human/pull/124), future planning should allow for variation between animals.
 
 ### Independent check
 
