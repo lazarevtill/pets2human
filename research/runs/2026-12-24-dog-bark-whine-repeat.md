@@ -52,6 +52,14 @@ These cannot change the verdict.
 - Shares per minute. It cannot be said that wagging and calling came at the same moment.
 - A repeated difference would still not say why it is there or what a call means.
 
+## Amendment before scoring (2026-12-24, after the maintainer's comment on `4971a90`)
+
+Nothing had been scored. The primary number, its test and the verdict rule stay as they are.
+
+- **Too few dogs:** with fewer than five usable dogs the verdict is "insufficient".
+- **Secondary 2 is renamed "dogs without recorded proximity"** and now needs a coded value for nearness and touch in every filmed video. Before, an unknown value would have counted as "never near". All 61 dogs have these values, so the count (14) is the same.
+- **Added, same dog on the same day:** a day can change calling and activity together, and the comparison inside dog and way of filming does not remove that. Only **6 dogs** have both kinds of minute on one day with the same way of filming, so this view can show only a very large difference. The day stays an open rival.
+
 ## Command
 
 `TABLE.xlsx` is the raw data file; needs numpy and openpyxl.

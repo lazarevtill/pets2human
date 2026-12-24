@@ -70,7 +70,25 @@ class RepeatTest(unittest.TestCase):
         got = t.intervals([0, 12, 17, -1, None, "x"])
         np.testing.assert_array_equal(np.isnan(got), [False, False, True, True, True, True])
         np.testing.assert_array_equal(t.label(np.array([1.0, 0, np.nan]), np.array([1.0, 2, 3])), [np.nan, 1, np.nan])
-        self.assertIsNone(t.compare(world(dogs=3))["difference"])
+        few = t.compare(world(dogs=3))
+        self.assertIsNone(few["difference"])
+        self.assertEqual(t.verdict(few), "insufficient")
+
+    def test_unknown_proximity_is_not_no_proximity(self):
+        d = {"near": np.array([[0.0, 0], [np.nan, np.nan], [0, 3], [0, np.nan]]), "touch": np.zeros((4, 2)),
+             "bark": np.zeros((4, 2))}
+        np.testing.assert_array_equal(t.no_recorded_proximity(d), [True, False, False, False])
+
+    def test_a_change_linked_to_the_day_drops_out_of_the_same_day_view(self):
+        rng, plain, same = np.random.default_rng(3), [], []
+        for _ in range(8):
+            busy = np.repeat(rng.uniform(size=(60, 7)) < 0.5, 4, 1)  # on busy days more barking and more wagging
+            whine = rng.uniform(size=busy.shape) < np.where(busy, 0.2, 0.8)
+            d = {"bark": np.where(whine, 0, 6.0), "whine": np.where(whine, 6.0, 0), "wagging": np.where(busy, 9.0, 3) + rng.normal(size=busy.shape)}
+            plain.append(t.compare(d)["difference"])
+            same.append(t.compare(d, same_day=True)["difference"])
+        self.assertLess(np.mean(plain), -0.2)
+        self.assertLess(abs(np.mean(same)), 0.02)
 
 
 if __name__ == "__main__":

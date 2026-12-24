@@ -56,12 +56,22 @@ def label(bark, whine):
     return np.where(gap > 0, 1.0, np.where(gap < 0, 0.0, np.nan))
 
 
-def contributions(kind, value, keep):
+def no_recorded_proximity(d):
+    """Dogs with a value for nearness and touch in every video that has calls coded, and never above zero."""
+    known = np.isfinite(d["near"]) & np.isfinite(d["touch"])
+    filmed = np.isfinite(d["bark"])
+    near = np.where(known, np.nan_to_num(d["near"]) + np.nan_to_num(d["touch"]), 0)
+    return (known | ~filmed).all(1) & filmed.any(1) & (near == 0).all(1)
+
+
+def contributions(kind, value, keep, same_day=False):
     """Per dog, T-129's sums: (kind - its mean in the stratum) * value and (kind - mean)^2, where a stratum is one dog
-    with one way of filming. Dogs that never change inside a stratum are left out."""
-    person = np.arange(VIDEOS) % 4 == 0
+    with one way of filming, or, with `same_day`, one dog on one day with one way of filming. Dogs that never change
+    inside a stratum are left out."""
+    person, day = np.arange(VIDEOS) % 4 == 0, np.arange(VIDEOS) // 4
     top, bottom = np.zeros(len(kind)), np.zeros(len(kind))
-    for way in (person, ~person):
+    ways = [w & (day == k) for w in (person, ~person) for k in range(7)] if same_day else [person, ~person]
+    for way in ways:
         ok = np.isfinite(kind) & np.isfinite(value) & keep & way
         n = ok.sum(1, keepdims=True)
         x = np.where(ok, kind, 0)
@@ -87,12 +97,14 @@ def summary(top, bottom):
             "leave_one_dog_out": [float(loo.min()), float(loo.max())]}
 
 
-def compare(d, what="wagging", keep=None, kind=None):
+def compare(d, what="wagging", keep=None, kind=None, same_day=False):
     keep = np.ones(d["bark"].shape, bool) if keep is None else keep
-    return summary(*contributions(label(d["bark"], d["whine"]) if kind is None else kind, d[what] / 12, keep))
+    return summary(*contributions(label(d["bark"], d["whine"]) if kind is None else kind, d[what] / 12, keep, same_day))
 
 
 def verdict(r):
+    if r["difference"] is None:
+        return "insufficient"
     lo, hi = r["ci"]
     if r["p"] < 0.05 and hi < 0:
         return "repeated in other dogs"
@@ -113,17 +125,17 @@ def inspect(path):
         spread.append(top.sum() / bottom.sum())
     one = np.ones(kind.shape)
     count = lambda keep: {"dogs": len(contributions(kind, one, keep)[0])}
-    alone = np.nansum(d["near"], 1) + np.nansum(d["touch"], 1) == 0
+    alone = no_recorded_proximity(d)
     return {"dogs": len(kind), "videos": int(np.isfinite(d["bark"]).sum()), "mostly_whining": int((kind == 1).sum()),
             "mostly_barking": int((kind == 0).sum()), "usable": count(one > 0), "person_only": count((one > 0) & person),
-            "webcam_only": count((one > 0) & ~person), "never_near_another_dog": count((one > 0) & alone[:, None]),
-            "at_the_front": count(d["front"] == 12), "shuffled_sd": float(np.std(spread))}
+            "webcam_only": count((one > 0) & ~person), "no_recorded_proximity": count((one > 0) & alone[:, None]),
+            "same_day": {"dogs": len(contributions(kind, one, one > 0, True)[0])}, "at_the_front": count(d["front"] == 12), "shuffled_sd": float(np.std(spread))}
 
 
 def score(path):
     d = load(path)
     person = np.tile(np.arange(VIDEOS) % 4 == 0, (len(d["bark"]), 1))
-    alone = np.nansum(d["near"], 1) + np.nansum(d["touch"], 1) == 0
+    alone = no_recorded_proximity(d)
     bark, whine = d["bark"] > 0, d["whine"] > 0
     pure = np.where(whine & ~bark, 1.0, np.where(bark & ~whine, 0.0, np.nan))
     pure[~(np.isfinite(d["bark"]) & np.isfinite(d["whine"]))] = np.nan
@@ -131,7 +143,8 @@ def score(path):
     out["verdict"] = verdict(out["primary"])
     out["filmed_by_a_person"] = compare(d, keep=person)
     out["filmed_by_webcam"] = compare(d, keep=~person)
-    out["dogs_never_near_another_dog"] = compare(d, keep=np.repeat(alone[:, None], VIDEOS, 1))
+    out["same_dog_same_day"] = compare(d, same_day=True)
+    out["dogs_without_recorded_proximity"] = compare(d, keep=np.repeat(alone[:, None], VIDEOS, 1))
     out["only_whining_against_only_barking"] = compare(d, kind=pure)
     out["when_standing_all_minute"] = compare(d, keep=d["standing"] == 12)
     out["posture"] = {k: compare(d, k) for k in ("lying", "sitting", "standing")}
