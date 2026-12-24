@@ -1,6 +1,6 @@
 # Run: do cats that are petted longer purr longer? A between-cat test related to T-125
 
-- Status: **plan frozen, amended before scoring (verdict names), not scored**
+- Status: **on hold for the maintainer's review. Not scored.** Plan frozen and amended twice
 - Species and scope: 30 pet cats at home with the woman they live with, one filmed interaction of 15 minutes each. Side check: 30 other cats in two visits. Tables of seconds and counts, no audio
 - Track: related to [T-125](https://github.com/lazarevtill/pets2human/pull/125). Owner @lazarevtill; one agent did the data, analysis and writing; a second agent rebuilds the result blind after scoring
 - Sources: **S430**, Elizabeth A. Johnson, Arianna Portillo, Nikki E. Bennett and Peter B. Gray (2021), [Exploring women's oxytocin responses to interactions with their pet cats](https://doi.org/10.7717/peerj.12393), PeerJ 9:e12393, supplemental file 1 (MD5 `2cddd2c9…`). **S431**, Madoka Hattori, Kodzue Kinoshita, Atsuko Saito and Shinya Yamamoto (2024), [Exogenous oxytocin increases gaze to humans in male cats](https://doi.org/10.1038/s41598-024-59161-w), Scientific Reports 14:8953, Table S2 (MD5 `37528c7f…`)
@@ -67,9 +67,21 @@ Nothing had been scored. The statistic, the thresholds, the seed and the seconda
 - The side check inside cats (S431) cannot do that either, because its calls may be meows.
 - The words "repeat" in the text above, in the file names and in the branch name are from the first version of the plan. They do not describe what this test can show.
 
+## Second amendment before scoring (2026-12-24, after the maintainer's comment on `d3fd8eb`): on hold
+
+Nothing had been scored, and **nothing will be until the maintainer clears it.** The changes below were made from the article text and tested on made-up data only. The workbook was not opened for them.
+
+- **Personal details of the owners.** The first workbook also holds the women's age, background, health answers and hormone values. The first version of the code read the whole sheet and picked columns later. Now four columns are taken, one at a time, each only if its header matches: purring, petting, baby voice and play.
+- **What was seen of them.** While choosing the source, one script listed every column of this workbook with up to four example values, the owners' columns included. This was too much. Nothing of it was saved in this repository, published or used; only the positions of the four columns come from it.
+- **Contact becomes petting.** The first plan added petting and other skin contact. The article defines them as different codes (with the hands; with other skin) but does not say that they exclude each other, so seconds could count twice. The **primary number is now purring against gentle petting alone.** The statistic, thresholds and verdict names stay.
+- **Permission.** The article is CC BY 4.0 (Crossref). The supplement is registered as a part of it (10.7717/peerj.12393/supp-1) **without a licence entry of its own.** Whether the article's licence is enough for this file is for the maintainer to decide.
+- **Guards.** No result if one of the two values never differs or with fewer than 10 cats; resamples without a value are counted; missing, odd or negative values stop the run; in the side check every cat needs its four cells.
+- **Side check.** The other cats are now taken from the same resample, as in [#135](https://github.com/lazarevtill/pets2human/pull/135), and p comes from giving each cat the touch of a random cat.
+- As said above: a comparison between cats, with or without the side check and its unclear call label, cannot confirm the purr result of T-125.
+
 ## Command
 
-The two tables are the files named above; needs numpy, pandas and openpyxl.
+The two tables are the files named above; needs numpy and openpyxl. **Do not run `score` while this is on hold.**
 
 ```sh
 python -m unittest tests.test_cat_purr_petting_repeat
