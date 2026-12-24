@@ -12,7 +12,8 @@
   of how often the dog howls. No audio, no recordings, no new animal data.
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code
   (Opus 5.5) acts as the track owner's agent, data steward, analyst and first self-check. An
-  independent checker agent will replay the PR afterwards.
+  independent checker agent replayed head `4cbc2ef` and passed it ([comment](https://github.com/lazarevtill/pets2human/pull/122#issuecomment-8019873522)); see
+  [Changes after independent check](#changes-after-independent-check-2026-12-24).
 - Repository commit, runtime version, date, command: branch `loop-t53-darwins-ark-purebred-howl`
   from `781ac5b`; Python 3.13.13, numpy 2.4.6, scipy 1.17.1 (pandas 3.1.2 for the self-check);
   2026-12-24. `python -I experiments/darwins_ark_purebred_howl.py DarwinsArk.zip > RESULT.json`
@@ -45,7 +46,9 @@
   (+0.102 to +0.233)**, p = 0.0001; rho_H **+0.050 (−0.011 to +0.112)**, p = 0.11; D **+0.119
   (+0.026 to +0.211)**. See [Results](#results-2026-12-24).
 - Control outcome and plausible remaining confounds: the non-vocal item showed no link, and the
-  spitz link is specific to howling (Q17 − Q64 +0.206, +0.123 to +0.287). Spitz carriers were
+  spitz link with howling exceeds its link with that item (Q17 − Q64 +0.206, +0.123 to +0.287). It
+  is not shown to be specific to howling: in the independent checker's exploratory run it also
+  appeared on Q18 "woo-woo barks", though not on whining ([details](#changes-after-independent-check-2026-12-24)). Spitz carriers were
   reported to howl more than hound carriers head to head (0.673, 0.570 to 0.770), so carrier counts
   do not explain D. The owner-label control was testable at exactly the 15-carrier bar, and D did
   not survive it. Exploratory: the lead sits in 25 owner-named dogs with spitz ancestry of 0.45 or
@@ -103,7 +106,8 @@ stereotypes](https://doi.org/10.1126/science.abk0639), Science 376:eabk0639, 202
 [Zenodo record 6522639](https://zenodo.org/records/6522639), DOI
 [10.5061/dryad.g4f4qrfr0](https://doi.org/10.5061/dryad.g4f4qrfr0). Source ID **S414**, first
 entered by open PR #115. If #115 is not merged first, this PR repeats S414's ledger row word for word;
-the maintainer keeps one copy. No new source ID; the reserved S423 to S425 stay unused.
+the maintainer keeps one copy. This PR adds no new source ID and uses none of S423 to S425, which
+had been reserved for it. Separate PRs #127, #128 and #129 now use those IDs; there is no clash.
 
 | File | Bytes | Digest |
 | --- | --- | --- |
@@ -441,8 +445,9 @@ Readings:
 1. **Non-vocal item Q64** ("turns in circles before pooping", 993 dogs): rho_S −0.050 (−0.106 to
    +0.006), Holm p 0.45; rho_H +0.020 (−0.044 to +0.082), Holm p 1.0; D −0.070 (−0.153 to +0.017). No
    flag fires. On the same 993 dogs, rho_S(Q17) − rho_S(Q64) = **+0.206 (+0.123 to +0.287)**;
-   rho_H(Q17) − rho_H(Q64) = +0.036 (−0.052 to +0.122). The spitz link is specific to howling, not a
-   general tendency of these owners to report more of everything.
+   rho_H(Q17) − rho_H(Q64) = +0.036 (−0.052 to +0.122). So the spitz link is not a general tendency
+   of these owners to report more of everything. Q64 is the only frozen control item, so this does
+   not show that the link is specific to howling ([changes after independent check](#changes-after-independent-check-2026-12-24)).
 2. **Owner-label exclusion.** 119 kept dogs had an owner breed field matching the frozen rule. The
    other 892 dogs held 15 spitz carriers and 40 hound carriers, so the control was a test (bar: 15
    each). rho_S **+0.047 (−0.024 to +0.121)**, Holm p 0.47; rho_H +0.016 (−0.050 to +0.082), Holm p
@@ -522,7 +527,8 @@ A second route shares no code with the harness: pandas reading of the zip member
 verdict. Result: **PASS**. A second run of the harness reproduced the result and count JSON files
 byte for byte; after the maintainer's correction, the current harness again reproduced the
 corrected result JSON byte for byte and the self-check again printed PASS. This is a self-check by
-the same agent, not an independent check.
+the same agent, not an independent check. The independent check is recorded under
+[Changes after independent check](#changes-after-independent-check-2026-12-24).
 
 Repository tests at `408e805`: all 699 tests pass, 2 skipped. On the overloaded machine (load
 average above 170) they ran in three parts: modules `test_a*` to `test_c*` (197 tests) in one
@@ -534,7 +540,8 @@ exploratory fix another; the module's 13 tests pass, and no other module changed
 
 Weak to moderate, at the cap set before scoring. Moderate for the narrow statement: in near-purebred
 Darwin's Ark dogs, owners report more howling for dogs with husky or malamute ancestry than for dogs
-with scent-hound ancestry, and the link is specific to howling. The interval for D is clear of 0 but
+with scent-hound ancestry, and the link is not seen on the non-vocal control item (nor, in the
+independent checker's exploratory run, on whining). The interval for D is clear of 0 but
 not by much (+0.026), and it is robust to the relatives step. Weak for anything about ancestry as a
 cause, or about S75's wolf-likeness account: the lead rests on about 25 owner-named, high-ancestry
 dogs, and it does not survive the owner-label exclusion. It also largely restates the paper's own
@@ -567,6 +574,42 @@ should have more unnamed carriers than the 13 here. It is partly
 foreseeable: #115 already read the admixed answers (husky alone +0.069 there, exploratory). A clean
 answer needs a second genotyped owner-survey release with breed ancestry and a howling item.
 
+## Changes after independent check, 2026-12-24
+
+An independent checker replayed head `4cbc2ef`
+([comment](https://github.com/lazarevtill/pets2human/pull/122#issuecomment-8019873522)). Decision:
+pass. It read only the frozen plan and the reproduction command before rerunning. The three JSON
+files matched byte for byte, the self-check printed PASS, the module's 13 tests and the full suite
+(701 pass, 2 skipped) passed. Its own reimplementation (stdlib csv, `scipy.stats.spearmanr`) gave
+the same counts, the same three point estimates and the same owner-label control. Over five other
+bootstrap seeds, D's lower end stayed between +0.024 and +0.026. No reserved group was used for
+tuning. The plan, code, JSON outputs, counts and verdict are unchanged. Only wording changed:
+
+1. **"Specific to howling" was too strong.** It rested on one non-vocal item, Q64. In the checker's
+   exploratory run on the same 1,011 kept dogs, spitz ancestry also went with Q18 "woo-woo barks"
+   (rho +0.112) but not with the two whining items (Q19 −0.006, Q20 +0.001). The plan left Q18 to
+   Q20 out on purpose, and this branch's scripts do not read them; the three values are the
+   checker's. The status, Control 1, evidence strength and the LOG and DISCOVERY_REVIEWS rows now
+   say the link is not seen on the non-vocal item (nor, in the checker's run, on whining). They
+   used to say "the spitz link is specific to howling".
+2. **"Independent check pending".** The record, LOG and DISCOVERY_REVIEWS rows and the PR body now
+   cite the check.
+3. **Source IDs.** The record and PR body said S423 to S425 "stay unused". This PR adds no source ID,
+   and its S414 row repeats #115's word for word. S423 to S425 are now used by separate PRs #127,
+   #128 and #129, so "unused" holds only for this PR. There is no clash.
+
+The checker's other exploratory checks, cited as theirs and not rerun here, change no verdict. At
+matched high ancestry (each set 0.45 or more, the other below 0.05), spitz dogs still beat hound dogs
+head to head: 0.706 (0.579 to 0.819), 26 against 38 dogs. Among the 32 panel breeds with at least 15
+carriers, siberian husky has the largest Q17 rho (+0.165) and is the only one at |rho| ≥ 0.119.
+rho_S is positive in all three age tertiles (+0.21, +0.13, +0.18). Owner belief and ancestry stay
+inseparable: 25 of the 27 kept high-ancestry spitz dogs are owner-named.
+
+Rerun after the edits, same environment (Python 3.13.13, numpy 2.4.6, scipy 1.17.1, pandas 3.1.2):
+the zip's SHA-256 matched the pin; the count, result and exploratory JSON files equalled the
+committed ones byte for byte; the self-check printed PASS; the module's 13 tests passed; the full
+suite gave 701 tests passed, 2 skipped.
+
 ## Reproduce
 
 From a clean worktree of this branch, with the archive downloaded from
@@ -593,13 +636,15 @@ Use the current harness to reproduce the corrected output. The three JSON files 
   pre-scoring count `603b01b`; [PR #122](https://github.com/lazarevtill/pets2human/pull/122).
 - Track owner / data steward / analyst / checker: @lazarevtill accountable. Claude Code (Opus 5.5) is
   the track owner's agent, data steward, analyst and first self-check (role overlap stated). An
-  independent checker agent replays afterwards.
+  independent checker agent replayed `4cbc2ef` ([comment](https://github.com/lazarevtill/pets2human/pull/122#issuecomment-8019873522)).
 - Output from each role and unresolved responsibility: steward: S414 pins reused from #115, CC0 basis
   recorded, owner breed fields reduced in memory to flags; no dog ID, kinship pair, owner text or
   per-dog row published. Analyst: one scoring run at `603b01b`, then the exploratory script and the
-  self-check. Open: the independent replay.
+  self-check. Independent checker: replay and own reimplementation at `4cbc2ef`, pass, two minor
+  wording findings, both applied. Nothing open.
 - Independent replay or self-check; separate fresh-data replication if any: self-check PASS (second
-  route, same data). This is new dogs from the same release as #115, not a replication in another
+  route, same data); [independent check](https://github.com/lazarevtill/pets2human/pull/122#issuecomment-8019873522) pass (byte-identical rerun, own reimplementation
+  matched, D's lower end +0.024 to +0.026 over five other bootstrap seeds). This is new dogs from the same release as #115, not a replication in another
   population.
 - Links to contribution log, source-use row and proposed discovery impact:
   [LOG.md](../../LOG.md#contributions), [SOURCES.md use log](../../SOURCES.md#use-log) and
