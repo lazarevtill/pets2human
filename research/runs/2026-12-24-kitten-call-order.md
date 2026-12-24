@@ -1,7 +1,7 @@
 # Run: do a kitten's separation calls get longer as they add up in one recording?
 
-**Short answer: yes at six weeks, not shown at three, and only over about the first 20 calls.** In 67 recordings of 43 kittens of 13 mothers (3,229 calls), later calls tended to be longer: tau +0.124 (95% interval 0.036 to 0.234, p = 0.0098). At six weeks it is +0.31 (0.23 to 0.41), at three weeks +0.02 (−0.13 to 0.18).
-After the 20th call no further lengthening was found (exploratory). So this looks more like a change at the start of a recording than like a steady build-up.
+**Short answer: yes, overall.** In 67 recordings of 43 kittens of 13 mothers (3,229 calls), later calls tended to be longer: tau +0.124 (95% interval 0.036 to 0.234, p = 0.0098).
+Two exploratory patterns, neither of them established: the lengthening was seen in the recordings at six weeks (+0.31, 0.23 to 0.41) and not at three (+0.02, −0.13 to 0.18), and none was seen after the 20th call (−0.04, −0.13 to 0.06). They suggest where to look next; they are no proof of a cut-off or of a change with age.
 
 - Status: **supported: calls get longer, interval inside T-8's margin**. Plan `f4afddc`, amended before scoring at `760c446`, scored once at `760c446`. Rebuilt by a second agent from the plan alone, same numbers ([independent check](#independent-check))
 - Species and scope: 43 kittens of 13 mothers at about 20 and 41 days of age, 3,229 separation calls in recorded order. Table of measured calls, no audio
@@ -105,8 +105,8 @@ Scored once at `760c446`, exit 0. [Output](2026-12-24-kitten-call-order.json). T
 A second agent rebuilt the test from the plan and T-8's rules before opening the code or the score. All numbers are the same except tonality (−0.062 instead of −0.064): T-8's code leaves out recordings with fewer than three values, which the plan did not say. Its further looks (about 100, exploratory, not corrected):
 
 - **Firm:** without any one mother's kittens the number stays between 0.107 and 0.149, without any one kitten between 0.109 and 0.158; p stays below 0.05.
-- **It is a start effect of about 20 calls.** Without the first 20 calls tau is −0.04 (−0.13 to 0.06). In the same recordings, calls 1 to 20 give 0.17 and calls 21 to 40 give 0.00 (p = 0.02 for the difference). It is not only the first three calls: without them six weeks still gives 0.27.
-- **The two ages differ:** by 0.30 (0.07 to 0.51) in the nine mothers with both. The recordings left out do not cause it (0.24 with all 82, equal numbers as ties). Recordings are longer at three weeks (median 61 calls against 27), which may be part of it: over the first 10 calls the difference is 0.12 (−0.05 to 0.31).
+- **Suggestive: the change lies early in the recording.** Without the first 20 calls tau is −0.04 (−0.13 to 0.06). In the same recordings, calls 1 to 20 give 0.17 and calls 21 to 40 give 0.00 (p = 0.02 for the difference). It is not only the first three calls: without them six weeks still gives 0.27.
+- **Suggestive: the two ages differ,** by 0.30 (0.07 to 0.51) in the nine mothers with both. This was not planned as a test of an age effect. The recordings left out do not cause it (0.24 with all 82, equal numbers as ties). Recordings are longer at three weeks (median 61 calls against 27), which may be part of it: over the first 10 calls the difference is 0.12 (−0.05 to 0.31).
 - **Loudness does not explain the six-week change** (0.20 to 0.28 after every adjustment). At three weeks calls get louder but not longer, which speaks against an effect of the automatic labelling.
 - **"Inside the margin" is fragile:** with every litter weighted the same, tau is 0.167 (0.053 to 0.282), across T-8's margin of 0.25.
 - **Own course:** a true link would have to be about 0.8 to be found four times out of five; one of 0.5 is found one time in three.
@@ -126,9 +126,9 @@ A second agent rebuilt the test from the plan and T-8's rules before opening the
 | Kittens at three weeks, here | 10 litters | +0.02 (−0.13 to 0.18) |
 | **Kittens at six weeks, here** | 12 litters | **+0.31 (0.23 to 0.41)** |
 
-- The clearest case so far in which a call depends on its place in the series. A single clip from the start of a separation is not the same as one from later on, at least at six weeks.
+- Overall, a call's length goes with its place in the series in these kittens. A clip from the start of a separation is not the same as one from later on. There are no time stamps, so place in the series and time since the start cannot be told apart.
 - The comparison with adults is by eye. Situations, ages and ways of counting differ.
-- The sample is not the one of the 2023 article (43 kittens of seven mothers there, 46 of 13 here), but some kittens may be in both. The direction was known; the size on T-8's scale, the age difference and the limit of about 20 calls are new here.
+- The sample is not the one of the 2023 article (43 kittens of seven mothers there, 46 of 13 here), but some kittens may be in both. The direction was known; the size on T-8's scale is new here. The age pattern and the early pattern are new too, and exploratory. Both studies come from one laboratory.
 - In the count of all tests ([#136](https://github.com/lazarevtill/pets2human/pull/136)) this result passes the usual correction and not the two stricter ones.
 
 **One next test.** Kittens at six weeks with a time stamp for every call: does length follow the seconds since the start or the number of calls?
