@@ -92,8 +92,12 @@ Scored once at `701360d`, exit 0. [Output](2026-12-24-dog-call-kind-two-weeks.js
 | Three or more sessions apart, a week or longer | 9 | 81% | 48% | 0.64 (0.25 to 1.00) |
 
 - **By the frozen table: dogs differ consistently over the sessions.** Leaving out one dog keeps the number between 0.68 and 0.76.
-- **It is not made by dogs leaving early:** with other dogs from the same sessions the number is the same.
+- **Matching sessions gave a similar estimate** (0.70 versus 0.69). This comparison accounts for when the dogs were filmed. Dogs that stayed longer may still differ from those that left early.
 - **Whether it falls with time stays open here.** Nine dogs have sessions a week apart; the interval runs from 0.25 to 1. Florida's longer gaps point to fading, [see below](#three-shelters-side-by-side).
+
+### Reporting check after scoring (24 December 2026)
+
+The original code reported the primary verdict alone. In a synthetic example with different filming schedules, the primary interval was above zero and the session-matched interval was below zero. The report now applies the amended rule for reading the two together. Both intervals in the pinned data are above zero. The estimates, saved output and conclusion are unchanged.
 
 ### What the score added
 

@@ -73,6 +73,27 @@ class TwoWeeksTest(unittest.TestCase):
         self.assertEqual(t.verdict(s), "insufficient")
         self.assertTrue(t.verdict({**s, "resamples_without_a_value": 3}).startswith("dogs differ"))
 
+    def test_session_matching_qualifies_a_positive_primary(self):
+        from unittest.mock import patch
+
+        # Each dog is seen in the first or last three sessions only.
+        kind = np.full((40, 6), np.nan)
+        for i in range(40):
+            start = 0 if i < 20 else 3
+            kind[i, start:start + 3] = float(i >= 20)
+            if i % 20 < 6:
+                kind[i, start + i % 3] = 1 - kind[i, start + i % 3]
+        with patch.object(t, "load", return_value=(1 - kind, kind)):
+            result = t.score("synthetic")
+        primary, matched = result["primary"], result["other_dogs_from_the_same_sessions"]
+        self.assertGreater(primary["ci"][0], 0)
+        self.assertLess(matched["ci"][1], 0)
+        self.assertEqual(result["verdict"], "not shown once sessions are matched")
+        self.assertEqual(t.verdict(primary, {**matched, "ci": [0, 0.5]}), result["verdict"])
+        self.assertEqual(t.verdict(primary, {"number": None}), "insufficient")
+        self.assertEqual(t.verdict(primary, {**matched, "resamples_without_a_value": t.DRAWS}), "insufficient")
+        self.assertEqual(t.verdict(primary, primary), t.verdict(primary))
+
     def test_sessions_matched_by_hand(self):
         x = np.nan
         kind = np.array([[1, 0, x, x, x, x], [1, 1, x, x, x, x], [0, 1, x, x, x, x]])

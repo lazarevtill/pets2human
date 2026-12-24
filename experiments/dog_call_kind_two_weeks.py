@@ -149,11 +149,17 @@ def summary(table):
             "leave_one_dog_out": [float(np.nanmin(loo)), float(np.nanmax(loo))]}
 
 
-def verdict(s):
+def verdict(s, matched=None):
+    """Use the amended reporting rule when the session-matched comparison is supplied."""
     if s["number"] is None or s["resamples_without_a_value"] > DRAWS / 100:
         return "insufficient"
     lo, hi = s["ci"]
     if lo > 0:
+        if matched is not None:
+            if matched["number"] is None or matched["resamples_without_a_value"] > DRAWS / 100:
+                return "insufficient"
+            if matched["ci"][0] <= 0:
+                return "not shown once sessions are matched"
         return "dogs differ consistently over the sessions (dog, kennel or coder)"
     return "not found: half of T-131's number is excluded" if hi < FOUND / 2 else "inconclusive"
 
@@ -174,7 +180,7 @@ def score(path):
     pooled = lambda q: summary(lambda drawn: rows(q, drawn))
     out = {k: pooled(pairs(kind, **v)) for k, v in SETS.items()}
     out["other_dogs_from_the_same_sessions"] = summary(lambda drawn: matched_rows(kind, drawn))
-    return {"verdict": verdict(out["primary"]), **out}
+    return {"verdict": verdict(out["primary"], out["other_dogs_from_the_same_sessions"]), **out}
 
 
 if __name__ == "__main__":
