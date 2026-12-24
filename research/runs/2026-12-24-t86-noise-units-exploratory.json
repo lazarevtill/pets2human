@@ -1,0 +1,22 @@
+{
+ "label": "exploratory, after the score and the check",
+ "shuffles": 20,
+ "dog": {
+  "link": 0.0066812598315048495,
+  "names shuffled inside sentences": 0.006710318714146972,
+  "left to the place in the sentence": -2.9058882642122794e-05,
+  "ci95": [
+   -0.0003863094384856382,
+   0.0004223095029060276
+  ]
+ },
+ "noise": {
+  "link": 0.0084572460857719,
+  "names shuffled inside sentences": 0.008307367954231048,
+  "left to the place in the sentence": 0.00014987813154085199,
+  "ci95": [
+   -0.00034479894088410284,
+   0.000604926230814561
+  ]
+ }
+}
