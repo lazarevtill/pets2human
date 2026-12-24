@@ -1,5 +1,5 @@
 {
- "source": "Printed agreement figures from 18 articles listed as CC BY in Europe PMC. Each DOI follows. Brondani et al. (2013), 10.1186/1746-6148-9-143, CC BY 2.0 https://creativecommons.org/licenses/by/2.0/ falls outside the frozen version rule. See the run record.",
+ "source": "printed agreement figures of 18 articles, each with its DOI and licence version below; one is CC BY 2.0 and outside the plan",
  "plan": "d28dd29, amended 5f4b8a4",
  "scored_at": "5f4b8a4",
  "result": {
@@ -134,6 +134,130 @@
    }
   }
  },
+ "result_plan_compliant_17_studies": {
+  "primary": {
+   "studies": 17,
+   "mean": -0.0648,
+   "ci": [
+    -0.1931,
+    0.0612
+   ],
+   "above_zero": 8,
+   "below_zero": 9,
+   "p": 0.3497
+  },
+  "verdict": "inconclusive",
+  "only_dog": {
+   "studies": 15,
+   "mean": -0.0746,
+   "ci": [
+    -0.2179,
+    0.0672
+   ],
+   "above_zero": 7,
+   "below_zero": 8,
+   "p": 0.3297
+  },
+  "only_cat": {
+   "studies": 2
+  },
+  "only_kappa": {
+   "studies": 4
+  },
+  "only_icc": {
+   "studies": 6,
+   "mean": -0.1626,
+   "ci": [
+    -0.3321,
+    -0.0046
+   ],
+   "above_zero": 2,
+   "below_zero": 4,
+   "p": 0.1918
+  },
+  "only_correlation": {
+   "studies": 6,
+   "mean": -0.0049,
+   "ci": [
+    -0.2286,
+    0.2287
+   ],
+   "above_zero": 2,
+   "below_zero": 4,
+   "p": 0.9687
+  },
+  "only_percent": {
+   "studies": 2
+  },
+  "levels": {
+   "kappa": {
+    "vocal": {
+     "studies": 5,
+     "median": 0.85,
+     "quartiles": [
+      0.2885,
+      0.9475
+     ]
+    },
+    "other": {
+     "studies": 7,
+     "median": 0.7,
+     "quartiles": [
+      0.665,
+      0.82
+     ]
+    }
+   },
+   "icc": {
+    "vocal": {
+     "studies": 6,
+     "median": 0.8075,
+     "quartiles": [
+      0.6725,
+      0.99
+     ]
+    },
+    "other": {
+     "studies": 7,
+     "median": 0.965,
+     "quartiles": [
+      0.87,
+      0.99
+     ]
+    }
+   },
+   "correlation": {
+    "vocal": {
+     "studies": 6,
+     "median": 0.9025,
+     "quartiles": [
+      0.7305,
+      0.944
+     ]
+    },
+    "other": {
+     "studies": 7,
+     "median": 0.91,
+     "quartiles": [
+      0.858,
+      0.923
+     ]
+    }
+   },
+   "percent": {
+    "vocal": {
+     "studies": 2,
+     "median": 0.69,
+     "quartiles": null
+    },
+    "other": {
+     "studies": 2,
+     "median": 0.815,
+     "quartiles": null
+    }
+   }
+  }
+ },
  "studies": [
   {
    "doi": "10.1371/journal.pone.0046880",
@@ -141,7 +265,6 @@
    "year": 2012,
    "title": "Dogs (Canis familiaris) evaluate humans on the basis of direct experiences only",
    "journal": "PloS one",
-   "license": "cc by",
    "species": "dog",
    "codes": [
     [
@@ -240,7 +363,8 @@
      "correlation",
      0.753
     ]
-   ]
+   ],
+   "license_version": "4.0, stated in the article"
   },
   {
    "doi": "10.1371/journal.pone.0049480",
@@ -248,7 +372,6 @@
    "year": 2012,
    "title": "Validation of orthopedic postoperative pain assessment methods for dogs: a prospective, blinded, randomized, placebo-controlled study",
    "journal": "PloS one",
-   "license": "cc by",
    "species": "dog",
    "codes": [
     [
@@ -335,7 +458,8 @@
      "icc",
      0.99
     ]
-   ]
+   ],
+   "license_version": "4.0, Crossref record of the publisher"
   },
   {
    "doi": "10.1186/1746-6148-9-143",
@@ -343,7 +467,6 @@
    "year": 2013,
    "title": "Validation of the English version of the UNESP-Botucatu multidimensional composite pain scale for assessing postoperative pain in cats",
    "journal": "BMC veterinary research",
-   "license": "cc by",
    "species": "cat",
    "codes": [
     [
@@ -1048,7 +1171,8 @@
      "kappa",
      0.9
     ]
-   ]
+   ],
+   "license_version": "2.0, stated in the article"
   },
   {
    "doi": "10.1371/journal.pone.0101237",
@@ -1056,7 +1180,6 @@
    "year": 2014,
    "title": "The predictive value of early behavioural assessments in pet dogs--a longitudinal study from neonates to adults",
    "journal": "PloS one",
-   "license": "cc by",
    "species": "dog",
    "codes": [
     [
@@ -1293,7 +1416,8 @@
      "icc",
      0.94
     ]
-   ]
+   ],
+   "license_version": "4.0, stated in the article"
   },
   {
    "doi": "10.3389/fpsyg.2017.01613",
@@ -1301,7 +1425,6 @@
    "year": 2017,
    "title": "Endogenous Oxytocin, Vasopressin, and Aggression in Domestic Dogs",
    "journal": "Frontiers in psychology",
-   "license": "cc by",
    "species": "dog",
    "codes": [
     [
@@ -1364,7 +1487,8 @@
      "correlation",
      0.88
     ]
-   ]
+   ],
+   "license_version": "4.0, stated in the article"
   },
   {
    "doi": "10.3389/fpsyg.2017.01699",
@@ -1372,7 +1496,6 @@
    "year": 2017,
    "title": "Nasally-Administered Oxytocin Has Limited Effects on Owner-Directed Attachment Behavior in Pet Dogs (Canis lupus familiaris)",
    "journal": "Frontiers in psychology",
-   "license": "cc by",
    "species": "dog",
    "codes": [
     [
@@ -1405,7 +1528,8 @@
      "percent",
      0.75
     ]
-   ]
+   ],
+   "license_version": "4.0, licence link on the publisher page"
   },
   {
    "doi": "10.1038/s41598-017-12781-x",
@@ -1413,7 +1537,6 @@
    "year": 2017,
    "title": "Human attention affects facial expressions in domestic dogs",
    "journal": "Scientific reports",
-   "license": "cc by",
    "species": "dog",
    "codes": [
     [
@@ -1452,7 +1575,8 @@
      "icc",
      0.99
     ]
-   ]
+   ],
+   "license_version": "4.0, stated in the article"
   },
   {
    "doi": "10.1371/journal.pone.0194577",
@@ -1460,7 +1584,6 @@
    "year": 2018,
    "title": "Pet dogs' behavior when the owner and an unfamiliar person attend to a faux rival",
    "journal": "PloS one",
-   "license": "cc by",
    "species": "dog",
    "codes": [
     [
@@ -1535,7 +1658,8 @@
      "correlation",
      0.937
     ]
-   ]
+   ],
+   "license_version": "4.0, stated in the article"
   },
   {
    "doi": "10.1371/journal.pone.0224252",
@@ -1543,7 +1667,6 @@
    "year": 2019,
    "title": "Behavioral predictors of subsequent respiratory illness signs in dogs admitted to an animal shelter",
    "journal": "PloS one",
-   "license": "cc by",
    "species": "dog",
    "codes": [
     [
@@ -1642,7 +1765,8 @@
      "percent",
      1.0
     ]
-   ]
+   ],
+   "license_version": "4.0, stated in the article"
   },
   {
    "doi": "10.1007/s10071-020-01409-9",
@@ -1650,7 +1774,6 @@
    "year": 2020,
    "title": "Effect of shared information and owner behavior on showing in dogs (Canis familiaris)",
    "journal": "Animal cognition",
-   "license": "cc by",
    "species": "dog",
    "codes": [
     [
@@ -1719,7 +1842,8 @@
      "correlation",
      0.77
     ]
-   ]
+   ],
+   "license_version": "4.0, stated in the article"
   },
   {
    "doi": "10.1038/s41598-021-82952-4",
@@ -1727,7 +1851,6 @@
    "year": 2021,
    "title": "Dogs display owner-specific expectations based on olfaction",
    "journal": "Scientific reports",
-   "license": "cc by",
    "species": "dog",
    "codes": [
     [
@@ -1844,7 +1967,8 @@
      "kappa",
      0.85
     ]
-   ]
+   ],
+   "license_version": "4.0, stated in the article"
   },
   {
    "doi": "10.3390/ani12223067",
@@ -1852,7 +1976,6 @@
    "year": 2022,
    "title": "Optimising Puppy Socialisation-Short- and Long-Term Effects of a Training Programme during the Early Socialisation Period",
    "journal": "Animals",
-   "license": "cc by",
    "species": "dog",
    "codes": [
     [
@@ -1957,7 +2080,8 @@
      "kappa",
      1.0
     ]
-   ]
+   ],
+   "license_version": "4.0, stated in the article"
   },
   {
    "doi": "10.1016/j.isci.2023.105978",
@@ -1965,7 +2089,6 @@
    "year": 2023,
    "title": "Similar behavioral but different endocrine responses to conspecific interactions in hand-raised wolves and dogs",
    "journal": "iScience",
-   "license": "cc by",
    "species": "dog",
    "codes": [
     [
@@ -2004,7 +2127,8 @@
      "icc",
      0.74
     ]
-   ]
+   ],
+   "license_version": "4.0, stated in the article"
   },
   {
    "doi": "10.1038/s41598-024-59161-w",
@@ -2012,7 +2136,6 @@
    "year": 2024,
    "title": "Exogenous oxytocin increases gaze to humans in male cats",
    "journal": "Scientific reports",
-   "license": "cc by",
    "species": "cat",
    "codes": [
     [
@@ -2039,7 +2162,8 @@
      "correlation",
      0.996
     ]
-   ]
+   ],
+   "license_version": "4.0, stated in the article"
   },
   {
    "doi": "10.1038/s41598-025-86821-2",
@@ -2047,7 +2171,6 @@
    "year": 2025,
    "title": "Companion dogs show signs of jealous behaviour toward non-living agents",
    "journal": "Scientific reports",
-   "license": "cc by",
    "species": "dog",
    "codes": [
     [
@@ -2110,7 +2233,8 @@
      "correlation",
      0.089
     ]
-   ]
+   ],
+   "license_version": "4.0, stated in the article"
   },
   {
    "doi": "10.1016/j.bbi.2025.02.018",
@@ -2118,7 +2242,6 @@
    "year": 2025,
    "title": "Distinctive seizure signature in the first video case-control study of a naturally-occurring feline autoimmune encephalitis model",
    "journal": "Brain, behavior, and immunity",
-   "license": "cc by",
    "species": "cat",
    "codes": [
     [
@@ -2241,7 +2364,8 @@
      "kappa",
      0.008
     ]
-   ]
+   ],
+   "license_version": "4.0, stated in the article"
   },
   {
    "doi": "10.3389/fvets.2025.1632868",
@@ -2249,7 +2373,6 @@
    "year": 2025,
    "title": "Treats containing cannabidiol, L-tryptophan and α-casozepine have a mild stress-reducing effect in dogs",
    "journal": "Frontiers in veterinary science",
-   "license": "cc by",
    "species": "dog",
    "codes": [
     [
@@ -2282,7 +2405,8 @@
      "icc",
      0.97
     ]
-   ]
+   ],
+   "license_version": "4.0, Crossref record of the publisher"
   },
   {
    "doi": "10.3390/ani16142168",
@@ -2290,7 +2414,6 @@
    "year": 2026,
    "title": "Caring About Dogs, Filming Dogs, Watching Dogs: How Far Does the Human-Dog Relationship Travel Through Cultural Production? A Case Study of Good Boy (2025)",
    "journal": "Animals",
-   "license": "cc by",
    "species": "dog",
    "codes": [
     [
@@ -2395,7 +2518,8 @@
      "kappa",
      1.0
     ]
-   ]
+   ],
+   "license_version": "4.0, stated in the article"
   }
  ]
 }

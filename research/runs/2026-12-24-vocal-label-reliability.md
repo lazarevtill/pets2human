@@ -1,9 +1,9 @@
 # Run: do two observers agree less on dog and cat calls than on other behaviour?
 
-**Short answer: not clear.** In 18 published studies, printed observer agreement for calls was neither clearly lower nor clearly higher than for other behaviour in the same study (chance of the higher figure minus one half: −0.057, 95% interval −0.178 to +0.065).
-A moderate disadvantage of calls is not ruled out. Several articles that had to be left out describe calls as harder to agree on, in words instead of numbers.
+**Short answer: not clear.** In the 17 published studies that fit the plan, printed observer agreement for calls was neither clearly lower nor clearly higher than for other behaviour in the same study (chance of the higher figure minus one half: −0.065, 95% interval −0.193 to +0.061).
+The score was first computed with 18 studies (−0.057, −0.178 to +0.065); one of them has a licence version that the plan did not allow. A moderate disadvantage of calls is not ruled out. Several articles that had to be left out describe calls as harder to agree on, in words instead of numbers.
 
-- Status: **Inconclusive. Source eligibility under review.** See the [post-score audit](#source-audit-after-scoring). Plan `d28dd29`, amended before extraction at `5f4b8a4`, scored once at `5f4b8a4`. Two agents extracted the figures independently; a third rebuilt the result from the plan, same numbers ([independent check](#independent-check))
+- Status: **inconclusive, with one deviation from the plan.** An article under CC BY 2.0 was scored although the plan allowed only CC BY 4.0 or CC0; every version is now checked and the result is given without it ([source audit](#source-audit-after-scoring)). Plan `d28dd29`, amended before extraction at `5f4b8a4`, scored once at `5f4b8a4`. Two agents extracted the figures independently; a third rebuilt the result from the plan, same numbers ([independent check](#independent-check))
 - Species and scope: published studies in which people coded the behaviour of dogs or cats, and two of them coded the same material. Figures printed in open articles, no audio
 - Track: [T-132](https://github.com/lazarevtill/pets2human/pull/132). Owner @lazarevtill. One agent wrote the plan, the code and the text; two agents extract the figures independently; a fourth rebuilds the result
 - Source: S427, the open articles found by the search below, each cited with its DOI in the result
@@ -81,9 +81,21 @@ python -m experiments.vocal_label_reliability score TABLE.json
 
 ## Source audit after scoring
 
-The archived 18-study calculation is **exploratory**. [Brondani et al. (2013)](https://link.springer.com/article/10.1186/1746-6148-9-143) specifies [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). The frozen rule allowed CC BY 4.0 or CC0. Europe PMC's `cc by` field alone does not give a version. The table preserves the original observations and credits. The corrected source line leaves all estimates and the original selection rule intact.
+**How the mistake came about:** the script accepted the word `cc by` from Europe PMC, and the record said "4.0" without a look at the articles. The maintainer found it. The number "425 CC BY or CC0" in the plan has the same weakness: it counts CC BY of any version.
 
-Excluding just this article gives −0.065 (95% interval −0.193 to +0.061) across 17 studies. This sensitivity check was chosen after scoring and remains inconclusive. Verify article-level versions before claiming a plan-compliant set. The dog-only comparison concerns 15 studies. Three cat studies fall below the threshold for separate inference.
+**Versions, checked for all 18 on 24 December 2026:** 14 articles state 4.0 in their own licence text. Three give no version there; the publisher's page (Thielke and coauthors) or its Crossref record (Rialland and coauthors, Flint and coauthors) says 4.0. One, Brondani and coauthors, states 2.0. The version and where it was read stand next to each study in the [result file](2026-12-24-vocal-label-reliability.json).
+
+| Studies | Chance of the higher figure minus 0.5 (95% interval) | Above / below 0 | p |
+| --- | --- | --- | ---: |
+| **17 that fit the plan** | **−0.065 (−0.193 to +0.061)** | 8 / 9 | 0.35 |
+| 18 as scored | −0.057 (−0.178 to +0.065) | 9 / 9 | 0.39 |
+| 14 that state 4.0 themselves | −0.030 (−0.180 to +0.110) | 8 / 6 | 0.71 |
+
+Without that article the six studies with intraclass correlations give −0.163 (−0.332 to −0.005) with p = 0.19: the interval just leaves out zero, the test does not support it, and it is one of several secondary looks. It is not claimed.
+
+The article was left out for its licence alone, but after the result was known. CC BY 2.0 also allows this use with credit; the deviation is from the plan, not from the licence. The archived 18-study calculation is **exploratory**. [Brondani et al. (2013)](https://link.springer.com/article/10.1186/1746-6148-9-143) specifies [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). The frozen rule allowed CC BY 4.0 or CC0. Europe PMC's `cc by` field alone does not give a version. The table preserves the original observations and credits. The corrected source line leaves all estimates and the original selection rule intact.
+
+Excluding just this article gives −0.065 (95% interval −0.193 to +0.061) across 17 studies. This sensitivity check was chosen after scoring and remains inconclusive. The dog-only comparison concerns 15 studies. Three cat studies fall below the threshold for separate inference.
 
 The archive stores each code as four values. The original scoring command expects named fields. To reproduce the published output from the repository root and then check the single exclusion, run the following in Python. The DOI check catches repeated articles. Articles sharing animals still require manual review.
 
@@ -191,7 +203,7 @@ Figures that appear only in supplements, whether the videos in the other studies
 - Flint and coauthors (2025), [Treats containing cannabidiol, L-tryptophan and α-casozepine have a mild stress-reducing effect in dogs](https://doi.org/10.3389/fvets.2025.1632868), Frontiers in veterinary science: 2 vocal and 3 other figures
 - Rebout and coauthors (2026), [Caring About Dogs, Filming Dogs, Watching Dogs: How Far Does the Human-Dog Relationship Travel Through Cultural Production? A Case Study of Good Boy (2025)](https://doi.org/10.3390/ani16142168), Animals: 1 vocal and 16 other figures
 
-Europe PMC lists the articles as CC BY. The table combines printed figures. See the [source audit](#source-audit-after-scoring) for the version discrepancy.
+17 of the articles are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), Brondani and coauthors is [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/); see the [source audit](#source-audit-after-scoring). Changes: printed figures collected in one table.
 
 ### Roles and sources
 
