@@ -1,0 +1,54 @@
+{
+ "source": "McGuire, Guy, Garland and Jackson (2025), doi 10.3390/ani15060856, Table S2, CC BY 4.0; counts recombined into totals",
+ "plan": "c88f07f",
+ "scored_at": "4a1d721",
+ "pulls": {
+  "dogs": 47,
+  "mean": 0.1268,
+  "ci": [
+   0.0376,
+   0.2128
+  ],
+  "above_zero": 28,
+  "below_zero": 12,
+  "p": 0.0101,
+  "leave_one_dog_out": [
+   0.1187,
+   0.1404
+  ]
+ },
+ "verdict": "supported: more pulling on vocal walks",
+ "pulls_against_neighbouring_quiet_walks": {
+  "dogs": 25,
+  "mean": 0.7307,
+  "ci": [
+   -0.4334,
+   1.8941
+  ],
+  "above_zero": 15,
+  "below_zero": 9,
+  "p": 0.2503
+ },
+ "jumping_on_the_walk": {
+  "dogs": 18,
+  "mean": -0.0434,
+  "ci": [
+   -0.1744,
+   0.0887
+  ],
+  "above_zero": 8,
+  "below_zero": 10,
+  "p": 0.525
+ },
+ "jumping_before_the_walk": {
+  "dogs": 20,
+  "mean": 0.0132,
+  "ci": [
+   -0.0868,
+   0.1161
+  ],
+  "above_zero": 11,
+  "below_zero": 9,
+  "p": 0.8124
+ }
+}

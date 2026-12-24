@@ -1,6 +1,9 @@
 # Run: does the same shelter dog pull more on walks on which it vocalises?
 
-- Status: **plan frozen, not scored**
+**Short answer: with the same walker, a dog's vocal walks had more pulls than its quiet walks in about 63 of 100 pairs** (+0.127 above one half, 0.038 to 0.213; 47 dogs).
+The likeliest reason is what the dog met on the way, such as another dog. So vocalising is linked here to the walk, not shown to be a sign of a state of the dog.
+
+- Status: **supported**. Plan `c88f07f`, scored once at `4a1d721`. Rebuilt blind by a second agent, same numbers ([independent check](#independent-check))
 - Species and scope: 120 dogs of one shelter, 707 leash walks, first 10 minutes each. Tables of counts, no audio
 - Track: [T-128](https://github.com/lazarevtill/pets2human/pull/128). Owner @lazarevtill; one agent did the data, analysis and writing; a second agent rebuilds the result blind after scoring
 - Source: S424, Betty McGuire, Bailey Guy, Miles Garland and Alexandra Jackson (2025), [Behaviors of Shelter Dogs During Harnessing and Leash Walks: Prevalence, Demographics, and Length of Stay](https://doi.org/10.3390/ani15060856), Animals 15(6):856, supplement Table S2 (MD5 `2c8c5a69…`)
@@ -60,3 +63,60 @@ python -m unittest tests.test_dog_walk_vocal_pulling
 python -m experiments.dog_walk_vocal_pulling inspect TABLE.xlsx
 python -m experiments.dog_walk_vocal_pulling score TABLE.xlsx
 ```
+
+---
+
+## Results
+
+Scored once at `4a1d721`, exit 0. [Output](2026-12-24-dog-walk-vocal-pulling.json).
+
+| Same dog, same walker: vocal against quiet walks | Dogs | Difference (95% interval) | Above / below 0 | p |
+| --- | ---: | --- | --- | ---: |
+| **Pulls (primary), chance of more minus 0.5** | 47 | **+0.127 (0.038 to 0.213)** | 28 / 12 | **0.010** |
+| Pulls against the nearest quiet walks, number of pulls | 25 | +0.73 (−0.43 to 1.89) | 15 / 9 | 0.25 |
+| Jumping on the walker during the walk | 18 | −0.043 (−0.174 to 0.089) | 8 / 10 | 0.53 |
+| Jumping while being harnessed, before the walk | 20 | +0.013 (−0.087 to 0.116) | 11 / 9 | 0.81 |
+
+Leaving out one dog keeps the primary number between +0.119 and +0.140.
+
+- **By the frozen table: supported.** The forecast was about +0.10.
+- **Rival 3, a change over the stay, is not ruled out.** The planned check against neighbouring walks points the same way but its interval includes zero.
+- **Jumping gives no result either way.** Few dogs; only a large link could have been seen. The one thing that comes before the walk does not announce vocalising here.
+
+### Independent check
+
+A second agent rebuilt the test from the plan alone: +0.129 (0.040 to 0.214), p = 0.007. It found no bug. The small gap has one cause: the plan did not say what to do with a dog and walker whose values never differ. The scored code leaves such pairs out, the rebuild kept them; with the same rule the numbers are equal.
+
+**What the dog met is the strongest rival.** Another table of the article (S1, first walks only) notes what the vocalising and the pulling were aimed at. All of this is exploratory, about 60 looks without correction:
+
+- In all 16 dogs that vocalised at and pulled towards something visible, one kind of target (a dog with a person, a person, a vehicle, other) was shared. Random pairing gives 12.7 (p = 0.005).
+- Dogs pulled towards another dog on 13 of the 17 first walks with vocalising at a dog, and on 15 of the 103 others.
+- This compares dogs, not walks of one dog, and one incident may have been noted as both.
+
+**Other checks:**
+
+- The link holds with labels shuffled within dog and walker (p = 0.004), for the main walker alone (+0.128), without first walks (+0.132) and as a plain difference (+1.5 pulls on average, median 0.75). The other three walkers alone have 10 dogs: too few.
+- **Change over the stay:** vocal walks beat earlier quiet walks (+0.23, 31 dogs) but hardly later ones (+0.04). The average of both still holds (+0.138). With each dog's own trend removed it is +0.076 (−0.014 to 0.161).
+- **"The walker notes more of everything" is not supported:** jumping, leash grabbing or mouthing came on 17% of vocal and 21% of quiet walks.
+
+### Corrections to the plan (after scoring)
+
+- **Two of the 47 dog numbers are probably one dog:** same name, traits and walker, walks 1 to 3 and then 4 to 9. The plan noticed one number too many but not that it was in the sample. Merged, there are 46 dogs and +0.137 (0.048 to 0.223).
+
+### What this can be used for
+
+- A bark, growl or whine on a walk goes with more pulling on that same walk, beyond the habits of the dog and of the person walking it.
+- It does not say that barking comes first or causes the pulling, that both happen at the same moment, or that either shows excitement or any other state. The table has no times.
+- The label joins barks, growls and whines. Almost all were barks.
+
+**One next test.** On walks with time stamps and noted encounters: within one dog, does vocalising go with pulling in minutes *without* anything met? No such open set is known here.
+
+### Not checked
+
+Dates (the table has none, so dogs walked on one day may share its conditions), targets after the first walk, and the article's own scripts.
+
+### Roles and sources
+
+- Owner @lazarevtill. One agent did the data, analysis and writing. A second agent did the independent check.
+- Data: Betty McGuire, Bailey Guy, Miles Garland and Alexandra Jackson, [Animals 2025, 15(6):856](https://doi.org/10.3390/ani15060856), supplement Tables S1 and S2, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: counts recombined into totals.
+- [Log](../../LOG.md), [sources](../../SOURCES.md) and [discovery review](../../DISCOVERY_REVIEWS.md): one row each
