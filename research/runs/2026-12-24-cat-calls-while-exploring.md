@@ -94,7 +94,7 @@ Scored once at `d40ab56`, exit 0. [Output](2026-12-24-cat-calls-while-exploring.
 
 - One clinic, one visit per cat, call type not coded. The four comparisons share cats.
 - The clock control uses the average of other cats. It cannot remove a cat's own drift, such as settling down faster than the others.
-- **The plan overstated its power (note of 2026-12-24, after scoring).** It took a standard error of 0.037 from random shifts. Cats differ more than that: the real one is 0.056. A true difference of 0.10 would be found in about 4 of 10 such studies, not 8, and the band "no link larger than 0.10" could hardly be reached.
+- **The plan overstated its power (note of 2026-12-24, after scoring).** It took a standard error of 0.037 from random shifts. Cats differ more than that: the observed interval implies about 0.056. **Estimated after scoring** from that interval, a true difference of 0.10 would be found roughly 4 times in 10, not 8. This treats the observed spread as exact and cannot establish the actual power ([#136](https://github.com/lazarevtill/pets2human/pull/136) gives the method). The band "no link larger than 0.10" could hardly be reached.
 - The clock control also removes about 11% to 15% of a true effect (simulated by the checker).
 
 **One next test.** Repeat the novel-object comparison, with this score and rule unchanged, on another set of cats coded second by second. No such open set is known here.
