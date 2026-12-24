@@ -2,9 +2,9 @@
 
 - Status: **plan frozen, not scored**
 - Species and scope: 61 dogs of one shelter in Montana, 2017 and 2018, up to 28 one-minute videos each over seven days. Table of counts, no audio
-- Track: repeat of [T-129](https://github.com/lazarevtill/pets2human/pull/129) on other dogs, with every dog compared with itself as there. Owner @lazarevtill; one agent did the data, analysis and writing; a second agent rebuilds the result blind after scoring
+- Track: [#138](https://github.com/lazarevtill/pets2human/pull/138), repeat of [T-129](https://github.com/lazarevtill/pets2human/pull/129) on other dogs, with every dog compared with itself as there. Owner @lazarevtill; one agent did the data, analysis and writing; a second agent rebuilds the result blind after scoring
 - Source: **S432**, Erica Feuerbacher (2023), [Cohousing_Behavior_Cortisol_LOS](https://doi.org/10.7294/21971306.v2), University Libraries, Virginia Tech, raw data file (MD5 `a62f38e4…`), for Grace Hecker, Katherine Martineau, Mariah Scheskie, Rhonda Hammerslough and Erica N. Feuerbacher (2024), [Effects of single- or pair-housing on the welfare of shelter dogs](https://doi.org/10.1371/journal.pone.0301137), PLOS ONE 19(6):e0301137
-- Permission: the **data record itself** is [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) (DataCite, `cc0-1.0`). The file names dogs in its sheet titles; no name, row or date is published. Its documentation lists no details of people. Only nine rows per dog are read; the sheets on hormones, age and length of stay are not opened by the code
+- Permission: the **data record itself** is [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) (DataCite, `cc0-1.0`). The file names dogs in its sheet titles; no name, row or date is published. Its documentation lists no details of people. Only nine rows per dog are read; the code leaves the sheets on hormones, age and length of stay after their first cell
 - Labels, coded from video by the authors with the behaviour list of T-129's source: number of twelve 5-second intervals with **barking** (very short, low call), **whining** (cyclic call) and **tail wagging**. None is a meaning or an emotion
 
 ## Question

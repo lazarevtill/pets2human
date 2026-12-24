@@ -26,21 +26,28 @@ def intervals(cells):
     return np.array([float(v) if isinstance(v, (int, float)) and 0 <= v <= 12 else np.nan for v in cells])
 
 
+def read_dog(sheet):
+    """The rows in ROWS of a dog's sheet, each only if its label is the expected one. Any other sheet is left after its
+    first cell."""
+    row = lambda n, width: next(iter(sheet.iter_rows(min_row=n, max_row=n, min_col=1, max_col=width, values_only=True)))
+    if not str(row(1, 1)[0]).strip().startswith("DOG NAME"):
+        return None
+    out = {}
+    for k, (n, name) in ROWS.items():
+        cells = row(n, 1 + VIDEOS)
+        if not str(cells[0]).strip().startswith(name):
+            raise SystemExit(f"row {n} is not {name}")
+        out[k] = intervals(cells[1:])
+    return out
+
+
 def load(path):
-    """{row: dogs x 28 videos}. Only the rows in ROWS are kept, each only if its label is the expected one."""
+    """{row: dogs x 28 videos}."""
     from openpyxl import load_workbook
     if hashlib.md5(Path(path).read_bytes()).hexdigest() != MD5:
         raise SystemExit("not the pinned file")
-    out = {k: [] for k in ROWS}
-    for sheet in load_workbook(path, read_only=True).worksheets:
-        cells = list(sheet.iter_rows(min_row=1, max_row=64, min_col=1, max_col=1 + VIDEOS, values_only=True))
-        if not str(cells[0][0]).strip().startswith("DOG NAME"):
-            continue
-        for k, (row, label) in ROWS.items():
-            if not str(cells[row - 1][0]).strip().startswith(label):
-                raise SystemExit(f"row {row} is not {label}")
-            out[k].append(intervals(cells[row - 1][1:]))
-    return {k: np.array(v) for k, v in out.items()}
+    dogs = [d for s in load_workbook(path, read_only=True).worksheets if (d := read_dog(s)) is not None]
+    return {k: np.array([d[k] for d in dogs]) for k in ROWS}
 
 
 def label(bark, whine):

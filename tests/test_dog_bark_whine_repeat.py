@@ -47,6 +47,25 @@ class RepeatTest(unittest.TestCase):
         self.assertEqual(len(top), 1)
         self.assertAlmostEqual(top[0] / bottom[0], 1 - (3 + 5 + 4) / 3)
 
+    def test_other_sheets_are_left_after_their_first_cell(self):
+        class Sheet:
+            def __init__(self, first):
+                self.first, self.asked = first, []
+
+            def iter_rows(self, min_row, max_row, min_col, max_col, values_only):
+                self.asked.append((min_row, max_row, min_col, max_col))
+                if max_col == 1:
+                    return iter([(self.first,)])
+                label = next(v[1] for v in t.ROWS.values() if v[0] == min_row)
+                return iter([(label,) + (1,) * 28])
+
+        other, dog = Sheet("CORT"), Sheet("DOG NAME #")
+        self.assertIsNone(t.read_dog(other))
+        self.assertEqual(other.asked, [(1, 1, 1, 1)])
+        got = t.read_dog(dog)
+        self.assertEqual(sorted(got), sorted(t.ROWS))
+        self.assertEqual({a[0] for a in dog.asked[1:]}, {v[0] for v in t.ROWS.values()})
+
     def test_unknown_values_and_few_dogs(self):
         got = t.intervals([0, 12, 17, -1, None, "x"])
         np.testing.assert_array_equal(np.isnan(got), [False, False, True, True, True, True])
