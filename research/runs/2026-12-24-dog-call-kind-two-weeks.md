@@ -93,7 +93,7 @@ Scored once at `701360d`, exit 0. [Output](2026-12-24-dog-call-kind-two-weeks.js
 
 - **By the frozen table: dogs differ consistently over the sessions.** Leaving out one dog keeps the number between 0.68 and 0.76.
 - **It is not made by dogs leaving early:** with other dogs from the same sessions the number is the same.
-- **Whether it falls with time stays open.** Nine dogs have sessions a week apart; the interval runs from 0.25 to 1.
+- **Whether it falls with time stays open here.** Nine dogs have sessions a week apart; the interval runs from 0.25 to 1. Florida's longer gaps point to fading, [see below](#three-shelters-side-by-side).
 
 ### What the score added
 
@@ -122,12 +122,13 @@ A second agent rebuilt the test from the amended plan before opening the code or
 | Montana, [#139](https://github.com/lazarevtill/pets2human/pull/139) | 45 | up to 6 days, same housing | 0.61 (0.42 to 0.77) |
 | Texas, here | 27 | up to two weeks | 0.69 (0.46 to 0.89) |
 
+- **It may not last.** In Florida, the only one of the three with longer gaps, pairs of videos at least 14 days apart gave 0.48 (0.34 to 0.63; 74 dogs), but pairs at least 28 days apart gave **0.01 (−0.27 to 0.30; 35 dogs)**, and agreement fell with the gap (exploratory). Montana covers 6 days and Texas two weeks, so neither can offset this. **Consistency over a month or longer is not shown,** and a state that lasts some weeks fits all three shelters.
 - **The same direction in three shelters.** No difference between them is shown (Texas minus Florida 0.25, −0.01 to 0.49).
 - **These are not three independent confirmations.** All use the same definitions of bark and whine, Florida and Texas share an author, and the direction was largely known before the scores in Montana and Texas. The numbers are not pooled.
 
 ### What this can be used for
 
-- For a listener or a model: which dog (in which place) is calling says a lot about whether it barks or whines. So a call must be compared with other calls of the same dog.
+- For a listener or a model: which dog (in which place) is calling says a lot about whether it barks or whines. So a call should be compared with other calls of the same dog **from the same days or weeks.** Older recordings of a dog are not shown to serve.
 - It does **not** show a habit, a personality or a mark of identity, and it does not rule out the kennel or the neighbours.
 
 **One next test.** Dogs whose moves between kennels are recorded: does the kind of call move with the dog?
