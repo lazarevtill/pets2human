@@ -1,6 +1,9 @@
 # Run: when a dog shows where a toy is hidden, does vocalising mark the right box better than a silent look?
 
-- Status: **plan frozen, not scored**
+**Short answer: not shown.** In 20 dogs, comparing showings in the same phase and way of pointing and counting each dog once, 32.3% of the showings scored with vocalising and 33.2% of the others were at the right box (difference −0.9 points, 95% interval −7.3 to +4.9).
+The answer depends on that weighting: dogs that vocalised often lean the other way. So a small advantage stays possible.
+
+- Status: **inconclusive**. Plan `d07345e`, amended before scoring at `2e00f35`, scored once at `2e00f35`. Rebuilt by a second agent from the plan alone, same numbers ([independent check](#independent-check))
 - Species and scope: 30 pet dogs with their owners, 8 trials each. Only the dog knew which of four boxes held its toy. Tables of counts, no audio
 - Track: [T-130](https://github.com/lazarevtill/pets2human/pull/130). Owner @lazarevtill; one agent did the data, analysis and writing; a second agent rebuilds the result blind after scoring
 - Source: S426, Melanie Henschel, James Winters, Thomas F. Müller and Juliane Bräuer (2020), [Effect of shared information and owner behavior on showing in dogs](https://doi.org/10.1007/s10071-020-01409-9), Animal Cognition 23:1019–1034, Online Resource 2 (MD5 `f0d8fa31…`)
@@ -72,3 +75,72 @@ python -m unittest tests.test_dog_vocal_showing_accuracy
 python -m experiments.dog_vocal_showing_accuracy inspect TABLE.xlsx
 python -m experiments.dog_vocal_showing_accuracy score TABLE.xlsx
 ```
+
+---
+
+## Results
+
+Scored once at `2e00f35`, exit 0. [Output](2026-12-24-dog-vocal-showing-accuracy.json). Difference: share of showings at the right box, with vocalising minus the others, inside the same phase and way of pointing. Every dog counts once.
+
+**Behind the primary number:** 20 dogs, 80 trials, 285 matched cells. Cells per dog: 47, 35, 31, 27, 19, 17, 16, 16, 13, 12, 8, 7, 7, 7, 6, 5, 4, 4, 2, 2.
+
+| Comparison | Dogs | Difference (95% interval) | Above / below 0 | p |
+| --- | ---: | --- | --- | ---: |
+| **Primary** | 20 | **−0.009 (−0.073 to +0.049)** | 11 / 9 | 0.77 |
+| Every trial counts once (added before scoring) | 20 | −0.003 (−0.069 to +0.057) | 12 / 8 | 0.93 |
+| Phase 1, owner seated | 19 | −0.029 (−0.088 to +0.026) | 9 / 10 | 0.35 |
+| Without trials the dog fetched, corrected | 19 | −0.016 (−0.081 to +0.043) | 10 / 9 | 0.63 |
+| Without problem trials | 20 | −0.004 (−0.070 to +0.057) | 11 / 9 | 0.91 |
+| Only looking at the box | 18 | +0.039 (−0.081 to +0.170) | 9 / 9 | 0.57 |
+| Only moving towards it | 17 | −0.007 (−0.091 to +0.072) | 10 / 7 | 0.87 |
+| Only being next to it | 20 | −0.024 (−0.107 to +0.050) | 10 / 10 | 0.58 |
+| Only standing up at it | 10 | +0.032 (−0.016 to +0.087) | 3 / 2 | 0.31 |
+| Towards the box the owner then picked | 20 | +0.041 (−0.050 to +0.136) | 13 / 7 | 0.42 |
+| Owner picks the right box, phases with vocalising minus without | 20 | +0.039 (−0.119 to +0.200) | 8 / 7 | 0.65 |
+
+- **By the frozen table: inconclusive**, as forecast. Leaving out one dog keeps the number between −0.021 and +0.007.
+- With each dog counted once, an advantage above about 0.06 does not fit the interval; one of 0.05 does.
+- **The owner's side gives no result either.** The interval of the last row runs from −0.12 to +0.20.
+
+### Independent check
+
+A second agent rebuilt the test from the amended plan before opening the code or the score. All estimates are the same; p for the primary 0.79. Its further looks (about 50 numbers, exploratory, not corrected):
+
+- **The weighting is the main caveat.** Counting every showing the same, the difference is +0.056 (+0.008 to +0.083; sign-flip p 0.067). In the 14 dogs with at least ten vocal showings it is +0.064 (+0.027 to +0.102), in the six rarer callers −0.18. The limit of ten was chosen after seeing this. So frequent callers may do better, or six noisy dogs may hide something; these data cannot tell.
+- **Why the published averages look better.** The article's Table 2 averages each kind of showing over all phases in which it occurs. In the same phases, and with each dog counted once, most of the gap is gone:
+
+| Hit rate, with vocalising / with a look at the owner | All phases | Same phases | Same phases, each dog once |
+| --- | ---: | ---: | ---: |
+| Looking at the box | 0.52 / 0.38 | 0.52 / 0.42 | 0.45 / 0.40 |
+| Moving towards it | 0.47 / 0.31 | 0.47 / 0.36 | 0.35 / 0.31 |
+| Being next to it | 0.31 / 0.28 | 0.31 / 0.29 | 0.27 / 0.30 |
+| Standing up at it | 0.68 / 0.52 | 0.72 / 0.69 | 0.75 / 0.72 |
+
+- The number stays near zero for close and far boxes apart, for owners instead of dogs as units, and when target boxes are shuffled inside dogs (p = 0.80).
+
+### An error in the published table
+
+The article gives 0.43 as the hit rate of looking plus vocalising. The authors' column `gv_correct` skips box 1 and counts box 2 twice; that formula reproduces all 480 rows. From the raw counts the value is **0.52**. This was found by the checker and confirmed here. The present test uses the raw counts and is not affected. The authors have not been contacted; that is the maintainer's decision.
+
+### Corrections after scoring
+
+- **Fetched trials.** The plan leaves out whole trials the dog fetched; the code left out only the phase. Fixed with a test: −0.0164 became −0.016.
+- **Weight of one dog.** The plan says one dog gives about a quarter of all vocal showings. It gives 35% (26% of the vocal bouts).
+- **"Silent" is the wrong word.** The other showings are scored with a look at or a step to the owner. 47% of all showings share their second and box with another one, so the dog may have vocalised at the same moment. The same moment can then count on both sides, which pulls the difference towards zero. This is the strongest rival to a true zero.
+
+### What this can be used for
+
+- The published averages do not show that a vocal showing is the better pointer; most of their gap comes from which phases and which dogs are averaged.
+- It is **not** shown that vocalising makes no difference, and nothing follows about why the dogs vocalise.
+
+**One next test.** With the time table of all behaviours (not published): in frequent callers, is the box right more often in the two seconds after a vocal bout than in the two seconds before it?
+
+### Not checked
+
+The video coding, which box a dog visited first, what the owner looked at, and kinds of call (barks, howls and whimpers are joined).
+
+### Roles and sources
+
+- Owner @lazarevtill. One agent did the data, analysis and writing. A second agent did the independent check.
+- Data: Melanie Henschel, James Winters, Thomas F. Müller and Juliane Bräuer, [Animal Cognition 23:1019–1034](https://doi.org/10.1007/s10071-020-01409-9), 2020, Online Resource 2, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: counts recombined into totals.
+- [Log](../../LOG.md), [sources](../../SOURCES.md) and [discovery review](../../DISCOVERY_REVIEWS.md): one row each
