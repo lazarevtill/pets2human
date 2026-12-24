@@ -96,9 +96,18 @@ def compare(dog, noise, draws=N_BOOT):
     """Both links and their difference, with 95% intervals over groups drawn together for both."""
     w = weights(dog[0].shape[1], draws)
     a, b = link(dog, w), link(noise, w)
-    row = lambda x, v: {"link": round(float(x), 5), "ci95": [round(float(q), 5) for q in np.percentile(v, [2.5, 97.5])]}
+    # The frozen verdict compares interval endpoints strictly against zero and MARGIN.
+    def row(x, v):
+        return {"link": float(x), "ci95": np.percentile(v, [2.5, 97.5]).tolist()}
+
     return {"dog": row(link(dog), a), "noise": row(link(noise), b),
             "dog minus noise": row(link(dog) - link(noise), a - b)}
+
+
+def reported(rows):
+    """Keep the five-decimal output format for the published comparisons."""
+    return {k: {"link": round(v["link"], 5), "ci95": [round(q, 5) for q in v["ci95"]]}
+            for k, v in rows.items()}
 
 
 def verdict(r):
@@ -145,6 +154,8 @@ def score(folder, n_perm=N_PERM):
     chosen = {k: picks(d, pairs, v, SEED) for k, v in u.items()}
     c = {k: cells(d, pairs, v, SEED) for k, v in chosen.items()}
     main = compare(c["dog"], c["noise"])
+    decision = verdict(main)
+    main = reported(main)
     observed = {k: main[k]["link"] for k in ("dog", "noise")}
     exact = {k: float(link(c[k])) for k in ("dog", "noise")}
     common = np.flatnonzero(count[u["noise"]] <= count[u["dog"]].max())
@@ -154,15 +165,15 @@ def score(folder, n_perm=N_PERM):
     salts = {}
     for s in OTHER_SALTS:
         x = {k: cells(d, pairs, picks(d, pairs, u[k], s), s) for k in ("dog", "noise")}
-        salts[str(s)] = compare(x["dog"], x["noise"], 2000)
-    return {"verdict": verdict(main), "units": TOP, "groups": int(len(size)), "seed": SEED, "primary": main,
+        salts[str(s)] = reported(compare(x["dog"], x["noise"], 2000))
+    return {"verdict": decision, "units": TOP, "groups": int(len(size)), "seed": SEED, "primary": main,
             "observed": observed, "shuffle": shuffled(d, {k: chosen[k] for k in ("dog", "noise")}, exact, n_perm),
             "secondary": {
-                "as #100 worded it": compare(c["dog_100"], c["noisy_100"]),
+                "as #100 worded it": reported(compare(c["dog_100"], c["noisy_100"])),
                 "without units more frequent than any dog unit":
-                    {"units": len(common), **compare([x[common] for x in c["dog"]], [x[common] for x in c["noise"]])},
-                "video base rates": compare(video["dog"], video["noise"]),
-                "without the largest group": compare([x[:, rest] for x in c["dog"]], [x[:, rest] for x in c["noise"]]),
+                    {"units": len(common), **reported(compare([x[common] for x in c["dog"]], [x[common] for x in c["noise"]]))},
+                "video base rates": reported(compare(video["dog"], video["noise"])),
+                "without the largest group": reported(compare([x[:, rest] for x in c["dog"]], [x[:, rest] for x in c["noise"]])),
                 "other fold draws": salts}}
 
 

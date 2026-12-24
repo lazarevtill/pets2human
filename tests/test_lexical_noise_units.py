@@ -72,6 +72,25 @@ class NoiseUnitTest(unittest.TestCase):
         self.assertGreater(r["noise"]["ci95"][0], 0)
         self.assertEqual(t.verdict(r), "contradicted")
 
+    def test_verdict_uses_unrounded_intervals(self):
+        def cells(*excess):
+            n = np.full((1, len(excess)), 250_000)
+            expected = n // 2
+            return n, expected + np.array([excess]), expected
+
+        noise = cells(2500, 2500)
+        # A gap of 0.000004 is positive even though it displays as 0.00000.
+        positive = t.compare(cells(2501, 2501), noise, draws=200)
+        self.assertEqual(t.verdict(positive), "supported")
+        self.assertEqual(t.reported(positive)["dog minus noise"]["ci95"], [0.0, 0.0])
+        # The interval crosses zero but ends at 0.004996, strictly below 0.005.
+        below = t.compare(cells(2250, 3749), noise, draws=200)
+        self.assertLess(below["dog minus noise"]["ci95"][0], 0)
+        self.assertEqual(t.verdict(below), "contradicted")
+        # The noise interval also uses a strict comparison against zero.
+        small_noise = t.compare(cells(0, 0), cells(1, 1), draws=200)
+        self.assertEqual(t.verdict(small_noise), "contradicted")
+
     def test_verdict_rules(self):
         r = lambda lo, hi, noise: {"dog minus noise": {"ci95": [lo, hi]}, "noise": {"ci95": [noise, 1]}}
         self.assertEqual(t.verdict(r(0.001, 0.004, 0.01)), "supported")

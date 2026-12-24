@@ -84,6 +84,11 @@ Seed 20261224. One scoring pass. Comments on the PR are read before scoring; a h
 
 ## Results
 
+**Precision check after scoring (2026-12-24).** The original harness rounded the interval endpoints to five decimal places before applying the frozen rule.
+In a synthetic case a positive lower bound of 0.000004 displayed as zero and reversed the verdict. The revised harness decides at full precision and rounds only for reporting.
+The published difference interval (−0.00522 to +0.00170) and noise lower bound (+0.00491) stay on the same sides of their thresholds even allowing ±0.000005 for rounding.
+The recorded results and verdict stand. No new input was used.
+
 Scored once at `32e309e`, exit 0. [Output](2026-12-24-t86-noise-units.json). 35 noise units, 35 dog units matched on count, 585 channels and accounts.
 
 | Link within channels (0.07 is what the authors call a link) | Dog units | Noise units | Dog minus noise |
@@ -121,14 +126,14 @@ It does not show that dog sounds never go with activities. The activities are gu
 A separate Claude agent (Opus 5.6) rebuilt the test from the plan before it opened the harness, the score or the PR. It works for the same owner, so this is a second build, not outside review. All point values, unit lists and the verdict agree to five decimals; intervals differ by at most 0.0002 from
 random draws. It found no error in the code.
 
-**The place in the sentence does not matter.** Rerun here with [committed code](../../experiments/lexical_noise_units_explore.py)** ([output](2026-12-24-t86-noise-units-exploratory.json), exploratory). Names are shuffled among the units of each sentence, so every unit keeps its sentences and loses its place in them:
+**The shuffle showed little change in the estimated link.** Rerun here with [committed code](../../experiments/lexical_noise_units_explore.py) ([output](2026-12-24-t86-noise-units-exploratory.json), exploratory). Names are shuffled among the units of each sentence, so every unit keeps its sentences and loses its place in them:
 
 | | Link | Names shuffled inside sentences | Left to the place in the sentence |
 | --- | ---: | ---: | ---: |
 | Dog units | 0.0067 | 0.0067 | 0.0000 (−0.0004 to 0.0004) |
 | Noise units | 0.0085 | 0.0083 | 0.0001 (−0.0003 to 0.0006) |
 
-So the link rests on *which sentences* hold a unit, not on what happens just before or after it, although the measure is built on "before" and "after". This control cannot say whether it matters *which* unit it is, because each unit stays in its own sentences.
+The intervals allow small timing effects in either direction. This control cannot say whether it matters *which* unit it is, because each unit stays in its own sentences.
 On that point the checker has a second hint: grouping occurrences only by how densely a sentence is packed with units, ignoring their names, gives a link of 0.0100 (0.0053 to 0.0146). A coarse trait of the sentence is enough for a link of this size.
 
 **Corrected the same day.** The first version of this section, and of the PR text, read the shuffle as "the link does not belong to the unit". It does not show that.
