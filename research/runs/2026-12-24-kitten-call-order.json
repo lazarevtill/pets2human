@@ -1,0 +1,105 @@
+{
+ "source": "Szenczi (2025), doi 10.6084/m9.figshare.29386538, CC BY 4.0; measures recombined into totals",
+ "plan": "f4afddc, amended 760c446",
+ "scored_at": "760c446",
+ "primary_length": {
+  "units": 13,
+  "estimate": 0.1241,
+  "p": 0.0098,
+  "ci95": [
+   0.0358,
+   0.2342
+  ]
+ },
+ "verdict": "supported: calls get longer, interval inside T-8's margin",
+ "length_percent_first_to_last": 19.5204,
+ "length_week_3": {
+  "units": 10,
+  "estimate": 0.0218,
+  "p": 0.7363,
+  "ci95": [
+   -0.127,
+   0.1802
+  ]
+ },
+ "length_week_6": {
+  "units": 12,
+  "estimate": 0.3114,
+  "p": 0.0005,
+  "ci95": [
+   0.2325,
+   0.4077
+  ]
+ },
+ "length_at_equal_loudness": {
+  "units": 13,
+  "estimate": 0.0769,
+  "p": 0.0403,
+  "ci95": [
+   0.0037,
+   0.1801
+  ]
+ },
+ "length_first_20_calls": {
+  "units": 13,
+  "estimate": 0.2498,
+  "p": 0.0002,
+  "ci95": [
+   0.1756,
+   0.341
+  ]
+ },
+ "other_measures": {
+  "pitch": {
+   "units": 13,
+   "estimate": -0.1628,
+   "p": 0.0029,
+   "ci95": [
+    -0.2544,
+    -0.0714
+   ]
+  },
+  "pitch_range": {
+   "units": 13,
+   "estimate": 0.1467,
+   "p": 0.002,
+   "ci95": [
+    0.0766,
+    0.2123
+   ]
+  },
+  "loudness": {
+   "units": 13,
+   "estimate": 0.2695,
+   "p": 0.0002,
+   "ci95": [
+    0.1986,
+    0.3434
+   ]
+  },
+  "tonality": {
+   "units": 13,
+   "estimate": -0.0637,
+   "p": 0.2861,
+   "ci95": [
+    -0.1524,
+    0.0389
+   ]
+  },
+  "jitter": {
+   "units": 13,
+   "estimate": 0.0849,
+   "p": 0.0703,
+   "ci95": [
+    -0.0065,
+    0.1586
+   ]
+  }
+ },
+ "same_kitten_at_both_ages": {
+  "kittens": 24,
+  "with_a_littermate": 21,
+  "correlation": 0.0017,
+  "p": 0.9954
+ }
+}
