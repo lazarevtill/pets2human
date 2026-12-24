@@ -118,9 +118,9 @@ A second agent rebuilt the test from the amended plan before opening the code or
 
 - The number stays near zero for close and far boxes apart, for owners instead of dogs as units, and when target boxes are shuffled inside dogs (p = 0.80).
 
-### An error in the published table
+### A likely arithmetic error in the published table
 
-The article gives 0.43 as the hit rate of looking plus vocalising. The authors' column `gv_correct` skips box 1 and counts box 2 twice; that formula reproduces all 480 rows. From the raw counts the value is **0.52**. This was found by the checker and confirmed here. The present test uses the raw counts and is not affected. The authors have not been contacted; that is the maintainer's decision.
+The article gives 0.43 as the hit rate of looking plus vocalising. The authors' column `gv_correct` skips box 1 and counts box 2 twice; that formula reproduces all 480 rows. From the raw counts in the same file the value is **0.52**. Two separate scripts, the checker's and one written here, found this in the released table (MD5 `f0d8fa31…`). The script that made the authors' column is not among the released files, so how it came about is inferred. Until someone outside this run repeats it, it is a **claimed** correction. The present test uses the raw counts and is not affected. The authors have not been contacted; that is the maintainer's decision.
 
 ### Corrections after scoring
 
