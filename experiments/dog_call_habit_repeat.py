@@ -1,4 +1,4 @@
-"""Does the same dog repeat its own kind of call, bark or whine, from day to day? T-131 on 61 other dogs (S432)
+"""Do dogs differ consistently in their kind of call, bark or whine, from day to day? T-131's number on 61 other dogs (S432)
 
     python -m experiments.dog_call_habit_repeat inspect TABLE.xlsx   # counts only, days of one dog never compared
     python -m experiments.dog_call_habit_repeat score TABLE.xlsx     # once, after the plan is pushed
@@ -56,10 +56,10 @@ def label(bark, whine):
     return np.where(gap > 0, 1.0, np.where(gap < 0, 0.0, np.nan))
 
 
-def pairs(kind, keep=None, near=1, far=6):
+def pairs(kind, keep=None, near=1, far=6, group=None):
     """T-131's table, one row per dog: how often two of its videos agree, how often they would if one came from another
-    dog (every other dog counted once), and the number of pairs. Only videos filmed the same way, on days `near` to
-    `far` apart."""
+    dog (every other dog counted once; with `group`, only dogs of the same group), and the number of pairs. Only videos
+    filmed the same way, on days `near` to `far` apart."""
     v = kind if keep is None else np.where(keep, kind, np.nan)
     agree, chance = [[] for _ in v], [[] for _ in v]
     for way in (PERSON, ~PERSON):
@@ -68,7 +68,7 @@ def pairs(kind, keep=None, near=1, far=6):
         n = ok.sum(1)
         share = np.divide(np.where(ok, x, 0).sum(1), n, out=np.full(len(x), np.nan), where=n > 0)
         for i in np.flatnonzero(n >= 2):
-            others = np.delete(share, i)
+            others = np.delete(share if group is None else np.where(group == group[i], share, np.nan), i)
             if np.isnan(others).all():
                 continue
             p, k = np.nanmean(others), np.flatnonzero(ok[i])
@@ -97,19 +97,26 @@ def summary(a):
 
 
 def verdict(s):
+    """For the primary only, whose chance comes from dogs of the same housing group."""
     lo, hi = s["ci"]
     if lo > 0:
-        return "repeated in other dogs: a dog tends to its own kind of call"
-    return "not repeated: half of T-131's habit is excluded" if hi < FOUND / 2 else "inconclusive"
+        return "dogs differ consistently within the week, beyond their housing group (dog, kennel, neighbours or coder)"
+    return "not repeated: half of T-131's number is excluded" if hi < FOUND / 2 else "inconclusive"
+
+
+def housed_with_a_dog(d):
+    """Stand-in for pair-housing: the dog was near or touched another dog in at least one video."""
+    return (np.nansum(d["near"], 1) + np.nansum(d["touch"], 1) > 0).astype(int)
 
 
 def views(d):
     """The primary set and the planned subsets, as arguments for `pairs`."""
-    alone = np.nansum(d["near"], 1) + np.nansum(d["touch"], 1) == 0
-    whole = lambda m: np.repeat(m[:, None], VIDEOS, 1)
-    return {"primary": {}, "filmed_by_a_person": {"keep": np.tile(PERSON, (len(alone), 1))},
-            "filmed_by_webcam": {"keep": np.tile(~PERSON, (len(alone), 1))}, "dogs_never_near_another_dog": {"keep": whole(alone)},
-            "days_1_or_2_apart": {"far": 2}, "days_4_to_6_apart": {"near": 4}}
+    group = housed_with_a_dog(d)
+    n, whole = len(group), lambda m: np.repeat(m[:, None], VIDEOS, 1)
+    sets = {"primary": {}, "filmed_by_a_person": {"keep": np.tile(PERSON, (n, 1))},
+            "filmed_by_webcam": {"keep": np.tile(~PERSON, (n, 1))}, "dogs_never_near_another_dog": {"keep": whole(group == 0)},
+            "dogs_near_another_dog": {"keep": whole(group == 1)}, "days_1_or_2_apart": {"far": 2}, "days_4_to_6_apart": {"near": 4}}
+    return {**{k: {**v, "group": group} for k, v in sets.items()}, "chance_from_all_dogs_as_in_t131": {}}
 
 
 def inspect(path):

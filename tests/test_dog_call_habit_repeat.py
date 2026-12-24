@@ -21,7 +21,7 @@ def world(habit=0.0, same_day=0.0, dogs=46, seed=0):
 
 class HabitRepeatTest(unittest.TestCase):
     def test_verdicts_and_scale(self):
-        self.assertTrue(t.verdict(t.summary(t.pairs(world(habit=0.8)))).startswith("repeated"))
+        self.assertTrue(t.verdict(t.summary(t.pairs(world(habit=0.8)))).startswith("dogs differ consistently"))
         self.assertAlmostEqual(t.habit(t.pairs(world(habit=1, dogs=80))), 1)
         self.assertLess(abs(np.mean([t.habit(t.pairs(world(seed=s))) for s in range(12)])), 0.05)
         self.assertTrue(t.verdict(t.summary(t.pairs(world(dogs=600)))).startswith("not repeated"))
@@ -39,6 +39,25 @@ class HabitRepeatTest(unittest.TestCase):
         rows = t.pairs(kind)            # the others' whining share by webcam: 1/2 for dog 0; (2/3 + 0) / 2 for dog 1
         np.testing.assert_allclose(rows, [[1 / 2, 1 / 2, 2], [1, 1 / 3, 1]])
         self.assertEqual(len(t.pairs(kind, near=2)), 1)
+
+    def test_housing_alone_is_not_taken_for_a_dogs_own_tendency(self):
+        rng, plain, matched = np.random.default_rng(5), [], []
+        for _ in range(12):
+            group = np.arange(60) % 2
+            kind = (rng.uniform(size=(60, t.VIDEOS)) < np.where(group == 1, 0.8, 0.2)[:, None]).astype(float)
+            kind[rng.uniform(size=kind.shape) > 0.25] = np.nan
+            plain.append(t.habit(t.pairs(kind)))
+            matched.append(t.habit(t.pairs(kind, group=group)))
+        self.assertGreater(np.mean(plain), 0.2)
+        self.assertLess(abs(np.mean(matched)), 0.05)
+
+    def test_chance_from_the_same_group_by_hand(self):
+        kind = np.full((4, t.VIDEOS), np.nan)
+        kind[0, [1, 5]] = [1, 1]
+        kind[1, 1], kind[2, 1], kind[3, 1] = 1, 0, 0
+        rows = t.pairs(kind, group=np.array([0, 0, 0, 1]))
+        np.testing.assert_allclose(rows, [[1, 1 / 2, 1]])  # dogs 1 and 2 only; with dog 3 it would be 1/3
+        self.assertEqual(len(t.pairs(kind, group=np.array([0, 1, 1, 1]))), 0)  # nobody to compare with
 
     def test_few_dogs_give_no_result(self):
         self.assertIsNone(t.summary(t.pairs(world(dogs=3)))["habit"])

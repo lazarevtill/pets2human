@@ -1,8 +1,8 @@
-# Run: does the same dog repeat its own kind of call, bark or whine, from day to day? T-131 on other dogs
+# Run: do dogs differ consistently in their kind of call, bark or whine, from day to day? T-131's number on other dogs
 
-- Status: **plan frozen, not scored**
+- Status: **plan frozen, primary amended before scoring (housing), not scored**
 - Species and scope: 61 dogs of one shelter in Montana, 2017 and 2018, up to 28 one-minute videos each over seven days. Table of counts, no audio
-- Track: repeat of [T-131](https://github.com/lazarevtill/pets2human/pull/131) on other dogs. Owner @lazarevtill; one agent did the data, analysis and writing; a second agent rebuilds the result blind after scoring
+- Track: [#139](https://github.com/lazarevtill/pets2human/pull/139), repeat of [T-131](https://github.com/lazarevtill/pets2human/pull/131) on other dogs. Owner @lazarevtill; one agent did the data, analysis and writing; a second agent rebuilds the result blind after scoring
 - Source: **S432**, Erica Feuerbacher (2023), [Cohousing_Behavior_Cortisol_LOS](https://doi.org/10.7294/21971306.v2), University Libraries, Virginia Tech, raw data file (MD5 `a62f38e4…`), for Hecker, Martineau, Scheskie, Hammerslough and Feuerbacher (2024), [PLOS ONE 19(6):e0301137](https://doi.org/10.1371/journal.pone.0301137). [#138](https://github.com/lazarevtill/pets2human/pull/138) uses the same file for another question and adds the ledger row
 - Permission: the **data record itself** is [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) (DataCite, `cc0-1.0`). Sheet titles are dogs' names; no name, row or date is published. Only four rows per dog are read; sheets on hormones, age and length of stay are left after their first cell
 - Labels, coded from video by the authors: number of twelve 5-second intervals with **barking** (very short, low call) and **whining** (cyclic call). Neither is a meaning or an emotion
@@ -51,6 +51,27 @@ These cannot change the verdict.
 - The same behaviour list as T-131's source. A repeat shares its blind spots.
 - Dogs that never call, or call in one video only, are not covered.
 - A habit is no proof of identity. What changes is no proof that the day has a meaning.
+
+## Amendment before scoring (2026-12-24, after an independent review of the plan)
+
+Nothing had been scored. **The first version of this plan could not tell a dog's own tendency from its housing.** It even names the reason: single-housed dogs whine more, and a dog keeps its housing for the whole week. Chance came from all other dogs, of both kinds of housing. Then housing alone makes a dog's days agree more than days of different dogs. In made-up data without any tendency of single dogs, housing alone gave a "habit" above 0.2. The plan did not name this rival.
+
+**What changes**
+
+- **New rival, named first: housing.**
+- **New primary number:** the same formula, but chance comes **only from dogs of the same housing group.** The groups are a stand-in, made from the videos: dogs that were near or touched another dog in at least one video (19 of the 45 dogs), and dogs that never were (26). A pair-housed dog that kept away from its partner in all videos would land in the wrong group.
+- **New name for a positive result:** "dogs differ consistently within the week, beyond their housing group (dog, kennel, neighbours or coder)". The word "habit" is not used for it. The table above is replaced:
+
+| 95% interval of the new primary number | Verdict |
+| --- | --- |
+| Above 0 | **Dogs differ consistently within the week, beyond their housing group** (dog, kennel, neighbours or coder) |
+| Otherwise, all below 0.22 | **Not repeated:** half of T-131's number is excluded |
+| Otherwise | **Inconclusive** |
+
+- **T-131's own version,** with chance from all dogs, is reported next to it and cannot change the verdict. The gap between the two shows how much housing does.
+- Added: dogs that were near another dog, apart.
+
+**How much a positive result would say.** The direction is largely known already: only 17 of 46 dogs had both kinds of video. So the informative part is the **size** of the matched number, not that it is above 0. It would still not show that the tendency belongs to the dog and not to its kennel, its neighbours or the coder, nor that it lasts longer than a week.
 
 ## Command
 
