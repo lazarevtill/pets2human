@@ -1,0 +1,2401 @@
+{
+ "source": "printed agreement figures of 18 articles, all CC BY 4.0, each with its DOI below",
+ "plan": "d28dd29, amended 5f4b8a4",
+ "scored_at": "5f4b8a4",
+ "result": {
+  "primary": {
+   "studies": 18,
+   "mean": -0.057,
+   "ci": [
+    -0.1784,
+    0.0646
+   ],
+   "above_zero": 9,
+   "below_zero": 9,
+   "p": 0.3863
+  },
+  "verdict": "inconclusive",
+  "only_dog": {
+   "studies": 15,
+   "mean": -0.0746,
+   "ci": [
+    -0.2179,
+    0.0672
+   ],
+   "above_zero": 7,
+   "below_zero": 8,
+   "p": 0.3297
+  },
+  "only_cat": {
+   "studies": 3
+  },
+  "only_kappa": {
+   "studies": 5,
+   "mean": 0.0582,
+   "ci": [
+    -0.2333,
+    0.2547
+   ],
+   "above_zero": 4,
+   "below_zero": 1,
+   "p": 0.7479
+  },
+  "only_icc": {
+   "studies": 7,
+   "mean": -0.133,
+   "ci": [
+    -0.2912,
+    0.0157
+   ],
+   "above_zero": 3,
+   "below_zero": 4,
+   "p": 0.2073
+  },
+  "only_correlation": {
+   "studies": 6,
+   "mean": -0.0049,
+   "ci": [
+    -0.2286,
+    0.2287
+   ],
+   "above_zero": 2,
+   "below_zero": 4,
+   "p": 0.9687
+  },
+  "only_percent": {
+   "studies": 2
+  },
+  "levels": {
+   "kappa": {
+    "vocal": {
+     "studies": 6,
+     "median": 0.8725,
+     "quartiles": [
+      0.3653,
+      0.9625
+     ]
+    },
+    "other": {
+     "studies": 8,
+     "median": 0.7142,
+     "quartiles": [
+      0.6738,
+      0.9062
+     ]
+    }
+   },
+   "icc": {
+    "vocal": {
+     "studies": 7,
+     "median": 0.84,
+     "quartiles": [
+      0.73,
+      0.99
+     ]
+    },
+    "other": {
+     "studies": 8,
+     "median": 0.9475,
+     "quartiles": [
+      0.8625,
+      0.985
+     ]
+    }
+   },
+   "correlation": {
+    "vocal": {
+     "studies": 6,
+     "median": 0.9025,
+     "quartiles": [
+      0.7305,
+      0.944
+     ]
+    },
+    "other": {
+     "studies": 7,
+     "median": 0.91,
+     "quartiles": [
+      0.858,
+      0.923
+     ]
+    }
+   },
+   "percent": {
+    "vocal": {
+     "studies": 2,
+     "median": 0.69,
+     "quartiles": null
+    },
+    "other": {
+     "studies": 2,
+     "median": 0.815,
+     "quartiles": null
+    }
+   }
+  }
+ },
+ "studies": [
+  {
+   "doi": "10.1371/journal.pone.0046880",
+   "authors": "Nitzschner M, Melis AP, Kaminski J, Tomasello M",
+   "year": 2012,
+   "title": "Dogs (Canis familiaris) evaluate humans on the basis of direct experiences only",
+   "journal": "PloS one",
+   "license": "cc by",
+   "species": "dog",
+   "codes": [
+    [
+     "first choice (experiment 1)",
+     "other",
+     "kappa",
+     1.0
+    ],
+    [
+     "duration near nice experimenter (experiment 1)",
+     "other",
+     "correlation",
+     0.996
+    ],
+    [
+     "duration near ignoring experimenter (experiment 1)",
+     "other",
+     "correlation",
+     0.996
+    ],
+    [
+     "exploring (experience trials, experiment 1)",
+     "other",
+     "correlation",
+     0.877
+    ],
+    [
+     "interaction with the helper (experiment 1)",
+     "other",
+     "correlation",
+     0.39
+    ],
+    [
+     "first choice (experiment 2)",
+     "other",
+     "kappa",
+     1.0
+    ],
+    [
+     "duration near nice experimenter (experiment 2)",
+     "other",
+     "correlation",
+     0.995
+    ],
+    [
+     "duration near ignoring experimenter (experiment 2)",
+     "other",
+     "correlation",
+     0.989
+    ],
+    [
+     "looking, demonstrator dog (experiment 2)",
+     "other",
+     "correlation",
+     0.879
+    ],
+    [
+     "vocalization, observer dog (experiment 2)",
+     "vocal",
+     "correlation",
+     0.9
+    ],
+    [
+     "jumping and scratching on barrier (experiment 2)",
+     "other",
+     "correlation",
+     0.904
+    ],
+    [
+     "being stationary, observer dog (experiment 2)",
+     "other",
+     "correlation",
+     0.865
+    ],
+    [
+     "looking at the experimenter, observer dog (experiment 2)",
+     "other",
+     "correlation",
+     0.721
+    ],
+    [
+     "being stationary outside the areas (experiment 2)",
+     "other",
+     "correlation",
+     0.957
+    ],
+    [
+     "other behavior outside the areas (experiment 2)",
+     "other",
+     "correlation",
+     0.971
+    ],
+    [
+     "interaction with the helper (experiment 2)",
+     "other",
+     "correlation",
+     0.753
+    ]
+   ]
+  },
+  {
+   "doi": "10.1371/journal.pone.0049480",
+   "authors": "Rialland P, Authier S, Guillot M, Del Castillo JR, Veilleux-Lemieux D, Frank D, Gauvin D, Troncy E",
+   "year": 2012,
+   "title": "Validation of orthopedic postoperative pain assessment methods for dogs: a prospective, blinded, randomized, placebo-controlled study",
+   "journal": "PloS one",
+   "license": "cc by",
+   "species": "dog",
+   "codes": [
+    [
+     "Standing with no weight bearing",
+     "other",
+     "icc",
+     0.74
+    ],
+    [
+     "Walking with full weight bearing",
+     "other",
+     "icc",
+     0.99
+    ],
+    [
+     "Standing with full weight bearing",
+     "other",
+     "icc",
+     0.97
+    ],
+    [
+     "Sitting normal with equal weight on limbs",
+     "other",
+     "icc",
+     0.84
+    ],
+    [
+     "Immobile with head down",
+     "other",
+     "icc",
+     0.52
+    ],
+    [
+     "Silent",
+     "other",
+     "icc",
+     0.01
+    ],
+    [
+     "Howling",
+     "vocal",
+     "icc",
+     0.5
+    ],
+    [
+     "Sniffing",
+     "other",
+     "icc",
+     0.98
+    ],
+    [
+     "Immobile with head up",
+     "other",
+     "icc",
+     0.91
+    ],
+    [
+     "Immobile while looking around",
+     "other",
+     "icc",
+     0.39
+    ],
+    [
+     "Licking lips",
+     "other",
+     "icc",
+     0.92
+    ],
+    [
+     "Ears twitching",
+     "other",
+     "icc",
+     0.01
+    ],
+    [
+     "Ears normal",
+     "other",
+     "icc",
+     0.87
+    ],
+    [
+     "Dog in front of the kennel",
+     "other",
+     "icc",
+     0.99
+    ]
+   ]
+  },
+  {
+   "doi": "10.1186/1746-6148-9-143",
+   "authors": "Brondani JT, Mama KR, Luna SP, Wright BD, Niyom S, Ambrosio J, Vogel PR, Padovani CR",
+   "year": 2013,
+   "title": "Validation of the English version of the UNESP-Botucatu multidimensional composite pain scale for assessing postoperative pain in cats",
+   "journal": "BMC veterinary research",
+   "license": "cc by",
+   "species": "cat",
+   "codes": [
+    [
+     "posture (video, all times)",
+     "other",
+     "icc",
+     0.94
+    ],
+    [
+     "posture (video, before analgesia only)",
+     "other",
+     "icc",
+     0.86
+    ],
+    [
+     "comfort (video, all times)",
+     "other",
+     "icc",
+     0.92
+    ],
+    [
+     "comfort (video, before analgesia only)",
+     "other",
+     "icc",
+     0.61
+    ],
+    [
+     "activity (video, all times)",
+     "other",
+     "icc",
+     0.86
+    ],
+    [
+     "activity (video, before analgesia only)",
+     "other",
+     "icc",
+     0.57
+    ],
+    [
+     "attitude (video, all times)",
+     "mixed",
+     "icc",
+     0.91
+    ],
+    [
+     "attitude (video, before analgesia only)",
+     "mixed",
+     "icc",
+     0.66
+    ],
+    [
+     "miscellaneous behaviors (video, all times)",
+     "other",
+     "icc",
+     0.94
+    ],
+    [
+     "miscellaneous behaviors (video, before analgesia only)",
+     "other",
+     "icc",
+     0.73
+    ],
+    [
+     "reaction to palpation of surgical wound (video, all times)",
+     "mixed",
+     "icc",
+     0.92
+    ],
+    [
+     "reaction to palpation of surgical wound (video, before analgesia only)",
+     "mixed",
+     "icc",
+     0.81
+    ],
+    [
+     "reaction to palpation of abdomen/flank (video, all times)",
+     "mixed",
+     "icc",
+     0.89
+    ],
+    [
+     "reaction to palpation of abdomen/flank (video, before analgesia only)",
+     "mixed",
+     "icc",
+     0.78
+    ],
+    [
+     "appetite (video, all times)",
+     "other",
+     "icc",
+     0.93
+    ],
+    [
+     "appetite (video, before analgesia only)",
+     "other",
+     "icc",
+     0.92
+    ],
+    [
+     "vocalization (video, all times)",
+     "vocal",
+     "icc",
+     0.89
+    ],
+    [
+     "vocalization (video, before analgesia only)",
+     "vocal",
+     "icc",
+     0.88
+    ],
+    [
+     "posture (live, phase 2)",
+     "other",
+     "icc",
+     0.82
+    ],
+    [
+     "comfort (live, phase 2)",
+     "other",
+     "icc",
+     0.83
+    ],
+    [
+     "activity (live, phase 2)",
+     "other",
+     "icc",
+     0.81
+    ],
+    [
+     "attitude (live, phase 2)",
+     "mixed",
+     "icc",
+     0.77
+    ],
+    [
+     "miscellaneous behaviors (live, phase 2)",
+     "other",
+     "icc",
+     0.77
+    ],
+    [
+     "reaction to palpation of surgical wound (live, phase 2)",
+     "mixed",
+     "icc",
+     0.86
+    ],
+    [
+     "reaction to palpation of abdomen/flank (live, phase 2)",
+     "mixed",
+     "icc",
+     0.85
+    ],
+    [
+     "appetite (live, phase 2)",
+     "other",
+     "icc",
+     0.97
+    ],
+    [
+     "vocalization (live, phase 2)",
+     "vocal",
+     "icc",
+     0.83
+    ],
+    [
+     "posture (video, all times, anesthesiologist 1 with reference observer)",
+     "other",
+     "kappa",
+     0.96
+    ],
+    [
+     "posture (video, all times, anesthesiologist 2 with reference observer)",
+     "other",
+     "kappa",
+     0.96
+    ],
+    [
+     "posture (video, all times, anesthesia technician 1 with reference observer)",
+     "other",
+     "kappa",
+     0.98
+    ],
+    [
+     "posture (video, all times, anesthesia technician 2 with reference observer)",
+     "other",
+     "kappa",
+     0.97
+    ],
+    [
+     "posture (video, all times, PhD student with reference observer)",
+     "other",
+     "kappa",
+     0.94
+    ],
+    [
+     "posture (video, before analgesia only, anesthesiologist 1 with reference observer)",
+     "other",
+     "kappa",
+     0.9
+    ],
+    [
+     "posture (video, before analgesia only, anesthesiologist 2 with reference observer)",
+     "other",
+     "kappa",
+     0.9
+    ],
+    [
+     "posture (video, before analgesia only, anesthesia technician 1 with reference observer)",
+     "other",
+     "kappa",
+     0.89
+    ],
+    [
+     "posture (video, before analgesia only, anesthesia technician 2 with reference observer)",
+     "other",
+     "kappa",
+     1.0
+    ],
+    [
+     "posture (video, before analgesia only, PhD student with reference observer)",
+     "other",
+     "kappa",
+     0.95
+    ],
+    [
+     "comfort (video, all times, anesthesiologist 1 with reference observer)",
+     "other",
+     "kappa",
+     0.95
+    ],
+    [
+     "comfort (video, all times, anesthesiologist 2 with reference observer)",
+     "other",
+     "kappa",
+     0.98
+    ],
+    [
+     "comfort (video, all times, anesthesia technician 1 with reference observer)",
+     "other",
+     "kappa",
+     0.94
+    ],
+    [
+     "comfort (video, all times, anesthesia technician 2 with reference observer)",
+     "other",
+     "kappa",
+     0.93
+    ],
+    [
+     "comfort (video, all times, PhD student with reference observer)",
+     "other",
+     "kappa",
+     0.95
+    ],
+    [
+     "comfort (video, before analgesia only, anesthesiologist 1 with reference observer)",
+     "other",
+     "kappa",
+     0.85
+    ],
+    [
+     "comfort (video, before analgesia only, anesthesiologist 2 with reference observer)",
+     "other",
+     "kappa",
+     0.96
+    ],
+    [
+     "comfort (video, before analgesia only, anesthesia technician 1 with reference observer)",
+     "other",
+     "kappa",
+     0.85
+    ],
+    [
+     "comfort (video, before analgesia only, anesthesia technician 2 with reference observer)",
+     "other",
+     "kappa",
+     0.7
+    ],
+    [
+     "comfort (video, before analgesia only, PhD student with reference observer)",
+     "other",
+     "kappa",
+     0.55
+    ],
+    [
+     "activity (video, all times, anesthesiologist 1 with reference observer)",
+     "other",
+     "kappa",
+     0.93
+    ],
+    [
+     "activity (video, all times, anesthesiologist 2 with reference observer)",
+     "other",
+     "kappa",
+     0.91
+    ],
+    [
+     "activity (video, all times, anesthesia technician 1 with reference observer)",
+     "other",
+     "kappa",
+     0.91
+    ],
+    [
+     "activity (video, all times, anesthesia technician 2 with reference observer)",
+     "other",
+     "kappa",
+     0.88
+    ],
+    [
+     "activity (video, all times, PhD student with reference observer)",
+     "other",
+     "kappa",
+     0.92
+    ],
+    [
+     "activity (video, before analgesia only, anesthesiologist 1 with reference observer)",
+     "other",
+     "kappa",
+     0.86
+    ],
+    [
+     "activity (video, before analgesia only, anesthesiologist 2 with reference observer)",
+     "other",
+     "kappa",
+     0.66
+    ],
+    [
+     "activity (video, before analgesia only, anesthesia technician 1 with reference observer)",
+     "other",
+     "kappa",
+     0.6
+    ],
+    [
+     "activity (video, before analgesia only, anesthesia technician 2 with reference observer)",
+     "other",
+     "kappa",
+     0.69
+    ],
+    [
+     "activity (video, before analgesia only, PhD student with reference observer)",
+     "other",
+     "kappa",
+     0.73
+    ],
+    [
+     "attitude (video, all times, anesthesiologist 1 with reference observer)",
+     "mixed",
+     "kappa",
+     0.93
+    ],
+    [
+     "attitude (video, all times, anesthesiologist 2 with reference observer)",
+     "mixed",
+     "kappa",
+     0.95
+    ],
+    [
+     "attitude (video, all times, anesthesia technician 1 with reference observer)",
+     "mixed",
+     "kappa",
+     0.94
+    ],
+    [
+     "attitude (video, all times, anesthesia technician 2 with reference observer)",
+     "mixed",
+     "kappa",
+     0.9
+    ],
+    [
+     "attitude (video, all times, PhD student with reference observer)",
+     "mixed",
+     "kappa",
+     0.96
+    ],
+    [
+     "attitude (video, before analgesia only, anesthesiologist 1 with reference observer)",
+     "mixed",
+     "kappa",
+     0.7
+    ],
+    [
+     "attitude (video, before analgesia only, anesthesiologist 2 with reference observer)",
+     "mixed",
+     "kappa",
+     0.76
+    ],
+    [
+     "attitude (video, before analgesia only, anesthesia technician 1 with reference observer)",
+     "mixed",
+     "kappa",
+     0.75
+    ],
+    [
+     "attitude (video, before analgesia only, anesthesia technician 2 with reference observer)",
+     "mixed",
+     "kappa",
+     0.77
+    ],
+    [
+     "attitude (video, before analgesia only, PhD student with reference observer)",
+     "mixed",
+     "kappa",
+     0.96
+    ],
+    [
+     "miscellaneous behaviors (video, all times, anesthesiologist 1 with reference observer)",
+     "other",
+     "kappa",
+     0.99
+    ],
+    [
+     "miscellaneous behaviors (video, all times, anesthesiologist 2 with reference observer)",
+     "other",
+     "kappa",
+     0.97
+    ],
+    [
+     "miscellaneous behaviors (video, all times, anesthesia technician 1 with reference observer)",
+     "other",
+     "kappa",
+     0.96
+    ],
+    [
+     "miscellaneous behaviors (video, all times, anesthesia technician 2 with reference observer)",
+     "other",
+     "kappa",
+     0.96
+    ],
+    [
+     "miscellaneous behaviors (video, all times, PhD student with reference observer)",
+     "other",
+     "kappa",
+     0.95
+    ],
+    [
+     "miscellaneous behaviors (video, before analgesia only, anesthesiologist 1 with reference observer)",
+     "other",
+     "kappa",
+     0.82
+    ],
+    [
+     "miscellaneous behaviors (video, before analgesia only, anesthesiologist 2 with reference observer)",
+     "other",
+     "kappa",
+     0.86
+    ],
+    [
+     "miscellaneous behaviors (video, before analgesia only, anesthesia technician 1 with reference observer)",
+     "other",
+     "kappa",
+     0.84
+    ],
+    [
+     "miscellaneous behaviors (video, before analgesia only, anesthesia technician 2 with reference observer)",
+     "other",
+     "kappa",
+     0.88
+    ],
+    [
+     "miscellaneous behaviors (video, before analgesia only, PhD student with reference observer)",
+     "other",
+     "kappa",
+     0.65
+    ],
+    [
+     "reaction to palpation of surgical wound (video, all times, anesthesiologist 1 with reference observer)",
+     "mixed",
+     "kappa",
+     0.97
+    ],
+    [
+     "reaction to palpation of surgical wound (video, all times, anesthesiologist 2 with reference observer)",
+     "mixed",
+     "kappa",
+     0.96
+    ],
+    [
+     "reaction to palpation of surgical wound (video, all times, anesthesia technician 1 with reference observer)",
+     "mixed",
+     "kappa",
+     0.98
+    ],
+    [
+     "reaction to palpation of surgical wound (video, all times, anesthesia technician 2 with reference observer)",
+     "mixed",
+     "kappa",
+     0.95
+    ],
+    [
+     "reaction to palpation of surgical wound (video, all times, PhD student with reference observer)",
+     "mixed",
+     "kappa",
+     0.95
+    ],
+    [
+     "reaction to palpation of surgical wound (video, before analgesia only, anesthesiologist 1 with reference observer)",
+     "mixed",
+     "kappa",
+     0.89
+    ],
+    [
+     "reaction to palpation of surgical wound (video, before analgesia only, anesthesiologist 2 with reference observer)",
+     "mixed",
+     "kappa",
+     0.93
+    ],
+    [
+     "reaction to palpation of surgical wound (video, before analgesia only, anesthesia technician 1 with reference observer)",
+     "mixed",
+     "kappa",
+     0.95
+    ],
+    [
+     "reaction to palpation of surgical wound (video, before analgesia only, anesthesia technician 2 with reference observer)",
+     "mixed",
+     "kappa",
+     0.84
+    ],
+    [
+     "reaction to palpation of surgical wound (video, before analgesia only, PhD student with reference observer)",
+     "mixed",
+     "kappa",
+     0.9
+    ],
+    [
+     "reaction to palpation of abdomen/flank (video, all times, anesthesiologist 1 with reference observer)",
+     "mixed",
+     "kappa",
+     0.93
+    ],
+    [
+     "reaction to palpation of abdomen/flank (video, all times, anesthesiologist 2 with reference observer)",
+     "mixed",
+     "kappa",
+     0.93
+    ],
+    [
+     "reaction to palpation of abdomen/flank (video, all times, anesthesia technician 1 with reference observer)",
+     "mixed",
+     "kappa",
+     0.95
+    ],
+    [
+     "reaction to palpation of abdomen/flank (video, all times, anesthesia technician 2 with reference observer)",
+     "mixed",
+     "kappa",
+     0.95
+    ],
+    [
+     "reaction to palpation of abdomen/flank (video, all times, PhD student with reference observer)",
+     "mixed",
+     "kappa",
+     0.94
+    ],
+    [
+     "reaction to palpation of abdomen/flank (video, before analgesia only, anesthesiologist 1 with reference observer)",
+     "mixed",
+     "kappa",
+     0.88
+    ],
+    [
+     "reaction to palpation of abdomen/flank (video, before analgesia only, anesthesiologist 2 with reference observer)",
+     "mixed",
+     "kappa",
+     0.87
+    ],
+    [
+     "reaction to palpation of abdomen/flank (video, before analgesia only, anesthesia technician 1 with reference observer)",
+     "mixed",
+     "kappa",
+     0.87
+    ],
+    [
+     "reaction to palpation of abdomen/flank (video, before analgesia only, anesthesia technician 2 with reference observer)",
+     "mixed",
+     "kappa",
+     0.84
+    ],
+    [
+     "reaction to palpation of abdomen/flank (video, before analgesia only, PhD student with reference observer)",
+     "mixed",
+     "kappa",
+     0.87
+    ],
+    [
+     "appetite (video, all times, anesthesiologist 1 with reference observer)",
+     "other",
+     "kappa",
+     0.99
+    ],
+    [
+     "appetite (video, all times, anesthesiologist 2 with reference observer)",
+     "other",
+     "kappa",
+     0.92
+    ],
+    [
+     "appetite (video, all times, anesthesia technician 1 with reference observer)",
+     "other",
+     "kappa",
+     0.94
+    ],
+    [
+     "appetite (video, all times, anesthesia technician 2 with reference observer)",
+     "other",
+     "kappa",
+     0.96
+    ],
+    [
+     "appetite (video, all times, PhD student with reference observer)",
+     "other",
+     "kappa",
+     0.95
+    ],
+    [
+     "appetite (video, before analgesia only, anesthesiologist 1 with reference observer)",
+     "other",
+     "kappa",
+     0.98
+    ],
+    [
+     "appetite (video, before analgesia only, anesthesiologist 2 with reference observer)",
+     "other",
+     "kappa",
+     0.89
+    ],
+    [
+     "appetite (video, before analgesia only, anesthesia technician 1 with reference observer)",
+     "other",
+     "kappa",
+     0.94
+    ],
+    [
+     "appetite (video, before analgesia only, anesthesia technician 2 with reference observer)",
+     "other",
+     "kappa",
+     0.94
+    ],
+    [
+     "appetite (video, before analgesia only, PhD student with reference observer)",
+     "other",
+     "kappa",
+     0.94
+    ],
+    [
+     "vocalization (video, all times, anesthesiologist 1 with reference observer)",
+     "vocal",
+     "kappa",
+     0.95
+    ],
+    [
+     "vocalization (video, all times, anesthesiologist 2 with reference observer)",
+     "vocal",
+     "kappa",
+     0.97
+    ],
+    [
+     "vocalization (video, all times, anesthesia technician 1 with reference observer)",
+     "vocal",
+     "kappa",
+     0.9
+    ],
+    [
+     "vocalization (video, all times, anesthesia technician 2 with reference observer)",
+     "vocal",
+     "kappa",
+     0.97
+    ],
+    [
+     "vocalization (video, all times, PhD student with reference observer)",
+     "vocal",
+     "kappa",
+     0.9
+    ],
+    [
+     "vocalization (video, before analgesia only, anesthesiologist 1 with reference observer)",
+     "vocal",
+     "kappa",
+     0.98
+    ],
+    [
+     "vocalization (video, before analgesia only, anesthesiologist 2 with reference observer)",
+     "vocal",
+     "kappa",
+     0.95
+    ],
+    [
+     "vocalization (video, before analgesia only, anesthesia technician 1 with reference observer)",
+     "vocal",
+     "kappa",
+     0.83
+    ],
+    [
+     "vocalization (video, before analgesia only, anesthesia technician 2 with reference observer)",
+     "vocal",
+     "kappa",
+     0.97
+    ],
+    [
+     "vocalization (video, before analgesia only, PhD student with reference observer)",
+     "vocal",
+     "kappa",
+     0.9
+    ]
+   ]
+  },
+  {
+   "doi": "10.1371/journal.pone.0101237",
+   "authors": "Riemer S, Müller C, Virányi Z, Huber L, Range F",
+   "year": 2014,
+   "title": "The predictive value of early behavioural assessments in pet dogs--a longitudinal study from neonates to adults",
+   "journal": "PloS one",
+   "license": "cc by",
+   "species": "dog",
+   "codes": [
+    [
+     "duration of activity (neonate)",
+     "other",
+     "icc",
+     0.92
+    ],
+    [
+     "number of line crossings (neonate)",
+     "other",
+     "icc",
+     0.82
+    ],
+    [
+     "number of squares visited (neonate)",
+     "other",
+     "icc",
+     0.95
+    ],
+    [
+     "greeting: approach (puppy)",
+     "other",
+     "kappa",
+     0.71
+    ],
+    [
+     "greeting: tail-wagging (puppy)",
+     "other",
+     "kappa",
+     0.88
+    ],
+    [
+     "greeting: jumping up (puppy)",
+     "other",
+     "kappa",
+     0.7
+    ],
+    [
+     "play: follow toy (puppy)",
+     "other",
+     "kappa",
+     0.83
+    ],
+    [
+     "play: grab toy (puppy)",
+     "other",
+     "kappa",
+     0.72
+    ],
+    [
+     "play: return with toy (puppy)",
+     "other",
+     "kappa",
+     0.69
+    ],
+    [
+     "vetcheck: flight (puppy)",
+     "other",
+     "kappa",
+     0.83
+    ],
+    [
+     "vetcheck: interaction (puppy)",
+     "other",
+     "kappa",
+     1.0
+    ],
+    [
+     "vetcheck: passive (puppy)",
+     "other",
+     "kappa",
+     1.0
+    ],
+    [
+     "novel object: approach (puppy)",
+     "other",
+     "kappa",
+     0.67
+    ],
+    [
+     "novel object: tail (puppy)",
+     "other",
+     "kappa",
+     0.92
+    ],
+    [
+     "novel object: hunt (puppy)",
+     "other",
+     "kappa",
+     0.89
+    ],
+    [
+     "move (puppy)",
+     "other",
+     "icc",
+     0.96
+    ],
+    [
+     "inactive (puppy)",
+     "other",
+     "icc",
+     0.8
+    ],
+    [
+     "explore (puppy)",
+     "other",
+     "icc",
+     0.98
+    ],
+    [
+     "back test: struggling (puppy)",
+     "other",
+     "icc",
+     0.95
+    ],
+    [
+     "back test: vocalising (puppy)",
+     "vocal",
+     "icc",
+     0.84
+    ],
+    [
+     "staring test: look away (puppy)",
+     "other",
+     "icc",
+     0.88
+    ],
+    [
+     "novel object: distance (puppy)",
+     "other",
+     "icc",
+     0.88
+    ],
+    [
+     "greeting intensity (adult)",
+     "other",
+     "kappa",
+     0.67
+    ],
+    [
+     "greeting: tail-wagging (adult)",
+     "other",
+     "kappa",
+     0.71
+    ],
+    [
+     "greeting: jumping up (adult)",
+     "other",
+     "kappa",
+     0.82
+    ],
+    [
+     "threatening approach: bark (adult)",
+     "vocal",
+     "kappa",
+     0.89
+    ],
+    [
+     "threatening approach: growl (adult)",
+     "vocal",
+     "kappa",
+     0.9
+    ],
+    [
+     "threatening approach: retreat (adult)",
+     "other",
+     "kappa",
+     0.89
+    ],
+    [
+     "threatening approach: approach friendly (adult)",
+     "other",
+     "kappa",
+     0.84
+    ],
+    [
+     "novel object: approach (adult)",
+     "other",
+     "kappa",
+     0.72
+    ],
+    [
+     "novel object: grab (adult)",
+     "other",
+     "kappa",
+     0.84
+    ],
+    [
+     "ball play: return with toy (adult)",
+     "other",
+     "kappa",
+     0.74
+    ],
+    [
+     "ball play: latency to stop encouraging the owner (adult)",
+     "other",
+     "kappa",
+     0.75
+    ],
+    [
+     "move (adult)",
+     "other",
+     "icc",
+     0.87
+    ],
+    [
+     "explore (adult)",
+     "other",
+     "icc",
+     0.8
+    ],
+    [
+     "inactive (adult)",
+     "other",
+     "icc",
+     0.96
+    ],
+    [
+     "threatening approach: latency to react (moving away, barking, growling) (adult)",
+     "mixed",
+     "icc",
+     0.77
+    ],
+    [
+     "novel object: proximity (adult)",
+     "other",
+     "icc",
+     0.97
+    ],
+    [
+     "novel object: orientation (adult)",
+     "other",
+     "icc",
+     0.94
+    ]
+   ]
+  },
+  {
+   "doi": "10.3389/fpsyg.2017.01613",
+   "authors": "MacLean EL, Gesquiere LR, Gruen ME, Sherman BL, Martin WL, Carter CS",
+   "year": 2017,
+   "title": "Endogenous Oxytocin, Vasopressin, and Aggression in Domestic Dogs",
+   "journal": "Frontiers in psychology",
+   "license": "cc by",
+   "species": "dog",
+   "codes": [
+    [
+     "bark (duration, experiment 1)",
+     "vocal",
+     "correlation",
+     0.95
+    ],
+    [
+     "growl (duration, experiment 1)",
+     "vocal",
+     "correlation",
+     0.98
+    ],
+    [
+     "lunge (count, experiment 1)",
+     "other",
+     "correlation",
+     0.95
+    ],
+    [
+     "raise lip (count, experiment 1)",
+     "other",
+     "correlation",
+     0.89
+    ],
+    [
+     "bark at threatening stranger (experiment 2)",
+     "vocal",
+     "kappa",
+     1.0
+    ],
+    [
+     "growl at threatening stranger (experiment 2)",
+     "vocal",
+     "kappa",
+     1.0
+    ],
+    [
+     "snarl at threatening stranger (experiment 2)",
+     "mixed",
+     "kappa",
+     1.0
+    ],
+    [
+     "initial reaction to threatening stranger (experiment 2)",
+     "other",
+     "correlation",
+     0.97
+    ],
+    [
+     "recovery (experiment 2)",
+     "other",
+     "correlation",
+     0.91
+    ],
+    [
+     "approach to unfamiliar dog (experiment 2)",
+     "other",
+     "correlation",
+     0.88
+    ]
+   ]
+  },
+  {
+   "doi": "10.3389/fpsyg.2017.01699",
+   "authors": "Thielke LE, Rosenlicht G, Saturn SR, Udell MAR",
+   "year": 2017,
+   "title": "Nasally-Administered Oxytocin Has Limited Effects on Owner-Directed Attachment Behavior in Pet Dogs (Canis lupus familiaris)",
+   "journal": "Frontiers in psychology",
+   "license": "cc by",
+   "species": "dog",
+   "codes": [
+    [
+     "vocalizing, alone phase (frequency)",
+     "vocal",
+     "percent",
+     0.38
+    ],
+    [
+     "looking at the door, alone phase (duration)",
+     "other",
+     "percent",
+     0.38
+    ],
+    [
+     "looking at the door, alone phase (frequency)",
+     "other",
+     "percent",
+     0.63
+    ],
+    [
+     "attachment style, return phase (holistic category)",
+     "other",
+     "percent",
+     0.775
+    ],
+    [
+     "stress-related behaviour score during administration",
+     "mixed",
+     "percent",
+     0.75
+    ]
+   ]
+  },
+  {
+   "doi": "10.1038/s41598-017-12781-x",
+   "authors": "Kaminski J, Hynds J, Morris P, Waller BM",
+   "year": 2017,
+   "title": "Human attention affects facial expressions in domestic dogs",
+   "journal": "Scientific reports",
+   "license": "cc by",
+   "species": "dog",
+   "codes": [
+    [
+     "stand (frequency)",
+     "other",
+     "icc",
+     0.099
+    ],
+    [
+     "sit (frequency)",
+     "other",
+     "icc",
+     0.99
+    ],
+    [
+     "move (frequency)",
+     "other",
+     "icc",
+     0.98
+    ],
+    [
+     "lying (frequency)",
+     "other",
+     "icc",
+     1.0
+    ],
+    [
+     "tail wagging (frequency)",
+     "other",
+     "icc",
+     0.99
+    ],
+    [
+     "vocalize (frequency)",
+     "vocal",
+     "icc",
+     0.99
+    ]
+   ]
+  },
+  {
+   "doi": "10.1371/journal.pone.0194577",
+   "authors": "Prato-Previde E, Nicotra V, Pelosi A, Valsecchi P",
+   "year": 2018,
+   "title": "Pet dogs' behavior when the owner and an unfamiliar person attend to a faux rival",
+   "journal": "PloS one",
+   "license": "cc by",
+   "species": "dog",
+   "codes": [
+    [
+     "Chew/bite",
+     "other",
+     "correlation",
+     0.809
+    ],
+    [
+     "Interaction with Object",
+     "other",
+     "correlation",
+     0.753
+    ],
+    [
+     "Look at Object",
+     "other",
+     "correlation",
+     0.868
+    ],
+    [
+     "Social Investigation",
+     "other",
+     "correlation",
+     0.832
+    ],
+    [
+     "Attention to Owner",
+     "other",
+     "correlation",
+     0.858
+    ],
+    [
+     "Attention to Stranger",
+     "other",
+     "correlation",
+     0.874
+    ],
+    [
+     "Interaction with Owner",
+     "other",
+     "correlation",
+     0.833
+    ],
+    [
+     "Interaction with Stranger",
+     "other",
+     "correlation",
+     0.979
+    ],
+    [
+     "Explore Room",
+     "other",
+     "correlation",
+     0.929
+    ],
+    [
+     "Orientation to Door",
+     "other",
+     "correlation",
+     0.762
+    ],
+    [
+     "Stress Signals",
+     "other",
+     "correlation",
+     0.874
+    ],
+    [
+     "Vocalizations",
+     "vocal",
+     "correlation",
+     0.937
+    ]
+   ]
+  },
+  {
+   "doi": "10.1371/journal.pone.0224252",
+   "authors": "Protopopova A, Hall NJ, Brown KM, Andrukonis AS, Hekman JP",
+   "year": 2019,
+   "title": "Behavioral predictors of subsequent respiratory illness signs in dogs admitted to an animal shelter",
+   "journal": "PloS one",
+   "license": "cc by",
+   "species": "dog",
+   "codes": [
+    [
+     "leaning on wall (kennel)",
+     "other",
+     "percent",
+     0.95
+    ],
+    [
+     "chasing tail (kennel)",
+     "other",
+     "percent",
+     1.0
+    ],
+    [
+     "lying down (kennel)",
+     "other",
+     "percent",
+     1.0
+    ],
+    [
+     "cowering (kennel)",
+     "other",
+     "percent",
+     1.0
+    ],
+    [
+     "tucking tail (kennel)",
+     "other",
+     "percent",
+     1.0
+    ],
+    [
+     "growling (kennel)",
+     "vocal",
+     "percent",
+     1.0
+    ],
+    [
+     "howling (kennel)",
+     "vocal",
+     "percent",
+     1.0
+    ],
+    [
+     "leg lift (kennel)",
+     "other",
+     "percent",
+     1.0
+    ],
+    [
+     "walking (yard test)",
+     "other",
+     "percent",
+     0.973
+    ],
+    [
+     "jumping on fence (yard test)",
+     "other",
+     "percent",
+     1.0
+    ],
+    [
+     "howling (yard test)",
+     "vocal",
+     "percent",
+     1.0
+    ],
+    [
+     "tail tucked (yard test)",
+     "other",
+     "percent",
+     1.0
+    ],
+    [
+     "cowering (yard test)",
+     "other",
+     "percent",
+     1.0
+    ],
+    [
+     "body trembling (yard test)",
+     "other",
+     "percent",
+     1.0
+    ],
+    [
+     "grab car (yard test)",
+     "other",
+     "percent",
+     1.0
+    ],
+    [
+     "play bow (yard test)",
+     "other",
+     "percent",
+     1.0
+    ]
+   ]
+  },
+  {
+   "doi": "10.1007/s10071-020-01409-9",
+   "authors": "Henschel M, Winters J, Müller TF, Bräuer J",
+   "year": 2020,
+   "title": "Effect of shared information and owner behavior on showing in dogs (Canis familiaris)",
+   "journal": "Animal cognition",
+   "license": "cc by",
+   "species": "dog",
+   "codes": [
+    [
+     "gazes (frequency)",
+     "other",
+     "correlation",
+     0.74
+    ],
+    [
+     "gazes (duration)",
+     "other",
+     "correlation",
+     0.82
+    ],
+    [
+     "movements (frequency)",
+     "other",
+     "correlation",
+     0.78
+    ],
+    [
+     "movements (duration)",
+     "other",
+     "correlation",
+     0.82
+    ],
+    [
+     "time near each box (frequency)",
+     "other",
+     "correlation",
+     0.97
+    ],
+    [
+     "time near each box (duration)",
+     "other",
+     "correlation",
+     0.96
+    ],
+    [
+     "jumping/standing upright at the boxes (frequency)",
+     "other",
+     "correlation",
+     0.98
+    ],
+    [
+     "jumping/standing upright at the boxes (duration)",
+     "other",
+     "correlation",
+     0.99
+    ],
+    [
+     "opening boxes",
+     "other",
+     "correlation",
+     0.92
+    ],
+    [
+     "vocalizations (frequency)",
+     "vocal",
+     "correlation",
+     0.74
+    ],
+    [
+     "vocalizations (duration)",
+     "vocal",
+     "correlation",
+     0.77
+    ]
+   ]
+  },
+  {
+   "doi": "10.1038/s41598-021-82952-4",
+   "authors": "Bräuer J, Blasi D",
+   "year": 2021,
+   "title": "Dogs display owner-specific expectations based on olfaction",
+   "journal": "Scientific reports",
+   "license": "cc by",
+   "species": "dog",
+   "codes": [
+    [
+     "latency to enter the target room",
+     "other",
+     "correlation",
+     0.99
+    ],
+    [
+     "direct approach",
+     "other",
+     "kappa",
+     0.7
+    ],
+    [
+     "sniff, first room (frequency)",
+     "other",
+     "correlation",
+     0.98
+    ],
+    [
+     "sniff, first room (duration)",
+     "other",
+     "correlation",
+     0.99
+    ],
+    [
+     "sniff, target room (frequency)",
+     "other",
+     "correlation",
+     0.99
+    ],
+    [
+     "sniff, target room (duration)",
+     "other",
+     "correlation",
+     1.0
+    ],
+    [
+     "sniff door (frequency)",
+     "other",
+     "correlation",
+     1.0
+    ],
+    [
+     "sniff door (duration)",
+     "other",
+     "correlation",
+     0.99
+    ],
+    [
+     "away from target room (frequency)",
+     "other",
+     "correlation",
+     0.98
+    ],
+    [
+     "away from target room (duration)",
+     "other",
+     "correlation",
+     0.97
+    ],
+    [
+     "dog contact to owner (frequency)",
+     "other",
+     "correlation",
+     0.99
+    ],
+    [
+     "dog contact to owner (duration)",
+     "other",
+     "correlation",
+     0.96
+    ],
+    [
+     "lay down, first room or entrance (occurrence)",
+     "other",
+     "kappa",
+     0.63
+    ],
+    [
+     "lay down, target room (occurrence)",
+     "other",
+     "kappa",
+     1.0
+    ],
+    [
+     "behind target person (frequency)",
+     "other",
+     "correlation",
+     0.99
+    ],
+    [
+     "behind target person (duration)",
+     "other",
+     "correlation",
+     0.99
+    ],
+    [
+     "jump (frequency)",
+     "other",
+     "correlation",
+     1.0
+    ],
+    [
+     "jump (duration)",
+     "other",
+     "correlation",
+     0.99
+    ],
+    [
+     "sound (occurrence)",
+     "vocal",
+     "kappa",
+     0.85
+    ]
+   ]
+  },
+  {
+   "doi": "10.3390/ani12223067",
+   "authors": "Stolzlechner L, Bonorand A, Riemer S",
+   "year": 2022,
+   "title": "Optimising Puppy Socialisation-Short- and Long-Term Effects of a Training Programme during the Early Socialisation Period",
+   "journal": "Animals",
+   "license": "cc by",
+   "species": "dog",
+   "codes": [
+    [
+     "explore: activity",
+     "other",
+     "icc",
+     0.92
+    ],
+    [
+     "explore: whimper",
+     "vocal",
+     "icc",
+     1.0
+    ],
+    [
+     "explore: near stranger",
+     "other",
+     "icc",
+     0.67
+    ],
+    [
+     "greeting: body contact while ignored",
+     "other",
+     "icc",
+     0.99
+    ],
+    [
+     "greeting: body contact while interacting",
+     "other",
+     "icc",
+     0.99
+    ],
+    [
+     "novel object: whimper",
+     "vocal",
+     "icc",
+     0.99
+    ],
+    [
+     "touch novel object",
+     "other",
+     "icc",
+     1.0
+    ],
+    [
+     "novel object: near person",
+     "other",
+     "icc",
+     0.84
+    ],
+    [
+     "problem solving: latency",
+     "other",
+     "icc",
+     0.99
+    ],
+    [
+     "problem solving: whimper (unsolvable)",
+     "vocal",
+     "icc",
+     0.83
+    ],
+    [
+     "problem solving: touch object (unsolvable)",
+     "other",
+     "icc",
+     0.99
+    ],
+    [
+     "explore: mean tail score",
+     "other",
+     "kappa",
+     0.7
+    ],
+    [
+     "greeting: approach score",
+     "other",
+     "kappa",
+     0.7
+    ],
+    [
+     "novel object: approach score",
+     "other",
+     "kappa",
+     0.88
+    ],
+    [
+     "startle: initial reaction",
+     "other",
+     "kappa",
+     0.67
+    ],
+    [
+     "startle: activity after noise",
+     "other",
+     "kappa",
+     0.64
+    ],
+    [
+     "startle: play after noise",
+     "other",
+     "kappa",
+     1.0
+    ]
+   ]
+  },
+  {
+   "doi": "10.1016/j.isci.2023.105978",
+   "authors": "Wirobski G, Range F, Graat EAM, Palme R, Deschner T, Marshall-Pescini S",
+   "year": 2023,
+   "title": "Similar behavioral but different endocrine responses to conspecific interactions in hand-raised wolves and dogs",
+   "journal": "iScience",
+   "license": "cc by",
+   "species": "dog",
+   "codes": [
+    [
+     "locomotion",
+     "other",
+     "icc",
+     0.98
+    ],
+    [
+     "affiliative behaviours",
+     "other",
+     "icc",
+     0.99
+    ],
+    [
+     "synchronized behaviours",
+     "other",
+     "icc",
+     0.93
+    ],
+    [
+     "territorial behaviour",
+     "other",
+     "icc",
+     0.95
+    ],
+    [
+     "chorus howling",
+     "vocal",
+     "icc",
+     0.72
+    ],
+    [
+     "solo howling",
+     "vocal",
+     "icc",
+     0.74
+    ]
+   ]
+  },
+  {
+   "doi": "10.1038/s41598-024-59161-w",
+   "authors": "Hattori M, Kinoshita K, Saito A, Yamamoto S",
+   "year": 2024,
+   "title": "Exogenous oxytocin increases gaze to humans in male cats",
+   "journal": "Scientific reports",
+   "license": "cc by",
+   "species": "cat",
+   "codes": [
+    [
+     "duration of gaze",
+     "other",
+     "correlation",
+     0.832
+    ],
+    [
+     "duration of touch",
+     "other",
+     "correlation",
+     0.923
+    ],
+    [
+     "number of vocalizations (purring towards the person)",
+     "vocal",
+     "correlation",
+     0.905
+    ],
+    [
+     "duration of proximity",
+     "other",
+     "correlation",
+     0.996
+    ]
+   ]
+  },
+  {
+   "doi": "10.1038/s41598-025-86821-2",
+   "authors": "Abdai J, Laczi B, Agostinho FF, Miklósi Á",
+   "year": 2025,
+   "title": "Companion dogs show signs of jealous behaviour toward non-living agents",
+   "journal": "Scientific reports",
+   "license": "cc by",
+   "species": "dog",
+   "codes": [
+    [
+     "looking at the demonstration (duration, mean kappa)",
+     "other",
+     "kappa",
+     0.773
+    ],
+    [
+     "looking (duration, mean kappa)",
+     "other",
+     "kappa",
+     0.731
+    ],
+    [
+     "body orientation (duration, mean kappa)",
+     "other",
+     "kappa",
+     0.726
+    ],
+    [
+     "being near the owner (duration, mean kappa)",
+     "other",
+     "kappa",
+     0.897
+    ],
+    [
+     "touching (duration, mean kappa)",
+     "other",
+     "kappa",
+     0.576
+    ],
+    [
+     "moving toward or in parallel (duration, mean kappa)",
+     "other",
+     "kappa",
+     0.5
+    ],
+    [
+     "interrupting the interaction (frequency)",
+     "other",
+     "correlation",
+     0.797
+    ],
+    [
+     "vocalization (frequency)",
+     "vocal",
+     "correlation",
+     0.657
+    ],
+    [
+     "snapping (frequency)",
+     "other",
+     "correlation",
+     0.946
+    ],
+    [
+     "stress-related behaviours (frequency)",
+     "other",
+     "correlation",
+     0.089
+    ]
+   ]
+  },
+  {
+   "doi": "10.1016/j.bbi.2025.02.018",
+   "authors": "Binks SNM, Crawford AH, Ives E, Davison LJ, Fower A, Fox H, Kaczmarska A, Woodhall M, Waters P, Handel AE, Irani SR, Quintana RG, Chowdhury FA, Eriksson SH, Pakozdy A",
+   "year": 2025,
+   "title": "Distinctive seizure signature in the first video case-control study of a naturally-occurring feline autoimmune encephalitis model",
+   "journal": "Brain, behavior, and immunity",
+   "license": "cc by",
+   "species": "cat",
+   "codes": [
+    [
+     "Circling",
+     "other",
+     "kappa",
+     0.838
+    ],
+    [
+     "Generalised tonic-clonic seizures",
+     "other",
+     "kappa",
+     0.766
+    ],
+    [
+     "Urination/defecation",
+     "other",
+     "kappa",
+     0.702
+    ],
+    [
+     "Tonic-clonic jerking",
+     "other",
+     "kappa",
+     0.771
+    ],
+    [
+     "Salivation",
+     "other",
+     "kappa",
+     0.547
+    ],
+    [
+     "Orofacial automatisms",
+     "other",
+     "kappa",
+     0.497
+    ],
+    [
+     "Vocalisation",
+     "vocal",
+     "kappa",
+     0.442
+    ],
+    [
+     "Mydriasis",
+     "other",
+     "kappa",
+     0.339
+    ],
+    [
+     "Aggression",
+     "other",
+     "kappa",
+     0.34
+    ],
+    [
+     "Tonic paw extension",
+     "other",
+     "kappa",
+     0.297
+    ],
+    [
+     "Sudden jumping",
+     "other",
+     "kappa",
+     0.283
+    ],
+    [
+     "Respiratory changes",
+     "other",
+     "kappa",
+     0.276
+    ],
+    [
+     "Restless/searching behaviour",
+     "other",
+     "kappa",
+     0.256
+    ],
+    [
+     "Running/pedal automatisms",
+     "other",
+     "kappa",
+     0.203
+    ],
+    [
+     "Behavioural arrest",
+     "other",
+     "kappa",
+     0.201
+    ],
+    [
+     "Fearful",
+     "other",
+     "kappa",
+     0.175
+    ],
+    [
+     "Head turning/version/nodding",
+     "other",
+     "kappa",
+     0.161
+    ],
+    [
+     "Myoclonus",
+     "other",
+     "kappa",
+     0.143
+    ],
+    [
+     "Head nodding",
+     "other",
+     "kappa",
+     0.123
+    ],
+    [
+     "Reduced responsiveness",
+     "other",
+     "kappa",
+     0.008
+    ]
+   ]
+  },
+  {
+   "doi": "10.3389/fvets.2025.1632868",
+   "authors": "Flint HE, Weller JE, Hunt ABG, King T",
+   "year": 2025,
+   "title": "Treats containing cannabidiol, L-tryptophan and α-casozepine have a mild stress-reducing effect in dogs",
+   "journal": "Frontiers in veterinary science",
+   "license": "cc by",
+   "species": "dog",
+   "codes": [
+    [
+     "lip licking",
+     "other",
+     "icc",
+     0.97
+    ],
+    [
+     "panting",
+     "other",
+     "icc",
+     1.0
+    ],
+    [
+     "ear carriage",
+     "other",
+     "icc",
+     0.48
+    ],
+    [
+     "whining (all videos)",
+     "vocal",
+     "icc",
+     0.58
+    ],
+    [
+     "whining (without one outlying video)",
+     "vocal",
+     "icc",
+     0.97
+    ]
+   ]
+  },
+  {
+   "doi": "10.3390/ani16142168",
+   "authors": "Rebout N, Besegher A, Hoummady S",
+   "year": 2026,
+   "title": "Caring About Dogs, Filming Dogs, Watching Dogs: How Far Does the Human-Dog Relationship Travel Through Cultural Production? A Case Study of Good Boy (2025)",
+   "journal": "Animals",
+   "license": "cc by",
+   "species": "dog",
+   "codes": [
+    [
+     "Stationary",
+     "other",
+     "icc",
+     0.989
+    ],
+    [
+     "Walking",
+     "other",
+     "icc",
+     0.865
+    ],
+    [
+     "Trotting/galloping",
+     "other",
+     "icc",
+     0.842
+    ],
+    [
+     "Backing",
+     "other",
+     "icc",
+     0.639
+    ],
+    [
+     "Wagging tail",
+     "other",
+     "icc",
+     0.95
+    ],
+    [
+     "Neutral tail",
+     "other",
+     "icc",
+     0.432
+    ],
+    [
+     "High tail",
+     "other",
+     "icc",
+     0.133
+    ],
+    [
+     "Lip licking",
+     "other",
+     "kappa",
+     0.764
+    ],
+    [
+     "Avoidance",
+     "other",
+     "kappa",
+     0.392
+    ],
+    [
+     "Low tail",
+     "other",
+     "kappa",
+     0.665
+    ],
+    [
+     "Jump",
+     "other",
+     "kappa",
+     0.393
+    ],
+    [
+     "Vocalization",
+     "vocal",
+     "kappa",
+     0.135
+    ],
+    [
+     "Object sniffing",
+     "other",
+     "kappa",
+     0.487
+    ],
+    [
+     "Air sniffing",
+     "other",
+     "kappa",
+     0.44
+    ],
+    [
+     "Lip licking (re-coded, refined definition)",
+     "other",
+     "kappa",
+     0.915
+    ],
+    [
+     "Avoidance (re-coded, refined definition)",
+     "other",
+     "kappa",
+     1.0
+    ],
+    [
+     "Low tail (re-coded, refined definition)",
+     "other",
+     "kappa",
+     1.0
+    ]
+   ]
+  }
+ ]
+}

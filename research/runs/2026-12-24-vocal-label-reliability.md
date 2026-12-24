@@ -1,6 +1,9 @@
 # Run: do two observers agree less on dog and cat calls than on other behaviour?
 
-- Status: **plan frozen, nothing extracted**
+**Short answer: not clear.** In 18 published studies, printed observer agreement for calls was neither clearly lower nor clearly higher than for other behaviour in the same study (chance of the higher figure minus one half: −0.057, 95% interval −0.178 to +0.065).
+A moderate disadvantage of calls is not ruled out. Several articles that had to be left out describe calls as harder to agree on, in words instead of numbers.
+
+- Status: **inconclusive**. Plan `d28dd29`, amended before extraction at `5f4b8a4`, scored once at `5f4b8a4`. Two agents extracted the figures independently; a third rebuilt the result from the plan, same numbers ([independent check](#independent-check))
 - Species and scope: published studies in which people coded the behaviour of dogs or cats, and two of them coded the same material. Figures printed in open articles, no audio
 - Track: [T-132](https://github.com/lazarevtill/pets2human/pull/132). Owner @lazarevtill. One agent wrote the plan, the code and the text; two agents extract the figures independently; a fourth rebuilds the result
 - Source: S427, the open articles found by the search below, each cited with its DOI in the result
@@ -73,6 +76,90 @@ Standard library only.
 python -m unittest tests.test_vocal_label_reliability
 python -m experiments.vocal_label_reliability score TABLE.json
 ```
+
+---
+
+## Results
+
+**From search to table:** 491 articles found, 425 of them CC BY or CC0, 48 with a vocal word near an agreement figure, **18 eligible** (15 on dogs, 3 on cats). Left out: 9 without a number for a vocal code, 7 with only a range or limit, 6 questionnaires, 3 with fewer than three other codes, 2 not on dogs or cats, 1 without a second person, 1 with a sum of many items, 1 with the same person twice.
+
+**Two extractions:** 353 and 351 figures in the 19 articles that at least one agent counted as eligible; 351 are the same. Three differences were settled by the rules before scoring: "snarl" stays unused because the article does not define it; coughing and sneezing at a health check are no behaviour; a scale called "vocalizations" that includes snapping is mixed, so its article is out.
+
+Scored once at `5f4b8a4`, exit 0. [Output and all figures](2026-12-24-vocal-label-reliability.json).
+
+| Calls against other behaviour, inside a study | Studies | Chance of the higher figure minus 0.5 (95% interval) | Above / below 0 | p |
+| --- | ---: | --- | --- | ---: |
+| **Primary** | 18 | **−0.057 (−0.178 to +0.065)** | 9 / 9 | 0.39 |
+| Dogs only | 15 | −0.075 (−0.218 to +0.067) | 7 / 8 | 0.33 |
+| Kappa only | 5 | +0.058 (−0.233 to +0.255) | 4 / 1 | 0.75 |
+| Intraclass correlation only | 7 | −0.133 (−0.291 to +0.016) | 3 / 4 | 0.21 |
+| Other correlations only | 6 | −0.005 (−0.229 to +0.229) | 2 / 4 | 0.97 |
+
+- **By the frozen table: inconclusive.** Cats (3 studies) and percent agreement (2) are too few to test.
+- **Codes dropped for poor agreement:** five of the articles name them, 1 vocal and 14 others.
+
+**Printed levels, median over studies (number of studies):**
+
+| Statistic | Calls | Other behaviour |
+| --- | ---: | ---: |
+| Kappa | 0.87 (6) | 0.71 (8) |
+| Intraclass correlation | 0.84 (7) | 0.95 (8) |
+| Other correlations | 0.90 (6) | 0.91 (7) |
+
+The two columns do not come from the same studies, so they must not be compared with each other. They are printed figures, not the usual quality of labels: for calls, kappa runs from 0.14 to 1.0 between studies.
+
+### Independent check
+
+A third agent computed the primary number from the plan and the table before opening the code or the score: −0.057 (−0.180 to +0.063), p = 0.38. It compared 25 figures from all 18 studies with the articles; all are as printed. Its further looks (45, exploratory):
+
+- **One study should not count as calls.** Rebout and coauthors (2026) scored a dog in a finished film with replaced sound, so "vocalization" was read from its mouth. The frozen rules let it in. Without it the number is −0.031 (−0.150 to +0.085).
+- **No single study decides the result.** Leaving one out gives −0.084 to −0.031, never an interval without 0. Without every doubtful study it is −0.003 (−0.156 to +0.151; 11 studies).
+- **Doubtful entries:** a value of 0.099 that is probably a misprint for 0.99; Cronbach's alpha between coders filed as intraclass correlation, which the plan does not name; two studies that reach three other codes only because one behaviour counts twice; signs of seizures in one study of cats.
+- **What the test could see:** a gap of about 0.17 would usually be found. The interval is a little too narrow (about 93% instead of 95%).
+
+### The main caveat
+
+The rule "printed numbers only" leaves out evidence that points one way. At least four of the articles left out place calls low without a usable number: two print a lower band for vocalising than for most other behaviour, one calls vocalising, whining and barking "moderate" while most behaviour is "good to excellent", and one dropped growling because agreement was below 0.7. With guessed values for five such articles the checker gets −0.07 to −0.10, still with 0 inside the interval.
+
+### What this can be used for
+
+- A test here that uses other people's call labels should give the agreement figure of that study, or say that none is printed.
+- It is **not** shown that calls are as easy to agree on as other behaviour.
+- How often a behaviour occurs moves these statistics, kappa down and percent agreement up. So a low figure for a rare call is no proof of poor listening.
+
+**One next test.** One set of videos with sound, coded for calls and for postures by the same two people, with the agreement on calls compared with and without the sound of other animals.
+
+### Not checked
+
+Figures that appear only in supplements, whether the videos in the other studies had good sound, and articles that the word filter did not catch.
+
+### Studies used
+
+- Nitzschner and coauthors (2012), [Dogs (Canis familiaris) evaluate humans on the basis of direct experiences only](https://doi.org/10.1371/journal.pone.0046880), PloS one: 1 vocal and 15 other figures
+- Rialland and coauthors (2012), [Validation of orthopedic postoperative pain assessment methods for dogs: a prospective, blinded, randomized, placebo-controlled study](https://doi.org/10.1371/journal.pone.0049480), PloS one: 1 vocal and 13 other figures
+- Brondani and coauthors (2013), [Validation of the English version of the UNESP-Botucatu multidimensional composite pain scale for assessing postoperative pain in cats](https://doi.org/10.1186/1746-6148-9-143), BMC veterinary research: 13 vocal and 65 other figures
+- Riemer and coauthors (2014), [The predictive value of early behavioural assessments in pet dogs--a longitudinal study from neonates to adults](https://doi.org/10.1371/journal.pone.0101237), PloS one: 3 vocal and 35 other figures
+- MacLean and coauthors (2017), [Endogenous Oxytocin, Vasopressin, and Aggression in Domestic Dogs](https://doi.org/10.3389/fpsyg.2017.01613), Frontiers in psychology: 4 vocal and 5 other figures
+- Thielke and coauthors (2017), [Nasally-Administered Oxytocin Has Limited Effects on Owner-Directed Attachment Behavior in Pet Dogs (Canis lupus familiaris)](https://doi.org/10.3389/fpsyg.2017.01699), Frontiers in psychology: 1 vocal and 3 other figures
+- Kaminski and coauthors (2017), [Human attention affects facial expressions in domestic dogs](https://doi.org/10.1038/s41598-017-12781-x), Scientific reports: 1 vocal and 5 other figures
+- Prato-Previde and coauthors (2018), [Pet dogs' behavior when the owner and an unfamiliar person attend to a faux rival](https://doi.org/10.1371/journal.pone.0194577), PloS one: 1 vocal and 11 other figures
+- Protopopova and coauthors (2019), [Behavioral predictors of subsequent respiratory illness signs in dogs admitted to an animal shelter](https://doi.org/10.1371/journal.pone.0224252), PloS one: 3 vocal and 13 other figures
+- Henschel and coauthors (2020), [Effect of shared information and owner behavior on showing in dogs (Canis familiaris)](https://doi.org/10.1007/s10071-020-01409-9), Animal cognition: 2 vocal and 9 other figures
+- Bräuer and Blasi (2021), [Dogs display owner-specific expectations based on olfaction](https://doi.org/10.1038/s41598-021-82952-4), Scientific reports: 1 vocal and 18 other figures
+- Stolzlechner and coauthors (2022), [Optimising Puppy Socialisation-Short- and Long-Term Effects of a Training Programme during the Early Socialisation Period](https://doi.org/10.3390/ani12223067), Animals: 3 vocal and 14 other figures
+- Wirobski and coauthors (2023), [Similar behavioral but different endocrine responses to conspecific interactions in hand-raised wolves and dogs](https://doi.org/10.1016/j.isci.2023.105978), iScience: 2 vocal and 4 other figures
+- Hattori and coauthors (2024), [Exogenous oxytocin increases gaze to humans in male cats](https://doi.org/10.1038/s41598-024-59161-w), Scientific reports: 1 vocal and 3 other figures
+- Abdai and coauthors (2025), [Companion dogs show signs of jealous behaviour toward non-living agents](https://doi.org/10.1038/s41598-025-86821-2), Scientific reports: 1 vocal and 9 other figures
+- Binks and coauthors (2025), [Distinctive seizure signature in the first video case-control study of a naturally-occurring feline autoimmune encephalitis model](https://doi.org/10.1016/j.bbi.2025.02.018), Brain, behavior, and immunity: 1 vocal and 19 other figures
+- Flint and coauthors (2025), [Treats containing cannabidiol, L-tryptophan and α-casozepine have a mild stress-reducing effect in dogs](https://doi.org/10.3389/fvets.2025.1632868), Frontiers in veterinary science: 2 vocal and 3 other figures
+- Rebout and coauthors (2026), [Caring About Dogs, Filming Dogs, Watching Dogs: How Far Does the Human-Dog Relationship Travel Through Cultural Production? A Case Study of Good Boy (2025)](https://doi.org/10.3390/ani16142168), Animals: 1 vocal and 16 other figures
+
+All are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) in Europe PMC. Changes: printed figures collected in one table.
+
+### Roles and sources
+
+- Owner @lazarevtill. One agent wrote the plan, the code and the text and settled the three differences. Two agents extracted the figures. A fourth did the independent check.
+- [Log](../../LOG.md), [sources](../../SOURCES.md) and [discovery review](../../DISCOVERY_REVIEWS.md): one row each
 
 ## Search
 
