@@ -1,0 +1,404 @@
+{
+ "test": "T-76 iNaturalist dog specificity",
+ "plan_commit": "5951466",
+ "seed": 20261224,
+ "cap_per_account": 5,
+ "bootstrap_resamples": 10000,
+ "threshold": 0.1,
+ "bar": 0.1,
+ "eligibility": {
+  "dog": {
+   "files": 427,
+   "accounts": 249,
+   "repeated_files_dropped": 9,
+   "in_both_species_dropped": 1,
+   "eligible": 417,
+   "eligible_accounts": 247,
+   "drawn": 349,
+   "drawn_not_decoded": 0,
+   "drawn_scored": 349,
+   "eligible_not_decoded": 0
+  },
+  "cat": {
+   "files": 419,
+   "accounts": 205,
+   "repeated_files_dropped": 4,
+   "in_both_species_dropped": 1,
+   "eligible": 414,
+   "eligible_accounts": 205,
+   "drawn": 309,
+   "drawn_not_decoded": 0,
+   "drawn_scored": 309,
+   "eligible_not_decoded": 0
+  }
+ },
+ "primary": {
+  "accounts": 247,
+  "files": 349,
+  "hits": 18,
+  "trials": 349,
+  "observer_weighted": 0.0578,
+  "ci95": [
+   0.0318,
+   0.0868
+  ],
+  "pooled": 0.0516,
+  "pooled_ci95": [
+   0.03,
+   0.0761
+  ]
+ },
+ "verdict": "specific within scope",
+ "named_on_drawn_dog_files": {
+  "none": 322,
+  "Purr": 7,
+  "Hiss": 5,
+  "Meow": 11,
+  "Caterwaul": 4
+ },
+ "dog_files_decided_by_a_tie": 2,
+ "dog_meow_named": {
+  "accounts": 247,
+  "files": 349,
+  "hits": 11,
+  "trials": 349,
+  "observer_weighted": 0.0358,
+  "ci95": [
+   0.0155,
+   0.0587
+  ],
+  "pooled": 0.0315,
+  "pooled_ci95": [
+   0.0144,
+   0.0514
+  ]
+ },
+ "dog_purr_named": {
+  "accounts": 247,
+  "files": 349,
+  "hits": 7,
+  "trials": 349,
+  "observer_weighted": 0.0221,
+  "ci95": [
+   0.0059,
+   0.0415
+  ],
+  "pooled": 0.0201,
+  "pooled_ci95": [
+   0.006,
+   0.0356
+  ]
+ },
+ "dog_seconds": {
+  "total": 6401.8,
+  "median": 11.19
+ },
+ "secondary": {
+  "cat_reference_meow_or_purr": {
+   "accounts": 205,
+   "files": 309,
+   "hits": 214,
+   "trials": 309,
+   "observer_weighted": 0.6985,
+   "ci95": [
+    0.6382,
+    0.7545
+   ],
+   "pooled": 0.6926,
+   "pooled_ci95": [
+    0.6364,
+    0.7459
+   ]
+  },
+  "cat_named": {
+   "Meow": 140,
+   "Purr": 74,
+   "none": 86,
+   "Caterwaul": 8,
+   "Hiss": 1
+  },
+  "joint_cat_dog": {
+   "accounts_in_union": 414,
+   "accounts_with_both": 38,
+   "cat_minus_dog": 0.6406,
+   "cat_minus_dog_ci95": [
+    0.573,
+    0.7057
+   ],
+   "auroc_cat_vs_dog": 0.8688,
+   "auroc_ci95": [
+    0.8356,
+    0.8998
+   ],
+   "undefined_resamples": 0
+  },
+  "per_window": {
+   "accounts": 247,
+   "files": 349,
+   "hits": 50,
+   "trials": 13148,
+   "observer_weighted": 0.0055,
+   "ci95": [
+    0.0018,
+    0.0104
+   ],
+   "pooled": 0.0038,
+   "pooled_ci95": [
+    0.0013,
+    0.008
+   ]
+  },
+  "baselines": {
+   "perfect_specificity": 0.0,
+   "meow": {
+    "recall_from_114": 0.8027,
+    "dog_rate": 0.0315,
+    "lr_plus": 25.48,
+    "lr_plus_ci95": [
+     15.62,
+     55.74
+    ]
+   },
+   "meow_or_purr": {
+    "recall_from_114": 0.859,
+    "dog_rate": 0.0516,
+    "lr_plus": 16.65,
+    "lr_plus_ci95": [
+     11.29,
+     28.63
+    ]
+   }
+  }
+ },
+ "rival_checks": {
+  "R1_length_thirds": {
+   "cuts_seconds": [
+    8.17,
+    17.04
+   ],
+   "thirds": [
+    {
+     "seconds_range": [
+      0.9,
+      8.1
+     ],
+     "median_windows": 9.0,
+     "accounts": 93,
+     "files": 116,
+     "hits": 4,
+     "trials": 116,
+     "observer_weighted": 0.0323,
+     "ci95": [
+      0.0054,
+      0.0699
+     ],
+     "pooled": 0.0345,
+     "pooled_ci95": [
+      0.0081,
+      0.0721
+     ]
+    },
+    {
+     "seconds_range": [
+      8.2,
+      16.6
+     ],
+     "median_windows": 23.0,
+     "accounts": 96,
+     "files": 116,
+     "hits": 2,
+     "trials": 116,
+     "observer_weighted": 0.0139,
+     "ci95": [
+      0.0,
+      0.0382
+     ],
+     "pooled": 0.0172,
+     "pooled_ci95": [
+      0.0,
+      0.0439
+     ]
+    },
+    {
+     "seconds_range": [
+      17.0,
+      217.2
+     ],
+     "median_windows": 56.0,
+     "accounts": 93,
+     "files": 117,
+     "hits": 12,
+     "trials": 117,
+     "observer_weighted": 0.1237,
+     "ci95": [
+      0.0645,
+      0.1935
+     ],
+     "pooled": 0.1026,
+     "pooled_ci95": [
+      0.0508,
+      0.1651
+     ]
+    }
+   ]
+  },
+  "R2_all_eligible_dog_files": {
+   "accounts": 247,
+   "files": 417,
+   "hits": 23,
+   "trials": 417,
+   "observer_weighted": 0.0583,
+   "ci95": [
+    0.0323,
+    0.0872
+   ],
+   "pooled": 0.0552,
+   "pooled_ci95": [
+    0.0354,
+    0.0758
+   ]
+  },
+  "R3_any_cat_call_named": {
+   "accounts": 247,
+   "files": 349,
+   "hits": 27,
+   "trials": 349,
+   "observer_weighted": 0.0858,
+   "ci95": [
+    0.0543,
+    0.1206
+   ],
+   "pooled": 0.0774,
+   "pooled_ci95": [
+    0.0514,
+    0.1064
+   ]
+  },
+  "R4_generic_cat_over_threshold": {
+   "accounts": 247,
+   "files": 349,
+   "hits": 35,
+   "trials": 349,
+   "observer_weighted": 0.109,
+   "ci95": [
+    0.074,
+    0.147
+   ],
+   "pooled": 0.1003,
+   "pooled_ci95": [
+    0.0701,
+    0.1331
+   ]
+  },
+  "R5_cat_words_dropped": {
+   "screened": 342,
+   "not_screenable": 7,
+   "dropped": 3,
+   "accounts": 244,
+   "files": 346,
+   "hits": 18,
+   "trials": 346,
+   "observer_weighted": 0.0585,
+   "ci95": [
+    0.032,
+    0.0874
+   ],
+   "pooled": 0.052,
+   "pooled_ci95": [
+    0.0301,
+    0.076
+   ]
+  },
+  "R6_accounts_with_cat_sounds": {
+   "yes": {
+    "accounts": 38,
+    "files": 88,
+    "hits": 4,
+    "trials": 88,
+    "observer_weighted": 0.0645,
+    "ci95": [
+     0.0053,
+     0.1434
+    ],
+    "pooled": 0.0455,
+    "pooled_ci95": [
+     0.0106,
+     0.0941
+    ]
+   },
+   "no": {
+    "accounts": 209,
+    "files": 261,
+    "hits": 14,
+    "trials": 261,
+    "observer_weighted": 0.0566,
+    "ci95": [
+     0.0287,
+     0.0885
+    ],
+    "pooled": 0.0536,
+    "pooled_ci95": [
+     0.0281,
+     0.0827
+    ]
+   }
+  }
+ },
+ "exploratory": {
+  "note": "E1, named in the plan as exploratory.",
+  "E1_dog_call_heard": {
+   "yes": {
+    "accounts": 176,
+    "files": 229,
+    "hits": 16,
+    "trials": 229,
+    "observer_weighted": 0.0767,
+    "ci95": [
+     0.0407,
+     0.1174
+    ],
+    "pooled": 0.0699,
+    "pooled_ci95": [
+     0.0391,
+     0.105
+    ]
+   },
+   "no": {
+    "accounts": 98,
+    "files": 120,
+    "hits": 2,
+    "trials": 120,
+    "observer_weighted": 0.0204,
+    "ci95": [
+     0.0,
+     0.051
+    ],
+    "pooled": 0.0167,
+    "pooled_ci95": [
+     0.0,
+     0.0431
+    ]
+   }
+  },
+  "E1_dog_class_over_threshold": {
+   "false_named_files": 18,
+   "among_false_named": {
+    "Bark": 12,
+    "Yip": 11,
+    "Howl": 5,
+    "Bow-wow": 11,
+    "Growling": 5,
+    "Whimper (dog)": 10
+   },
+   "other_files": 331,
+   "among_other": {
+    "Bark": 185,
+    "Yip": 170,
+    "Howl": 38,
+    "Bow-wow": 193,
+    "Growling": 52,
+    "Whimper (dog)": 146
+   }
+  }
+ }
+}
