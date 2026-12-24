@@ -1,11 +1,11 @@
 # Run: do purrs and meows fall in different moments of contact?
 
-**Short answer: purrs yes, meows unknown.** Observers noted a cat's purrs in the episodes in which it had more body contact than usual: 0.064 of the episode more (0.041 to 0.090), about 12 seconds of three minutes, in 56 cats. Part of this may be that a purr is easier to hear in a close cat.
+**Purrs were noted in episodes with more recorded contact.** The difference within 56 cats was +0.064 of the episode (0.041 to 0.090), about 12 seconds in three minutes. For 45 of the 82 cats, the calculation treated uncoded contact with the second person as zero in episodes 2 and 4. A nearby cat may be easier to hear. The counts cannot place purrs during contact.
 For meows this test gives no result.
 
-- Status: **supported for purrs only**. Plan `c10a1aa`, scored once at `5f69c18`. Rebuilt blind by a second agent, same numbers ([independent check](#independent-check))
+- Status: **supported for purrs only**. Plan `c10a1aa`, scored once at `5f69c18`. A second agent reproduced the numbers with prior knowledge of the purr result ([independent check](#independent-check))
 - Species and scope: 82 pet and shelter cats with familiar and unfamiliar people, five filmed episodes of about three minutes each. Tables of counts and seconds, no audio
-- Track: [T-125](https://github.com/lazarevtill/pets2human/pull/125). Owner @lazarevtill; one agent did the data, analysis and writing; a second agent rebuilds the result blind after scoring
+- Track: [T-125](https://github.com/lazarevtill/pets2human/pull/125). Owner @lazarevtill; one agent did the data, analysis and writing; a second agent worked from the plan without seeing the code and already knew the purr result
 - Source: S421, Isabelle Kappel, Bianca Materne and Udo Gansloßer (2025), [Impact of Living Environment on Attachment Behaviour in Domestic Cats from Private Homes and Shelters](https://doi.org/10.3390/ani15243521), Animals 15(24):3521, supplement S3 (MD5 `33ea5571…`)
 - Permission: article and supplement are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), which allows this analysis with credit. Changes: contact and call counts recombined into totals. The table holds cats' names; they are not published
 - Labels, coded from video by the authors: **purr** and **meow**, counted per episode (a long purr counts once); **physical contact**, seconds of body contact or sniffing a person at very close range. None is a meaning or an emotion
@@ -68,7 +68,9 @@ python -m experiments.cat_calls_and_contact score TABLE.xlsx
 
 ## Results
 
-Scored once at `5f69c18`, exit 0. [Output](2026-12-24-cat-calls-and-contact.json). Score: contact in the episodes where the calls fall minus the cat's own mean, as a share of the episode.
+Scored once at `5f69c18`, exit 0. [Output](2026-12-24-cat-calls-and-contact.json). The score compares recorded contact in episodes with calls against the cat's own mean, as a share of the episode.
+
+The calculation counted blank second-person contact fields as zero for 45 of 82 cats. Using only the interacting person's contact gave +0.062 for purrs in an exploratory check. See the [missing-data replay](#maintainer-replay-and-missing-contact-observations-2026-12-24) below.
 
 | Comparison | Cats | Episode-matched | Raw |
 | --- | ---: | ---: | ---: |
@@ -105,6 +107,16 @@ A second agent rebuilt the test from the plan. All means, intervals and p-values
 
 - Purrs do not follow exploring (+0.006) and lean away from passive time (−0.034) and play (−0.032). They also follow approaches to the person, so the link is not special to contact.
 - Meows: a count model gives a negative link that fades without the three most vocal cats. No result stands.
+
+### Maintainer replay and missing contact observations (2026-12-24)
+
+The maintainer reproduced the reported estimates, intervals and verdict from the [S3 workbook](https://www.mdpi.com/article/10.3390/ani15243521/s1). A separate calculation of the episode contrasts gave the same two primary estimates. This uses the same 82 cats.
+
+For 45 cats, the second person's contact duration was blank in episodes 2 and 4. The published calculation fills these cells with zero before adding the two durations. The totals therefore describe recorded contact. A blank cannot establish that no contact occurred.
+
+**Exploratory check after scoring.** Among the 37 cats with all contact fields recorded, the episode-matched estimate was +0.0636 for purrs (24 eligible cats) and −0.0214 for meows (18). Restricting the comparison changes both the sample and the reference group. These point estimates cannot resolve hearing distance or tell when a call occurred within an episode. The planned result stands.
+
+To reproduce this check, keep the workbook rows with `Pilot == 1` in file order. Require nonmissing values in `Con_t_1`, `Con_t_f_2`, `Con_t_b_2`, `Con_t_3`, `Con_t_f_4`, `Con_t_b_4` and `Con_t_5`. Apply that row mask to all three arrays from `load` in [the analysis](../../experiments/cat_calls_and_contact.py). Run `one_type` for each call type on these arrays and read `matched` → `cats` and `mean`. Each eligible cat is compared with the other 36.
 
 ### Limits
 
