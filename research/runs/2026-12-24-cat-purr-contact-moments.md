@@ -2,7 +2,7 @@
 
 - Status: **plan frozen, not scored**
 - Species and scope: 14 single-housed pet cats at home, filmed by fixed cameras, every 5 seconds, in the 5 minutes before the owner leaves and the 5 minutes after the return, on two days. Tables, no audio
-- Track: `[NEW]`, to become `[T-<PR number>]`. Follows [T-125](https://github.com/lazarevtill/pets2human/pull/125). Owner @lazarevtill; one agent did the data, analysis and writing; a second agent rebuilds the result blind after scoring
+- Track: [T-126](https://github.com/lazarevtill/pets2human/pull/126). Follows [T-125](https://github.com/lazarevtill/pets2human/pull/125). Owner @lazarevtill; one agent did the data, analysis and writing; a second agent rebuilds the result blind after scoring
 - Source: S422, Therese Rehn (2017), [raw data](https://doi.org/10.6084/m9.figshare.5419210) (figshare file 9348292, MD5 `e7c207ae…`) of Matilda Eriksson, Linda J. Keeling and Therese Rehn, [Cats and owners interact more with each other after a longer duration of separation](https://doi.org/10.1371/journal.pone.0185599), PLOS ONE 12(10):e0185599
 - Permission: the DOI registry entry and the figshare page state [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/); the figshare API returns no licence value. The article is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: samples recombined into totals. Cat codes are not published
 - Labels, coded from video by the authors: **purr** and **meow**, yes or no in each 5 s, also when the cat is out of view; **contact**, body contact started by the cat or by the owner in the same 5 s, not coded when the cat cannot be seen. None is a meaning or an emotion
