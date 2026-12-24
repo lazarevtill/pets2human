@@ -33,6 +33,8 @@ class UpdateTest(unittest.TestCase):
         r = t.audit(new, old)
         self.assertEqual(r["only_new_tests"]["lost_bh"], [])
         self.assertEqual(r["verdict"], "not kept: #1")
+        half = [row("5", est="1", null="0", lo="0", hi="2", what="a"), row("5", wrong_side="1", what="b")]
+        self.assertEqual(t.audit(new + half + [row("6", est="1", null="0", lo="0", hi="2")], old)["p_from_interval"], ["#6"])
 
     def test_bad_rows_stop_the_run(self):
         good = row("1", p="0.02", est="0.1", null="0", lo="0.01", hi="0.2", what="a")

@@ -1,6 +1,9 @@
 # Run: which results scored since #108 survive counting all of the project's tests?
 
-- Status: **plan frozen, two of the tests not scored yet, nothing adjusted**
+**Short answer: 10 of 11 new "supported" results are kept, one is not.** Counting 89 tests together, all but [#135](https://github.com/lazarevtill/pets2human/pull/135) (0.10) have a Benjamini–Hochberg value of 0.05 or less. Six of the ten also pass the two stricter corrections: #105, #118, #125 for purrs, #126, #129 and #131. The other four, #122, #128, #133 and #134, pass only the first.
+The count does not test the rival explanations. Each result keeps the ones its record names.
+
+- Status: **contradicted: not every new "supported" result is kept.** Plan `a85509d`, amended and with both tables at `4187f97`, computed once at `4187f97`; table corrected after an independent check, same verdict ([corrections](#corrections-after-the-check))
 - Species and scope: the project's own published run records on dogs and cats. No recording, table or animal is measured
 - Track: T-108 continued ([#108](https://github.com/lazarevtill/pets2human/pull/108)). Owner @lazarevtill; one agent wrote the plan and the table; a second agent checks the table against the records and rebuilds the result
 - Input: run records and log rows of the pull requests listed below; the p-values T-108 took from 66 earlier tests, copied from its published result file
@@ -78,3 +81,86 @@ python -m unittest tests.test_findings_multiplicity_update
 R=research/runs/2026-12-24-findings-multiplicity-update
 python -m experiments.findings_multiplicity_update $R-new.csv $R-old.csv
 ```
+
+---
+
+## Results
+
+Computed at `4187f97`, exit 0; corrected as listed below. [Output, first and corrected](2026-12-24-findings-multiplicity-update.json), [new tests](2026-12-24-findings-multiplicity-update-new.csv), [earlier tests](2026-12-24-findings-multiplicity-update-old.csv). 23 new comparisons (11 supported, 9 inconclusive, 3 contradicted) and 66 earlier ones.
+
+| | New result called "supported" | p | Adjusted p (Benjamini–Hochberg) | Passes both stricter corrections | Main weakness |
+| --- | --- | ---: | ---: | --- | --- |
+| #105 | Play-sound types match across dogs in long sounds | < 0.0001 | < 0.0001 | yes | small effect: 0.56 against 0.50 |
+| #131 | "Bark or whine" is partly a habit of the dog | < 0.0001 | < 0.0001 | yes | same kennel or coder |
+| #125 | Purrs noted in episodes with more recorded contact | 0.0001 | 0.0007 | yes | hearing a purr in a near cat |
+| #129 | Less tail wagging in whining than in barking minutes | 0.0004 | 0.0021 | yes | one difference in general activity |
+| #118 | A dog's pant profile carries over to a second microphone | 0.0002 | 0.0011 | yes | one recording date carries it |
+| #126 | Purrs share 5-second samples with contact, six cats | 0.0005 | 0.0021 | yes | one cat carries it; without that cat 0.10 |
+| #134 | Kittens' calls get longer over the first 20 or so | 0.0098 | 0.025 | no | settling in at the start |
+| #128 | More pulls on vocal than on quiet walks | 0.010 | 0.025 | no | something met on the walk prompts both |
+| #122 | Howling goes with spitz more than with hound ancestry | 0.012 | 0.029 | no | fails its own check on breed names given by owners |
+| #133 | A kitten's voice carries over three weeks | 0.015 | 0.035 | no | weakest of the kept: body size; falls without one litter |
+| #135 | Whines in episodes with more door sniffing | 0.046 | **0.10** | no | dogs differ in how much being alone changes them |
+
+- **#135 is not kept** in any variant. It is not shown to be false.
+- **No earlier result is newly lost.** #37 and #40 were already above 0.05 in T-108.
+- With the new tests alone, with p-values from intervals, and with the held tests the same ten are kept. From intervals, #118 misses Holm's correction by a little.
+- The p-values of #105, #117, #122, #127 and #131 come from intervals and are rough.
+
+**What the open questions need.** Units for 80% power at the difference that the test's own rule names. Orders of magnitude, not plans:
+
+| Test | Question | Difference | Now | Needed, roughly |
+| --- | --- | ---: | ---: | ---: |
+| #60 | do whine measures help to flag separation problems | 0.05 | 84 dogs | 701 |
+| #106 | do cats answer some calls more than others | 0.15 | 13 homes | 40 |
+| #115 | does howling rise with ancient ancestry | 0.05 | 1,037 dogs | 3,206 |
+| #119 | does growl length sway listeners | 0.40 | 23 dogs | 65 |
+| #121 | do pants identify a dog beyond loudness | 0.11 | 9 dogs | 24 |
+| #124 | do cats call more while exploring | 0.10 | 22 cats | 56 |
+
+The other inconclusive tests (#125 for meows, #127, #130) name no difference worth finding, so no number is given.
+
+### Independent check
+
+A second agent wrote its own table from the run records before opening this one, and its own code. Same values for all 11 supported tests and the same verdict; the older list equals T-108's; no pull request is in both. It was not fully blind: its brief named the ten of eleven. Its further looks:
+
+- **The ten stay kept** with every one-sided p doubled or not, without #60, without the four drafts, and with tests on the same animals merged by their smallest p.
+- **#133 is the weakest of them.** It is lost with 38 more tests without an effect, without its largest litter, or with a t-test over 11 litters.
+- With the largest p of tests on the same animals, the group of #118, #117 and #121 would not pass.
+
+### Corrections after the check
+
+None changes a verdict. The first output is kept.
+
+- #134 and #135 now point to the commits that hold their results.
+- #130 lies on the wrong side of its bar, so its p is 1 by T-108's rule, not 0.77.
+- #121 had its interval as a second requirement, unlike the other tests with the same rule. It is one requirement now.
+- Units are what the intervals resample: dates for #105 and #117, homes for #106, litters for #133.
+- **Two sizes are withdrawn:** 0.05 for #130 and for the meows of #125. Their plans named them as detectable or not, not as worth finding.
+- Reasons for leaving tests out: #104, #109 and #110 were scored, unlike the plan says, but not as planned or not with cleared rights. #84 was missing from the list; its estimates are withdrawn. With #104, #109 and #110 added, the checker finds the same verdict.
+
+### What the kept results say together
+
+Six working rules for a translator. Each rests on few studies, most on one place, and none says what a call means.
+
+1. **Compare an animal with itself.** Whether a dog barks or whines is partly its habit (#131). What a call goes with was found inside dogs and inside cats (#125, #128, #129).
+2. **Keep kinds of call apart.** The same dog wags its tail less in whining than in barking minutes (#129).
+3. **Note the place in the series.** At six weeks a kitten's call from the start of a recording is shorter than one from later (#134).
+4. **Do not trust a voice match from one recording.** Three weeks later it is much weaker (#133).
+5. **Record what the animal meets and does.** Pulls, contact and activity go with calls (#125, #126, #128), and each of these could be prompted by something else at the same time.
+6. **Say how well people agree on the labels.** For calls this is often missing or moderate ([#132](https://github.com/lazarevtill/pets2human/pull/132), inconclusive).
+
+### Limits
+
+- The correction covers primary comparisons only. Exploratory looks, hundreds of them, are not in it.
+- Most of the ten have not been repeated on other animals. That is the next step for each of them, before any more tests on the same tables.
+
+### Not checked
+
+The raw data of the tests, and T-108's numbers against their records.
+
+### Roles and sources
+
+- Owner @lazarevtill. One agent wrote the plan, the table, the code and the text. A second agent did the independent check.
+- External inputs: none.
+- [Log](../../LOG.md), [sources](../../SOURCES.md) and [discovery review](../../DISCOVERY_REVIEWS.md): one row each

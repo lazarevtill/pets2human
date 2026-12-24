@@ -118,8 +118,9 @@ def audit(new_rows, old_rows):
            "all_tests_intervals_first": judge(tests(new_rows, prefer_interval=True), old),
            "all_tests_with_held": judge(tests(new_rows, held=True), old)}
     out["verdict"] = "all new supported results are kept" if not out["all_tests"]["lost_bh"] else "not kept: " + ", ".join(out["all_tests"]["lost_bh"])
-    out["p_from_interval"] = sorted({f"#{r['pr']}{r['tag']}" for r in new_rows if r["status"] == "in" and not r["p_reported"].strip()
-                                     and r["wrong_side"].strip() != "1"})
+    name = lambda r: f"#{r['pr']}{r['tag']}"
+    wrong = {name(r) for r in new_rows if r["wrong_side"].strip() == "1"}  # their p is 1, whatever the interval
+    out["p_from_interval"] = sorted({name(r) for r in new_rows if r["status"] == "in" and not r["p_reported"].strip()} - wrong)
     out["units_needed_rough"] = {f"#{r['pr']}{r['tag']}": {"units_now": int(float(r["units"])), "difference": float(r["target"]), "needed": units_needed(r)}
                            for r in new_rows if r["verdict"] == "inconclusive" and units_needed(r)}
     out["left_out"] = {f"#{r['pr']}{r['tag']}": r["note"] for r in new_rows if r["status"] != "in"}
