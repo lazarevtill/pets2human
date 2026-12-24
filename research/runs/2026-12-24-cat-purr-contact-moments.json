@@ -1,0 +1,72 @@
+{
+ "source": "Rehn (2017), doi 10.6084/m9.figshare.5419210, CC0 1.0",
+ "plan": "b46928e",
+ "scored_at": "9d300c4",
+ "purr": {
+  "cats_calling": 6,
+  "call_samples": 73,
+  "calls_in_contact": 27,
+  "contact_share_of_these_cats": 0.1505,
+  "excess": 0.1472,
+  "null_mean": -0.0017,
+  "null_sd": 0.0448,
+  "p": 0.0005
+ },
+ "verdict": "supported in these cats",
+ "purr_leave_one_cat_out": [
+  [
+   0.1124,
+   0.0492
+  ],
+  [
+   0.1169,
+   0.0076
+  ],
+  [
+   0.1399,
+   0.0009
+  ],
+  [
+   0.1509,
+   0.0004
+  ],
+  [
+   0.1869,
+   0.0005
+  ],
+  [
+   0.2001,
+   0.0001
+  ]
+ ],
+ "purr_before_leaving": {
+  "cats_calling": 3,
+  "call_samples": 24,
+  "calls_in_contact": 1,
+  "contact_share_of_these_cats": 0.1395,
+  "excess": 0.0005,
+  "null_mean": 0.0029,
+  "null_sd": 0.0457,
+  "p": 0.9556
+ },
+ "purr_after_return": {
+  "cats_calling": 6,
+  "call_samples": 49,
+  "calls_in_contact": 26,
+  "contact_share_of_these_cats": 0.1902,
+  "excess": 0.219,
+  "null_mean": -0.0042,
+  "null_sd": 0.0647,
+  "p": 0.0005
+ },
+ "meow": {
+  "cats_calling": 9,
+  "call_samples": 77,
+  "calls_in_contact": 15,
+  "contact_share_of_these_cats": 0.1209,
+  "excess": 0.0679,
+  "null_mean": 0.0001,
+  "null_sd": 0.037,
+  "p": 0.0669
+ }
+}

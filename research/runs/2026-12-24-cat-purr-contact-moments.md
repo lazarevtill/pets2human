@@ -1,6 +1,9 @@
 # Run: do purrs fall in the same moments as body contact with the owner?
 
-- Status: **plan frozen, not scored**
+**Short answer: in these recordings purrs share 5-second samples with contact more than chance allows, but one cat carries most of it.** 27 of 73 purr samples fell in contact, 0.15 more than expected (p = 0.0005). Without that one cat the result is borderline (p = 0.049, or 0.07 to 0.08 with another reasonable choice).
+Six cats purred. This says nothing about cats in general.
+
+- Status: **supported in these cats by the frozen rule, leaning on one cat**. Plan `b46928e`, scored once at `9d300c4`. Rebuilt blind by a second agent, same numbers ([independent check](#independent-check))
 - Species and scope: 14 single-housed pet cats at home, filmed by fixed cameras, every 5 seconds, in the 5 minutes before the owner leaves and the 5 minutes after the return, on two days. Tables, no audio
 - Track: [T-126](https://github.com/lazarevtill/pets2human/pull/126). Follows [T-125](https://github.com/lazarevtill/pets2human/pull/125). Owner @lazarevtill; one agent did the data, analysis and writing; a second agent rebuilds the result blind after scoring
 - Source: S422, Therese Rehn (2017), [raw data](https://doi.org/10.6084/m9.figshare.5419210) (figshare file 9348292, MD5 `e7c207ae…`) of Matilda Eriksson, Linda J. Keeling and Therese Rehn, [Cats and owners interact more with each other after a longer duration of separation](https://doi.org/10.1371/journal.pone.0185599), PLOS ONE 12(10):e0185599
@@ -60,3 +63,58 @@ python -m unittest tests.test_cat_purr_contact_moments
 python -m experiments.cat_purr_contact_moments inspect TABLE.xlsx
 python -m experiments.cat_purr_contact_moments score TABLE.xlsx
 ```
+
+---
+
+## Results
+
+Scored once at `9d300c4`, exit 0. [Output](2026-12-24-cat-purr-contact-moments.json). Excess: share of contact in the call samples, minus the cat's own share and the course shared with the other cats.
+
+| Samples with the owner present, cat in view | Cats | Call samples | In contact | Excess | p |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Purrs (primary)** | 6 | 73 | 27 | **+0.147** | **0.0005** |
+| Purrs, before the owner leaves | 3 | 24 | 1 | +0.001 | 0.96 |
+| Purrs, after the return | 6 | 49 | 26 | +0.219 | 0.0005 |
+| Meows | 9 | 77 | 15 | +0.068 | 0.067 |
+
+**Leaving out one purring cat at a time:** the excess stays between +0.112 and +0.200. Five of the six p-values are below 0.01. Without the cat that gives 23 purr samples, p is **0.049**.
+
+- **By the frozen table: supported in these cats.** The plan also asks whether the result holds only with one cat in. It holds without that cat by a hair, and not under every reasonable choice (below). So the honest reading is: mostly one cat.
+- **All of the link lies after the owner's return.** Before leaving, about 1 purr sample in contact was expected and 1 was seen. That is too few to test.
+- **Meows:** no result.
+
+### Independent check
+
+A second agent rebuilt the test from the plan with its own seed: the same excess values, p = 0.0006 for the primary. It found no bug that changes a result.
+
+- **The plan was silent on one point that matters.** When a cat is left out, does it also leave the course of the others? The scored code drops it from both (p = 0.049 to 0.050 with 3 million shifts). If it stays in the course, p is 0.07 to 0.08.
+- **One by one:** only that cat (p = 0.0008) and a cat with 3 purr samples (p = 0.003) show the link alone. The two other frequent purrers, with 24 and 20 samples, do not (p = 0.75 and 0.46).
+
+Its further tests, all exploratory, with dozens of comparisons and no correction:
+
+- The primary holds with shifts of at least 30 to 60 seconds, with whole purr bouts as units (p = 0.001; 0.007 without the main cat), and without removing the shared course.
+- Contact started by the owner: p = 0.005. Started by the cat: p = 0.14.
+- Contact is not raised in the sample before a purr, only in the same and the next one.
+- **13 of 51 purr bouts start in the same sample as a contact bout, against 2.9 expected.** All six cats contribute, and it holds without any one of them. This is the clearest pattern, found after the score, so it needs new data.
+
+### Rivals left
+
+- **The owner's attention as a whole.** Purrs go with the owner's *speech* more strongly than with contact (0.215, mostly in the main cat). When the owner is silent the contact link is 0.045 (p = 0.33).
+- **Hearing and coding.** With the owner home, a purr was coded in 3.1% of the samples with the cat in view and 0.7% of those without. One observer coded everything.
+
+### Corrections to the plan (after scoring)
+
+- "Contact with the owner is not needed for a coded purr" rests on one cat: it gives 114 of the 119 purr samples without the owner.
+- "Contact" in the authors' list means the cat rubbing on the owner, or the owner petting or lifting the cat. It is not every touch.
+
+### What this adds to T-125
+
+[T-125](https://github.com/lazarevtill/pets2human/pull/125) found purrs in three-minute episodes with more contact, in 56 cats, and could not rule out that the filming person was simply closer. Here the cameras stood still and the pattern goes the same way. With six purring cats, and one of them carrying most of it, this is a hint and not a confirmation.
+
+**One next test.** Do purr bouts start together with contact bouts, scored exactly as above, in new cats sampled by the second, with the owner's speech coded? No such open set is known here.
+
+### Roles and sources
+
+- Owner @lazarevtill. One agent did the data, analysis and writing. A second agent did the independent check.
+- Data: Therese Rehn, [figshare 5419210](https://doi.org/10.6084/m9.figshare.5419210), 2017, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/), raw data of Matilda Eriksson, Linda J. Keeling and Therese Rehn, [PLOS ONE 12(10):e0185599](https://doi.org/10.1371/journal.pone.0185599).
+- [Log](../../LOG.md), [sources](../../SOURCES.md) and [discovery review](../../DISCOVERY_REVIEWS.md): one row each
