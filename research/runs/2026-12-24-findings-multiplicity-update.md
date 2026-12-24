@@ -96,7 +96,7 @@ Computed at `4187f97`, exit 0; corrected as listed below. [Output, first and cor
 | #129 | Less tail wagging in whining than in barking minutes | 0.0004 | 0.0021 | yes | one difference in general activity |
 | #118 | A dog's pant profile carries over to a second microphone | 0.0002 | 0.0011 | yes | one recording date carries it |
 | #126 | Purrs share 5-second samples with contact, six cats | 0.0005 | 0.0021 | yes | one cat carries it; without that cat 0.10 |
-| #134 | Kittens' calls get longer over the first 20 or so | 0.0098 | 0.025 | no | settling in at the start |
+| #134 | Kittens' later calls in a recording tend to be longer | 0.0098 | 0.025 | no | settling in at the start |
 | #128 | More pulls on vocal than on quiet walks | 0.010 | 0.025 | no | something met on the walk prompts both |
 | #122 | Howling goes with spitz more than with hound ancestry | 0.012 | 0.029 | no | fails its own check on breed names given by owners |
 | #133 | A kitten's voice carries over three weeks | 0.015 | 0.035 | no | weakest of the kept: body size; falls without one litter |
@@ -145,13 +145,14 @@ Six working rules for a translator. Each rests on few studies, most on one place
 
 1. **Compare an animal with itself.** Whether a dog barks or whines is partly its habit (#131). What a call goes with was found inside dogs and inside cats (#125, #128, #129).
 2. **Keep kinds of call apart.** The same dog wags its tail less in whining than in barking minutes (#129).
-3. **Note the place in the series.** At six weeks a kitten's call from the start of a recording is shorter than one from later (#134).
+3. **Note the place in the series.** A kitten's later calls in a recording tend to be longer (#134; seen at six weeks, not at three, which is exploratory).
 4. **Do not trust a voice match from one recording.** Three weeks later it is much weaker (#133).
 5. **Record what the animal meets and does.** Pulls, contact and activity go with calls (#125, #126, #128), and each of these could be prompted by something else at the same time.
 6. **Say how well people agree on the labels.** For calls this is often missing or moderate ([#132](https://github.com/lazarevtill/pets2human/pull/132), inconclusive).
 
 ### Limits
 
+- **"Kept" means only: not explained by the number of tests.** It says nothing about the main weaknesses in the table, which stay open for every kept result, the six that pass all corrections included.
 - The correction covers primary comparisons only. Exploratory looks, hundreds of them, are not in it.
 - Most of the ten have not been repeated on other animals. That is the next step for each of them, before any more tests on the same tables.
 
