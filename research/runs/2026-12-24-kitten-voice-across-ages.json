@@ -1,0 +1,174 @@
+{
+ "source": "Szenczi (2025), doi 10.6084/m9.figshare.29386538, CC BY 4.0; measures recombined into totals",
+ "plan": "c0c302b, amended ec1f1fc",
+ "scored_at": "ec1f1fc",
+ "primary": {
+  "kittens": 34,
+  "share": 0.6328,
+  "p": 0.0073,
+  "chance_spread": 0.055,
+  "litters": 11,
+  "ci": [
+   0.5195,
+   0.7167
+  ]
+ },
+ "verdict": "supported: the voice carries over",
+ "only_littermates_of_the_same_sex": {
+  "kittens": 26,
+  "share": 0.7147,
+  "p": 0.0004,
+  "chance_spread": 0.071,
+  "litters": 9,
+  "ci": [
+   0.5833,
+   0.7847
+  ]
+ },
+ "against_kittens_of_other_litters": {
+  "kittens": 35,
+  "share": 0.7304,
+  "p": 0.0001,
+  "chance_spread": 0.0447,
+  "litters": 12,
+  "ci": [
+   0.656,
+   0.7909
+  ]
+ },
+ "one_measure": {
+  "pitch": {
+   "kittens": 34,
+   "share": 0.6451,
+   "p": 0.0112,
+   "chance_spread": 0.0652,
+   "litters": 11,
+   "ci": [
+    0.52,
+    0.7458
+   ]
+  },
+  "pitch range": {
+   "kittens": 34,
+   "share": 0.6123,
+   "p": 0.0086,
+   "chance_spread": 0.0463,
+   "litters": 11,
+   "ci": [
+    0.5278,
+    0.72
+   ]
+  },
+  "place of the pitch peak": {
+   "kittens": 34,
+   "share": 0.6275,
+   "p": 0.02,
+   "chance_spread": 0.0624,
+   "litters": 11,
+   "ci": [
+    0.5,
+    0.7313
+   ]
+  },
+  "length": {
+   "kittens": 34,
+   "share": 0.5833,
+   "p": 0.0542,
+   "chance_spread": 0.0512,
+   "litters": 11,
+   "ci": [
+    0.4457,
+    0.6746
+   ]
+  },
+  "tonality": {
+   "kittens": 34,
+   "share": 0.5157,
+   "p": 0.3981,
+   "chance_spread": 0.0551,
+   "litters": 11,
+   "ci": [
+    0.4078,
+    0.61
+   ]
+  },
+  "jitter": {
+   "kittens": 34,
+   "share": 0.5338,
+   "p": 0.2461,
+   "chance_spread": 0.0494,
+   "litters": 11,
+   "ci": [
+    0.4342,
+    0.6354
+   ]
+  }
+ },
+ "scaling_one_spread": {
+  "kittens": 34,
+  "share": 0.6324,
+  "p": 0.0055,
+  "chance_spread": 0.0525,
+  "litters": 11,
+  "ci": [
+   0.5357,
+   0.7057
+  ]
+ },
+ "scaling_ranks": {
+  "kittens": 34,
+  "share": 0.7343,
+  "p": 0.0001,
+  "chance_spread": 0.0664,
+  "litters": 11,
+  "ci": [
+   0.6156,
+   0.8317
+  ]
+ },
+ "without_kittens_with_two_recordings": {
+  "kittens": 21,
+  "share": 0.6976,
+  "p": 0.0011,
+  "chance_spread": 0.0655,
+  "litters": 6,
+  "ci": [
+   0.6265,
+   0.75
+  ]
+ },
+ "without_pitch": {
+  "kittens": 34,
+  "share": 0.6196,
+  "p": 0.0097,
+  "chance_spread": 0.0517,
+  "litters": 11,
+  "ci": [
+   0.5276,
+   0.6904
+  ]
+ },
+ "odd_against_even_calls_week_3": {
+  "kittens": 34,
+  "share": 0.9824,
+  "p": 0.0001,
+  "chance_spread": 0.0837,
+  "litters": 11,
+  "ci": [
+   0.9444,
+   1.0
+  ]
+ },
+ "odd_against_even_calls_week_6": {
+  "kittens": 34,
+  "share": 0.9216,
+  "p": 0.0001,
+  "chance_spread": 0.0826,
+  "litters": 11,
+  "ci": [
+   0.7917,
+   1.0
+  ]
+ },
+ "littermate_minus_stranger_distance": -0.1137
+}
