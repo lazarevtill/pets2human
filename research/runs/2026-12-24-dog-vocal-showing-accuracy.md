@@ -2,7 +2,7 @@
 
 - Status: **plan frozen, not scored**
 - Species and scope: 30 pet dogs with their owners, 8 trials each. Only the dog knew which of four boxes held its toy. Tables of counts, no audio
-- Track: new. Owner @lazarevtill; one agent did the data, analysis and writing; a second agent rebuilds the result blind after scoring
+- Track: [T-130](https://github.com/lazarevtill/pets2human/pull/130). Owner @lazarevtill; one agent did the data, analysis and writing; a second agent rebuilds the result blind after scoring
 - Source: S426, Melanie Henschel, James Winters, Thomas F. Müller and Juliane Bräuer (2020), [Effect of shared information and owner behavior on showing in dogs](https://doi.org/10.1007/s10071-020-01409-9), Animal Cognition 23:1019–1034, Online Resource 2 (MD5 `f0d8fa31…`)
 - Permission: article and supplement are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), which allows this analysis with credit. Changes: counts recombined into totals. Rows per dog, with breed and age, are not published here
 - Labels, coded from video by the authors: a **showing** is a pointing part (looking at a box, moving towards it, being next to it, standing up at it) together with, or within two seconds of, an attention part (looking at the owner, moving to the owner, or vocalising). **Vocalising** joins barks, howls and whimpers. None is a meaning or an emotion
