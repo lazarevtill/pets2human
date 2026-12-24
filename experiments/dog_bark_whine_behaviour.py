@@ -49,8 +49,8 @@ def contributions(dog, stratum, x, y):
 
 
 def test(top, bottom):
-    """Differences with dog-resampled 95% intervals, and p-values adjusted for all behaviours: the largest |t| after
-    flipping the sign of whole dogs."""
+    """Differences with dog-resampled 95% intervals, each alone and all ten together, and p-values adjusted for all
+    behaviours: the largest |t| after flipping the sign of whole dogs."""
     rng = np.random.default_rng(SEED)
     scale = np.sqrt((top ** 2).sum(0))
     scale[scale == 0] = np.inf
@@ -60,9 +60,12 @@ def test(top, bottom):
     pick = rng.integers(0, len(top), (DRAWS, len(top)))
     boot = top[pick].sum(1) / bottom[pick].sum(1)[:, None]
     lo, hi = np.quantile(boot, [.025, .975], axis=0)
+    est, se = top.sum(0) / bottom.sum(), np.maximum(boot.std(0), 1e-12)
+    reach = np.quantile((np.abs(boot - est) / se).max(1), .95) * se  # wide enough for all behaviours at once
     exceed = lambda null, t: float((1 + (null >= abs(t) - 1e-12).sum()) / (1 + DRAWS))
     loo = (top.sum(0) - top) / (bottom.sum() - bottom)[:, None]
-    return {b: {"difference": float(top[:, i].sum() / bottom.sum()), "ci": [float(lo[i]), float(hi[i])],
+    return {b: {"difference": float(est[i]), "ci": [float(lo[i]), float(hi[i])],
+                "ci_all_together": [float(est[i] - reach[i]), float(est[i] + reach[i])],
                 "p_adjusted": exceed(null.max(1), t[i]), "p_single": exceed(null[:, i], t[i]),
                 "leave_one_dog_out": [float(loo[:, i].min()), float(loo[:, i].max())]}
             for i, b in enumerate(BEHAVIOURS)}

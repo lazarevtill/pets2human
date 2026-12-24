@@ -32,6 +32,12 @@ class CallTest(unittest.TestCase):
         self.assertEqual(t.verdict(run(world(link=0.25))), "supported: Pawing_at_door")
         self.assertAlmostEqual(run(world(link=0.25, dogs=400))["Pawing_at_door"]["difference"], 0.25, delta=0.05)
 
+    def test_joint_intervals_cover_all_behaviours_at_once(self):
+        r = [run(world(seed=s, dogs=30)) for s in range(40)]
+        inside = lambda x, name: all(x[b][name][0] <= 0 <= x[b][name][1] for b in t.BEHAVIOURS)
+        self.assertGreaterEqual(sum(inside(x, "ci_all_together") for x in r), 34)
+        self.assertLess(sum(inside(x, "ci") for x in r), 34)
+
     def test_differences_between_dogs_do_not_count(self):
         self.assertEqual(t.verdict(run(world(trait=2))), "not shown")
 

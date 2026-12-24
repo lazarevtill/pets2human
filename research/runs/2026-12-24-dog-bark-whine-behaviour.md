@@ -56,6 +56,16 @@ These cannot change the verdict.
 - In a row of kennels a neighbour's bark can be noted for the wrong dog.
 - Dogs that were locked in the inner part, or filmed in heavy rain, are missing. One shelter, May to December 2012.
 
+## Amendment before scoring (2026-12-24, after the maintainer's comment on `5424921`)
+
+Nothing had been scored. The test and the verdict rule stay as they are.
+
+- **"Not shown" means no clear difference in these dogs.** It does not mean that the kind of call adds nothing. The sentence under "Question" that says so is withdrawn.
+- **Joint intervals are added:** next to each 95% interval, one that is wide enough for all ten behaviours at once (from the largest standardised error over behaviours in the same 10,000 resamples). They show which sizes stay possible.
+- **Who can be compared:** only 45 of 289 dogs both barked more in one minute and whined more in another, with the same observer type and at the front all the time. Dogs that always do the same, dogs with one video and dogs that stay back are not covered.
+- **Observers:** the person in front of the kennel is part of the situation. Eleven women took turns, and the table does not say who.
+- A link between a call and a behaviour is not a meaning.
+
 ## Command
 
 `TABLE.xlsx` is the Dryad file; needs numpy, pandas and openpyxl.
