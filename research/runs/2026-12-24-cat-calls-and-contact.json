@@ -1,0 +1,183 @@
+{
+ "source": "Kappel, Materne and Gansloßer (2025), doi 10.3390/ani15243521, supplement S3, CC BY 4.0",
+ "plan": "c10a1aa",
+ "scored_at": "5f69c18",
+ "note": "above_zero and below_zero corrected for rounding after scoring; everything else is the scored output",
+ "purr": {
+  "matched": {
+   "cats": 56,
+   "mean": 0.0641,
+   "ci": [
+    0.0409,
+    0.0896
+   ],
+   "above_zero": 42,
+   "below_zero": 9,
+   "p": 0.0001
+  },
+  "raw": {
+   "cats": 56,
+   "mean": 0.0724,
+   "ci": [
+    0.0473,
+    0.1
+   ],
+   "above_zero": 43,
+   "below_zero": 8,
+   "p": 0.0001
+  },
+  "leave_one_cat_out": [
+   0.0591,
+   0.0667
+  ]
+ },
+ "meow": {
+  "matched": {
+   "cats": 39,
+   "mean": -0.0185,
+   "ci": [
+    -0.0507,
+    0.0134
+   ],
+   "above_zero": 16,
+   "below_zero": 23,
+   "p": 0.288
+  },
+  "raw": {
+   "cats": 39,
+   "mean": -0.0078,
+   "ci": [
+    -0.038,
+    0.0225
+   ],
+   "above_zero": 22,
+   "below_zero": 17,
+   "p": 0.6271
+  },
+  "leave_one_cat_out": [
+   -0.0245,
+   -0.012
+  ]
+ },
+ "verdict": "supported for purrs only",
+ "purr_minus_meow_same_cats": {
+  "matched": {
+   "cats": 29,
+   "mean": 0.0718,
+   "ci": [
+    0.0289,
+    0.1179
+   ],
+   "above_zero": 22,
+   "below_zero": 6,
+   "p": 0.003
+  },
+  "raw": {
+   "cats": 29,
+   "mean": 0.0682,
+   "ci": [
+    0.0228,
+    0.1166
+   ],
+   "above_zero": 21,
+   "below_zero": 7,
+   "p": 0.0064
+  }
+ },
+ "purr_partner_films": {
+  "matched": {
+   "cats": 55,
+   "mean": 0.0718,
+   "ci": [
+    0.0431,
+    0.1036
+   ],
+   "above_zero": 36,
+   "below_zero": 8,
+   "p": 0.0001
+  },
+  "raw": {
+   "cats": 55,
+   "mean": 0.0818,
+   "ci": [
+    0.0504,
+    0.1168
+   ],
+   "above_zero": 35,
+   "below_zero": 9,
+   "p": 0.0001
+  }
+ },
+ "purr_other_person_films": {
+  "matched": {
+   "cats": 39,
+   "mean": 0.0472,
+   "ci": [
+    0.016,
+    0.0799
+   ],
+   "above_zero": 17,
+   "below_zero": 8,
+   "p": 0.0064
+  },
+  "raw": {
+   "cats": 39,
+   "mean": 0.0571,
+   "ci": [
+    0.0253,
+    0.0898
+   ],
+   "above_zero": 21,
+   "below_zero": 4,
+   "p": 0.0014
+  }
+ },
+ "meow_partner_films": {
+  "matched": {
+   "cats": 33,
+   "mean": -0.0126,
+   "ci": [
+    -0.0571,
+    0.0363
+   ],
+   "above_zero": 14,
+   "below_zero": 19,
+   "p": 0.6102
+  },
+  "raw": {
+   "cats": 33,
+   "mean": 0.0007,
+   "ci": [
+    -0.0439,
+    0.0507
+   ],
+   "above_zero": 14,
+   "below_zero": 19,
+   "p": 0.9809
+  }
+ },
+ "meow_other_person_films": {
+  "matched": {
+   "cats": 25,
+   "mean": -0.014,
+   "ci": [
+    -0.0547,
+    0.0269
+   ],
+   "above_zero": 8,
+   "below_zero": 15,
+   "p": 0.5376
+  },
+  "raw": {
+   "cats": 25,
+   "mean": -0.0056,
+   "ci": [
+    -0.0433,
+    0.032
+   ],
+   "above_zero": 13,
+   "below_zero": 10,
+   "p": 0.7884
+  }
+ }
+}
