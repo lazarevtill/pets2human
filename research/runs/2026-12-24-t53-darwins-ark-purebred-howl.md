@@ -297,6 +297,21 @@ the breed text never enter an output. Dog IDs, kinship pairs and per-dog rows st
 reach Git or reports. Public output: original code, counts, rank correlations, shares, intervals and p
 values, and breed names from the reference panel.
 
+## Pre-scoring count (harness commit, before any answer was read)
+
+Added with the harness; the plan above is unchanged. `--count` mode read only `breedcalls.csv` and
+the owner-label flag from `dogs.csv`; it opened no answer and no kinship value. Output:
+[count JSON](2026-12-24-t53-darwins-ark-purebred-howl-count.json).
+
+- 1,084 near-purebred dogs; 134 have an owner breed field that matches the frozen rule.
+- Before the exclusion: S carriers 43 (28 at 0.45 or more), H carriers 92 (46 at 0.45 or more), as
+  the scout counted.
+- After the exclusion: 950 dogs; S carriers **16** (2 at 0.45 or more), H carriers 42 (3 at 0.45 or
+  more).
+
+So the owner-label control is at the edge of the frozen 15-carrier bar before relatives and dogs
+without a Q17 answer are removed. It may well end up not testable. The bar stays at 15.
+
 ## Data already inspected before this commit
 
 - **This agent** opened no member of the zip before this commit. It read #115's run record and
