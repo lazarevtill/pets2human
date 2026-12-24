@@ -1,4 +1,4 @@
-"""Do cats that are petted longer purr longer? A repeat of #125 on other cats (S430, side check S431)
+"""Do cats that are petted longer purr longer? A between-cat test related to #125 (S430, side check S431)
 
     python -m experiments.cat_purr_petting_repeat inspect PEERJ.xlsx SPRINGER.xlsx   # counts only
     python -m experiments.cat_purr_petting_repeat score PEERJ.xlsx SPRINGER.xlsx     # once, after the plan is pushed
@@ -100,8 +100,8 @@ def within(calls, touch):
 
 def verdict(r):
     if r["p"] < 0.05 and r["ci"][0] > 0:
-        return "repeated: cats petted longer purr longer"
-    return "not repeated: no link of 0.3 or more" if r["ci"][1] < 0.3 else "inconclusive"
+        return "between-cat link found: cats petted longer purr longer"
+    return "no between-cat link of 0.3 or more" if r["ci"][1] < 0.3 else "inconclusive"
 
 
 def inspect(home, visit):

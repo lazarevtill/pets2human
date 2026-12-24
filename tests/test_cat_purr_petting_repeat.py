@@ -16,9 +16,9 @@ class RepeatTest(unittest.TestCase):
     def test_verdicts(self):
         rng = np.random.default_rng(0)
         x = rng.normal(size=30)
-        self.assertTrue(t.verdict(t.spearman(x, x + rng.normal(size=30))).startswith("repeated"))
-        self.assertTrue(t.verdict(t.spearman(x, -x + rng.normal(size=30))).startswith("not repeated"))
-        hits = sum(t.verdict(t.spearman(rng.normal(size=30), rng.normal(size=30))).startswith("repeated") for _ in range(40))
+        self.assertTrue(t.verdict(t.spearman(x, x + rng.normal(size=30))).startswith("between-cat link found"))
+        self.assertTrue(t.verdict(t.spearman(x, -x + rng.normal(size=30))).startswith("no between-cat link"))
+        hits = sum(t.verdict(t.spearman(rng.normal(size=30), rng.normal(size=30))).startswith("between-cat link found") for _ in range(40))
         self.assertLessEqual(hits, 4)
 
     def test_ranks_and_correlation_by_hand(self):

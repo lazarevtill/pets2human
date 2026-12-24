@@ -1,8 +1,8 @@
-# Run: do cats that are petted longer purr longer? A repeat of T-125 on other cats
+# Run: do cats that are petted longer purr longer? A between-cat test related to T-125
 
-- Status: **plan frozen, not scored**
+- Status: **plan frozen, amended before scoring (verdict names), not scored**
 - Species and scope: 30 pet cats at home with the woman they live with, one filmed interaction of 15 minutes each. Side check: 30 other cats in two visits. Tables of seconds and counts, no audio
-- Track: repeat of [T-125](https://github.com/lazarevtill/pets2human/pull/125). Owner @lazarevtill; one agent did the data, analysis and writing; a second agent rebuilds the result blind after scoring
+- Track: related to [T-125](https://github.com/lazarevtill/pets2human/pull/125). Owner @lazarevtill; one agent did the data, analysis and writing; a second agent rebuilds the result blind after scoring
 - Sources: **S430**, Elizabeth A. Johnson, Arianna Portillo, Nikki E. Bennett and Peter B. Gray (2021), [Exploring women's oxytocin responses to interactions with their pet cats](https://doi.org/10.7717/peerj.12393), PeerJ 9:e12393, supplemental file 1 (MD5 `2cddd2c9…`). **S431**, Madoka Hattori, Kodzue Kinoshita, Atsuko Saito and Shinya Yamamoto (2024), [Exogenous oxytocin increases gaze to humans in male cats](https://doi.org/10.1038/s41598-024-59161-w), Scientific Reports 14:8953, Table S2 (MD5 `37528c7f…`)
 - Permission: both articles with their supplements are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (version checked in the Crossref records of both publishers). Changes: seconds and counts recombined into totals. The first table also holds the women's age, background and hormone values; these columns are not used and no row is published
 - Labels, coded from video by the authors. S430: **purred**, seconds of "low, continuous rhythmical tone produced during respiration while the cat's mouth is closed"; **contact**, seconds of gentle petting plus seconds of other gentle skin contact. None is a meaning or an emotion
@@ -51,6 +51,21 @@ These cannot change the verdict.
 - The women filmed themselves or had it filmed. Rival 1 stays open, as in T-125.
 - In 23 homes more than one cat was around. Purring of another cat may have been noted.
 - 30 cats are few.
+
+## Amendment before scoring (2026-12-24, after an independent review of the plan)
+
+Nothing had been scored. The statistic, the thresholds, the seed and the secondaries stay as they are. **The names of the verdicts were wrong and are replaced:**
+
+| Result | Verdict, new name | Old name, withdrawn |
+| --- | --- | --- |
+| p below 0.05 and interval above 0 | **Between-cat link found** | "Repeated" |
+| Otherwise, interval ends below 0.3 | **No between-cat link of 0.3 or more** | "Not repeated" |
+| Otherwise | **Inconclusive** | |
+
+- **Why:** T-125 compared each cat with itself. This test compares cats with each other. A link here can come entirely from differences between cats (rival 3), and no link here would not count against a link inside cats.
+- **No outcome of this test repeats or refutes T-125, or changes its place in the count of all tests ([#136](https://github.com/lazarevtill/pets2human/pull/136)).** T-125 still needs a repeat inside other cats.
+- The side check inside cats (S431) cannot do that either, because its calls may be meows.
+- The words "repeat" in the text above, in the file names and in the branch name are from the first version of the plan. They do not describe what this test can show.
 
 ## Command
 
