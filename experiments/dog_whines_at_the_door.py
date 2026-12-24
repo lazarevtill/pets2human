@@ -1,4 +1,4 @@
-"""While the owner is away, do a dog's whines fall in the same minutes as its time at the door? (S429)
+"""While the owner is away, do a dog's whines fall in the same episodes as its time at the door? (S429)
 
     python -m experiments.dog_whines_at_the_door inspect Database.CSV   # counts only, calls never joined to the door
     python -m experiments.dog_whines_at_the_door score Database.CSV     # once, after the plan is pushed

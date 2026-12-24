@@ -1,6 +1,9 @@
 # Run: while the owner is away, do a dog's whines fall in the same episodes as its time at the door?
 
-- Status: **plan frozen, not scored**
+**Short answer: barely, and not enough to rely on.** In 40 pet dogs, over the three episodes without the owner, the episode of a randomly picked whine held on average 38.6% of the dog's own door-sniffing time, against 33.2% of other dogs' (difference 5.3 points, 95% interval 0.4 to 10.7, p = 0.046).
+The result depends on single dogs, comes only from the episode in which the dog was alone, and does not survive the count of all tests of this project.
+
+- Status: **supported by the frozen rule, borderline; not kept after correction for all tests** ([#136](https://github.com/lazarevtill/pets2human/pull/136)). Plan `e02e52e`, amended before scoring at `785af5c`, scored once at `785af5c`. Rebuilt by a second agent from the plan alone, same numbers ([independent check](#independent-check))
 - Species and scope: 64 pet dogs in the Strange Situation Procedure, seven short episodes each. Table of counts and seconds, no audio
 - Track: [T-135](https://github.com/lazarevtill/pets2human/pull/135). Owner @lazarevtill; one agent did the data, analysis and writing; a second agent rebuilds the result blind after scoring
 - Source: S429, Giacomo Riggio (2025), [Dog stress behaviours and physiology during the SSP](https://doi.org/10.5281/zenodo.17416858), Zenodo, file `Database.CSV` (MD5 `05169901…`), for Riggio, Borrelli, Atilgan, Russo, Diverio and Mariti (2026), [Veterinary Quarterly](https://doi.org/10.1080/01652176.2026.2682284)
@@ -73,3 +76,62 @@ python -m unittest tests.test_dog_whines_at_the_door
 python -m experiments.dog_whines_at_the_door inspect Database.CSV
 python -m experiments.dog_whines_at_the_door score Database.CSV
 ```
+
+---
+
+## Results
+
+Scored once at `785af5c`, exit 0. [Output](2026-12-24-dog-whines-at-the-door.json). Number: share of the dog's own door time in the episode of a random whine, minus the same for the other dogs' door time.
+
+| Over the three episodes without the owner | Dogs | Difference (95% interval) | Above / below 0 | p |
+| --- | ---: | --- | --- | ---: |
+| **Whines and door time (primary)** | 40 | **+0.053 (+0.004 to +0.107)** | 24 / 16 | 0.046 |
+| Whines and number of door visits | 40 | +0.040 (−0.005 to +0.092) | 22 / 18 | 0.103 |
+| Whines and moving | 44 | +0.013 (−0.038 to +0.063) | 26 / 18 | 0.587 |
+| Whines and escape attempts | 13 | +0.068 (−0.089 to +0.213) | 9 / 4 | 0.303 |
+| Barks and door time | 19 | −0.070 (−0.168 to +0.005) | 9 / 10 | 0.073 |
+| Barks and moving | 18 | +0.000 (−0.048 to +0.053) | 9 / 9 | 0.991 |
+| Whines and door time, all seven episodes | 43 | +0.049 (+0.007 to +0.095) | 25 / 18 | 0.019 |
+
+- **By the frozen table: supported.** p is 0.046 and the interval starts at 0.004. The forecast was "+0.05, inconclusive or just supported".
+- **All seven episodes give no larger number,** so rival 2, dogs that do more of everything when the owner is away, does not show up here.
+- Counting visits instead of seconds, the interval includes zero.
+
+### Independent check
+
+A second agent rebuilt the test from the amended plan before opening the code or the score. All estimates are the same; p = 0.045 with its own seed. Its further looks (about 70, exploratory, not corrected):
+
+- **The whole link is episode 5, alone, against 3 and 6, with a stranger** (+0.055, p = 0.009). Between episodes 3 and 6 there is nothing (−0.002, p = 0.92).
+- **It hangs on single dogs.** Leaving out any one of 18 dogs ends the "supported". Without the strongest dog it is +0.038 (p = 0.14).
+- **Other usual tests miss the line:** a t-test gives p = 0.067, sign flips 0.062, dogs weighted by their whines 0.10.
+- **The door is not shown to be special.** Door time minus moving is +0.022 (−0.045 to +0.086).
+- **Whines and barks differ:** in 17 dogs with both, whines go with door time more than barks do, by 0.116 (0.007 to 0.263; p = 0.014). A lead for new data, no more.
+
+### Rivals left
+
+- **Dogs differ in how much being alone changes them.** A dog that reacts more to it whines more and sniffs at the door more in that one episode. These data cannot tell this from a link between whining and the door. It is the simplest reading.
+- One person coded the videos, both behaviours.
+
+### Corrections to the plan (after scoring)
+
+- **"Time at the door" says too much.** The article's code is "sniffing the door": the dog stands or lies next to it and sniffs, mostly at the gap at the bottom.
+- **Attachment style.** The plan says that whining differs by style. The article finds no main effect of style for any behaviour.
+- "11 dogs whined in only one episode" counts all 46 dogs that whined; among the 40 used here it is 9.
+- One whine longer than three seconds counts as more than one.
+
+### What this can be used for
+
+- Not as a finding. It names a pattern to test in new dogs.
+- It does **not** show that dogs whine at the door, because of the door, or in order to get out.
+
+**One next test.** Dogs left alone twice, with the start and end of every whine and every visit to the door: does a dog whine more in the seconds at the door than in its other seconds alone?
+
+### Not checked
+
+The videos, agreement between coders on whining, and the supplement of the article.
+
+### Roles and sources
+
+- Owner @lazarevtill. One agent did the data, analysis and writing. A second agent did the independent check.
+- Data: Giacomo Riggio, [Zenodo 17416858](https://doi.org/10.5281/zenodo.17416858), 2025, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: counts and seconds recombined into totals.
+- [Log](../../LOG.md), [sources](../../SOURCES.md) and [discovery review](../../DISCOVERY_REVIEWS.md): one row each

@@ -1,0 +1,111 @@
+{
+ "source": "Riggio (2025), doi 10.5281/zenodo.17416858, CC BY 4.0; counts and seconds recombined into totals",
+ "plan": "e02e52e, amended 785af5c",
+ "scored_at": "785af5c",
+ "primary": {
+  "dogs": 40,
+  "mean": 0.0532,
+  "ci": [
+   0.0045,
+   0.1075
+  ],
+  "above_zero": 24,
+  "below_zero": 16,
+  "p": 0.0465,
+  "leave_one_dog_out": [
+   0.0376,
+   0.0615
+  ]
+ },
+ "verdict": "supported: whines fall with time at the door",
+ "door_visits_instead_of_time": {
+  "dogs": 40,
+  "mean": 0.0402,
+  "ci": [
+   -0.0051,
+   0.0919
+  ],
+  "above_zero": 22,
+  "below_zero": 18,
+  "p": 0.1035,
+  "leave_one_dog_out": [
+   0.0239,
+   0.0478
+  ]
+ },
+ "all_seven_episodes": {
+  "dogs": 43,
+  "mean": 0.0489,
+  "ci": [
+   0.0066,
+   0.095
+  ],
+  "above_zero": 25,
+  "below_zero": 18,
+  "p": 0.0193,
+  "leave_one_dog_out": [
+   0.0349,
+   0.0542
+  ]
+ },
+ "whines_and_moving": {
+  "dogs": 44,
+  "mean": 0.0126,
+  "ci": [
+   -0.0382,
+   0.0634
+  ],
+  "above_zero": 26,
+  "below_zero": 18,
+  "p": 0.5867,
+  "leave_one_dog_out": [
+   -0.0038,
+   0.0194
+  ]
+ },
+ "whines_and_escape_attempts": {
+  "dogs": 13,
+  "mean": 0.0681,
+  "ci": [
+   -0.0886,
+   0.213
+  ],
+  "above_zero": 9,
+  "below_zero": 4,
+  "p": 0.3035,
+  "leave_one_dog_out": [
+   0.0357,
+   0.116
+  ]
+ },
+ "barks_and_door": {
+  "dogs": 19,
+  "mean": -0.0698,
+  "ci": [
+   -0.1678,
+   0.0049
+  ],
+  "above_zero": 9,
+  "below_zero": 10,
+  "p": 0.0733,
+  "leave_one_dog_out": [
+   -0.0821,
+   -0.033
+  ]
+ },
+ "barks_and_moving": {
+  "dogs": 18,
+  "mean": 0.0002,
+  "ci": [
+   -0.0482,
+   0.0532
+  ],
+  "above_zero": 9,
+  "below_zero": 9,
+  "p": 0.9908,
+  "leave_one_dog_out": [
+   -0.0159,
+   0.0097
+  ]
+ }
+}
