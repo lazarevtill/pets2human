@@ -2,10 +2,15 @@ import unittest
 
 try:
     import numpy as np
-    from experiments import s02_pant_identity as t40
-    from experiments import s02_pant_loudness_control as t
-except ImportError:  # the offline CI has no third-party packages
-    np = None
+    import scipy  # noqa: F401
+    import soundfile  # noqa: F401
+except ModuleNotFoundError as exc:  # the offline CI has no third-party packages
+    if exc.name not in {"numpy", "scipy", "soundfile"}:
+        raise
+    raise unittest.SkipTest("needs numpy, scipy and soundfile") from exc
+
+from experiments import s02_pant_identity as t40
+from experiments import s02_pant_loudness_control as t
 
 
 def world(pant, other, dogs=8, seed=5):
@@ -17,7 +22,6 @@ def world(pant, other, dogs=8, seed=5):
             for d in range(dogs) for first in (True, False) for i in range(20)], [str(d) for d in range(dogs)]
 
 
-@unittest.skipIf(np is None, "needs experiments/d01/requirements.txt")
 class LoudnessControlTest(unittest.TestCase):
     def test_free_windows_keep_their_distance(self):
         g = t.free_starts([(1.0, 1.2)], 3.0, 0.2)

@@ -1,9 +1,9 @@
 # Run: T-40 · does a dog's pant identify it better than other sound of the same loudness from the same session?
 
-**Short answer: loudness does not explain T-40's result, but the lead is not confirmed under this control either, and it rests on one recording date.** Pants matched the right dog in 0.66 of comparisons, equally loud other sound in 0.55. The lead is 0.118 (−0.009 to 0.241),
-the same size as T-40's 0.110, with an interval that just includes zero. Without the one date that holds three dogs, six dogs remain and the lead is 0.009 (−0.076 to 0.137).
+**Short answer: no clear evidence that loudness explains T-40's result, and the result itself depends on one recording date.** Pants matched the right dog in 0.66 of comparisons, equally loud other sound in 0.55: a lead of 0.118 (−0.009 to 0.241). Without the one date that holds three dogs the lead is
+0.009 (−0.076 to 0.137). This is a match between sessions of one day. It does not show that a pant identifies a dog, or a voice.
 
-- Status: **inconclusive**, as forecast. Plan `7d83b9a`, scored once at `23f2fc3`. Blind check pending
+- Status: **inconclusive**, as forecast. Plan `7d83b9a`, scored once at `23f2fc3`. Rebuilt blind by a second agent with the same numbers ([independent check](#independent-check))
 - Species and scope: dogs; S02 only; young dogs playing with their caregiver in one laboratory, each dog recorded on one day
 - Contributor GitHub handle and agent's role: @lazarevtill, accountable owner. Claude Code (Opus 5.6) wrote this plan and is data steward and analyst. A separate Claude agent that has not seen the score will rebuild the result from this plan
 - Repository: branch from `781ac5b`, 2026-12-24. Python 3.13, NumPy, SciPy, SoundFile. No model is trained or loaded; only means and standard deviations are estimated, as in T-40
@@ -88,7 +88,7 @@ Scored once at `23f2fc3`, exit 0. [Output](2026-12-24-t40-loudness-matched-contr
 | Equal loudness, the 4 pairs on the same date | 0.556 | 0.387 | +0.169 |
 
 - **Verdict by the frozen table: inconclusive.** p is below 0.05, but the interval includes zero by a hair, and its upper end is far above 0.110.
-- **No sign that loudness was the reason.** Equally loud sound tells the dogs apart no better than T-40's quieter background (0.546 and 0.536). This rival predicted a control near the pants.
+- **No clear evidence that loudness explains the match.** Equally loud sound told the dogs apart about as well as T-40's own background (0.546 and 0.536; difference +0.010, −0.056 to 0.066). Similar estimates do not prove that the two controls are equivalent, or that loudness plays no part.
 
 | Leaving out one date | Dogs left | Pants | Lead over equally loud sound | Lead over T-40's background |
 | --- | ---: | ---: | ---: | ---: |
@@ -101,16 +101,37 @@ Scored once at `23f2fc3`, exit 0. [Output](2026-12-24-t40-loudness-matched-contr
 
 ### What this adds
 
-- One of T-40's named rivals, loud session-specific sound, gets no support. Its estimate survives a stricter control almost unchanged.
+- One of T-40's named rivals, loud session-specific sound, gets no clear support. It is not excluded.
 - T-40's lead is less secure than "0.11 (0.03 to 0.20)" suggests. That interval resamples dogs, and three of them share one date. T-40's README paragraph names the recording day as a possible confound; it does not say that the lead depends on one date.
 
 ### Limits
 
 - 9 dogs, one laboratory, one day per dog. The tenth dog has almost no unannotated sound in its first session and is not in this test.
 - Nobody listened to the matched sound. It may hold faint pants of the same dog, which would make the control too strict.
+- Loudness was matched, but the change against T-40 is mild: T-40's background is 2.2 dB quieter at the median and at least as loud as the pant in 40% of cases. The plan's "mostly quieter" overstated the difference.
 - Leaving out a date was planned as a secondary; which date matters was seen only with the score, apart from the hint in #118.
 
 **One next test.** Dogs recorded on two or more days, several dogs per day. No open data set with that design is known here.
+
+### Independent check
+
+A second agent, without the score or the code, rebuilt the test from the plan. All 14 comparisons agree to five decimals once "level" is taken after removing the mean, which the plan did not say; without that the lead is +0.121 (−0.008 to 0.247). It also reproduced T-40 (0.693, 0.582, +0.110). It found no window closer than 0.2 s to an annotation and no use of later sessions in the profiles.
+One count in the plan was loose: 763 of 800 pants get a match; 699 remain once the tenth dog is left out.
+
+**Its further tests, all exploratory and on the same recordings:**
+
+| All ten dogs, T-40's own background | Pants | Background | Lead |
+| --- | ---: | ---: | ---: |
+| Nothing left out | 0.693 | 0.582 | +0.110 (0.026 to 0.199) |
+| **Without the date with three dogs** | 0.677 (0.557 to 0.790) | 0.647 (0.519 to 0.776) | **+0.031 (−0.053 to 0.109)** |
+| Without any other date | 0.659 to 0.705 | 0.537 to 0.596 | +0.105 to +0.132 |
+
+- **That date is unusual.** Of the 120 ways to leave out three dogs, this one gives the lowest lead; the middle one gives +0.11.
+- **Drawing dates instead of dogs, every interval includes zero:** −0.023 to 0.175 for T-40, −0.057 to 0.217 here.
+- **Pants match another dog from the same date almost as well.** For the five dogs that share a date, their later pants beat other-date profiles 75% of the time with their own profile and **71% with the profile of a different dog from that date**. T-40's background gives 60% in the second case. So pants carry something of the recording date that the background does not, and a lead over background cannot rule out the recording day. This rests on five dogs and two dates.
+- With the spread of the two arms made equal, T-40's lead is +0.093 (−0.002 to 0.195).
+
+**What the checker did not do:** listen to any sound, or use other recordings.
 
 ### Reproduce
 
