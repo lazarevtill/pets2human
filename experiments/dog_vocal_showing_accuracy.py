@@ -64,6 +64,11 @@ def per_dog_by_trial(d, box):
     return np.array([np.mean(x) for x in total.values()])
 
 
+def trials_without(d, what):
+    """Rows of trials in which `what` happened in neither phase."""
+    return ~np.isin(d["trial"], d["trial"][d[what]])
+
+
 def used(d):
     """Dogs, trials and cells behind the primary number."""
     _, w = cells(d, d["target"])
@@ -122,8 +127,8 @@ def score(path):
     out["used"] = used(d)
     out["every_trial_counts_once"] = summary(per_dog_by_trial(d, d["target"]))
     out["owner_seated_phase_1"] = summary(per_dog(d, d["target"], d["phase"] == 1))
-    out["without_trials_the_dog_fetched"] = summary(per_dog(d, d["target"], ~d["fetched"]))
-    out["without_problem_trials"] = summary(per_dog(d, d["target"], ~d["problem"]))
+    out["without_trials_the_dog_fetched"] = summary(per_dog(d, d["target"], trials_without(d, "fetched")))
+    out["without_problem_trials"] = summary(per_dog(d, d["target"], trials_without(d, "problem")))
     out["by_way_of_pointing"] = {name: summary(per_dog(d, d["target"], ways=slice(i, i + 1)))
                                  for i, name in enumerate(POINTING.values())}
     out["towards_the_box_the_owner_picked"] = summary(per_dog(d, d["choice"]))

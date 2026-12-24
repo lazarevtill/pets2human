@@ -45,6 +45,10 @@ class ShowingTest(unittest.TestCase):
         np.testing.assert_allclose(t.per_dog_by_trial(d, d["target"]), [(0.25 + 0) / 2])
         self.assertEqual(t.used(d), {"dogs": 1, "trials": 2, "cells": 2, "cells_per_dog": [2]})
 
+    def test_a_fetched_trial_goes_out_with_both_phases(self):
+        d = {"trial": np.array([4, 4, 5, 5]), "fetched": np.array([True, False, False, False])}
+        np.testing.assert_array_equal(t.trials_without(d, "fetched"), [False, False, True, True])
+
     def test_owner_success_by_hand(self):
         d = {"dog": np.array([1] * 4), "setting": np.zeros(4, int), "target": np.zeros(4, int),
              "choice": np.array([0, 1, 0, 1]), "bouts": np.array([2.0, 0, 1, 0])}
