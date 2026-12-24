@@ -73,6 +73,16 @@ Nothing had been scored. **The first version of this plan could not tell a dog's
 
 **How much a positive result would say.** The direction is largely known already: only 17 of 46 dogs had both kinds of video. So the informative part is the **size** of the matched number, not that it is above 0. It would still not show that the tendency belongs to the dog and not to its kennel, its neighbours or the coder, nor that it lasts longer than a week.
 
+## Second amendment before scoring (2026-12-24, after the maintainer's comment on `867cf40`)
+
+Nothing had been scored. The primary number of the first amendment and its verdict rule stay as they are.
+
+- **Interval and leave-one-out:** the comparison dogs are now taken from the same resample, and from the dogs that are left. Copies of a dog are never its own comparison. Before, they were fixed.
+- **Undefined results** say so: fewer than five usable dogs, or labels that are all the same, give "insufficient". Resamples without a value are counted.
+- **Housing groups** need a coded value for nearness and touch in every filmed video; a dog without them would be "unknown" and left out. No dog is.
+- **The same dogs as [#138](https://github.com/lazarevtill/pets2human/pull/138).** The two repeats use one file and one group of dogs. They must not be counted as two independent confirmations.
+- With the kinds dealt out again inside housing group and way of filming, the primary number varies by 0.077 around zero.
+
 ## Command
 
 `TABLE.xlsx` is the raw data file; needs numpy and openpyxl.

@@ -56,89 +56,124 @@ def label(bark, whine):
     return np.where(gap > 0, 1.0, np.where(gap < 0, 0.0, np.nan))
 
 
-def pairs(kind, keep=None, near=1, far=6, group=None):
-    """T-131's table, one row per dog: how often two of its videos agree, how often they would if one came from another
-    dog (every other dog counted once; with `group`, only dogs of the same group), and the number of pairs. Only videos
-    filmed the same way, on days `near` to `far` apart."""
+def pairs(kind, keep=None, near=1, far=6):
+    """Per dog and way of filming: pairs of its videos on days `near` to `far` apart, how many agree, how many of their
+    members are whining (as pairs), and the dog's share of whining videos (nan without any)."""
     v = kind if keep is None else np.where(keep, kind, np.nan)
-    agree, chance = [[] for _ in v], [[] for _ in v]
-    for way in (PERSON, ~PERSON):
+    n = len(v)
+    out = {"pairs": np.zeros((n, 2)), "agree": np.zeros((n, 2)), "whining": np.zeros((n, 2)), "share": np.full((n, 2), np.nan)}
+    for w, way in enumerate((PERSON, ~PERSON)):
         x, day = v[:, way], DAY[way]
-        ok = np.isfinite(x)
-        n = ok.sum(1)
-        share = np.divide(np.where(ok, x, 0).sum(1), n, out=np.full(len(x), np.nan), where=n > 0)
-        for i in np.flatnonzero(n >= 2):
-            others = np.delete(share if group is None else np.where(group == group[i], share, np.nan), i)
-            if np.isnan(others).all():
+        for i in range(n):
+            k = np.flatnonzero(np.isfinite(x[i]))
+            if not len(k):
                 continue
-            p, k = np.nanmean(others), np.flatnonzero(ok[i])
+            out["share"][i, w] = x[i, k].mean()
             a, b = np.triu_indices(len(k), 1)
             gap = np.abs(day[k[a]] - day[k[b]])
-            use = (gap >= near) & (gap <= far)
-            c = np.where(x[i, k] == 1, p, 1 - p)
-            agree[i].extend((x[i, k[a]] == x[i, k[b]])[use])
-            chance[i].extend(((c[a] + c[b]) / 2)[use])
-    return np.array([(np.mean(a), np.mean(c), len(a)) for a, c in zip(agree, chance) if a]).reshape(-1, 3)
+            a, b = (x[i, k[m][(gap >= near) & (gap <= far)]] for m in (a, b))
+            out["pairs"][i, w], out["agree"][i, w], out["whining"][i, w] = len(a), (a == b).sum(), (a + b).sum() / 2
+    return out
 
 
-def habit(a):
-    return (a[..., 0].mean(-1) - a[..., 1].mean(-1)) / (1 - a[..., 1].mean(-1))
+def rows(q, group=None, drawn=None):
+    """For every row of `drawn` (how often each dog is drawn; default: each once), per dog: agreement of its pairs, the
+    agreement if one of the two came from another drawn dog of the same `group` (every one counted as often as drawn,
+    copies of the dog itself never), and the number of pairs. nan if there is nobody to compare with."""
+    n = len(q["pairs"])
+    drawn = np.ones((1, n)) if drawn is None else drawn
+    other = np.ones((n, n), bool) if group is None else group[:, None] == group[None, :]
+    other = other & ~np.eye(n, dtype=bool)
+    agree = chance = count = 0
+    for w in (0, 1):
+        s, known = np.nan_to_num(q["share"][:, w]), np.isfinite(q["share"][:, w])
+        size = drawn @ (other & known).T
+        p = np.divide(drawn @ (other * (known * s)).T, size, out=np.zeros(size.shape), where=size > 0)
+        use = (size > 0) * q["pairs"][:, w]
+        count = count + use
+        agree = agree + (size > 0) * q["agree"][:, w]
+        chance = chance + (size > 0) * (q["whining"][:, w] * p + (q["pairs"][:, w] - q["whining"][:, w]) * (1 - p))
+    safe = np.where(count > 0, count, np.nan)
+    return agree / safe, chance / safe, count
 
 
-def summary(a):
-    """0: a dog's days agree no more than days of different dogs; 1: a dog always makes the same choice."""
-    if len(a) < 5:
-        return {"dogs": len(a), "habit": None, "ci": None}
-    boot = habit(a[np.random.default_rng(SEED).integers(0, len(a), (DRAWS, len(a)))])
-    loo = [float(habit(np.delete(a, i, 0))) for i in range(len(a))]
-    return {"dogs": len(a), "pairs": int(a[:, 2].sum()), "agreement": float(a[:, 0].mean()),
-            "agreement_between_dogs": float(a[:, 1].mean()), "habit": float(habit(a)),
-            "ci": [float(q) for q in np.quantile(boot, [.025, .975])], "leave_one_dog_out": [min(loo), max(loo)]}
+def habit(q, group=None, drawn=None):
+    """(agreement - chance) / (1 - chance), each averaged over drawn dogs. nan if undefined: no dog to use, or chance
+    agreement is already complete because every label is the same."""
+    a, c, _ = rows(q, group, drawn)
+    k = np.where(np.isfinite(a), 1.0 if drawn is None else drawn, 0)
+    total = np.where(k.sum(1) > 0, k.sum(1), np.nan)
+    a, c = (k * np.nan_to_num(a)).sum(1) / total, (k * np.nan_to_num(c)).sum(1) / total
+    room = np.where(1 - c > 1e-9, 1 - c, np.nan)
+    return (a - c) / room
+
+
+def summary(q, group=None):
+    """0: a dog's days agree no more than days of different dogs; 1: a dog always makes the same choice. The other dogs
+    are taken from the same resample, and from the dogs that are left when one is left out."""
+    a, c, n = (x[0] for x in rows(q, group))
+    used, value = int(np.isfinite(a).sum()), float(habit(q, group)[0])
+    if used < 5 or not np.isfinite(value):
+        return {"dogs": used, "habit": None, "ci": None}
+    size = len(a)
+    boot = habit(q, group, np.random.default_rng(SEED).multinomial(size, np.full(size, 1 / size), DRAWS).astype(float))
+    loo = habit(q, group, 1 - np.eye(size)[np.isfinite(a)])
+    return {"dogs": used, "pairs": int(n.sum()), "agreement": float(np.nanmean(a)), "agreement_between_dogs": float(np.nanmean(c)),
+            "habit": value, "ci": [float(x) for x in np.nanquantile(boot, [.025, .975])],
+            "resamples_without_a_value": int(np.isnan(boot).sum()), "leave_one_dog_out": [float(np.nanmin(loo)), float(np.nanmax(loo))]}
 
 
 def verdict(s):
     """For the primary only, whose chance comes from dogs of the same housing group."""
+    if s["habit"] is None:
+        return "insufficient"
     lo, hi = s["ci"]
     if lo > 0:
         return "dogs differ consistently within the week, beyond their housing group (dog, kennel, neighbours or coder)"
     return "not repeated: half of T-131's number is excluded" if hi < FOUND / 2 else "inconclusive"
 
 
-def housed_with_a_dog(d):
-    """Stand-in for pair-housing: the dog was near or touched another dog in at least one video."""
-    return (np.nansum(d["near"], 1) + np.nansum(d["touch"], 1) > 0).astype(int)
+def housing(d):
+    """Stand-in for the kind of housing: 1 if the dog was near or touched another dog in at least one video, 0 if both
+    were coded in every filmed video and never above zero, -1 if that is not known."""
+    known, filmed = np.isfinite(d["near"]) & np.isfinite(d["touch"]), np.isfinite(d["bark"])
+    near = (np.where(known, np.nan_to_num(d["near"]) + np.nan_to_num(d["touch"]), 0) > 0).any(1)
+    return np.where(near, 1, np.where((known | ~filmed).all(1) & filmed.any(1), 0, -1))
 
 
 def views(d):
-    """The primary set and the planned subsets, as arguments for `pairs`."""
-    group = housed_with_a_dog(d)
+    """The primary set and the planned subsets, as arguments for `pairs`. Dogs of unknown housing are left out."""
+    group = housing(d)
     n, whole = len(group), lambda m: np.repeat(m[:, None], VIDEOS, 1)
-    sets = {"primary": {}, "filmed_by_a_person": {"keep": np.tile(PERSON, (n, 1))},
-            "filmed_by_webcam": {"keep": np.tile(~PERSON, (n, 1))}, "dogs_never_near_another_dog": {"keep": whole(group == 0)},
-            "dogs_near_another_dog": {"keep": whole(group == 1)}, "days_1_or_2_apart": {"far": 2}, "days_4_to_6_apart": {"near": 4}}
-    return {**{k: {**v, "group": group} for k, v in sets.items()}, "chance_from_all_dogs_as_in_t131": {}}
+    known, person = whole(group >= 0), np.tile(PERSON, (n, 1))
+    return group, {"primary": {"keep": known}, "filmed_by_a_person": {"keep": known & person}, "filmed_by_webcam": {"keep": known & ~person},
+                   "dogs_without_recorded_proximity": {"keep": whole(group == 0)}, "dogs_near_another_dog": {"keep": whole(group == 1)},
+                   "days_1_or_2_apart": {"keep": known, "far": 2}, "days_4_to_6_apart": {"keep": known, "near": 4}}
 
 
 def inspect(path):
     d, rng, null = load(path), np.random.default_rng(SEED), []
     kind = label(d["bark"], d["whine"])
-    for _ in range(200):  # kinds dealt out again among all videos filmed the same way
+    group, sets = views(d)
+    for _ in range(200):  # kinds dealt out again among all videos filmed the same way in the same housing group
         mixed = kind.copy()
         for way in (PERSON, ~PERSON):
-            part = mixed[:, way]
-            m = np.isfinite(part)
-            part[m] = rng.permutation(part[m])
-            mixed[:, way] = part
-        null.append(habit(pairs(mixed)))
-    count = lambda a: {"dogs": len(a), "pairs": int(a[:, 2].sum())}
-    return {"dogs": len(kind), "mostly_whining": int((kind == 1).sum()), "mostly_barking": int((kind == 0).sum()),
-            "sets": {k: count(pairs(kind, **v)) for k, v in views(d).items()}, "dealt_again_sd": float(np.std(null))}
+            for g in np.unique(group):
+                m = np.isfinite(kind) & way & (group == g)[:, None]
+                mixed[m] = rng.permutation(kind[m])
+        null.append(habit(pairs(mixed, **sets["primary"]), group)[0])
+    count = lambda q: {"dogs": int(np.isfinite(rows(q, group)[0][0]).sum()), "pairs": int(rows(q, group)[2][0].sum())}
+    return {"dogs": len(kind), "housing_unknown": int((group < 0).sum()), "mostly_whining": int((kind == 1).sum()),
+            "mostly_barking": int((kind == 0).sum()), "sets": {k: count(pairs(kind, **v)) for k, v in sets.items()},
+            "dealt_again_mean": float(np.mean(null)), "dealt_again_sd": float(np.std(null))}
 
 
 def score(path):
     d = load(path)
     kind = label(d["bark"], d["whine"])
-    out = {k: summary(pairs(kind, **v)) for k, v in views(d).items()}
+    group, sets = views(d)
+    out = {k: summary(pairs(kind, **v), group) for k, v in sets.items()}
+    out["chance_from_all_dogs_as_in_t131"] = summary(pairs(kind))
     return {"verdict": verdict(out["primary"]), **out}
 
 
