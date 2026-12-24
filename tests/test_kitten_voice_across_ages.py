@@ -22,7 +22,7 @@ def world(voice=0.0, litter=0.0, session=0.0, seed=0, litters=11, size=3):
             own = voice * rng.normal(size=m)
             for w in (3, 6):
                 centre = shared + own + session * rng.normal(size=m) + (w == 6) * 3
-                data[f"{g}_{k}", w] = (str(g), "ab"[k % 2], centre + rng.normal(size=(30, m)))
+                data[f"{g}_{k}", w] = (str(g), "ab"[k % 2], centre + rng.normal(size=(30, m)), False)
     return data
 
 
@@ -43,6 +43,11 @@ class VoiceTest(unittest.TestCase):
     def test_one_recording_alone_looks_like_a_voice(self):
         d = world(session=1)
         self.assertGreater(run(d, 3, 3, pick3=slice(0, None, 2), pick6=slice(1, None, 2))["share"], 0.9)
+
+    def test_other_scalings_find_the_same_voice(self):
+        for how in ("one spread", "ranks"):
+            self.assertGreater(run(world(voice=1, session=0.5), scaling=how)["share"], 0.7)
+        np.testing.assert_array_equal(t.ranks(np.array([[3.0], [1], [2]])), [[2], [0], [1]])
 
     def test_by_hand(self):
         dist = np.array([[1.0, 2, 9], [0.5, 3, 9], [9, 9, 9]])

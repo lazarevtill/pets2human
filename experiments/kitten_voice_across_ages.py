@@ -22,25 +22,37 @@ LOGS = ("f0mean", "f0range", "call_length", "ppj")
 
 
 def load(path):
-    """{(kitten, age): (litter, sex, calls x measures in recorded order)} for kittens with CALLS calls at both ages."""
+    """{(kitten, age): (litter, sex, calls x measures in the table's order, call numbers repeat)} for kittens with CALLS
+    calls at both ages. Repeated numbers mark two recordings put together."""
     import pandas as pd
     if hashlib.md5(Path(path).read_bytes()).hexdigest() != MD5:
         raise SystemExit("not the pinned file")
     d = pd.read_excel(path, sheet_name="vocalizations")
     for c in LOGS:
         d[c] = np.log(d[c].where(d[c] > 0))
-    out = {k: (g["mother"].iloc[0], g["sex"].iloc[0], g[list(MEASURES.values())].to_numpy(float))
+    out = {k: (g["mother"].iloc[0], g["sex"].iloc[0], g[list(MEASURES.values())].to_numpy(float),
+               bool(g["callnumber"].duplicated().any()))
            for k, g in d.groupby(["id", "age"], sort=True)}
     enough = {k for k, a in out if all((k, w) in out and len(out[k, w][2]) >= CALLS for w in (3, 6))}
     return {k: v for k, v in out.items() if k[0] in enough}
 
 
-def table(data, pick3=slice(None), pick6=slice(None), age3=3, age6=6):
+def ranks(x):
+    return np.argsort(np.argsort(x, 0), 0).astype(float)
+
+
+def table(data, pick3=slice(None), pick6=slice(None), age3=3, age6=6, scaling="each age"):
     """Kittens, litters, sexes and two matrices kittens x measures: medians per kitten, put on one scale inside each age
-    (mean 0, spread 1 over kittens), so that growing up drops out."""
+    (mean 0, spread 1 over kittens), so that growing up drops out. Two other scalings check that choice."""
     kittens = sorted({k for k, _ in data})
-    scale = lambda x: (x - x.mean(0)) / x.std(0)
-    a, b = (scale(np.array([np.nanmedian(data[k, w][2][pick], 0) for k in kittens])) for w, pick in ((age3, pick3), (age6, pick6)))
+    a, b = (np.array([np.nanmedian(data[k, w][2][pick], 0) for k in kittens]) for w, pick in ((age3, pick3), (age6, pick6)))
+    if scaling == "one spread":  # each age loses its mean, both ages share the spread
+        a, b = a - a.mean(0), b - b.mean(0)
+        spread = np.sqrt((a.var(0) + b.var(0)) / 2)
+        a, b = a / spread, b / spread
+    else:
+        scale = lambda x: (x - x.mean(0)) / x.std(0)
+        a, b = (scale(ranks(x) if scaling == "ranks" else x) for x in (a, b))
     return kittens, np.array([data[k, 3][0] for k in kittens]), np.array([data[k, 3][1] for k in kittens]), a, b
 
 
@@ -109,7 +121,11 @@ def inspect(path):
             "litters_of_two_or_more": len({g for g, m in zip(litters, same.any(1)) if m}),
             "with_a_littermate_of_the_same_sex": int((same & (sexes[:, None] == sexes)).any(1).sum()),
             "median_calls": {w: float(np.median(c)) for w, c in calls.items()},
-            "fewest_calls": {w: c[0] for w, c in calls.items()}, "shuffled_spread": float(np.std(null))}
+            "fewest_calls": {w: c[0] for w, c in calls.items()}, "shuffled_spread": float(np.std(null)),
+            "calls_without_a_value": {m: int(sum(np.isnan(v[2][:, i]).sum() for v in data.values()))
+                                      for i, m in enumerate(MEASURES)},
+            "calls": int(sum(len(v[2]) for v in data.values())),
+            "kittens_with_two_recordings_put_together": len({k for (k, _), v in data.items() if v[3]})}
 
 
 def score(path):
@@ -125,6 +141,13 @@ def score(path):
     out["against_kittens_of_other_litters"] = compare(a, b, litters, ~same, everyone)
     names = list(MEASURES)
     out["one_measure"] = {m: compare(a, b, litters, rivals, litters, [i]) for i, m in enumerate(names)}
+    for how in ("one spread", "ranks"):
+        _, _, _, x, y = table(data, scaling=how)
+        out[f"scaling_{how.replace(' ', '_')}"] = compare(x, y, litters, rivals, litters)
+    merged = {k for (k, _), v in data.items() if v[3]}
+    single = {k: v for k, v in data.items() if k[0] not in merged}
+    _, l, _, x, y = table(single)
+    out["without_kittens_with_two_recordings"] = compare(x, y, l, (l[:, None] == l) & ~np.eye(len(l), dtype=bool), l)
     out["without_pitch"] = compare(a, b, litters, rivals, litters, [i for i, m in enumerate(names) if m != "pitch"])
     odd, even = slice(0, None, 2), slice(1, None, 2)
     for w in (3, 6):  # what the same measures reach inside one recording

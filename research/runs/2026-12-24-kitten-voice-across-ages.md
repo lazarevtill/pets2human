@@ -54,6 +54,16 @@ These cannot change the verdict.
 - Noisy calls were removed by the authors. The 11 kittens without enough calls at six weeks are missing.
 - Separation calls only, one laboratory, 11 litters.
 
+## Amendment before scoring (2026-12-24, after the maintainer's comment on `39be13e` and a look at the call numbers)
+
+Nothing had been scored. The primary number, its test inside litters, the interval over litters and the verdict rule stay as they are.
+
+- **What kind of comparison this is.** Every measure is put on one scale with all 35 kittens of that age. That is a look back at a whole group. It is no tool that would recognise a kitten it has not seen.
+- **Two recordings put together.** In 15 of the 82 recordings, 13 of them at three weeks, call numbers repeat (691 calls). Calls with the same number differ as much as any two calls of that kitten, so they are different calls. The plan's line "one recording per kitten and age" is wrong for these. **Added:** the primary number without these kittens.
+- **Scaling.** **Added:** the primary number with one common spread for both ages, and with ranks instead of values.
+- **Missing values.** Tonality is missing for some calls; medians use the calls that have it. `inspect` prints the count for every measure.
+- A result here would be about **which kitten** calls. It says nothing about what a call means. The recordings are finished; no animal was recorded or tested for this run.
+
 ## Command
 
 `TABLE.xlsx` is the figshare file; needs numpy, pandas and openpyxl.
