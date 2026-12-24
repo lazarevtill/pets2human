@@ -58,11 +58,23 @@ A result that is not kept is not shown to be false. A result that is kept can st
 - Only the primary comparison of each test counts. Secondary results that are quoted elsewhere are not covered.
 - Both parallel runs were written by the same kind of agent, with the same habits.
 
+## Amendment before adjusting (2026-12-24, after the maintainer's comment on `a85509d`)
+
+No adjusted value had been computed. #134 and #135 were scored after the plan was frozen and are counted.
+
+- **#132 moves to the held group.** Its first score used one article whose licence version its plan did not allow. The corrected number (17 studies) is used in the second calculation only. **23 new comparisons** remain in the main count.
+- **Exact records.** The table names the head commit of each pull request from which the numbers were taken. A later change of a record does not change this audit.
+- **No test is counted twice.** T-108's 62 tests come from `main` at `781ac5b`, that is from pull requests up to #103; its four drafts are #33, #52, #54 and #74. None of these numbers is in the new list, and the code stops if one is. Two pull requests on the same animals but with different questions stay two tests.
+- **Dependent tests.** Benjamini–Hochberg is not guaranteed if tests depend on each other in any way. **Added:** the Benjamini–Yekutieli value, which is, next to Holm's. A result that passes only the first is reported as such.
+- **Rough numbers.** A p-value from an interval assumes a symmetric, normal spread. Several intervals are not like that. The output lists which tests this concerns. The numbers of animals for 80% power are rough in the same way and are orders of magnitude, not plans.
+- **Checks of the table.** The code stops at impossible p-values, intervals without width, unknown verdicts, repeated rows and units or differences that are not above zero.
+
 ## Command
 
 Standard library only.
 
 ```sh
 python -m unittest tests.test_findings_multiplicity_update
-python -m experiments.findings_multiplicity_update NEW.csv OLD.csv
+R=research/runs/2026-12-24-findings-multiplicity-update
+python -m experiments.findings_multiplicity_update $R-new.csv $R-old.csv
 ```

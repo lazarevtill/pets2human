@@ -1,0 +1,38 @@
+pr,head,tag,status,verdict,what,p_reported,sides,estimate,null,lo,hi,wrong_side,units,unit,target,target_from,note
+60,4748a71,,in,inconclusive,gain in AUC from whine measures,0.26,1,0.043,0,-0.06,0.142,,84,dogs,0.05,smallest useful gain in the rule,
+105,94bc7fe,,in,supported,triplet accuracy of play-sound types against chance,,,0.559,0.5,0.544,0.58,,17,dogs,,,
+105,94bc7fe,,in,supported,triplet accuracy minus background,,,0.059,0,0.041,0.079,,17,dogs,,,
+106,5718b57,,in,inconclusive,"meow share, negative minus positive calls",1.0,2,-0.021,0,-0.225,0.14,,24,cats,0.15,margin in the rule,
+107,1da86df,,in,contradicted,"lean toward speech after dog calls, minus birdsong",,,-0.032,0,-0.084,0.019,1,,,,,
+115,b97f2ad,,in,inconclusive,rank correlation of ancient ancestry with howling,,,0.027,0,-0.034,0.089,,1037,dogs,0.05,negligible link in the rule,
+115,b97f2ad,,in,inconclusive,ancient minus scent-hound correlation,,,-0.063,0,-0.151,0.025,1,,,,,
+117,5252294,,in,contradicted,"pant score, second track minus shotgun",,,0.044,0,-0.011,0.0989,,14,dogs,,,
+118,db4958b,,in,supported,pant match across microphones minus background,0.0001,1,0.202,0,0.074,0.314,,8,dogs,,,
+119,5d384a2,,in,inconclusive,rank correlation of listeners' share with growl length,0.29,2,0.24,0,-0.22,0.72,,23,dogs,0.4,falsifier in the rule,
+120,d4ebe0a,,in,contradicted,"activity link, dog units minus noise units",,,-0.0018,0,-0.0052,0.0017,1,,,,,
+121,0ed6676,,in,inconclusive,pant match minus equally loud sound,0.024,,0.118,0,-0.009,0.241,,9,dogs,0.11,"T-40's lead, falsifier in the rule",
+121,0ed6676,,in,inconclusive,"the same, interval above zero",,,0.118,0,-0.009,0.241,,,,,,
+122,10df411,,in,supported,spitz minus hound correlation with howling,,,0.119,0,0.026,0.211,,1011,dogs,,,
+122,10df411,,in,supported,spitz correlation with howling,,,0.169,0,0.102,0.233,,1011,dogs,,,
+124,0cdd7cd,,in,inconclusive,calls while exploring,0.66,2,0.027,0,-0.094,0.128,,22,cats,0.1,difference named in the plan,
+125,2273f93, purrs,in,supported,contact in episodes with purrs,0.0001,2,0.064,0,0.041,0.09,,56,cats,,,
+125,2273f93, meows,in,inconclusive,contact in episodes with meows,0.29,2,-0.018,0,-0.051,0.013,,39,cats,0.05,difference named in the plan,
+126,8ab32c3,,in,supported,purrs in 5-second samples with contact,0.0005,2,0.147,,,,,6,cats,,,
+127,22c7892,,in,inconclusive,kappa of three vets against 0.60,,,0.63,0.6,0.48,0.75,,50,cats,,,
+128,0fa1bea,,in,supported,pulls on vocal against quiet walks,0.01,2,0.127,0,0.038,0.213,,47,dog IDs,,,
+129,1f7c425,,in,supported,"smallest adjusted p of ten behaviours, whining against barking minutes",0.0004,2,-0.211,0,-0.293,-0.132,,45,dogs,,,
+130,ab2e80a,,in,inconclusive,vocal minus other showings at the right box,0.77,2,-0.009,0,-0.073,0.049,,20,dogs,0.05,difference named in the plan as out of reach,
+131,6fcfe8a,,in,supported,habit of bark or whine against none,,,0.44,0,0.31,0.56,,126,dogs,,,
+132,3f25c22,,held,inconclusive,"agreement on calls against other behaviour, 17 studies",0.35,2,-0.065,0,-0.193,0.061,,17,studies,,,one scored article had a licence version outside the plan
+133,34f00a1,,in,supported,"own calls closer than a littermate's, three weeks apart",0.0073,1,0.633,0.5,0.52,0.717,,34,kittens,,,
+112,5b5b27b,,held,supported,"balanced accuracy of bark against growl, bar 0.75",,,0.911,0.75,0.833,0.974,,,,,,held for source review
+114,63c2f32,,held,supported,"kappa of Meow against Purr labels, bar 0.40",,,0.733,0.4,0.645,0.823,,,,,,held for source review
+123,ce9268b,,held,supported,"Meow or Purr named on dog recordings, bar 0.10",,,0.058,0.1,0.032,0.087,,,,,,held for source review; read as a naming rate
+134,760c446,,in,supported,"call length against call number, litters",0.0098,2,0.124,0,0.036,0.234,,13,litters,,,
+135,785af5c,,in,supported,whines in episodes with door time,0.0465,2,0.053,0,0.004,0.107,,40,dogs,,,
+111,,,out,none,,,,,,,,,,,,,check of a file
+104,,,out,none,,,,,,,,,,,,,question not answered
+110,,,out,none,,,,,,,,,,,,,"on hold, scored before a rights hold was read"
+113,,,out,none,,,,,,,,,,,,,blocked at the first step
+116,,,out,none,,,,,,,,,,,,,plan only
+109,,,out,none,,,,,,,,,,,,,restated after blocking
