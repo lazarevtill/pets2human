@@ -2,7 +2,7 @@
 
 - Status: **plan frozen, not scored**
 - Species and scope: 82 pet and shelter cats with familiar and unfamiliar people, five filmed episodes of about three minutes each. Tables of counts and seconds, no audio
-- Track: `[NEW]`, to become `[T-<PR number>]`. Owner @lazarevtill; one agent did the data, analysis and writing; a second agent rebuilds the result blind after scoring
+- Track: [T-125](https://github.com/lazarevtill/pets2human/pull/125). Owner @lazarevtill; one agent did the data, analysis and writing; a second agent rebuilds the result blind after scoring
 - Source: S421, Isabelle Kappel, Bianca Materne and Udo Gansloßer (2025), [Impact of Living Environment on Attachment Behaviour in Domestic Cats from Private Homes and Shelters](https://doi.org/10.3390/ani15243521), Animals 15(24):3521, supplement S3 (MD5 `33ea5571…`)
 - Permission: article and supplement are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), which allows this analysis with credit. Changes: contact and call counts recombined into totals. The table holds cats' names; they are not published
 - Labels, coded from video by the authors: **purr** and **meow**, counted per episode (a long purr counts once); **physical contact**, seconds of body contact or sniffing a person at very close range. None is a meaning or an emotion
