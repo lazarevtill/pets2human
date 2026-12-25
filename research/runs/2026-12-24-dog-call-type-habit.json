@@ -1,0 +1,78 @@
+{
+ "source": "Protopopova, Mehrkam, Boggess and Wynne (2014), doi 10.5061/dryad.5n7p9, CC0 1.0",
+ "plan": "f8006c7, amended f09cc32",
+ "scored_at": "f09cc32",
+ "primary": {
+  "dogs": 126,
+  "pairs": 1314,
+  "agreement": 0.7324,
+  "agreement_between_dogs": 0.5227,
+  "habit": 0.4393,
+  "ci": [
+   0.314,
+   0.5632
+  ]
+ },
+ "verdict": "the dog matters, share open",
+ "videos": {
+  "all": 1766,
+  "no_bark_or_whine": 944,
+  "as_much_of_both": 26,
+  "mostly_barking": 512,
+  "mostly_whining": 284,
+  "dogs": 289,
+  "dogs_that_called": 211
+ },
+ "against_dogs_of_the_same_breed_group": {
+  "dogs": 126,
+  "pairs": 1314,
+  "agreement": 0.7324,
+  "agreement_between_dogs": 0.5252,
+  "habit": 0.4364,
+  "ci": [
+   0.3097,
+   0.562
+  ]
+ },
+ "dog_at_the_front_all_minute": {
+  "dogs": 105,
+  "pairs": 869,
+  "agreement": 0.7428,
+  "agreement_between_dogs": 0.5235,
+  "habit": 0.4603,
+  "ci": [
+   0.319,
+   0.5941
+  ]
+ },
+ "days_at_least_14_apart": {
+  "dogs": 74,
+  "pairs": 567,
+  "agreement": 0.7538,
+  "agreement_between_dogs": 0.522,
+  "habit": 0.485,
+  "ci": [
+   0.338,
+   0.627
+  ]
+ },
+ "close_days_minus_far_days": {
+  "dogs": 58,
+  "difference": 0.0091,
+  "ci": [
+   -0.0727,
+   0.0939
+  ]
+ },
+ "calling_at_all": {
+  "dogs": 213,
+  "pairs": 4937,
+  "agreement": 0.6623,
+  "agreement_between_dogs": 0.5155,
+  "habit": 0.3031,
+  "ci": [
+   0.2209,
+   0.3843
+  ]
+ }
+}
