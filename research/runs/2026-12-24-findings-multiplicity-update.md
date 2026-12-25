@@ -3,6 +3,8 @@
 **Short answer: 10 of 11 new "supported" results are kept, one is not.** "Kept" means that a result retains adjusted significance at 0.05 under the assumptions of the procedure. It excludes neither chance nor the rival explanations. Counting 89 tests together, all but [#135](https://github.com/lazarevtill/pets2human/pull/135) (0.10) have a Benjamini–Hochberg value of 0.05 or less. Six of the ten also pass the two stricter corrections: #105, #118, #125 for purrs, #126, #129 and #131. The other four, #122, #128, #133 and #134, pass only the first.
 Each result keeps the rival explanations its record names. The 89 tests are the inventory as frozen; [#130](https://github.com/lazarevtill/pets2human/pull/130) went on hold afterwards, and [without it](#current-scope-24-december-2026) the same ten are kept.
 
+For [#131](https://github.com/lazarevtill/pets2human/pull/131), eligible recordings of the same dog agreed more often on bark versus whine than recordings of different dogs. The adjustment cannot separate the dog from the kennel, neighbours or coder. Adjusted significance does not establish an individual habit, identify a dog or translate a call. The original plan and inventory labels retain their wording. For #131, “habit” names the test of adjusted agreement against zero.
+
 - Status: **contradicted: not every new "supported" result is kept.** Plan `a85509d`, amended and with both tables at `4187f97`, computed once at `4187f97`; table corrected after an independent check, same verdict ([corrections](#corrections-after-the-check))
 - Species and scope: the project's own published run records on dogs and cats. No recording, table or animal is measured
 - Track: T-108 continued ([#108](https://github.com/lazarevtill/pets2human/pull/108)). Owner @lazarevtill; one agent wrote the plan and the table; a second agent checks the table against the records and rebuilds the result
@@ -91,7 +93,7 @@ Computed at `4187f97`, exit 0; corrected as listed below. [Output, first and cor
 | | New result called "supported" | p | Adjusted p (Benjamini–Hochberg) | Passes both stricter corrections | Main weakness |
 | --- | --- | ---: | ---: | --- | --- |
 | #105 | Play-sound types match across dogs in long sounds | < 0.0001 | < 0.0001 | yes | small effect: 0.56 against 0.50 |
-| #131 | "Bark or whine" is partly a habit of the dog | < 0.0001 | < 0.0001 | yes | same kennel or coder |
+| #131 | Bark or whine labels agreed more often in eligible same-dog recordings than across dogs | < 0.0001 | < 0.0001 | yes | shared kennel, neighbours or coder |
 | #125 | Purrs noted in episodes with more recorded contact | 0.0001 | 0.0007 | yes | hearing a purr in a near cat |
 | #129 | Less tail wagging in whining than in barking minutes | 0.0004 | 0.0021 | yes | one difference in general activity |
 | #118 | A dog's pant profile carries over to a second microphone | 0.0002 | 0.0011 | yes | one recording date carries it |
@@ -173,9 +175,9 @@ These estimates hold the observed width fixed and simplify the original resampli
 
 ### What the kept results say together
 
-Six working rules for a translator. Each rests on few studies, most on one place, and none says what a call means.
+Six suggestions for study design. Each rests on few studies, most on one place, and none says what a call means.
 
-1. **Compare an animal with itself, in recordings close in time.** Dogs differ consistently in whether they bark or whine over days to a few weeks (#131). At gaps of 28 days or more, the exploratory estimate was 0.01 in 35 dogs. The interval from −0.27 to 0.30 leaves persistence uncertain. What a call goes with was found inside dogs and inside cats (#125, #128, #129).
+1. **Compare recordings within dogs and report the time gaps.** In the Florida shelter (#131), the exploratory estimate at gaps of at least 28 days was 0.01 in 35 dogs (interval −0.27 to 0.30). Persistence remains uncertain. The study establishes no time cutoff. Other studies compared recorded behaviour within dogs and within cats (#125, #128, #129).
 2. **Keep kinds of call apart.** The same dog wags its tail less in whining than in barking minutes (#129).
 3. **Note the place in the series.** A kitten's later calls in a recording tend to be longer (#134; seen at six weeks, not at three, which is exploratory).
 4. **Do not trust a voice match from one recording.** Three weeks later it is much weaker (#133).
