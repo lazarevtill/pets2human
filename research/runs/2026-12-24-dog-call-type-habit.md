@@ -1,14 +1,17 @@
-# Run: is "bark or whine" a habit of the dog, or does it change from day to day?
+# Bark or whine in repeated shelter recordings
 
-**Short answer: partly a habit.** In 126 shelter dogs with at least two calling minutes under the same observer type, two minutes of one dog had the same main call, bark or whine, in 73.2% of pairs, averaged over dogs. With one minute from another dog it was 52.3%.
-On a scale from 0 (no habit) to 1 (a dog never changes) that is 0.44 (95% interval 0.31 to 0.56). Whether the dog accounts for more or less than half stays open.
+**Eligible recordings of the same dog agreed more often.** In one Florida shelter, the predominant call (bark or whine) matched in 73.2% of same-dog pairs versus an expected 52.3% with a different dog. The comparison used 1,314 pairs of one-minute videos on different days under the same observer type, weighting each of the 126 eligible dogs equally. Chance-adjusted agreement was **0.44 (95% interval 0.31 to 0.56)**.
 
-- Status: **the dog matters, share open**. Plan `f8006c7`, amended before scoring at `f09cc32`, scored once at `f09cc32`. Rebuilt by a second agent from the plan alone, same result ([independent check](#independent-check))
+Repeated recordings can share a kennel, neighbours and coder as well as a dog. The estimate cannot separate those influences. It does not establish an individual habit, identify a dog or tell us what a change of call means.
+
+- Plan `f8006c7`, amended before scoring at `f09cc32`, scored once at `f09cc32`. A second agent rebuilt the test from the amended plan ([independent check](#independent-check)).
 - Species and scope: 289 dogs of one county shelter, 1,766 one-minute videos in their kennels, at most one per day. Tables of shares, no audio
-- Track: [T-131](https://github.com/lazarevtill/pets2human/pull/131); same table as [T-129](https://github.com/lazarevtill/pets2human/pull/129), different question. Owner @lazarevtill; one agent did the data, analysis and writing; a second agent rebuilds the result blind after scoring
+- Track: [T-131](https://github.com/lazarevtill/pets2human/pull/131); same table as [T-129](https://github.com/lazarevtill/pets2human/pull/129), different question. Owner @lazarevtill; one agent did the data, analysis and writing; a second agent independently rebuilt the result after scoring
 - Source: S425, Alexandra Protopopova, Lindsay Renee Mehrkam, May Meredith Boggess and Clive David Lawrence Wynne (2014), [In-Kennel Behavior Predicts Length of Stay in Shelter Dogs](https://doi.org/10.1371/journal.pone.0114319), PLOS ONE 9(12):e114319, [data on Dryad](https://doi.org/10.5061/dryad.5n7p9), file `InKennelBxPredictsStay.xlsx` (MD5 `cfe4b999…`). #129 adds the ledger row
 - Permission: the data are [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) in the Dryad record and its Zenodo copy. Rows per dog are not published here
 - Labels, coded from video by trained students: the share of twelve 5-second intervals with **barking** (very short, low call) or **whining** (cyclic call). Neither is a meaning or an emotion
+
+**Interpretation updated 25 December 2026.** The original question, comparison, verdict rules and amendment below retain their wording. The plan’s “habit” and the output field `habit` label an agreement statistic. Zero means agreement at the different-dog baseline, and one means perfect agreement in eligible pairs. The statistic does not measure how much variation the dog or the day caused. Coding errors could shift the estimate in either direction.
 
 ## Question
 
@@ -85,7 +88,7 @@ Scored once at `f09cc32`, exit 0. [Output](2026-12-24-dog-call-type-habit.json).
 
 **Whom this covers:** 1,766 minutes of 289 dogs. 944 minutes had no bark or whine and 26 as much of both. 512 were mostly barking, 284 mostly whining. 211 dogs called at least once; 126 can be compared.
 
-| Pairs of minutes of the same dog, same observer type | Dogs | Pairs | Same call | Same call, different dogs | Habit (95% interval) |
+| Pairs of minutes of the same dog, same observer type | Dogs | Pairs | Same call | Same call, different dogs | Adjusted agreement (95% interval) |
 | --- | ---: | ---: | ---: | ---: | --- |
 | **Primary** | 126 | 1,314 | 73.2% | 52.3% | **0.44 (0.31 to 0.56)** |
 | Chance from dogs of the same breed group | 126 | 1,314 | 73.2% | 52.5% | 0.44 (0.31 to 0.56) |
@@ -93,37 +96,36 @@ Scored once at `f09cc32`, exit 0. [Output](2026-12-24-dog-call-type-habit.json).
 | Days at least 14 apart | 74 | 567 | 75.4% | 52.2% | 0.48 (0.34 to 0.63) |
 | Calling at all, against no bark or whine | 213 | 4,937 | 66.2% | 51.5% | 0.30 (0.22 to 0.38) |
 
-- **By the frozen table: the dog matters, share open.** The forecast ("less than the day") is not confirmed; the interval includes 0.5.
-- **It is not the breed group:** the number hardly changes.
+- The interval lies above zero and includes 0.5. This triggered the frozen verdict “the dog matters, share open”. The forecast below 0.5 was inconclusive. The data support higher within-dog agreement under these conditions.
+- Restricting the comparison to dogs of the same breed group barely changed the estimate.
 - **Days at most 7 apart minus days at least 14 apart:** +0.9 points (−7 to +9), 58 dogs. No clear change; see the check below before reading this as "stable".
 
 ### Independent check
 
-A second agent rebuilt the test from the amended plan before opening the code or the score: habit 0.43 (0.29 to 0.56), and 0.4393 as here when chance is taken from all dogs that called. The plan did not say which other dogs to use. Its further looks (about 70, exploratory, not corrected):
+A second agent rebuilt the test from the amended plan before opening the code or the score. Adjusted agreement was 0.43 (0.29 to 0.56), and 0.4393 as here when chance is taken from all dogs that called. The plan did not say which other dogs to use. Its further looks (about 70, exploratory, not corrected):
 
-- **A habit is clearly there.** It stays above zero with every pair counted once, with chance taken from other dogs on the same day (0.39), and inside groups of size, age, weekday and time in the shelter. Puppies alone (19 dogs) are inconclusive.
-- **It may fade.** In pairs at least 28 days apart it is 0.01 (−0.27 to 0.30; 35 dogs), and agreement falls with the gap (p = 0.03). A state that lasts about three weeks is not ruled out.
-- **The situation matters.** In the same 53 dogs it is 0.34 with one passive person and 0.64 when a second person spoke to the dog (difference 0.11 to 0.50).
-- **There are not two kinds of dog.** The dogs' shares of whining spread smoothly.
-- **What changes from day to day is mostly not shared.** Different dogs on one day agree only 0.06 above chance (−0.03 to 0.16).
+- **Agreement above the baseline.** Adjusted agreement stays above zero with every pair counted once, with chance taken from other dogs on the same day (0.39), and inside groups of size, age, weekday and time in the shelter. Puppies alone (19 dogs) are inconclusive.
+- **Persistence is uncertain.** At gaps of at least 28 days, adjusted agreement was 0.01 (−0.27 to 0.30, 35 dogs). The exploratory decline with gap length (p = 0.03) was one of many comparisons. These data establish no time cutoff.
+- **Observer comparison.** In the same 53 dogs, adjusted agreement was 0.34 with one passive person and 0.64 when a second person spoke to the dog (difference 0.11 to 0.50).
+- **Distribution.** The dogs' shares of whining spread smoothly.
+- **Same-day comparison.** Different dogs on one day agree only 0.06 above chance (−0.03 to 0.16).
 
 ### Rivals left
 
-- **Errors in the labels lower the number.** A dog that never changes would score about 0.44 if 16% of the minutes carried the wrong name. With 5% wrong, the corrected habit would be 0.55. Slips in single intervals do not explain the changes: in minutes with a clear majority the number is 0.62, not near 1.
-- **A fixed kennel, the same neighbours or the same coder can raise it.** The table has none of these. The kind of housing can explain little here: the article says that dogs were housed alone, except litters of puppies and a few pairs (added on 24 December 2026, because housing matters in the repeat, [#139](https://github.com/lazarevtill/pets2human/pull/139)).
+- **Label errors.** Under the illustrative error model, perfect underlying agreement could yield about 0.44 with 16% misclassified minutes. With 5% misclassified, the corrected estimate would be 0.55. The observed estimate in minutes with a clear majority was 0.62. The actual coding error rate is unknown.
+- **A fixed kennel, the same neighbours or the same coder can raise it.** The table has none of these. The article reports that most dogs were housed alone, apart from litters of puppies and a few pairs. Even single housing can leave each dog associated with a particular location (housing comparison added 24 December 2026, [#139](https://github.com/lazarevtill/pets2human/pull/139)).
 - "Front all minute" includes 137 minutes in which the dog was also noted at the back.
 
 ### The same number on other dogs (added 24 December 2026)
 
-[#139](https://github.com/lazarevtill/pets2human/pull/139) found 0.61 (0.42 to 0.77) in 45 dogs of another shelter, within one week and with chance taken from dogs of the same kind of housing. There as here, the dog cannot be told apart from its kennel, its neighbours and the coder. So "habit" in this record means "consistent between days", not "shown to belong to the dog itself".
+[#139](https://github.com/lazarevtill/pets2human/pull/139) found 0.61 (0.42 to 0.77) in 45 dogs of another shelter, within one week and with chance taken from dogs of the same kind of housing. Both studies leave the dog’s contribution entangled with its kennel, neighbours and coder. See also [#140](https://github.com/lazarevtill/pets2human/pull/140) for a separate comparison across weeks.
 
 ### What this can be used for
 
-- A bark or whine says something about **which dog** calls as well as about the moment. A model that reads the kind of call should compare a dog with its own calls from the same days or weeks, and tests should keep dogs apart, as [T-129](https://github.com/lazarevtill/pets2human/pull/129) does. At gaps of 28 days or more, the estimate was near zero. The wide interval leaves open whether any consistency persists.
+- Keep dogs apart in evaluation, as [T-129](https://github.com/lazarevtill/pets2human/pull/129) does. Compare recordings within dogs and report the time gaps. The Florida data leave persistence at 28 days or more uncertain.
 - The article already reports that 100 of 131 dogs showed no significant change in any behaviour over their stay. New here is a number for the kind of call.
-- The habit is no proof of identity, and what is left is no proof that the day has a meaning.
 
-**One next test.** In dogs filmed at least four weeks apart in the same kennel: does the habit remain, with bark and whine named by two people who do not know the dog?
+**One next test.** In existing authorized videos taken at least four weeks apart, compare agreement for dogs that changed kennels with agreement for dogs that stayed in one kennel. Use two coders unaware of dog identity and match observer type.
 
 ### Not checked
 
